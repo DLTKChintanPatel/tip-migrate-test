@@ -32,7 +32,6 @@ export class ManufacturerList extends ManufacturerCommonController implements On
     domain: ManufacturerDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     manufacturerGridContainer: string;
     manufacturerGridGenericName: string;
     currentManufacturerGridResults: any[];
@@ -50,8 +49,6 @@ export class ManufacturerList extends ManufacturerCommonController implements On
         this.domain = manufacturerDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.manufacturerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_MANUFACTURER_GRID_CONTAINER;
         this.manufacturerGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_MANUFACTURER_GRID_GENERIC_NAME;
     }
@@ -103,7 +100,7 @@ export class ManufacturerList extends ManufacturerCommonController implements On
 
     getListGridConfig(this) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.manufacturerGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.manufacturerListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.manufacturerListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         

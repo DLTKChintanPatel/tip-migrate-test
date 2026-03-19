@@ -5,15 +5,11 @@ import { MasterDataModule } from './masterData/masterData.module';
 import { NonconformanceModule } from "./nonconformance/nonconformance.module";
 import { GtConsumablesModule } from "./gageAndTool/gtConsumable/gtConsumables.module";
 import { ReceivingInspectionModule } from "./receivingInspection/receivingInspection.module";
-import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskAdministration.module";
 import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.module";
 import { CaVoidModule } from "./caVoid/caVoid.module";
-import { ApqVoidModule } from "./codeMaintenance/apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./codeMaintenance/fmeVoid/fmeVoid.module";
-import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
 import { FmeEscalationModule } from "./codeMaintenance/fmeEscalation/fmeEscalation.module";
 import { ApqEscalationModule } from "./codeMaintenance/apqEscalation/apqEscalation.module";
-import { CaEscalationModule } from "./correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation.module";
 import { ContractToLocationRelationModule } from "./nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation.module";
 import { ChAdministrationModule } from "./complaintHandling/chAdministration/chAdministration.module";
 import { CmVoidModule } from "./codeMaintenance/cmVoid/cmVoid.module";
@@ -35,7 +31,6 @@ import { CareportsactionpendingModule } from "./correctiveAction/caAdministratio
 import { TrainingManagementModule } from "./trainingManagement/trainingManagement.module";
 import { FmeProcessReportTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType.module";
 import { FmeTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType.module";
-import { RskProcessReportTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType.module";
 import { SnProcessReportTypeModule } from "./serializedTestInspection/snModuleSetup/snProcessReportType/snProcessReportType.module";
 import { ChProcessReportTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType.module";
 import { ComplaintHandlingModule } from "./complaintHandling/complaintHandling.module";
@@ -87,7 +82,6 @@ import { RiSpecificCriteriaModule } from "./riAdministration/riSpecificCriteria/
 import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
 import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
 import { CommonCalibrationModule } from "./codeMaintenance/commonCalibration/commonCalibration.module";
-import { IpInspectModule } from "./ipInspect/ipInspect.module";
 import { CharManagementModule } from "./charManagement/charManagement.module";
 import {ItemMasterModule} from "./codeMaintenance/itemMaster/itemMaster.module";
 import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCommonCriteria.module";
@@ -101,7 +95,6 @@ import { TraceElementStatusModule } from "./serializedTestInspection/snGeneral/t
 import { SupplierCategoryModule } from "./supplierCategory/supplierCategory.module";
 import { WorkInstructionModule } from "./workInstruction/workInstruction.module";
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
-import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
 import { LogEventsModule } from "./logEvents/logEvents.module";
 import { SerialAssignModule } from "./serialAssign/serialAssign.module";
 import { FaiModule } from "./fai/fai.module";
@@ -123,7 +116,6 @@ import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
 import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
 import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
 import { TransferModule } from "./transfer/transfer.module";
-import { GtProcessModule } from "./gtProcess/gtProcess.module";
 import { TestInspectModule } from "./serializedTestInspection/TestInspect/testInspect.module";
 import { SerialNumAssignmentsModule } from "./serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.module";
 import { DownloadModuleTypeSettingsModule } from "./downloadModuleTypeSettings/downloadModuleTypeSettings.module";
@@ -141,16 +133,12 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     ChLetterTypeModule,
     GtConsumablesModule,
     ReceivingInspectionModule,
-    RskAdministrationModule,
     ChangeManagementModule,
     AdvProductQualityModule,
     CaVoidModule,
-    ApqVoidModule,
     FmeVoidModule,
-    RskVoidModule,
     FmeEscalationModule,
     ApqEscalationModule,
-    CaEscalationModule,
     ContractToLocationRelationModule,
     CmVoidModule,
     GtEscalationModule,
@@ -170,7 +158,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     TrainingManagementModule,
     FmeProcessReportTypeModule,
     FmeTypeModule,
-    RskProcessReportTypeModule,
     SnProcessReportTypeModule,
     ChProcessReportTypeModule,
     ComplaintHandlingModule,
@@ -223,7 +210,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     RiParametersModule,
     RiSpecificCriteriaModule,
     CommonCalibrationModule,
-    IpInspectModule,
     CharManagementModule,
     FaiModule,
     ItemMasterModule,
@@ -231,7 +217,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     CheckInTransactionModule,
     ConsumableTransactionModule,
     AssetTransactionModule,
-    RskTypeModule,
     GtTypeModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
@@ -256,7 +241,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     TransferModule,
     DocumentViewerModule,
     UnauthorizedDocumentViewerModule,
-    GtProcessModule,
     TestInspectModule,
     SerialNumAssignmentsModule,
     DownloadModuleTypeSettingsModule,

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild, input } from "@angular/core";
 import { DxChartComponent, DxPivotGridComponent } from 'devextreme-angular';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
@@ -34,7 +34,7 @@ export class TipPivotGridComponent implements OnInit, AfterViewInit {
   @Input() stateGenericName: string;
   @Input() pivotGridHelper: TipPivotGridHelper;
   @Input() results: PivotGridDataSource;
-  @Input() lang: any;
+  lang = input<any>();
 
   types = ["Bar", "Line", "Area"];
   currentType = this.types[0];
@@ -54,7 +54,7 @@ export class TipPivotGridComponent implements OnInit, AfterViewInit {
   }
 
   public getPivotInstance() {
-    return this.pivotGrid.instance;
+    return this.pivotGrid?.instance;
   }
 
   static defaultPivotGridConfig(): TipPivotGridConfig {

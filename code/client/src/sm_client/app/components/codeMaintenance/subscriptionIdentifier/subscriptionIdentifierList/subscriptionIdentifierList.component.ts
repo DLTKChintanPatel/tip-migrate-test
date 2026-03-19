@@ -100,7 +100,7 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig<GSubscriptionIdent>(this.subscriptionIdentifierGridContainer);
-        gridConfig.columns = this.subscriptionIdentifierListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.subscriptionIdentifierListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {

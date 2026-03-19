@@ -6,7 +6,7 @@
             #caTaskPlanGrid
             [gridContainer]="caTaskPlanGridContainer"
             [gridConfig]="caTaskPlanGridConfig"
-            [lang]="vari[0]"
+            [lang]="lang()"
             [results]="caTaskPlanGridData"
             [stateGenericName]="caTaskPlanGridGenericName"
             [gridHelper]="caTaskPlanGridHelper"
@@ -33,9 +33,9 @@
         <div class="tipitem margin-betn-divs">
             <div class="row">
                 <div class="slimAttachmentBar col-md-6 col-sm-12">
-                    <div attr.title="{{vari[0].CA_PA_DESCRIPTION}}">
+                    <div attr.title="{{lang().CA_PA_DESCRIPTION}}">
                         <span>
-                        <label class="wrap-lablel" style="width:95px">{{vari[0].CA_PA_DESCRIPTION}}</label>
+                        <label class="wrap-lablel" style="width:95px">{{lang().CA_PA_DESCRIPTION}}</label>
                         <label (click)="openZoomMemoFormTaskPlan($event, taskElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
                         <dx-html-editor id='caTaskPlanHTMLEditor1' #taskPlanComments
@@ -44,17 +44,19 @@
                             [height]="250"
                         ></dx-html-editor>
                         <tip-attachment-bar #taskInsAttachment
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="capaAttachSettings"
                             (saveAttachmentGrp)="saveCapaAttachments($event)"
                         ></tip-attachment-bar>
                     </div>
                 </div>
                 <div class="slimAttachmentBar col-md-6 col-sm-12" >
-                    <div attr.title="{{vari[0].FOLLOW_UP_COMMENTS}}">
+                    <div attr.title="{{lang().FOLLOW_UP_COMMENTS}}">
                         <span>
-                        <label class="wrap-lablel" style="width:95px">{{vari[0].FOLLOW_UP_COMMENTS}}</label>
-                            <span *ngIf="!followElement.isReadOnly && caRecord.caStatus === 'WFL' && caData.caTypes.reqFollowupCommentTask === 'P'" class="required">*</span>
+                        <label class="wrap-lablel" style="width:95px">{{lang().FOLLOW_UP_COMMENTS}}</label>
+                            @if (!followElement.isReadOnly && caRecord().caStatus === 'WFL' && caData().caTypes.reqFollowupCommentTask === 'P') {
+                            <span class="required">*</span>
+                            }
                         <label (click)="openZoomMemoFormTaskPlan($event, followElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
                         <dx-html-editor id='caTaskPlanHTMLEditor2' #followUpComments
@@ -63,7 +65,7 @@
                             [height]="250"
                         ></dx-html-editor>
                         <tip-attachment-bar #followUpAttachment
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="followUpAttachSettings"
                             (saveAttachmentGrp)="saveFollowUpAttachments($event)"
                         ></tip-attachment-bar>
@@ -73,22 +75,22 @@
         </div>
         <div class="fixed-footer-button">
            <div class="div-display-inline">
-                <button id='caTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly || (caRecord.caStatus != 'WCA' && caRecord.caStatus != 'WFL')" (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
+                <button id='caTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly() || (caRecord().caStatus != 'WCA' && caRecord().caStatus != 'WFL')" (click)="saveButtonClick()">{{lang().SAVE}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='caTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly || (caRecord.caStatus != 'WCA' && caRecord.caStatus != 'WFL')" (click)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
+                <button id='caTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly() || (caRecord().caStatus != 'WCA' && caRecord().caStatus != 'WFL')" (click)="cancelAndNavBack()">{{lang().CANCEL}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='caTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button" (click)="closeAndNavBack()">{{vari[0].CLOSE}}</button>
+                <button id='caTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button" (click)="closeAndNavBack()">{{lang().CLOSE}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='caTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="caPwadmin.allowTaskPlanSequence === 'F' || !gridCanEdit || screenReadOnly" (click)="openCorrectiveActionCodeGrid()">{{vari[0].INSERT_TASK}}</button>
+                <button id='caTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="caPwadmin.allowTaskPlanSequence === 'F' || !gridCanEdit() || screenReadOnly()" (click)="openCorrectiveActionCodeGrid()">{{lang().INSERT_TASK}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='caTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="caPwadmin.allowTaskPlanSequence === 'F' || !gridCanEdit || screenReadOnly" (click)="openTaskPlanTemplatesGrid()">{{vari[0].TASK_PLAN_TEMPLATES}}</button>
+                <button id='caTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="caPwadmin.allowTaskPlanSequence === 'F' || !gridCanEdit() || screenReadOnly()" (click)="openTaskPlanTemplatesGrid()">{{lang().TASK_PLAN_TEMPLATES}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='caTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisabled()" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
+                <button id='caTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisabled()" (click)="deleteTasks()">{{lang().DELETE_TASKS}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='caTaskPlanButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()" [disabled]="completeDisabled()">Complete/Reopen</button>
@@ -113,7 +115,7 @@
                                     #caCodesGrid
                                     [gridContainer]="caCodesGridContainer"
                                     [gridConfig]="caCodesGridConfig"
-                                    [lang]="vari[0]"
+                                    [lang]="lang()"
                                     [results]="caCodesGridData"
                                 ></tip-grid>
                             </div>
@@ -144,7 +146,7 @@
                                     #taskPlanTemplateUpperGrid
                                     [gridContainer]="taskPlanTemplateUpperGridContainer"
                                     [gridConfig]="taskPlanTemplateUpperGridConfig"
-                                    [lang]="vari[0]"
+                                    [lang]="lang()"
                                     [results]="taskPlanTemplates"
                                 ></tip-grid>
                             </div>
@@ -153,7 +155,7 @@
                                     #taskPlanTemplateLowerGrid
                                     [gridContainer]="taskPlanTemplateLowerGridContainer"
                                     [gridConfig]="taskPlanTemplateLowerGridConfig"
-                                    [lang]="vari[0]"
+                                    [lang]="lang()"
                                     [results]="taskPlanTemplateLower"
                                 ></tip-grid>
                             </div>
@@ -172,9 +174,12 @@
 <ng-template #assignToViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.assignTo}}
-        <i *ngIf="options.data.assignTo" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.rowIndex)"></i>
-        <i *ngIf="!isTaskCompleted(options.data) && screenReadOnly && gridCanEdit" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        @if (options.data.assignTo) {
+        <i class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.rowIndex)"></i>
+        }
+        @if (!isTaskCompleted(options.data) && screenReadOnly() && gridCanEdit()) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -182,16 +187,21 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="onKeyPressValueChanged(options, $event)">
         </dx-text-box>
-        <i *ngIf="!isTaskCompleted(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        @if (!isTaskCompleted(options.data)) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #completeByViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.verifiedBy}}
-        <i *ngIf="options.data.verifiedBy" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownCompletedBy(options.rowIndex)"></i>
-        <i *ngIf="!isTaskCompleted(options.data) && canEditCompleteBy(options.data)" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindFormModal(options.rowIndex)"></i>
+        @if (options.data.verifiedBy) {
+        <i class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownCompletedBy(options.rowIndex)"></i>
+        }
+        @if (!isTaskCompleted(options.data) && canEditCompleteBy(options.data)) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindFormModal(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -199,12 +209,22 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="onKeyPressValueChanged(options, $event)">
         </dx-text-box>
-        <i *ngIf="!isTaskCompleted(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindFormModal(options.rowIndex)"></i>
+        @if (!isTaskCompleted(options.data)) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindFormModal(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [approvalOnly]="false" [parentScope]="thisContext" ></tip-reassignee-find-form>
-<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
-<tip-task-plan-common *ngIf="taskPlanCommonComponent.componentLoaded" (onReasonDateExtendedModalClosed)="reasonDateExtendedModalClosed($event)"></tip-task-plan-common>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
+@if (reassignFindForm.componentLoaded) {
+<tip-reassignee-find-form [lang]="lang()" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [approvalOnly]="false" [parentScope]="thisContext" ></tip-reassignee-find-form>
+}
+@if (loginIdFindForm.componentLoaded) {
+<tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+}
+@if (infoDrillDown.componentLoaded) {
+<tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
+@if (taskPlanCommonComponent.componentLoaded) {
+<tip-task-plan-common [lang]="lang()" (onReasonDateExtendedModalClosed)="reasonDateExtendedModalClosed($event)"></tip-task-plan-common>
+}

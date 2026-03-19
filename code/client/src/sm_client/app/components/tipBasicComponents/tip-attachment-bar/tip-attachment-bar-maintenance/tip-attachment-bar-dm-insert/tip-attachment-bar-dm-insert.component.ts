@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
+import { Component, input, output, viewChild, signal, ChangeDetectionStrategy, OnDestroy, TemplateRef, effect } from '@angular/core';
 import { DmDocumentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component';
 import { DMDocumentDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentDTO.model';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
@@ -9,7 +9,6 @@ import { ExtendedTipAttachment } from '../../tip-attachment-bar-core.component';
 import { ApplyDMTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/applyDMTemplateRequestDTO.model';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { first } from 'rxjs/operators'
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -17,28 +16,36 @@ import { FormsModule } from '@angular/forms';
     selector: 'tip-attachment-bar-dm-insert',
     templateUrl: './tip-attachment-bar-dm-insert.component.html',
     styleUrls: ['./tip-attachment-bar-dm-insert.component.scss'],
-  standalone: true,
-  imports: [CommonModule, FormsModule, DmDocumentFindFormComponent]
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: true,
+    imports: [CommonModule, FormsModule, DmDocumentFindFormComponent]
 })
-export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
-    @Input() vari: any;
-    @Input() settings: TipAttachmentSettings;
-    @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>()
-    dmDocumentFindForm = new LazyLoadedChildHelper<DmDocumentFindFormComponent>();
-    @ViewChild(DmDocumentFindFormComponent) set dmDocumentFindFormInit(element: DmDocumentFindFormComponent) {
-        this.dmDocumentFindForm.componentSetter(element)
-    }
-    @ViewChild('pageInputModal') pageInputModal: TemplateRef<any>;
+export class TipAttachmentBarDmInsertComponent implements OnDestroy {
+    // ✨ Signal inputs (backward compatible)
+    lang = input<any>();
+    settings = input<TipAttachmentSettings>();
 
-    pageNumber: number | null;
-    currentSelectedDm: DMDocumentDTO | null;
-    linkingDmTemplate: boolean;
+    // ✨ Signal outputs (backward compatible)
+    saveAttachment = output<ExtendedTipAttachment>();
+
+    // ✨ Signal ViewChildren
+    dmDocumentFindFormElement = viewChild<DmDocumentFindFormComponent>(DmDocumentFindFormComponent);
+    pageInputModal = viewChild<TemplateRef<any>>('pageInputModal');
+
+    // ✨ Internal state as signals
+    pageNumber = signal<number | null>(null);
+    currentSelectedDm = signal<DMDocumentDTO | null>(null);
+    linkingDmTemplate = signal<boolean>(false);
+
+    // Removed: dmDocumentFindForm (LazyLoadedChildHelper) - now using viewChild signal dmDocumentFindFormElement
     userData: any;
     modalRef: BsModalRef;
     restoreTabIndex: Function;
 
     constructor(angularDataService: AngularDataService, private attachmentService: TipAttachmentBarService, private bsModalService: BsModalService) {
         this.userData = angularDataService.getUser().getUserData()
+
+
     }
     ngOnDestroy(): void {
         if (this.restoreTabIndex) {
@@ -46,34 +53,35 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
         }
     }
 
-    ngOnInit(): void {
-    }
-
     open(linkingDmTemplate: boolean) {
-        this.linkingDmTemplate = linkingDmTemplate;
-        this.dmDocumentFindForm.loadComponent()
-            .then(element => {
-                this.pageNumber = 1;
-                this.currentSelectedDm = null;
-                element.showFindForm(this.linkingDmTemplate, false, this.linkingDmTemplate);
-            });
+        this.linkingDmTemplate.set(linkingDmTemplate);
+        const element = this.dmDocumentFindFormElement();
+        if (element) {
+            this.pageNumber.set(1);
+            this.currentSelectedDm.set(null);
+            element.showFindForm(this.linkingDmTemplate(), false, this.linkingDmTemplate());
+        }
     }
 
     actuallySelectDmDocument() {
+        const currentSettings = this.settings();
+        const currentSelectedDm = this.currentSelectedDm();
+        const currentPageNumber = this.pageNumber();
+        const currentLinkingDmTemplate = this.linkingDmTemplate();
         let params: ApplyDMTemplateRequestDTO = {
-            "businessUnit": this.settings.businessUnit,
-            "dmsnBusinessUnit": this.currentSelectedDm.businessUnit,
+            "businessUnit": currentSettings.businessUnit,
+            "dmsnBusinessUnit": currentSelectedDm.businessUnit,
             "loginId": this.userData.loginId,
-            "moduleType": this.settings.moduleType,
-            "dmsn": this.currentSelectedDm.dmsn,
-            "docRev": (this.settings.excludeDocRev ? null : this.currentSelectedDm.docRev),
-            "filename": this.currentSelectedDm.filename,
-            "attachmentGrp": this.settings.attachmentGrp,
-            "reuseAttachGrp": this.settings.reuseAttachGrp ? this.settings.reuseAttachGrp : false,
-            "page": this.pageNumber,
-            "storeFile": this.linkingDmTemplate && !this.settings.useDmTemplate ? "T" : "F"
+            "moduleType": currentSettings.moduleType,
+            "dmsn": currentSelectedDm.dmsn,
+            "docRev": (currentSettings.excludeDocRev ? null : currentSelectedDm.docRev),
+            "filename": currentSelectedDm.filename,
+            "attachmentGrp": currentSettings.attachmentGrp,
+            "reuseAttachGrp": currentSettings.reuseAttachGrp ? currentSettings.reuseAttachGrp : false,
+            "page": currentPageNumber,
+            "storeFile": currentLinkingDmTemplate && !currentSettings.useDmTemplate ? "T" : "F"
         };
-        this.attachmentService.doProprietaryCheck(this.settings, this.vari)
+        this.attachmentService.doProprietaryCheck(currentSettings, this.lang())
             .then(proprietary => {
                 params.proprietary = proprietary;
                 this.applyDm(params);
@@ -84,11 +92,12 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
         // TODO: Fix hlog usage - $log.info('selectDmDocumentFind', rows);
         const row = rows[0];
         if (row) {
-            this.currentSelectedDm = row;
+            this.currentSelectedDm.set(row);
             row.filename = row.releasedFileName ? row.releasedFileName : row.filename;
             let filenameSplit = row.filename.split(".");
             let fileExtension = filenameSplit[filenameSplit.length - 1].toLowerCase();
-            if (fileExtension == 'pdf' && this.settings.requirePagesForPdfFiles) {
+            const currentSettings = this.settings();
+            if (fileExtension == 'pdf' && currentSettings.requirePagesForPdfFiles) {
                 this.getPage();
             } else {
                 this.actuallySelectDmDocument();
@@ -104,7 +113,8 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
 
     getPage() {
         this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
-        this.modalRef = this.bsModalService.show(this.pageInputModal, {
+        const pageInputModalTemplate = this.pageInputModal();
+        this.modalRef = this.bsModalService.show(pageInputModalTemplate, {
             class: "modal-sm",
             keyboard: true,
             ignoreBackdropClick: true,
@@ -132,8 +142,8 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
                 }
                 extendedAttachment.attachmentGrp = data.attachmentGrp;
                 extendedAttachment.storeDoc = "T";
-                extendedAttachment.isDmTemplate = this.linkingDmTemplate;
-                this.attachmentService.fillExtendedAttachmentWithDmInfo(extendedAttachment, this.currentSelectedDm);
+                extendedAttachment.isDmTemplate = this.linkingDmTemplate();
+                this.attachmentService.fillExtendedAttachmentWithDmInfo(extendedAttachment, this.currentSelectedDm());
                 extendedAttachment.docViewed = "F";
                 extendedAttachment.atSn = data.atSn;
                 extendedAttachment.atRev = data.atRev;

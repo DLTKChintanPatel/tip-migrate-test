@@ -25,7 +25,6 @@ export class SurveyApprovalList extends BaseComponentController implements OnIni
     surveyApprovalListService: SurveyApprovalListService;
     domain: SurveyApprovalDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GAppClass> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -41,8 +40,6 @@ export class SurveyApprovalList extends BaseComponentController implements OnIni
 
         this.domain = surveyApprovalDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -52,7 +49,7 @@ export class SurveyApprovalList extends BaseComponentController implements OnIni
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GAppClass, SurveyApprovalDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.surveyApprovalListService.getListGridColumns(this.vari[0]), 
+            this.surveyApprovalListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

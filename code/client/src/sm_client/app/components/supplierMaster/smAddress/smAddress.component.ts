@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ChangeDetectionStrategy, signal, viewChild, viewChildren, effect } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -37,6 +37,7 @@ import { SrCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
 @Component({
     templateUrl: './smAddress.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'sm-address',
     imports: [
         CommonModule,
@@ -66,23 +67,42 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     loginIdFindFromData: string;
     smRecord: any;
     smAddressData: SupplierListResultDTOExt;
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+    adminUiDrawer = viewChild.required<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    loginIdFindFormViewChild = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    infoDrillDownViewChild = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
+    dataSegmentFindFormViewChild = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
     disableDelete: boolean;
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(e);
-    }
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element);
-    }
-    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
+    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
+
+    // Refresh signal for triggering UI updates after async operations with OnPush
+    // Public so template can read it, causing change detection to run
+    refreshDataSource = signal<number>(0);
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smAddressService: SmAddressService, router: Router) {
         super('smAddress', domain, tipSharedService, notificationService, supplierMasterService, router);
+
+        effect(() => {
+            const element = this.loginIdFindFormViewChild();
+            if (element) {
+                this.loginIdFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.infoDrillDownViewChild();
+            if (element) {
+                this.infoDrillDown.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.dataSegmentFindFormViewChild();
+            if (element) {
+                this.dataSegmentFindForm.componentSetter(element);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -103,7 +123,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         if (!this.domain.accessMap.tsAddress7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.warningMessage = this.lang().NOT_AUTHORIZED;
             this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsAddress7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
@@ -122,7 +142,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 this.getSiteDetailsList();
             }
 
-            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
+            if (this.domain.currentSupplier?.businessUnit != this.userData.businessUnit || this.domain.currentSupplier?.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
             } else {
@@ -154,7 +174,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 this.loadUILayout();
                 this.assignViewDataSources(this.criticalView, this.adminDrawerView);
             }
-            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
+            if (this.domain.currentSupplier?.businessUnit != this.userData.businessUnit || this.domain.currentSupplier?.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
             } else {
@@ -208,7 +228,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
     ngAfterViewInit(): void {
         if (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("SMGeneralParentId", false);
+            this.adminUiDrawer().handleAdminUIPaneOpenClose("SMGeneralParentId", false);
         }
         this.initUISortingOptions();
         this.loadUILayout().then(()=> {
@@ -226,7 +246,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -253,11 +273,9 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             || this.isFromSupplierCategoryUIConfig == false
             || (this.supplierCategoryDomain && this.supplierCategoryDomain.isSrSetupReadOnly)) {
             this.sortableOptionsSMDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsCriticalView = {
-                "disabled": true,
-            };
+                "disabled": true};
         }
     }
 
@@ -813,10 +831,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         } else if (this.smRecord && this.smRecord.gvendorSitesPk) {
             let params: SiteDetailsCreateOrUpdateRequestDTO = lodash.cloneDeep(this.smRecord);
             params.rstatus = 'I'; // We don't actually delete, just mark inactive
-            params.srCategory = this.domain.currentSupplier.srCategory;
+            params.srCategory = this.domain.currentSupplier?.srCategory || this.domain.srSetup?.srCategory;
             params.isReportsUpdating = "F";
             params.isSmUpdating = "T";
-            params.vnumber = this.domain.currentSupplier.supplier;
+            params.vnumber = this.domain.currentSupplier?.supplier || this.domain.currentSupplierNumber;
             this.smAddressService.saveSmAddress(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -848,8 +866,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         if (this.validateSiteCode() && this.validateRequiredField() && this.validateContactsOnSave()) {
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams: SiteDetailsCreateOrUpdateRequestDTO = lodash.cloneDeep(this.smRecord);
-            smRecordParams.srCategory = this.domain.currentSupplier.srCategory;
-            smRecordParams.vnumber = this.domain.currentSupplier.supplier;
+            smRecordParams.srCategory = this.domain.currentSupplier?.srCategory || this.domain.srSetup?.srCategory;
+            smRecordParams.vnumber = this.domain.currentSupplier?.supplier || this.domain.currentSupplierNumber;
             
             // TWJ-9570 : need to set this flag "isReportsUpdating" true if there is a site code exist. 
             // In case of supplier in BU not managed by site code will have default site code 'N/A' exists in database.
@@ -886,6 +904,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                             this.addressList[this.addressIdx] = newrec;
                         }
                         this.setValuesAfterSavingData(newrec);
+                        // Trigger UI update for OnPush change detection
+                        this.refreshDataSource.update(v => v + 1);
                     });
                 }
             });
@@ -916,6 +936,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                             this.addressIdx = this.addressList.length - 1;
                         }
                         this.setValuesAfterSavingData(newrec);
+                        // Trigger UI update for OnPush change detection
+                        this.refreshDataSource.update(v => v + 1);
                     });
                 });
             }
@@ -1070,7 +1092,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                     customDataParam.supplier = customDataParam.vnumber;
                     this.loadCustomElementsData(customDataParam, false);
                 }
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
             });
         });
     }
@@ -1172,12 +1194,12 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.smRecord.codeUsedForUid = 'F';
         this.smRecord.gvendorSitesPk = 0;
         this.smRecord.supplier = this.domain.currentSupplierNumber;
-        this.smRecord.supplierName = this.domain.currentSupplier.supplierName;
+        this.smRecord.supplierName = this.domain.currentSupplier?.supplierName || '';
 
         // SrSetup for default contact info
         let params: SrCategoryRequestDTO = {
             "businessUnit":     this.domain.supplierBusinessUnit,
-            "supplierCategory": this.domain.currentSupplier.srCategory
+            "supplierCategory": this.domain.currentSupplier?.srCategory || this.domain.srSetup?.srCategory
         };
         this.supplierMasterService.getSrSetup(params).subscribe(data => {
             this.smRecord.defaultInternalContact1 = data.supplierCategory.defaultInternalContact1;
@@ -1303,6 +1325,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             this.smRecord.isSmCreating = "F";
             this.loadUILayout();
             this.assignViewDataSources(this.criticalView, this.adminDrawerView);
+            // Trigger UI update for OnPush (same pattern as save at line 913)
+            this.refreshDataSource.update(v => v + 1);
         });
     }
 
@@ -1328,6 +1352,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                     }
                     this.gotoAddress();
                 }
+                // Trigger UI update for OnPush (same pattern as save at line 913)
+                this.refreshDataSource.update(v => v + 1);
             }
         });
     }
@@ -1346,7 +1372,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         } else if (value == value.toLowerCase()) {
             return null;
         } else {
-            return this.vari[0].INVALID_MIXED;
+            return this.lang().INVALID_MIXED;
         }
     }
 

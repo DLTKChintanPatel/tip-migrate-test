@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal, viewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -36,6 +36,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
     selector: 'sm-process-capability',
     templateUrl: './smProcessCapability.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -48,15 +49,15 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class SmProcessCapabilityComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smProcessCapabilityGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     smProcessCapabilityGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smProcessCapabilityGridConfig: TipGridConfig<ProcessCapabilityDTO>;
+    smProcessCapabilityGridConfig = signal<TipGridConfig<ProcessCapabilityDTO>>(null);
     smProcessCapabilityGridHelper: GridHelper;
-    smProcessCapabilityGridData: ProcessCapabilityDTO[];
+    smProcessCapabilityGridData = signal<ProcessCapabilityDTO[]>([]);
     smProcessCapabilityGridDataCopy: ProcessCapabilityDTO[];
     processCodesSelectGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     processCodesSelectGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    processCodesSelectGridConfig: TipGridConfig<GProcessCodes>;
+    processCodesSelectGridConfig = signal<TipGridConfig<GProcessCodes>>(null);
     processCodesSelectGridHelper: GridHelper;
-    processCodesSelectGridData: GProcessCodes[];
+    processCodesSelectGridData = signal<GProcessCodes[]>([]);
     commentAttachSettings: TipAttachmentSettings;
     capabilityCodes: SrPCodeStatus[];
     targetRow: ProcessCapabilityDTO;
@@ -66,12 +67,12 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     stateName: string;
     gridCanEdit: boolean;
     userCanEdit: boolean;
-    isSmProcessViewOnly: boolean;
+    isSmProcessViewOnly = signal<boolean>(false);
 
-    @ViewChild("commentAttachment") commentAttachment: TipAttachmentBarComponent;
-    @ViewChild("commentsEditor") commentsEditor: DxHtmlEditorComponent;
-    @ViewChild('smProcessCapabilityGrid') smProcessCapabilityGrid: GridComponent;
-    @ViewChild('processCodesSelectGrid') processCodesSelectGrid: GridComponent;
+    commentAttachment = viewChild.required<TipAttachmentBarComponent>("commentAttachment");
+    commentsEditor = viewChild.required<DxHtmlEditorComponent>("commentsEditor");
+    smProcessCapabilityGrid = viewChild.required<GridComponent>('smProcessCapabilityGrid');
+    processCodesSelectGrid = viewChild.required<GridComponent>('processCodesSelectGrid');
     
     constructor(public smProcessCapabilityService: SmProcessCapabilityService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, router: Router) {
         super("smProcessCapability", domain, tipSharedService, notificationService, supplierMasterService, router);
@@ -84,7 +85,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         this.smProcessCapabilityGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_PROCESS_CAPABILITY_GENERIC_NAME;
         this.processCodesSelectGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_CODES_SELECT_GRID_CONTAINER;
         this.processCodesSelectGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_CODES_SELECT_GENERIC_NAME;
-        this.smProcessCapabilityGridData = [];
+        this.smProcessCapabilityGridData.set([]);
         this.smProcessCapabilityGridDataCopy = [];
         this.capabilityCodes = [];
         this.targetRow = null;
@@ -98,8 +99,8 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         } else {
             this.userCanEdit = false;
         }
-        this.isSmProcessViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
-        this.gridCanEdit = !this.isSmProcessViewOnly;
+        this.isSmProcessViewOnly.set(this.domain.getSupplierReadOnly() || !this.userCanEdit);
+        this.gridCanEdit = !this.isSmProcessViewOnly();
         this.activate();
         this.initAttachmentBars();
         this.loadProcessCapabilities();
@@ -111,8 +112,8 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                 this.setScreenViewOnly();
             } else {
                 this.domain.setSupplierReadOnly(false);
-                this.isSmProcessViewOnly = !this.userCanEdit;
-                if (this.isSmProcessViewOnly) {
+                this.isSmProcessViewOnly.set(!this.userCanEdit);
+                if (this.isSmProcessViewOnly()) {
                     this.setScreenViewOnly();
                 } else {
                     this.gridCanEdit = true;
@@ -132,8 +133,8 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                 this.setScreenViewOnly();
             } else {
                 this.domain.setSupplierReadOnly(false);
-                this.isSmProcessViewOnly = !this.userCanEdit;
-                if (this.isSmProcessViewOnly) {
+                this.isSmProcessViewOnly.set(!this.userCanEdit);
+                if (this.isSmProcessViewOnly()) {
                     this.setScreenViewOnly();
                 } else {
                     this.gridCanEdit = true;
@@ -159,12 +160,12 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     ngAfterViewInit(): void {
-        this.smProcessCapabilityGridHelper = new GridHelper(this.angularDataService, this.smProcessCapabilityGridContainer, this.smProcessCapabilityGenericName, this.smProcessCapabilityGrid.getGridInstance());
-        this.processCodesSelectGridHelper = new GridHelper(this.angularDataService, this.processCodesSelectGridContainer, this.processCodesSelectGenericName, this.processCodesSelectGrid.getGridInstance());
+        this.smProcessCapabilityGridHelper = new GridHelper(this.angularDataService, this.smProcessCapabilityGridContainer, this.smProcessCapabilityGenericName, this.smProcessCapabilityGrid().getGridInstance());
+        this.processCodesSelectGridHelper = new GridHelper(this.angularDataService, this.processCodesSelectGridContainer, this.processCodesSelectGenericName, this.processCodesSelectGrid().getGridInstance());
         this.loadData().then(() => {
-            this.smProcessCapabilityGridConfig = this.getListGridConfig();
+            this.smProcessCapabilityGridConfig.set(this.getListGridConfig());
         });
-        this.processCodesSelectGridConfig = this.getProcessCodesSelectGridConfig();
+        this.processCodesSelectGridConfig.set(this.getProcessCodesSelectGridConfig());
         this.setEditorConfig();
     }
 
@@ -182,14 +183,14 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     setScreenViewOnly(): void {
-        this.isSmProcessViewOnly = true;
+        this.isSmProcessViewOnly.set(true);
         this.gridCanEdit = false;
         this.commentAttachSettings.isViewOnly = true;
     }
 
     initAttachmentBars(): void {
         this.commentAttachSettings = {
-            "isViewOnly":          this.isSmProcessViewOnly,
+            "isViewOnly":          this.isSmProcessViewOnly(),
             "moduleType":          "SR",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -225,8 +226,8 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                     }
                 });
             } else {
-                this.smProcessCapabilityGridData = data.supplierProcessCapability;
-                this.smProcessCapabilityGridDataCopy = lodash.cloneDeep(this.smProcessCapabilityGridData);
+                this.smProcessCapabilityGridData.set(data.supplierProcessCapability);
+                this.smProcessCapabilityGridDataCopy = lodash.cloneDeep(this.smProcessCapabilityGridData());
             }
         });
     }
@@ -249,7 +250,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
 
     getListGridConfig(): TipGridConfig<ProcessCapabilityDTO> {
         let gridConfig: TipGridConfig<ProcessCapabilityDTO> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.smProcessCapabilityService.getListGridColumns(this.vari[0], this.capabilityCodes);
+        gridConfig.columns = this.smProcessCapabilityService.getListGridColumns(this.lang(), this.capabilityCodes);
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.isGridEditable.bind(this)
@@ -333,7 +334,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     getSelectedRow(): ProcessCapabilityDTO {
-        let rows: ProcessCapabilityDTO[] = this.smProcessCapabilityGrid.getGridInstance().getSelectedRowsData();
+        let rows: ProcessCapabilityDTO[] = this.smProcessCapabilityGrid().getGridInstance().getSelectedRowsData();
         return rows[0];
     }
 
@@ -376,7 +377,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.commentsEditor, editorConfig);
+        setHtmlConfigToComponent(this.commentsEditor(), editorConfig);
     }
 
     updateCommentsText(): void {
@@ -404,7 +405,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     getAllAttachmentBars(): TipAttachmentBarComponent[] {
-        return [ this.commentAttachment ];
+        return [ this.commentAttachment() ];
     }
 
     async saveProcessCapability(hideLoadPanel: boolean): Promise<ProcessCapabilityDTO[]> {
@@ -415,7 +416,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             "businessUnit":        this.userData.businessUnit,
             "supplierNumber":      this.domain.currentSupplier.supplier,
             "siteCode":            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            "processCapabilities": this.smProcessCapabilityGridData
+            "processCapabilities": this.smProcessCapabilityGridData()
         };
         const data = await firstValueFrom(this.smProcessCapabilityService.saveProcessCapability(request, hideLoadPanel));
         // TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -424,20 +425,20 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             if (data.messageType == 'INFO') {
                 if (data.success) {
                     this.updateDmWhereUsedList();
-                    this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
-                    this.smProcessCapabilityGridDataCopy = lodash.cloneDeep(this.smProcessCapabilityGridData);
+                    this.smProcessCapabilityGridData.set(data.supplierProcessCapabilities);
+                    this.smProcessCapabilityGridDataCopy = lodash.cloneDeep(this.smProcessCapabilityGridData());
                 }
                 this.domain.dataEdited = false;
             }
         } else {
             if (data.success) {
                 this.updateDmWhereUsedList();
-                this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
-                this.smProcessCapabilityGridDataCopy = lodash.cloneDeep(this.smProcessCapabilityGridData);
+                this.smProcessCapabilityGridData.set(data.supplierProcessCapabilities);
+                this.smProcessCapabilityGridDataCopy = lodash.cloneDeep(this.smProcessCapabilityGridData());
             }
             this.domain.dataEdited = false;
         }
-        return this.smProcessCapabilityGridData;
+        return this.smProcessCapabilityGridData()
     }
 
     fillMemoText(): void {
@@ -460,11 +461,11 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     deleteProcessCapability(): void {
-        let dataGrid: dxDataGrid =  this.smProcessCapabilityGrid.getGridInstance();
+        let dataGrid: dxDataGrid =  this.smProcessCapabilityGrid().getGridInstance();
         let rowData: ProcessCapabilityDTO[] = dataGrid.getSelectedRowKeys();
         if (rowData) {
             let index: number = dataGrid.getRowIndexByKey(rowData[0]);
-            this.smProcessCapabilityGridData.splice(index, 1);
+            this.smProcessCapabilityGridData.update(data => data.filter((_, i) => i !== index));
             this.saveProcessCapability(true);
         }
     }
@@ -472,12 +473,12 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     openProcessCodeSelectGrid(): void {
         if (this.userData?.consolidatedSecurityGroup?.itarAllowFindProcessForm === 'T') {
             // Allow user to select from list
-            this.processCodesSelectGridData = [];
+            this.processCodesSelectGridData.set([]);
             this.smProcessCapabilityService.getProcessCodes().subscribe(data => {
                 if (data.message) {
                     this.navigate(['/error'], { "data": data.message });
                 } else {
-                    this.processCodesSelectGridData = data.processCodesList;
+                    this.processCodesSelectGridData.set(data.processCodesList);
                 }
             });
             showModal('#ProcessCodesSelect');
@@ -489,7 +490,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
 
     getProcessCodesSelectGridConfig(): TipGridConfig<GProcessCodes> {
         let gridConfig: TipGridConfig<GProcessCodes> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.smProcessCapabilityService.getProcessCodesSelectGridColumns(this.vari[0]);
+        gridConfig.columns = this.smProcessCapabilityService.getProcessCodesSelectGridColumns(this.lang());
         gridConfig.paging = {
             "pageSize": 5
         };
@@ -517,12 +518,12 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         if (insertingSingle) {
             selectedRows = rowData;
         } else {
-            selectedRows = this.processCodesSelectGrid.getGridInstance().getSelectedRowsData();
+            selectedRows = this.processCodesSelectGrid().getGridInstance().getSelectedRowsData();
         }
         if (!selectedRows) {
             return;
         }
-        let existingProcessCodes: string[] = this.smProcessCapabilityGridData.map(process => process.processCode);
+        let existingProcessCodes: string[] = this.smProcessCapabilityGridData().map(process => process.processCode);
         let hasDuplicate: boolean = false;
         for (let row of selectedRows) {
             let processCapabilityObject: ProcessCapabilityDTO = {
@@ -551,7 +552,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             };
             let isDuplicate: boolean = existingProcessCodes.indexOf(processCapabilityObject.processCode) != -1;
             if (!isDuplicate) {
-                this.smProcessCapabilityGridData.push(processCapabilityObject);
+                this.smProcessCapabilityGridData.update(data => [...data, processCapabilityObject]);
             } else {
                 hasDuplicate = true;
             }
@@ -570,32 +571,36 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             "businessUnit":        this.userData.businessUnit,
             "supplierNumber":      this.domain.currentSupplier.supplier,
             "siteCode":            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            "processCapabilities": this.smProcessCapabilityGridData
+            "processCapabilities": this.smProcessCapabilityGridData()
         };
         this.smProcessCapabilityService.saveProcessCapability(request, hideLoadPanel).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.smProcessCapabilityGridData.pop();
+                    this.smProcessCapabilityGridData.update(data => data.slice(0, -1));
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                     if (data.messageType == 'INFO' && data.success) {
                         this.updateDmWhereUsedList();
-                        this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
-                        this.smProcessCapabilityGridDataCopy = lodash.cloneDeep(this.smProcessCapabilityGridData);
+                        this.smProcessCapabilityGridData.set(data.supplierProcessCapabilities);
+                        this.smProcessCapabilityGridDataCopy = lodash.cloneDeep(this.smProcessCapabilityGridData());
                     }
                 } else {
                     if (data.success) { 
                         this.updateDmWhereUsedList();
-                        this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
-                        this.smProcessCapabilityGridDataCopy = lodash.cloneDeep(this.smProcessCapabilityGridData);
+                        this.smProcessCapabilityGridData.set(data.supplierProcessCapabilities);
+                        this.smProcessCapabilityGridDataCopy = lodash.cloneDeep(this.smProcessCapabilityGridData());
                     }
                 }
             });
     }
 
     updateDmWhereUsedList(): void {
-        this.commentAttachment.settings.prevAttachGrp = this.commentAttachment.settings.attachmentGrp;
-        this.commentAttachment.settings.dmWhereUsedDTOList = [];
-        for (let savedRow of this.smProcessCapabilityGridData ) {
+        const commentSettings = this.commentAttachment().settings();
+        this.commentAttachSettings = {
+            ...commentSettings,
+            prevAttachGrp: commentSettings.attachmentGrp,
+            dmWhereUsedDTOList: []
+        };
+        for (let savedRow of this.smProcessCapabilityGridData()) {
             let prevRow = this.smProcessCapabilityGridDataCopy?.find(row => row.srPCodesPk == savedRow.srPCodesPk);
             let additionalDmWhereUsedData: AdditionalDmWhereUsedData = {
                 paramTypeCode: null,
@@ -605,16 +610,22 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                 seqSuppNum: this.domain.currentSupplier.supplier
             }
             if (!prevRow || savedRow.attachmentGrp != prevRow.attachmentGrp) {
-                this.commentAttachment.settings.dmWhereUsedDTOList.push({
+                this.commentAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachmentGrp : 0,
                     attachmentGrp: savedRow.attachmentGrp,
-                    moduleType:    this.commentAttachment.settings.moduleType,
-                    businessUnit:  this.commentAttachment.settings.businessUnit,
+                    moduleType:    this.commentAttachSettings.moduleType,
+                    businessUnit:  this.commentAttachSettings.businessUnit,
                     ...additionalDmWhereUsedData,
                 });
             }
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentAttachment]);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentAttachSettings],
+            this.commentAttachment().attachmentService,
+            this.commentAttachment().lang()
+        );
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

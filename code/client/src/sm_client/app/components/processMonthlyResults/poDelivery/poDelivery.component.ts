@@ -68,7 +68,7 @@ export class PoDelivery extends ProcessMonthlyResultsCommonController implements
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig<SupplierPODelivery>(this.gridListContainer);
-        gridConfig.columns = this.poDeliveryService.getPODeliveryGridColumns(this.vari[0]);
+        gridConfig.columns = this.poDeliveryService.getPODeliveryGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
@@ -78,7 +78,7 @@ export class PoDelivery extends ProcessMonthlyResultsCommonController implements
 
     listGridConfigEarlyLate(){
         let gridConfig = GridComponent.getGridDefaultConfig<SrBaseScale>(this.gridContainerEarlyLate);
-        gridConfig.columns = this.poDeliveryService.getEarlyLateGridColumns(this.vari[0]);
+        gridConfig.columns = this.poDeliveryService.getEarlyLateGridColumns(this.lang());
         gridConfig.wordWrapEnabled = true;
         delete gridConfig['export'];
         delete gridConfig['columnChooser'];

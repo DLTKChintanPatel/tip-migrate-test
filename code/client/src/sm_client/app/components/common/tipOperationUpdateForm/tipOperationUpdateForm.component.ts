@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO.model';
@@ -25,7 +25,7 @@ import {Enums} from '../enums-angular';
 })
 export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 
-  @Input() lang: any;
+  lang = input<any>();
   @ViewChild('operationUpdateFormWarningModal', { static: false }) operationUpdateFormWarningModal: ElementRef;
   @ViewChild('updateOperationCodeModal', { static: false }) updateOperationCodeModal: ElementRef;
   @ViewChild('operationCodeNoChangesWarningModal', { static: false }) operationCodeNoChangesWarningModal: ElementRef;
@@ -153,7 +153,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         {
             "alignment":          'center',
             "dataField":          'selected',
-            "caption":            this.lang.SELECTED,
+            "caption":            this.lang()?.SELECTED,
             "dataType":           'boolean',
             "calculateCellValue": function (data) {
                 let cellvalue = (data.selected == 'T' || data.selected == true) ? true : false;
@@ -168,7 +168,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         {
             "alignment":          'center',
             "dataField":          'updated',
-            "caption":            this.lang.UPDATED,
+            "caption":            this.lang()?.UPDATED,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.updated == 'T' || data.updated == true) ? true : false;
                 return cellvalue;
@@ -178,61 +178,61 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         {
             "alignment":    'center',
             "dataField":    'workOrder',
-            "caption":      this.lang.WORK_ORDER,
+            "caption":      this.lang()?.WORK_ORDER,
             "allowEditing": false
         },
         {
             "alignment":    'center',
             "dataField":    'partNumber',
-            "caption":      this.lang.PART_NUMBER,
+            "caption":      this.lang()?.PART_NUMBER,
             "allowEditing": false
         },
         {
             "alignment":    'center',
             "dataField":    'auditTrailRevision',  // TFS-2506375: Renamed from routeRev to match backend
-            "caption":      this.lang.AUDIT_TRAIL_REVISION,  // TFS-2506375: Updated caption from ROUTE_REVISION
+            "caption":      this.lang()?.AUDIT_TRAIL_REVISION,  // TFS-2506375: Updated caption from ROUTE_REVISION
             "allowEditing": false
         },
         {
             "alignment":    'center',
             "dataField":    'stepOrder',
-            "caption":      this.lang.STEP_ORDER,
+            "caption":      this.lang()?.STEP_ORDER,
             "allowEditing": false
         },
         {
             "alignment":    'center',
             "dataField":    'stepOrderDesc',
-            "caption":      this.lang.STEP_ORDER_DESC,
+            "caption":      this.lang()?.STEP_ORDER_DESC,
             "allowEditing": false
         },
         {
             "alignment":    'center',
             "dataField":    'stepOrderSub',
-            "caption":      this.lang.STEP_ORDER_SUB,
+            "caption":      this.lang()?.STEP_ORDER_SUB,
             "allowEditing": false
         },
         {
             "alignment":    'center',
             "dataField":    'businessUnit',
-            "caption":      this.lang.BUSINESS_UNIT,
+            "caption":      this.lang()?.BUSINESS_UNIT,
             "allowEditing": false
         },
         {
             "alignment":    'center',
             "dataField":    'operationCode',
-            "caption":      this.lang.OPERATION_CODE,
+            "caption":      this.lang()?.OPERATION_CODE,
             "allowEditing": false
         },
         {
             "alignment":    'center',
             "dataField":    'launchExternalType',
-            "caption":      this.lang.LAUNCH_EXTERNAL_TYPE,
+            "caption":      this.lang()?.LAUNCH_EXTERNAL_TYPE,
             "allowEditing": false
         },
         {
             "alignment":          'center',
             "dataField":          'opControlInspection',
-            "caption":            this.lang.OP_CONTROL_INSPECTION,
+            "caption":            this.lang()?.OP_CONTROL_INSPECTION,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                 return cellvalue;
@@ -242,7 +242,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         {
             "alignment":          'center',
             "dataField":          'opControlManufacturing',
-            "caption":            this.lang.OP_CONTROL_MANUFACTURING,
+            "caption":            this.lang()?.OP_CONTROL_MANUFACTURING,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                 return cellvalue;
@@ -252,7 +252,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         {
             "alignment":          'center',
             "dataField":          'opControlOsp',
-            "caption":            this.lang.OP_CONTROL_OSP,
+            "caption":            this.lang()?.OP_CONTROL_OSP,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                 return cellvalue;
@@ -262,7 +262,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         {
             "alignment":          'center',
             "dataField":          'reworkStep',
-            "caption":            this.lang.REWORK_STEP,
+            "caption":            this.lang()?.REWORK_STEP,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
                 return cellvalue;
@@ -272,7 +272,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         {
             "alignment":    'center',
             "dataField":    'opcodeRevision',
-            "caption":      this.lang.OPERATION_CODE_REVISION,
+            "caption":      this.lang()?.OPERATION_CODE_REVISION,
             "allowEditing": false,
             "visible":      false
         }
@@ -321,18 +321,22 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       {
           "alignment":          'center',
           "dataField":          'selected',
-          "caption":            this.lang.SELECTED,
+          "caption":            this.lang()?.SELECTED,
           "dataType":           'boolean',
           "calculateCellValue": function (data) {
               let cellvalue = (data.selected == 'T' || data.selected == true) ? true : false;
               return cellvalue;
           },
+            "setCellValue": function (rowData, value, currentRowData) {
+                var newValue = (value == true ? 'T' : 'F');
+                this.defaultSetCellValue(rowData, newValue, currentRowData);
+            },
           "allowEditing": true
       },
       {
           "alignment":          'center',
           "dataField":          'updated',
-          "caption":            this.lang.UPDATED,
+          "caption":            this.lang()?.UPDATED,
           "calculateCellValue": function (data) {
               let cellvalue = (data.updated == 'T' || data.updated == true) ? true : false;
               return cellvalue;
@@ -342,67 +346,67 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       {
           "alignment":    'center',
           "dataField":    'routeCode',
-          "caption":      this.lang.ROUTE_CODE,
+          "caption":      this.lang()?.ROUTE_CODE,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'routeDesc',
-          "caption":      this.lang.ROUTE_DESC,
+          "caption":      this.lang()?.ROUTE_DESC,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'auditTrailRevision',  // TFS-2506375: Renamed from routeRev to match backend
-          "caption":      this.lang.AUDIT_TRAIL_REVISION,  // TFS-2506375: Updated caption from ROUTE_REVISION
+          "caption":      this.lang()?.AUDIT_TRAIL_REVISION,  // TFS-2506375: Updated caption from ROUTE_REVISION
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'routeNumber',
-          "caption":      this.lang.ROUTE_NUMBER,
+          "caption":      this.lang()?.ROUTE_NUMBER,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'stepOrder',
-          "caption":      this.lang.STEP_ORDER,
+          "caption":      this.lang()?.STEP_ORDER,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'stepOrderDesc',
-          "caption":      this.lang.STEP_ORDER_DESC,
+          "caption":      this.lang()?.STEP_ORDER_DESC,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'stepOrderSub',
-          "caption":      this.lang.STEP_ORDER_SUB,
+          "caption":      this.lang()?.STEP_ORDER_SUB,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'businessUnit',
-          "caption":      this.lang.BUSINESS_UNIT,
+          "caption":      this.lang()?.BUSINESS_UNIT,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'operationCode',
-          "caption":      this.lang.OPERATION_CODE,
+          "caption":      this.lang()?.OPERATION_CODE,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'launchExternalType',
-          "caption":      this.lang.LAUNCH_EXTERNAL_TYPE,
+          "caption":      this.lang()?.LAUNCH_EXTERNAL_TYPE,
           "allowEditing": false
       },
       {
           "alignment":          'center',
           "dataField":          'opControlInspection',
-          "caption":            this.lang.OP_CONTROL_INSPECTION,
+          "caption":            this.lang()?.OP_CONTROL_INSPECTION,
           "calculateCellValue": function (data) {
               let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
               return cellvalue;
@@ -412,7 +416,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       {
           "alignment":          'center',
           "dataField":          'opControlManufacturing',
-          "caption":            this.lang.OP_CONTROL_MANUFACTURING,
+          "caption":            this.lang()?.OP_CONTROL_MANUFACTURING,
           "calculateCellValue": function (data) {
               let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
               return cellvalue;
@@ -422,7 +426,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       {
           "alignment":          'center',
           "dataField":          'opControlOsp',
-          "caption":            this.lang.OP_CONTROL_OSP,
+          "caption":            this.lang()?.OP_CONTROL_OSP,
           "calculateCellValue": function (data) {
               let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
               return cellvalue;
@@ -432,7 +436,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       {
           "alignment":          'center',
           "dataField":          'reworkStep',
-          "caption":            this.lang.REWORK_STEP,
+          "caption":            this.lang()?.REWORK_STEP,
           "calculateCellValue": function (data) {
               let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
               return cellvalue;
@@ -442,13 +446,13 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       {
           "alignment":    'center',
           "dataField":    'planNumber',
-          "caption":      this.lang.PLAN_NUMBER,
+          "caption":      this.lang()?.PLAN_NUMBER,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'planRevision',
-          "caption":      this.lang.PLAN_REVISION,
+          "caption":      this.lang()?.PLAN_REVISION,
           "allowEditing": false
       }
     ];
@@ -463,9 +467,9 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 
   routeCodeTemplateUnselectAll () {
       this.routeCodeTemplateListGridData.forEach( function ( obj ) {
-          if ( obj.updated == "F" ) {
-              obj.selected = "F";
-          }
+          // Unselect all rows, regardless of update status
+          // Users should be able to unselect everything including already-updated rows
+          obj.selected = "F";
       } );
   }
 
@@ -476,7 +480,8 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
     };
     let arrayOfSelectedRowIndexes = [];
     for ( let i = 0; i < this.routeCodeTemplateListGridData.length;i++ ) {
-        if ( this.routeCodeTemplateListGridData[i].selected == "T") {
+        // Check for both string "T" and boolean true to handle different grid state formats
+        if ( this.routeCodeTemplateListGridData[i].selected == "T" || (this.routeCodeTemplateListGridData[i].selected as any) === true) {
             params.routeCodeTemplateList.push( this.routeCodeTemplateListGridData[i] );
             arrayOfSelectedRowIndexes.push( i );
         }
@@ -501,7 +506,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         } );
     } else {
         this.hideUpdateOperationCodeModal();
-        this.warningMessage = this.lang.NO_DATA_SELECTED_TO_UPDATE;
+        this.warningMessage = this.lang()?.NO_DATA_SELECTED_TO_UPDATE;
         this.showOperationUpdateFormWarningModal();
     }
   }
@@ -516,9 +521,9 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 
   openWOUnselectAll () {
     this.openWorkOrderListGridData.forEach( obj => {
-        if ( obj.updated == "F" ) {
-            obj.selected = "F";
-        }
+        // Unselect all rows, regardless of update status
+        // Users should be able to unselect everything including already-updated rows
+        obj.selected = "F";
     });
   }
 
@@ -529,7 +534,10 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       };
       let arrayOfSelectedRowIndexes = [];
       for ( let i = 0; i < this.openWorkOrderListGridData.length;i++ ) {
-          if ( ( this.openWorkOrderListGridData[i].selected == "T") && ( this.openWorkOrderListGridData[i].updated == "F") ) {
+          // Check for both string "T" and boolean true to handle different grid state formats
+          // Also check updated status with both string "F" and boolean false
+          if ( ( this.openWorkOrderListGridData[i].selected == "T" || (this.openWorkOrderListGridData[i].selected as any) === true) &&
+               ( this.openWorkOrderListGridData[i].updated == "F" || (this.openWorkOrderListGridData[i].updated as any) === false) ) {
               params.openWOWaitingOperationRoutingList.push( this.openWorkOrderListGridData[i] );
               arrayOfSelectedRowIndexes.push( i );
           }
@@ -554,14 +562,14 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
           } );
       } else {
           this.hideUpdateOperationCodeModal();
-          this.warningMessage = this.lang.NO_DATA_SELECTED_TO_UPDATE;
+          this.warningMessage = this.lang()?.NO_DATA_SELECTED_TO_UPDATE;
           this.showOperationUpdateFormWarningModal();
       }
   }
 
   clickOkUpdateOperationCodeModal () {
     if ( !this.routeCodeOrOpenWOUpdated ) {
-        this.warningMessage = this.lang.NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_LEAVE;
+        this.warningMessage = this.lang()?.NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_LEAVE;
         this.hideUpdateOperationCodeModal();
         this.showOperationUpdateFormWarningModal();
     } else {
@@ -575,7 +583,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
   }
 
   warningModalClickOk () {
-    if ( this.warningMessage == this.lang.NO_DATA_SELECTED_TO_UPDATE ) {
+    if ( this.warningMessage == this.lang()?.NO_DATA_SELECTED_TO_UPDATE ) {
         this.hideOperationCodeNoChangesWarningModal();
         this.showUpdateOperationCodeModal();
     }

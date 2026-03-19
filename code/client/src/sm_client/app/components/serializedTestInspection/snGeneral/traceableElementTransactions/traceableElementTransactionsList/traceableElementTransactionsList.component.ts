@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { Router } from '@angular/router';import { TraceableElementTransactionsListService } from './traceableElementTransactionsList.service';
 import {TraceableElementTransactionsDomain, TraceableElementTransactionsDomainEventTypes} from '../traceableElementTransactions.domain';
@@ -12,26 +12,26 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
 import { ShopFloorExecutionDomain } from 'src/sm_client/app/components/shopFloorExecution/shopFloorExecution.domain';
 import { SnTransactionsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snTransactionsRequestDTO.model';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'traceable-element-transactions-list',
 	templateUrl: './traceableElementTransactionsList.html',
     standalone: true,
     imports: [
-        CommonModule,
         FormsModule,
         GenericCodeMaintenanceListComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TraceableElementTransactionsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceableElementTransactionsListService: TraceableElementTransactionsListService;
     domain: TraceableElementTransactionsDomain;
     sfeDomain: ShopFloorExecutionDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TraceElemTransactionsQueryResponseObj> = {};
-    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+
+    // ViewChild as signal
+    codeMaintenanceListComponent = viewChild<GenericCodeMaintenanceListComponent>(GenericCodeMaintenanceListComponent);
 
     constructor(traceableElementTransactionsListService: TraceableElementTransactionsListService,
             traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain, router: Router) {
@@ -44,34 +44,32 @@ export class TraceableElementTransactionsList extends BaseComponentController im
 
         this.domain = traceableElementTransactionsDomain;
         this.angularDataService = tipSharedService.angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
         this.sfeDomain = sfeDomain;
 
         // Initialize objects to prevent undefined errors
-        if (!this.domain.currentSelectedRecord) {
-            this.domain.currentSelectedRecord = {};
+        if (!this.domain.currentSelectedRecord()) {
+            this.domain.currentSelectedRecord.set({});
         }
     }
-    
+
     ngOnInit(): void {
         super.onInit();
         var self = this;
-        
+
         this.subscribeToEventQueueService(this.sfeDomain, 'OPERATION_CHANGED', () => {
             self.activateList();
         } );
 
         self.activateList();
 
-        if(!this.domain.currentSelectedRecord) {
-            this.domain.currentSelectedRecord = {};
+        if(!this.domain.currentSelectedRecord()) {
+            this.domain.currentSelectedRecord.set({});
         }
     }
 
     activateList() {
         this.domain.currentRecordIndex = 0;
-        if (this.domain.isShopFloorTransaction) {
+        if (this.domain.isShopFloorTransaction()) {
             this.getTransactionsData( );
         } else {
             //TODO for Standalone.
@@ -110,15 +108,18 @@ export class TraceableElementTransactionsList extends BaseComponentController im
 
     clearDomainSelectedRow() {
         this.domain.currentRecordIndex = 0;
-        this.domain.currentSelectedRecord = {};
+        this.domain.currentSelectedRecord.set({});
     }
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TraceElemTransactionsQueryResponseObj, TraceableElementTransactionsDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.traceableElementTransactionsListService.getListGridColumns(this.vari[0]), 
-            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+        const codeMaintenanceList = this.codeMaintenanceListComponent();
+        if (codeMaintenanceList) {
+            this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TraceElemTransactionsQueryResponseObj, TraceableElementTransactionsDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
+                codeMaintenanceList.changeSelectedRow.bind(codeMaintenanceList),
+                this.traceableElementTransactionsListService.getListGridColumns(this.lang()),
+                codeMaintenanceList.navToTab.bind(codeMaintenanceList));
+        }
     }
 
     ngOnDestroy(): void {

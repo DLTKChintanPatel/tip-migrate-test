@@ -135,7 +135,7 @@ export class ApqTypeRelProcessReport extends ApqTypeCommonController implements 
 
     getGridConfig() {
         var self = this;
-        let gridColumns = this.relationService.getGridColumns(this.vari[0], this.processReportList);
+        let gridColumns = this.relationService.getGridColumns(this.lang(), this.processReportList);
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ApqTypeRptTypeRel,
             ApqTypeDomain, ApqTypeRelProcessReportService>(this, gridColumns, this.domain);
 
@@ -228,7 +228,7 @@ export class ApqTypeRelProcessReport extends ApqTypeCommonController implements 
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_TYPE_WITH_RELATIONS_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.lang().DELETE_TYPE_WITH_RELATIONS_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }

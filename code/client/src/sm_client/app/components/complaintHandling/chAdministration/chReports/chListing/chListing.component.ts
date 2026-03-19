@@ -265,21 +265,21 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
         };
         if (!this.chType || this.chType.length < 1) {
             result.success = false;
-            let warn = this.vari[0].PLEASE_SELECT_AT_LEAST_ONE_REP;
-            let rep = this.vari[0].CH_TYPE;
+            let warn = this.lang().PLEASE_SELECT_AT_LEAST_ONE_REP;
+            let rep = this.lang().CH_TYPE;
             warn = warn.replace("%1%", rep);
             result.messages.push(warn);
         }
         if (!this.domain.chNumber && !this.status.length) {
             result.success = false;
-            let warn = this.vari[0].PLEASE_ENTER_STATUS_OR_CHNUMBER;
+            let warn = this.lang().PLEASE_ENTER_STATUS_OR_CHNUMBER;
             result.messages.push(warn);
         }
         if (this.fromDate && this.toDate) {
             let dateDifference = this.validateDateRange(this.fromDate, this.toDate);
             if (dateDifference < 0) {
                 result.success = false;
-                let warn = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
+                let warn = this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
                 result.messages.push(warn);
             }
         }

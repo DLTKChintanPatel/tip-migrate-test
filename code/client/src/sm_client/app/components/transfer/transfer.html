@@ -11,25 +11,25 @@
     <div class="modal-dialog" role="document" style="margin-top: 165px;">
         <div class="modal-content" style="height:300px;width:400px;">
             <div class="modal-header text-center">
-                <h5 class="modal-title" attr.title="{{vari[0].CHANGE_PASSWORD_REQ}}">{{vari[0].CHANGE_PASSWORD_REQ}}</h5>
+                <h5 class="modal-title" attr.title="{{lang().CHANGE_PASSWORD_REQ}}">{{lang().CHANGE_PASSWORD_REQ}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-sm-5 label-pull-right">
-                                <label for="loginId" class="form-label">{{vari[0].USERNAME}}</label>
+                                <label for="loginId" class="form-label">{{lang().USERNAME}}</label>
                             </div>
                             <div class="col-sm-7">
                                 <input type="text" id="loginId" class="form-control" [(ngModel)]="loginId" readonly name="loginId" autocomplete="off"/>
-                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(loginId, vari[0].USERNAME, 'ASSIGNTO')">
+                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(loginId, lang().USERNAME, 'ASSIGNTO')">
                                     <i class="glyphicon glyphicon-info-sign"></i>
                                 </span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-5 label-pull-right">
-                                <label for="passWord" class="form-label">{{vari[0].OLD_PASSWORD}}</label>
+                                <label for="passWord" class="form-label">{{lang().OLD_PASSWORD}}</label>
                             </div>
                             <div class="col-sm-7">
                                 <input type="password" id="passWord" class="form-control" [(ngModel)]="password" />
@@ -37,7 +37,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-5 label-pull-right">
-                                <label for="newPassword" class="form-label">{{vari[0].NEW_PASSWORD}}</label>
+                                <label for="newPassword" class="form-label">{{lang().NEW_PASSWORD}}</label>
                             </div>
                             <div class="col-sm-7">
                                 <input type="password" id="newPassword" class="form-control" [(ngModel)]="newpassword" />
@@ -45,7 +45,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-5 label-pull-right">
-                                <label for="confirmPassword" class="form-label">{{vari[0].CONFIRM_PASSWORD}}</label>
+                                <label for="confirmPassword" class="form-label">{{lang().CONFIRM_PASSWORD}}</label>
                             </div>
                             <div class="col-sm-7">
                                 <input type="password" id="confirmPassword" class="form-control" [(ngModel)]="confirmpassword" />
@@ -53,8 +53,8 @@
                         </div>
                     </div>
                     <div class="col-sm-12 text-center" style="margin-top:10px">
-                        <button id='transferButton1' class="btn btn-primary changePWDModal" type="button" (click)="forceChangePSW()" attr.title="{{vari[0].SUBMIT}}">
-                            <div class="fixed-length" style="width: 60px;">{{vari[0].SUBMIT}} </div>
+                        <button id='transferButton1' class="btn btn-primary changePWDModal" type="button" (click)="forceChangePSW()" attr.title="{{lang().SUBMIT}}">
+                            <div class="fixed-length" style="width: 60px;">{{lang().SUBMIT}} </div>
                         </button>
                     </div>
                 </div>
@@ -68,12 +68,12 @@
     <div class="modal-dialog" style="margin-top: 165px;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="font-size:16px;">
-                {{vari[0].PW_CHANGE_SUCCESS}}
+                {{lang().PW_CHANGE_SUCCESS}}
                 <br/>
             </div>
             <div class="modal-footer">
-                <button id='transferButton2' type="button" class="btn btn-primary" (click)="donePassword()" attr.title="{{vari[0].OK}}" >
-                    <div class="fixed-length" style="width:30px;">{{vari[0].OK}}</div>
+                <button id='transferButton2' type="button" class="btn btn-primary" (click)="donePassword()" attr.title="{{lang().OK}}" >
+                    <div class="fixed-length" style="width:30px;">{{lang().OK}}</div>
                 </button>
             </div>
         </div>
@@ -85,17 +85,17 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vari[0].PW_CHANGE_FAILED}}<br/>
+                {{lang().PW_CHANGE_FAILED}}<br/>
                 {{error}}
             </div>
             <div class="modal-footer">
-                <button id='transferButton3' type="button" class="btn btn-primary" (click)="openForcePassword()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='transferButton3' type="button" class="btn btn-primary" (click)="openForcePassword()" attr.title="{{lang().OK }}"><div class="fixed-length" style="width: 30px;">{{lang().OK }}</div></button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
+<tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
 
 <div class="modal" id="markAsApproval" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -105,8 +105,8 @@
                 <label></label>
             </div>
             <div class="modal-footer">
-                <button id='transferButton4' type="button" class="btn btn-primary" data-dismiss="modal" (click)="markAsApprove()" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
-                <button id='transferButton5' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
+                <button id='transferButton4' type="button" class="btn btn-primary" data-dismiss="modal" (click)="markAsApprove()" attr.title="{{lang().YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
+                <button id='transferButton5' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
             </div>
         </div>
     </div>
@@ -119,7 +119,7 @@
                 {{successMessage}}
             </div>
             <div class="modal-footer">
-                <button id='transferButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
+                <button id='transferButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}" (click)="warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ lang().OK }}</div></button>
             </div>
         </div>
     </div>
@@ -133,7 +133,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='transferButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
+                <button id='transferButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}" (click)="warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ lang().OK }}</div></button>
             </div>
         </div>
     </div>
@@ -146,8 +146,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='transferButton8' type="button" class="btn btn-primary" data-dismiss="modal" (click)="reAuthAttemptYes()" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
-                <button id='transferButton9' type="button" class="btn btn-primary" data-dismiss="modal"  (click)="reAuthAttemptNo()" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
+                <button id='transferButton8' type="button" class="btn btn-primary" data-dismiss="modal" (click)="reAuthAttemptYes()" attr.title="{{lang().YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
+                <button id='transferButton9' type="button" class="btn btn-primary" data-dismiss="modal"  (click)="reAuthAttemptNo()" attr.title="{{lang().NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
             </div>
         </div>
     </div>
@@ -160,8 +160,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='transferButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
-                    <div class="fixed-length" (click)="reAuthAttemptNo()" style="width: 30px;">{{vari[0].OK }}</div>
+                <button id='transferButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}">
+                    <div class="fixed-length" (click)="reAuthAttemptNo()" style="width: 30px;">{{lang().OK }}</div>
                 </button>
             </div>
         </div>
@@ -175,8 +175,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='transferButton11' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
-                    <div class="fixed-length" (click)="reAuthAttemptNo()" style="width: 30px;">{{vari[0].OK }}</div>
+                <button id='transferButton11' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}">
+                    <div class="fixed-length" (click)="reAuthAttemptNo()" style="width: 30px;">{{lang().OK }}</div>
                 </button>
             </div>
         </div>
@@ -191,7 +191,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='transferButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
+                <button id='transferButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}" (click)="warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ lang().OK }}</div></button>
             </div>
         </div>
     </div>
@@ -204,7 +204,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='transferButton13' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='transferButton13' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>
@@ -218,7 +218,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='transferButton14' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
+                <button id='transferButton14' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"><div class="fixed-length" style="width: 30px;">{{ lang().OK }}</div></button>
             </div>
         </div>
     </div>
@@ -228,12 +228,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vari[0].PW_CHANGE_FAILED}}
+                {{lang().PW_CHANGE_FAILED}}
                 <br /> {{error}}
             </div>
             <div class="modal-footer">
-                <button id='transferButton15' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
-                    <div class="fixed-length" (click)="reAuthAttemptNo()" style="width: 30px;">{{vari[0].OK }}</div>
+                <button id='transferButton15' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}">
+                    <div class="fixed-length" (click)="reAuthAttemptNo()" style="width: 30px;">{{lang().OK }}</div>
                 </button>
             </div>
         </div>
@@ -249,7 +249,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='transferButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
+                <button id='transferButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
             </div>
         </div>
     </div>
@@ -260,18 +260,18 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 *ngIf="expirationWarningFromMaterialAllocationLoad" class="modal-title">{{vari[0].EXPIRED_MATERIAL_AUTHORIZATION_OVERRIDE}}</h5>
-                <h5 *ngIf="!expirationWarningFromMaterialAllocationLoad && !overConsumptionAuthorizationFromTransactionModal"class="modal-title">{{vari[0].SUPERVISOR_SKILL_LEVEL_OVERRIDE}}</h5>
-                <h5 *ngIf="overConsumptionAuthorizationFromTransactionModal" class="modal-title">{{vari[0].OVER_CONSUMPTION_AUTHORIZATION_REQUIRED}}</h5>
+                <h5 *ngIf="expirationWarningFromMaterialAllocationLoad" class="modal-title">{{lang().EXPIRED_MATERIAL_AUTHORIZATION_OVERRIDE}}</h5>
+                <h5 *ngIf="!expirationWarningFromMaterialAllocationLoad && !overConsumptionAuthorizationFromTransactionModal"class="modal-title">{{lang().SUPERVISOR_SKILL_LEVEL_OVERRIDE}}</h5>
+                <h5 *ngIf="overConsumptionAuthorizationFromTransactionModal" class="modal-title">{{lang().OVER_CONSUMPTION_AUTHORIZATION_REQUIRED}}</h5>
             </div>
             <div class="modal-body">
                 <div *ngIf="errorMessageShow" style="color: red"><span>{{ authenticateWarningMessage }}</span></div>
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
-                        <label class="wrap-lablel" style="width:80px;" attr.title="{{vari[0].OVERRIDE_COMMENTS}}">{{vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
+                        <label class="wrap-lablel" style="width:80px;" attr.title="{{lang().OVERRIDE_COMMENTS}}">{{lang().OVERRIDE_COMMENTS}}</label><span class="required">*</span>
                         <textarea  class="form-control" rows="6" [(ngModel)]="overrideComments" [ngClass]="{'required-field': drawRedBorder}"></textarea>
                         <tip-attachment-bar #skillLevelResultsAttachment
-                        [vari]="vari"
+                        [lang]="lang()"
                         [(settings)]="skillLevelResultsAttachSettings"
                         (saveAttachmentGrp)="saveResultAttachments($event)"
                        ></tip-attachment-bar>
@@ -279,8 +279,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='transferButton17' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="cancelClickedFromSkillLevelWarnModal()">{{vari[0].CANCEL}}</button>
-                <button id='transferButton18' type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess" (click)="performOverride()">{{vari[0].OK}}</button>
+                <button id='transferButton17' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="cancelClickedFromSkillLevelWarnModal()">{{lang().CANCEL}}</button>
+                <button id='transferButton18' type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess" (click)="performOverride()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -294,8 +294,8 @@
                 {{licenseWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='transferButton19' type="button" class="btn btn-primary" (click)="licenseWarnYesClicked()" attr.title="{{vari[0].YES }}" ><div class="fixed-length" style="width: 30px;">YES</div></button>
-                <button id='transferButton20' type="button" class="btn btn-primary" (click)="licenseWarnNoClicked()" attr.title="{{vari[0].NO }}" ><div class="fixed-length" style="width: 30px;">NO</div></button>
+                <button id='transferButton19' type="button" class="btn btn-primary" (click)="licenseWarnYesClicked()" attr.title="{{lang().YES }}" ><div class="fixed-length" style="width: 30px;">YES</div></button>
+                <button id='transferButton20' type="button" class="btn btn-primary" (click)="licenseWarnNoClicked()" attr.title="{{lang().NO }}" ><div class="fixed-length" style="width: 30px;">NO</div></button>
             </div>
         </div>
     </div>
@@ -305,7 +305,7 @@
 <div class="modal"  id="licenseVerificationMessage" tabindex="-1" data-backdrop="static" role="dialog" aria-labelledby="myModalLabel" data-keyboard="false" >
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
-                    <div class="modal-body" id="body" attr.title="{{vari?.[0]?.THIS_IS_A_VERIFICATION_MESSAGE}}">
+                    <div class="modal-body" id="body" attr.title="{{lang()?.THIS_IS_A_VERIFICATION_MESSAGE}}">
                         This is a verification message
                     </div>
                 </div>

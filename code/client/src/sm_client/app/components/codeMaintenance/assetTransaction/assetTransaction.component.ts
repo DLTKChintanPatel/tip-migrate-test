@@ -1,4 +1,4 @@
-// LINT_TAG 65490C023054B3B6A0B245AD7D16ECD2AF4480A4742DFFC168D48AC36C902830
+﻿// LINT_TAG 65490C023054B3B6A0B245AD7D16ECD2AF4480A4742DFFC168D48AC36C902830
 'use strict';
 import { Router, RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit } from '@angular/core';
@@ -40,12 +40,7 @@ export class AssetTransactionComponent extends AssetTransactionCommonController 
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.assetTransactionService = assetTransactionService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
-
-        if (!this.vari) {
-            this.initLanguage();
-        }
 
         if( this.userData.menuAccessMap.GTfrmViewToolGTTransactions233 && this.userData.menuAccessMap.GTfrmViewToolGTTransactions233.accessType == "E" ) {
             this.domain.viewOnly = false;
@@ -57,9 +52,7 @@ export class AssetTransactionComponent extends AssetTransactionCommonController 
 
         let self = this;
 
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.angularDataService.returnLanguage();
-        });
+        
 
         // $scope.$on('tip:logout', () => {
         //     $log.info("OperationCodeController tip:logout");
@@ -103,7 +96,7 @@ export class AssetTransactionComponent extends AssetTransactionCommonController 
                 $log.info('saveUpdateAssetTransaction: ', data);
                 if (data) {
                     if (data.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         data.gtTransRecord.outDate = frmtDateToDate(data.gtTransRecord.outDate);
@@ -143,7 +136,7 @@ export class AssetTransactionComponent extends AssetTransactionCommonController 
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         showModal('#cmWarningDelete');
     }
 
@@ -161,7 +154,7 @@ export class AssetTransactionComponent extends AssetTransactionCommonController 
                 $log.info('deleteAssetTransaction: ', data);
                 if (data) {
                     if (data.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         showModal('#warningMessAssetTransactionFormView');
                     } else {
                         let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
@@ -200,7 +193,7 @@ export class AssetTransactionComponent extends AssetTransactionCommonController 
             .then(data => {
                 $log.info('deleteAssetTransaction: ', data);
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     showModal('#warningMessAssetTransaction');
                 } else {
                     let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);

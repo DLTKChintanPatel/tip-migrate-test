@@ -25,7 +25,6 @@ export class TmRoomSetupList extends BaseComponentController implements OnInit, 
     tmRoomSetupListService: TmRoomSetupListService;
     domain: TmRoomSetupDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TmRoomSetup> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -41,8 +40,6 @@ export class TmRoomSetupList extends BaseComponentController implements OnInit, 
 
         this.domain = tmRoomSetupDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -53,7 +50,7 @@ export class TmRoomSetupList extends BaseComponentController implements OnInit, 
 
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TmRoomSetup, TmRoomSetupDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.tmRoomSetupListService.getListGridColumns(this.vari[0]), 
+            this.tmRoomSetupListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

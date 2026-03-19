@@ -135,7 +135,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
     commodityToCommonCriteriaSetGridConfig() {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
-        gridConfig.columns = this.commodityToCommonCriteriaService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.commodityToCommonCriteriaService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -261,16 +261,16 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     if (data.message == "RELATION_EXIST") {
-                        warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                        warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
                         row.critCode = "";
                     } else if (data.message == "INVALID_CRITERIA") {
-                        warningMessage = this.vari[0].INVALID_CRITERIA_CODE;
+                        warningMessage = this.lang().INVALID_CRITERIA_CODE;
                         row.critCode = "";
                     } else if (data.message == "INVALID_OPERATION") {
-                        warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
+                        warningMessage = this.lang().PLEASE_ENTER_VALID_OPERATION;
                         row.operationCode = "";
                     } else if (data.message == "WAREHOUSE_EXIST") {
-                        warningMessage = this.vari[0].PLEASE_ENTER_VALID_WAREHOUSE;
+                        warningMessage = this.lang().PLEASE_ENTER_VALID_WAREHOUSE;
                         row.warehouse = "";
                     } else {
                         warningMessage = data.message;
@@ -287,7 +287,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
     }
 
     openDeleteConfirmationModal() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                   this.deleteRelation(this.selectedRelation);
@@ -337,11 +337,11 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         this.commodityToCommonCriteriaService.saveMultipleIpCommToCommonCriteria( params ).subscribe( data2 =>{
             if ( data2.message ) {
                 if ( data2.message == "RELATION_EXIST" ) {
-                    warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                    warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
                 } else if ( data2.message == "INVALID_CRITERIA" ) {
-                    warningMessage = this.vari[0].INVALID_CRITERIA;
+                    warningMessage = this.lang().INVALID_CRITERIA;
                 } else if ( data2.message == "INVALID_OPERATION" ) {
-                    warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
+                    warningMessage = this.lang().PLEASE_ENTER_VALID_OPERATION;
                 } else {
                     warningMessage = data2.message;
                 }
@@ -443,7 +443,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
                     return false;
                 }

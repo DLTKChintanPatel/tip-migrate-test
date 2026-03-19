@@ -34,7 +34,6 @@ import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-u
 export class FmeVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     fmeVoidQueryService: FmeVoidQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: FmeVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -52,7 +51,6 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
         this.domain = fmeVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -170,7 +168,7 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     runQuery() {
         let params = Object.assign({}, this.query, { "statusList": undefined });
         if (this.query.fmeStatus.length <= 0) {
-            let warningMessage = this.vari[0].YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING;
+            let warningMessage = this.lang().YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }

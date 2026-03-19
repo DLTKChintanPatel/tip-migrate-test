@@ -199,7 +199,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
         if ( this.tipSharedService.stateInfoService.getCurrentState() == '/app/fai/faiinspect' ) {
             if ( this.domain.currentModified ) {
                 this.faiYN = "createRecord";
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+                this.tipSharedService.messageDialogBoxService.show(this.lang().WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                     if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.clickFaiWarningYes();
                     } else {
@@ -218,7 +218,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     deleteFaiButton () {
         // confirm delete
         this.faiYN = "deleteRecord";
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+        this.tipSharedService.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.clickFaiWarningYes();
             } else {
@@ -231,8 +231,8 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
         // TODO: Fix hlog usage - $log.info( "deleteRecord" );
         this.faiService.deleteFirstReceipt(this.domain.selectedRow).subscribe(data => {
             if ( data.message ) {
-                if ( this.vari[0][data.message] ) {
-                    this.faiWarningMessage = this.vari[0][data.message];
+                if ( this.lang()[data.message] ) {
+                    this.faiWarningMessage = this.lang()[data.message];
                 } else {
                     this.faiWarningMessage = data.message;
                 }
@@ -254,7 +254,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
                         }
                     }
                 } else {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().DELETE_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         });

@@ -47,7 +47,6 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: NcGeneralProgramDataDTO;
-    vari: any[];
     readOnly: boolean;
     programToNcrApprovalRelationGridData: ProgramLoginRelDTO[];
     selectedRelationIndex: number;
@@ -168,7 +167,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
     }
 
     deleteLoginIdRelation() : void {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
         .then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -251,7 +250,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
     getListGridConfigs() {
         var self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer); //Load default config from Grid Component
-        gridConfig.columns = self.programToNcrApprovalRelationResultService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.programToNcrApprovalRelationResultService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -462,7 +461,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

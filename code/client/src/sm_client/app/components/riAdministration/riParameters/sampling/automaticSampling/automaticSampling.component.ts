@@ -95,9 +95,9 @@ export class AutomaticSampling extends RiParametersCommonController implements O
             this.riInitAutoLevelOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         }
         this.z14InitSampLvlOptions = [
-            { "label": `Z14R - ${this.vari[0].Z14_REDUCED}`, "level": 'Z14R' },
-            { "label": `Z14N - ${this.vari[0].Z14_NORMAL}`, "level": 'Z14N' },
-            { "label": `Z14T - ${this.vari[0].Z14_TIGHTEN}`, "level": 'Z14T' }
+            { "label": `Z14R - ${this.lang().Z14_REDUCED}`, "level": 'Z14R' },
+            { "label": `Z14N - ${this.lang().Z14_NORMAL}`, "level": 'Z14N' },
+            { "label": `Z14T - ${this.lang().Z14_TIGHTEN}`, "level": 'Z14T' }
         ];
         // this.z14InitSampLvlOptions = lodash.cloneDeep(this.domain.inspectionLevelList
         //     .filter(level => level.planCode == 'Z14')

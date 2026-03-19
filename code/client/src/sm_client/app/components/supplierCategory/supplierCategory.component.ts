@@ -545,7 +545,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
 
     listGetGridConfig(): TipGridConfig<SrCategoryDTO> {
         let gridConfig: TipGridConfig<SrCategoryDTO> = GridComponent.getGridDefaultConfig(this.categoryListGridContainer);  // Load default config from Grid Component
-        gridConfig.columns = this.supplierCategoryService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.supplierCategoryService.getListGridColumns(this.lang());
         gridConfig.editing = {
             "mode":'row',
         };
@@ -598,7 +598,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
 
     getReceivingScaleFactorsGridConfig(): TipGridConfig<SrDelScale> {
         let receivingGridConfig: TipGridConfig<SrDelScale> = GridComponent.getGridDefaultConfig(this.recDeliveryGridContainer);
-        receivingGridConfig.columns = this.supplierCategoryService.getReceivingScaleFactorsGridColumns(this.vari[0], this.checkForDupInRecScale);
+        receivingGridConfig.columns = this.supplierCategoryService.getReceivingScaleFactorsGridColumns(this.lang(), this.checkForDupInRecScale);
         receivingGridConfig.editing = {
             "mode":          'row',
             "allowUpdating": this.isGridEditable.bind(this),
@@ -633,7 +633,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
 
     ncGetGridConfig(): TipGridConfig<SrNcScale> {
         let gridConfig: TipGridConfig<SrNcScale> = GridComponent.getGridDefaultConfig(this.ncScaleGridContainer);
-        gridConfig.columns = this.supplierCategoryService.getDispositionScaleFactorsGridColumns(this.vari[0], this.checkForDupInNcScale);
+        gridConfig.columns = this.supplierCategoryService.getDispositionScaleFactorsGridColumns(this.lang(), this.checkForDupInNcScale);
         gridConfig.editing = {
             "mode":          'row',
             "allowUpdating": this.isGridEditable.bind(this),
@@ -686,7 +686,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
 
     getPoScaleFactorsGridConfig(): TipGridConfig<SrPoScale> {
         let poGridConfig: TipGridConfig<SrPoScale> = GridComponent.getGridDefaultConfig(this.poDeliveryGridContainer);
-        poGridConfig.columns = this.supplierCategoryService.getPOScaleFactorsGridColumns(this.vari[0], this.checkForDupInPoScale);
+        poGridConfig.columns = this.supplierCategoryService.getPOScaleFactorsGridColumns(this.lang(), this.checkForDupInPoScale);
         poGridConfig.editing = {
             "mode":          'row',
             "allowUpdating": this.isGridEditable.bind(this),
@@ -722,7 +722,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
 
     getQualitativeScaleFactorsGridConfig(): TipGridConfig<SrQicWeights> {
         let qualitativeGridConfig: TipGridConfig<SrQicWeights> = GridComponent.getGridDefaultConfig(this.qicWeightsGridContainer);
-        qualitativeGridConfig.columns = this.supplierCategoryService.getQualitativeScaleFactorsGridColumns(this.vari[0], this.checkForDupInQicWeights);
+        qualitativeGridConfig.columns = this.supplierCategoryService.getQualitativeScaleFactorsGridColumns(this.lang(), this.checkForDupInQicWeights);
         qualitativeGridConfig.editing = {
             "mode":          'row',
             "allowUpdating": this.isGridEditable.bind(this),
@@ -813,7 +813,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
 
     getHistoryGridConfig(): TipGridConfig<SrSetupHist> {
         let historyGridConfig: TipGridConfig<SrSetupHist> = GridComponent.getGridDefaultConfig(this.historyGridContainer);
-        historyGridConfig.columns = this.supplierCategoryService.getHistoryGridColumns(this.vari[0]);
+        historyGridConfig.columns = this.supplierCategoryService.getHistoryGridColumns(this.lang());
         historyGridConfig.editing = {
             "mode": 'row',
         };
@@ -1967,9 +1967,19 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     }
 
     updateDmWhereUsedList(): void {
-        this.commentAttachment.settings.prevAttachGrp = this.prevAttachmentGrp;
-        this.commentAttachment.settings.attachmentGrp = this.commentAttachSettings.attachmentGrp;
-        this.commentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.srCategorySpecificData.supplierCategory.srCategory, null, null, "Supplier Category Comments", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentAttachment]);
+        const settings = this.commentAttachment.settings();
+        this.commentAttachSettings = {
+            ...settings,
+            prevAttachGrp: this.prevAttachmentGrp,
+            attachmentGrp: this.commentAttachSettings.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.srCategorySpecificData.supplierCategory.srCategory, null, null, "Supplier Category Comments", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentAttachSettings],
+            this.commentAttachment.attachmentService,
+            this.commentAttachment.lang()
+        );
     }
 }
