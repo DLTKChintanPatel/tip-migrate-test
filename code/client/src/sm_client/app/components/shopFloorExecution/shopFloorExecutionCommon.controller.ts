@@ -2259,10 +2259,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                         let label;
                                         
                                         if (currentElement.assetInputType == 'assetNumber') {
-                                            label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
+                                            label = this.lang().RECORD_ASSET_NUMBER_WHEN_USED;
                                             elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
                                         } else if (currentElement.assetInputType == 'assetFamily') {
-                                            label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
+                                            label = this.lang().RECORD_ASSET_FAMILY_WHEN_USED;
                                             elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
                                         } else {
                                             // TFS 2618823: When assetInputType is undefined, use existing label
