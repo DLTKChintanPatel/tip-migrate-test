@@ -209,8 +209,8 @@ public class AnthropicProvider implements AIProviderService {
      * Prevents HTTP 400 errors caused by exceeding per-model token caps.
      * Uses contains matching so dated variants (e.g. claude-3-5-sonnet-20241022) are covered.
      */
-    private static int safeMaxTokens(String modelName, int requested) {
-        if (modelName == null) return Math.min(requested, 4096);
+    private static int safeMaxTokens(String modelName, long requested) {
+        if (modelName == null) return (int) Math.min(requested, 4096);
         String m = modelName.toLowerCase().trim();
         int modelLimit;
         if (m.contains("claude-3-7")) {
@@ -226,6 +226,6 @@ public class AnthropicProvider implements AIProviderService {
             logger.warn("AnthropicProvider: Requested max_tokens={} exceeds model '{}' limit={}. Clamping to {}.",
                 requested, modelName, modelLimit, modelLimit);
         }
-        return Math.min(requested, modelLimit);
+        return (int) Math.min(requested, modelLimit);
     }
 }

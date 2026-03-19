@@ -323,8 +323,8 @@ public class OpenAIProvider implements AIProviderService {
      * Prevents HTTP 400 errors caused by exceeding per-model token caps.
      * Uses prefix/contains matching so dated variants (e.g. gpt-4-turbo-2024-04-09) are covered.
      */
-    private static int safeMaxTokens(String modelName, int requested) {
-        if (modelName == null) return Math.min(requested, 4096);
+    private static int safeMaxTokens(String modelName, long requested) {
+        if (modelName == null) return (int) Math.min(requested, 4096);
         String m = modelName.toLowerCase().trim();
         int modelLimit;
         if (m.startsWith("o1") || m.startsWith("o3")) {
@@ -342,6 +342,6 @@ public class OpenAIProvider implements AIProviderService {
             logger.warn("OpenAIProvider: Requested max_tokens={} exceeds model '{}' limit={}. Clamping to {}.",
                 requested, modelName, modelLimit, modelLimit);
         }
-        return Math.min(requested, modelLimit);
+        return (int) Math.min(requested, modelLimit);
     }
 }
