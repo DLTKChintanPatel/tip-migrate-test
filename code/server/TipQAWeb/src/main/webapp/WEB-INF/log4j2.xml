@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Configuration status="ALL" name="TipQA" packages="" monitorInterval="120">
+<!-- Disable Log4j2 shutdown hook to prevent ThreadLocal memory leaks. Let container manage lifecycle. -->
+<Configuration status="ALL" name="TipQA" packages="" monitorInterval="120" shutdownHook="disable">
     <Appenders>
         <Console name="Console" direct="true" target="SYSTEM_OUT">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
@@ -41,6 +42,17 @@
         <RollingFile name="LoginIdAnalysisRollingFile" fileName="${sys:catalina.home}/TipQA/logs/loginid-analysis.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/loginid-analysis-%d{MM-dd-yyyy}-%i.log.gz">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %m%n"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy/>
+                <SizeBasedTriggeringPolicy size="50 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy fileIndex="min" max="30"/>
+        </RollingFile>
+
+        <!-- Log file for Dela AI Assistant (Performance & Debug) -->
+        <RollingFile name="DelaRollingFile" fileName="${sys:catalina.home}/TipQA/logs/DelaAI.log"
+                     filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/DelaAI-%d{MM-dd-yyyy}-%i.log.gz">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p %c{1}:%L - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
                 <SizeBasedTriggeringPolicy size="50 MB"/>
@@ -366,7 +378,12 @@
             <AppenderRef ref="Console" />
             <AppenderRef ref="EmailSendingRollingFile" />
         </Logger>
-        
+
+        <Logger name="com.tiptech.tipqaservices.service.RecordLockingService" level="WARN" additivity="false">
+            <AppenderRef ref="Console" />
+            <AppenderRef ref="RollingFile" />
+        </Logger>
+
         <Logger name="com.tiptech.tipqadatamodel.util.TIPTransactionManager" level="ERROR" additivity="false">
             <AppenderRef ref="TransactionManagerFile" />
         </Logger>
@@ -1049,6 +1066,20 @@
         <Logger name="com.tiptech.tipqaweb.controller.WorkDayController" level="ERROR">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
+
+        <!-- ==================================================================== -->
+        <!-- Dela AI Assistant Loggers (Performance Tracking & Debug)            -->
+        <!-- ==================================================================== -->
+        <Logger name="com.tiptech.tipqaweb.controller.DelaController" level="DEBUG" additivity="false">
+            <AppenderRef ref="DelaRollingFile"/>
+            <AppenderRef ref="Console"/>
+        </Logger>
+
+        <Logger name="com.tiptech.dela" level="DEBUG" additivity="false">
+            <AppenderRef ref="DelaRollingFile"/>
+            <AppenderRef ref="Console"/>
+        </Logger>
+        <!-- ==================================================================== -->
 
         <Logger name="com.tiptech.tipqaweb.listener.TipServletContextListener" level="ERROR">
             <AppenderRef ref="AcRollingFile"/>

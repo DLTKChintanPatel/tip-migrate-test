@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiSpecificCriteriaReviewService } from './riSpecificCriteriaReview.service';
@@ -19,6 +19,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     selector: 'specific-criteria-review',
     templateUrl: './riSpecificCriteriaReview.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -32,10 +33,9 @@ export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController
     riSpecificCriteriaReviewService: RiSpecificCriteriaReviewService;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    @ViewChild("reviewApprovalComments") reviewApprovalComments: DxHtmlEditorComponent;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    codeMaintenanceFormViewComponent = viewChild.required(GenericCodeMaintenanceFormViewComponent);
+    reviewApprovalComments = viewChild<DxHtmlEditorComponent>("reviewApprovalComments");
+    dataGrid = viewChild(GridComponent);
     critRecord: RiCriteria;
 
     constructor(riSpecificCriteriaReviewService: RiSpecificCriteriaReviewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
@@ -70,15 +70,15 @@ export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController
         if (!this.isLoginIdSameAsRevisedBy() && !this.isLoginIdApprGrpInRiSetupApprGrp()) {
             this.critRecord.approvedBy = this.userData.loginId;
             this.critRecord.isApprovedByModified = "T";
-            this.domain.record = this.critRecord;
-            this.codeMaintenanceFormViewComponent.valueChanged()
+            this.domain.record.set(this.critRecord);
+            this.codeMaintenanceFormViewComponent().valueChanged()
             this.saveDataToDb();
         }
     }
 
     isLoginIdSameAsRevisedBy() {
-        if (this.domain.riSetup.reqApprovalDiff == "T" && this.critRecord.whoModified == this.userData.loginId) {
-            let warningMessage = this.vari[0].CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON;
+        if (this.domain.riSetup().reqApprovalDiff == "T" && this.critRecord.whoModified == this.userData.loginId) {
+            let warningMessage = this.lang().CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -86,9 +86,9 @@ export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController
     }
 
     isLoginIdApprGrpInRiSetupApprGrp() {
-        if (this.domain.riSetup.approvalGroup && (this.userData.approvalGroups.IP.indexOf(this.domain.riSetup.approvalGroup) == -1)) {
-            let warningMessage = this.vari[0].YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS;
-            warningMessage = warningMessage.replace( "%1%", this.domain.riSetup.approvalGroup );
+        if (this.domain.riSetup().approvalGroup && (this.userData.approvalGroups.IP.indexOf(this.domain.riSetup().approvalGroup) == -1)) {
+            let warningMessage = this.lang().YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS;
+            warningMessage = warningMessage.replace( "%1%", this.domain.riSetup().approvalGroup );
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -96,8 +96,8 @@ export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController
     }
 
     recordChanged(record: RiCriteria) {
-        this.domain.record = record;
+        this.domain.record.set(record);
         this.loadDataOnScreen();
-        this.domain.viewOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.domain.viewOnly.set(this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()));
     }
 }

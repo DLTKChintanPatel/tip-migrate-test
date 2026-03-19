@@ -25,7 +25,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class ContractToLocationRelation extends ContractToLocationRelationCommonController implements OnInit, OnDestroy{
     contractToLocationRelationService: ContractToLocationRelationService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ContractToLocationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -40,7 +39,6 @@ export class ContractToLocationRelation extends ContractToLocationRelationCommon
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.contractToLocationRelationService = contractToLocationRelationService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 

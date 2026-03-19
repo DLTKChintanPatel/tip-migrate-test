@@ -2,11 +2,11 @@
     <div class="row">
         <div class='col-xs-12'>  
             <tip-grid #specificListGridComponent
-                [gridContainer]="specificListGridContainer" 
-                [gridConfig]="specificListGridConfig" 
-                [results]="specificListGridData"
+                [gridContainer]="specificListGridContainer"
+                [gridConfig]="specificListGridConfig()"
+                [results]="specificListGridData()"
                 [stateGenericName]="specificListGridGenericName"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 >
             </tip-grid>  
         </div>
@@ -21,7 +21,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='workInstructionSpecificInstructionsListButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='workInstructionSpecificInstructionsListButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"><div class="fixed-length" style="width: 30px;">{{lang().OK }}</div></button>
             </div>
         </div>
     </div>

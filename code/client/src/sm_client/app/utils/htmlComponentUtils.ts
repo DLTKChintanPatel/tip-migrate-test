@@ -154,7 +154,7 @@ export function addSingleCustomElementToEditor(customElements: SfeTipQaUiElement
     const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
     renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
     renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(customElements));
-    renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
+    renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.lang()));
     dsSpanElementInstance.appendChild(instWithDsElement);
     renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
         parentScope.deleteElement(event?.detail);
@@ -179,7 +179,7 @@ export function addElementsToAuditTrail(customElements: SfeTipQaUiElement[], ang
             let cusArray = [];
             cusArray.push(element);
             renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(cusArray));
-            renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
+            renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.lang()));
             dsSpanElementInstance.appendChild(instWithDsElement);
         }
     }
@@ -226,7 +226,7 @@ export function addElementsToEditor(customElements: SfeTipQaUiElement[], angular
                 let cusArray = [];
                 cusArray.push(element[0]);
                 renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(cusArray));
-                renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
+                renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.lang()));
                 setTimeout(() => {
                     dsSpanElementInstance.appendChild(instWithDsElement);
                     renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {

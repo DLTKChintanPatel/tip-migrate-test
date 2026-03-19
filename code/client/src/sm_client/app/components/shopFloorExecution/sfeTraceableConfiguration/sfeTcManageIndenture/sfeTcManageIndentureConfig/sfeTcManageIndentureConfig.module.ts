@@ -9,14 +9,14 @@ import { FormsModule } from "@angular/forms";
 // 
 // MIGRATION: State import disabled
 import {TipAttachmentBarModule} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import {TipQaUiModule} from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
+import {TipQaUiSignalComponent} from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 
 @NgModule({
     imports: [
         FormsModule,
         CommonModule,
         TipAttachmentBarModule,
-        TipQaUiModule,
+        TipQaUiSignalComponent,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // No component found
     ]

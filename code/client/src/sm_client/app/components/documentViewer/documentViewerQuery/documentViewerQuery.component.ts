@@ -80,7 +80,6 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
 export class DocumentViewerQuery extends BaseComponentController implements OnInit, OnDestroy {
     documentViewerQueryService: DocumentViewerQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: DocumentViewerDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -155,7 +154,6 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
         this.domain = documentViewerDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         // Removed UI-Router reference - replaced with NavigationService
-        this.vari = this.angularDataService.languageObject;
         this.dmViewerBusinessUnitListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER;
 
     }
@@ -528,7 +526,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
 
     getBusinessUnitGridConfig(): TipGridConfig<BusinessUnitDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmViewerBusinessUnitListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.documentViewerQueryService.getBusinessUnitListGridColumns(this.vari[0]);
+        gridConfig.columns = this.documentViewerQueryService.getBusinessUnitListGridColumns(this.lang());
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = {
             "mode": "multiple"

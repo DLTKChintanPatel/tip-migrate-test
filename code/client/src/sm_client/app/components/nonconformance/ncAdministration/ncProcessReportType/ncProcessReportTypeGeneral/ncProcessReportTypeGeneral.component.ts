@@ -28,8 +28,6 @@ export class NcProcessReportTypeGeneral extends NcProcessReportTypeCommonControl
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: any;
-    vari: any[];
-
     constructor(ncProcessReportTypeGeneralService: NcProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {

@@ -1,14 +1,27 @@
+import { signal } from '@angular/core';
+
 export class LazyLoadedChildHelper<T> {
     private component: T;
-    componentLoaded: boolean = false;
     private contentResolveFn: (component: T) => any;
 
+    // ✅ NEW - Public signal (use in migrated components)
+    readonly isComponentLoaded = signal(false);
+
+    // ⚠️ LEGACY - Backward compatible getter (for non-migrated code)
+    get componentLoaded(): boolean {
+        return this.isComponentLoaded();
+    }
+
     loadComponent() {
-        if(this.componentLoaded && this.component) {
+        if(this.component) {
+            this.isComponentLoaded.set(true);
             return Promise.resolve(this.component);
         }
-        this.componentLoaded = true;
-        return new Promise<T>(resolve => this.contentResolveFn = resolve);
+
+        this.isComponentLoaded.set(true);
+        return new Promise<T>(resolve => {
+            this.contentResolveFn = resolve;
+        });
     }
 
     componentSetter(e: T) {
@@ -16,13 +29,13 @@ export class LazyLoadedChildHelper<T> {
             this.contentResolveFn(e);
             this.contentResolveFn = null;
         } else if (!e) {
-            this.componentLoaded = false;
+            this.isComponentLoaded.set(false);
         }
         this.component = e;
     }
 
     unloadComponent() {
         this.component = null;
-        this.componentLoaded = false;
+        this.isComponentLoaded.set(false);
     }
 }

@@ -34,8 +34,6 @@ export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonControll
     domain: ApqProcessReportTypeDomain;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
-    vari: any[]
-
     gridListConfig: TipGridConfig<any>;
     gridListContainer: string;
     gridListGenericName: string;
@@ -53,8 +51,6 @@ export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonControll
         this.domain = apqProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_PROCESS_REPORT_TYPE_GRID_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_PROCESS_REPORT_TYPE_GRID_GENERIC_NAME;
 
@@ -121,7 +117,7 @@ export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonControll
 
     getListGridConfigs (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
-        gridConfig.columns = this.apqProcessReportTypeListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.apqProcessReportTypeListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
         let superOnContentReady = gridConfig.onContentReady;

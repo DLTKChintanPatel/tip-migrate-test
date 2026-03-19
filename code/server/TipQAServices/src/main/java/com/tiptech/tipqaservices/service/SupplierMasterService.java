@@ -712,8 +712,12 @@ public class SupplierMasterService {
         }
 
         if ( ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) ) && isNullorEmpty( response.getMessage() ) ) {
-            String[] excluded = { "dateLastLogin", "hostLastImportDate", "dockDate", "VLastRec" };
+            String[] excluded = { "dateLastLogin", "hostLastImportDate", "dockDate", "VLastRec", "VStatus" };
             BeanUtils.copyProperties( request, smRecord, excluded);
+            // Explicitly copy VStatus only if provided in request to prevent null overwrites
+            if ( !isNullorEmpty( request.getVStatus() ) ) {
+                smRecord.setVStatus( request.getVStatus() );
+            }
             //this.initializeOrUpdateSM(request, smRecord);
             if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
                 String[] excludedProperties = { "isCommentsRevised" };

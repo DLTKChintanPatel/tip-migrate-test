@@ -5,21 +5,21 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button id='ncTypeSetupProcessReportTypeRelationButton1' class="btn" attr.title="{{vari[0].NEW}}"
+                <button id='ncTypeSetupProcessReportTypeRelationButton1' class="btn" attr.title="{{lang().NEW}}"
                     [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='ncTypeSetupProcessReportTypeRelationButton2' class="btn" attr.title="{{vari[0].DELETE}}"
+                <button id='ncTypeSetupProcessReportTypeRelationButton2' class="btn" attr.title="{{lang().DELETE}}"
                     [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='ncTypeSetupProcessReportTypeRelationButton3' class="btn" attr.title="{{vari[0].SAVE}}"
+                <button id='ncTypeSetupProcessReportTypeRelationButton3' class="btn" attr.title="{{lang().SAVE}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='ncTypeSetupProcessReportTypeRelationButton4' class="btn" attr.title="{{vari[0].CANCEL}}"
+                <button id='ncTypeSetupProcessReportTypeRelationButton4' class="btn" attr.title="{{lang().CANCEL}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -35,7 +35,7 @@
                 [results]="gridData" 
                 [stateGenericName]="gridContainerGenericName" 
                 [gridHelper]="gridHelper"
-                [lang]="vari[0]" 
+                [lang]="lang()" 
                 [templates]="[]">
             </tip-grid>
         </div>

@@ -77,7 +77,7 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
     checkIfUnsavedDataAvailable () {
         this.domain.dispatchEvent( 'UPDATE_DOMAIN_OBJ' );
         if ( this.domain.modifiedCritRecord && Object.keys( this.domain.modifiedCritRecord ).length > 0 ) {
-            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.warningMessage = this.lang().SAVE_DATA_WARNING;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.preventWarningMessageClickOk();
             });
@@ -149,7 +149,7 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
 
     preventWarningMessageClickOk () {  
         switch ( this.warningMessage ) {
-            case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
+            case this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING:
                 setTimeout( "$( '#critCode' ).focus()", 10 );
                 break;
             default:
@@ -186,9 +186,9 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
                 if ( valType == 'V' || valType == 'N' ) {
                     this.validData = false;
                     ekey = errors[key][1];
-                    str = this.vari[0][ekey];
+                    str = this.lang()[ekey];
                     dkey = this.lookupObj[key]; 
-                    errorMsg += ( str.replace( "%1%", this.vari[0][dkey] ) + '\n' );
+                    errorMsg += ( str.replace( "%1%", this.lang()[dkey] ) + '\n' );
                     if ( this.domain.focusId == "" ) {
                         this.domain.focusId = key;
                     }
@@ -224,11 +224,21 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.dmTemplateAttachmentBar.settings.prevAttachGrp = this.domain.dmTemplateAttachmentBar.settings.attachmentGrp;
-        this.domain.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrpTemplate;
-        this.domain.dmTemplateAttachmentBar.settings.whereUsedModule = "GT";
-        this.domain.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.modifiedCritRecord.critCode,
-            null, "DM Template Toolbar", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.dmTemplateAttachmentBar]);
+        const currentSettings = this.domain.dmTemplateAttachmentBar.settings();
+        this.domain.dmTemplateAttachmentSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.domain.modifiedCritRecord.attachmentGrpTemplate,
+            whereUsedModule: "GT",
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.modifiedCritRecord.critCode,
+                null, "DM Template Toolbar", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.domain.dmTemplateAttachmentSettings],
+            this.domain.dmTemplateAttachmentBar.attachmentService,
+            this.domain.dmTemplateAttachmentBar.lang()
+        );
     }
 }

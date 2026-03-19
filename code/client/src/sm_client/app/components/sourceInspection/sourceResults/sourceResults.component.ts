@@ -155,17 +155,6 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
     constructor(public sourceResultsService: SourceResultsService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService, private domSanitizer: DomSanitizer, router: Router)  {
         super("sourceInspection", sourceInspectionService, domain, tipSharedService, router);
-
-        if (this.vari) {
-            //    $log.info("this.vari", this.vari );
-           
-        } else {
-            
-            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', ()  => {
-                this.vari = this.angularDataService.returnLanguage();
-                
-            });
-        }
     }
 
     ngOnInit(): void {
@@ -1976,7 +1965,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     listGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
 
-        gridConfig.columns = this.sourceResultsService.getResultGridColumns(this.vari[0], this.domain.getResultData().siCriteriaDTO, this.domain.getResultData().gOperationStatusList);
+        gridConfig.columns = this.sourceResultsService.getResultGridColumns(this.lang(), this.domain.getResultData().siCriteriaDTO, this.domain.getResultData().gOperationStatusList);
         gridConfig.editing = {
             "mode":         'cell',
             "allowUpdating": this.gridCanEdit
@@ -2371,7 +2360,68 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 return 0;
             });
         }
+
+        // FIX: Preserve unsaved measurements before overwriting siCriteriaDTO
+        // Store a map of unsaved measurements/attributes keyed by unique row identifier
+        const unsavedChanges = new Map<string, any>();
+        if (this.siCriteriaDTO && this.siCriteriaDTO.length > 0) {
+            this.siCriteriaDTO.forEach(row => {
+                // Create unique key for each row using criteria identifiers
+                const rowKey = `${row.critCode}_${row.critSN}_${row.critType}_${row.numResultSn}`;
+
+                // Store unsaved measurements/attributes that exist in memory but might not be saved
+                if (lodash.isNumber(row.measure) || row.attribute ||
+                    lodash.isNumber(row.measurePassQty) || lodash.isNumber(row.measureFailQty)) {
+                    unsavedChanges.set(rowKey, {
+                        measure: row.measure,
+                        attribute: row.attribute,
+                        measurePassQty: row.measurePassQty,
+                        measureFailQty: row.measureFailQty,
+                        passQty: row.passQty,
+                        failQty: row.failQty,
+                        operationStatus: row.operationStatus,
+                        defectCode: row.defectCode
+                    });
+                }
+            });
+        }
+
         this.siCriteriaDTO = data.siCriteriaDTO;
+
+        // FIX: Restore unsaved measurements after loading from domain
+        if (this.siCriteriaDTO && unsavedChanges.size > 0) {
+            this.siCriteriaDTO.forEach(row => {
+                const rowKey = `${row.critCode}_${row.critSN}_${row.critType}_${row.numResultSn}`;
+                const savedChanges = unsavedChanges.get(rowKey);
+
+                if (savedChanges) {
+                    // Only restore if the domain data doesn't have the measurement
+                    // (i.e., it was never saved to the database)
+                    if (!lodash.isNumber(row.measure) && lodash.isNumber(savedChanges.measure)) {
+                        row.measure = savedChanges.measure;
+                        row.measurePassQty = savedChanges.measurePassQty;
+                        row.measureFailQty = savedChanges.measureFailQty;
+                    }
+                    if (!row.attribute && savedChanges.attribute) {
+                        row.attribute = savedChanges.attribute;
+                        row.measurePassQty = savedChanges.measurePassQty;
+                        row.measureFailQty = savedChanges.measureFailQty;
+                    }
+                    // Restore pass/fail quantities if they were updated
+                    if (savedChanges.passQty !== undefined && row.passQty !== savedChanges.passQty) {
+                        row.passQty = savedChanges.passQty;
+                        row.failQty = savedChanges.failQty;
+                    }
+                    // Restore operation status and defect code if they were set
+                    if (savedChanges.operationStatus && !row.operationStatus) {
+                        row.operationStatus = savedChanges.operationStatus;
+                    }
+                    if (savedChanges.defectCode && !row.defectCode) {
+                        row.defectCode = savedChanges.defectCode;
+                    }
+                }
+            });
+        }
 
         //If the inspection was created update the state data.
         //  this.entryStateParameters.risn = data.risn;
@@ -2537,7 +2587,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
     notifyUser() {
-        this.errorMessage = this.vari[0].CONTACT_ADMINISTRATION;
+        this.errorMessage = this.lang().CONTACT_ADMINISTRATION;
         if (this.siConfigData.dfltContact1) {
             this.errorMessage = this.siConfigData.dfltContact1;
         }
@@ -2579,7 +2629,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             };
             this.sourceResultsService.getSupplierDefaultContacts(params).subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                    this.warningMessage = this.lang().VIEW_PERSON_APPR_GRP;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else {
@@ -2604,7 +2654,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     reassignSiPrompt() {
         if (!isNullOrEmpty(this.siResultsData.risn) && this.siResultsData.risn != 0) {
             if (this.userData.restrictSupplier && this.defaultContacts.length == 0) {
-                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+                this.warningMessage = this.lang().NO_CONTACT_FOR_REASSIGN;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             } else {
@@ -2614,7 +2664,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 })
             }
         } else {
-            this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
+            this.warningMessage = this.lang().SAVE_BEFORE_REASSIGN;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
         }
@@ -2632,19 +2682,19 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 // TODO: Fix hlog usage - $log.info("reassignSi: " + data);
                 // TODO: Fix hlog usage - $log.info("message: " + data.message);
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message];
+                    this.warningMessage = this.lang()[data.message];
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else {
                     this.domain.siInitData.riRecord = data.siRecords;
                     super.setHeaderInfo(data.siRecords);
-                    this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.siRecords.whoResp;
+                    this.warningMessage = this.lang().RECORD_REASSIGNED + " " + data.siRecords.whoResp;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 }
             });
         } else {
-            this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
+            this.warningMessage = this.lang().SAVE_BEFORE_REASSIGN;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
         }
@@ -2682,7 +2732,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
     geStandardTextGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.sourceResultsService.getStandardTextGridColumns(this.vari[0]);
+        gridConfig.columns = this.sourceResultsService.getStandardTextGridColumns(this.lang());
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
@@ -2734,7 +2784,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message];
+                    this.warningMessage = this.lang()[data.message];
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else {
@@ -2907,22 +2957,36 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
    }
 
    updateDmWhereUsedList(): void {
-       this.instructionMemoAttachment.settings.prevAttachGrp = this.instructionMemoAttachment.settings.attachmentGrp;
-       this.instructionMemoAttachment.settings.attachmentGrp = this.saveInspectionRowRequestDTO.inspectorRemarksAttachmentGrp;
-       this.resultsAttachment.settings.prevAttachGrp = this.resultsAttachment.settings.attachmentGrp;
-       this.resultsAttachment.settings.dmWhereUsedDTOList = [];
+       const instructionSettings = this.instructionMemoAttachment.settings();
+       const resultsSettings = this.resultsAttachment.settings();
+       this.instructionAttachSettings = {
+           ...instructionSettings,
+           prevAttachGrp: instructionSettings.attachmentGrp,
+           attachmentGrp: this.saveInspectionRowRequestDTO.inspectorRemarksAttachmentGrp
+       };
+       this.resultAttachSettings = {
+           ...resultsSettings,
+           prevAttachGrp: resultsSettings.attachmentGrp,
+           dmWhereUsedDTOList: []
+       };
        for (let savedRow of this.siCritGridData) {
            let prevRow = this.originalSiCritGridData?.find(row => row.pk == savedRow.pk);
            if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
-               this.resultsAttachment.settings.dmWhereUsedDTOList.push({
+               this.resultAttachSettings.dmWhereUsedDTOList.push({
                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
                    attachmentGrp: savedRow.resultAttachmentGrp ?? 0,
-                   moduleType:    this.resultsAttachment.settings.moduleType,
-                   businessUnit:  this.resultsAttachment.settings.businessUnit,
+                   moduleType:    this.resultAttachSettings.moduleType,
+                   businessUnit:  this.resultAttachSettings.businessUnit,
                });
            }
        }
-       TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsAttachment, this.instructionMemoAttachment]);
+
+       // Use new method with settings directly (avoids timing issues)
+       TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+           [this.resultAttachSettings, this.instructionAttachSettings],
+           this.resultsAttachment.attachmentService,
+           this.resultsAttachment.lang()
+       );
    }
 
    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

@@ -31,10 +31,7 @@ export class DmTypeVoidRevReassign extends  DmTypeCommonController implements On
         super.onInit();
         this.manageScreenAccess();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
-		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
         });
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {

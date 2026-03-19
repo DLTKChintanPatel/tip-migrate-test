@@ -26,7 +26,6 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 export class ProcessToCommonRelationQuery extends BaseComponentController {
     processToCommonRelationQueryService: ProcessToCommonRelationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -39,7 +38,6 @@ export class ProcessToCommonRelationQuery extends BaseComponentController {
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = processToCommonRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
    

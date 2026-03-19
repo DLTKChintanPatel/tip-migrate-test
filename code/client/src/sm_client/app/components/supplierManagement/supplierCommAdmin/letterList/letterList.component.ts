@@ -83,7 +83,7 @@ export class LetterList extends SupplierCommAdminCommonController implements OnI
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.supplierCommAdminListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.supplierCommAdminListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 

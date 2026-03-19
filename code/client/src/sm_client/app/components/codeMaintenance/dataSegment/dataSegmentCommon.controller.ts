@@ -236,7 +236,7 @@ export class DataSegmentCommonController extends BaseComponentController {
     setRecord(record: any) {
         if (record) {
             this.domain.currentSelectedDataSegment = record;
-            let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+            let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.lang());
             let segmentType = segmentTypeList.find( x => x.id === record.elementType );
             this.domain.elementType = segmentType ? segmentType.name : record.elementType;
             this.domain.label = record.label;

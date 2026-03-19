@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, signal, computed } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { ApqPwadmin } from "src/sm_client/app/common/dataservice/domain/apqPwadmin.model";
 import { ApqRecord } from "src/sm_client/app/common/dataservice/domain/apqRecord.model";
@@ -65,56 +65,50 @@ export type RecordSubscriptions = {
 })
 export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,any> implements DomainInterface{
     userData: any;
-    currentGridResults: ApqListResultDTO[];
-    originalApqGridData: ApqListResultDTO[];
-    selectedApqListRow: ApqListResultDTO;
-    allSelectedApqListRows: ApqListResultDTO[];
-    currentApqRecordIndex: number;
+
+    // Signal-based reactive properties
+    readonly currentGridResults = signal<ApqListResultDTO[]>([]);
+    readonly originalApqGridData = signal<ApqListResultDTO[]>([]);
+    readonly selectedApqListRow = signal<ApqListResultDTO | null>(null);
+    readonly allSelectedApqListRows = signal<ApqListResultDTO[]>([]);
+    readonly currentApqRecordIndex = signal<number>(0);
+    readonly isApqCreating = signal<boolean>(false);
+    readonly isApqUpdating = signal<boolean>(false);
+    readonly headerInfo = signal<ApqProcessHeaderInfo>({});
+    readonly originalCurrentSelectedRow = signal<ApqListResultDTO | null>(null);
+    readonly apqPwadmin = signal<ApqPwadmin | null>(null);
+    readonly lockedSnInCurrentSession = signal<number>(0);
+    readonly currentRecordLockedByOther = signal<boolean>(false);
+    readonly recordLockStatusMessage = signal<string>('');
+    readonly apqData = signal<ApqData>({});
+    readonly categoryList = signal<GCategory[]>([]);
+    readonly riskAssessmentLevelList = signal<string[]>([]);
+    readonly processEnabled = signal<boolean>(false);
+    readonly userHasEditAccess = signal<boolean>(false);
+    readonly subscribedRecords = signal<RecordSubscriptions[]>([]);
+    readonly showTaskPlanningDetail = signal<boolean>(false);
+    readonly apqTaskPlanGridData = signal<ApqTaskPlan[]>([]);
+    readonly isRecordRefreshing = signal<boolean>(false);
+
+    // Non-reactive properties (keep as-is)
     query: ApqProcessQueryParams;
     qfQuery: ApqProcessQueryParams;
-    isApqCreating: boolean;
-    isApqUpdating: boolean;
-    headerInfo: ApqProcessHeaderInfo;
-    originalCurrentSelectedRow: ApqListResultDTO;
-    apqPwadmin: ApqPwadmin;
-    lockedSnInCurrentSession: number;
-    currentRecordLockedByOther: boolean;
-    recordLockStatusMessage: string;
-    apqData: ApqData;
-    categoryList: GCategory[];
-    riskAssessmentLevelList: string[];
     currentTab: string;
-    processEnabled: boolean;
-    userHasEditAccess: boolean;
-    subscribedRecords: RecordSubscriptions[];
-    showTaskPlanningDetail: boolean;
-    apqTaskPlanGridData: ApqTaskPlan[];
     allAttachmentBarSettings: any[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     lockedByOther: any;
     supplierRestrictionObj: any;
     defaultContacts: any[];
-    isRecordRefreshing: boolean = false;
+
+    // Computed signal for process enabled status
+    readonly canProcess = computed(() =>
+        this.processEnabled() && !this.lockedByOther
+    );
+
     constructor () {
         super();
         this.userData = {};
-        this.currentGridResults = [];
-        this.originalApqGridData = [];
-        this.selectedApqListRow = null;
-        this.allSelectedApqListRows = [];
-        this.currentApqRecordIndex = 0;
         this.query = null;
-        this.isApqCreating = false;
-        this.isApqUpdating = false;
-        this.headerInfo = {};
-        this.originalCurrentSelectedRow = null;
-        this.apqPwadmin = null;
-        this.lockedSnInCurrentSession = 0;
-        this.currentRecordLockedByOther = false;
-        this.recordLockStatusMessage = "";
-        this.apqData = {};
-        this.categoryList = [];
-        this.riskAssessmentLevelList = [];
         this.currentTab = "";
         this.defaultContacts = [];
         this.clear ();
@@ -127,137 +121,147 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
     setUserData(userData: any) {
         this.userData = userData;
     }
-        
+
     shouldClear(userData: any): boolean {
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
     clear () {
-        this.apqPwadmin = {};
-        this.apqData = {};
-        this.processEnabled = false;
-        this.userHasEditAccess = false;
-        this.subscribedRecords = [];
-        this.showTaskPlanningDetail = false;
-        this.apqTaskPlanGridData = [];
+        this.apqPwadmin.set(null);
+        this.apqData.set({});
+        this.processEnabled.set(false);
+        this.userHasEditAccess.set(false);
+        this.subscribedRecords.set([]);
+        this.showTaskPlanningDetail.set(false);
+        this.apqTaskPlanGridData.set([]);
         this.allAttachmentBarSettings = [];
     }
 
-    getProcessEnabled () {
-        return this.processEnabled && !this.lockedByOther;
+    getProcessEnabled (): boolean {
+        return this.processEnabled() && !this.lockedByOther;
     }
 
-    setProcessEnabled ( processEnabled: boolean ) {
-        this.processEnabled = processEnabled;
+    setProcessEnabled ( processEnabled: boolean ): void {
+        this.processEnabled.set(processEnabled);
     }
 
-    setApqRecord ( apqRecord: ExtendedApqRecord ) {
-        this.apqData.apqRecord = apqRecord;
+    setApqRecord ( apqRecord: ExtendedApqRecord ): void {
+        this.apqData.update(data => ({ ...data, apqRecord: apqRecord }));
     }
 
-    getApqRecord () {
-        return this.apqData.apqRecord;
+    getApqRecord (): ExtendedApqRecord {
+        return this.apqData().apqRecord;
     }
 
-    setApqData ( result: ApqData ) {
-        this.apqData = result;
+    setApqData ( result: ApqData ): void {
+        this.apqData.set(result);
     }
 
-    getApqData () {
-        return this.apqData;
+    getApqData (): ApqData {
+        return this.apqData();
     }
 
-    setApqType ( apqType: ApqTypeHist ) {
-        this.apqData.apqType = apqType;
+    setApqType ( apqType: ApqTypeHist ): void {
+        this.apqData.update(data => ({ ...data, apqType: apqType }));
     }
 
-    getApqType () {
-        return this.apqData.apqType;
+    getApqType (): ApqTypeHist {
+        return this.apqData().apqType;
     }
 
-    setIsApqRecordViewOnly ( isViewOnly: boolean ) {
-        this.apqData.isViewOnly = isViewOnly;
+    setIsApqRecordViewOnly ( isViewOnly: boolean ): void {
+        this.apqData.update(data => ({ ...data, isViewOnly: isViewOnly }));
     }
 
-    isApqRecordViewOnly () {
-        return this.apqData.isViewOnly;
+    isApqRecordViewOnly (): boolean {
+        return this.apqData().isViewOnly;
     }
 
-    setApqRecordAdditionalInfo ( additionalInfo: ApqAdditionalInfoDTO ) {
-        this.apqData.additionalInfo = additionalInfo;
+    setApqRecordAdditionalInfo ( additionalInfo: ApqAdditionalInfoDTO ): void {
+        this.apqData.update(data => ({ ...data, additionalInfo: additionalInfo }));
     }
 
-    getApqRecordAdditionalInfo () {
-        return this.apqData.additionalInfo;
+    getApqRecordAdditionalInfo (): ApqAdditionalInfoDTO {
+        return this.apqData().additionalInfo;
     }
 
-    setIsApqCreating(value: boolean) {
-        this.isApqCreating = value;
+    setIsApqCreating(value: boolean): void {
+        this.isApqCreating.set(value);
     }
 
-    setIsApqUpdating(value: boolean) {
-        this.isApqUpdating = value;
+    setIsApqUpdating(value: boolean): void {
+        this.isApqUpdating.set(value);
     }
 
-    setSelectedListRow(apqRecord: ApqListResultDTO) {
-        this.selectedApqListRow = apqRecord;
+    setSelectedListRow(apqRecord: ApqListResultDTO): void {
+        this.selectedApqListRow.set(apqRecord);
     }
 
-    getSelectedListRow() {
-        return this.selectedApqListRow;
+    getSelectedListRow(): ApqListResultDTO | null {
+        return this.selectedApqListRow();
     }
 
-    setHeaderInfo(rowData: ExtendedApqRecord | ApqProcessHeaderInfo) {
+    setHeaderInfo(rowData: ExtendedApqRecord | ApqProcessHeaderInfo): void {
         if ( rowData ) {
-            this.headerInfo.apqnumber = rowData.apqnumber;
-            this.headerInfo.apqStatus = rowData.apqStatus;
-            this.headerInfo.apqWhoResp = rowData.apqWhoResp;
-            this.headerInfo.apqsn = rowData.apqsn;
-            this.headerInfo.apqRev = rowData.apqRev;
-            this.headerInfo.revision = rowData.revision;
-            this.headerInfo.whoModified = rowData.whoModified;
-            this.headerInfo.dateModified = dateToFrmtDateDetailedWithoutAmPm(rowData.dateModified);
-            this.headerInfo.apqSupplier = rowData.apqSupplier;
-            this.headerInfo.siteCode = rowData.siteCode;
-            this.headerInfo.businessUnit = rowData.businessUnit;
-            this.headerInfo.apqPn = rowData.apqPn;
-            this.headerInfo.partDescription = rowData.partDescription;
-            this.headerInfo.dueDate = dateToFrmtDateDetailedWithoutAmPm(rowData.dueDate);
-            this.headerInfo.apqExtension  = dateToFrmtDateDetailedWithoutAmPm(rowData.apqExtension);
+            this.headerInfo.set({
+                apqnumber: rowData.apqnumber,
+                apqStatus: rowData.apqStatus,
+                apqWhoResp: rowData.apqWhoResp,
+                apqsn: rowData.apqsn,
+                apqRev: rowData.apqRev,
+                revision: rowData.revision,
+                whoModified: rowData.whoModified,
+                dateModified: dateToFrmtDateDetailedWithoutAmPm(rowData.dateModified),
+                apqSupplier: rowData.apqSupplier,
+                siteCode: rowData.siteCode,
+                businessUnit: rowData.businessUnit,
+                apqPn: rowData.apqPn,
+                partDescription: rowData.partDescription,
+                dueDate: dateToFrmtDateDetailedWithoutAmPm(rowData.dueDate),
+                apqExtension: dateToFrmtDateDetailedWithoutAmPm(rowData.apqExtension),
+                hasTaskPlan: this.headerInfo().hasTaskPlan,
+                taskPlanData: this.headerInfo().taskPlanData
+            });
         } else {
             this.clearHeaderInfo();
         }
     }
 
-    clearHeaderInfo() {
-        this.headerInfo.apqnumber = null;
-        this.headerInfo.apqStatus = null;
-        this.headerInfo.apqWhoResp = null;
-        this.headerInfo.apqsn = null;
-        this.headerInfo.apqRev = null;
-        this.headerInfo.revision = null;
-        this.headerInfo.whoModified = null;
-        this.headerInfo.dateModified = null;
-        this.headerInfo.apqSupplier = null;
-        this.headerInfo.siteCode = null;
-        this.headerInfo.businessUnit = null;
-        this.headerInfo.hasTaskPlan = false;
+    clearHeaderInfo(): void {
+        this.headerInfo.set({
+            apqnumber: null,
+            apqStatus: null,
+            apqWhoResp: null,
+            apqsn: null,
+            apqRev: null,
+            revision: null,
+            whoModified: null,
+            dateModified: null,
+            apqSupplier: null,
+            siteCode: null,
+            businessUnit: null,
+            hasTaskPlan: false
+        });
     }
 
-    setOriginalCurrentSelectedRow(record: ApqListResultDTO) {
-        this.originalCurrentSelectedRow = record;
+    setOriginalCurrentSelectedRow(record: ApqListResultDTO): void {
+        this.originalCurrentSelectedRow.set(record);
     }
 
-    getCategoryList() {
-        return this.categoryList;
+    getCategoryList(): GCategory[] {
+        return this.categoryList();
     }
 
-    getRiskAssessmentLevelList() {
-        return this.riskAssessmentLevelList;
+    getRiskAssessmentLevelList(): string[] {
+        return this.riskAssessmentLevelList();
     }
 
     updateDataForGanttChart(apqTaskPlanList: ApqTaskPlan[]): void {
-        this.headerInfo.taskPlanData = apqTaskPlanList ? apqTaskPlanList.sort((a, b) => (a.taskSequence > b.taskSequence) ? 1 : -1) : [];
-        this.headerInfo.hasTaskPlan = this.headerInfo.taskPlanData.length > 0;
+        const sortedData = apqTaskPlanList ? apqTaskPlanList.sort((a, b) => (a.taskSequence > b.taskSequence) ? 1 : -1) : [];
+        this.headerInfo.update(info => ({
+            ...info,
+            taskPlanData: sortedData,
+            hasTaskPlan: sortedData.length > 0
+        }));
     }
 }
