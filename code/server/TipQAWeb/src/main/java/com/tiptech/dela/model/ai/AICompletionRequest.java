@@ -17,7 +17,7 @@ public class AICompletionRequest {
     private Integer completionIndex;
     private String featureTag;
     private Double temperature;
-    private Integer maxTokens;
+    private Long maxTokens;
     private Double topP;
     private Integer timeout;
 
@@ -58,7 +58,7 @@ public class AICompletionRequest {
         // Rationale: Maximum accuracy, consistency across providers, reduced hallucinations
         // This value is NOT configurable and should remain at 0.0 for document parsing/QA
         this.temperature = 0.0;
-        this.maxTokens = 4096;
+        this.maxTokens = 4096L;
         this.topP = 0.0;
         this.timeout = 120;
     }
@@ -114,11 +114,11 @@ public class AICompletionRequest {
         this.temperature = temperature;
     }
 
-    public Integer getMaxTokens() {
+    public Long getMaxTokens() {
         return maxTokens;
     }
 
-    public void setMaxTokens(Integer maxTokens) {
+    public void setMaxTokens(Long maxTokens) {
         this.maxTokens = maxTokens;
     }
 
