@@ -1566,13 +1566,29 @@ public class DmsBatchController {
 
             logger.info("✓ DELA auto-scheduling DISABLED successfully");
             logger.info("Batch job will NO LONGER run automatically");
-            logger.info("Use 'Run Once' button for manual execution (when re-enabled)");
+
+            // Stop any currently running batch job
+            boolean batchJobStopped = false;
+            Long runningJobExecutionId = findRunningJobExecution();
+            if (runningJobExecutionId != null) {
+                logger.info("Running batch job detected (execution ID: {}) - sending stop request", runningJobExecutionId);
+                try {
+                    jobOperator.stop(runningJobExecutionId);
+                    batchJobStopped = true;
+                    logger.info("✓ Stop request sent to batch job execution: {}", runningJobExecutionId);
+                } catch (org.springframework.batch.core.launch.NoSuchJobExecutionException | org.springframework.batch.core.launch.JobExecutionNotRunningException e) {
+                    logger.warn("Batch job was not running when stop was attempted: {}", e.getMessage());
+                }
+            } else {
+                logger.info("No running batch job found - nothing to stop");
+            }
 
             Map<String, Object> response = new HashMap<>();
             response.put("status", "SUCCESS");
             response.put("message", "DELA auto-scheduling disabled successfully");
             response.put("delaEnabled", false);
             response.put("schedulerActive", false);
+            response.put("batchJobStopped", batchJobStopped);
             response.put("note", "Auto-scheduler will not execute batch job. DELA icon will be greyed out.");
             response.put("disabledBy", userInfo.getLoginId());
             response.put("timestamp", new java.util.Date());

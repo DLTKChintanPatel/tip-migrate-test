@@ -194,8 +194,9 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
 
                     this.updateRunOnceState(response.status);
 
-                    // Auto-start polling when navigating to the tab during a running job
-                    if (!this.shouldStopPolling(response.status) && !this.isPolling) {
+                    // Auto-start polling when navigating to the tab during a running job.
+                    // Never poll when DELA is disabled — the batch has been stopped server-side.
+                    if (!this.shouldStopPolling(response.status) && !this.isPolling && this.indexingEnabled) {
                         console.log(`[DEBUG] Job is ${response.status} - auto-starting polling`);
                         this.startStatusPolling();
                     }
@@ -254,8 +255,10 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
             case 'STARTING':
                 this.statusData.indexingStatus = 'Indexing';
                 break;
-            case 'FAILED':
             case 'STOPPED':
+                this.statusData.indexingStatus = 'Stopped';
+                break;
+            case 'FAILED':
             case 'UNKNOWN':
                 this.statusData.indexingStatus = 'Error';
                 break;
@@ -313,6 +316,8 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
                 return 'status-indexing';
             case 'Completed':
                 return 'status-completed';
+            case 'Stopped':
+                return 'status-stopped';
             case 'Error':
                 return 'status-error';
             default:
@@ -345,6 +350,7 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
                 }
 
                 this.isLoadingErrorDocuments = false;
+                this.cdr.detectChanges();
 
                 // Show message if no documents found
                 if (this.errorDocuments.length === 0) {
@@ -354,6 +360,7 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
             error: (error: any) => {
                 console.error('Error loading skipped documents:', error);
                 this.isLoadingErrorDocuments = false;
+                this.cdr.detectChanges();
 
                 // Show error message in dialog
                 this.errorDocuments = [{
