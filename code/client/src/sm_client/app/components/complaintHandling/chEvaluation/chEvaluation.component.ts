@@ -1923,6 +1923,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 }
                 if ( this.domain.isFromChUIConfig ) {
                     this.uiConfigSetup(); //Only for ChType maintenance
+                    this.refreshDataSource.update(v => v + 1);
                 } else {
                     this.loadCustomElementsData(this.chEvaluation.chLetter);
                 }

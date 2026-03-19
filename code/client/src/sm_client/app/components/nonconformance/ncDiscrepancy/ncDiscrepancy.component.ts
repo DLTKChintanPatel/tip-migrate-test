@@ -3230,6 +3230,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 }
                 if (this.isFromNcUIConfig()) {
                     this.uiConfigSetup(); //Only for NcType maintenance
+                    this.refreshDataSource.update(v => v + 1);
                 } else if (this.ncLineItem) {
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 }
