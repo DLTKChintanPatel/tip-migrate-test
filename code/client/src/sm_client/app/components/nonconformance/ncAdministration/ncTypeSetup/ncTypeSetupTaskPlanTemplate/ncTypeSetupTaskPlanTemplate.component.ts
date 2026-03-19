@@ -62,7 +62,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
     warningMessOkAction: Function;
     @ViewChild("ncTypeSetupTaskPlanTemplateGrid") dataGrid: GridComponent;
     @ViewChild("ncTypeTaskPlanCommentsEditor") ncTypeTaskPlanCommentsEditor: DxHtmlEditorComponent;
-    @ViewChild("ncTypeCommentsAttachments") ncTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;
+    @ViewChild("ncTypeTaskPlanCommentsAttachments") ncTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;
     @ViewChild("warningMess") warningMessageModal: ElementRef;
     @ViewChild("taskPlanTemplateSelect") taskPlanTemplateSelect: ElementRef;
     @ViewChild("ncTypeTaskPlanTemplateUpperGrid") ncTypeTaskPlanTemplateUpperGrid: GridComponent;
