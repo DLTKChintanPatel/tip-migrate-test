@@ -3256,6 +3256,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (!frmValidation) {
             this.customDataCalcIndex = 0;
             this.customDataCalc(snTransHistSn);
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 
@@ -7187,7 +7188,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     buildCustomDataElements(instructionData?: SFEInstructionDataResponseDTO, groupManagementInfo?: OperationStepBatchDTO, fromCompletion: boolean = false): Promise<void> {
         let customElementCounter = 0;
-        this.customElementData.set(!this.customElementData() ? {} : this.customElementData());
+        this.customElementData.update(data => ({...(data || {})}));
         let resolveFunc: () => void;
         let promise = new Promise<void>((resolve) => resolveFunc = resolve);
         let elementTypesThatRequiresToFetchMetaData = this.getElementTypesThatRequiresToFetchMetaData();
