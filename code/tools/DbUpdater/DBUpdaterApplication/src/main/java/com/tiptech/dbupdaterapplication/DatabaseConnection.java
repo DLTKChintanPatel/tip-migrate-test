@@ -242,10 +242,6 @@ public class DatabaseConnection {
                     }
                 }
 
-                if ((file.getName().contains("250318a") && "Update".equals(directoryName))) {
-                    migrateMbuNcTypesToCbu(connectionSettings);
-                }
-
                 if((file.getName().contains("250325a") && "Update".equals(directoryName))) {
                     try {
                         syncGtMasterTooUsageFromRiToolUsage(connectionSettings, file.getName());
@@ -258,6 +254,11 @@ public class DatabaseConnection {
                 }
 
                 runSQLFile(connectionSettings, serverName, file);
+
+                if ((file.getName().contains("250318a") && "Update".equals(directoryName))) {
+                    migrateMbuNcTypesToCbu(connectionSettings);
+                }
+
                 counter ++;
                 swingWorker.publish(counter);
             }
