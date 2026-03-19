@@ -636,23 +636,23 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 this.sfeMaterialView.set([...this.sfeMaterialView()]);
 
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
-                this.domain.toolLimitationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "toolLimitationComments");
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
+                this.domain.toolLimitationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "toolLimitationComments");
                 const customDataSub = this.loadCustomElementsData();
                 if (customDataSub) {
                     customDataSub.add(() => {
                         // Re-apply after custom data is loaded to reflect fetched attachment group values
                         this.updateViews();
                         this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
-                        this.domain.toolLimitationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "toolLimitationComments");
+                        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
+                        this.domain.toolLimitationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "toolLimitationComments");
                         // Manually trigger attachment bar refresh after data is loaded
                         // Use setTimeout(0) to defer to next tick, allowing Angular to complete current cycle
                         setTimeout(() => {
                             this.refreshAllAttachmentBars();
                             // Force immediate synchronous CD on tip-qa-ui components to propagate
                             // the new attachmentSettings reference to TipAttachmentBarComponent
-                            this.elementComponentList.forEach(component => {
+                            this.elementComponentList().forEach(component => {
                                 if (component.getElement().elementType.startsWith("attachmentbar")) {
                                     component['cdr'].detectChanges();
                                 }
@@ -664,7 +664,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                     // updateViews() already called above; refresh attachment bars to ensure OnPush CD fires
                     setTimeout(() => {
                         this.refreshAllAttachmentBars();
-                        this.elementComponentList.forEach(component => {
+                        this.elementComponentList().forEach(component => {
                             if (component.getElement().elementType.startsWith("attachmentbar")) {
                                 component['cdr'].detectChanges();
                             }
@@ -696,7 +696,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
      * This triggers Angular's input binding change detection.
      */
     refreshAllAttachmentBars() {
-        [this.criticalView, this.calibrationDueView, this.commentView, this.sfeMaterialView].forEach(view => {
+        [this.criticalView(), this.calibrationDueView(), this.commentView(), this.sfeMaterialView()].forEach(view => {
             if (view) {
                 view.forEach(element => {
                     if (element.elementType && element.elementType.startsWith("attachmentbar") && element.attachmentSettings) {
