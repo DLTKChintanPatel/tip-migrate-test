@@ -235,7 +235,7 @@ export class TipAttachmentBarComponent {
     }
 
     static async saveAttachmentBars(attachmentBars: TipAttachmentBarComponent[]) {
-      const promises = attachmentBars.map(r => {
+      const promises = attachmentBars.filter(r => r != null).map(r => {
           const core = r.coreComponent();  // ✨ Call signal
           return core?.saveFilesInSecuredFileSystem();
       });
@@ -246,7 +246,7 @@ export class TipAttachmentBarComponent {
     }
 
     static async cancelAttachmentBars(attachmentBars: TipAttachmentBarComponent[]) {
-      const promises = attachmentBars.map(r => {
+      const promises = attachmentBars.filter(r => r != null).map(r => {
           const core = r.coreComponent();  // ✨ Call signal
           return core?.cancelAttachmentBar();
       });
