@@ -30,6 +30,22 @@ BEGIN
 	
     -- Empty script file to migrate Nc Types imported in MBU Bu to Child Bu through DB Updater. All changes are in DBUpdater code base.
 
+        -- Add REQUIRE_REF_DESIG if not yet present (required before the NC_TYPE Java migration runs)
+        BEGIN
+          EXECUTE IMMEDIATE 'ALTER TABLE NC_TYPE ADD (REQUIRE_REF_DESIG VARCHAR2(1) DEFAULT ''F'' NOT NULL)';
+          EXCEPTION WHEN OTHERS THEN
+            IF SQLCODE = -1430 THEN NULL;
+            ELSE RAISE;
+            END IF;
+        END;
+        BEGIN
+          EXECUTE IMMEDIATE 'ALTER TABLE NC_TYPE_HIST ADD (REQUIRE_REF_DESIG VARCHAR2(1) DEFAULT ''F'' NOT NULL)';
+          EXCEPTION WHEN OTHERS THEN
+            IF SQLCODE = -1430 THEN NULL;
+            ELSE RAISE;
+            END IF;
+        END;
+
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
