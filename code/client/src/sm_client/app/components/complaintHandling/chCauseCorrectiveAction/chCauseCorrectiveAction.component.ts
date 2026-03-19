@@ -1266,6 +1266,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 self.enableDisableFields();
                 if ( self.domain.isFromChUIConfig ) {
                     self.uiConfigSetup(); //Only for ChType maintenance
+                    self.refreshDataSource.update(v => v + 1);
                 } else {
                     self.loadCustomElementsData( self.chLineItem.chLetter );
                 }

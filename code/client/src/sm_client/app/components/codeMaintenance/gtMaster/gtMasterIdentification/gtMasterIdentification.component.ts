@@ -791,23 +791,23 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 this.revisionHistoryView.set([...this.revisionHistoryView()]);
 
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
-                this.domain.commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "commentText");
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
+                this.domain.commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "commentText");
                 const customDataSub = this.loadCustomElementsData();
                 if (customDataSub) {
                     customDataSub.add(() => {
                         // Re-apply after custom data is loaded to reflect fetched attachment group values
                         this.updateViews();
                         this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
-                        this.domain.commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "commentText");
+                        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
+                        this.domain.commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "commentText");
                         // Manually trigger attachment bar refresh after data is loaded
                         // Use setTimeout(0) to defer to next tick, allowing Angular to complete current cycle
                         setTimeout(() => {
                             this.refreshAllAttachmentBars();
                             // Force immediate synchronous CD on tip-qa-ui components to propagate
                             // the new attachmentSettings reference to TipAttachmentBarComponent
-                            this.elementComponentList.forEach(component => {
+                            this.elementComponentList().forEach(component => {
                                 if (component.getElement().elementType.startsWith("attachmentbar")) {
                                     component['cdr'].detectChanges();
                                 }
@@ -819,7 +819,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                     // updateViews() already called above; refresh attachment bars to ensure OnPush CD fires
                     setTimeout(() => {
                         this.refreshAllAttachmentBars();
-                        this.elementComponentList.forEach(component => {
+                        this.elementComponentList().forEach(component => {
                             if (component.getElement().elementType.startsWith("attachmentbar")) {
                                 component['cdr'].detectChanges();
                             }
@@ -853,7 +853,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
      * This triggers Angular's input binding change detection.
      */
     refreshAllAttachmentBars() {
-        [this.criticalView, this.poDetailView, this.contractView, this.inventoryView, this.commentsView, this.revisionHistoryView].forEach(view => {
+        [this.criticalView(), this.poDetailView(), this.contractView(), this.inventoryView(), this.commentsView(), this.revisionHistoryView()].forEach(view => {
             if (view) {
                 view.forEach(element => {
                     if (element.elementType && element.elementType.startsWith("attachmentbar") && element.attachmentSettings) {

@@ -2776,6 +2776,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
                 if (this.isFromNcUIConfig()) {
                     this.uiConfigSetup(); //Only for NcType maintenance
+                    this.refreshDataSource.update(v => v + 1);
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
