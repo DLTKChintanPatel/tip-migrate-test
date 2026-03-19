@@ -3047,7 +3047,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     setNcLIneItem(ncLineItem: NcLineItem): Promise<void> {
         this.ncLineItem = ncLineItem;
         this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
-        return this.getChildNc();
+        return this.getChildNc().then(() => {
+            this.updateChildNcFieldsVisibility();
+        });
     }
 
     clickPrevious(): void {
