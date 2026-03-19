@@ -1179,7 +1179,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     this.enableDisableFields();
                     this.loadCustomElementsData(this.chLineItem.chLetter);
                 } else {
-                    this.uiConfigSetup()
+                    this.uiConfigSetup();
+                    this.refreshDataSource.update(v => v + 1);
                 }
                 // TODO Chinmoy: Ensure if necessary and if yes, find Appropriate Syntax
                 // $('#clsCommentsText').attr('contenteditable', !this.lookUpUIElementById["clsCommentsText"].isReadOnly);

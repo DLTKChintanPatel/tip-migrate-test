@@ -3655,6 +3655,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
                 if (this.isFromNcUIConfig()) {
                     this.uiConfigSetup(); //Only for NcType maintenance
+                    this.refreshDataSource.update(v => v + 1);
                     this.setScreenViewOnly(true);
                 } else {
                     if (this.stateParams.autoDisplayPopup84 && !isNullOrEmpty(this.ncLineItem.ncLetter)) {

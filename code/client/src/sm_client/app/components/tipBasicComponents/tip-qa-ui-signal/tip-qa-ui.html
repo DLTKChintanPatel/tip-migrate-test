@@ -59,7 +59,7 @@
 		<div class="col-sm-12">
 			<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 				class="tipui-label"></tip-qa-ui-label><span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<button id='tip-qa-uiButton1' style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary"
 				[hidden]="!element().isMachineCapable || element().isInPollingMode"
 				[disabled]="element().disableMachineEvent && element().disableMachineEvent && element().disableMachineEvent(element())"
@@ -128,7 +128,7 @@
 			<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 				class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<input id="{{element().id}}" type="text"
 				(click)="element().ngClickEvent && element().ngClickEvent($event, element())"
 				maxlength="{{element().maxlength}}" toLowerCase="true"
@@ -172,7 +172,7 @@
 			<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 				class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<input id="{{element().id}}" type="text"
 				(click)="element().ngClickEvent && element().ngClickEvent && element().ngClickEvent && element().ngClickEvent($event, element())"
 				maxlength="{{element().maxlength}}" [ngModel]="element().dataSource?.[element().bindValue]"
@@ -215,7 +215,7 @@
 			<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 				class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<input id="{{element().id}}" type="text"
 				(click)="element().ngClickEvent && element().ngClickEvent($event, element())"
 				maxlength="{{element().maxlength}}" [ngModel]="element().dataSource?.[element().bindValue]"
@@ -259,7 +259,7 @@
 		<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 			class="tipui-label"></tip-qa-ui-label>
 		<span [hidden]="!element().isRequired" class="required">*</span>
-		<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+		<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 		<!--
 				! The capitalize directive is not working as expected in this element().
 				! Should the "readonly" property be used with this directive?
@@ -318,7 +318,7 @@
 			<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 				class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<input id="{{element().id}}" type="text" maxlength="{{element().maxlength}}"
 				[ngModel]="element().dataSource?.[element().bindValue]" toLowerCase="true"
 				class="form-control {{element().cssClass}}"
@@ -362,7 +362,7 @@
 			<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 				class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<input id="{{element().id}}" type="text" maxlength="{{element().maxlength}}"
 				[ngModel]="element().dataSource?.[element().bindValue]" class="form-control {{element().cssClass}}"
 				[ngClass]="{'required-field': element().drawRedBorder || element().isRequired, 'tip-red-background': element().isImportant}"
@@ -396,7 +396,7 @@
 				class="tipui-label"></tip-qa-ui-label><span [hidden]="!element().isRequired" class="required">*</span>
 			@if (element().typeCodeSetup) {
 			<div style="float: right;"></div>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<input id="{{element().id}}" type="text" readonly maxlength="{{element().maxlength}}" autocomplete="off"
 				name="{{element().id}}" class="form-control {{element().cssClass}}"
 				[ngClass]="{'required-field': element().drawRedBorder || element().isRequired, 'tip-red-background': element().isImportant, 'input-white-bk': !(element().isLookupReadOnly || element().isReadOnly)}"
@@ -438,7 +438,7 @@
 			<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 				class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<input id="{{element().id}}" type="text" maxlength="{{element().maxlength}}"
 				[ngModel]="element().dataSource?.[element().bindValue]" class="form-control {{element().cssClass}}"
 				[ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
@@ -489,7 +489,7 @@
 			<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 				class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<input id="{{element().id}}" type="text" maxlength="{{element().maxlength}}"
 				[ngModel]="element().dataSource?.[element().bindValue]" class="form-control {{element().cssClass}}"
 				[ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
@@ -535,7 +535,7 @@
 			<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 				class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<input id="{{element().id}}" type="text" maxlength="{{element().maxlength}}"
 				[ngModel]="element().dataSource?.[element().bindValue]" class="form-control {{element().cssClass}}"
 				[ngClass]="{'required-field': element().drawRedBorder || element().isRequired, 'tip-red-background': element().isImportant}"
@@ -596,7 +596,7 @@
 			<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 				class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<button id='tip-qa-uiButton3' style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary"
 				[hidden]="!element().isMachineCapable || element().isInPollingMode"
 				[disabled]="element().disableMachineEvent && element().disableMachineEvent(element())"
@@ -650,7 +650,7 @@ element().isVisible) {
 		<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 			class="tipui-label"></tip-qa-ui-label>
 		<span [hidden]="!element().isRequired" class="required">*</span>
-		<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+		<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 		<input id="{{element().id}}" type="text" validate-number maxlength="{{element().maxlength}}"
 			min="{{element().numMinValue}}" max="{{element().numMaxValue}}"
 			[ngModel]="element().dataSource?.[element().bindValue]" (keydown)="$event.keyCode == 69 ? false : true"
@@ -693,7 +693,7 @@ element().isVisible) {
 			<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 				class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			@if (!element().typeCodeSetup) {
 			<div style="float: right;">
 				<span (click)="element().zoomMemoEvent && element().zoomMemoEvent($event, element())"
@@ -732,7 +732,7 @@ element().isVisible) {
 				[ngClass]="{'tipui-checkbox-label': !element().typeCodeSetup}">
 			</tip-qa-ui-label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			@if (!element().typeCodeSetup) {
 			<div style="float: right;">
 				<span (click)="element().zoomMemoEvent && element().zoomMemoEvent($event, element())"
@@ -844,7 +844,7 @@ element().isVisible) {
 			<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 				class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<select id="{{element().id}}" [ngModel]="element().dataSource?.[element().bindValue]"
 				class="form-control {{element().cssClass}}"
 				[ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
@@ -878,7 +878,7 @@ element().isVisible) {
 			<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 				class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<tip-qa-ui-drop-down [element]="element()" [dropDownSelection]="dropDownList()"
 				(onFocus)="helpModalListener(element().displayLabelID, element().helpdoc_key, element().helpdoc_key)">
 			</tip-qa-ui-drop-down>
@@ -901,7 +901,7 @@ element().isVisible) {
 			<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 				class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<select id="{{element().id}}" [ngModel]="element().dataSource?.[element().bindValue]"
 				class="form-control {{element().cssClass}}"
 				[ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
@@ -931,7 +931,7 @@ element().isVisible) {
 	<tip-qa-ui-label [element]="element()" [lang]="lang()" parent-selector=".tipui-label-in-root"
 		class="tipui-label"></tip-qa-ui-label>
 	<span [hidden]="!element().isRequired" class="required">*</span>
-	<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+	<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 	<div class="row no-gutters">
 		<div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
 			<select id="{{element().id}}" [ngModel]="element().dataSource?.[element().bindValue]"
@@ -962,7 +962,7 @@ element().isVisible) {
 	<tip-qa-ui-label [element]="element()" [lang]="lang()" parent-selector=".tipui-label-in-root"
 		class="tipui-label"></tip-qa-ui-label>
 	<span [hidden]="!element().isRequired" class="required">*</span>
-	<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+	<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 	<div class="row no-gutters">
 		<div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
 			<select id="{{element().id}}" [ngModel]="element().dataSource?.[element().bindValue]"
@@ -1011,7 +1011,7 @@ element().isVisible) {
 			<i [hidden]="!element().isDrilldown"
 				(click)="element().drilldownClickEvent && element().drilldownClickEvent($event, element())"
 				style="pointer-events: auto;cursor:pointer;" class="glyphicon glyphicon-info-sign"></i>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 		</div>
 	</div>
 </div>
@@ -1065,7 +1065,7 @@ element().isVisible) {
 			<tip-qa-ui-check-box [element]="element()" [value]="element().dataSource?.[element().bindValue]"
 				(valueChange)="updateElementValue($event)" [isDisabled]="element().isReadOnly || element().isDisabled">
 			</tip-qa-ui-check-box>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 		</div>
 	</div>
 </div>
@@ -1154,7 +1154,7 @@ element().isVisible) {
 				<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 					class="tipui-label"></tip-qa-ui-label>
 				<span [hidden]="!element().isRequired" class="required">*</span>
-				<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+				<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			</div>
 			<div class="row">
 				@for (option of element().radioGroupOptions; track option.id || option) {
@@ -1214,7 +1214,7 @@ element().isVisible) {
 				[ngClass]="{'tipui-checkbox-label': !element().typeCodeSetup}">
 			</tip-qa-ui-label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			@if (!element().typeCodeSetup) {
 			<div style="float: right;">
 				<span (click)="element().zoomMemoEvent && element().zoomMemoEvent($event, element())"
@@ -1355,7 +1355,7 @@ element().isVisible) {
 			<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12"
 				class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<tip-date-field inputId="{{element().id}}" type="date" max="{{element().max || '2999-12-31'}}"
 				min="{{element().min ||'1753-01-01'}}" [value]="element().dataSource?.[element().bindValue]"
 				(valueChange)="updateElementValue($event)"
@@ -1410,7 +1410,7 @@ element().isVisible) {
 				</span>
 			</div>
 			}
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<tip-date-field inputId="{{element().id}}" type="datetime" max="{{element().max || '2999-12-31 11:59 PM'}}"
 				min="{{element().min ||'1753-01-01 12:00 AM'}}" [value]="element().dataSource?.[element().bindValue]"
 				(valueChange)="updateElementValue($event)"
@@ -1447,7 +1447,7 @@ element().isVisible) {
 				{{lang()[element().displayLabelID] || element().label}}
 			</label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 		</div>
 	</div>
 	<div class="row">
@@ -1537,7 +1537,7 @@ element().isVisible) {
 		{{lang()[element().displayLabelID] || element().label}}
 	</label>
 	<span [hidden]="!element().isRequired" class="required">*</span>
-	<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+	<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 	<div class="row no-gutters">
 		<div class="col-xs-6 col-sm-6 col-lg-6 col-md-6">
 			<tip-date-field inputId="{{element().id}}" type="date" max="2999-12-31" min="1753-01-01"
@@ -1952,7 +1952,7 @@ element().isVisible) {
 				{{lang()[element().displayLabelID] || element().label}}
 			</label>
 			<span [hidden]="!element().isRequired" class="required">*</span>
-			<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<button id='tip-qa-uiButton24' style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary"
 				[hidden]="!element().isMachineCapable || element().isInPollingMode"
 				[disabled]="element().disableMachineEvent && element().disableMachineEvent(element())"
@@ -2305,7 +2305,7 @@ element().isVisible) {
 			{{lang()[element().displayLabelID] || element().label}}
 		</label>
 		<span [hidden]="!element().isRequired" class="required">*</span>
-		<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+		<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 		<input id="{{element().id}}" type="text"
 			(click)="element().ngClickEvent && element().ngClickEvent($event, element())"
 			maxlength="{{element().maxlength}}" [ngModel]="element().dataSource?.[element().bindValue]"
@@ -2356,7 +2356,7 @@ element().isVisible) {
 			{{lang()[element().displayLabelID] || element().label}}
 		</label>
 		<span [hidden]="!element().isRequired" class="required">*</span>
-		<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+		<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 		<input id="{{element().id}}" type="checkbox" [ngModel]="element().dataSource?.[element().bindValue]"
 			[readonly]="element().isReadOnly" [disabled]="element().isReadOnly || element().isDisabled"
 			(ngModelChange)="updateElementValue($event); element().ngChangeEvent && element().ngChangeEvent($event, element()); element().ngClickEvent && element().ngClickEvent($event, element());"
@@ -2389,7 +2389,7 @@ element().isVisible) {
 			{{lang()[element().displayLabelID] || element().label}}
 		</label>
 		<span [hidden]="!element().isRequired" class="required">*</span>
-		<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+		<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 		<tip-qa-ui-check-box [element]="element()" [value]="element().dataSource?.[element().bindValue]"
 			(valueChange)="updateElementValue($event)" [isDisabled]="element().isReadOnly || element().isDisabled">
 		</tip-qa-ui-check-box>
@@ -2420,7 +2420,7 @@ element().isVisible) {
 			{{lang()[element().displayLabelID] || element().label}}
 		</label>
 		<span [hidden]="!element().isRequired" class="required">*</span>
-		<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+		<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 		<input id="{{element().id}}" type="checkbox" [ngModel]="element().dataSource?.[element().bindValue]"
 			[readonly]="element().isReadOnly" [disabled]="element().isReadOnly || element().isDisabled"
 			(ngModelChange)="updateElementValue($event); element().ngChangeEvent && element().ngChangeEvent($event, element()); element().ngClickEvent && element().ngClickEvent($event, element());"
@@ -2454,7 +2454,7 @@ element().isVisible) {
 			{{lang()[element().displayLabelID] || element().label}}
 		</label>
 		<span [hidden]="!element().isRequired" class="required">*</span>
-		<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+		<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 		<tip-date-field inputId="{{element().id}}" type="date" max="{{element().max || '2999-12-31'}}"
 			[value]="element().dataSource?.[element().bindValue]" (valueChange)="updateElementValue($event)"
 			(click)="element().ngClickEvent && element().ngClickEvent($event, element())"
@@ -2496,7 +2496,7 @@ element().isVisible) {
 			{{lang()[element().displayLabelID] || element().label}}
 		</label>
 		<span [hidden]="!element().isRequired" class="required">*</span>
-		<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+		<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 		<tip-date-field inputId="{{element().id}}" type="datetime" max="{{element().max || '2999-12-31 11:59 PM'}}"
 			min="{{element().min ||'1753-01-01 12:00 AM'}}" [value]="element().dataSource?.[element().bindValue]"
 			(valueChange)="updateElementValue($event)"
@@ -2558,7 +2558,7 @@ element().isVisible) {
 			{{lang()[element().displayLabelID] || element().label}}
 		</label>
 		<span [hidden]="!element().isRequired" class="required">*</span>
-		<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+		<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 		<input id="{{element().id}}" type="text" validate-number maxlength="{{element().maxlength}}"
 			min="{{element().numMinValue}}" max="{{element().numMaxValue}}"
 			[ngModel]="element().dataSource?.[element().bindValue]"
@@ -2669,7 +2669,7 @@ element().isVisible) {
 			{{lang()[element().displayLabelID] || element().label}}
 		</label>
 		<span [hidden]="!element().isRequired" class="required">*</span>
-		<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+		<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 		<dx-html-editor id='tip-qa-uiHTMLEditor4' name="{{element().bindValue}}" class="form-control"
 			[ngClass]="{'required-field': element().drawRedBorder || element().isRequired}" height="83px"
 			valueType="html" (click)="element().ngClickEvent && element().ngClickEvent($event, element())"
@@ -2707,7 +2707,7 @@ element().isVisible) {
 			{{lang()[element().displayLabelID] || element().label}}
 		</label>
 		<span [hidden]="!element().isRequired" class="required">*</span>
-		<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+		<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 		<dx-html-editor id="{{element().id ? element().id+'_uiHTMLEditorId' : element().bindValue+'_uiHTMLEditorId'}}"
 			class="form-control" [ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
 			[ngStyle]="{'resize': element().disableResize ? '' : 'vertical'}" height="83px" valueType="html"
@@ -2753,7 +2753,7 @@ element().isVisible) {
 			{{lang()[element().displayLabelID] || element().label}}
 		</label>
 		<span [hidden]="!element().isRequired" class="required">*</span>
-		<validation-setup [element]="element()" [lang]="lang()"></validation-setup>
+		<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 		<select id="{{element().id}}" [ngModel]="element().dataSource?.[element().bindValue]" style="width: 200px;"
 			class="customElementInputBox"
 			[ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
