@@ -74,6 +74,7 @@ export class IpInspectCommonController extends BaseComponentController {
     readonly showIpCreateFormValidateMessage = signal<boolean>(false);
     isFromUIConfig: boolean;
     readonly isFromIpUiConfig = signal(false);
+    refreshDataSource = signal<number>(0);
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     adminDrawerView = signal<TipQaUiElement[]>([]);
     standardAuditObjectiveAttachSettings: any;

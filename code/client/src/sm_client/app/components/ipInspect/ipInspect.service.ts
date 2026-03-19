@@ -925,6 +925,17 @@ export class IpInspectService {
             }
         ];
 
+        const showHistory = context.ipTypeParamsDomain?.showIpTypeHistory;
+        [ ...createView, ...adminDrawerView ].forEach(el => {
+            if (el.isReadOnly !== true) {
+                if (el.isLockIconVisible === undefined) el.isLockIconVisible = false;
+                if (el.isRequiredIconVisible === undefined) el.isRequiredIconVisible = !showHistory;
+                if (el.isLookupIconVisible === undefined) el.isLookupIconVisible = !showHistory;
+                if (el.isNullIconVisible === undefined) el.isNullIconVisible = !showHistory;
+                if (el.isValidationIconVisible === undefined) el.isValidationIconVisible = !showHistory;
+            }
+        });
+
         return {
             createView,
             adminDrawerView
