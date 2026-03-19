@@ -1,6 +1,6 @@
 'use strict';
 
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
@@ -15,14 +15,15 @@ export type InventoryStatusDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class InventoryStatusDomain extends EventQueueService<InventoryStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, InventoryStatusDomainEventTypes> {
+    readonly originalGridDataSignal = signal<TempEmptyModel[]>([]);
+
     currentRecordIndex: number;
     currentGridResults: (TempEmptyModel) [];
     recordEdited: boolean;
     currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;};
-    
+
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -31,6 +32,13 @@ export class InventoryStatusDomain extends EventQueueService<InventoryStatusDoma
     tabInfoList: TabInfo[];
     viewOnly: boolean;
     formMode: string;
+
+    get originalGridData() {
+        return this.originalGridDataSignal();
+    }
+    set originalGridData(value: TempEmptyModel[]) {
+        this.originalGridDataSignal.set(value);
+    }
 
     constructor () {
         super();
@@ -59,13 +67,13 @@ export class InventoryStatusDomain extends EventQueueService<InventoryStatusDoma
         this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
-        this.originalGridData = [];
+        this.originalGridDataSignal.set([]);
         this.currentGridResults = [];
         this.currentSelectedRecord = null;
     }
 
     getOriginalGridData() {
-        return this.originalGridData;
+        return this.originalGridDataSignal();
     }
 
     getCurrentGridResults() {
@@ -85,7 +93,7 @@ export class InventoryStatusDomain extends EventQueueService<InventoryStatusDoma
     }
 
     setOriginalGridData(originalGridData: TempEmptyModel[]) {
-        this.originalGridData = originalGridData;
+        this.originalGridDataSignal.set(originalGridData);
     }
 
     setCurrentGridResults(currentGridResults: TempEmptyModel[]) {

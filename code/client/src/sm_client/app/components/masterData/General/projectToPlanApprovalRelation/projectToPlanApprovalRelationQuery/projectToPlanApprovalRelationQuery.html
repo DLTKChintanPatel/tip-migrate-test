@@ -1,16 +1,16 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
 
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
         <div class="row">
             <div class="col-md-6 has-feedback">
-                <label>{{vari[0].PROJECT}}</label>
+                <label>{{lang().PROJECT}}</label>
                 <input id='projectToPlanApprovalRelationQuery1' type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.project"
-                (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:0')" >
+                (focus)="helpModalListener(lang().PROJECT, 'Project_Number', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:0')" >
                 <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
@@ -18,9 +18,9 @@
         </div>
         <div class="row">
             <div class="col-md-6 has-feedback">
-                <label>{{vari[0].CONTRACT}}</label>
+                <label>{{lang().CONTRACT}}</label>
                 <input id='projectToPlanApprovalRelationQuery2' type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.contract"
-                (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:1')" >
+                (focus)="helpModalListener(lang().CONTRACT, 'Contract', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:1')" >
                 <span (click)="openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
@@ -28,16 +28,16 @@
         </div>
         <div class="row">
             <div class="col-md-6 has-feedback">
-                <label>{{vari[0].PRIORITY_RATING}}</label>
+                <label>{{lang().PRIORITY_RATING}}</label>
                 <input id='projectToPlanApprovalRelationQuery3' type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.priorityRating"
-                (focus)="helpModalListener(vari[0].PRIORITY_RATING, 'Priority_Rating', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:2')" >
+                (focus)="helpModalListener(lang().PRIORITY_RATING, 'Priority_Rating', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:2')" >
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 has-feedback">
-                <label>{{vari[0].LOGIN_ID}}</label>
+                <label>{{lang().LOGIN_ID}}</label>
                 <input id='projectToPlanApprovalRelationQuery4' type="text" class="form-control" [(ngModel)]="domain.queryData.loginId"
-                (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:3')" >
+                (focus)="helpModalListener(lang().LOGIN_ID, 'Login_ID', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:3')" >
                 <span (click)="openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
@@ -48,14 +48,14 @@
 </tip-code-maintenance-query>
 
 
-<tip-project-find-form [lang]="vari[0]" 
+<tip-project-find-form [lang]="lang()" 
     (onOkClicked)="projectFindFormOkClicked($event)">
 </tip-project-find-form>
 
-<tip-contract-find-form [lang]="vari[0]" 
+<tip-contract-find-form [lang]="lang()" 
     (onOkClicked)="contractFindFormOkClicked($event)">
 </tip-contract-find-form>
 
-<tip-login-id-find-form [lang]="vari[0]" 
+<tip-login-id-find-form [lang]="lang()" 
     (onOkClicked)="loginIdFindFormOkClicked($event)">
 </tip-login-id-find-form>

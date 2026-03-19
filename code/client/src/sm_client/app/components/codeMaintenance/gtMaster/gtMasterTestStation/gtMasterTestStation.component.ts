@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, effect, viewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -41,6 +41,7 @@ export interface GtTstStationResponseDTOExtendedType extends GtTstStationRespons
     selector: 'gt-master-test-station',
     templateUrl: './gtMasterTestStation.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -77,22 +78,30 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     testStationAuditTrailGridHelper: GridHelper;
     testStationListConfig: TipGridConfig<GtTstStationResponseDTO>;
     testStationAuditTrailGridConfig: TipGridConfig<GtTstStationResponseDTO>;
-    
-    @ViewChild('testStationListGrid') testStationListGridComponent: GridComponent;
-    @ViewChild('testStationAuditTrailGrid') testStationAuditTrailGridComponent: GridComponent;
 
+    testStationListGridComponent = viewChild.required<GridComponent>('testStationListGrid');
+    testStationAuditTrailGridComponent = viewChild.required<GridComponent>('testStationAuditTrailGrid');
+
+    assetNumberFindFormRef = viewChild<AssetNumberFindFormComponent>(AssetNumberFindFormComponent);
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
-    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
-        this.assetNumberFindForm.componentSetter(e);
-    }
-    
-    constructor(private gtMasterTestStationService: GtMasterTestStationService, public gtMasterService: GtMasterService, 
-        public domain: GtMasterDomain, 
+
+    constructor(private gtMasterTestStationService: GtMasterTestStationService, public gtMasterService: GtMasterService,
+        public domain: GtMasterDomain,
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
         public gtTypeDomain: GtTypeDomain,
         router: Router) {
         super("gtMasterTestStation", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
+        this.setupLazyLoadedComponentEffects();
+    }
+
+    private setupLazyLoadedComponentEffects(): void {
+        effect(() => {
+            const component = this.assetNumberFindFormRef();
+            if (component) {
+                this.assetNumberFindForm.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
     }
 
     ngOnInit(): void {
@@ -105,10 +114,10 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         this.gridCanEdit = !this.tabViewOnly;
 
         this.gtMasterTestStationListGridData = [];
-        if (this.domain.currentSelectedRecord) {
+        if (this.domain.currentSelectedRecord()) {
             this.getMasterTestStation();
             if (this.domain.gtMaster) {
-                this.domain.gtMaster.useAsTstStation = this.domain.currentSelectedRecord.useAsTstStation;
+                this.domain.gtMaster.useAsTstStation = this.domain.currentSelectedRecord().useAsTstStation;
             }
         }
         this.getStockRoomLocationsList();
@@ -123,26 +132,26 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         });
 
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
         });
 
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
             this.getMasterTestStation();
         });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
             this.getStockRoomLocationsList();
             this.getMasterTestStation();
         });
 
-        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        if (this.domain.currentSelectedRecord() && this.domain.recordEdited() == false) {
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
         }
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
             this.getStockRoomLocationsList();
             this.getMasterTestStation();
         });
@@ -153,16 +162,16 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     }
 
     ngAfterViewInit(): void {
-        this.testStationListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridTestStationListContainer, this.gridTestStationListGenericName, this.testStationListGridComponent.getGridInstance());
+        this.testStationListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridTestStationListContainer, this.gridTestStationListGenericName, this.testStationListGridComponent().getGridInstance());
         this.testStationListConfig = this.getMasterTestListGridConfigs();
 
-        this.testStationAuditTrailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.testStationAuditTrailGridContainer, this.testStationAuditTrailGenericName, this.testStationAuditTrailGridComponent.getGridInstance());
+        this.testStationAuditTrailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.testStationAuditTrailGridContainer, this.testStationAuditTrailGenericName, this.testStationAuditTrailGridComponent().getGridInstance());
     }
 
     dataModified() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+        if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
             this.relationDataEdited = true;
-            this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
+            this.lockGtMasterRecord(this.domain.currentSelectedRecord().toolNum);
         }
     }
 
@@ -173,15 +182,15 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     }
 
     getMasterTestStation() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+        if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
             let params: GtTstStationRequestDTO = {
-                "toolNum":      this.domain.currentSelectedRecord.toolNum,
+                "toolNum":      this.domain.currentSelectedRecord().toolNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.gtMasterTestStationService.getgtMasterTestStation(params)
                 .subscribe(data=>{
                     if (data.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.testStationData = data.gtTstStationList;
@@ -189,15 +198,15 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                         this.useAsTestStation = true;
                         this.relationDataEdited = false;
 
-                        if (!this.domain.viewOnly) {
+                        if (!this.domain.viewOnly()) {
                             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                            this.checkRecordLockStatus(this.domain.currentSelectedRecord.toolNum).then(data => {
+                            this.checkRecordLockStatus(this.domain.currentSelectedRecord().toolNum).then(data => {
                                 if (!this.objectIsEmpty(data)) {
                                     if (data.message) {
                                         this.warningMessage = this.getVariMessage(data.message);
                                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                     } else if (data.isLocked && this.domain.lockedByOther) {
-                                        this.domain.viewOnly = true;
+                                        this.domain.viewOnly.set(true);
                                         this.tabViewOnly = true;
                                         if (data.lockedBy != this.userData.loginId) {
                                             this.warningMessage = this.generateRecordLockInfoMessage(data);
@@ -205,15 +214,15 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                                         }
                                     } else {
                                         if (this.notificationService) {
-                                            this.manageSubscription("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                                            this.manageSubscription("GT" + this.domain.currentSelectedRecord().toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                                         }
                                     }
                                 }
                             });
                         }
-                        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+                        if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
                             if (this.notificationService) {
-                                this.manageSubscription("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                                this.manageSubscription("GT" + this.domain.currentSelectedRecord().toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                             }
                         }
                     }
@@ -222,13 +231,13 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     }
 
     updateGridRow() {
-        let dataGrid = this.testStationListGridComponent.getGridInstance();
+        let dataGrid = this.testStationListGridComponent().getGridInstance();
         dataGrid.selectRows([this.currentTestStationSelectedRecord], false);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.masterTestStationRecordIndex, this.currentTestStationSelectedRecord);
     }
 
     addTestStation() {
-        if (this.domain.recordEdited) {
+        if (this.domain.recordEdited()) {
             this.warningMessage = this.getVariMessage('PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING');
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (this.domain.gtMaster.useAsTstStation != 'T') {
@@ -251,7 +260,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
 
     deleteTestStationData() {
         if (this.currentTestStationSelectedRecord && this.currentTestStationSelectedRecord.businessUnit) {
-            this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
@@ -263,11 +272,11 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     deleteTestStation() {
         let params: GtTstStationRequestListDTO = {
             "gtTstStationRequestList": [],
-            "toolNum":                 this.domain.currentSelectedRecord.toolNum
+            "toolNum":                 this.domain.currentSelectedRecord().toolNum
         };
         let gtTstStationRequest = {
             "gtMasterPk":   this.currentTestStationSelectedRecord.gtMasterPk,
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNum":      this.domain.currentSelectedRecord().toolNum,
             "subToolNum":   this.currentTestStationSelectedRecord.subToolNum,
             "businessUnit": this.currentTestStationSelectedRecord.businessUnit,
             "isDeleted":    true
@@ -278,14 +287,14 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                 this.warningMessage = data.message;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
-                    super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
+                if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
+                    super.unlockGtMaster(this.domain.currentSelectedRecord().toolNum);
                 }
                 this.domain.testStationData = data.gtTstStationList;
                 this.gtMasterTestStationListGridData = this.domain.testStationData ? this.domain.testStationData : [];
                 this.masterTestStationRecordIndex = Math.max(this.masterTestStationRecordIndex - 1, 0);
                 this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[this.masterTestStationRecordIndex] ? this.gtMasterTestStationListGridData[this.masterTestStationRecordIndex] : {};
-                this.testStationListGridComponent.getGridInstance().refresh();
+                this.testStationListGridComponent().getGridInstance().refresh();
             }
         });
     }
@@ -313,7 +322,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     saveUpdateTestStation(data) {
         let params: GtTstStationRequestListDTO = {
             "gtTstStationRequestList": [],
-            "toolNum":                 this.domain.currentSelectedRecord.toolNum,
+            "toolNum":                 this.domain.currentSelectedRecord().toolNum,
             "singleSelection":         !this.multiSelectProgramFindForm
         };
         let exists: boolean;
@@ -357,7 +366,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                     params.gtTstStationRequestList.push(gtTstStationRequest);
                     // params.oldRecordKey = this.oldRecord.gtMasterPk ? this.oldRecord.gtMasterPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_SUB_TOOL_NUM_EXIST;
+                    this.warningMessage = this.lang().DUPLICATE_SUB_TOOL_NUM_EXIST;
                     let duplicateRecord = data[i];
                     let isMultiSelected = this.multiSelectProgramFindForm;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
@@ -372,14 +381,14 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                 }
             } else {
                 exists = true;
-                this.warningMessage = this.vari[0].ENTER_VALID_SUB_TOOL_NUMBER;
+                this.warningMessage = this.lang().ENTER_VALID_SUB_TOOL_NUMBER;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
         if (!exists) {
             this.gtMasterTestStationService.saveAndUpdateGtTstStation(params).subscribe(result => {
                 if (result.message) {
-                    this.warningMessage = this.vari[0][result.message] ? this.vari[0][result.message] : result.message;
+                    this.warningMessage = this.lang()[result.message] ? this.lang()[result.message] : result.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 if (result.gtTstStationList && result.gtTstStationList.length > 0) {
@@ -394,8 +403,8 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                     this.domain.testStationData = result.gtTstStationList;
                     this.gtMasterTestStationListGridData = this.domain.testStationData ? this.domain.testStationData : [];
                     this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[this.masterTestStationRecordIndex] ? this.gtMasterTestStationListGridData[this.masterTestStationRecordIndex] : {};
-                    this.testStationListGridComponent.getGridInstance().refresh();
-                    super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
+                    this.testStationListGridComponent().getGridInstance().refresh();
+                    super.unlockGtMaster(this.domain.currentSelectedRecord().toolNum);
                 }
             });
         }
@@ -412,7 +421,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                     this.masterTestStationRecordIndex--;
                     this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[this.masterTestStationRecordIndex];
                 }
-                let dataGrid = this.testStationListGridComponent.getGridInstance();
+                let dataGrid = this.testStationListGridComponent().getGridInstance();
                 dataGrid.selectRows([this.currentTestStationSelectedRecord], false);
             }
         } else {
@@ -421,7 +430,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         }
         this.relationDataEdited = false;
         this.testStationNewRecord = false;
-        super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
+        super.unlockGtMaster(this.domain.currentSelectedRecord().toolNum);
     }
 
     getMasterTestListGridConfigs() {
@@ -468,7 +477,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                     this.currentTestStationSelectedRecord = e.data;
                     this.masterTestStationRecordIndex = this.gtMasterTestStationListGridData.indexOf(e.data);
                 }
-                let dataGrid = this.testStationListGridComponent.getGridInstance();
+                let dataGrid = this.testStationListGridComponent().getGridInstance();
                 dataGrid.selectRows([this.currentTestStationSelectedRecord], false);
                 if ((this.currentTestStationSelectedRecord.businessUnit != this.userData.businessUnit)) {
                     this.disableDeleteButton = true;
@@ -486,11 +495,11 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                     this.currentTestStationSelectedRecord = e.data;
                     this.masterTestStationRecordIndex = this.gtMasterTestStationListGridData.indexOf(e.data);
                 }
-                let dataGrid = this.testStationListGridComponent.getGridInstance();
+                let dataGrid = this.testStationListGridComponent().getGridInstance();
                 dataGrid.selectRows([this.currentTestStationSelectedRecord], false);
             }
 
-            if ((e.data && e.data.businessUnit != this.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
+            if ((e.data && e.data.businessUnit != this.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly()) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("subToolNum", "allowEditing", false);
                 e.component.columnOption("locationCode", "allowEditing", false);
@@ -571,17 +580,17 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     }
 
     allowPrev() {
-        return (this.gtMasterTestStationListGridData && this.domain.saveDataDisable && this.masterTestStationRecordIndex > 0) ? true : false;
+        return (this.gtMasterTestStationListGridData && this.domain.saveDataDisable() && this.masterTestStationRecordIndex > 0) ? true : false;
     }
 
     allowNext() {
-        return (this.gtMasterTestStationListGridData && this.domain.saveDataDisable && this.masterTestStationRecordIndex < (this.gtMasterTestStationListGridData.length - 1)) ? true : false;
+        return (this.gtMasterTestStationListGridData && this.domain.saveDataDisable() && this.masterTestStationRecordIndex < (this.gtMasterTestStationListGridData.length - 1)) ? true : false;
     }
 
     openGridAssetNumberFindForm(index: number) {
         if (this.gridCanEdit) {
             this.multiSelectProgramFindForm = false;
-            let datagrid = this.testStationListGridComponent.getGridInstance();
+            let datagrid = this.testStationListGridComponent().getGridInstance();
             this.LocationGridkey = datagrid.getKeyByRowIndex(index);
             // if (this.relationDataEdited && this.LocationGridkey != this.currentTestStationSelectedRecord) {
             //     return;
@@ -610,7 +619,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     }
 
     openAssetNumberFindForm() {
-        if (this.domain.recordEdited) {
+        if (this.domain.recordEdited()) {
             this.warningMessage = this.getVariMessage('PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING');
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (this.domain.gtMaster.useAsTstStation != 'T') {
@@ -635,12 +644,12 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     }
 
     showTestStationAuditTrail() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.toolNum) {
+        if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().businessUnit && this.domain.currentSelectedRecord().toolNum) {
             this.testStationAuditTrailGridConfig = this.getGridConfigForAuditTrail();
             this.testStationAuditTrailData = [];
             let params: GtTestStationAuditRequestDTO = {
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-                "toolNum":      this.domain.currentSelectedRecord.toolNum
+                "businessUnit": this.domain.currentSelectedRecord().businessUnit,
+                "toolNum":      this.domain.currentSelectedRecord().toolNum
             };
 
             this.gtMasterTestStationService.getTestStationAuditTrail(params).subscribe(data =>{
@@ -657,7 +666,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
 
     getGridConfigForAuditTrail() {
         let testStationAuditTrailGridConfig = GridComponent.getGridDefaultConfig(this.testStationAuditTrailGridContainer);
-        testStationAuditTrailGridConfig.columns = this.gtMasterTestStationService.getAuditTrailGridColumns(this.vari[0]);
+        testStationAuditTrailGridConfig.columns = this.gtMasterTestStationService.getAuditTrailGridColumns(this.lang());
         testStationAuditTrailGridConfig.height = 350;
         testStationAuditTrailGridConfig.stateStoring = this.testStationAuditTrailGridHelper.initGridStateStoring();
         testStationAuditTrailGridConfig.toolbar = this.testStationAuditTrailGridHelper.getToolBarConfig(testStationAuditTrailGridConfig.columns);
@@ -665,20 +674,20 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     }
 
     disableDeleteBtn() {
-        return this.domain.recordEdited || this.tabViewOnly || this.domain.isGtMasterRecReadOnly || !this.useAsTestStation || this.relationDataEdited == true;
+        return this.domain.recordEdited() || this.tabViewOnly || this.domain.isGtMasterRecReadOnly() || !this.useAsTestStation || this.relationDataEdited == true;
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
-        if (this.domain.currentSelectedRecord) {
+        if (this.domain.currentSelectedRecord()) {
             switch (eventType) {
                 case "stateChange":
                     if (transitionInfo) {
-                        if (this.relationDataEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+                        if (this.relationDataEdited && this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             doLogout = false;
-                            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                            this.warningMessage = this.lang().SAVE_DATA_WARNING;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             doLogout = false;
                             break;
@@ -699,10 +708,10 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                 case "tip:logout":
                     // TODO: Fix hlog usage - $log.info("unloadHandler");
                     super.cleanup();
-                    if (this.domain.gtMaster && this.domain.currentSelectedRecord.toolNum) {
+                    if (this.domain.gtMaster && this.domain.currentSelectedRecord().toolNum) {
                         this.saveGtMasterDataToDb(true);
-                        super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
-                        this.notificationService.unsubscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
+                        super.unlockGtMaster(this.domain.currentSelectedRecord().toolNum);
+                        this.notificationService.unsubscribe("GT" + this.domain.currentSelectedRecord().toolNum + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;
@@ -712,9 +721,9 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     }
 
     testStationToggled() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+        if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
             this.domain.recordIsEdited();
-            this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
+            this.lockGtMasterRecord(this.domain.currentSelectedRecord().toolNum);
         }
     }
 
@@ -737,7 +746,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     }
 
     actualValidateSubToolNum(subToolNum, rowIndex, cellElement) {
-        let dataGrid = this.testStationListGridComponent.getGridInstance();
+        let dataGrid = this.testStationListGridComponent().getGridInstance();
         let index = this.assetNumberList.findIndex(row => row.toolNum == subToolNum);
         if (index > -1) {
             this.LocationGridkey = dataGrid.getKeyByRowIndex(rowIndex);
@@ -764,5 +773,11 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         this.LocationGridkey.calDueDate = data.calDueDate;
         this.LocationGridkey.gtype = data.gtype;
         this.dataModified();
+    }
+
+    updateUseAsTstStation(value: string): void {
+        this.domain.gtMaster.useAsTstStation = value;
+        this.domain.refreshDataSource.update(val => val + 1);
+        this.testStationToggled();
     }
 }// Missing CommonModule export

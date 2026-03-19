@@ -25,26 +25,29 @@ public class LoggedInUsersDAO extends BaseDAO {
     private GSetupDAO gSetupDAO;
 
     @Transactional
-    public List<LoggedInUsersList> getLoggedInUsers(boolean showAllBu, String businessUnit) {
+    public List<LoggedInUsersList> getLoggedInUsers(boolean showAllBu, String businessUnit, String loginId, boolean isLastActivity) {
         List<LoggedInUsersList> response = new ArrayList<>();
 
         Session session = sessionFactory.getCurrentSession();
-
-        final long ONE_MINUTE_IN_MILLIS = 60000;
-        short minute = gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER).getInactiveUserTime();
-        if (minute < 1) {
-            minute = 60;
-        }
+// No need for Cleanup Delete of logged in users on polling method. We have a cleanup in StaleAuditRecordsCleanUpUtility which runs on the cron. This will just cause heap issues.
+//        final long ONE_MINUTE_IN_MILLIS = 60000;
+//        short minute = gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER).getInactiveUserTime();
+//        if (minute < 1) {
+//            minute = 60;
+//        }
         List<GLoggedInUsers> toDelete = new ArrayList<>();
 
-        Date date = dateUtils.getCurrentUTCDate();
-        long t = date.getTime();
-        Date cutoff = new Date(t - (minute * ONE_MINUTE_IN_MILLIS));
+//        Date date = dateUtils.getCurrentUTCDate();
+//        long t = date.getTime();
+//        Date cutoff = new Date(t - (minute * ONE_MINUTE_IN_MILLIS));
 
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orders = new ArrayList<>();
         if(!showAllBu) {
             conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        }
+        if(isLastActivity) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
         }
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "connectTime"));
 
@@ -60,17 +63,18 @@ public class LoggedInUsersDAO extends BaseDAO {
             cur.setWorkflow(items.getWorkflow());
             cur.setReadOnly(items.getReadOnly());
 
-            if (cutoff.after(items.getLastActive())) {
-                toDelete.add(items);
-            } else {
-                response.add(cur);
-            }
+//            if (cutoff.after(items.getLastActive())) {
+//                toDelete.add(items);
+//            } else {
+//                response.add(cur);
+//            }
+            response.add(cur);
         }
-        if (toDelete.size() > 0) {
-            for(GLoggedInUsers item : toDelete) {
-                session.delete(item);
-            }
-        }
+//        if (toDelete.size() > 0) {
+//            for(GLoggedInUsers item : toDelete) {
+//                session.delete(item);
+//            }
+//        }
 
         return response;
     }

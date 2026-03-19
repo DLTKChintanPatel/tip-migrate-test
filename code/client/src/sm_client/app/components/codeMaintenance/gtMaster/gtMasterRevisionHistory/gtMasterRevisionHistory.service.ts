@@ -131,7 +131,7 @@ export class GtMasterRevisionHistoryService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'totalNumUses',
+                "dataField": 'calUses',
                 "caption":   lang.USES_SINCE_LAST_CALIBRATION_INSPECTION
             },
             {

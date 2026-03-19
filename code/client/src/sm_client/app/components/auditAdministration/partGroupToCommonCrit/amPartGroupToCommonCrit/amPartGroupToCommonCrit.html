@@ -1,27 +1,27 @@
 <!-- --ignore-html-conversion -->
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.currentSelectedRecord" (recordChange)="recordChanged($event)">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="domain.currentSelectedRecord" (recordChange)="recordChanged($event)">
     <div role="tabpanel" class="tab-pane active" id="tab_audit_list">
         <div id="" class="white-bk">
             <div class="row ">
                 <div class="col-md-8 col-xs-12">
-                    <button id='amPartGroupToCommonCritButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="!domain.currentSelectedRecord || domain.isViewOnly() || relationDataEdited || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
+                    <button id='amPartGroupToCommonCritButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="!domain.currentSelectedRecord || domain.isViewOnly() || relationDataEdited || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openCommonCritQueryModal()">{{lang().INSERT_MULTIPLE}}</button>
                 </div>
                 <div class="col-md-4">
                     <div class="pull-right">
-                        <button id='amPartGroupToCommonCritButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.currentSelectedRecord || relationDataEdited || domain.isViewOnly()) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
+                        <button id='amPartGroupToCommonCritButton2' class="btn" attr.title="{{lang().NEW}}" [disabled]="(!domain.currentSelectedRecord || relationDataEdited || domain.isViewOnly()) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
                             (click)="addPartGroupCommonCrit()">
                             <i class="glyphicon glyphicon-plus noMargin"></i>
                         </button>
-                        <button id='amPartGroupToCommonCritButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!domain.currentSelectedRecord || relationDataEdited  || domain.isViewOnly()) || (userData.businessUnit != currentSelectedRecord?.businessUnit)"
+                        <button id='amPartGroupToCommonCritButton3' class="btn" attr.title="{{lang().DELETE}}" [disabled]="(!domain.currentSelectedRecord || relationDataEdited  || domain.isViewOnly()) || (userData.businessUnit != currentSelectedRecord?.businessUnit)"
                             (click)="openDeleteConfirmationModal()">
                             <i class="glyphicon glyphicon-minus noMargin"></i>
                         </button>
-                        <button id='amPartGroupToCommonCritButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!relationDataEdited || domain.isViewOnly()"
+                        <button id='amPartGroupToCommonCritButton4' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!relationDataEdited || domain.isViewOnly()"
                             (click)="saveAMPartGroupToCommonCritData()">
                             <i class="glyphicon glyphicon-ok noMargin"></i>
                         </button>
-                        <button id='amPartGroupToCommonCritButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!relationDataEdited || domain.isViewOnly()"
+                        <button id='amPartGroupToCommonCritButton5' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!relationDataEdited || domain.isViewOnly()"
                             (click)="rowCancelChanges()">
                             <i class="glyphicon glyphicon-remove noMargin"></i>
                         </button>
@@ -42,7 +42,7 @@
                         {templateName: 'commCritViewTemplate', template: commCritViewTemplate},
                         {templateName: 'commCritEditTemplate', template: commCritEditTemplate},
                     ]"
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
@@ -70,7 +70,7 @@
         </div>
     </ng-template>
     
-    <tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+    <tip-common-criteria-find-form [lang]="lang()" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
 </tip-code-maintenance-form-view>
 
 

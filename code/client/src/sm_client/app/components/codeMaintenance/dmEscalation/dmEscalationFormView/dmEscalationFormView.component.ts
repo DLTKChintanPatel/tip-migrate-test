@@ -43,7 +43,6 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
     navigationService: NavigationService;
     newDmEscalationRecord: any;
     record: DmDocument;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -104,7 +103,7 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -124,7 +123,7 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
 
     drilldownEscalationId() {
         // TODO: Fix hlog usage - $log.info("drilldownEscalationId");
-         this.infoDrilldown.viewInfoDrilldown(this.record.lastEscLoginid, this.vari[0].LAST_ESC_ID, INFO_DRILLDOWN_TYPE.ASSIGNTO);
+         this.infoDrilldown.viewInfoDrilldown(this.record.lastEscLoginid, this.lang().LAST_ESC_ID, INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     findEscalationId() {
@@ -149,7 +148,7 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
                     .subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
-                                let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+                                let warningMessage = this.lang().ENTER_VALID_LOGINID;
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 resolve(false);
                             }

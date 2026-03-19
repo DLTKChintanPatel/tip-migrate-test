@@ -155,8 +155,8 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
 
     initQueryData(): void {
         this.domain.userData = {
-            "partTypeChoice": [ { "id": 'D', "name": this.vari[0].DETAIL }, { "id": 'A', "name": this.vari[0].ASSEMBLY } ],
-            "faiTypeChoice":  [ { "id": 'P', "name": this.vari[0].PARTIAL }, { "id": 'F', "name": this.vari[0].FULL } ]
+            "partTypeChoice": [ { "id": 'D', "name": this.lang().DETAIL }, { "id": 'A', "name": this.lang().ASSEMBLY } ],
+            "faiTypeChoice":  [ { "id": 'P', "name": this.lang().PARTIAL }, { "id": 'F', "name": this.lang().FULL } ]
         };
     }
 

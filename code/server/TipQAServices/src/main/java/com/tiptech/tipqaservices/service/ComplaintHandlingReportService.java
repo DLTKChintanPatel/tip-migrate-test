@@ -220,7 +220,7 @@ public class ComplaintHandlingReportService {
     public ReportResponseDTO getProcessReport(ChProcessReportRequestDTO req) throws Exception {
 
         ReportResponseDTO response = new ReportResponseDTO();
-
+        
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chProcess" + File.separator;
         if ("listOfAllCh".equals(req.getReportOption())) {

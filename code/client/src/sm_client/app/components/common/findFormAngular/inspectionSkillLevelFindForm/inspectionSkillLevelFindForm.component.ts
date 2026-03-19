@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -27,7 +27,7 @@ import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gIn
 })
 
 export class InspectionSkillLevelFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
@@ -67,22 +67,22 @@ export class InspectionSkillLevelFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   this.lang.SKILL_LEVEL
+                "caption":   this.lang()?.SKILL_LEVEL
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             },
             {
                 "alignment":          'center',
                 "dataField":          'appliesToAm',
-                "caption":            this.lang.APPLIES_TO_AM,
+                "caption":            this.lang()?.APPLIES_TO_AM,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true) ? true : false;
@@ -92,7 +92,7 @@ export class InspectionSkillLevelFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToIp',
-                "caption":            this.lang.APPLIES_TO_IP,
+                "caption":            this.lang()?.APPLIES_TO_IP,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
@@ -102,7 +102,7 @@ export class InspectionSkillLevelFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToRi',
-                "caption":            this.lang.APPLIES_TO_RI,
+                "caption":            this.lang()?.APPLIES_TO_RI,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true) ? true : false;
@@ -112,7 +112,7 @@ export class InspectionSkillLevelFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToNc',
-                "caption":            this.lang.APPLIES_TO_NC,
+                "caption":            this.lang()?.APPLIES_TO_NC,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
@@ -122,7 +122,7 @@ export class InspectionSkillLevelFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToCa',
-                "caption":            this.lang.APPLIES_TO_CA,
+                "caption":            this.lang()?.APPLIES_TO_CA,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true) ? true : false;
@@ -132,7 +132,7 @@ export class InspectionSkillLevelFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToGt',
-                "caption":            this.lang.APPLIES_TO_GT,
+                "caption":            this.lang()?.APPLIES_TO_GT,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToGt == 'T' || data.appliesToGt == true) ? true : false;
@@ -142,7 +142,7 @@ export class InspectionSkillLevelFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToSn',
-                "caption":            this.lang.APPLIES_TO_SN,
+                "caption":            this.lang()?.APPLIES_TO_SN,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToSn == 'T' || data.appliesToSn == true) ? true : false;
@@ -152,17 +152,17 @@ export class InspectionSkillLevelFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'trainingType',
-                "caption":   this.lang.TRAINING_TYPE
+                "caption":   this.lang()?.TRAINING_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'trainingTypeCode',
-                "caption":   this.lang.TRAINING_TYPE_CODE
+                "caption":   this.lang()?.TRAINING_TYPE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillClass',
-                "caption":   this.lang.SKILL_CLASSIFICATION
+                "caption":   this.lang()?.SKILL_CLASSIFICATION
             }
     ];
 
@@ -182,7 +182,7 @@ export class InspectionSkillLevelFindFormComponent implements OnInit {
         };
         this.angularDataService.getInspectionSkillLevelList(params).subscribe(data =>{
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.gInspSkillLevel;

@@ -42,7 +42,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
     }
 
     moveToRelatedScreenOnGridClick(recordSn, moduleName) : void {
-        if (recordSn && !this.domain.isShopFloorTc) {
+        if (recordSn && !this.domain.isShopFloorTc()) {
             let recordSnList = [];
             switch (moduleName) {
                 case "NC":

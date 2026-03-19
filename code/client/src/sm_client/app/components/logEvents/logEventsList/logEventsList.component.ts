@@ -31,7 +31,6 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
     logEventsListService : LogEventsListService;
     domain : LogEventsDomain;
     angularDataService : AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SnLogEventSummaryDTO> = {};
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -47,8 +46,6 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
         this.logEventsListService = logEventsListService;
         this.domain = logEventsDomain;
         this.angularDataService = tipSharedService.angularDataService;
-        this.vari = this.angularDataService.languageObject;
-
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_GRID_GENERIC_NAME;
     }
@@ -60,7 +57,7 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
     ngAfterViewInit() : void {
        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SnLogEventSummaryDTO, LogEventsDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
            this.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-           this.logEventsListService.getListGridColumns(this.vari[0]),
+           this.logEventsListService.getListGridColumns(this.lang()),
            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
@@ -77,7 +74,7 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
 
     drilldownPlanner(partPlanner) : void {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.showInfoDrilldownFrom(partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+            this.showInfoDrilldownFrom(partPlanner, this.lang().PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
         }, 100);
     }
 

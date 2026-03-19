@@ -3,97 +3,104 @@
     <div id="NCClosureId" class="white-bk">
         <div class="row">
             <div class="col-sm-3">
-                <button id='ncClosureButton1' class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickFirst()" attr.title="{{vari[0].FIRST_LETTER}}">
+                <button id='ncClosureButton1' class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickFirst()" attr.title="{{lang().FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button id='ncClosureButton2' class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickPrevious()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
+                <button id='ncClosureButton2' class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickPrevious()" attr.title="{{lang().PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button id='ncClosureButton3' class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickNext()" attr.title="{{vari[0].NEXT_LETTER}}">
+                <button id='ncClosureButton3' class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickNext()" attr.title="{{lang().NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button id='ncClosureButton4' class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
+                <button id='ncClosureButton4' class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickLast()" attr.title="{{lang().LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
             </div>
             <div class="col-sm-9">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button id='ncClosureButton5' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData.isWebAdmin" [disabled] = "ncTypeSetupDomain.screenIsViewOnly" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess || isNcNonTraceable || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
-                        <button id='ncClosureButton6' class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardClosure()" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{vari[0].STANDARD_CLOSURE}}</button>
-                        <button id='ncClosureButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()" [disabled]="!ncLineItem?.isTaskPlanEnable || !domain.relatedNcTypeAllowsEdit">{{vari[0].TASK_PLANNING}}</button>
+                        <button id='ncClosureButton5' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig() || !userData.isWebAdmin" [disabled] = "ncTypeSetupDomain.screenIsViewOnly" (click) ="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!canAllocateDeallocate()">{{lang().ALLOCATE_OR_DEALLOCATE}}</button>
+                        <button id='ncClosureButton6' class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardClosure()" [disabled]="!canShowStandardClosure()">{{lang().STANDARD_CLOSURE}}</button>
+                        <button id='ncClosureButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()" [disabled]="!canOpenTaskPlanning()">{{lang().TASK_PLANNING}}</button>
                         <button id='ncClosureButton8' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(ncType.typeClsPopup)"
                             [ngClass]="{'required-button': isPopupRequired()}"
-                            [disabled]="isPopupDetailsDisabled()">{{vari[0].POP_UP_DETAILS}}</button>
+                            [disabled]="isPopupDetailsDisabled()">{{lang().POP_UP_DETAILS}}</button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <tip-admin-ui-drawer 
-            connectWith="#NCClosureId .tipitem"
-            [elementsArray]="NCDrawerView"
-            [isVisible]="true"
-            [lang]="vari[0]"
-            *ngIf="isFromNcUIConfig && userData.isWebAdmin"
-            [sortableOptions]="sortableOptionsNCDrawer">
-        </tip-admin-ui-drawer>
+        @if (isFromNcUIConfig() && userData.isWebAdmin) {
+            <tip-admin-ui-drawer
+                connectWith="#NCClosureId .tipitem"
+                [elementsArray]="NCDrawerView"
+                [isVisible]="true"
+                [lang]="lang()"
+                [sortableOptions]="sortableOptionsNCDrawer">
+            </tip-admin-ui-drawer>
+        }
         <div>
-            <tip-ui-sortable
-                connectWith="#NCClosureId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="generalView"
-                [options]="sortableOptionsGeneralView"
-                *ngIf="isFromNcUIConfig || (generalView && generalView.length > 0)">
-                <b>{{vari[0].GENERAL}}</b>
-                <br/>
-                <br/>
-                <div *ngFor="let element of generalView"
-                    class="tip-ui-sortable-item {{element.width}}"
-                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
-            <tip-ui-sortable
-                connectWith="#NCClosureId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="standardView"
-                [options]="sortableOptionsStandardView"
-                *ngIf="isFromNcUIConfig || (standardView && standardView.length > 0)">
-                <div class="form-group col-xs-12 col-sm-6 col-md-6 col-lg-6" [hidden]="isNcNonTraceable">
-                    <tip-grid 
-                        #serialAssignGrid
-                        [gridContainer]="serialAssignGridContainer"
-                        [gridConfig]="serialAssignGridConfig"
-                        [lang]="vari[0]"
-                        [results]="serialAssignGridData"
-                    ></tip-grid>
-                </div>
-                <div *ngFor="let element of standardView"
-                    class="tip-ui-sortable-item {{element.width}}"
-                    [ngClass]="{
-                        'form-group': element.isVisible,
-                        'col-xs-12 col-sm-6 col-md-6 col-lg-6': element.isVisible && (element.width == null || element.id === 'ncDesc')
-                    }">
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
-            <tip-ui-sortable
-                connectWith="#NCClosureId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="popupView"
-                [options]="sortableOptionsPopupView"
-                *ngIf="isFromNcUIConfig || (popupView && popupView.length > 0)">
-                <div *ngFor="let element of popupView"
-                    class="tip-ui-sortable-item {{element.width}}"
-                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
+            @if (isFromNcUIConfig() || (generalView() && generalView().length > 0)) {
+                <tip-ui-sortable
+                    connectWith="#NCClosureId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [list]="generalView()" (listChange)="generalView.set($event)"
+                    [options]="sortableOptionsGeneralView">
+                    <b>{{lang().GENERAL}}</b>
+                    <br/>
+                    <br/>
+                    @for (element of generalView(); track element.id) {
+                        <div class="tip-ui-sortable-item {{element.width}}"
+                            [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
+                            <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
+            @if (isFromNcUIConfig() || (standardView() && standardView().length > 0)) {
+                <tip-ui-sortable
+                    connectWith="#NCClosureId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [list]="standardView()" (listChange)="standardView.set($event)"
+                    [options]="sortableOptionsStandardView">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-6 col-lg-6" [hidden]="isNcNonTraceable()">
+                        <tip-grid
+                            #serialAssignGrid
+                            [gridContainer]="serialAssignGridContainer"
+                            [gridConfig]="serialAssignGridConfig()"
+                            [lang]="lang()"
+                            [results]="serialAssignGridData()"
+                        ></tip-grid>
+                    </div>
+                    @for (element of standardView(); track element.id) {
+                        <div class="tip-ui-sortable-item {{element.width}}"
+                            [ngClass]="{
+                                'form-group': element.isVisible,
+                                'col-xs-12 col-sm-6 col-md-6 col-lg-6': element.isVisible && (element.width == null || element.id === 'ncDesc')
+                            }">
+                            <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
+            @if (isFromNcUIConfig() || (popupView() && popupView().length > 0)) {
+                <tip-ui-sortable
+                    connectWith="#NCClosureId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [list]="popupView()" (listChange)="popupView.set($event)"
+                    [options]="sortableOptionsPopupView">
+                    @for (element of popupView(); track element.id) {
+                        <div class="tip-ui-sortable-item {{element.width}}"
+                            [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
+                            <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
         </div>
     </div>
 </div>
@@ -103,25 +110,25 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].SELECT_LOGINID}}</h5>
+                <h5 class="modal-title text-center">{{lang().SELECT_LOGINID}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid 
+                        <tip-grid
                             #loginIdGrid
                             [gridContainer]="loginIdContainer"
-                            [gridConfig]="loginIdGridConfig"
-                            [lang]="vari[0]"
-                            [results]="loginIdGridData">
+                            [gridConfig]="loginIdGridConfig()"
+                            [lang]="lang()"
+                            [results]="loginIdGridData()">
                         </tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ncClosureButton9' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button id='ncClosureButton10' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div>
+                <button id='ncClosureButton9' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{lang().CANCEL}}</button>
+                <button id='ncClosureButton10' type="button" class="btn btn-primary" attr.title="{{lang().OK }}" (click)="loginIdModalClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{lang().OK }}</div>
                 </button>
             </div>
         </div>
@@ -133,20 +140,20 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; width: 85%">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>
+                <h5 class="modal-title text-center">{{lang().ALLOCATE_OR_DEALLOCATE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-5">
                         <div class="row">
                             <div class="col-sm-12">
-                                <span>{{vari[0].UNASSIGNED}}</span>
-                                <tip-grid 
+                                <span>{{lang().UNASSIGNED}}</span>
+                                <tip-grid
                                     #traceGrid
                                     [gridContainer]="traceGridContainer"
-                                    [gridConfig]="traceGridConfig"
-                                    [lang]="vari[0]"
-                                    [results]="traceGridData">
+                                    [gridConfig]="traceGridConfig()"
+                                    [lang]="lang()"
+                                    [results]="traceGridData()">
                                 </tip-grid>
                             </div>
                         </div>
@@ -170,13 +177,13 @@
                     <div class="col-sm-5">
                         <div class="row">
                             <div class="col-sm-12">
-                                <span>{{vari[0].ASSIGNED}}</span>
-                                <tip-grid 
+                                <span>{{lang().ASSIGNED}}</span>
+                                <tip-grid
                                     #assignGrid
                                     [gridContainer]="assignGridContainer"
-                                    [gridConfig]="assignGridConfig"
-                                    [lang]="vari[0]"
-                                    [results]="assignGridData">
+                                    [gridConfig]="assignGridConfig()"
+                                    [lang]="lang()"
+                                    [results]="assignGridData()">
                                 </tip-grid>
                             </div>
                         </div>
@@ -184,8 +191,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ncClosureButton13' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button id='ncClosureButton14' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="closeAllocateDeallocate()">{{vari[0].SAVE}}</button>
+                <button id='ncClosureButton13' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
+                <button id='ncClosureButton14' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="closeAllocateDeallocate()">{{lang().SAVE}}</button>
             </div>
         </div>
     </div>
@@ -196,14 +203,14 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].STANDARD_CLOSURE}}</h5>
+                <h5 class="modal-title text-center">{{lang().STANDARD_CLOSURE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-offset-8 col-sm-4">
                         <div style="float: right">
-                            <button id='ncClosureButton15' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                            <button id='ncClosureButton16' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardClosure()">{{vari[0].OK}}</button>
+                            <button id='ncClosureButton15' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
+                            <button id='ncClosureButton16' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardClosure()">{{lang().OK}}</button>
                         </div>
                     </div>
                 </div>
@@ -211,12 +218,12 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid 
+                                <tip-grid
                                     #standardClosureGrid
                                     [gridContainer]="standardClosureGridContainer"
-                                    [gridConfig]="standardClosureGridConfig"
-                                    [lang]="vari[0]"
-                                    [results]="standardClosureGridData">
+                                    [gridConfig]="standardClosureGridConfig()"
+                                    [lang]="lang()"
+                                    [results]="standardClosureGridData()">
                                 </tip-grid>
                             </div>
                         </div>
@@ -224,13 +231,14 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <div attr.title="{{vari[0].CONTENT}}">
+                        <div attr.title="{{lang().CONTENT}}">
                             <span>
-                            <label class="wrap-lablel" style="width:95px">{{vari[0].CONTENT}}</label>
+                            <label class="wrap-lablel" style="width:95px">{{lang().CONTENT}}</label>
                             <label (click)="openZoomMemoFormClosure($event, closureTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
                             <dx-html-editor id='ncClosureHTMLEditor1' #standardClosureComments
-                                [(value)]="standardClosureModalValue"
+                                [value]="standardClosureModalValue()"
+                                (onValueChanged)="standardClosureModalValue.set($event.value)"
                                 [readOnly]="true"
                                 [height]="250"
                             ></dx-html-editor>
@@ -240,7 +248,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tip-attachment-bar #standardClosureAttachment
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="standardClosureAttachSettings"
                         ></tip-attachment-bar>
                     </div>
@@ -255,16 +263,16 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].UPDATE_MEMO_TEXT}}</h5>
+                <h5 class="modal-title text-center">{{lang().UPDATE_MEMO_TEXT}}</h5>
             </div>
             <div class="modal-body">
-                <h4>{{vari[0].CLOSURE_COMMENTS}}</h4>
-                {{vari[0].REPLACE_DESCRIPTION_TEXT_WITH_NEW_CLOSURE_COMMENTS}}
+                <h4>{{lang().CLOSURE_COMMENTS}}</h4>
+                {{lang().REPLACE_DESCRIPTION_TEXT_WITH_NEW_CLOSURE_COMMENTS}}
             </div>
             <div class="modal-footer">
-                <button id='ncClosureButton17' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardClosure('R')">{{vari[0].REPLACE}}</button>
-                <button id='ncClosureButton18' type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{vari[0].APPEND }}" (click)="actuallyAppendStandardClosure('A')">{{vari[0].APPEND }}</button>
-                <button id='ncClosureButton19' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardClosure('C')">{{vari[0].CANCEL}}</button>
+                <button id='ncClosureButton17' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardClosure('R')">{{lang().REPLACE}}</button>
+                <button id='ncClosureButton18' type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{lang().APPEND }}" (click)="actuallyAppendStandardClosure('A')">{{lang().APPEND }}</button>
+                <button id='ncClosureButton19' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardClosure('C')">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -274,156 +282,157 @@
 <div class="modal" id="popUp67Modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content" *ngIf="gDllFormsRec && popup67Obj">
+        @if (gDllFormsRec && popup67Obj) {
+            <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" style="font-weight: bold">{{vari[0].POPUP_ID_67}} - {{gDllFormsRec.formDesc}}</h5>
+                <h5 class="modal-title" style="font-weight: bold">{{lang().POPUP_ID_67}} - {{gDllFormsRec.formDesc}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-1">
-                        <label>{{vari[0].LINE}}</label>
+                        <label>{{lang().LINE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='ncClosure1' type="text" [(ngModel)]="ncLineItem.letterAndLine" class="form-control" readonly>
+                        <input id='ncClosure1' type="text" [ngModel]="ncLineItem.letterAndLine" class="form-control" readonly>
                     </div>
                     <div class="col-sm-2">
-                        <label>{{vari[0].DISPOSITION_CODE}}</label>                    
+                        <label>{{lang().DISPOSITION_CODE}}</label>                    
                     </div>
                     <div class="col-sm-2">
-                        <input id='ncClosure2' type="text" [(ngModel)]="ncLineItem.disposition" class="form-control" readonly>
+                        <input id='ncClosure2' type="text" [ngModel]="ncLineItem.disposition" class="form-control" readonly>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <fieldset> 
                         <div class="col-sm-6">
-                            <label class="tip-font-bold">{{vari[0].MFG_LABOR}}</label>
+                            <label class="tip-font-bold">{{lang().MFG_LABOR}}</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label class>{{vari[0].SHOP_TIME}}:</label>
+                                    <label class>{{lang().SHOP_TIME}}:</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncClosure3' type="number" [(ngModel)]="popup67Obj.shopTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('shopTime')" class="form-control" max="999.9">
+                                    <input id='ncClosure3' type="number" [ngModel]="popup67Obj.shopTime" [disabled]="isStatusViewOnly()" (ngModelChange)="updatePopup67Property('shopTime', $event); updateDecimalPlace('shopTime')" class="form-control" max="999.9">
                                 </div>
                             </div>
-                            <label class="tip-font-bold">{{vari[0].ENGINEERING}}</label>
+                            <label class="tip-font-bold">{{lang().ENGINEERING}}</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].MFG}}</label>                    
+                                    <label>{{lang().MFG}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncClosure4' type="number" [(ngModel)]="popup67Obj.engMfg" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('engMfg')" class="form-control" max="999.9">
-                                </div>
-                            </div>
-                            <div class="row margin-btn-rows">
-                                <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].QE}}</label>                    
-                                </div>
-                                <div class="col-sm-6">
-                                    <input id='ncClosure5' type="number" [(ngModel)]="popup67Obj.engQe" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('engQe')" class="form-control" max="999.9">
+                                    <input id='ncClosure4' type="number" [ngModel]="popup67Obj.engMfg" [disabled]="isStatusViewOnly()" (ngModelChange)="updatePopup67Property('engMfg', $event); updateDecimalPlace('engMfg')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].DESIGN}}</label>                    
+                                    <label>{{lang().QE}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncClosure6' type="number" [(ngModel)]="popup67Obj.engDesign" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('engDesign')" class="form-control" max="999.9">
-                                </div>
-                            </div>
-                            <label class="tip-font-bold">{{vari[0].QA}} / {{vari[0].QC}}</label>
-                            <div class="row margin-btn-rows">
-                                <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].OPEN_RINR}}</label>                    
-                                </div>
-                                <div class="col-sm-6">
-                                    <input id='ncClosure7' type="number" [(ngModel)]="popup67Obj.qaQcOpenRinr" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcOpenRinr')" class="form-control" max="999.9">
+                                    <input id='ncClosure5' type="number" [ngModel]="popup67Obj.engQe" [disabled]="isStatusViewOnly()" (ngModelChange)="updatePopup67Property('engQe', $event); updateDecimalPlace('engQe')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].CLOSE_RINR}}</label>                    
+                                    <label>{{lang().DESIGN}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncClosure8' type="number" [(ngModel)]="popup67Obj.qaQcCloseRinr" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcCloseRinr')" class="form-control" max="999.9">
+                                    <input id='ncClosure6' type="number" [ngModel]="popup67Obj.engDesign" [disabled]="isStatusViewOnly()" (ngModelChange)="updatePopup67Property('engDesign', $event); updateDecimalPlace('engDesign')" class="form-control" max="999.9">
+                                </div>
+                            </div>
+                            <label class="tip-font-bold">{{lang().QA}} / {{lang().QC}}</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{lang().OPEN_RINR}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input id='ncClosure7' type="number" [ngModel]="popup67Obj.qaQcOpenRinr" [disabled]="isStatusViewOnly()" (ngModelChange)="updatePopup67Property('qaQcOpenRinr', $event); updateDecimalPlace('qaQcOpenRinr')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].INSP}}</label>                    
+                                    <label>{{lang().CLOSE_RINR}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncClosure9' type="number" [(ngModel)]="popup67Obj.qaQcInsp" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcInsp')" class="form-control" max="999.9">
+                                    <input id='ncClosure8' type="number" [ngModel]="popup67Obj.qaQcCloseRinr" [disabled]="isStatusViewOnly()" (ngModelChange)="updatePopup67Property('qaQcCloseRinr', $event); updateDecimalPlace('qaQcCloseRinr')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].VENDOR_QA}}</label>                    
+                                    <label>{{lang().INSP}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncClosure10' type="number" [(ngModel)]="popup67Obj.qaQcVendorQa" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcVendorQa')" class="form-control" max="999.9">
+                                    <input id='ncClosure9' type="number" [ngModel]="popup67Obj.qaQcInsp" [disabled]="isStatusViewOnly()" (ngModelChange)="updatePopup67Property('qaQcInsp', $event); updateDecimalPlace('qaQcInsp')" class="form-control" max="999.9">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{lang().VENDOR_QA}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input id='ncClosure10' type="number" [ngModel]="popup67Obj.qaQcVendorQa" [disabled]="isStatusViewOnly()" (ngModelChange)="updatePopup67Property('qaQcVendorQa', $event); updateDecimalPlace('qaQcVendorQa')" class="form-control" max="999.9">
                                 </div>
                             </div>
                         </div>
                         <div class="col-sm-6">
-                            <label class="tip-font-bold">{{vari[0].SHIP}} / {{vari[0].REC}}</label>
+                            <label class="tip-font-bold">{{lang().SHIP}} / {{lang().REC}}</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].TIME}}:</label>
+                                    <label>{{lang().TIME}}:</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncClosure11' type="number" [(ngModel)]="popup67Obj.shipRecTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('shipRecTime')" class="form-control" max="999.9">
+                                    <input id='ncClosure11' type="number" [ngModel]="popup67Obj.shipRecTime" [disabled]="isStatusViewOnly()" (ngModelChange)="updatePopup67Property('shipRecTime', $event); updateDecimalPlace('shipRecTime')" class="form-control" max="999.9">
                                 </div>
                             </div>
-                            <label class="tip-font-bold">{{vari[0].PURCHASING}}</label>
+                            <label class="tip-font-bold">{{lang().PURCHASING}}</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].TIME}}</label>                    
+                                    <label>{{lang().TIME}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncClosure12' type="number" [(ngModel)]="popup67Obj.purchTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('purchTime')" class="form-control" max="999.9">
+                                    <input id='ncClosure12' type="number" [ngModel]="popup67Obj.purchTime" [disabled]="isStatusViewOnly()" (ngModelChange)="updatePopup67Property('purchTime', $event); updateDecimalPlace('purchTime')" class="form-control" max="999.9">
                                 </div>
                             </div>
-                            <label class="tip-font-bold">{{vari[0].ACCOUNTING}}</label>
+                            <label class="tip-font-bold">{{lang().ACCOUNTING}}</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].TIME}}</label>                    
+                                    <label>{{lang().TIME}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncClosure13' type="number" [(ngModel)]="popup67Obj.accountingTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('accountingTime')" class="form-control" max="999.9">
+                                    <input id='ncClosure13' type="number" [ngModel]="popup67Obj.accountingTime" [disabled]="isStatusViewOnly()" (ngModelChange)="updatePopup67Property('accountingTime', $event); updateDecimalPlace('accountingTime')" class="form-control" max="999.9">
                                 </div>
                             </div>
-                            <label class="tip-font-bold">{{vari[0].SCRAP_REJECT_MATERIAL}} $$</label>
+                            <label class="tip-font-bold">{{lang().SCRAP_REJECT_MATERIAL}} $$</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].COST_OF_EACH_UNIT}}</label>                    
+                                    <label>{{lang().COST_OF_EACH_UNIT}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncClosure14' type="number" [(ngModel)]="popup67Obj.scrapRejectUnitCost" [disabled]="isStatusViewOnly" (ngModelChange)="costOfUnitChanged()" class="form-control" max="99999999">
-                                </div>
-                            </div>
-                            <div class="row margin-btn-rows">
-                                <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].DISPOSITION_QUANTITY}}</label>                    
-                                </div>
-                                <div class="col-sm-6">
-                                    <input id='ncClosure15' type="number" [(ngModel)]="popup67Obj.scrapRejectTotalUnits" readonly class="form-control">
+                                    <input id='ncClosure14' type="number" [ngModel]="popup67Obj.scrapRejectUnitCost" [disabled]="isStatusViewOnly()" (ngModelChange)="updatePopup67Property('scrapRejectUnitCost', $event); costOfUnitChanged()" class="form-control" max="99999999">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].TOTAL_COST}}</label>                    
+                                    <label>{{lang().DISPOSITION_QUANTITY}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncClosure16' type="number" [(ngModel)]="popup67Obj.scrapRejectTotalCost" readonly class="form-control">
+                                    <input id='ncClosure15' type="number" [ngModel]="popup67Obj.scrapRejectTotalUnits" readonly class="form-control">
                                 </div>
                             </div>
-                            <label class="tip-font-bold">{{vari[0].OTHER_MATERIAL}} $$</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].VALUE}}</label>                    
+                                    <label>{{lang().TOTAL_COST}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncClosure17' type="number" [(ngModel)]="popup67Obj.otherMaterialCost" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace2('otherMaterialCost')"  class="form-control" max="99999999">
+                                    <input id='ncClosure16' type="number" [ngModel]="popup67Obj.scrapRejectTotalCost" readonly class="form-control">
+                                </div>
+                            </div>
+                            <label class="tip-font-bold">{{lang().OTHER_MATERIAL}} $$</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{lang().VALUE}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input id='ncClosure17' type="number" [ngModel]="popup67Obj.otherMaterialCost" [disabled]="isStatusViewOnly()" (ngModelChange)="updatePopup67Property('otherMaterialCost', $event); updateDecimalPlace2('otherMaterialCost')"  class="form-control" max="99999999">
                                 </div>
                             </div>
                         </div>
@@ -431,16 +440,19 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ncClosureButton20' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal">
-                    <div class="fixed-length">{{ vari[0].CANCEL }}</div>
+                <button id='ncClosureButton20' type="button" class="btn btn-default" attr.title="{{lang().CANCEL }}" data-dismiss="modal">
+                    <div class="fixed-length">{{ lang().CANCEL }}</div>
                 </button>
-                <button id='ncClosureButton21' type="button" class="btn btn-primary" [disabled]="isStatusViewOnly" attr.title="{{vari[0].OK }}" (click)="updateNcCostPopupData()" data-dismiss="modal">
-                    <div class="fixed-length">{{ vari[0].OK }}</div>
+                <button id='ncClosureButton21' type="button" class="btn btn-primary" [disabled]="isStatusViewOnly()" attr.title="{{lang().OK }}" (click)="updateNcCostPopupData()" data-dismiss="modal">
+                    <div class="fixed-length">{{ lang().OK }}</div>
                 </button>
             </div>
-        </div>
+            </div>
+        }
     </div>
 </div>
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
+@if (dataSegmentFindForm.isComponentLoaded()) {
+    <tip-data-segment-find-form [lang]="lang()" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+}

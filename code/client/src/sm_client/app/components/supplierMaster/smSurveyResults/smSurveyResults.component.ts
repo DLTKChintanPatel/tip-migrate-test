@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, signal, viewChild, viewChildren, effect } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -39,6 +39,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/ap
     selector: 'sm-survey-results',
     templateUrl: './smSurveyResults.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -70,31 +71,54 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     auditResultsView: TipQaUiElement[] = [];
     zoomElement: TipQaUiElement;
     goingToStateWithoutSaving: string;
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element);
-    }
+    adminUiDrawer = viewChild.required<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
+
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    dataSegmentFindFormViewChild = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
+    surveyApprovalFindForm = new LazyLoadedChildHelper<SurveyApprovalFindFormComponent>();
+    surveyApprovalFindFormViewChild = viewChild<SurveyApprovalFindFormComponent>(SurveyApprovalFindFormComponent);
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    infoDrillDownViewChild = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    loginIdFindFormViewChild = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
+
     stateName: string;
     userCanEdit: boolean;
     internalUser: boolean;
-    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    surveyApprovalFindForm = new LazyLoadedChildHelper<SurveyApprovalFindFormComponent>();
-    @ViewChild(SurveyApprovalFindFormComponent) set surveyApprovalFindFormInit(element: SurveyApprovalFindFormComponent) {
-        this.surveyApprovalFindForm.componentSetter(element);
-    }
-    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
-    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
-            this.loginIdFindForm.componentSetter(e);
-    }
+    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smSurveyResultsService: SmSurveyResultsService, router: Router) {
         super('smSurveyResults', domain, tipSharedService, notificationService, supplierMasterService, router);
         this.stateName = this.navigationService.getCurrentState().name;
+
+        // Effects for LazyLoadedChildHelper initialization
+        effect(() => {
+            const element = this.dataSegmentFindFormViewChild();
+            if (element) {
+                this.dataSegmentFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.surveyApprovalFindFormViewChild();
+            if (element) {
+                this.surveyApprovalFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.infoDrillDownViewChild();
+            if (element) {
+                this.infoDrillDown.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.loginIdFindFormViewChild();
+            if (element) {
+                this.loginIdFindForm.componentSetter(element);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -114,7 +138,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         if (!this.domain.accessMap.tsSurveyResults7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.warningMessage = this.lang().NOT_AUTHORIZED;
             this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsSurveyResults7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
@@ -187,14 +211,14 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
 
     ngAfterViewInit(): void {
         if ( this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("SMGeneralParentId", false);
+            this.adminUiDrawer().handleAdminUIPaneOpenClose("SMGeneralParentId", false);
         }
     }
 
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -237,7 +261,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                     if (data.message.indexOf("exception") >= 0) {
                         this.warningMessage = data.message;
                     } else {
-                        this.warningMessage = this.vari[0][data.message];
+                        this.warningMessage = this.lang()[data.message];
                     }
                     if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                         this.performClickOk = this.navToAddressTab;
@@ -622,7 +646,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                             if (message.indexOf("exception") >= 0) {
                                 this.warningMessage = message;
                             } else {
-                                this.warningMessage = this.vari[0][message];
+                                this.warningMessage = this.lang()[message];
                             }
                             this.showWarningMessage(this.warningMessage);
                         }             
@@ -656,9 +680,9 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         }
         if (!isValid) {
             if (isSiteCodeRequired && !this.domain.currentSiteCode) {
-                this.warningMessage = this.vari[0]['PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING'];
+                this.warningMessage = this.lang()['PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING'];
             } else {
-                this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];
+                this.warningMessage = this.lang()['ENTER_REQUIRED_FIELDS'];
             }
             this.showWarningMessage(this.warningMessage);
         }
@@ -736,7 +760,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 }
                 this.loadCustomElementsData(this.smRecord, false);
                 this.updateViews();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
             });
         });
     }
@@ -894,7 +918,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
 
     drilldownSurveyBy(): void {
         this.infoDrillDown.loadComponent().then(element => {
-            element.viewInfoDrilldown(this.smRecord.surveyBy, this.vari[0].SURVEY_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            element.viewInfoDrilldown(this.smRecord.surveyBy, this.lang().SURVEY_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
     }
 
@@ -935,10 +959,27 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
-        this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
-        this.commentsAttachSettings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null, "Survey Results Comments", this.domain.currentSupplier.supplier);
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
+            this.domain.allAttachmentBarComponents.forEach((att, index) => {
+                const currentSettings = att.settings();
+                this.domain.allAttachmentBarSettings[index] = {
+                    ...currentSettings,
+                    prevAttachGrp: currentSettings.attachmentGrp
+                };
+            });
+            this.commentsAttachSettings = {
+                ...this.commentsAttachSettings,
+                attachmentGrp: this.smRecord.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null, null, "Survey Results Comments", this.domain.currentSupplier.supplier)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.commentsAttachSettings],
+                this.domain.allAttachmentBarComponents[0].attachmentService,
+                this.domain.allAttachmentBarComponents[0].lang()
+            );
+        }
     }
 
     openLoginIdFindForm(): void {
@@ -1040,7 +1081,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                     if (this.domain.dataEdited) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         doLogout = false;
-                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        let warningMessage = this.lang().WARN_ON_NAVIGATION;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

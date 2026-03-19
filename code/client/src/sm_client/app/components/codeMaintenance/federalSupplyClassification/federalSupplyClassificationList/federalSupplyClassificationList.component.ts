@@ -25,7 +25,6 @@ export class FederalSupplyClassificationList extends BaseComponentController imp
     federalSupplyClassificationListService: FederalSupplyClassificationListService;
     domain: FederalSupplyClassificationDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -42,8 +41,6 @@ export class FederalSupplyClassificationList extends BaseComponentController imp
 
         this.domain = federalSupplyClassificationDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -54,7 +51,7 @@ export class FederalSupplyClassificationList extends BaseComponentController imp
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, FederalSupplyClassificationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.federalSupplyClassificationListService.getListGridColumns(this.vari[0]), 
+            this.federalSupplyClassificationListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

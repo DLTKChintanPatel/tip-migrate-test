@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.StgBase;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
@@ -86,7 +87,11 @@ public class InterfaceAgentNotificationService {
         String businessUnit = agentInfo.getBusinessUnit();
         Date currentDate = dateUtils.getCurrentUTCDate();
         TEmailOptions emailOptions = getEmailOptions(businessUnit);
-
+        
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(businessUnit);
+        if (!"T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
+            return;
+        }
         if (!StringHelper.isNullorEmpty(adminLoginId)) {
             AcIds acIds = businessUnitDAO.getAcIds(adminLoginId);
             GNotificationTemplate template =  notificationTemplateDAO.getNotificationTemplate(interfaceProfile.getNotifiTemplt(), "INTERFACE", List.of(businessUnit));

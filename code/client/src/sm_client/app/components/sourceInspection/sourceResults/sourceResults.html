@@ -27,9 +27,9 @@
                     <div class="col-sm-3">
                         <form class="criteriaFilterRow form-inline padLeft">
                             <div>
-                                {{vari[0].PASS}}:
+                                {{lang().PASS}}:
                                 <input type="text" readonly class="form-control input-sm" id="passQty" style="width: 35px" [(ngModel)]="changedRow.passQty" name="none" autocomplete="off">
-                                 {{vari[0].FAIL}}:
+                                 {{lang().FAIL}}:
                                 <input type="text" readonly class="form-control input-sm" id="failQty" style="width: 35px" [(ngModel)]="changedRow.failQty" name="none" autocomplete="off">
                                 <!--<button id='sourceResultsButton5' class="btn btn-default btn-sm" type="button" style="margin-left: 25px" (click)="upper=true; setGridSize(upper)"><span class="glyphicon glyphicon-arrow-up"></span></button>-->
                             </div>
@@ -46,28 +46,28 @@
                         <li>
                             <form class="form-horizontal" id="ISDropDown">
                                 <div class="form-group form-group-sm">
-                                    <label class="col-sm-6 control-label" for="ISDropDown_InspectionStatus">{{vari[0].INSPECTION_STATUS}}</label>
+                                    <label class="col-sm-6 control-label" for="ISDropDown_InspectionStatus">{{lang().INSPECTION_STATUS}}</label>
                                     <div class="col-sm-6">
                                         <input class="form-control" type="text" id="ISDropDown_InspectionStatus" placeholder="Inspection Status" [value]="domain.inspStatus"
                                             readonly name="ISDropDown_InspectionStatus" name="ISDropDown_InspectionStatus" autocomplete="off">
                                     </div>
                                 </div>
                                 <div class="form-group form-group-sm">
-                                    <label class="col-sm-6 control-label" for="ISDropDown_OpenQuantity">{{vari[0].OPEN_QTY}}</label>
+                                    <label class="col-sm-6 control-label" for="ISDropDown_OpenQuantity">{{lang().OPEN_QTY}}</label>
                                     <div class="col-sm-6">
                                         <input class="form-control" type="text" id="ISDropDown_OpenQuantity" placeholder="Open Qty" [value]="domain.openQty"
                                             readonly name="ISDropDown_OpenQuantity" name="ISDropDown_OpenQuantity" autocomplete="off">
                                     </div>
                                 </div>
                                 <div class="form-group form-group-sm">
-                                    <label class="col-sm-6 control-label" for="ISDropDown_AcceptQuantity">{{vari[0].ACCEPT_QTY}}</label>
+                                    <label class="col-sm-6 control-label" for="ISDropDown_AcceptQuantity">{{lang().ACCEPT_QTY}}</label>
                                     <div class="col-sm-6">
                                         <input class="form-control" type="text" id="ISDropDown_AcceptQuantity" placeholder="Accept Qty" [value]="domain.qtyAccepted"
                                             readonly name="ISDropDown_AcceptQuantity" name="ISDropDown_AcceptQuantity" autocomplete="off">
                                     </div>
                                 </div>
                                 <div class="form-group form-group-sm">
-                                    <label class="col-sm-6 control-label" for="ISDropDown_NCRQuantity">{{vari[0].NCR_QTY}}</label>
+                                    <label class="col-sm-6 control-label" for="ISDropDown_NCRQuantity">{{lang().NCR_QTY}}</label>
                                     <div class="col-sm-6">
                                         <input class="form-control" type="text" id="ISDropDown_NCRQuantity" placeholder="NCR Qty" [value]="domain.qtyMrb"
                                             readonly name="ISDropDown_NCRQuantity" name="ISDropDown_NCRQuantity" autocomplete="off">
@@ -77,7 +77,7 @@
                         </li>
                     </ul>
                 </div>
-                <h5 class="pull-right">{{vari[0].INSPECTION_STATUS}}</h5>
+                <h5 class="pull-right">{{lang().INSPECTION_STATUS}}</h5>
             </div>
         </div>
 
@@ -91,9 +91,9 @@
             <div class="col-xs-12  col-sm-12 col-md-6">
                 <div class="row">
                     <div class="col-sm-12" id="resultInstructionsContainer">
-                        <div attr.title="{{vari[0].INSTRUCTIONS}}">
+                        <div attr.title="{{lang().INSTRUCTIONS}}">
                             <span>
-                            <label class="wrap-lablel" style="width:95px">{{vari[0].INSTRUCTIONS}}</label>
+                            <label class="wrap-lablel" style="width:95px">{{lang().INSTRUCTIONS}}</label>
                             <label (click)="openZoomMemoForm(instElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
                             <!-- <textarea id="instructionsMemo" (click)="getCursorPosition()" class="form-control textarea-smaller" rows="3"
@@ -110,7 +110,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tip-attachment-bar #instructionAttachment
-                        [vari]="vari"
+                        [lang]="lang()"
                         [(settings)]="instructionAttachSettings"
                         
                     ></tip-attachment-bar>
@@ -128,7 +128,7 @@
                             <div class="col-sm-12" id="resultRemarksContainer">
                                 <div attr.title="{{validations.resultRemarks.tooltip}}">
                                 <span>
-                                <label class="wrap-lablel" style="width:95px">{{vari[0].RESULT_REMARKS}}</label>
+                                <label class="wrap-lablel" style="width:95px">{{lang().RESULT_REMARKS}}</label>
                                 <label (click)="openZoomMemoForm(remElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 </span>
                                 <!-- <textarea id="resultsMemo" (click)="getCursorPosition()" class="form-control textarea-smaller" rows="3" [(ngModel)]="resultRemarks"
@@ -144,7 +144,7 @@
                         <div class="row">
                             <div class="col-sm-12 zeroRightPadding">
                                 <tip-attachment-bar #resultsAttachment
-                                [vari]="vari"
+                                [lang]="lang()"
                                 [(settings)]="resultAttachSettings"
                                 (saveAttachmentGrp)="saveResultAttachments($event)"
                             ></tip-attachment-bar>
@@ -156,7 +156,7 @@
                             <div class="col-sm-12" id="inspectorRemarksContainer">
                                 <div attr.title="{{validations.inspectorRemarks.tooltip}}">
                                 <span>
-                                <label class="wrap-lablel" style="width:95px">{{vari[0].INSPECTOR_REMARKS}}</label>
+                                <label class="wrap-lablel" style="width:95px">{{lang().INSPECTOR_REMARKS}}</label>
                                 <label (click)="openZoomMemoForm(inspRemElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 </span>
                                 <!-- <textarea id="inspectorRemarksMemo" (click)="getCursorPosition()" class="form-control textarea-smaller" rows="3" [(ngModel)]="inspectorRemarks"
@@ -173,7 +173,7 @@
                         <div class="row">
                             <div class="col-sm-12 zeroRightPadding">
                                 <tip-attachment-bar #instructionMemoAttachment
-                                [vari]="vari"
+                                [lang]="lang()"
                                 [(settings)]="inspectorRemarksAttachSettings"
                                 (saveAttachmentGrp)="saveInspectorRemarksAttachments($event)"
                             ></tip-attachment-bar>
@@ -213,7 +213,7 @@
                 [gridConfig]="sourceResultsGridConfig" 
                 [results]="siCritGridData" 
                 [stateGenericName]= "sourceResultsGenericName"
-                [lang]= "vari[0]"
+                [lang]= "lang()"
               >
             </tip-grid>
         </div>
@@ -225,14 +225,14 @@
     </div>
     <div class="fixed-footer-button">
         <div class="div-display-inline">
-            <button id='sourceResultsButton10' class="btn btn-primary btn-md" type="button" name="button" (click)="saveButtonClick()" [hidden]="recordIsViewOnly">{{vari[0].SAVE}}</button>
+            <button id='sourceResultsButton10' class="btn btn-primary btn-md" type="button" name="button" (click)="saveButtonClick()" [hidden]="recordIsViewOnly">{{lang().SAVE}}</button>
         </div>
         <div class="div-display-inline">
                 <!-- [disabled]="domain.isIpClosed() || recordIsViewOnly || data.siPwadmin.allowCompleteInspection != 'T'" -->
-            <button id='sourceResultsButton11' class="btn btn-primary btn-md" type="submit" name="button" (click)="inspectionCompleteClick()" [hidden]="recordIsViewOnly">{{vari[0].COMPLETE}}</button>
+            <button id='sourceResultsButton11' class="btn btn-primary btn-md" type="submit" name="button" (click)="inspectionCompleteClick()" [hidden]="recordIsViewOnly">{{lang().COMPLETE}}</button>
         </div>
         <div class="div-display-inline">
-            <button id='sourceResultsButton12' class="btn btn-primary btn-md" type="button" name="button" [hidden]="recordIsViewOnly" (click)="reassignSiPrompt()">{{vari[0].REASSIGN}}</button>
+            <button id='sourceResultsButton12' class="btn btn-primary btn-md" type="button" name="button" [hidden]="recordIsViewOnly" (click)="reassignSiPrompt()">{{lang().REASSIGN}}</button>
         </div>
     </div>
 </div>
@@ -248,7 +248,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='sourceResultsButton13' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='sourceResultsButton13' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>
@@ -322,7 +322,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].STANDARD_TEXT}}</h5>
+                <h5 class="modal-title text-center">{{lang().STANDARD_TEXT}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -344,7 +344,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tip-attachment-bar #standardTextAttachment
-                        [vari]="vari"
+                        [lang]="lang()"
                         [(settings)]="standardTextAttachSettings"
                         class="dropup"
                        
@@ -368,14 +368,14 @@
                 {{errorMessage}}
             </div>
             <div class="modal-footer">
-                <button id='sourceResultsButton24' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button id='sourceResultsButton24' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>
 </div>
 
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
 
 
-<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassigneeFindForm.componentLoaded" (onReassign)="reassignSi($event)" [parentScope]="thisContext" [fromModuleScreen]="'SI'"></tip-reassignee-find-form>
+<tip-reassignee-find-form [lang]="lang()" *ngIf="reassigneeFindForm.componentLoaded" (onReassign)="reassignSi($event)" [parentScope]="thisContext" [fromModuleScreen]="'SI'"></tip-reassignee-find-form>

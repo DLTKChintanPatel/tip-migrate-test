@@ -24,8 +24,8 @@
 	<parameter name="certNumber" class="java.lang.String"/>
 	<parameter name="gType" class="java.lang.String"/>
 	<parameter name="unitOfMeasure" class="java.lang.String"/>
-	<parameter name="temperature" class="java.lang.Long"/>
-	<parameter name="humidity" class="java.lang.Long"/>
+	<parameter name="temperature" class="java.math.BigDecimal"/>
+	<parameter name="humidity" class="java.math.BigDecimal"/>
 	<parameter name="calibratedWithAdjustments" class="java.lang.String"/>
 	<parameter name="companyLogo" class="java.awt.Image">
 		<parameterDescription><![CDATA[]]></parameterDescription>

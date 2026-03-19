@@ -146,8 +146,8 @@
   
 </dx-data-grid>
 
-<div id="{{gridContainer}}recordNumInfo" class="recordNumInfoSelector" style="display:none" *ngIf="lang">
-    <p style="display: inline"> {{lang.RECORDS}}: </p><input id="{{gridContainer}}recordNum" type="text"
+<div id="{{gridContainer}}recordNumInfo" class="recordNumInfoSelector" style="display:none">
+    <p style="display: inline"> {{lang()?.RECORDS}}: </p><input id="{{gridContainer}}recordNum" type="text"
         class="form-control input-sm" readonly style="display: inline; width: 70px;">
 </div>
-<tip-list-common-config [container]="gridContainer" [lang]="lang" [listHelper]="gridHelper" listType="grid"></tip-list-common-config>
+<tip-list-common-config [container]="gridContainer" [lang]="lang()" [listHelper]="gridHelper" listType="grid"></tip-list-common-config>

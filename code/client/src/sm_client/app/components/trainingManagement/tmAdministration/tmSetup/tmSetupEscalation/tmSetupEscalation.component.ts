@@ -39,12 +39,6 @@ export class TmSetupEscalation extends TmSetupCommonController implements OnInit
     ngOnInit(): void {
         super.onInit();
         this.findFormLoaded = {};
-
-        if ( !this.vari ) {
-            this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-                this.vari = this.angularDataService.returnLanguage();
-            });
-        }
     }
     ngOnDestroy(): void {
         super.onDestroy();

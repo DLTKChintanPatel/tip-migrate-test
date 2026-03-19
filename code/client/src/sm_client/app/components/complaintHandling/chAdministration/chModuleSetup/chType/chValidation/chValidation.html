@@ -3,10 +3,10 @@
     <div class="col-sm-6">
         <div class="row form-group form-group-sm">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" title="{{vari[0].REQUIRED_FIELDS}}">{{vari[0].REQUIRED_FIELDS}}</legend>
+                <legend class="scheduler-border" title="{{lang().REQUIRED_FIELDS}}">{{lang().REQUIRED_FIELDS}}</legend>
                 <div class="row equal-margin">
                     <div class="col-xs-8">
-                        <label attr.title="{{vari[0].REQ_APPR_REJECT_REASON}}">{{vari[0].REQ_APPR_REJECT_REASON}}</label>
+                        <label attr.title="{{lang().REQ_APPR_REJECT_REASON}}">{{lang().REQ_APPR_REJECT_REASON}}</label>
                     </div>
                     <div class="col-xs-4">
                         <select id='chValidationDropdown1' class="form-control pull-right" [(ngModel)]="domain.currentSelectedRecord.chTypeExt.reqApprRejectReason"
@@ -18,7 +18,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-xs-8">
-                        <label attr.title="{{vari[0].REQ_APPR_REJECT_COMMENT}}">{{vari[0].REQ_APPR_REJECT_COMMENT}}</label>
+                        <label attr.title="{{lang().REQ_APPR_REJECT_COMMENT}}">{{lang().REQ_APPR_REJECT_COMMENT}}</label>
                     </div>
                     <div class="col-xs-4">
                         <select id='chValidationDropdown2' class="form-control pull-right" [(ngModel)]="domain.currentSelectedRecord.chTypeExt.reqApprRejectComment"

@@ -95,7 +95,7 @@ export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonControl
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
-        gridConfig.columns = this.apprGrpRelationOverviewService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.apprGrpRelationOverviewService.getListGridColumns(this.lang());
         return gridConfig;
     }
 
