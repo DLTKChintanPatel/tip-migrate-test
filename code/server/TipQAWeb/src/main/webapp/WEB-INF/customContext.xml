@@ -67,12 +67,12 @@
     <!-- Handler deciding where to redirect user after successful login -->
     <bean id="successRedirectHandler"
           class="org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler">
-        <property name="defaultTargetUrl" value="/views/index.spa.html#!/app/transfer"/>
+        <property name="defaultTargetUrl" value="/views/index.spa.html#/app/transfer"/>
     </bean>
 
     <bean id="customSuccessHandler"
           class="com.tiptech.tipqaweb.security.CustomAuthenticaitonSuccessHandler">
-        <property name="defaultTargetUrl" value="/views/index.spa.html#!/app/transfer"/>
+        <property name="defaultTargetUrl" value="/views/index.spa.html#/app/transfer"/>
     </bean>
 
     <!-- Handler deciding where to redirect user after failed login -->
