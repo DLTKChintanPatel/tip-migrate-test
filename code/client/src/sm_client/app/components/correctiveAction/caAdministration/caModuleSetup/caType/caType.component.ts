@@ -412,6 +412,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
             "flwAssignmnt":                    null,
             "flwAssignmntCc":                  null,
             "forceCaDateIdentified":           "F",
+            "forceCaDateReq":                  "F",
             "forceCaSummary":                  "F",
             "forceCostOfQuality":              "F",
             "forceDateActionDue":              "F",
