@@ -451,6 +451,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     }
                     if (this.isFromIpUiConfig() && this.userData.isWebAdmin) {
                         this.uiConfigSetup(); //Only for IpType maintenance
+                        this.refreshDataSource.update(v => v + 1);
                     }
                     if (this.domain.inspectDetails()?.ipRec && this.domain.inspectDetails().ipRec.ipsn > 0) {
                         if (this.canEditIP()) {
