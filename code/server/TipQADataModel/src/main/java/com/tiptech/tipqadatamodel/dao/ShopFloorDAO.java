@@ -188,6 +188,14 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" FROM G_SERIAL_ASSIGN \n");
         sb.append(" GROUP BY WORK_ORDER, BUSINESS_UNIT \n");
         sb.append(")\n");
+        
+        // Detect if the saved query includes a GROUP_NUMBER filter requiring SFE_WORK_ORDER_GROUPS.
+        // Pre-aggregate to WO level to avoid row duplication in baseSfeWoListCte.
+        boolean hasGroupNumberFilter = qOptions != null && qOptions.getJoins() != null &&
+            qOptions.getJoins().stream().anyMatch(j -> j.contains("SFE_WORK_ORDER_GROUPS"));
+        if (hasGroupNumberFilter) {
+            sb.append(buildWoGroupInfoCte());
+        }
 
         sb.append(",").append(baseCteName).append(" AS (\n");
 
@@ -210,7 +218,7 @@ public class ShopFloorDAO extends BaseDAO {
 
         sb.append("FROM G_WORK_ORDERS \n");
 
-        addSfeWorkOrderQueryJoins(sb, qOptions, req);
+        addSfeWorkOrderQueryJoins(sb, qOptions, req, hasGroupNumberFilter);
         sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql(false, null)); // Add NC counts join
 
         addSfeWorkOrderQueryConditions(sb, qOptions, customer, loginId, businessUnit, req);
@@ -306,7 +314,8 @@ public class ShopFloorDAO extends BaseDAO {
     private void addSfeWorkOrderQueryJoins(
             StringBuilder sb,
             QueryOptionsDTO qOptions,
-            QueryRequestDTO req) {
+            QueryRequestDTO req,
+            boolean hasGroupNumberFilter) {
         sb.append("LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
         sb.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n");
         sb.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN (:buList) \n");
@@ -327,15 +336,41 @@ public class ShopFloorDAO extends BaseDAO {
                 addSfeWorkOrderDashboardJoinsForInspection(sb);
             }
         } else if (qOptions != null) {
-            // Regular SFE list query: add qOptions joins
+            // Regular SFE list query: add qOptions joins.
+            // Exclude joins for G_WORK_ORDER_OPERATION_STEPS (would cause row duplication at WO level)
+            // UNLESS it uses the gwoplwc alias (last work center filter, which is safe).
+            // Also exclude SFE_WORK_ORDER_GROUPS Q_JOIN entries — they reference alias WOS_A which
+            // does not exist in this CTE context; GROUP_NUMBER is handled via WoGroupInfo below.
             for (String crit : qOptions.getJoins()) {
-                if (!crit.contains("G_WORK_ORDER_OPERATION_STEPS") || crit.contains("gwoplwc")) {
+                if ((!crit.contains("G_WORK_ORDER_OPERATION_STEPS") || crit.contains("gwoplwc"))
+                        && !crit.contains("SFE_WORK_ORDER_GROUPS")) {
                     sb.append(crit);
                     sb.append("\n");
                 }
             }
+
+            // If GROUP_NUMBER is being filtered, join the pre-aggregated WoGroupInfo CTE using the
+            // same alias (SFE_WORK_ORDER_GROUPS) that the criteria string will reference.
+            if (hasGroupNumberFilter) {
+                sb.append("LEFT JOIN WoGroupInfo SFE_WORK_ORDER_GROUPS");
+                sb.append(" ON SFE_WORK_ORDER_GROUPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER");
+                sb.append(" AND SFE_WORK_ORDER_GROUPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+            }
         }
 
+    }
+
+    private String buildWoGroupInfoCte() {
+        String lockString = getNolockString();
+        StringBuilder sb = new StringBuilder();
+        sb.append(",WoGroupInfo AS (\n");
+        sb.append(" SELECT wos.WORK_ORDER, wos.BUSINESS_UNIT, MIN(swg.GROUP_NUMBER) AS GROUP_NUMBER\n");
+        sb.append(" FROM SFE_WORK_ORDER_GROUPS swg ").append(lockString);
+        sb.append(" INNER JOIN G_WORK_ORDER_OPERATION_STEPS wos ").append(lockString);
+        sb.append("   ON wos.STEP_SN = swg.SNSN\n");
+        sb.append(" GROUP BY wos.WORK_ORDER, wos.BUSINESS_UNIT\n");
+        sb.append(")\n");
+        return sb.toString();
     }
 
     private void addSfeWorkOrderQueryConditions(
@@ -762,7 +797,7 @@ public class ShopFloorDAO extends BaseDAO {
 
         workOrderDao.addWoOpStepItemsSubQueriesJoin(sb);
 
-        addSfeWorkOrderQueryJoins(sb, qOptions, req);
+        addSfeWorkOrderQueryJoins(sb, qOptions, req, false);
 
         addSfeWorkOrderQueryConditions(sb, qOptions, customer, loginId, businessUnit, req);
 
