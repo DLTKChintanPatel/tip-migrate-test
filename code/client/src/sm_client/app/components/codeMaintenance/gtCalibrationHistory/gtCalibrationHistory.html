@@ -55,9 +55,9 @@
                     </span>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" attr.title="{{vari[0].CATEGORY_CODE}}">{{vari[0].CATEGORY_CODE}}</label>
+                    <label class="wrap-lablel" attr.title="{{vari[0].ASSET_CATEGORY}}">{{vari[0].ASSET_CATEGORY}}</label>
                     <input id='gtCalibrationHistory2' type="text" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.category" name="none" autocomplete="off" capitalize = "true"
-                        (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Category_Code', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:3')" >
+                        (focus)="helpModalListener(vari[0].ASSET_CATEGORY, 'Category_Code', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:3')" >
                     <span (click)="openAssetCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
