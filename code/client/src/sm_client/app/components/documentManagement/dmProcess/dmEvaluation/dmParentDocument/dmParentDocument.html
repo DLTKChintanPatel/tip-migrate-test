@@ -26,7 +26,8 @@
         </div>
         <tip-admin-ui-drawer
             connectWith="#parentDocumentId .tipitem"
-            [elementsArray]="adminDrawerView"
+            [elementsArray]="adminDrawerView()"
+            (elementsArrayChange)="adminDrawerView.set($event)"
             [isVisible]="true"
             [lang]="lang()"
             *ngIf="isFromUIConfiguration && userData.isWebAdmin"
