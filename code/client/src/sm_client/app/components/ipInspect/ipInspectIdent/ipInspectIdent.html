@@ -69,7 +69,7 @@
                         <div class="tip-ui-sortable-item"
                                 [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}">
                             @if (element.isVisible && element.dataSource) {
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             }
                         </div>
                     }
