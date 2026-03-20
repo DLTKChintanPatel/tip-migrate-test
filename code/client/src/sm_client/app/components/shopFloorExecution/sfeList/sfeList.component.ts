@@ -281,6 +281,27 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             }
         };
 
+        let restoreHandled = false;
+        gridConfig.onContentReady = ((original) => (e) => {
+            original(e);
+            const gs = this.domain.gridStateInfo;
+            const gridComponent = this.getDataGridComponentBasedOnQueryType(queryType);
+            // Restore selection on return from operations; retry once if selectionOnGoing was blocking.
+            if (!restoreHandled && queryType === this.domain.current.queryType && e.component.totalCount() > 0 && gs.selectedHeaderRow && gs.shouldUpdateSelectionOnNextLoad != null) {
+                restoreHandled = true;
+                if (gridComponent?.selectionOnGoing) {
+                    gridComponent.selectionOnGoing = false;
+                    original(e);
+                }
+            } else if (restoreHandled && queryType === this.domain.current.queryType && e.component.totalCount() > 0 && gs.selectedHeaderRow) {
+                // Clear restore flags once selection is confirmed on the correct page.
+                if (e.component.pageIndex() === gs.selectedHeaderRow.pageIndex && this.getDataGridBasedOnQueryType(queryType)?.getSelectedRowKeys()?.length > 0) {
+                    gs.shouldUpdateSelectionOnNextLoad = false;
+                    gs.listQueryInitiated = false;
+                }
+            }
+        })(gridConfig.onContentReady);
+
         gridConfig.onCellPrepared = (e) => {
             if (e.rowType == "data" && e.column.dataField == "operationStatus") {
                 if ((e.data.openNcCount == 0) && (e.data.closedNcCount > 0)) {
@@ -520,9 +541,11 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 }
             }
 
-          const gridSelectedKeys = dataGrid?.getSelectedRowKeys() ?? [];
-            if (!this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad && gridSelectedKeys.length === 0) {
-                this.domain.gridStateInfo.listQueryInitiated = true;
+            const gridSelectedKeys = dataGrid?.getSelectedRowKeys() ?? [];
+            const gs = this.domain.gridStateInfo;
+            // Ensure first-row selection on fresh query; skip in multi-select mode unless rows were previously selected.
+            if (!gs.shouldUpdateSelectionOnNextLoad && gridSelectedKeys.length === 0 && (dataGrid?.option("selection.mode") !== "multiple" || gs.allSelectedRows?.length > 0)) {
+                gs.listQueryInitiated = true;
             }
             const response$ = this.angularDataService[this.domain.current.query](params) as Observable<HttpResponse<SFEWorkOrderListResponseDTO & SFETraceableItemListResponseDTO>>;
             const data = await firstValueFrom(response$.pipe(map(res => res.body)));
