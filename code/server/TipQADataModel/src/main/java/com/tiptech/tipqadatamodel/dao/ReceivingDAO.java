@@ -4296,8 +4296,10 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("fr.reason,  \n");
         // Bug 2534482: Section 19 must reflect the per-criteria FAI Completed Checkbox (RI_RESULT.FAI_COMPLETE)
         // from the Criteria Tab, NOT the header-level RI_FIRST_ARTICLE.FAI_COMPLETE.
-        // Derived: 'T' if ALL criteria for this RISN have FAI_COMPLETE='T', else 'F'.
-        sql.append("(CASE WHEN (SELECT COUNT(*) FROM RI_RESULT rr WHERE rr.RISN = fr.RISN AND rr.BUSINESS_UNIT = fr.ORIGINATING_BUSINESS_UNIT AND COALESCE(rr.FAI_COMPLETE, 'F') != 'T') = 0 THEN 'T' ELSE 'F' END) AS FAI_COMPLETE, \n");
+        // For RI, FAI_COMPLETE='T' is explicitly set by the inspector when a nonconformance is documented for FAI.
+        // FAI_COMPLETE='F' is the default/neutral state (not yet evaluated or no NC to document).
+        // Derived: 'T' if ANY criteria for this RISN have FAI_COMPLETE='T' (has documented nonconformance), else 'F'.
+        sql.append("(CASE WHEN (SELECT COUNT(*) FROM RI_RESULT rr WHERE rr.RISN = fr.RISN AND rr.BUSINESS_UNIT = fr.ORIGINATING_BUSINESS_UNIT AND rr.FAI_COMPLETE = 'T') > 0 THEN 'T' ELSE 'F' END) AS FAI_COMPLETE, \n");
         sql.append("fr.completed_by,  \n");   // 15
         sql.append("usr1.firstname,  \n");
         sql.append("usr1.lastname,  \n");
@@ -4437,14 +4439,15 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setReason((String) item[13]);
                 String complete = (String) item[14];
                 // Bug 2534482: item[14] is now derived from RI_RESULT.FAI_COMPLETE (per-criteria Criteria Tab checkboxes).
-                // 'T' = ALL criteria marked FAI Complete → Section 19 = No (no documented nonconformance)
-                // 'F' = ANY criteria NOT marked FAI Complete → Section 19 = Yes (documented nonconformance exists)
+                // For RI, FAI_COMPLETE='T' is explicitly checked by the inspector when a nonconformance is documented.
+                // 'T' = ANY criteria marked FAI Complete → Section 19 = Yes (has documented nonconformance)
+                // 'F' = NO criteria marked FAI Complete → Section 19 = No (no documented nonconformance)
                 if ("T".equals(complete)) {
-                    dto.setCompleteFAI(" ");          // Don't mark "Yes" (no nonconformances)
-                    dto.setIncompleteFAI("X");        // Mark "No" (FAI complete, no issues)
-                } else {
-                    dto.setCompleteFAI("X");          // Mark "Yes" (has nonconformances)
+                    dto.setCompleteFAI("X");          // Mark "Yes" (has documented nonconformance)
                     dto.setIncompleteFAI(" ");        // Don't mark "No"
+                } else {
+                    dto.setCompleteFAI(" ");          // Don't mark "Yes" (no documented nonconformance)
+                    dto.setIncompleteFAI("X");        // Mark "No"
                 }
                 dto.setCompletedBy((String) item[15]);
                 String name = StringHelper.getConcatenatedString((String) item[16], (String) item[17]);

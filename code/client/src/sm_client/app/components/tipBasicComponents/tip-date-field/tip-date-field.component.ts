@@ -202,13 +202,13 @@ export class TipDateFieldComponent {
 
   static getDefaultDateOutOfRangeMessage(min, max, lang, displayFormat) {
     if (min && !max) {
-      return lang.DATE_CANNOT_BE_BEFORE.replace("%1%", moment(min).format(displayFormat));
+      return (lang.DATE_CANNOT_BE_BEFORE || "").replace("%1%", moment(min).format(displayFormat));
     }
     if (!min && max) {
-      return lang.DATE_CANNOT_BE_AFTER.replace("%1%", moment(max).format(displayFormat));
+      return (lang.DATE_CANNOT_BE_AFTER || "").replace("%1%", moment(max).format(displayFormat));
     }
     if (min && max) {
-      return lang.DATE_NEEDS_TO_BE_WITHIN.replace("%1%", moment(min).format(displayFormat))
+      return (lang.DATE_NEEDS_TO_BE_WITHIN || "").replace("%1%", moment(min).format(displayFormat))
         .replace("%2%", moment(max).format(displayFormat));
     }
     return "";

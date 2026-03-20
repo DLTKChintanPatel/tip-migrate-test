@@ -962,7 +962,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.popupView
 		];
 		allViews.forEach(view => {
-			if (view) {
+			if (Array.isArray(view)) {
 				view.forEach(element => {
 					if (element.isCustomElement) {
 						element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
@@ -1452,7 +1452,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 									if (coRecordParams.isCaCreating || this.tipSharedService.stateInfoService.getPreviousState() == "/app/auditprocess/auditresult" || this.domain.isCAFromAM || this.goingToStateWithoutSaving == "/app/correctiveaction/cadiscrepancy") {
 										this.domain.isCAFromAM = false;
 										if (this.stateParams.isCreateFromOtherMod) {
-											this.handleCreatedCaRecordFromNC(this.caRecord);
+											this.handleCreatedCaRecordFromNC(this.caRecord());
 										} else {
 											if (this.getMenuAccessMatch('CAtsDiscrepancy336') == 'N') {
 												this.navigateWithReload('/app/correctiveaction/caidentification', {});
@@ -3065,7 +3065,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	lookUpPO() {
 		this.isPoValid.set(true);
 		if (!this.caData().caTypes || !this.caRecord) {
-			this.updateSupplierAndSiteCodeField();
+			this.updateSupplierAndSiteCodeField(false, this.caRecord());
 			return this.isPoValid();
 		}
 		console.log('ngblur');
@@ -3117,7 +3117,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					return data;
 				});
 		} else {
-			this.updateSupplierAndSiteCodeField();
+			this.updateSupplierAndSiteCodeField(false, this.caRecord());
 		}
 	}
 

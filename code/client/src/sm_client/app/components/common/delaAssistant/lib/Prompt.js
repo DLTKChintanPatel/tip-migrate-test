@@ -22,8 +22,6 @@ export class Prompt extends HTMLElement {
 
     // DISABLED: File upload removed per Product Management directive (Feb 2026)
     // this.#attachments = new Map();
-    this.#audiobuffer = [];
-    this.#audioclips = new Map();
 
     this.root = this.attachShadow({ mode: "open" });
 
@@ -47,10 +45,6 @@ export class Prompt extends HTMLElement {
 
     this.input.addEventListener("keyup", this.onenter.bind(this));
 
-    this.audioclips = document.createElement("div");
-    this.audioclips.classList.add("audioclips");
-    this.wrapper.appendChild(this.audioclips);
-
     // DISABLED: File attachments UI removed per Product Management directive (Feb 2026)
     // Dela must be trained exclusively via DMS batch indexing
     /*
@@ -62,10 +56,6 @@ export class Prompt extends HTMLElement {
     this.actions = document.createElement("div");
     this.actions.classList.add("actions");
     this.wrapper.appendChild(this.actions);
-
-    this.microphone = document.createElement("button");
-    this.microphone.classList.add("microphone");
-    this.actions.appendChild(this.microphone);
 
     // DISABLED: Camera capture removed per Product Management directive (Feb 2026)
     /*
@@ -106,18 +96,6 @@ export class Prompt extends HTMLElement {
 
     // DISABLED: File input event listener removed (Feb 2026)
     // this.inputfile.addEventListener("change", this.attachfiles.bind(this));
-
-    this.microphone.addEventListener(
-      "pointerdown",
-      this.startaudiocapture.bind(this),
-    );
-    this.microphone.addEventListener("pointerup", () => {
-      const now = Date.now();
-
-      if (now - this.#audioclipcurrent > 300) {
-        this.stopaudiocapture();
-      }
-    });
 
     // DISABLED: Camera capture functionality removed per Product Management directive (Feb 2026)
     /*
@@ -337,25 +315,15 @@ export class Prompt extends HTMLElement {
   }
 
   onsend() {
-    // DISABLED: File upload removed (Feb 2026) - removed this.#attachments.size check
-    if (
-      this.input.value ||
-      this.#audioclips.size > 0
-      // || this.#attachments.size > 0  // DISABLED: No longer checking for file attachments
-    ) {
+    if (this.input.value) {
       this.dispatchEvent(
         new SendEvent(
           this.input.value,
-          Array.from(this.#audioclips.values()),
-          []  // DISABLED: Always send empty file array (was: Array.from(this.#attachments.values()))
+          [],  // DISABLED: Audio clips removed (Mar 2026)
+          []   // DISABLED: File attachments removed (Feb 2026)
         ),
       );
       this.input.value = "";
-      this.#audioclips.clear();
-      // this.#attachments.clear();  // DISABLED: No longer managing file attachments
-
-      this.updateaudioclips();
-      // this.updateattachments();  // DISABLED: No longer updating attachment display
     }
   }
 
@@ -426,111 +394,6 @@ export class Prompt extends HTMLElement {
   }
   */
 
-  #recorder;
-  #audioclipcurrent;
-  #audiobuffer;
-  #audioclips;
-
-  async startaudiocapture() {
-    if (!this.#recorder) {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      this.#recorder = new MediaRecorder(stream);
-      this.#recorder.addEventListener("dataavailable", (e) => {
-        this.#audiobuffer.push(e.data);
-      });
-      this.#recorder.addEventListener("stop", async (e) => {
-        this.microphone.classList.remove("recording");
-        const name = this.#audioclipcurrent;
-        this.#audioclipcurrent = undefined;
-        const data = new Blob(this.#audiobuffer, {
-          type: this.#recorder.mimeType,
-        });
-        this.#audioclips.set(name, {
-          name: name,
-          state: this.#recorder.state,
-          data: data,
-          base64: await blobToBase64(data),
-        });
-        this.#audiobuffer = [];
-
-        this.updateaudioclips();
-      });
-    } else if (this.#recorder.state === "recording") {
-      this.stopaudiocapture();
-      return;
-    }
-
-    this.#audioclipcurrent = Date.now();
-    this.#recorder.start();
-
-    this.#audioclips.set(this.#audioclipcurrent, {
-      name: this.#audioclipcurrent,
-      state: this.#recorder.state,
-      data: null,
-    });
-
-    this.microphone.classList.add("recording");
-
-    this.updateaudioclips();
-  }
-
-  stopaudiocapture() {
-    if (!this.#recorder || this.#recorder.state !== "recording") {
-      return;
-    }
-
-    this.#recorder.stop();
-  }
-
-  updateaudioclips() {
-    while (this.audioclips.firstChild) {
-      this.audioclips.removeChild(this.audioclips.firstChild);
-    }
-
-    if (this.#audioclips.size > 0) {
-      this.audioclips.classList.add("visible");
-    } else {
-      this.audioclips.classList.remove("visible");
-    }
-
-    const list = document.createElement("ol");
-
-    for (const [clipname, clip] of this.#audioclips.entries()) {
-      const item = document.createElement("li");
-
-      if (clip.data) {
-        const audio = document.createElement("audio");
-        audio.controls = true;
-        audio.src = window.URL.createObjectURL(clip.data);
-        item.appendChild(audio);
-
-        const attributes = document.createElement("div");
-        attributes.classList.add("attributes");
-        item.appendChild(attributes);
-
-        const remove = document.createElement("button");
-        remove.classList.add("audioclipdelete");
-        attributes.appendChild(remove);
-
-        remove.addEventListener("click", () => {
-          this.#audioclips.delete(clipname);
-
-          this.updateaudioclips();
-        });
-      } else {
-        const listening = document.createElement("div");
-        item.classList.add("listening");
-        item.appendChild(listening);
-      }
-
-      list.appendChild(item);
-    }
-
-    this.audioclips.appendChild(list);
-    if (list && list.lastChild) {
-      list.lastChild.scrollIntoView();
-    }
-  }
 }
 
 window.customElements.define("deltek-assistant-prompt", Prompt);

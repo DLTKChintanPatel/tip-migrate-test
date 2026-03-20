@@ -282,16 +282,19 @@ public class RiRecordDAO extends BaseDAO{
     }
     
     public  List<RiRecord> getSiRecordByRisn(List<Long> risn,List<String> businessUnits){
-        Session session = sessionFactory.getCurrentSession();
-        List<QueryCondition> conditions = new ArrayList<>();
-
-        conditions.add(new QueryCondition(ConditionType.IN, "risn", risn));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        // conditions.add(new QueryCondition(ConditionType.EQ, "inspOrigin", "S"));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-
-        List<RiRecord> siRecord = queryList(RiRecord.class, conditions, session);
-        return siRecord;
+        int batchSize = 2000 - businessUnits.size();
+        List<RiRecord> results = new ArrayList<>();
+        for(int i = 0; i < risn.size(); i += batchSize) {
+            List<Long> batch = risn.subList(i, Math.min(i + batchSize, risn.size()));
+            Session session = sessionFactory.getCurrentSession();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.IN, "risn", batch));
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+            // conditions.add(new QueryCondition(ConditionType.EQ, "inspOrigin", "S"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+            results.addAll(queryList(RiRecord.class, conditions, session));
+        }
+        return results;
     }
     
     public RiRecord getRiRecordByReceiver( String receiverNum, String businessUnit ) {
