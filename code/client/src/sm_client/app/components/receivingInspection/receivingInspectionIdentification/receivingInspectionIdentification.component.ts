@@ -1083,7 +1083,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "elementType":             "dropdown",
                 "displayLabelID":          "SITE_CODE",
                 "isVisible":               true,
-                "isReadOnly":              this.isFieldsReadOnly || this.domain.riSetup.lockSiteCode == 'T',
+                "isReadOnly":              !this.isFromRiUIConfig || this.isFieldsReadOnly || this.domain.riSetup.lockSiteCode == 'T',
                 "isRequired":              this.domain.riSetup.supplierValidate == 'V' && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['siteCode'],
                 "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
