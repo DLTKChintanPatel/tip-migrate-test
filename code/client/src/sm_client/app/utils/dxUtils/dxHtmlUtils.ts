@@ -525,6 +525,8 @@ export function removeHeadAndBodyTagsFromHTML ( memoText: string ): string {
 function argument: quillInstance
 This function converts font of pasted html to Open Sans.
 Basically, it overrides the font attribute of pasted html.
+Also auto-removes empty table shells left behind when a user deletes all content
+inside a table that was pasted from MS Office (Bug #2599197).
 */
 export function removeFontOnPasteFromHtml(quillInstane: any){
     // Instead of using a costly deep clone on every operation,
@@ -539,6 +541,38 @@ export function removeFontOnPasteFromHtml(quillInstane: any){
             return op;
         });
         return delta;
+    });
+
+    // Bug #2599197: When a user deletes all content inside a table that was pasted
+    // from MS Office, the empty table shell stays in the editor and prints as a
+    // visible grid on NC reports. After every user edit, scan for tables whose
+    // cells are all empty and remove them automatically.
+    quillInstane.on('text-change', (delta: any, oldDelta: any, source: string) => {
+        if (source !== 'user') return;
+        setTimeout(() => {
+            try {
+                const root = quillInstane.root;
+                if (!root) return;
+                const tables = root.querySelectorAll('table');
+                let removed = false;
+                tables.forEach((table: HTMLElement) => {
+                    // textContent strips HTML tags; replace non-breaking spaces and whitespace
+                    const text = (table.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
+                    if (!text) {
+                        table.parentNode?.removeChild(table);
+                        removed = true;
+                    }
+                });
+                if (removed) {
+                    // Sync Quill's internal delta with the updated DOM.
+                    // Use 'api' source so component text-change listeners (which check
+                    // source === 'user') do not fire an unnecessary save.
+                    quillInstane.update('api');
+                }
+            } catch (error) {
+                $log.error('Bug #2599197: Error removing empty table:', error);
+            }
+        }, 0);
     });
 }
 
@@ -614,6 +648,21 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                     return;
                 }
                 self.updateSpecificInstructionText();
+
+                // Bug #2599197: When a user deletes all content inside a table pasted
+                // from MS Office, the empty table shell stays and prints as a grid.
+                // Remove any table whose cells are entirely empty after each edit.
+                try {
+                    const tables = editor.dom.select('table');
+                    tables.forEach((table: HTMLElement) => {
+                        const text = (table.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
+                        if (!text) {
+                            editor.dom.remove(table);
+                        }
+                    });
+                } catch (error) {
+                    $log.error('Bug #2599197: Error removing empty table in TinyMCE:', error);
+                }
             });
 
             editor.on('click', (event) => {

@@ -55,7 +55,7 @@ public enum SfeWorkOrderRecordColumns {
     prioritySequence(Map.of("dbName", "SFE_WORK_ORDER_PRIORITY", "columnName1", "PRIORITY_SEQUENCE", "dataType", "number")),
     hostWorkOrderPriority(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "HOST_WORK_ORDER_PRIORITY", "dataType", "number")),
     projectDesc(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT_DESC", "dataType", "string")),
-    nextOperation(Map.of("dbName", "sth", "columnName1", "NEXT_OPERATION", "dataType", "string")),
+    nextOperation(Map.of("dbName", "SN_TRANS_HIST", "columnName1", "NEXT_OPERATION", "dataType", "string")),
     lastOperation(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "LAST_OPERATION", "dataType", "string")),
     lastStepOrder(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "STEP_ORDER", "aliasName1", "LAST_STEP_ORDER", "dataType", "number")),
     lastSubStepOrder(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "STEP_ORDER_SUB", "aliasName1", "LAST_STEP_ORDER_SUB", "dataType", "number")),
