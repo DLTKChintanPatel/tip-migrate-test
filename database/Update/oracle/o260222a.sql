@@ -13,6 +13,8 @@ set serveroutput on;
 DECLARE
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o260222a';
   res := update_begin_step(filename, '10.20');
@@ -29,9 +31,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 	  -- Add SEGMENT_LABEL column to G_UI_RECORDS_TO_ELEMENTS
-	  Execute Immediate
-	  'ALTER TABLE G_UI_RECORDS_TO_ELEMENTS ADD (SEGMENT_LABEL VARCHAR2(40))';
-
+	  BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE G_UI_RECORDS_TO_ELEMENTS ADD (SEGMENT_LABEL VARCHAR2(40))';
+        dbms_output.put_line('Column SEGMENT_LABEL added to G_UI_RECORDS_TO_ELEMENTS');
+        EXCEPTION
+          WHEN column_exists THEN
+            dbms_output.put_line('Column SEGMENT_LABEL already exists in G_UI_RECORDS_TO_ELEMENTS');
+      END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
