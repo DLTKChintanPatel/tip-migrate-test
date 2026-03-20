@@ -329,7 +329,7 @@ class UiLayoutUtils {
     bindDataSourceToUiElement(element: TipQaUiElement, scope: any): void {
         let dataSource = this.getMultiPartObjectFromThis(element.dataSourceName, scope);
         if (dataSource) {
-            element.dataSource = dataSource;
+            element.dataSource = typeof dataSource === 'function' ? dataSource() : dataSource;
         } else {
             // TODO: Fix hlog usage - $log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
         }

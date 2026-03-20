@@ -1,10 +1,12 @@
 package com.tiptech.tipqaweb.security;
 
 import java.io.IOException;
+import java.util.regex.Pattern;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
@@ -12,7 +14,11 @@ import org.springframework.web.filter.OncePerRequestFilter;
  * Hashed JS/CSS files (e.g. main.abc12345.js) are cached long-term since their
  * filename changes whenever content changes. HTML and un-hashed files always revalidate.
  */
+@Component
 public class CacheControlFilter extends OncePerRequestFilter {
+
+    private static final Pattern HASHED_ASSET_PATTERN =
+        Pattern.compile(".*[-.]([A-Za-z0-9]{8,})\\.(js|css)$");
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
@@ -41,11 +47,11 @@ public class CacheControlFilter extends OncePerRequestFilter {
 
     /**
      * Returns true for JS/CSS files whose name contains a content hash segment
-     * (8+ lowercase hex characters), as produced by Angular's outputHashing: "all".
-     * Examples: main.a1b2c3d4e5f6a7b8.js, styles.3f9a2c1d.css
+     * (8+ alphanumeric characters), separated by either a dot or a hyphen.
+     * Handles both Angular-style (main.a1b2c3d4.js) and webpack/Vite-style (chunk-XU6TUIZ2.js).
      */
     private boolean isHashedStaticAsset(String path) {
         return (path.endsWith(".js") || path.endsWith(".css"))
-            && path.matches(".*\\.[a-f0-9]{8,}\\.(js|css)$");
+            && HASHED_ASSET_PATTERN.matcher(path).matches();
     }
 }

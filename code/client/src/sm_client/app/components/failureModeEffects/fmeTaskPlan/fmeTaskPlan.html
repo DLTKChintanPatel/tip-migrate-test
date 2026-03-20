@@ -49,36 +49,6 @@
                 [lang]="lang()">
             </tip-ag-grid>
         </div>
-        <div class="fixed-footer-button page-content-full-width text-right" style="right: 30px !important">
-            <div class="div-display-inline">
-                <button id='fmeTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
-                    (click)="saveButtonClick()">{{lang().SAVE}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button id='fmeTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button"
-                    (mousedown)="cancelAndNavBack()">{{lang().CANCEL}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button id='fmeTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button"
-                    (click)="closeAndNavBack()">{{lang().CLOSE}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button id='fmeTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="!canCreateCa()"
-                    (mousedown)="openFmeTaskPlanRecordsForCaModal()">{{lang().CREATE_CA}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button id='fmeTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly || fmeRecord?.fmeStatus != 'WP'"
-                    (click)="insertTask()">{{lang().INSERT_SINGLE_TASK}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button id='fmeTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisable()"
-                    (click)="clickDelete()">{{lang().DELETE_SINGLE_TASK}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button id='fmeTaskPlanButton6' class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()"
-                   [disabled]="isScreenViewOnly || isTaskPlanRestrictToClose">{{lang().COMPLETE_REOPEN}}</button>
-            </div>
-        </div>
     </div>
 </div>
 

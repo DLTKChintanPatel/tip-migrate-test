@@ -214,6 +214,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     getTcmImSetup(e: any): void  {
+        if (this.domain.moduleSetup !== undefined) {
+            setTimeout(() => { e.component.option({ "disabled": !this.domain.moduleSetup }); }, 0);
+            return;
+        }
         let params: ModuleSetupRequestDTO = {
             "businessUnit":  this.userData.businessUnit,
             "moduleType":    'TCM'
@@ -361,6 +365,11 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             }
             return info;
         });
+        const queryBuilder = this.sfeQueryBuilderComponet();
+        if (queryBuilder && !data.value) {
+            queryBuilder.showRouteOperations.set('F');
+            queryBuilder.showGroupOp.set('F');
+        }
         if (data.value) {
             this.domain.setQueryType("SFE_WO_ROUTE");
             this.domain.infoWORoute.update(info => ({ ...info, gridConfig: this.listGetGridConfig("SFE_WO_ROUTE") }));
@@ -766,7 +775,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
     
     executeFromQueryBuilder(params: QueryBuilderQueryType) {
-        const useShowRouteOperations = params.showRouteOperations || params.showGroupOp == 'T';
+        const useShowRouteOperations = params.showRouteOperations;
         this.domain.current.showRouteOperations = useShowRouteOperations;
         params.showRouteOperations = useShowRouteOperations;
 

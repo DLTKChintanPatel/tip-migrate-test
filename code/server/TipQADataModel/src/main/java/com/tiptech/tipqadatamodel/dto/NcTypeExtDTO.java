@@ -337,6 +337,7 @@ public class NcTypeExtDTO {
     private String gageValidate;
     private String lockGageCode;
     private String forceReferenceDesig;
+    private String requireRefDesig;
     private String editProgramCodeWoReverse;//320
     private String restrictTaskComplete;
     private String reqAssignBeforeComplete;
@@ -3009,6 +3010,14 @@ public class NcTypeExtDTO {
 
     public void setForceReferenceDesig(String forceReferenceDesig) {
         this.forceReferenceDesig = forceReferenceDesig;
+    }
+
+    public String getRequireRefDesig() {
+        return requireRefDesig;
+    }
+
+    public void setRequireRefDesig(String requireRefDesig) {
+        this.requireRefDesig = requireRefDesig;
     }
 
     public String getEditProgramCodeWoReverse() {

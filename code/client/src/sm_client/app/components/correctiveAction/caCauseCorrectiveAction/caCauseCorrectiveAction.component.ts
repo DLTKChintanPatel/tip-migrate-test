@@ -938,7 +938,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			this.popupView()
 		];
 		allViews.forEach(view => {
-			if (view) {
+			if (Array.isArray(view)) {
 				view.forEach(element => {
 					if (element.isCustomElement) {
 						element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
