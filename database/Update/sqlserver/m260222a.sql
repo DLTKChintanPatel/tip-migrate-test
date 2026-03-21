@@ -26,9 +26,15 @@ Begin
 	-- ----------------------------------------------------------------------
 
 	-- Add SEGMENT_LABEL column to G_UI_RECORDS_TO_ELEMENTS
-	ALTER TABLE G_UI_RECORDS_TO_ELEMENTS ADD SEGMENT_LABEL NVARCHAR(40) NULL;
-
-	PRINT 'Added SEGMENT_LABEL column to G_UI_RECORDS_TO_ELEMENTS';
+  IF NOT EXISTS (SELECT 1 FROM sys.columns WHERE object_id = OBJECT_ID('dbo.G_UI_RECORDS_TO_ELEMENTS') AND name = 'SEGMENT_LABEL')
+	begin
+    ALTER TABLE G_UI_RECORDS_TO_ELEMENTS ADD SEGMENT_LABEL NVARCHAR(40) NULL;
+	  PRINT 'Column SEGMENT_LABEL added to G_UI_RECORDS_TO_ELEMENTS'
+	end
+	else
+	begin
+	  PRINT 'Column SEGMENT_LABEL already exists in G_UI_RECORDS_TO_ELEMENTS'
+	end;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
