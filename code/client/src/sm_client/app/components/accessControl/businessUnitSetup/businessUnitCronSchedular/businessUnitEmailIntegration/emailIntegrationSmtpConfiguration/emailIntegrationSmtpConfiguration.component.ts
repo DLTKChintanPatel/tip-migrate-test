@@ -46,6 +46,13 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     screenIsViewOnly: boolean;
     enableEmailAgent: boolean;
 
+    /*
+     * selectedAuthMethod drives *ngIf visibility of Basic vs OAuth fields in the HTML.
+     * It is kept in sync with TEmailOptions.AuthMethod whenever it changes.
+     * Default is 'BASIC' so the UI looks identical to today for all existing configs.
+     */
+    selectedAuthMethod: string = 'BASIC';
+
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(element);
@@ -122,6 +129,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
                         this.OriginalTEmailOptions = lodash.cloneDeep(data.agentInfo.agentOptions['TEmailOptions.Data']);
                         this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);
                         this.TEmailOptions.SMTPUserAuth = this.booleanToTF(this.TEmailOptions.SMTPUserAuth);
+                        this.selectedAuthMethod = this.TEmailOptions.AuthMethod || 'BASIC';
                     }
                 });
         }
@@ -133,6 +141,20 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
         this.agentInfoListEmail = lodash.cloneDeep(this.queryData);
         this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);
         this.TEmailOptions.SMTPUserAuth = this.booleanToTF(this.TEmailOptions.SMTPUserAuth);
+        // Restore the dropdown state to match what was last saved
+        this.selectedAuthMethod = this.TEmailOptions.AuthMethod || 'BASIC';
+    }
+
+    /*
+     * Called when user changes the Authentication Method dropdown.
+     * Keeps selectedAuthMethod and TEmailOptions.AuthMethod in sync.
+     * Does NOT clear OAuth or Basic fields — hidden fields retain their values
+     * so switching back and forth doesn't lose data. (Per Riley's requirement.)
+     */
+    onAuthMethodChange(method: string) {
+        this.selectedAuthMethod = method;
+        this.TEmailOptions.AuthMethod = method;
+        this.valueChanged();
     }
 
     getAgentServerList() {
@@ -161,6 +183,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
                 this.OriginalTEmailOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TEmailOptions.Data']);
                 this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);
                 this.TEmailOptions.SMTPUserAuth = this.booleanToTF(this.TEmailOptions.SMTPUserAuth);
+                this.selectedAuthMethod = this.TEmailOptions.AuthMethod || 'BASIC';
             } else {
                 this.agentInfoListEmail = {};
                 this.TEmailOptions = {};
@@ -205,10 +228,21 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             "smtpServer":   this.TEmailOptions.SMTPServer,
             "smtpPort":     this.TEmailOptions.SMTPPort,
             "smtpUsername": this.TEmailOptions.SMTPUserName,
-            "smtpPassword": this.TEmailOptions.SMTPPwd,
             "smtpUserAuth": this.TFtoBoolean(this.TEmailOptions.SMTPUserAuth),
             "smtpUseTls":   this.TFtoBoolean(this.TEmailOptions.SMTPUseTLS),
         };
+
+        if (this.selectedAuthMethod === 'OAUTH') {
+            // OAuth test — send OAuth credentials, not SMTP password
+            params.oauthProvider     = this.TEmailOptions.OAuthProvider;
+            params.oauthClientId     = this.TEmailOptions.OAuthClientId;
+            params.oauthClientSecret = this.TEmailOptions.OAuthClientSecret;
+            params.oauthTenantId     = this.TEmailOptions.OAuthTenantId;
+        } else {
+            // Basic Auth test — send password as before
+            params.smtpPassword = this.TEmailOptions.SMTPPwd;
+        }
+
         this.emailIntegrationSmtpConfigurationService.testSMTPConnection(params)
             .subscribe(data => {
                 this.showWarningMessage(data.message);
