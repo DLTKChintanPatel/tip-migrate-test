@@ -50,7 +50,7 @@
                 let url = new URL(window.location.href);
                 let pathName = url.pathname.replace("home", "index.spa");
                 url.pathname = pathName;
-                url.hash = "#!/app/transfer";
+                url.hash = "#/app/transfer";
                 window.location.replace(url.href);
                 
             })

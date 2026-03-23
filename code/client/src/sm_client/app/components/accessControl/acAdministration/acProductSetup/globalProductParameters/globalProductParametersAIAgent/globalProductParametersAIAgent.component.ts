@@ -166,7 +166,8 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         // Skip Dela validation entirely when no fields have been configured yet
         const hasAnyDelaData = record.embeddingApiUrl || record.embeddingApiKey ||
                                record.aiAgentEmbeddingModel || record.completionApiUrl ||
-                               record.completionApiKey || record.aiAgentCompletionModel;
+                               record.completionApiKey || record.aiAgentCompletionModel ||
+                               record.aiAgentEmbeddingRateLimit || record.aiAgentMaxTokens;
 
         if (!hasAnyDelaData) {
             return true;
@@ -516,17 +517,29 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
     getDocumentTypeLabel(type: string): string {
         const labels: { [key: string]: string } = {
             'word': 'Word Processing',
+            'spreadsheets': 'Spreadsheets',
+            'presentations': 'Presentations',
             'pdf': 'PDF',
-            'images': 'Imaging',
-            'excel': 'XLS',
-            'powerpoint': 'PowerPoint',
-            'text': 'Text Files'
+            'images': 'Images',
+            // backward-compat: old DB values
+            'excel': 'Spreadsheets',
+            'powerpoint': 'Presentations',
+            'text': 'Word Processing'
         };
         return labels[type] || type;
     }
 
     isDocumentTypeSelected(type: string): boolean {
-        return this.getSelectedDocumentTypes().includes(type);
+        // Legacy key map: old DB values that resolve to the same new type
+        const legacyAliases: { [key: string]: string } = {
+            'excel': 'spreadsheets',
+            'powerpoint': 'presentations',
+            'text': 'word'
+        };
+        const selected = this.getSelectedDocumentTypes();
+        // Check direct match first, then check if any legacy alias maps to this type
+        return selected.includes(type) ||
+               selected.some(s => legacyAliases[s] === type);
     }
 
     onDocumentTypeSelect(event: any): void {

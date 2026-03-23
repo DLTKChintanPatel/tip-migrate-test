@@ -6114,7 +6114,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                    this.navigate(['/app/shopfloorexecution/sfeinstructions'], {});
                 }
             }
-            this.focusElementById("barCodeInput", 0);
             return hasSkill;
         });
     }

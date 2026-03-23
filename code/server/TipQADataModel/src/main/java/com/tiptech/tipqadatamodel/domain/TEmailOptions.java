@@ -101,6 +101,29 @@ public class TEmailOptions {
     @JsonIgnore
     public String DASHBOARD;
 
+    // Auth method constants — used across backend to avoid magic strings
+    public static final String AUTH_METHOD_BASIC = "BASIC";
+    public static final String AUTH_METHOD_OAUTH = "OAUTH";
+
+    // OAuth provider constants
+    public static final String OAUTH_PROVIDER_MICROSOFT = "MICROSOFT365";
+    public static final String OAUTH_PROVIDER_GMAIL     = "GMAIL";
+
+    @JsonProperty("AuthMethod")
+    public String authMethod;       // "BASIC" | "OAUTH" — null is treated as BASIC
+
+    @JsonProperty("OAuthProvider")
+    public String oauthProvider;    // "MICROSOFT365" | "GMAIL"
+
+    @JsonProperty("OAuthClientId")
+    public String oauthClientId;
+
+    @JsonProperty("OAuthClientSecret")
+    public String oauthClientSecret; // stored encrypted via encryptPassword()
+
+    @JsonProperty("OAuthTenantId")
+    public String oauthTenantId;    // Microsoft 365 only
+
     public TEmailOptions() {
     }
     
@@ -147,7 +170,7 @@ public class TEmailOptions {
 
     @Override
     public String toString() {
-        return "TEmailOptions{" + " smtpServer=" + smtpServer + ", smtpPort=" + smtpPort + ", smtpUserName=" + smtpUserName + ", smtpPwd=" + smtpPwd + ", smtpUserAuth=" + smtpUserAuth + ", smtpUseTLS=" + smtpUseTLS + ", smtpEmailPurgeDays=" + smtpEmailPurgeDays + ", smtpEmailAttachUnZip=" + smtpEmailAttachUnZip + ", smtpIncludeHttpEmailLink=" + smtpIncludeHttpEmailLink + ", smtpHttpEmailOverrideServer=" + smtpHttpEmailOverrideServer + ", ac=" + ac + ", am=" + am + ", ca=" + ca + ", ch=" + ch + ", dm=" + dm + ", gt=" + gt + ", ip=" + ip + ", nc=" + nc + ", ri=" + ri + ", riwarn=" + riwarn + ", sn=" + sn + ", spr=" + spr + ", sr=" + sr + ", srwarn=" + srwarn + ", tm=" + tm + ", scheduleInterval=" + scheduleInterval + ", scheduleType=" + scheduleType + ", logFileSize=" + logFileSize + ", adminLoginId=" + adminLoginId + ", errorLoggingName=" + errorLoggingName + '}';
+        return "TEmailOptions{" + " smtpServer=" + smtpServer + ", smtpPort=" + smtpPort + ", smtpUserName=" + smtpUserName + ", smtpPwd=" + smtpPwd + ", smtpUserAuth=" + smtpUserAuth + ", smtpUseTLS=" + smtpUseTLS + ", smtpEmailPurgeDays=" + smtpEmailPurgeDays + ", smtpEmailAttachUnZip=" + smtpEmailAttachUnZip + ", smtpIncludeHttpEmailLink=" + smtpIncludeHttpEmailLink + ", smtpHttpEmailOverrideServer=" + smtpHttpEmailOverrideServer + ", ac=" + ac + ", am=" + am + ", ca=" + ca + ", ch=" + ch + ", dm=" + dm + ", gt=" + gt + ", ip=" + ip + ", nc=" + nc + ", ri=" + ri + ", riwarn=" + riwarn + ", sn=" + sn + ", spr=" + spr + ", sr=" + sr + ", srwarn=" + srwarn + ", tm=" + tm + ", scheduleInterval=" + scheduleInterval + ", scheduleType=" + scheduleType + ", logFileSize=" + logFileSize + ", adminLoginId=" + adminLoginId + ", errorLoggingName=" + errorLoggingName + ", authMethod=" + authMethod + ", oauthProvider=" + oauthProvider + ", oauthClientId=" + oauthClientId + ", oauthTenantId=" + oauthTenantId + '}';
     }
 
 }

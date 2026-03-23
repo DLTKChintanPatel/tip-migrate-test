@@ -43,6 +43,7 @@ import { CommonCriteriaValidationInterface } from 'src/sm_client/app/interfaces/
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { Router } from '@angular/router';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'common-calibration-detail',
@@ -56,7 +57,8 @@ import { Router } from '@angular/router';
         DxHtmlEditorModule,
         GridComponent,
         AssetNumberFindFormComponent,
-        AssetFamilyFindFormComponent
+        AssetFamilyFindFormComponent,
+        TipTrueFalseValueDirective
     ]
 })
 export class CommonCalibrationDetailComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit, CommonCriteriaValidationInterface<ExtendedGtCommCrit> {

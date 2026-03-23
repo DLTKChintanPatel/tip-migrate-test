@@ -243,7 +243,16 @@ public class DatabaseConnection {
                 }
 
                 if ((file.getName().contains("250318a") && "Update".equals(directoryName))) {
-                    migrateMbuNcTypesToCbu(connectionSettings);
+                    try {
+                        if (!isFileAlreadyExecuted(file.getName().substring(0, file.getName().length() - 4), connectionSettings)) {
+                            migrateMbuNcTypesToCbu(connectionSettings);
+                        }
+                    } catch (Exception exception) {
+                        Log.appendLog("Error occurred while executing sql file " + file.getName() + ": "
+                                + exception.getMessage(), exception);
+                        exception.printStackTrace();
+                        continue;
+                    }
                 }
 
                 if((file.getName().contains("250325a") && "Update".equals(directoryName))) {

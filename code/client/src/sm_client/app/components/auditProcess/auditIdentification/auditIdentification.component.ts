@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, effect, untracked, viewChild, viewChildren } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, effect, untracked, viewChild, viewChildren, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -206,7 +206,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     factoryFindFormComponent = viewChild(FactoryFindFormComponent);
     locationFindFormComponent = viewChild(LocationFindFormComponent);
     customerFindFormComponent = viewChild(CustomerFindFormComponent);
-    dataSegmentFindFormComponent = viewChild(DataSegmentFindFormComponent);
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element);
+    }
 
     elementComponentList = viewChildren(TipQaUiSignalComponent);
 

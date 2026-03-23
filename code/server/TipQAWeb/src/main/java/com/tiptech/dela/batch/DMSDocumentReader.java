@@ -361,14 +361,22 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 case "word":
                     extensions.add("%.doc");
                     extensions.add("%.docx");
+                    extensions.add("%.odt");
+                    extensions.add("%.rtf");
+                    extensions.add("%.txt");
                     break;
-                case "excel":
+                case "spreadsheets":
+                case "excel": // backward-compat: old DB records stored as "excel"
                     extensions.add("%.xls");
                     extensions.add("%.xlsx");
+                    extensions.add("%.ods");
+                    extensions.add("%.csv");
                     break;
-                case "powerpoint":
+                case "presentations":
+                case "powerpoint": // backward-compat: old DB records stored as "powerpoint"
                     extensions.add("%.ppt");
                     extensions.add("%.pptx");
+                    extensions.add("%.odp");
                     break;
                 case "images":
                     extensions.add("%.jpg");
@@ -379,7 +387,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                     extensions.add("%.tif");
                     extensions.add("%.tiff");
                     break;
-                case "text":
+                case "text": // backward-compat: old DB records stored as "text"
                     extensions.add("%.txt");
                     extensions.add("%.csv");
                     break;

@@ -97,8 +97,6 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         this.canEditIpUiConfig = this.userData.menuAccessMap.IPfrmIpType478.accessType === "E";
 
         this.loadUiLayout();
-
-        this.loadUiLayout();
         this.subscribeToEventQueueService(this.iptypeparamsdomain, "SAVE_CONFIGURATION", (event) => {
             this.saveConfiguration();
         });
@@ -164,6 +162,23 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         }
     }
 
+    activateTypeCodeSetup() {
+        let combinedArrayOfAllSection = [ this.criticalView(), this.adminDrawerView() ];
+        uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
+    }
+
+    assignTypeCodeChangeEvent() {
+        let combinedArrayOfAllSection = [ this.criticalView(), this.adminDrawerView() ];
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateIpType.bind(this));
+    }
+
+    uiConfigSetup() {
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+        this.criticalView.set([...this.criticalView()]);
+        this.adminDrawerView.set([...this.adminDrawerView()]);
+    }
+
     loadUiLayout () {
         this.defaultUiFields();
         this.myType =  this.iptypeparamsdomain.selectedListRow ? this.iptypeparamsdomain.selectedListRow : null;
@@ -203,6 +218,10 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                         this.setScreenViewOnly();
                     }
                     this.assignViewDataSources( this.criticalView(), this.adminDrawerView() );
+                    if (this.isFromIpUiConfig() && this.userData.isWebAdmin) {
+                        this.uiConfigSetup(); //Only for IpType maintenance
+                        this.refreshDataSource.update(v => v + 1);
+                    }
 
                 } );
             });
@@ -242,6 +261,10 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                     if (element) {
                         element.localizationService = lodash.get(this, "iptypeparamsdomain.localizationService", null);
                         element.labelEditEnabled = this.userData.isWebAdmin;
+                        // Clear event handlers that should not fire in UI config mode
+                        element.ngBlurEvent = null;
+                        element.ngEnterEvent = null;
+                        element.ngChangeEvent = null;
                     }
                 });
             // Update signals after mutation - create new array references for change detection
@@ -288,10 +311,6 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
             });
         }
     }
-    showMessageBox(message, option) {
-        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
-    }
-
     /**Call this function for each custom element */
     prepareElementToDisplay( elementToView ) {
         elementToView.id = elementToView.elementId;

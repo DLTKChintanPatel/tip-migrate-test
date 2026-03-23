@@ -274,8 +274,8 @@ public class AzureOpenAIProvider implements AIProviderService {
      * If the deployment name contains a recognisable model hint it is used; otherwise
      * a conservative 4096 default is applied.
      */
-    private static int safeMaxTokens(String deploymentName, int requested) {
-        if (deploymentName == null) return Math.min(requested, 4096);
+    private static int safeMaxTokens(String deploymentName, long requested) {
+        if (deploymentName == null) return (int) Math.min(requested, 4096);
         String m = deploymentName.toLowerCase().trim();
         int modelLimit;
         if (m.contains("o1") || m.contains("o3")) {
@@ -293,6 +293,6 @@ public class AzureOpenAIProvider implements AIProviderService {
             logger.warn("AzureOpenAIProvider: Requested max_tokens={} exceeds deployment '{}' limit={}. Clamping to {}.",
                 requested, deploymentName, modelLimit, modelLimit);
         }
-        return Math.min(requested, modelLimit);
+        return (int) Math.min(requested, modelLimit);
     }
 }

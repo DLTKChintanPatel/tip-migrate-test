@@ -303,9 +303,12 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 ngClickEvent:       this.deleteConditionEvent.bind(this),
             };
 
-        this.queryView.set([]);
         this.counter = 1;
         this.bindCounter = 0;
+
+        // Collect all elements first, then do a single queryView.set() to avoid
+        // O(N²) array spreading and N redundant signal updates inside the forEach loop
+        const allElements: TipQaUiElement[] = [];
 
         if (!objectIsEmpty(this.currentQuery()) && this.currentQuery().conditions) {
             try {
@@ -413,7 +416,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                             break;
                     }
                     criteriaField.ngClickEvent = this.deleteConditionEvent.bind(this);
-                    this.queryView.update(v => [...v, columnField, operationField, criteriaField]);
+                    allElements.push(columnField, operationField, criteriaField);
                 });
             } catch (e) {
                 // Continue with empty queryView if conditions are malformed
@@ -434,6 +437,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 this.showGroupOp.set(null);
             }
         }
+        // Single signal update with all elements at once
+        this.queryView.set(allElements);
         this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap([ this.queryView() ]));
         // Trigger UI refresh after UI fields are prepared with data
         this.refreshDataSource.update(v => v + 1);
@@ -1048,9 +1053,19 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     clearFilters(queryOptionChanged = false): void {
         try {
-            while (this.queryView().length > 2) {
-                this.deleteCondition(this.queryView()[2].id as number);
+            // Clean up all dataSource keys in one pass instead of calling deleteCondition
+            // N times (which was O(N²) with N×3 signal updates per deletion)
+            for (const element of this.queryView()) {
+                if (element.dataSource && element.bindValue) {
+                    delete element.dataSource[element.bindValue as string];
+                }
+                if (element.dataSource && element.bindValue2) {
+                    delete element.dataSource[element.bindValue2 as string];
+                }
             }
+            // Single signal update instead of N × 3 updates
+            this.queryView.set([]);
+            this.lookUpUIElementById.set(new Map());
         } catch (e) {
             // do nothing. this catch block is added so that the app doesnt break.
         }
