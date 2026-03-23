@@ -88,7 +88,9 @@ export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, edito
                     quillInstance.history.maxStack = 50;
                 }
 
-                setupEmptyTableCleanup(quillInstance);
+                // Store DevExtreme instance on Quill so setupEmptyTableCleanup can use it
+                quillInstance._dxInstance = component.instance;
+                removeFontOnPasteFromHtml(quillInstance);
 
                 const container = quillInstance.container;
                 const editorContent = container != null ? container.querySelector('.ql-editor') : null;
@@ -144,39 +146,68 @@ table shell stays in the editor and prints as a visible grid on NC reports.
 After every user edit, this removes any table whose cells are entirely empty.
 Called from setHtmlConfigToComponent (covers all manual editors) and
 htmlEditorOnContentReady in tip-qa-ui (covers all dynamic fields).
+
+Requires quillInstance._dxInstance to be set to the DevExtreme dxHtmlEditor
+instance before calling this function. Pasted tables are stored as raw HTML
+outside Quill's blot tree, so cleanup must remove them directly from the DOM
+and then immediately call option('value', ...) to sync the blot tree before
+Quill's MutationObserver fires and attempts to reconcile.
 */
 export function setupEmptyTableCleanup(quillInstance: any) {
     if (!quillInstance || quillInstance._tipEmptyTableCleanupInstalled) return;
     quillInstance._tipEmptyTableCleanupInstalled = true;
 
-    quillInstance.on('text-change', (delta: any, oldDelta: any, source: string) => {
-        if (source !== 'user') return;
+    const removeEmptyTables = () => {
         setTimeout(() => {
             try {
                 const root = quillInstance.root;
-                if (!root) return;
-                const tables = root.querySelectorAll('table');
-                let removed = false;
+                const dxInstance = quillInstance._dxInstance;
+                if (!root || !dxInstance) return;
+
+                const tables = Array.from(root.querySelectorAll('table')) as HTMLElement[];
+                if (tables.length === 0) return;
+
+                let removedAny = false;
                 tables.forEach((table: HTMLElement) => {
                     const text = (table.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
-                    // Also check for non-text content (images, video, etc.) so that
-                    // tables containing only images are NOT incorrectly deleted.
                     const hasMedia = table.querySelector('img, video, iframe, embed, object') !== null;
                     if (!text && !hasMedia) {
+                        // Remove directly from the live DOM first. The table is raw HTML
+                        // that Quill does not track in its blot tree, so removeChild sticks.
                         table.parentNode?.removeChild(table);
-                        removed = true;
+                        removedAny = true;
                     }
                 });
-                if (removed) {
-                    // Use 'api' source so component text-change listeners
-                    // (which check source === 'user') do not fire an extra save.
-                    quillInstance.update('api');
-                }
+
+                if (!removedAny) return;
+
+                // Immediately sync Quill's blot tree with the cleaned DOM by calling
+                // option() BEFORE Quill's own MutationObserver fires (it runs as a
+                // microtask after our synchronous code). option() → setContents()
+                // updates the blot tree synchronously, so when MutationObserver
+                // reconciles it sees no conflict and does not restore the removed table.
+                const newValue = root.innerHTML.trim();
+                dxInstance.option('value', newValue || '');
+
             } catch (error) {
                 $log.error('Bug #2599197: Error removing empty table:', error);
             }
         }, 0);
+    };
+
+    quillInstance.on('text-change', (delta: any, oldDelta: any, source: string) => {
+        if (source !== 'user') return;
+        removeEmptyTables();
     });
+
+    if (quillInstance.root && !quillInstance.root._tipKeydownInstalled) {
+        quillInstance.root._tipKeydownInstalled = true;
+        quillInstance.root.addEventListener('keydown', (e: KeyboardEvent) => {
+            if (e.key === 'Backspace' || e.key === 'Delete') {
+                removeEmptyTables();
+            }
+        });
+    }
 }
 
 
