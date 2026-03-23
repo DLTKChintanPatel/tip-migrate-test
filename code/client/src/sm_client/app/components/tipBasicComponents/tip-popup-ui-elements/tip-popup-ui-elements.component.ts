@@ -8,6 +8,7 @@ import { GridComponent } from '../grid/grid.component';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TipQaDropDownSelectOptions, TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import { EventInfo } from 'devextreme/events';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -98,6 +99,9 @@ export class TipPopupUiElements implements AfterViewInit {
                 this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element)
             }
         });
+        // Bug #2599197: Store DevExtreme instance so setupEmptyTableCleanup can clear via option() API
+        quillInstane._dxInstance = instance;
+        removeFontOnPasteFromHtml(quillInstane);
     }
 
     // Grid navigation methods
