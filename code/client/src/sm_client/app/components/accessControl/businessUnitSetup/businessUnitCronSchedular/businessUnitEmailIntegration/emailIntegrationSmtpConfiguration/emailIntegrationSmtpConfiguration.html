@@ -117,6 +117,19 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-5 col-xs-3">
+                            <label style="float:right">{{lang().AUTHENTICATION_METHOD}}</label>
+                        </div>
+                        <div class="col-md-5 col-sm-6">
+                            <select id="smtpAuthMethod" class="form-control" [disabled]="screenIsViewOnly"
+                                [ngModel]="selectedAuthMethod" (ngModelChange)="onAuthMethodChange($event)">
+                                <option value="BASIC">{{lang().BASIC_AUTH}}</option>
+                                <option value="OAUTH">{{lang().OAUTH_AUTHENTICATION}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Basic Auth fields -->
+                    <div *ngIf="selectedAuthMethod !== 'OAUTH'" class="row margin-btn-rows">
+                        <div class="col-md-3 col-sm-5 col-xs-3">
                             <label style="float:right">{{lang().PASSWORD}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
@@ -125,6 +138,50 @@
                                 (focus)="helpModalListener(lang().PASSWORD, 'Password', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:9')"/>
                         </div>
                     </div>
+                    <!-- OAuth 2.0 fields -->
+                    <ng-container *ngIf="selectedAuthMethod === 'OAUTH'">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-5 col-xs-3">
+                                <label style="float:right">{{lang().OAUTH_PROVIDER}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6">
+                                <select id="oauthProvider" class="form-control" [disabled]="screenIsViewOnly"
+                                    [(ngModel)]="TEmailOptions.OAuthProvider" (ngModelChange)="valueChanged()">
+                                    <option value="MICROSOFT365">{{lang().MICROSOFT_365}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-5 col-xs-3">
+                                <label style="float:right">{{lang().CLIENT_ID}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6">
+                                <input id="oauthClientId" type="text" class="form-control" [disabled]="screenIsViewOnly"
+                                    [(ngModel)]="TEmailOptions.OAuthClientId" (ngModelChange)="valueChanged()"
+                                    autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-5 col-xs-3">
+                                <label style="float:right">{{lang().CLIENT_SECRET}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6">
+                                <input id="oauthClientSecret" type="password" class="form-control" [disabled]="screenIsViewOnly"
+                                    [(ngModel)]="TEmailOptions.OAuthClientSecret" (ngModelChange)="valueChanged()"
+                                    autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-5 col-xs-3">
+                                <label style="float:right">{{lang().TENANT_ID}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6">
+                                <input id="oauthTenantId" type="text" class="form-control" [disabled]="screenIsViewOnly"
+                                    [(ngModel)]="TEmailOptions.OAuthTenantId" (ngModelChange)="valueChanged()"
+                                    autocomplete="off"/>
+                            </div>
+                        </div>
+                    </ng-container>
                 </fieldset>
             </div>
         </div>

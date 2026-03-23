@@ -17,7 +17,7 @@ public class DelaConfiguration {
     private String openaiModel = "gpt-4";
     // FIXED TEMPERATURE: Not configurable - hardcoded to 0.0 in AICompletionRequest
     private Double openaiTemperature = 0.0;
-    private Integer openaiMaxTokens = 2000;
+    private Long openaiMaxTokens = 2000L;
 
     // Azure OpenAI Configuration
     private String azureEndpoint;
@@ -93,11 +93,11 @@ public class DelaConfiguration {
         this.openaiTemperature = openaiTemperature;
     }
 
-    public Integer getOpenaiMaxTokens() {
+    public Long getOpenaiMaxTokens() {
         return openaiMaxTokens;
     }
 
-    public void setOpenaiMaxTokens(Integer openaiMaxTokens) {
+    public void setOpenaiMaxTokens(Long openaiMaxTokens) {
         this.openaiMaxTokens = openaiMaxTokens;
     }
 
@@ -355,7 +355,7 @@ public class DelaConfiguration {
     private Boolean azureEnabled = false;
     private String azureDeploymentCompletion;
     private String azureDeploymentEmbedding;
-    private Integer azureMaxTokens = 4096;
+    private Long azureMaxTokens = 4096L;
 
     // AWS Bedrock BYOK Configuration
     private Boolean bedrockEnabled = false;
@@ -367,7 +367,7 @@ public class DelaConfiguration {
     private String bedrockModelEmbedding = null;   // Must be configured in G_SETUP (no hardcoded default)
     // FIXED TEMPERATURE: Not configurable - hardcoded to 0.0 in AICompletionRequest
     private Double bedrockTemperature = 0.0;
-    private Integer bedrockMaxTokens = 4096;
+    private Long bedrockMaxTokens = 4096L;
 
     // Anthropic BYOK Configuration
     private Boolean anthropicEnabled = false;
@@ -376,7 +376,7 @@ public class DelaConfiguration {
     private String anthropicModelCompletion = "claude-3-5-haiku-20241022";
     // FIXED TEMPERATURE: Not configurable - hardcoded to 0.0 in AICompletionRequest
     private Double anthropicTemperature = 0.0;
-    private Integer anthropicMaxTokens = 4096;
+    private Long anthropicMaxTokens = 4096L;
 
     // SQLite Vector Configuration (additional properties)
     private String sqliteVectorPath;
@@ -457,8 +457,8 @@ public class DelaConfiguration {
     public String getAzureDeploymentEmbedding() { return azureDeploymentEmbedding; }
     public void setAzureDeploymentEmbedding(String azureDeploymentEmbedding) { this.azureDeploymentEmbedding = azureDeploymentEmbedding; }
 
-    public Integer getAzureMaxTokens() { return azureMaxTokens; }
-    public void setAzureMaxTokens(Integer azureMaxTokens) { this.azureMaxTokens = azureMaxTokens; }
+    public Long getAzureMaxTokens() { return azureMaxTokens; }
+    public void setAzureMaxTokens(Long azureMaxTokens) { this.azureMaxTokens = azureMaxTokens; }
 
     // AWS Bedrock BYOK
     public Boolean getBedrockEnabled() { return bedrockEnabled; }
@@ -485,8 +485,8 @@ public class DelaConfiguration {
     public Double getBedrockTemperature() { return bedrockTemperature; }
     public void setBedrockTemperature(Double bedrockTemperature) { this.bedrockTemperature = bedrockTemperature; }
 
-    public Integer getBedrockMaxTokens() { return bedrockMaxTokens; }
-    public void setBedrockMaxTokens(Integer bedrockMaxTokens) { this.bedrockMaxTokens = bedrockMaxTokens; }
+    public Long getBedrockMaxTokens() { return bedrockMaxTokens; }
+    public void setBedrockMaxTokens(Long bedrockMaxTokens) { this.bedrockMaxTokens = bedrockMaxTokens; }
 
     // Anthropic BYOK
     public Boolean getAnthropicEnabled() { return anthropicEnabled; }
@@ -504,8 +504,8 @@ public class DelaConfiguration {
     public Double getAnthropicTemperature() { return anthropicTemperature; }
     public void setAnthropicTemperature(Double anthropicTemperature) { this.anthropicTemperature = anthropicTemperature; }
 
-    public Integer getAnthropicMaxTokens() { return anthropicMaxTokens; }
-    public void setAnthropicMaxTokens(Integer anthropicMaxTokens) { this.anthropicMaxTokens = anthropicMaxTokens; }
+    public Long getAnthropicMaxTokens() { return anthropicMaxTokens; }
+    public void setAnthropicMaxTokens(Long anthropicMaxTokens) { this.anthropicMaxTokens = anthropicMaxTokens; }
 
     // SQLite Vector (additional)
     public String getSqliteVectorPath() { return sqliteVectorPath; }

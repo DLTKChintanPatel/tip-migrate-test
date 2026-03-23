@@ -12,6 +12,7 @@ import { TipSharedService } from '../../../sharedTools/tipSharedService.service'
 import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
 import { EventInfo } from 'devextreme/events';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipQaUiLabelComponent } from './tip-qa-ui-label/tip-qa-ui-label.component';
@@ -71,7 +72,6 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
     }
 
     ngOnInit(): void {
-        console.log('🟢 TipQaUiSignalComponent (NEW): ngOnInit called', { elementId: this.element()?.id });
         // Signal-based initialization - effect() handles all change detection
         const el = this.element();
         if (el) {
@@ -188,6 +188,10 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
                     }, 50); // Small delay to batch rapid typing
                 }
             });
+
+            // Bug #2599197: Store DevExtreme instance so setupEmptyTableCleanup can clear via option() API
+            quillInstane._dxInstance = instance;
+            removeFontOnPasteFromHtml(quillInstane);
         }
     }
 

@@ -227,12 +227,12 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     recordLockIsProcessing: boolean = false;
 
     elementComponentList = viewChildren<TipQaUiSignalComponent>(TipQaUiSignalComponent);
-    tcLowerLevelGrid = viewChild.required<GridComponent>('tcLowerLevelGrid');
-    tcLowerAuditGrid = viewChild.required<GridComponent>('tcLowerAuditGrid');
-    incompOpGrid = viewChild.required<GridComponent>('incompOpGrid');
-    tcUpperLevelAuditGrid = viewChild.required<GridComponent>('tcUpperLevelAuditGrid');
-    deviceApprovalListGrid = viewChild.required<GridComponent>('deviceApprovalListGrid');
-    selectBOMPartRev = viewChild.required<GridComponent>('selectBOMPartRev');
+    tcLowerLevelGrid = viewChild<GridComponent>('tcLowerLevelGrid');
+    tcLowerAuditGrid = viewChild<GridComponent>('tcLowerAuditGrid');
+    incompOpGrid = viewChild<GridComponent>('incompOpGrid');
+    tcUpperLevelAuditGrid = viewChild<GridComponent>('tcUpperLevelAuditGrid');
+    deviceApprovalListGrid = viewChild<GridComponent>('deviceApprovalListGrid');
+    selectBOMPartRev = viewChild<GridComponent>('selectBOMPartRev');
 
     zoomMemoForm = viewChild<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
     zoomElement: TipQaUiElement;
@@ -641,6 +641,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     populateDataSource(){
+        if (!this.tcLowerLevelGrid()) return;
         this.tcLowerLevelListGridHelper.set(new GridHelper(this.angularDataService, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.tcLowerLevelGrid().getGridInstance()));
         this.domain.tcLowerLevelListGridDataSource = new TipGridDataSource(
             this.domain.getLowerLevelOriginalGridData.bind(this.domain),
@@ -5372,6 +5373,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             // this.enableDisableField();
             if (this.isFromUIConfig) {
                 this.uiConfigSetup();
+                this.refreshDataSource.update(v => v + 1);
             } else {
                 this.loadCustomElementsData();
             }
@@ -5795,6 +5797,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     if (element) {
                         element.localizationService = this.snParamsDomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
+                        if (element.isLockIconVisible === undefined) element.isLockIconVisible = false;
+                        if (element.isRequiredIconVisible === undefined) element.isRequiredIconVisible = true;
+                        if (element.isLookupIconVisible === undefined) element.isLookupIconVisible = true;
+                        if (element.isNullIconVisible === undefined) element.isNullIconVisible = true;
+                        if (element.isValidationIconVisible === undefined) element.isValidationIconVisible = true;
                     }
                 });
         }

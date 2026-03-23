@@ -214,6 +214,9 @@ public class NotificationTemplateService {
     private  NotificationTemplateService notificationTemplateService;
 
     @Autowired
+    private OAuthTokenService oAuthTokenService;
+
+    @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
 
     @Autowired
@@ -420,7 +423,7 @@ public class NotificationTemplateService {
                                               TEmailOptions emailOptions) throws ExecutionException, InterruptedException {
         ExecutorService executor = executorService.getInstance();
         SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailMsg, emailOptions, errorMsgHeader, successMessage, today, true, false, false, false);
-        EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, session, notificationService, notificationTemplateService, emailMsgWebDAO);
+        EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, session, notificationService, notificationTemplateService, emailMsgWebDAO, oAuthTokenService);
         Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
         return emailSendingFuture;
     }
@@ -3284,7 +3287,7 @@ public class NotificationTemplateService {
                         notificationTemplate.getSubject(),
                         notificationTemplate.getContentText(), "", dateUtils.getCurrentUTCDate(), true, 
                         false, true);
-                EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
+                EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO, oAuthTokenService);
                 ExecutorService executor = executorService.getInstance();
                 executor.submit(emailSendingService);
             } catch (Exception e) {

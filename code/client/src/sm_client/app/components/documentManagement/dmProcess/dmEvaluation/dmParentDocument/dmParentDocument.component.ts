@@ -152,10 +152,10 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     fileFormRef = viewChild<FileFormComponent>(FileFormComponent);
     zoomMemoForm = viewChild.required<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
 
-    adminUiDrawer = viewChild.required<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
+    adminUiDrawer = viewChild<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
     elementComponentList = viewChildren<TipQaUiSignalComponent>(TipQaUiSignalComponent);
-    checkOutCommentsComponent = viewChild.required<DxHtmlEditorComponent>('checkOutCommentsContainer');
-    checkInCommentsComponent = viewChild.required<DxHtmlEditorComponent>('checkInCommentsContainer');
+    checkOutCommentsComponent = viewChild<DxHtmlEditorComponent>('checkOutCommentsContainer');
+    checkInCommentsComponent = viewChild<DxHtmlEditorComponent>('checkInCommentsContainer');
 
 	// adminDrawerView inherited from parent class as signal
 	criticalView = signal<TipQaUiElement[]>([]);
@@ -448,7 +448,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         }
         this.keywordDmGridConfig.set(this.getKeywordDmGridConfig());
         if (this.isFromUIConfiguration && this.userData.isWebAdmin) {
-            this.adminUiDrawer().handleAdminUIPaneOpenClose("parentDocumentId", false);
+            this.adminUiDrawer()?.handleAdminUIPaneOpenClose("parentDocumentId", false);
         }
         this.getEditorConfig();
         this.activate();

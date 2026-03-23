@@ -209,6 +209,13 @@ public class DelaSQLiteRepository {
         try {
             System.out.println("Initializing Dela SQLite schema...");
 
+            // Enable WAL mode: allows concurrent reads during batch writes (no read/write blocking)
+            jdbcTemplate.execute("PRAGMA journal_mode=WAL");
+
+            // Wait up to 5s on a locked write before throwing SQLITE_BUSY
+            // Prevents conversation INSERTs from failing when batch job is writing concurrently
+            jdbcTemplate.execute("PRAGMA busy_timeout=5000");
+
             // Load sqlite-vec extension for vector operations
             loadVectorExtension();
 
