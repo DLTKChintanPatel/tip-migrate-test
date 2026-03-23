@@ -409,7 +409,7 @@ export class GridComponent implements OnInit, OnChanges {
 				// Safety catch - log error but don't break grid functionality
 				$log.error('Grid updateDimensions/repaint error:', error);
 			}
-		}, 200);
+		}, 0);
 
 		if (this.currentGridState.isGridRowDeletionPerformed) {
 			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex
