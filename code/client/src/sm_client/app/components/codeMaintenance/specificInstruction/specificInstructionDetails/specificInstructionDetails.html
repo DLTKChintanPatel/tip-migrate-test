@@ -90,8 +90,8 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <button id='specificInstructionDetailsButton2' class="btn btn-md btn-primary" [disabled]="domain.screenIsViewOnly() || domain.isSpecficInstructionAddToPlan() || specificInstructionRecord.businessUnit != userData.businessUnit" (click)="addDataSegment()">{{lang().ADD_SEGMENT}}</button>
-            <editor #tinyMceEditor 
-            [init]="tinyMceConfig"
+            <editor #tinyMceEditor
+            [init]="tinyMceConfig()"
             [(ngModel)]="specificInstructionRecord.specificInstruction"
             />
             <tip-attachment-bar #specificInstructionAttachment
@@ -177,7 +177,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <div class="text-center">
-                    <h4>{{ assetTypePromtHeader }}</h4>
+                    <h4>{{ assetTypePromtHeader() }}</h4>
                 </div>
             </div>
             <div class="modal-body">
