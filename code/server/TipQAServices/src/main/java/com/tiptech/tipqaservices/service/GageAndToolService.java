@@ -6180,9 +6180,19 @@ public class GageAndToolService {
     }
 
     public GtTransSaveResponseDTO saveOrUpdateAssetTransaction(GtTransSaveRequestDTO request) throws Exception {
+        // Log the incoming request payload for debugging
+        logger.info("saveOrUpdateAssetTransaction called with request: businessUnit={}, inCommentsUpdated={}, outCommentsUpdated={}",
+            request.getBusinessUnit(), request.isInCommentsUpdated(), request.isOutCommentsUpdated());
+
         GtTransSaveResponseDTO response = new GtTransSaveResponseDTO();
         GtTransRecordDTO gtTransRecordDTO = request.getGtTransRecordDTO();
+
         if(!isNull(gtTransRecordDTO)) {
+            // Log the transaction record details
+            logger.info("GtTransRecordDTO details: toolNum={}, gtStatusCode={}, custodian={}, location={}, workOrder={}, gtToolUsePk={}, gtCustTransPk={}, gtVendUsePk={}",
+                gtTransRecordDTO.getToolNum(), gtTransRecordDTO.getGtStatusCode(), gtTransRecordDTO.getCustodian(),
+                gtTransRecordDTO.getLocation(), gtTransRecordDTO.getWorkOrder(), gtTransRecordDTO.getGtToolUsePk(),
+                gtTransRecordDTO.getGtCustTransPk(), gtTransRecordDTO.getGtVendUsePk());
             String recordType = gtTransRecordDTO.getGtStatusCode().substring(1);
             List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
@@ -6190,6 +6200,9 @@ public class GageAndToolService {
                 case "C":
                     GtCustTrans gtCustTrans = gtCustTransDAO.getCustTransByPk(gtTransRecordDTO.getGtCustTransPk());
                     BeanUtils.copyProperties(gtTransRecordDTO, gtCustTrans);
+                    // Fix for Bug 2499502: Manually map location field to issuedToLocation (even if null/empty)
+                    gtCustTrans.setIssuedToLocation(gtTransRecordDTO.getLocation());
+                    logger.info("Customer Transaction (C): Setting location to '{}'", gtTransRecordDTO.getLocation());
                     FindFormCustomerRequestDTO customerRequestDTO = new FindFormCustomerRequestDTO();
                     customerRequestDTO.setCustomerName(gtTransRecordDTO.getCustomerName());
                     List<FindFormCustomerResponseDTO> customers = customerDAO.getCustomerList(customerRequestDTO, buList);
@@ -6209,6 +6222,9 @@ public class GageAndToolService {
                         gtTransRecordDTO.setOutMtsn(mtsn);
                     }
                     gtCustTransDAO.saveOrUpdateOutTransactions(gtCustTrans, false);
+                    logger.info("Customer Transaction saved successfully");
+                    // Fix for Bug 2499502: Update custodian in GT_MASTER
+                    updateGtMasterCustodian(gtTransRecordDTO.getToolNum(), gtTransRecordDTO.getBusinessUnit(), gtTransRecordDTO.getCustodian());
                     break;
                 case "E":
                     GtToolUse gtToolUse = gtToolUseDAO.getGtToolUse(gtTransRecordDTO.getGtToolUsePk());
@@ -6218,6 +6234,9 @@ public class GageAndToolService {
                         return response;
                     }
                     BeanUtils.copyProperties(gtTransRecordDTO, gtToolUse);
+                    // Fix for Bug 2499502: Manually map location field to issuedToLocation (even if null/empty)
+                    gtToolUse.setIssuedToLocation(gtTransRecordDTO.getLocation());
+                    logger.info("Employee Transaction (E): Setting location to '{}'", gtTransRecordDTO.getLocation());
                     if (request.isInCommentsUpdated()) {
                         long mtsn = memoService.saveMemo("GT", request.getBusinessUnit(), request.getInComments(), gtTransRecordDTO.getInMtsn());
                         gtToolUse.setToolUseInMtsn(mtsn);
@@ -6229,10 +6248,15 @@ public class GageAndToolService {
                         gtTransRecordDTO.setOutMtsn(mtsn);
                     }
                     gtToolUseDAO.saveOrUpdateInTransactions(gtToolUse, false);
+                    logger.info("Employee Transaction saved successfully");
+                    // Fix for Bug 2499502: Update custodian in GT_MASTER
+                    updateGtMasterCustodian(gtTransRecordDTO.getToolNum(), gtTransRecordDTO.getBusinessUnit(), gtTransRecordDTO.getCustodian());
                     break;
                 case "S":
                     GtVendUse gtVendUse = gtVendUseDAO.getVendUseByPk(gtTransRecordDTO.getGtVendUsePk());
                     BeanUtils.copyProperties(gtTransRecordDTO, gtVendUse);
+                    // Note: GtVendUse does not have issuedToLocation field - location is not applicable for supplier transactions
+                    logger.info("Supplier Transaction (S): Processing vendor use record");
                     if (request.isInCommentsUpdated()) {
                         long mtsn = memoService.saveMemo("GT", request.getBusinessUnit(), request.getInComments(), gtTransRecordDTO.getInMtsn());
                         gtVendUse.setVendUseMtsn(mtsn);
@@ -6244,6 +6268,9 @@ public class GageAndToolService {
                         gtTransRecordDTO.setOutMtsn(mtsn);
                     }
                     gtVendUseDAO.saveOrUpdateVendUse(gtVendUse, false);
+                    logger.info("Supplier Transaction saved successfully");
+                    // Fix for Bug 2499502: Update custodian in GT_MASTER
+                    updateGtMasterCustodian(gtTransRecordDTO.getToolNum(), gtTransRecordDTO.getBusinessUnit(), gtTransRecordDTO.getCustodian());
                     break;
                 default:
                     break;
@@ -6253,6 +6280,7 @@ public class GageAndToolService {
             updateGtMasterFromTransaction(gtTransRecordDTO);
         }
         response.setGtTransRecord(gtTransRecordDTO);
+        logger.info("saveOrUpdateAssetTransaction completed successfully. Response message: {}", response.getMessage());
         return response;
     }
 
@@ -6289,6 +6317,31 @@ public class GageAndToolService {
                 gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
                 gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
             }
+        }
+    }
+
+    /**
+     * Fix for Bug 2499502: Update custodian field in GT_MASTER table
+     * The custodian field is stored in GT_MASTER, not in transaction tables
+     * This method updates custodian even when it's null/empty to allow clearing the field
+     */
+    private void updateGtMasterCustodian(String toolNum, String businessUnit, String custodian) {
+        logger.info("Attempting to update GT_MASTER custodian: toolNum={}, businessUnit={}, custodian='{}'",
+            toolNum, businessUnit, custodian);
+        if (!isNullorEmpty(toolNum)) {
+            GtMaster gtMaster = gtMasterDAO.getGtMaster(businessUnit, toolNum);
+            if (gtMaster != null) {
+                String oldCustodian = gtMaster.getCustodian();
+                // Set custodian even if null/empty to allow clearing the field
+                gtMaster.setCustodian(custodian);
+                gtMasterDAO.saveOrUpdate(gtMaster);
+                logger.info("GT_MASTER custodian updated successfully: oldValue='{}', newValue='{}'",
+                    oldCustodian, custodian);
+            } else {
+                logger.warn("GT_MASTER not found for toolNum={}, businessUnit={}", toolNum, businessUnit);
+            }
+        } else {
+            logger.warn("Cannot update custodian: toolNum is null or empty");
         }
     }
 
