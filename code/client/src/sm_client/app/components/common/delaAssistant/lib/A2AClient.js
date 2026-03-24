@@ -533,6 +533,37 @@ var A2AClient = class {
     return await response.json();
   }
   /**
+   * TIP Integration: Get recent messages across all conversations in a single HTTP call.
+   * Replaces the N+1 pattern of getConversations() + N × getConversationMessages().
+   * @param {number} limit - Max messages to return (default 50)
+   * @returns { conversationId: string, messages: Array }
+   */
+  async getRecentMessages(limit = 50) {
+    const endpoint = await this._getServiceEndpoint();
+    const url = endpoint.replace(/\/sm\/dela$/, `/sm/dela/conversations/recent-messages?limit=${limit}`);
+
+    const headers = { Accept: "application/json" };
+
+    if (this.authStrategy) {
+      const authHeaders = await this.authStrategy(this);
+      if (authHeaders && Object.keys(authHeaders).length > 0) {
+        const authValue = authHeaders.Authorization;
+        if (authValue && authValue !== 'Bearer null' && authValue !== 'Bearer undefined') {
+          Object.assign(headers, authHeaders);
+        }
+      }
+    }
+
+    const response = await fetch(url, { method: "GET", headers, credentials: 'include' });
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch recent messages: ${response.status} ${response.statusText}`);
+    }
+
+    return await response.json();
+  }
+
+  /**
    * TIP Integration: Get all messages for a specific conversation
    * @param conversationId The conversation ID
    * @returns A Promise resolving to an array of message objects

@@ -1352,6 +1352,34 @@ public class DelaSQLiteRepository {
     }
 
     /**
+     * Get the most recent N messages for a user across all conversations in a single query.
+     * Returns messages in DESC order (newest first) — caller reverses to chronological.
+     *
+     * @param userLoginId User login ID
+     * @param limit       Maximum number of messages to return
+     * @return List of messages with conversationId included
+     */
+    public List<Map<String, Object>> getRecentMessages(String userLoginId, int limit) {
+        String sql = "SELECT m.message_id, m.role, m.content, m.created_at, m.metadata, m.conversation_id " +
+                     "FROM dela_messages m " +
+                     "JOIN dela_conversations c ON m.conversation_id = c.conversation_id " +
+                     "WHERE c.user_login_id = ? AND c.is_active = 1 " +
+                     "ORDER BY m.created_at DESC " +
+                     "LIMIT ?";
+
+        return jdbcTemplate.query(sql, (rs, rowNum) -> {
+            Map<String, Object> message = new HashMap<>();
+            message.put("messageId", rs.getLong("message_id"));
+            message.put("role", rs.getString("role"));
+            message.put("content", rs.getString("content"));
+            message.put("createdAt", rs.getTimestamp("created_at"));
+            message.put("metadata", rs.getString("metadata"));
+            message.put("conversationId", rs.getString("conversation_id"));
+            return message;
+        }, userLoginId, limit);
+    }
+
+    /**
      * Get all conversations for a user (sorted by most recent)
      *
      * @param userLoginId User login ID
@@ -1725,7 +1753,9 @@ public class DelaSQLiteRepository {
                .append("  d.file_name, ")
                .append("  d.document_path, ")
                .append("  d.business_unit, ")
-               .append("  d.file_type ")
+               .append("  d.file_type, ")
+               .append("  d.dm_status, ")
+               .append("  d.dept_number ")
                .append("FROM dela_document_chunks c ")
                .append("INNER JOIN dela_documents d ON d.dmsn = c.dmsn ")
                .append("WHERE c.vector_id IN (");
@@ -1772,6 +1802,8 @@ public class DelaSQLiteRepository {
                 result.put("documentPath", rs.getString("document_path"));
                 result.put("businessUnit", rs.getString("business_unit"));
                 result.put("fileType", rs.getString("file_type"));
+                result.put("dmStatus", rs.getString("dm_status"));
+                result.put("deptNumber", rs.getString("dept_number"));
                 result.put("similarityScore", similarity);
                 result.put("distance", distance);
 
