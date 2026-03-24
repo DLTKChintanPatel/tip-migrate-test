@@ -5959,7 +5959,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             } else {
                 this.setWorkOrderSerialRelatedFields(data.serializedWorkOrder, data.gSerialAssignList, data.gSerialUnassigned,
                     groupManagementInfo);
-                if (!skipGetBatch) {
+                if (!skipGetBatch && !this.domain.isNewBatch) {
                     return this.getBatchInfo(groupManagementInfo);
                 }
             }
