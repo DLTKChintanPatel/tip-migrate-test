@@ -369,7 +369,7 @@ public class DelaController {
                                 responseText.append(completionResponse.getContent());
 
                                 String sources = searchResults.stream()
-                                    .filter(r -> r.getDmsn() != null && !r.getDmsn().isEmpty())
+                                    .filter(r -> r.getDmsn() != null && !r.getDmsn().isEmpty() && !"null".equals(r.getDmsn()))
                                     .collect(java.util.stream.Collectors.toMap(
                                         r -> r.getDmsn(),
                                         r -> r,
@@ -381,7 +381,11 @@ public class DelaController {
                                     .map(r -> {
                                         String bu = (r.getBusinessUnit() != null && !r.getBusinessUnit().isEmpty())
                                             ? r.getBusinessUnit() : userInfo.getBusinessUnit();
-                                        return "[" + r.getDocumentTitle() + "](" + delaBaseUrl + "/sm/dela/document/download?dmsn="
+                                        String dmPrefix = "DM" + r.getDmsn() + ": ";
+                                        String title = dmPrefix + (r.getDocumentTitle() != null ? r.getDocumentTitle()
+                                            : r.getFileName() != null ? r.getFileName()
+                                            : r.getDmsn());
+                                        return "[" + title + "](" + delaBaseUrl + "/sm/dela/document/download?dmsn="
                                             + r.getDmsn() + "&businessUnit=" + bu + ")";
                                     })
                                     .collect(java.util.stream.Collectors.joining("  \n"));
@@ -548,7 +552,7 @@ public class DelaController {
                                 responseText.append(completionResponse.getContent());
 
                                 String sources = searchResults.stream()
-                                    .filter(r -> r.getDmsn() != null && !r.getDmsn().isEmpty())
+                                    .filter(r -> r.getDmsn() != null && !r.getDmsn().isEmpty() && !"null".equals(r.getDmsn()))
                                     .collect(java.util.stream.Collectors.toMap(
                                         r -> r.getDmsn(),
                                         r -> r,
@@ -560,7 +564,11 @@ public class DelaController {
                                     .map(r -> {
                                         String bu = (r.getBusinessUnit() != null && !r.getBusinessUnit().isEmpty())
                                             ? r.getBusinessUnit() : userInfo.getBusinessUnit();
-                                        return "[" + r.getDocumentTitle() + "](" + delaBaseUrl + "/sm/dela/document/download?dmsn="
+                                        String dmPrefix = "DM" + r.getDmsn() + ": ";
+                                        String title = dmPrefix + (r.getDocumentTitle() != null ? r.getDocumentTitle()
+                                            : r.getFileName() != null ? r.getFileName()
+                                            : r.getDmsn());
+                                        return "[" + title + "](" + delaBaseUrl + "/sm/dela/document/download?dmsn="
                                             + r.getDmsn() + "&businessUnit=" + bu + ")";
                                     })
                                     .collect(java.util.stream.Collectors.joining("  \n"));
@@ -1849,8 +1857,11 @@ public class DelaController {
         }
 
         // 2. System help questions - don't need document search
-        if (lower.contains("how do i") || lower.contains("how can i") ||
-                lower.contains("how to use") || lower.contains("what can you do") ||
+        // NOTE: "how do i" and "how can i" intentionally removed — too broad, catches
+        // off-topic questions (e.g. "how do i tie a fishing knot") and routes them to
+        // handleChatWithoutDocuments() allowing LLM to answer from general knowledge.
+        // These now fall to DOCUMENT_SEARCH → vector search → clean "no docs found" response.
+        if (lower.contains("how to use") || lower.contains("what can you do") ||
                 lower.contains("help me") || lower.contains("show me how")) {
             return MessageIntent.SYSTEM_HELP;
         }
@@ -1895,16 +1906,22 @@ public class DelaController {
             String systemPrompt;
             if (intent == MessageIntent.SYSTEM_HELP) {
                 systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
+                        "You ONLY help users with TIP QA system usage and DM document content. " +
                         "Help the user understand how to use the system. You can: " +
                         "1) Answer questions about uploaded documents (users need to upload documents first) " +
                         "2) Search through previously uploaded document content " +
                         "3) Provide information from the knowledge base " +
-                        "4) Have general conversations about quality assurance topics. " +
-                        "Be helpful and guide users on how to get the most out of Dela.";
+                        "4) Answer questions about TIP Quality Assurance system features and workflows. " +
+                        "If the question is NOT related to the TIP QA system or document management, " +
+                        "respond exactly with: 'I can only assist with TIP Quality Assurance system and document-related questions.' " +
+                        "Do NOT answer general knowledge questions under any circumstances.";
             } else {
                 systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
+                        "You ONLY help users with TIP QA system usage and DM document content. " +
                         "You help users with quality assurance tasks and can answer questions about uploaded documents. " +
-                        "Be friendly, helpful, and professional. Maintain context from the conversation.";
+                        "If the question is NOT related to the TIP QA system or document management, " +
+                        "respond exactly with: 'I can only assist with TIP Quality Assurance system and document-related questions.' " +
+                        "Do NOT answer general knowledge questions under any circumstances.";
             }
 
             List<com.tiptech.dela.model.ai.AICompletionRequest.Message> messages = new ArrayList<>();
