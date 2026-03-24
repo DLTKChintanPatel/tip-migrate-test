@@ -19,7 +19,7 @@ Code Freeze Feb 27
 
 |          Dashboard Name        |     Description              |  
 |:------------------------------|:-----------------------------|  
-| [Schedule] (https://app.smartsheet.com/sheets/v74Mrcq4fmCJmWjg57QWVmpm9459j2v2q8frrcM1?view=gantt) | Smartsheet for TIP Project Schedules |    
+| [Schedule](https://app.smartsheet.com/sheets/v74Mrcq4fmCJmWjg57QWVmpm9459j2v2q8frrcM1?view=gantt) |  Smartsheet for TIP Project Schedules |    
 | [Stakeholder Notes](https://delteko365.sharepoint.com/:p:/s/TIPProductEngineeringTeam/IQCSyj1G9bHLRJNtS5Vc_PQ6Adh7_rBlPM1nvi3u1x51CPg?e=3VYZne) | Living Stakeholder Notes in PowerPoint |  
 | [Historic Stakeholder Notes](https://delteko365.sharepoint.com/:f:/s/TIPProductEngineeringTeam/IgBLdg2vKTryQ6UrliUlFbQtAef7nhz_tmaxo7Lg2WDCFwQ?e=C8UlRt) | Link to Historic Stakeholder Notes in PowerPoint |  
 | [Historic Stakeholder Notes](https://delteko365.sharepoint.com/sites/TIPProductEngineeringTeam/_layouts/15/Doc.aspx?sourcedoc=%7B09554256-5169-4083-b66d-51a24fea4163%7D&action=edit&wd=target%28Weekly%20Meetings.one%7Cac1e98fa-de0f-4c54-ad9a-0991de4270ec%2F%29&wdorigin=717&wdsectionfileid=%7B873886e3-f5af-47a2-b263-22cc5bb46dba%7D) | Link to Historic Stakeholder Notes in OneNote|  
