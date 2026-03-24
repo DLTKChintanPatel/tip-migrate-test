@@ -147,14 +147,6 @@ public final class HostConnectionUtils {
         } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
             prop.setProperty("hibernate.hikari.connectionTestQuery", "SELECT 1");
         }
-        // ERP host pools are sized independently from the main TipQA pool.
-        // minimumIdle=1 prevents HikariCP from keeping warm connections to the ERP during idle
-        // periods and outages (reduces connection reset churn). maximumPoolSize=40 is sufficient
-        // for concurrent agents across a single business unit with headroom.
-        prop.setProperty("hibernate.hikari.minimumIdle", "1");
-        prop.setProperty("hibernate.hikari.maximumPoolSize", "40");
-        prop.setProperty("hibernate.hikari.leakDetectionThreshold", "300000");
-        prop.setProperty("hibernate.hikari.keepaliveTime", "120000");
 
 //        if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
 //            prop.setProperty("hibernate.c3p0.preferredTestQuery", "SELECT 1 FROM DUAL");
