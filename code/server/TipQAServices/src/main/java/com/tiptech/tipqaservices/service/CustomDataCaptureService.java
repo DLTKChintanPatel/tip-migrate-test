@@ -985,8 +985,12 @@ public class CustomDataCaptureService {
         List<CustomElementGetResponseDTO> responseDTOS = new ArrayList<>();
         List<CustomElementGetRequestDTO> requestDTOS = request.getRequestDTOs();
         if(requestDTOS != null && requestDTOS.size() > 0) {
+            Map<String, GUiCustomRecords> customRecordCache = new HashMap<>();
             for(CustomElementGetRequestDTO req: requestDTOS) {
-                CustomElementGetResponseDTO res = getElementsByCustomRecord(null, req);
+                String cacheKey = req.getModuleFk() + "_" + req.getModuleRev() + "_" + req.getModuleName();
+                GUiCustomRecords cachedRecord = customRecordCache.computeIfAbsent(cacheKey,
+                        k -> customElementDao.getMaxVersionedCustomRecord(req.getModuleFk(), req.getModuleRev(), req.getModuleName()));
+                CustomElementGetResponseDTO res = getElementsByCustomRecordInternal(null, req, cachedRecord);
                 responseDTOS.add(res);
             }
         }
@@ -995,13 +999,17 @@ public class CustomDataCaptureService {
     }
 
     public CustomElementGetResponseDTO getElementsByCustomRecord(Session session, CustomElementGetRequestDTO request) throws SQLException {
-        CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
         GUiCustomRecords latestCustomRecord = null;
         if (session != null) {
             latestCustomRecord = customElementDao.getMaxVersionedCustomRecord(session, request.getModuleFk(), request.getModuleRev(), request.getModuleName());
         } else {
             latestCustomRecord = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev(), request.getModuleName());
         }
+        return getElementsByCustomRecordInternal(session, request, latestCustomRecord);
+    }
+
+    private CustomElementGetResponseDTO getElementsByCustomRecordInternal(Session session, CustomElementGetRequestDTO request, GUiCustomRecords latestCustomRecord) throws SQLException {
+        CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
         //Get all elements within module type
         List<GUiRecordsToElements> recordsToElementsRel = new ArrayList<>();
         if(latestCustomRecord != null) {
