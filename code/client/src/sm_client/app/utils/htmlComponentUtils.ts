@@ -78,11 +78,15 @@ export function removeNegativeTabIndexFromExistingModals() {
     // then no input element in uibModal can be focused
     // To resolve this, we are removing the tabIndex attributes from them
     // and will restore them later when the modal get closed
+    // Covers modal/modal2/modal3; removes Bootstrap focusin.bs.modal focus-trap while overlay is open and restores it precisely on close.
     const tabIndexedElements = $('.modal:visible[tabIndex=-1], .modal2:visible[tabIndex=-1], .modal3:visible[tabIndex=-1]');
     tabIndexedElements.removeAttr('tabindex');
+    $(document).off('focusin.bs.modal');
     return () => {
         tabIndexedElements.attr('tabindex', -1);
-    }
+        const bsModal = (tabIndexedElements.last() as any).data('bs.modal');
+        if (bsModal?.enforceFocus) { bsModal.enforceFocus(); }
+    };
 }
 
 export function openTabFunction(evt, idName, specificTab?, specificTabLinks?) {
