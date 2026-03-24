@@ -187,6 +187,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.tinyMceConfig.set(getDefaultTinyMCEEditorConfig(this, false));
         this.tinymceFirstLoad = true;
 
+        effect(() => {
+            this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord();
+        });
+
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
             self.saveData();
         });
