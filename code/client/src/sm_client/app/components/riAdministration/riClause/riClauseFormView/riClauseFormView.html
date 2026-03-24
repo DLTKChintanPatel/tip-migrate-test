@@ -46,7 +46,7 @@
                 ></dx-html-editor>
                 <tip-attachment-bar
                     #clauseAttachment
-                    [lang]="lang"
+                    [lang]="lang()"
                     [settings]="clauseAttachSettings"
                     (settingsChange)="clauseAttachSettings = $event"
                     (saveAttachmentGrp)="clauseAttachmentSaveEvent($event)"
