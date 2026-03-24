@@ -82,6 +82,13 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
         this.zoomMemoTextValue = dataSourceValue[this.zoomElement.bindValue];
         this.zoomElement.isSummaryElement = element?.isSummaryElement;
         // TODO: Fix hlog usage - $log.info( this.zoomElement.dataSource[this.zoomElement.bindValue] );
+
+        // ChangeDetectionStrategy.OnPush means Angular won't re-evaluate [(value)] unless
+        // the component is marked dirty by an event. Directly push the value into the
+        // DevExtreme instance so the editor renders the correct content immediately.
+        if (this.zoomMemoHtmlEditorComponent?.instance) {
+            this.zoomMemoHtmlEditorComponent.instance.option('value', this.zoomMemoTextValue);
+        }
     }
 
     setEditorConfig() {
@@ -99,6 +106,8 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
                     }
                 }
             });
+            // Bug #2599197: Store DevExtreme instance so setupEmptyTableCleanup can clear via option() API
+            quillInstane._dxInstance = instance;
             removeFontOnPasteFromHtml(quillInstane);
         }
         editorConfig.readOnly = this.zoomElement?.isReadOnly;
@@ -133,14 +142,20 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
         // TODO: Fix hlog usage - $log.info( "openTipZoomMemoForm" );
         this.textChanged = false;
 
-        showModal(this.zoomMemoComponent.nativeElement);
-
-        // TFS-2528907: Remove tabindex=-1 from modals to allow nested DevExtreme dialog inputs to receive focus
+        // Defer until after any pending paste microtasks (e.g. Quill's Promise-based
+        // clipboard processing) and Angular bindings have updated the dataSource value.
+        // Without this, pasting from Excel and immediately expanding the field reads
+        // the stale pre-paste value from the dataSource.
         setTimeout(() => {
-            this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
-        }, 100);
+            showModal(this.zoomMemoComponent.nativeElement);
 
-        this.setElement( zoomElement, header );
+            // TFS-2528907: Remove tabindex=-1 from modals to allow nested DevExtreme dialog inputs to receive focus
+            setTimeout(() => {
+                this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+            }, 100);
+
+            this.setElement( zoomElement, header );
+        }, 0);
     }
 }
 
