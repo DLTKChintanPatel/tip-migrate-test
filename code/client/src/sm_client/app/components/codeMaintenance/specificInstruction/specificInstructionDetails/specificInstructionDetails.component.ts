@@ -123,10 +123,10 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     operationCodes = signal<any[]>([]);
     renderer: Renderer2;
     opCodeCustomDataCalcGridLoaded = signal<boolean>(false);
-    tinyMceConfig: any;
+    tinyMceConfig = signal<any>(null);
     elementRef: ElementRef;
     partitionedHtmlStringsAndSpanIds = signal<PartitionedHtmlStringsAndSpanIds | null>(null);
-    tinyMceLoaded: boolean = false;
+    tinyMceLoaded = signal<boolean>(false);
     tinymceFirstLoad: boolean = true;
     isAuditTrailGridContentReady = signal<boolean>(false);
     isAuditTrailScreen = signal<boolean>(false);
@@ -153,7 +153,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     containerRef = viewChild.required<ElementRef>('container');
     @ViewChild('auditTrailVisibleAttachment') auditTrailVisibleAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAuditTrailAttachment') specificInstructionAuditTrailAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('tinyMceEditor') tinyMceEditor: EditorComponent;
+    tinyMceEditor = viewChild<EditorComponent>('tinyMceEditor');
 
     // @ViewChild('visibleAttachment') visibleAttachmentComponent: TipAttachmentBarComponent;
     // @ViewChild('specificInstructionAttachment') specificInstructionAttachmentComponent: TipAttachmentBarComponent;
@@ -183,8 +183,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
         this.stateParams = this.navigationService.getCurrentParams();
-        this.tinyMceLoaded = false;
-        this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, false);
+        this.tinyMceLoaded.set(false);
+        this.tinyMceConfig.set(getDefaultTinyMCEEditorConfig(this, false));
         this.tinymceFirstLoad = true;
 
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
@@ -334,7 +334,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     performPostNavigationOperationOnMfgPlan(self: SpecificInstructionDetailsComponent) {
         self.domain.clearDomain();
-        cleanTinyMCEEditor(self.tinyMceEditor);
+        cleanTinyMCEEditor(self.tinyMceEditor());
         self.getOperationStepsOfRoutingUnderMFGPlan();
     }
 
@@ -488,10 +488,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.specificInstructionRecord.attachmentGrpViewable = 0;
             this.initAttachmentBars();
             setTimeout(() => {
-                this.tinyMceEditor?.editor.getBody()?.setAttribute('contenteditable', 'true');
-                this.tinyMceEditor?.editor.nodeChanged();
+                this.tinyMceEditor()?.editor.getBody()?.setAttribute('contenteditable', 'true');
+                this.tinyMceEditor()?.editor.nodeChanged();
             }, 300)
-            cleanTinyMCEEditor(this.tinyMceEditor);
+            cleanTinyMCEEditor(this.tinyMceEditor());
 
         }
     }
@@ -562,13 +562,13 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.loadSpecificInstrucion().then(() =>{
             if (this.domain.screenIsViewOnly() || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
                 setTimeout(() => {
-                    this.tinyMceEditor?.editor?.getBody()?.setAttribute('contenteditable', 'false');
-                    this.tinyMceEditor?.editor?.nodeChanged();
+                    this.tinyMceEditor()?.editor?.getBody()?.setAttribute('contenteditable', 'false');
+                    this.tinyMceEditor()?.editor?.nodeChanged();
                 }, 300)
             } else {
                 setTimeout(() => {
-                    this.tinyMceEditor?.editor?.getBody()?.setAttribute('contenteditable', 'true');
-                    this.tinyMceEditor?.editor?.nodeChanged();
+                    this.tinyMceEditor()?.editor?.getBody()?.setAttribute('contenteditable', 'true');
+                    this.tinyMceEditor()?.editor?.nodeChanged();
                 }, 300)
             }
         });
@@ -581,12 +581,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     checkIfTinyMceLoaded(): Promise<boolean> {
-        if(!this.tinyMceLoaded && this.isInMfgPlanSpecificInstruction()) {
+        if(!this.tinyMceLoaded() && this.isInMfgPlanSpecificInstruction()) {
             this.showLoadPanel();
         }
         return new Promise((resolve) => {
             const check = () => {
-                if (this.tinyMceLoaded) {
+                if (this.tinyMceLoaded()) {
                     if(this.isInMfgPlanSpecificInstruction()) {
                          this.hideLoadPanel();
                     }
@@ -641,13 +641,13 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
         if (this.domain.screenIsViewOnly() || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
             setTimeout(() => {
-                this.tinyMceEditor?.editor.getBody()?.setAttribute('contenteditable', 'false');
-                this.tinyMceEditor?.editor.nodeChanged();
+                this.tinyMceEditor()?.editor.getBody()?.setAttribute('contenteditable', 'false');
+                this.tinyMceEditor()?.editor.nodeChanged();
             }, 300)
         } else {
            setTimeout(() => {
-                this.tinyMceEditor?.editor.getBody()?.setAttribute('contenteditable', 'true');
-                this.tinyMceEditor?.editor.nodeChanged();
+                this.tinyMceEditor()?.editor.getBody()?.setAttribute('contenteditable', 'true');
+                this.tinyMceEditor()?.editor.nodeChanged();
             }, 300)
         }
         this.domain.isDataModified.set(false);
@@ -998,11 +998,11 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.specificInstructionRecord.specificInstruction = '';
                         this.partitionedHtmlStringsAndSpanIds.set(divideHtmlStringIntoSegmentsBySpan(data.memoHtml));
                         this.domain.cancelDataModified(this);
-                        cleanTinyMCEEditor(this.tinyMceEditor);
+                        cleanTinyMCEEditor(this.tinyMceEditor());
                         return this.loadElements(instruction);
                     } );
             } else {
-                cleanTinyMCEEditor(this.tinyMceEditor);
+                cleanTinyMCEEditor(this.tinyMceEditor());
                 this.specificInstructionRecord.specificInstruction = '';
                 this.domain.cancelDataModified(this);
             }
@@ -1117,7 +1117,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     updateRecordsToElementsRelation() {
-        var elements = this.tinyMceEditor?.editor.getBody()?.getElementsByClassName("customElement");
+        var elements = this.tinyMceEditor()?.editor.getBody()?.getElementsByClassName("customElement");
         let elementIds:any[] = [];
         let elementList:any[] = [];
         for (var i = 0; i < elements.length; i++) {
@@ -1130,9 +1130,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     elementSpecData.elementId = elementId;
                     let containerElement;
                     if (element.elementType == "customDataCalculation") {
-                        containerElement = this.tinyMceEditor?.editor.dom.get("cdc-"+elementId.toString());
+                        containerElement = this.tinyMceEditor()?.editor.dom.get("cdc-"+elementId.toString());
                     } else {
-                        containerElement = this.tinyMceEditor?.editor.dom.get(elementId.toString());
+                        containerElement = this.tinyMceEditor()?.editor.dom.get(elementId.toString());
                     }
                     if (containerElement) {
                         const firstCheckbox = containerElement.querySelector('input[type="checkbox"]')  as HTMLInputElement;
@@ -1173,7 +1173,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     updateHtml5ToSave() {
         let saveHtml:any = "";
-        let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor?.editor);
+        let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor()?.editor);
         saveHtml = this.getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement);
         let elements = editorElement.getElementsByClassName("customElement");
 
@@ -1445,9 +1445,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if (operationData.customRecordDetail) {
                 this.enableCustomDataCaptureOriginal.set(operationData.customRecordDetail.enableCustomDataCapture === 'T' ? true : false);
                 this.enableCustomDataCapture.set(operationData.customRecordDetail.enableCustomDataCapture === 'T' ? true : false);
-                this.dateModified = operationData.customRecordDetail.dateModified;
-                this.whoModified = operationData.customRecordDetail.whoModified;
-                this.customRecordRev = operationData.customRecordDetail.revision;
+                this.dateModified.set(operationData.customRecordDetail.dateModified);
+                this.whoModified.set(operationData.customRecordDetail.whoModified);
+                this.customRecordRev.set(operationData.customRecordDetail.revision);
             }
         } else {
             // Fallback: load from the Specific Instruction itself
@@ -1554,8 +1554,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.domain.cancelDataModified(this);
         setTimeout(() => {
             this.tinymceFirstLoad = true;
-            this.tinyMceEditor?.editor.save();
-            this.tinyMceEditor?.editor.setDirty(false);
+            this.tinyMceEditor()?.editor.save();
+            this.tinyMceEditor()?.editor.setDirty(false);
         }, 100);
     }
 
@@ -1565,7 +1565,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         } else {
             const partitioned = this.partitionedHtmlStringsAndSpanIds();
             if (partitioned) {
-                addElementsToEditor( this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", partitioned.instructionStringsPartionedBySpan, partitioned.customElementSpanIds, this.tinyMceEditor?.editor);
+                addElementsToEditor( this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", partitioned.instructionStringsPartionedBySpan, partitioned.customElementSpanIds, this.tinyMceEditor()?.editor);
             }
             this.domain.cancelDataModified(this);
         }
@@ -1839,7 +1839,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 if (correspondingElemInCustomArray) {
                     allowAdd = false;
                 } else {
-                    removeDataSegmentElementFromEditor(elementToView.id, this.renderer, this.tinyMceEditor?.editor);
+                    removeDataSegmentElementFromEditor(elementToView.id, this.renderer, this.tinyMceEditor()?.editor);
                 }
             }
         }
@@ -1863,7 +1863,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 customElements = this.customDataCaptureView.filter(element => element.elementId == elementToView.elementId);
                 // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
             }
-            addSingleCustomElementToEditor(customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "specificInstructions", this.tinyMceEditor?.editor);
+            addSingleCustomElementToEditor(customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "specificInstructions", this.tinyMceEditor()?.editor);
             this.isSpecificInstructionCommentUpdated.set(true);
         } else {
             this.warningMessage = this.lang().DUPLICATE_CUSTOM_ELEMENT_ADDED;
@@ -2365,7 +2365,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 if(transitionInfo.goingToState != transitionInfo.leavingState && this.specificInstructionRecord?.specInstSn) {
                     this.unsubscribeRecord(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
                 }
-                if(!this.tinyMceLoaded && this.isInMfgPlanSpecificInstruction()) {
+                if(!this.tinyMceLoaded() && this.isInMfgPlanSpecificInstruction()) {
                     this.hideLoadPanel();
                 }
                 break;
@@ -2589,7 +2589,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     let toBeDeletedElems = this.customDataCaptureView.filter(elem => elem.elementId === element.elementId);
                     toBeDeletedElems.forEach(elem => {
                         this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(elem), 1);
-                        removeDataSegmentElementFromEditor(elem.id, this.renderer, this.tinyMceEditor?.editor);
+                        removeDataSegmentElementFromEditor(elem.id, this.renderer, this.tinyMceEditor()?.editor);
                     });
                     this.originalTimeLapseEvents.update(events =>
                         events.filter(x => x.elementId !== element.elementId)
@@ -2639,7 +2639,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     checkForDuplicateCustomElement(elementId) {
-        let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor?.editor)
+        let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor()?.editor)
         const idMap = new Map();
         let allElements = editorElement.getElementsByClassName("customElement");
         if (allElements.length > 0) {
@@ -2714,7 +2714,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     private refreshSegmentLabelInEditor(elementId: number, newLabel: string): void {
-        const editorBody = this.tinyMceEditor?.editor?.getBody();
+        const editorBody = this.tinyMceEditor()?.editor?.getBody();
         if (!editorBody) return;
         const specInstElements = editorBody.querySelectorAll('spec-inst-with-ds-element');
         Array.from(specInstElements).forEach((el: Element) => {
