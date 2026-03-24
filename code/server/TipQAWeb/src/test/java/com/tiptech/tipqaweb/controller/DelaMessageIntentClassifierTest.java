@@ -198,6 +198,30 @@ class DelaMessageIntentClassifierTest {
         void tellMeAboutYourself_FixA() throws Exception {
             assertEquals(SYSTEM_HELP, classify("tell me about yourself"));
         }
+
+        @Test
+        @DisplayName("'what is dela' → SYSTEM_HELP  [regex match — no trailing content]")
+        void whatIsDela_FixA() throws Exception {
+            assertEquals(SYSTEM_HELP, classify("what is dela"));
+        }
+
+        @Test
+        @DisplayName("'what is dela?' → SYSTEM_HELP  [regex match with ?]")
+        void whatIsDelaQuestion_FixA() throws Exception {
+            assertEquals(SYSTEM_HELP, classify("what is dela?"));
+        }
+
+        @Test
+        @DisplayName("'what is dela's indexing process?' → DOCUMENT_SEARCH  [regex does NOT match — content follows 'dela']")
+        void whatIsDelaIndexing_StillDocSearch() throws Exception {
+            assertEquals(DOCUMENT_SEARCH, classify("what is dela's indexing process?"));
+        }
+
+        @Test
+        @DisplayName("'what is dela configuration?' → DOCUMENT_SEARCH  [regex does NOT match — content follows 'dela']")
+        void whatIsDelaConfiguration_StillDocSearch() throws Exception {
+            assertEquals(DOCUMENT_SEARCH, classify("what is dela configuration?"));
+        }
     }
 
     // ============================================================
