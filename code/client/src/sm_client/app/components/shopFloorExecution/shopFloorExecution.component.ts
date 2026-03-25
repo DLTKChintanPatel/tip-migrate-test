@@ -7358,9 +7358,22 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.shopFloorExecutionService.getItemMaster(params)
             .subscribe(result => {
                 this.lowerItemMaster = result.itemMaster;
-                this.suppressingMatAllocForInventory = (result.itemMaster && result.itemMaster.suppressMatAllocToHost == 'T') ? true : false ;
+                this.suppressingMatAllocForInventory = (result.itemMaster && result.itemMaster.suppressMatAllocToHost == 'T') ? true :false;
+                // Populate tempInventoryItemData to get handlingLifeExpirationDate (not in find form DTO)
+                let invParams: TCMInventoryFindFormQueryRequestDTO = {
+                    "inventoryItemNumber": inventoryList[0].inventoryItemNumber,
+                    "partNumber":          this.currentLowerRecord.llPartNumber
+                };
+                this.shopFloorExecutionService.getInventoryList(invParams).subscribe(invData => {
+                    if (invData.inventoryList && invData.inventoryList.length > 0) {
+                        this.tempInventoryItemData = invData.inventoryList[0];
+                        if (invData.handlingLifeExpirationDate) {
+                            this.tempInventoryItemData.handlingLifeExpirationDate = invData.handlingLifeExpirationDate;
+                        }
+                    }
                 this.processInventoryItem(inventoryList[0]);
             });
+        });
     }
 
     checkAndPrepInventoryItemDataOnBlur(): void {
