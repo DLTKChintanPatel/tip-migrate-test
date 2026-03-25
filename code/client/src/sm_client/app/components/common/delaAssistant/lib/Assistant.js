@@ -152,7 +152,6 @@ export class Assistant extends HTMLElement {
     this.disclaimerLink.addEventListener("click", () =>
       this.selectTab("disclaimer"),
     );
-    this.header.append(this.disclaimerLink);
 
     // Info button next to disclaimer
     this.infoButton = document.createElement("button");
@@ -165,6 +164,7 @@ export class Assistant extends HTMLElement {
       this.showInfoDialog();
     });
     this.header.append(this.infoButton);
+    this.header.append(this.disclaimerLink);
 
     // Info Dialog
     this.infoDialog = document.createElement("div");
@@ -239,7 +239,7 @@ export class Assistant extends HTMLElement {
     this.clearChatButton = document.createElement("button");
     this.clearChatButton.setAttribute("id", "clearChatButton");
     this.clearChatButton.setAttribute("class", "clear-chat-btn");
-    this.clearChatButton.innerHTML = '<span style="font-size: 16px;">🗑</span>';
+    this.clearChatButton.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/></svg>';
     this.clearChatButton.title = "Clear Chat";
     this.clearChatButton.addEventListener("click", () => this.showClearChatDialog());
     this.header.append(this.clearChatButton);
@@ -466,49 +466,67 @@ export class Assistant extends HTMLElement {
   }
 
   /**
-   * TIP Integration: Load recent conversations and build conversation history
-   * Loads messages from the last 5 conversations to provide rich context
+   * TIP Integration: Load recent conversation history in a single HTTP call.
+   * Replaces N+1 pattern (getConversations + N × getConversationMessages).
    */
   async #loadMostRecentConversation() {
     try {
       console.log('[Dela] Loading conversation history...');
 
-      // Fetch user's conversations
-      const conversations = await this.#client.getConversations();
+      const result = await this.#client.getRecentMessages(50);
 
-      if (conversations && conversations.length > 0) {
-        // Sort by lastMessageAt descending (most recent first)
-        conversations.sort((a, b) =>
-          new Date(b.lastMessageAt) - new Date(a.lastMessageAt)
-        );
+      if (result && result.conversationId) {
+        // Resume the most recent conversation so new messages continue in it
+        this.#contextId = result.conversationId;
+        console.log(`[Dela] Resuming conversation: ${this.#contextId}`);
 
-        const mostRecent = conversations[0];
-        console.log(`[Dela] Found most recent conversation: ${mostRecent.conversationId}`);
-
-        // Use the most recent conversation ID for new messages
-        this.#contextId = mostRecent.conversationId;
-
-        // Load messages from last 5 conversations (or fewer if less exist)
-        const conversationsToLoad = conversations.slice(0, 5);
-        console.log(`[Dela] Loading messages from ${conversationsToLoad.length} recent conversation(s)`);
-
-        await this.#loadConversationHistoryFromMultiple(conversationsToLoad);
-
+        await this.#renderMessages(result.messages || []);
       } else {
-        console.log('[Dela] No existing conversations, creating new one');
-        // No conversations exist, create new one
+        console.log('[Dela] No existing conversations, starting new one');
         this.#contextId = crypto.randomUUID();
         this.#hasLoadedHistory = false;
         this.#hasMessages = false;
       }
 
     } catch (error) {
-      console.error('[Dela] Failed to load conversations:', error);
-      // Fallback: create new conversation
+      console.error('[Dela] Failed to load conversation history:', error);
       this.#contextId = crypto.randomUUID();
       this.#hasLoadedHistory = false;
       this.#hasMessages = false;
     }
+  }
+
+  /**
+   * Render an array of messages (already in chronological order) into the conversation UI.
+   * @param {Array} messages
+   */
+  async #renderMessages(messages) {
+    if (!messages || messages.length === 0) {
+      this.#hasLoadedHistory = false;
+      this.#hasMessages = false;
+      return;
+    }
+
+    console.log(`[Dela] Rendering ${messages.length} messages`);
+
+    for (let i = 0; i < messages.length; i++) {
+      const msg = messages[i];
+      const timestamp = Date.now() + i;
+
+      if (msg.role === 'user') {
+        this.conversation.startMessage(timestamp, {}, "human");
+        this.conversation.appendMessage(timestamp, msg.content);
+        this.conversation.finishMessage(timestamp);
+      } else if (msg.role === 'assistant') {
+        this.conversation.startMessage(timestamp, {}, "ai");
+        this.conversation.appendMessage(timestamp, msg.content);
+        this.conversation.finishMessage(timestamp);
+      }
+    }
+
+    this.#hasLoadedHistory = true;
+    this.#hasMessages = true;
+    console.log(`[Dela] Successfully rendered ${messages.length} messages`);
   }
 
   /**

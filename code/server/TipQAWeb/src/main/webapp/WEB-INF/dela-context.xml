@@ -118,52 +118,6 @@
     </bean>
 
     <!-- ============================================ -->
-    <!-- Spring AI Configuration                      -->
-    <!-- NOTE: These beans require Spring AI         -->
-    <!-- dependencies to be added to POM.xml          -->
-    <!-- ============================================ -->
-
-    <!--
-    UNCOMMENT WHEN SPRING AI DEPENDENCIES ARE ADDED TO POM.XML
-
-    <! - - Embedding Model (Local - ONNX Runtime) - - >
-    <bean id="delaEmbeddingModel"
-          class="org.springframework.ai.transformers.TransformersEmbeddingModel">
-        <constructor-arg index="0" value="${dela.embedding.model.path}"/>
-        <constructor-arg index="1" value="${dela.embedding.tokenizer.path}"/>
-    </bean>
-
-    <! - - Vector Store (SimpleVectorStore - File-based) - - >
-    <bean id="delaVectorStore"
-          class="org.springframework.ai.vectorstore.SimpleVectorStore">
-        <constructor-arg ref="delaEmbeddingModel"/>
-    </bean>
-
-    <! - - OpenAI API - - >
-    <bean id="openAiApi"
-          class="org.springframework.ai.openai.api.OpenAiApi"
-          lazy-init="true">
-        <constructor-arg value="${dela.openai.api.key}"/>
-    </bean>
-
-    <! - - OpenAI Chat Model - - >
-    <bean id="openAiChatModel"
-          class="org.springframework.ai.openai.OpenAiChatModel"
-          lazy-init="true">
-        <constructor-arg ref="openAiApi"/>
-        <constructor-arg>
-            <bean class="org.springframework.ai.openai.OpenAiChatOptions"
-                  factory-method="builder">
-                <property name="model" value="${dela.openai.model}"/>
-                <property name="temperature" value="${dela.openai.temperature}"/>
-                <property name="maxTokens" value="${dela.openai.max.tokens}"/>
-            </bean>
-        </constructor-arg>
-    </bean>
-
-    -->
-
-    <!-- ============================================ -->
     <!-- Dela Configuration Classes                   -->
     <!-- ============================================ -->
 
@@ -429,17 +383,5 @@
         <!-- <property name="userInfo" ref="userInfo"/> -->
         <property name="auditEnabled" value="${dela.security.audit.enabled}"/>
     </bean>
-
-    <!-- ============================================ -->
-    <!-- DelaController Bean (if not auto-detected)   -->
-    <!-- ============================================ -->
-    <!--
-    The DelaController is already created and should be auto-detected
-    via @RestController annotation. If needed, can be explicitly defined:
-
-    <bean id="delaController" class="com.tiptech.tipqaweb.controller.DelaController">
-        <property name="delaRAGOrchestrator" ref="delaRAGOrchestrator"/>
-    </bean>
-    -->
 
 </beans>

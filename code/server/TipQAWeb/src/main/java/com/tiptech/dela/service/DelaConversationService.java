@@ -176,6 +176,20 @@ public class DelaConversationService {
     }
 
     /**
+     * Get the most recent N messages across all conversations for a user.
+     * Single DB query — replaces N+1 conversation/messages calls.
+     *
+     * @param userLoginId User login ID
+     * @param limit       Max messages to return
+     * @return Messages in chronological order (oldest first), with conversationId on each
+     */
+    public List<Map<String, Object>> getRecentMessages(String userLoginId, int limit) {
+        List<Map<String, Object>> messages = repository.getRecentMessages(userLoginId, limit);
+        Collections.reverse(messages); // DESC from DB → reverse to chronological
+        return messages;
+    }
+
+    /**
      * Delete conversation (soft delete)
      *
      * @param conversationId Conversation ID

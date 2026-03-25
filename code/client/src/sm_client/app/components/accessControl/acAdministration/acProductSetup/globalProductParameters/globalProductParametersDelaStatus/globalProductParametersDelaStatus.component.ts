@@ -157,14 +157,11 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
                         // and scope-correct for every mode (unlike totalDocumentsInDB which is
                         // always the full REL count, wrong for date-filtered modes).
                         //
-                        // Subtract failures so the bar reaches 100% once all processable
-                        // documents are indexed  (requirement: successful / (total - failures)).
-                        //
                         // Fallback chain: scopeFilteredTotal → totalInDB → step.readCount
                         const scopeTotal: number = response.scopeFilteredTotal > 0
                             ? response.scopeFilteredTotal
                             : (totalInDB > 0 ? totalInDB : (step.readCount || 0));
-                        const denominator: number = Math.max(scopeTotal - failedCount, indexedCount, 1);
+                        const denominator: number = Math.max(scopeTotal, indexedCount, 1);
 
                         this.statusData.indexingProgress.current = indexedCount;
                         this.statusData.indexingProgress.total   = denominator;
@@ -276,7 +273,7 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
         const ampm = hours >= 12 ? 'pm' : 'am';
         const displayHours = hours % 12 || 12;
         const displayMinutes = minutes < 10 ? '0' + minutes : minutes;
-        return `${day}/${month}/${year} : ${displayHours}:${displayMinutes}${ampm}`;
+        return `${month}/${day}/${year} : ${displayHours}:${displayMinutes}${ampm}`;
     }
 
     /**
@@ -399,7 +396,7 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
             const displayHours = hours % 12 || 12;
             const displayMinutes = minutes < 10 ? '0' + minutes : minutes;
 
-            return `${day}/${month}/${year} : ${displayHours}:${displayMinutes}${ampm}`;
+            return `${month}/${day}/${year} : ${displayHours}:${displayMinutes}${ampm}`;
         } catch (e) {
             return String(skipDate); // Return as-is if parsing fails
         }
