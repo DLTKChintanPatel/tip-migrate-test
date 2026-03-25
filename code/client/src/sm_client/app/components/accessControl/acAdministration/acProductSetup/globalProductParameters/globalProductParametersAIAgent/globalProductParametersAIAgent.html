@@ -159,7 +159,7 @@
                                 id="gppAIAgentEmbeddingRateLimit"
                                 type="number"
                                 class="form-control"
-                                [class.is-invalid]="embeddingValidated && isRateLimitInvalid()"
+                                [class.is-invalid]="isRateLimitInvalid()"
                                 [disabled]="domain.viewOnly"
                                 (ngModelChange)="onFieldChange()"
                                 [(ngModel)]="domain.currentSelectedRecord.aiAgentEmbeddingRateLimit"
@@ -268,7 +268,7 @@
                                 id="gppAIAgentMaxTokens"
                                 type="number"
                                 class="form-control"
-                                [class.is-invalid]="completionValidated && isMaxTokensInvalid()"
+                                [class.is-invalid]="isMaxTokensInvalid()"
                                 [disabled]="domain.viewOnly"
                                 (ngModelChange)="onFieldChange()"
                                 [(ngModel)]="domain.currentSelectedRecord.aiAgentMaxTokens"
@@ -358,12 +358,11 @@
                                         (change)="onDocumentTypeSelect($event)"
                                         [value]="''">
                                         <option value="" disabled selected>Select types...</option>
-                                        <option value="word" [disabled]="isDocumentTypeSelected('word')">{{lang().AI_AGENT_DOC_TYPE_WORD || 'Word Processing'}}</option>
-                                        <option value="pdf" [disabled]="isDocumentTypeSelected('pdf')">{{lang().AI_AGENT_DOC_TYPE_PDF || 'PDF'}}</option>
-                                        <option value="images" [disabled]="isDocumentTypeSelected('images')">{{lang().AI_AGENT_DOC_TYPE_IMAGES || 'Imaging'}}</option>
-                                        <option value="excel" [disabled]="isDocumentTypeSelected('excel')">{{lang().AI_AGENT_DOC_TYPE_EXCEL || 'XLS'}}</option>
-                                        <option value="powerpoint" [disabled]="isDocumentTypeSelected('powerpoint')">{{lang().AI_AGENT_DOC_TYPE_POWERPOINT || 'PowerPoint'}}</option>
-                                        <option value="text" [disabled]="isDocumentTypeSelected('text')">{{lang().AI_AGENT_DOC_TYPE_TEXT || 'Text Files'}}</option>
+                                        <option value="word" [disabled]="isDocumentTypeSelected('word')">Word Processing (.doc, .docx, .odt, .rtf, .txt)</option>
+                                        <option value="spreadsheets" [disabled]="isDocumentTypeSelected('spreadsheets')">Spreadsheets (.xls, .xlsx, .ods, .csv)</option>
+                                        <option value="presentations" [disabled]="isDocumentTypeSelected('presentations')">Presentations (.ppt, .pptx, .odp)</option>
+                                        <option value="pdf" [disabled]="isDocumentTypeSelected('pdf')">PDF (.pdf)</option>
+                                        <option value="images" [disabled]="isDocumentTypeSelected('images')">Images (.jpg, .jpeg, .png, .gif, .bmp, .tiff)</option>
                                     </select>
                                 </div>
                             </div>

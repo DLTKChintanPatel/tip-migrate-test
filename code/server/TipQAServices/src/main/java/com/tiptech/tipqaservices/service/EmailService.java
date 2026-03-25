@@ -94,6 +94,9 @@ public class EmailService {
     NotificationTemplateService notificationTemplateService;
 
     @Autowired
+    OAuthTokenService oAuthTokenService;
+
+    @Autowired
     EmailMsgWebDAO emailMsgWebDAO;
 
 
@@ -741,7 +744,7 @@ public class EmailService {
                     req.getEmailSubject(), req.getEmailBody(), false, req.getEmailCc()
             );
             EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService,
-                    notificationTemplateService, emailMsgWebDAO);
+                    notificationTemplateService, emailMsgWebDAO, oAuthTokenService);
             ExecutorService executor = executorService.getInstance();
             Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
             emailSendingFuture.get();
@@ -795,7 +798,7 @@ public class EmailService {
                     null, null,
                     req.getEmailSubject(), req.getEmailBody(), false, req.getEmailCc()
             );
-            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
+            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO, oAuthTokenService);
             ExecutorService executor = executorService.getInstance();
             Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
             Boolean response = emailSendingFuture.get();

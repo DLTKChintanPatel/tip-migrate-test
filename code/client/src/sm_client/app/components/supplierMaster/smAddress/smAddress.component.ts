@@ -1058,7 +1058,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "typeRev":      typeRev,
                 "businessUnit": this.userData.businessUnit
             };
-            super.loadUILayout(params).then(result => {
+            return super.loadUILayout(params).then(result => {
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj: Record<string, TipQaUiElement[]> = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
@@ -1096,6 +1096,9 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                     this.loadCustomElementsData(customDataParam, false);
                 }
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
+                // Trigger OnPush re-render now that criticalView, lookUpUIElementById,
+                // and dataSource references are all fully set up
+                this.refreshDataSource.update(v => v + 1);
             });
         });
     }
@@ -1354,6 +1357,12 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                         this.addressIdx = 0;
                     }
                     this.gotoAddress();
+                } else {
+                    // No addresses returned (e.g., supplier only has N/A site code, filtered out by server)
+                    // Reset smRecord and reload layout so the tab renders a blank usable form
+                    this.smRecord = {};
+                    this.loadUILayout();
+                    this.assignViewDataSources(this.criticalView, this.adminDrawerView);
                 }
                 // Trigger UI update for OnPush (same pattern as save at line 913)
                 this.refreshDataSource.update(v => v + 1);

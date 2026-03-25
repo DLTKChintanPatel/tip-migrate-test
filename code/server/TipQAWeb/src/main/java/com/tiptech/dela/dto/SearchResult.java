@@ -22,6 +22,8 @@ public class SearchResult {
     private String businessUnit;
     private String uploadedBy;
     private String fileType;
+    private String dmStatus;
+    private String deptNumber;
 
     // Constructors
 
@@ -126,6 +128,22 @@ public class SearchResult {
 
     public void setFileType(String fileType) {
         this.fileType = fileType;
+    }
+
+    public String getDmStatus() {
+        return dmStatus;
+    }
+
+    public void setDmStatus(String dmStatus) {
+        this.dmStatus = dmStatus;
+    }
+
+    public String getDeptNumber() {
+        return deptNumber;
+    }
+
+    public void setDeptNumber(String deptNumber) {
+        this.deptNumber = deptNumber;
     }
 
     @Override

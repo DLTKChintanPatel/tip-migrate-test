@@ -1397,6 +1397,7 @@ constructor(
                 }
                 if (this.domain.isFromChUIConfig) {
                     this.uiConfigSetup(); //Only for ChType maintenance
+                    this.refreshDataSource.update(v => v + 1);
                 }
                 this.loadCustomElementsData();
                 this.updateViews();

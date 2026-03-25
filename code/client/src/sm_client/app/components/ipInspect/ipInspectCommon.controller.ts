@@ -74,6 +74,7 @@ export class IpInspectCommonController extends BaseComponentController {
     readonly showIpCreateFormValidateMessage = signal<boolean>(false);
     isFromUIConfig: boolean;
     readonly isFromIpUiConfig = signal(false);
+    refreshDataSource = signal<number>(0);
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     adminDrawerView = signal<TipQaUiElement[]>([]);
     standardAuditObjectiveAttachSettings: any;
@@ -1705,6 +1706,7 @@ export class IpInspectCommonController extends BaseComponentController {
             this.showMessageBox("ENTER_VALID_IP_TYPE", this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
+        this.domain.ipDto.ipRec = this.newRec();
         var self = this;
         let processCodeList = [];
         for ( let i = 0;i < this.inspectionProcessCodeGridData().length; i++ ) {
@@ -3726,7 +3728,8 @@ export class IpInspectCommonController extends BaseComponentController {
     loginIdFindFormGridClickOK(selectedRows: LoginIdFindFormEvent): void {
         if (selectedRows && selectedRows.length > 0) {
             if (this.domain.eventScope == "ipCreateModal") {
-                this.newRec[this.domain.focusId] = selectedRows[0].loginId;;
+                // Bug 2446457: Use signal update (not direct property assignment on the signal function)
+                this.newRec.update(rec => ({...rec, [this.domain.focusId]: selectedRows[0].loginId}));
             } else {
                 this.domain.inspectDetails.update(details => {
                     if (details?.ipRec) {

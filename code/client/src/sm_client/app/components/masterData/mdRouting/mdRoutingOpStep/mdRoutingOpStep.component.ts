@@ -376,7 +376,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 "planRevision":           0,
                 "operator":               "",
                 // TFS-2093935-JMW-0013.03: Date effectiveness fields
-                "startDate":              new Date(),  // Default to current date
+                "startDate":              null,         // Start Date is optional (not required)
                 "endDate":                null,         // Optional field
                 // TFS-2093935-JMW-0005.22: Mark new row as 'Add' (only for Host Managed)
                 "transtat":               isHostManaged ? 'A' : null
@@ -457,20 +457,9 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
     /**
      * Validate operation step date effectiveness
-     * TFS-2093935-JMW-0013.04, 0013.06, 0013.09
+     * TFS-2093935-JMW-0013.06, 0013.09
      */
     validateOperationStepDates(data): boolean {
-        // PREVENT-UM-0002: Start Date is required
-        if (!data.startDate || data.startDate === null || data.startDate === '') {
-            this.warningMessage = this.lang().STARTING_DATE_REQUIRED;
-            // TFS-2093935-JMW-0013.05: Focus to Start Date after modal closes
-            $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
-                this.setFocusToDateField(data, 'startDate');
-            });
-            showModal("#generalRoutingOpWarningModal");
-            return false;
-        }
-
         // PREVENT-UM-0004: End Date >= Start Date
         if (data.endDate && data.startDate) {
             const startTime = new Date(data.startDate).getTime();
@@ -1193,10 +1182,6 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                     // Always apply readonly styling - fromHost always mirrors hostManaged (never editable)
                     e.cellElement.classList.add('readonly');
                 }
-                // TFS-2093935-JMW-0013.02: Add red border to Start Date cell
-                if (e.column.dataField === 'startDate') {
-                    $(e.cellElement).addClass('required-field2');
-                }
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
@@ -1329,8 +1314,6 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                     } else if (e.dataField == 'routingSequenceId') {
                         e.editorOptions.readOnly = !canEditStep;
                     } else if (e.dataField == 'startDate') {
-                        // TFS-2093935-JMW-0013.02: Add red border to Start Date field
-                        e.editorElement.classList.add('required-field2');
                         e.editorOptions.readOnly = !canEditStep;
                     }
                 }
@@ -1733,10 +1716,6 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                     "type": 'date',
                     "displayFormat": 'MM/dd/yyyy'
                 },
-                "headerCellTemplate": (columnHeader, headerInfo) => {
-                    columnHeader.append(`${lang["START_DATE"]} *`);
-                    $(columnHeader).addClass("red-color");
-                }
             },
             // TFS-2093935-JMW-0013.08: End Date column
             {

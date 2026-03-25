@@ -261,6 +261,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
             this.populateCodes();
             this.formatDate();
+            this.initAttachmentBars();
             this.loadUILayoutOfIdentification();
         });
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
@@ -492,7 +493,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             "allowProprietary":    false,
             "canShowProprietary":  false,
             "businessUnit":        "",
-            "attachmentGrp":       0,
+            "attachmentGrp":       this.domain.gtMaster?.attachmentGrp || 0,
             "viewingDoc":          false
         };
         this.setupAttachBars( this.commentAttachSettings );
@@ -769,7 +770,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                         uiLayoutUtils.disableValidationIcons(this.revisionHistoryView());
                     }
                 }
-                this.loadCustomElementsData();
+                // Call updateViews() immediately so the initial render has correct data regardless of which branch is taken
                 this.updateViews();
 
                 // Create new attachmentSettings objects so wrapper detects changes
@@ -791,6 +792,41 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
 
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
+                this.domain.commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "commentText");
+                const customDataSub = this.loadCustomElementsData();
+                if (customDataSub) {
+                    customDataSub.add(() => {
+                        // Re-apply after custom data is loaded to reflect fetched attachment group values
+                        this.updateViews();
+                        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
+                        this.domain.commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "commentText");
+                        // Manually trigger attachment bar refresh after data is loaded
+                        // Use setTimeout(0) to defer to next tick, allowing Angular to complete current cycle
+                        setTimeout(() => {
+                            this.refreshAllAttachmentBars();
+                            // Force immediate synchronous CD on tip-qa-ui components to propagate
+                            // the new attachmentSettings reference to TipAttachmentBarComponent
+                            this.elementComponentList().forEach(component => {
+                                if (component.getElement().elementType.startsWith("attachmentbar")) {
+                                    component['cdr'].detectChanges();
+                                }
+                            });
+                        }, 0);
+                    });
+                } else {
+                    // No custom data to load (new record or no custom elements)
+                    // updateViews() already called above; refresh attachment bars to ensure OnPush CD fires
+                    setTimeout(() => {
+                        this.refreshAllAttachmentBars();
+                        this.elementComponentList().forEach(component => {
+                            if (component.getElement().elementType.startsWith("attachmentbar")) {
+                                component['cdr'].detectChanges();
+                            }
+                        });
+                    }, 0);
+                }
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
                 this.domain.commentAttachment =  uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "commentText");
 
                 // Trigger change detection after data is loaded (signals handle this automatically)
@@ -808,6 +844,28 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         this.commentsView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.revisionHistoryView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
+    }
+
+    /**
+     * Manually refresh all attachment bars after custom data is loaded.
+     * This forces attachment bars to reload with the updated attachmentGrp values by creating
+     * new attachmentSettings object references on the view elements.
+     * This triggers Angular's input binding change detection.
+     */
+    refreshAllAttachmentBars() {
+        [this.criticalView(), this.poDetailView(), this.contractView(), this.inventoryView(), this.commentsView(), this.revisionHistoryView()].forEach(view => {
+            if (view) {
+                view.forEach(element => {
+                    if (element.elementType && element.elementType.startsWith("attachmentbar") && element.attachmentSettings) {
+                        element.attachmentSettings = { ...element.attachmentSettings };
+                        const lookupEl = this.lookUpUIElementById ? this.lookUpUIElementById.get(element.elementId) : null;
+                        if (lookupEl) {
+                            lookupEl.attachmentSettings = element.attachmentSettings;
+                        }
+                    }
+                });
+            }
+        });
     }
 
     setAccess() {

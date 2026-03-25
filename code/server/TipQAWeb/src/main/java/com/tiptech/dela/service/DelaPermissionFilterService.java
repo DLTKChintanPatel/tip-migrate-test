@@ -73,6 +73,67 @@ public class DelaPermissionFilterService {
     }
 
     /**
+     * Filters SearchResult list using the same 3-rule permission model.
+     * Overload for the active RAG pipeline which uses SearchResult (not Spring AI Document).
+     */
+    public List<com.tiptech.dela.dto.SearchResult> filterSearchResults(
+            List<com.tiptech.dela.dto.SearchResult> results, DelaUserContext userContext) {
+
+        if (results == null || results.isEmpty()) return new ArrayList<>();
+
+        if (!permissionCheckEnabled) {
+            logger.warn("Permission checking is DISABLED - returning all results");
+            return results;
+        }
+
+        if (userContext == null) {
+            logger.error("UserContext is null - denying access to all results");
+            return new ArrayList<>();
+        }
+
+        List<com.tiptech.dela.dto.SearchResult> authorized = new ArrayList<>();
+        int deniedCount = 0;
+
+        for (com.tiptech.dela.dto.SearchResult result : results) {
+
+            // Rule 1: Business Unit must match
+            if (result.getBusinessUnit() == null
+                    || !result.getBusinessUnit().equals(userContext.getBusinessUnit())) {
+                logger.debug("Access denied: businessUnit mismatch for DMSN: {}", result.getDmsn());
+                deniedCount++;
+                continue;
+            }
+
+            // Rule 2: Department filter (deptResp always null in this deployment — always passes)
+            String userDeptResp = userContext.getDeptResp();
+            if (userDeptResp != null && !userDeptResp.isEmpty()) {
+                String docDeptNumber = result.getDeptNumber();
+                if (docDeptNumber != null && !docDeptNumber.isEmpty()
+                        && !docDeptNumber.equals(userDeptResp)) {
+                    logger.debug("Access denied: deptNumber mismatch for DMSN: {}", result.getDmsn());
+                    deniedCount++;
+                    continue;
+                }
+            }
+
+            // Rule 3: Document status must be Released ('R') or Approved ('A')
+            String dmStatus = result.getDmStatus();
+            if (dmStatus == null || (!dmStatus.equals("R") && !dmStatus.equals("A"))) {
+                logger.debug("Access denied: invalid dm_status '{}' for DMSN: {}", dmStatus, result.getDmsn());
+                deniedCount++;
+                continue;
+            }
+
+            authorized.add(result);
+        }
+
+        logger.info("Permission filter: {} authorized, {} denied for user: {}",
+            authorized.size(), deniedCount, userContext.getLoginId());
+
+        return authorized;
+    }
+
+    /**
      * Check if user has access to a specific document
      */
     private boolean hasAccess(Document document, DelaUserContext userContext) {

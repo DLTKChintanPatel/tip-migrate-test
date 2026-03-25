@@ -65,14 +65,14 @@ class ScannedPDFParserTest {
     }
 
     @Test
-    @DisplayName("Should not support PDF when OCR is disabled")
+    @DisplayName("Should still support PDF even when OCR is disabled")
     void testDoesNotSupportWhenOCRDisabled() {
         config.setEnabled(false);
         OCREngine disabledEngine = new OCREngine(config);
         DocumentParser disabledParser = new ScannedPDFParser(disabledEngine);
 
-        assertFalse(disabledParser.supports("application/pdf", "test.pdf"),
-            "Should not support PDF when OCR is disabled");
+        assertTrue(disabledParser.supports("application/pdf", "test.pdf"),
+            "Should support PDF regardless of OCR config (text-layer PDFs handled without OCR)");
     }
 
     @Test
@@ -85,7 +85,7 @@ class ScannedPDFParserTest {
     @Test
     @DisplayName("Should have correct parser name")
     void testParserName() {
-        assertEquals("ScannedPDFParser", parser.getParserName());
+        assertEquals("PDFParser", parser.getParserName());
     }
 
     @Test
@@ -105,19 +105,18 @@ class ScannedPDFParserTest {
     }
 
     @Test
-    @DisplayName("Should reject PDF with sufficient text layer")
+    @DisplayName("Should parse PDF with sufficient text layer using PDFBox extraction")
     void testRejectsPDFWithText() throws IOException {
         // Create PDF with text
         byte[] pdfBytes = createPDFWithText("This is a test PDF with enough text content to be considered a normal PDF document.");
 
-        // Should throw exception indicating PDF has text layer
-        ParseException exception = assertThrows(ParseException.class, () -> {
-            parser.parse(pdfBytes, "test.pdf");
-        }, "Should reject PDF with text layer");
+        // Text-layer PDFs are parsed directly via PDFTextStripper — no OCR needed
+        ParsedDocument doc = assertDoesNotThrow(() -> parser.parse(pdfBytes, "test.pdf"),
+            "Should parse text-layer PDF without throwing");
 
-        assertTrue(exception.getMessage().contains("text layer") ||
-                   exception.getMessage().contains("regular PDF"),
-            "Exception should mention text layer");
+        assertEquals("text_layer", doc.getMetadata().get("extraction_method"),
+            "Should use text_layer extraction method");
+        assertNotNull(doc.getRawText(), "Should have extracted text");
     }
 
     @Test

@@ -14,11 +14,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestTemplate;
 
 import java.io.ByteArrayInputStream;
 import java.io.PrintWriter;
@@ -88,6 +89,9 @@ public class DelaController {
 
     @Autowired
     private com.tiptech.dela.service.DelaVectorSearchService vectorSearchService;
+
+    @Autowired
+    private com.tiptech.dela.service.DelaPermissionFilterService permissionFilterService;
 
     // Using AIProviderFactory for multi-provider support (OpenAI/Azure/Bedrock/Anthropic)
 
@@ -321,19 +325,31 @@ public class DelaController {
                                 userInfo.getBusinessUnit()
                         );
 
+                        // Apply permission filter (BU + dm_status rules)
+                        if (searchResults != null && !searchResults.isEmpty()) {
+                            com.tiptech.dela.model.DelaUserContext userContext = com.tiptech.dela.model.DelaUserContext.builder()
+                                    .loginId(userInfo.getLoginId())
+                                    .businessUnit(userInfo.getBusinessUnit())
+                                    .deptResp(userInfo.getDeptResp())
+                                    .build();
+                            searchResults = permissionFilterService.filterSearchResults(searchResults, userContext);
+                        }
+
                         if (searchResults != null && !searchResults.isEmpty()) {
                             // Step 2: Build context from search results
                             String context = vectorSearchService.buildContextFromResults(searchResults, 4000);
 
                             // Step 3: Create RAG prompt with context
                             String systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
-                                    "Answer the user's question based on the provided document context. " +
-                                    "If the context doesn't contain relevant information, say so clearly. " +
-                                    "Always cite the document names when providing information.";
+                                    "Answer the user's question ONLY using information explicitly present in the provided document context. " +
+                                    "If the context contains a relevant answer, cite the document names. " +
+                                    "If the context does NOT contain relevant information to answer the question, " +
+                                    "respond only with: 'I don't have any relevant information about this topic in the available documents.' " +
+                                    "Do NOT list, enumerate, or mention any document names if you cannot answer the question.";
 
-                            String userPrompt = "Context from uploaded documents:\n\n" + context + "\n\n" +
+                            String userPrompt = "Context from documents:\n\n" + context + "\n\n" +
                                     "User Question: " + userMessage + "\n\n" +
-                                    "Please answer based on the context above and cite the document names.";
+                                    "Answer strictly from the context above. If unrelated, use only the exact fallback phrase specified.";
 
                             List<com.tiptech.dela.model.ai.AICompletionRequest.Message> messages = new ArrayList<>();
                             messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message("system", systemPrompt));
@@ -366,26 +382,35 @@ public class DelaController {
 
                             if (completionResponse != null && completionResponse.getContent() != null) {
 
-                                responseText.append(completionResponse.getContent());
+                                String llmContent = completionResponse.getContent();
+                                responseText.append(llmContent);
 
-                                String sources = searchResults.stream()
-                                    .filter(r -> r.getDmsn() != null && !r.getDmsn().isEmpty())
-                                    .collect(java.util.stream.Collectors.toMap(
-                                        r -> r.getDmsn(),
-                                        r -> r,
-                                        (existing, replacement) -> existing,
-                                        java.util.LinkedHashMap::new
-                                    ))
-                                    .values().stream()
-                                    .limit(3)
-                                    .map(r -> {
-                                        String bu = (r.getBusinessUnit() != null && !r.getBusinessUnit().isEmpty())
-                                            ? r.getBusinessUnit() : userInfo.getBusinessUnit();
-                                        return "[" + r.getDocumentTitle() + "](" + delaBaseUrl + "/sm/dela/document/download?dmsn="
-                                            + r.getDmsn() + "&businessUnit=" + bu + ")";
-                                    })
-                                    .collect(java.util.stream.Collectors.joining("  \n"));
-                                responseText.append("\n\n---\n**Sources:**  \n").append(sources);
+                                if (!isNoAnswerResponse(llmContent)) {
+                                    String sources = searchResults.stream()
+                                        .filter(r -> r.getDmsn() != null && !r.getDmsn().isEmpty() && !"null".equals(r.getDmsn()))
+                                        .collect(java.util.stream.Collectors.toMap(
+                                            r -> r.getDmsn(),
+                                            r -> r,
+                                            (existing, replacement) -> existing,
+                                            java.util.LinkedHashMap::new
+                                        ))
+                                        .values().stream()
+                                        .limit(3)
+                                        .map(r -> {
+                                            String bu = (r.getBusinessUnit() != null && !r.getBusinessUnit().isEmpty())
+                                                ? r.getBusinessUnit() : userInfo.getBusinessUnit();
+                                            String dmPrefix = "DM" + r.getDmsn() + ": ";
+                                            String title = dmPrefix + (r.getDocumentTitle() != null ? r.getDocumentTitle()
+                                                : r.getFileName() != null ? r.getFileName()
+                                                : r.getDmsn());
+                                            return "[" + title + "](" + delaBaseUrl + "/sm/dela/document/download?dmsn="
+                                                + r.getDmsn() + "&businessUnit=" + bu + ")";
+                                        })
+                                        .collect(java.util.stream.Collectors.joining("  \n"));
+                                    if (!sources.isEmpty()) {
+                                        responseText.append("\n\n---\n**Sources:**  \n").append(sources);
+                                    }
+                                }
                             } else {
                                 responseText.append("I found relevant documents but couldn't generate a response. Please try again.");
                             }
@@ -500,19 +525,31 @@ public class DelaController {
                                 userInfo.getBusinessUnit()
                         );
 
+                        // Apply permission filter (BU + dm_status rules)
+                        if (searchResults != null && !searchResults.isEmpty()) {
+                            com.tiptech.dela.model.DelaUserContext userContext = com.tiptech.dela.model.DelaUserContext.builder()
+                                    .loginId(userInfo.getLoginId())
+                                    .businessUnit(userInfo.getBusinessUnit())
+                                    .deptResp(userInfo.getDeptResp())
+                                    .build();
+                            searchResults = permissionFilterService.filterSearchResults(searchResults, userContext);
+                        }
+
                         if (searchResults != null && !searchResults.isEmpty()) {
                             // Step 2: Build context from search results
                             String context = vectorSearchService.buildContextFromResults(searchResults, 4000);
 
                             // Step 3: Create RAG prompt with context
                             String systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
-                                    "Answer the user's question based on the provided document context. " +
-                                    "If the context doesn't contain relevant information, say so clearly. " +
-                                    "Always cite the document names when providing information.";
+                                    "Answer the user's question ONLY using information explicitly present in the provided document context. " +
+                                    "If the context contains a relevant answer, cite the document names. " +
+                                    "If the context does NOT contain relevant information to answer the question, " +
+                                    "respond only with: 'I don't have any relevant information about this topic in the available documents.' " +
+                                    "Do NOT list, enumerate, or mention any document names if you cannot answer the question.";
 
-                            String userPrompt = "Context from uploaded documents:\n\n" + context + "\n\n" +
+                            String userPrompt = "Context from documents:\n\n" + context + "\n\n" +
                                     "User Question: " + userMessage + "\n\n" +
-                                    "Please answer based on the context above and cite the document names.";
+                                    "Answer strictly from the context above. If unrelated, use only the exact fallback phrase specified.";
 
                             List<com.tiptech.dela.model.ai.AICompletionRequest.Message> messages = new ArrayList<>();
                             messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message("system", systemPrompt));
@@ -545,26 +582,35 @@ public class DelaController {
 
                             if (completionResponse != null && completionResponse.getContent() != null) {
 
-                                responseText.append(completionResponse.getContent());
+                                String llmContent = completionResponse.getContent();
+                                responseText.append(llmContent);
 
-                                String sources = searchResults.stream()
-                                    .filter(r -> r.getDmsn() != null && !r.getDmsn().isEmpty())
-                                    .collect(java.util.stream.Collectors.toMap(
-                                        r -> r.getDmsn(),
-                                        r -> r,
-                                        (existing, replacement) -> existing,
-                                        java.util.LinkedHashMap::new
-                                    ))
-                                    .values().stream()
-                                    .limit(3)
-                                    .map(r -> {
-                                        String bu = (r.getBusinessUnit() != null && !r.getBusinessUnit().isEmpty())
-                                            ? r.getBusinessUnit() : userInfo.getBusinessUnit();
-                                        return "[" + r.getDocumentTitle() + "](" + delaBaseUrl + "/sm/dela/document/download?dmsn="
-                                            + r.getDmsn() + "&businessUnit=" + bu + ")";
-                                    })
-                                    .collect(java.util.stream.Collectors.joining("  \n"));
-                                responseText.append("\n\n---\n**Sources:**  \n").append(sources);
+                                if (!isNoAnswerResponse(llmContent)) {
+                                    String sources = searchResults.stream()
+                                        .filter(r -> r.getDmsn() != null && !r.getDmsn().isEmpty() && !"null".equals(r.getDmsn()))
+                                        .collect(java.util.stream.Collectors.toMap(
+                                            r -> r.getDmsn(),
+                                            r -> r,
+                                            (existing, replacement) -> existing,
+                                            java.util.LinkedHashMap::new
+                                        ))
+                                        .values().stream()
+                                        .limit(3)
+                                        .map(r -> {
+                                            String bu = (r.getBusinessUnit() != null && !r.getBusinessUnit().isEmpty())
+                                                ? r.getBusinessUnit() : userInfo.getBusinessUnit();
+                                            String dmPrefix = "DM" + r.getDmsn() + ": ";
+                                            String title = dmPrefix + (r.getDocumentTitle() != null ? r.getDocumentTitle()
+                                                : r.getFileName() != null ? r.getFileName()
+                                                : r.getDmsn());
+                                            return "[" + title + "](" + delaBaseUrl + "/sm/dela/document/download?dmsn="
+                                                + r.getDmsn() + "&businessUnit=" + bu + ")";
+                                        })
+                                        .collect(java.util.stream.Collectors.joining("  \n"));
+                                    if (!sources.isEmpty()) {
+                                        responseText.append("\n\n---\n**Sources:**  \n").append(sources);
+                                    }
+                                }
                             } else {
                                 responseText.append("I found relevant documents but couldn't generate a response. Please try again.");
                             }
@@ -817,7 +863,7 @@ public class DelaController {
                     }
                 } else if (isCompletionTest) {
                     logger.info("Testing completion endpoint: {} with model: {}", endpoint, completionModel);
-                    Integer maxTokens = maxTokensObj != null ? ((Number) maxTokensObj).intValue() : 100;
+                    Long maxTokens = maxTokensObj != null ? ((Number) maxTokensObj).longValue() : 100L;
                     try {
                         testResult = testCompletionEndpointWithActualCall(endpoint, apiKey, completionModel, maxTokens);
                     } catch (Exception e) {
@@ -1068,7 +1114,7 @@ public class DelaController {
      * Supports multiple AI providers: OpenAI, Azure OpenAI, Anthropic
      */
     private AIResponseValidator.ValidationResult testCompletionEndpointWithActualCall(String endpoint, String apiKey, String completionModel,
-                                                                                      Integer maxTokens) {
+                                                                                      Long maxTokens) {
         // Detect provider type from endpoint URL
         boolean isAzure     = endpoint.contains("azure.com") || endpoint.contains("/openai/deployments/");
         boolean isOpenAI    = endpoint.contains("api.openai.com");
@@ -1849,9 +1895,16 @@ public class DelaController {
         }
 
         // 2. System help questions - don't need document search
-        if (lower.contains("how do i") || lower.contains("how can i") ||
-                lower.contains("how to use") || lower.contains("what can you do") ||
-                lower.contains("help me") || lower.contains("show me how")) {
+        // NOTE: "how do i" and "how can i" intentionally removed — too broad, catches
+        // off-topic questions (e.g. "how do i tie a fishing knot") and routes them to
+        // handleChatWithoutDocuments() allowing LLM to answer from general knowledge.
+        // These now fall to DOCUMENT_SEARCH → vector search → clean "no docs found" response.
+        if (lower.contains("how to use") || lower.contains("what can you do") || lower.contains("what do you do") ||
+                lower.contains("help me") || lower.contains("show me how") ||
+                lower.contains("what you can do") || lower.contains("who are you") ||
+                lower.contains("what are you") || lower.contains("your capabilities") ||
+                lower.contains("tell me about yourself") ||
+                lower.matches("what is dela[\\s?!.]*")) {
             return MessageIntent.SYSTEM_HELP;
         }
 
@@ -1867,7 +1920,8 @@ public class DelaController {
         }
 
         // 4. Questions (?) usually indicate information seeking - try document search
-        if (lower.contains("?")) {
+        // Identity/capability questions are excluded so they fall through to GENERAL_CHAT (Fix C)
+        if (lower.contains("?") && !isIdentityQuery(lower)) {
             return MessageIntent.DOCUMENT_SEARCH;
         }
 
@@ -1895,16 +1949,22 @@ public class DelaController {
             String systemPrompt;
             if (intent == MessageIntent.SYSTEM_HELP) {
                 systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
+                        "You ONLY help users with TIP QA system usage and DM document content. " +
                         "Help the user understand how to use the system. You can: " +
                         "1) Answer questions about uploaded documents (users need to upload documents first) " +
                         "2) Search through previously uploaded document content " +
                         "3) Provide information from the knowledge base " +
-                        "4) Have general conversations about quality assurance topics. " +
-                        "Be helpful and guide users on how to get the most out of Dela.";
+                        "4) Answer questions about TIP Quality Assurance system features and workflows. " +
+                        "If the question is NOT related to the TIP QA system or document management, " +
+                        "respond exactly with: 'I can only assist with TIP Quality Assurance system and document-related questions.' " +
+                        "Do NOT answer general knowledge questions under any circumstances.";
             } else {
                 systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
+                        "You ONLY help users with TIP QA system usage and DM document content. " +
                         "You help users with quality assurance tasks and can answer questions about uploaded documents. " +
-                        "Be friendly, helpful, and professional. Maintain context from the conversation.";
+                        "If the question is NOT related to the TIP QA system or document management, " +
+                        "respond exactly with: 'I can only assist with TIP Quality Assurance system and document-related questions.' " +
+                        "Do NOT answer general knowledge questions under any circumstances.";
             }
 
             List<com.tiptech.dela.model.ai.AICompletionRequest.Message> messages = new ArrayList<>();
@@ -1947,6 +2007,43 @@ public class DelaController {
         } catch (Exception e) {
             logger.error("Error in chat without documents", e);
             return "Hello! I'm Dela, your AI assistant. I can answer questions about your uploaded documents. How can I help you today?";
+        }
+    }
+
+    /**
+     * Get the most recent N messages across all conversations — single query, no N+1.
+     * GET /sm/dela/conversations/recent-messages?limit=50
+     *
+     * Returns: { conversationId: "most-recent-conv-id", messages: [...] }
+     */
+    @RequestMapping(value = "/sm/dela/conversations/recent-messages", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getRecentMessages(
+            @RequestParam(value = "limit", defaultValue = "50") int limit,
+            HttpServletRequest request) {
+        try {
+            String userLoginId = userInfo.getLoginId();
+
+            // Cap limit to prevent abuse
+            int safeLimit = Math.min(limit, 200);
+
+            List<Map<String, Object>> messages = conversationService.getRecentMessages(userLoginId, safeLimit);
+
+            // Extract most recent conversationId (last message = most recent after reverse)
+            String mostRecentConversationId = null;
+            if (!messages.isEmpty()) {
+                mostRecentConversationId = (String) messages.get(messages.size() - 1).get("conversationId");
+            }
+
+            Map<String, Object> response = new java.util.LinkedHashMap<>();
+            response.put("conversationId", mostRecentConversationId);
+            response.put("messages", messages);
+
+            return ResponseEntity.ok(response);
+
+        } catch (Exception e) {
+            logger.error("Error retrieving recent messages for user", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Failed to retrieve recent messages: " + e.getMessage()));
         }
     }
 
@@ -2723,5 +2820,36 @@ public class DelaController {
                 "Connection responded but no completion data was found in the response. " +
                 "Check that the correct completion model name is configured.");
         }
+    }
+
+    /**
+     * Returns true when the message is an identity or capability question about Dela.
+     * Used to exclude these from the ? catch-all DOCUMENT_SEARCH route in classifyMessageIntent() (Fix C).
+     * Covers variants not caught by the Step 2 SYSTEM_HELP patterns (Fix A).
+     */
+    private boolean isIdentityQuery(String lower) {
+        return lower.contains("are you")
+            || lower.contains("is this system")
+            || lower.contains("your purpose")
+            || lower.contains("describe yourself")
+            || lower.contains("what's your")
+            || lower.contains("whats your");
+    }
+
+    /**
+     * Returns true when the LLM signals it could not answer from the provided context.
+     * Used to suppress Sources disclosure on no-answer responses.
+     * The exact fallback phrase is enforced by the system prompt (Fix 2).
+     */
+    private boolean isNoAnswerResponse(String llmContent) {
+        if (llmContent == null) return true;
+        String lower = llmContent.toLowerCase();
+        return lower.contains("don't have any relevant information")
+            || lower.contains("do not have any relevant information")
+            || lower.contains("no relevant information")
+            || lower.contains("cannot find")
+            || lower.contains("not found in")
+            || lower.contains("no information about")
+            || lower.contains("i couldn't find");
     }
 }

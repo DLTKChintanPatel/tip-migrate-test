@@ -8,6 +8,7 @@ import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 import * as lodash from 'lodash';
+import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import $log from 'hlog';
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { GetAgentMaintenanceGridColumnsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridColumnsRequestDTO.model";
@@ -129,6 +130,9 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         if (stateParams.agentData) {
             this.queryData = stateParams.agentData;
             console.log(JSON.stringify(this.queryData));
+        } else if (!objectIsEmpty(this.domain.currentSelectedAgent)) {
+            // Bug 2446457: tab [routerLink] navigations don't pass state — fall back to domain
+            this.queryData = lodash.cloneDeep(this.domain.currentSelectedAgent);
         }
 
         this.agentStatFilter = [];

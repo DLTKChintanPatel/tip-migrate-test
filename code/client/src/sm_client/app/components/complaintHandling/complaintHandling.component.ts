@@ -613,8 +613,8 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         // Hide Remove Data modal
         hideModal("#removeDataConfirmationModal");
 
-        // Show Document Reversals modal again
-        showModal("#documentReversalMess");
+        // Execute reverse with stored comments but do NOT clear evaluation data
+        this.doReverseCh(this.documentReversalCommentModel(), false);
     }
 
     doReverseCh(comments: string, clearEvaluationData: boolean = false) {
