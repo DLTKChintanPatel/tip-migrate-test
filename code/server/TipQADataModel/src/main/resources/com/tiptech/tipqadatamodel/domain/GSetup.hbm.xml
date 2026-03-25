@@ -336,13 +336,13 @@
                 <comment>AI Agent Temperature: Sampling temperature for completion model (0-2)</comment>
             </column>
         </property>
-        <property name="aiAgentMaxTokens" type="java.lang.Integer">
-            <column name="AI_AGENT_MAX_TOKENS" precision="10" scale="0">
+        <property name="aiAgentMaxTokens" type="java.lang.Long">
+            <column name="AI_AGENT_MAX_TOKENS" precision="19" scale="0">
                 <comment>AI Agent Max Tokens: Maximum tokens per completion response</comment>
             </column>
         </property>
-        <property name="aiAgentEmbeddingRateLimit" type="java.lang.Integer">
-            <column name="AI_AGENT_EMBEDDING_RATE_LIMIT" precision="10" scale="0">
+        <property name="aiAgentEmbeddingRateLimit" type="java.lang.Long">
+            <column name="AI_AGENT_EMBEDDING_RATE_LIMIT" precision="19" scale="0">
                 <comment>AI Agent Embedding Rate Limit: Rate limit for embedding requests per minute</comment>
             </column>
         </property>

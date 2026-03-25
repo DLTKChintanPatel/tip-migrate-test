@@ -2873,7 +2873,16 @@
                         }
                     </div>
                 </div>
-                <div class="modal-footer">
+                <div class="modal-footer" style="display: block;">
+                    <div *ngIf="transactModalHandlingLifeWarning" style="color: red; text-align: left;">
+                        {{transactModalHandlingLifeWarning}}
+                    </div>
+                    <div *ngIf="transactModalMechanicalLifeWarning" style="color: red; text-align: left;">
+                        {{transactModalMechanicalLifeWarning}}
+                    </div>
+                    <div *ngIf="transactModalShelfLifeWarning" style="color: red; text-align: left;">
+                        {{transactModalShelfLifeWarning}}
+                    </div>
                 </div>
             </div>
         </div>

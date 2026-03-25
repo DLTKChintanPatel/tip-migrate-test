@@ -1,5 +1,5 @@
 ﻿import { Router, RouterModule } from '@angular/router';
-import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, AfterViewInit, viewChild, effect } from "@angular/core";
+import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, AfterViewInit, viewChild, effect, signal } from "@angular/core";
 import { DxHtmlEditorModule, DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -98,7 +98,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     dmProcessValid: any = {};
     dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     dmTypeListGridConfig: TipGridConfig<DmType>;
-    dmTypeListGridData: DmType[] = [];
+    dmTypeListGridData = signal<DmType[]>([]);
     inputElem: HTMLElement  = null;
     isObsoleteFlag: boolean;
     dmDocumentToKeywordList: DmDocumentToKeyword[];
@@ -255,7 +255,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     findDmTypeCodes(): void {
         this.domain.dmCreating = true;
-        this.dmTypeListGridData = [];
+        this.dmTypeListGridData.set([]);
         let params: DmTypeListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "allowQueryLbu":"F",
@@ -265,7 +265,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                this.dmTypeListGridData = data.dmTypeList;
+                this.dmTypeListGridData.set(data.dmTypeList);
                 this.toggleCreate();
             }
         });

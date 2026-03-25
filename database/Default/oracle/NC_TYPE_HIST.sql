@@ -43,7 +43,7 @@ ACTIVATE_MULTI_WO_SN_INT,ADJUST_NC_QTY_TO_WO_QTY,AUTO_ALLOCATE_WO_SN,ACTIVATE_MU
 CONSOLIDATE_TASK_PLAN,ALLOW_MULTI_IP_POPULATE,MANAGE_NC_APPROVED_DEVICE,EDIT_DEFECT_LOC_ON_CREATE_TAB,AUTO_ALLOCATE_SN_AT_WCL,STEP_ORDER_VALIDATE,STEP_ORDER_SUB_VALIDATE,MUST_ENTER_INVESTIGATION,
 EDIT_INVEST_ON_CREATE_TAB,EDIT_INVEST_ON_DISP_TAB,EDIT_LOCATION_CODE_WO_REVERSE,ENABLE_APPROVAL_RELATION,NC_TYPE_PK,DISP_SN_VALIDATE,LOCK_DISP_SN_FLD,DISP_REF_DESIG_VALIDATE,ENABLE_NC_HOLD,
 ACTIVATE_OUTBOUND_WORKFLOW,VALIDATE_ROUTING,REQUIRE_STEP_ORDER,REQUIRE_STEP_ORDER_SUB,FILTER_OPCODE_FIND_FORM,SPLIT_NC_WITH_TASK_PLAN,SUBTIER_SUPPLIER_VALIDATE,BIN_LOCATION_VALIDATE,
-SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO)
+SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO,REQUIRE_REF_DESIG)
 VALUES ('RI',1,'Receiving Inspection Nonconformance',1,'admin',0,0,0,'C',0,0,null,null,null,'R',null,'F','F','T','T','T','F','QENG','T','Receiving Inspection Nonconformance',to_date('13-APR-15',
 'DD-MON-RR'),'admin','O','V','O','O','O','O','D','D','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','F','F','F','F',0,null,null,null,null,null,null,'F','F',null,null,'F','F',
 'F','T','T','O','T',null,'T','F','F','F','F','F','F','T','T','T','F','F','F','QENG','T','F','F','F','F','F','F','F','F',0,'F','F','F','F','F','F','F','O','T',null,null,null,null,null,null,null,null,
@@ -51,7 +51,7 @@ null,null,null,null,null,null,'T','D','T','F','T','T','T','T','F','T','F','T','T
 'D','O','T','F','F','F','F','F','F','F','F','F','F','F','F','F','F','O','O','O','O','O','O','O','T','F','T','T','T','T','T','T','F','F',0,0,'F','F','F','F','F','T',null,'F','F','F','T','F','O','T','T',
 null,null,null,null,null,'F','NEW','PP',null,'F','F','O','F','P','T','T','T','T','T','T','T','F','F','F','F','F','F','F','F','F','F','F','F','T','T','F','F','F','F','T','T','T','F','O','O','O','D','O',
 'O','T','T','F','F','F','F','T','O','T','F','T','P','T','F','F',null,null,'M','F','N','O','F','F','D','T','F','F','T','N','F','N','F','O','O','O','F','F','F','F','F','T','O','O','D','D','F','F','F',
-'F','N','F','F','O','T','F','T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','D','D','N','T','T','T','F',1,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B');
+'F','N','F','F','O','T','F','T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','D','D','N','T','T','T','F',1,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B','F');
 INSERT INTO NC_TYPE_HIST (TYPE_CODE,TYPE_REV,TYPE_DESC,TYPE_ORDER,TYPE_ADMIN,TYPE_PRE_POPUP,TYPE_DIS_POPUP,TYPE_PURCH_POPUP,PURCH_POPUP_SCREEN,TYPE_CLS_POPUP,TYPE_CA_POPUP,TYPE_QE_PRE,TYPE_QE_DIS,
 TYPE_QE_APPR,TYPE_SR_CLASS,DFLT_APPR_GRP_WPD,ACTIVATE_PRE,ACTIVATE_NCA,ACTIVATE_DIS,ACTIVATE_APP,ACTIVATE_CLS,ACTIVATE_SPR,DFLT_APPR_GRP_WCL,TYPE_SR_RATE,TYPE_SPEC_TITLE,REV_DATE,WHO_MODIFIED,
 PN_VALIDATE,R_NMBR_VALIDATE,CONTRACT_VALIDATE,PROJECT_VALIDATE,PRIORITY_VALIDATE,SN_VALIDATE,WC_VALIDATE,WO_VALIDATE,LOCK_PROJECT_FLD,LOCK_CONTRACT_FLD,LOCK_PRIORITY_FLD,LOCK_DATE_CRE_FLD,
@@ -89,7 +89,7 @@ ACTIVATE_MULTI_WO_SN_INT,ADJUST_NC_QTY_TO_WO_QTY,AUTO_ALLOCATE_WO_SN,ACTIVATE_MU
 CONSOLIDATE_TASK_PLAN,ALLOW_MULTI_IP_POPULATE,MANAGE_NC_APPROVED_DEVICE,EDIT_DEFECT_LOC_ON_CREATE_TAB,AUTO_ALLOCATE_SN_AT_WCL,STEP_ORDER_VALIDATE,STEP_ORDER_SUB_VALIDATE,MUST_ENTER_INVESTIGATION,
 EDIT_INVEST_ON_CREATE_TAB,EDIT_INVEST_ON_DISP_TAB,EDIT_LOCATION_CODE_WO_REVERSE,ENABLE_APPROVAL_RELATION,NC_TYPE_PK,DISP_SN_VALIDATE,LOCK_DISP_SN_FLD,DISP_REF_DESIG_VALIDATE,ENABLE_NC_HOLD,
 ACTIVATE_OUTBOUND_WORKFLOW,VALIDATE_ROUTING,REQUIRE_STEP_ORDER,REQUIRE_STEP_ORDER_SUB,FILTER_OPCODE_FIND_FORM,SPLIT_NC_WITH_TASK_PLAN,SUBTIER_SUPPLIER_VALIDATE,BIN_LOCATION_VALIDATE,
-SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO)
+SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO,REQUIRE_REF_DESIG)
 VALUES ('PD',1,'Production Defect',2,'admin',0,0,0,'C',0,0,null,null,null,'P',null,'F','T','T','T','T','F',null,'T','Production Defect Nonconformance',to_date('13-APR-15','DD-MON-RR'),'admin','O','D',
 'O','O','O','O','O','V','T','T','T','T','T','T','T','T','F','F','F','T','T','T','T','T','T','T','F','F','F','F',0,null,null,null,null,'MENG',null,'F','F',null,null,'F','F','F','T','T','O','T',null,'T',
 'F','F','F','F','T','F','T','T','T','F','F','F','QENG','T','F','F','F','F','F','F','F','F',0,'F','F','F','F','F','F','F','O','T',null,null,null,null,null,null,null,null,null,null,null,null,null,null,
@@ -97,7 +97,7 @@ VALUES ('PD',1,'Production Defect',2,'admin',0,0,0,'C',0,0,null,null,null,'P',nu
 'F','F','F','F','F','F','F','T','F','O','O','O','O','O','O','O','T','F','T','T','T','T','T','T','F','F',0,0,'F','F','F','F','F','T',null,'F','F','F','T','F','O','F','T',null,null,null,null,null,'F',
 'NEW','PP',null,'F','F','O','F','P','T','T','T','T','T','T','T','F','F','F','F','F','F','F','F','F','F','F','F','T','T','F','F','F','F','T','T','T','F','O','O','O','O','O','O','T','T','T','F','F','F',
 'T','O','T','F','T','P','T','F','F',null,null,'M','F','N','O','F','F','O','T','F','F','T','N','F','N','F','O','O','O','T','F','F','F','F','T','O','O','O','O','F','F','F','F','N','F','F','O','T','F',
-'T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','O','O','N','T','T','T','F',2,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B');
+'T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','O','O','N','T','T','T','F',2,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B','F');
 INSERT INTO NC_TYPE_HIST (TYPE_CODE,TYPE_REV,TYPE_DESC,TYPE_ORDER,TYPE_ADMIN,TYPE_PRE_POPUP,TYPE_DIS_POPUP,TYPE_PURCH_POPUP,PURCH_POPUP_SCREEN,TYPE_CLS_POPUP,TYPE_CA_POPUP,TYPE_QE_PRE,TYPE_QE_DIS,
 TYPE_QE_APPR,TYPE_SR_CLASS,DFLT_APPR_GRP_WPD,ACTIVATE_PRE,ACTIVATE_NCA,ACTIVATE_DIS,ACTIVATE_APP,ACTIVATE_CLS,ACTIVATE_SPR,DFLT_APPR_GRP_WCL,TYPE_SR_RATE,TYPE_SPEC_TITLE,REV_DATE,WHO_MODIFIED,
 PN_VALIDATE,R_NMBR_VALIDATE,CONTRACT_VALIDATE,PROJECT_VALIDATE,PRIORITY_VALIDATE,SN_VALIDATE,WC_VALIDATE,WO_VALIDATE,LOCK_PROJECT_FLD,LOCK_CONTRACT_FLD,LOCK_PRIORITY_FLD,LOCK_DATE_CRE_FLD,
@@ -135,7 +135,7 @@ ACTIVATE_MULTI_WO_SN_INT,ADJUST_NC_QTY_TO_WO_QTY,AUTO_ALLOCATE_WO_SN,ACTIVATE_MU
 CONSOLIDATE_TASK_PLAN,ALLOW_MULTI_IP_POPULATE,MANAGE_NC_APPROVED_DEVICE,EDIT_DEFECT_LOC_ON_CREATE_TAB,AUTO_ALLOCATE_SN_AT_WCL,STEP_ORDER_VALIDATE,STEP_ORDER_SUB_VALIDATE,MUST_ENTER_INVESTIGATION,
 EDIT_INVEST_ON_CREATE_TAB,EDIT_INVEST_ON_DISP_TAB,EDIT_LOCATION_CODE_WO_REVERSE,ENABLE_APPROVAL_RELATION,NC_TYPE_PK,DISP_SN_VALIDATE,LOCK_DISP_SN_FLD,DISP_REF_DESIG_VALIDATE,ENABLE_NC_HOLD,
 ACTIVATE_OUTBOUND_WORKFLOW,VALIDATE_ROUTING,REQUIRE_STEP_ORDER,REQUIRE_STEP_ORDER_SUB,FILTER_OPCODE_FIND_FORM,SPLIT_NC_WITH_TASK_PLAN,SUBTIER_SUPPLIER_VALIDATE,BIN_LOCATION_VALIDATE,
-SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO)
+SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO,REQUIRE_REF_DESIG)
 VALUES ('RI',2,'Receiving Inspection Nonconformance',1,'admin',0,0,0,'C',0,0,null,null,null,'R',null,'F','F','T','T','T','F','QENG','T','Receiving Inspection Nonconformance',to_date('28-APR-15',
 'DD-MON-RR'),'admin','O','V','O','O','O','O','D','D','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','F','F','F','F',0,null,null,null,null,null,null,'F','F',null,null,'F','F',
 'F','T','T','O','T',null,'T','F','F','F','F','F','F','T','T','T','F','F','F','QENG','T','F','F','F','F','F','F','F','F',0,'F','F','F','F','F','F','F','O','T',null,null,null,null,null,null,null,null,
@@ -143,7 +143,7 @@ null,null,null,null,null,null,'T','D','T','F','T','T','T','T','F','T','T','T','T
 'D','O','T','F','F','F','F','F','F','F','F','F','F','F','F','F','F','O','O','O','O','O','O','O','T','F','T','T','T','T','T','T','F','F',0,0,'F','F','F','F','F','T',null,'F','F','F','T','F','O','T','T',
 null,null,null,null,null,'F','NEW','PP',null,'F','F','O','F','P','T','T','T','T','T','T','T','F','F','F','F','F','F','F','F','F','F','F','F','T','T','F','F','F','F','T','T','T','F','O','O','O','D','O',
 'O','T','T','F','F','F','F','T','O','T','F','T','P','T','F','F',null,null,'M','F','N','O','F','F','D','T','F','F','T','N','F','N','F','O','O','O','F','F','F','F','F','T','O','O','D','D','F','F','F',
-'F','N','F','F','O','T','F','T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','D','D','N','T','T','T','F',1,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B');
+'F','N','F','F','O','T','F','T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','D','D','N','T','T','T','F',1,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B','F');
 INSERT INTO NC_TYPE_HIST (TYPE_CODE,TYPE_REV,TYPE_DESC,TYPE_ORDER,TYPE_ADMIN,TYPE_PRE_POPUP,TYPE_DIS_POPUP,TYPE_PURCH_POPUP,PURCH_POPUP_SCREEN,TYPE_CLS_POPUP,TYPE_CA_POPUP,TYPE_QE_PRE,TYPE_QE_DIS,
 TYPE_QE_APPR,TYPE_SR_CLASS,DFLT_APPR_GRP_WPD,ACTIVATE_PRE,ACTIVATE_NCA,ACTIVATE_DIS,ACTIVATE_APP,ACTIVATE_CLS,ACTIVATE_SPR,DFLT_APPR_GRP_WCL,TYPE_SR_RATE,TYPE_SPEC_TITLE,REV_DATE,WHO_MODIFIED,
 PN_VALIDATE,R_NMBR_VALIDATE,CONTRACT_VALIDATE,PROJECT_VALIDATE,PRIORITY_VALIDATE,SN_VALIDATE,WC_VALIDATE,WO_VALIDATE,LOCK_PROJECT_FLD,LOCK_CONTRACT_FLD,LOCK_PRIORITY_FLD,LOCK_DATE_CRE_FLD,
@@ -181,7 +181,7 @@ ACTIVATE_MULTI_WO_SN_INT,ADJUST_NC_QTY_TO_WO_QTY,AUTO_ALLOCATE_WO_SN,ACTIVATE_MU
 CONSOLIDATE_TASK_PLAN,ALLOW_MULTI_IP_POPULATE,MANAGE_NC_APPROVED_DEVICE,EDIT_DEFECT_LOC_ON_CREATE_TAB,AUTO_ALLOCATE_SN_AT_WCL,STEP_ORDER_VALIDATE,STEP_ORDER_SUB_VALIDATE,MUST_ENTER_INVESTIGATION,
 EDIT_INVEST_ON_CREATE_TAB,EDIT_INVEST_ON_DISP_TAB,EDIT_LOCATION_CODE_WO_REVERSE,ENABLE_APPROVAL_RELATION,NC_TYPE_PK,DISP_SN_VALIDATE,LOCK_DISP_SN_FLD,DISP_REF_DESIG_VALIDATE,ENABLE_NC_HOLD,
 ACTIVATE_OUTBOUND_WORKFLOW,VALIDATE_ROUTING,REQUIRE_STEP_ORDER,REQUIRE_STEP_ORDER_SUB,FILTER_OPCODE_FIND_FORM,SPLIT_NC_WITH_TASK_PLAN,SUBTIER_SUPPLIER_VALIDATE,BIN_LOCATION_VALIDATE,
-SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO)
+SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO,REQUIRE_REF_DESIG)
 VALUES ('RI',3,'Receiving Inspection Nonconformance',1,'admin',0,0,0,'C',0,0,null,null,null,'R',null,'F','F','T','T','T','F','QENG','T','Receiving Inspection Nonconformance',to_date('06-MAY-15',
 'DD-MON-RR'),'admin','O','V','O','O','O','O','D','D','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','F','F','F','F',0,null,null,null,null,null,null,'F','F',null,null,'F','F',
 'F','T','T','O','T',null,'T','F','F','F','F','F','F','T','T','T','F','F','F','QENG','T','F','F','F','F','F','F','F','F',0,'F','F','F','F','F','F','F','O','T',null,null,null,null,null,null,null,null,
@@ -189,7 +189,7 @@ null,null,null,null,null,null,'T','D','T','F','T','F','F','F','F','T','T','F','F
 'D','O','T','F','F','F','F','F','F','F','F','F','F','F','F','F','F','O','O','O','O','O','O','O','T','F','T','T','T','T','T','T','F','F',0,0,'F','F','F','F','F','T',null,'F','F','F','T','F','O','T','T',
 null,null,null,null,null,'F','NEW','PP',null,'F','F','O','F','P','T','T','T','T','T','T','T','F','F','F','F','F','F','F','F','F','F','F','F','T','T','F','F','F','F','T','T','T','F','O','O','O','D','O',
 'O','F','T','F','F','F','F','T','O','T','F','T','P','T','F','F',null,null,'M','F','N','O','F','F','D','T','F','F','T','N','F','N','F','O','O','O','F','F','F','F','F','T','O','O','D','D','F','F','F',
-'F','N','F','F','O','T','F','T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','D','D','N','T','T','T','F',1,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B');
+'F','N','F','F','O','T','F','T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','D','D','N','T','T','T','F',1,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B','F');
 INSERT INTO NC_TYPE_HIST (TYPE_CODE,TYPE_REV,TYPE_DESC,TYPE_ORDER,TYPE_ADMIN,TYPE_PRE_POPUP,TYPE_DIS_POPUP,TYPE_PURCH_POPUP,PURCH_POPUP_SCREEN,TYPE_CLS_POPUP,TYPE_CA_POPUP,TYPE_QE_PRE,TYPE_QE_DIS,
 TYPE_QE_APPR,TYPE_SR_CLASS,DFLT_APPR_GRP_WPD,ACTIVATE_PRE,ACTIVATE_NCA,ACTIVATE_DIS,ACTIVATE_APP,ACTIVATE_CLS,ACTIVATE_SPR,DFLT_APPR_GRP_WCL,TYPE_SR_RATE,TYPE_SPEC_TITLE,REV_DATE,WHO_MODIFIED,
 PN_VALIDATE,R_NMBR_VALIDATE,CONTRACT_VALIDATE,PROJECT_VALIDATE,PRIORITY_VALIDATE,SN_VALIDATE,WC_VALIDATE,WO_VALIDATE,LOCK_PROJECT_FLD,LOCK_CONTRACT_FLD,LOCK_PRIORITY_FLD,LOCK_DATE_CRE_FLD,
@@ -227,7 +227,7 @@ ACTIVATE_MULTI_WO_SN_INT,ADJUST_NC_QTY_TO_WO_QTY,AUTO_ALLOCATE_WO_SN,ACTIVATE_MU
 CONSOLIDATE_TASK_PLAN,ALLOW_MULTI_IP_POPULATE,MANAGE_NC_APPROVED_DEVICE,EDIT_DEFECT_LOC_ON_CREATE_TAB,AUTO_ALLOCATE_SN_AT_WCL,STEP_ORDER_VALIDATE,STEP_ORDER_SUB_VALIDATE,MUST_ENTER_INVESTIGATION,
 EDIT_INVEST_ON_CREATE_TAB,EDIT_INVEST_ON_DISP_TAB,EDIT_LOCATION_CODE_WO_REVERSE,ENABLE_APPROVAL_RELATION,NC_TYPE_PK,DISP_SN_VALIDATE,LOCK_DISP_SN_FLD,DISP_REF_DESIG_VALIDATE,ENABLE_NC_HOLD,
 ACTIVATE_OUTBOUND_WORKFLOW,VALIDATE_ROUTING,REQUIRE_STEP_ORDER,REQUIRE_STEP_ORDER_SUB,FILTER_OPCODE_FIND_FORM,SPLIT_NC_WITH_TASK_PLAN,SUBTIER_SUPPLIER_VALIDATE,BIN_LOCATION_VALIDATE,
-SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO)
+SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO,REQUIRE_REF_DESIG)
 VALUES ('RI',4,'Receiving Inspection Nonconformance',1,'admin',0,0,0,'C',0,0,null,null,null,'R',null,'F','F','T','T','T','F','QENG','T','Receiving Inspection Nonconformance',to_date('06-MAY-15',
 'DD-MON-RR'),'admin','O','V','O','O','O','O','D','D','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','F','F','F','F',0,null,null,null,null,null,null,'F','F',null,null,'F','F',
 'F','T','T','O','T',null,'T','F','F','F','F','F','F','T','T','T','F','F','F','QENG','T','F','F','F','F','F','F','F','F',0,'F','F','F','F','F','F','F','O','T',null,null,null,null,null,null,null,null,
@@ -235,7 +235,7 @@ null,null,null,null,null,null,'T','D','T','F','T','F','F','F','F','T','T','F','F
 'D','O','T','F','F','F','F','F','F','F','F','F','F','F','F','F','F','O','O','O','O','O','O','O','T','F','T','T','T','T','T','T','F','F',0,0,'F','F','F','F','F','T',null,'F','F','F','T','F','O','T','T',
 null,null,null,null,null,'F','NEW','PP',null,'F','F','O','F','P','T','T','T','T','T','T','T','F','F','F','F','F','F','F','F','F','F','F','F','T','T','F','F','F','F','T','T','T','F','O','O','O','D','O',
 'O','F','T','F','F','F','F','T','O','T','F','T','P','T','F','F',null,null,'M','F','N','O','F','F','D','T','F','F','T','N','F','N','F','O','O','O','F','F','F','F','F','T','O','O','D','D','F','F','F',
-'F','N','F','F','O','T','F','T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','D','D','N','T','T','T','F',1,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B');
+'F','N','F','F','O','T','F','T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','D','D','N','T','T','T','F',1,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B','F');
 INSERT INTO NC_TYPE_HIST (TYPE_CODE,TYPE_REV,TYPE_DESC,TYPE_ORDER,TYPE_ADMIN,TYPE_PRE_POPUP,TYPE_DIS_POPUP,TYPE_PURCH_POPUP,PURCH_POPUP_SCREEN,TYPE_CLS_POPUP,TYPE_CA_POPUP,TYPE_QE_PRE,TYPE_QE_DIS,
 TYPE_QE_APPR,TYPE_SR_CLASS,DFLT_APPR_GRP_WPD,ACTIVATE_PRE,ACTIVATE_NCA,ACTIVATE_DIS,ACTIVATE_APP,ACTIVATE_CLS,ACTIVATE_SPR,DFLT_APPR_GRP_WCL,TYPE_SR_RATE,TYPE_SPEC_TITLE,REV_DATE,WHO_MODIFIED,
 PN_VALIDATE,R_NMBR_VALIDATE,CONTRACT_VALIDATE,PROJECT_VALIDATE,PRIORITY_VALIDATE,SN_VALIDATE,WC_VALIDATE,WO_VALIDATE,LOCK_PROJECT_FLD,LOCK_CONTRACT_FLD,LOCK_PRIORITY_FLD,LOCK_DATE_CRE_FLD,
@@ -273,7 +273,7 @@ ACTIVATE_MULTI_WO_SN_INT,ADJUST_NC_QTY_TO_WO_QTY,AUTO_ALLOCATE_WO_SN,ACTIVATE_MU
 CONSOLIDATE_TASK_PLAN,ALLOW_MULTI_IP_POPULATE,MANAGE_NC_APPROVED_DEVICE,EDIT_DEFECT_LOC_ON_CREATE_TAB,AUTO_ALLOCATE_SN_AT_WCL,STEP_ORDER_VALIDATE,STEP_ORDER_SUB_VALIDATE,MUST_ENTER_INVESTIGATION,
 EDIT_INVEST_ON_CREATE_TAB,EDIT_INVEST_ON_DISP_TAB,EDIT_LOCATION_CODE_WO_REVERSE,ENABLE_APPROVAL_RELATION,NC_TYPE_PK,DISP_SN_VALIDATE,LOCK_DISP_SN_FLD,DISP_REF_DESIG_VALIDATE,ENABLE_NC_HOLD,
 ACTIVATE_OUTBOUND_WORKFLOW,VALIDATE_ROUTING,REQUIRE_STEP_ORDER,REQUIRE_STEP_ORDER_SUB,FILTER_OPCODE_FIND_FORM,SPLIT_NC_WITH_TASK_PLAN,SUBTIER_SUPPLIER_VALIDATE,BIN_LOCATION_VALIDATE,
-SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO)
+SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO,REQUIRE_REF_DESIG)
 VALUES ('RI',5,'Receiving Inspection Nonconformance',1,'admin',0,0,0,'C',0,0,null,null,null,'R',null,'F','F','T','T','T','F','QENG','T','Receiving Inspection Nonconformance',to_date('06-MAY-15',
 'DD-MON-RR'),'admin','O','N','O','O','O','O','D','D','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','F','F','F','F',0,null,null,null,null,null,null,'F','F',null,null,'F','F',
 'F','T','T','O','T',null,'T','F','F','F','F','F','F','T','T','T','F','F','F','QENG','T','F','F','F','F','F','F','F','F',0,'F','F','F','F','F','F','F','O','T',null,null,null,null,null,null,null,null,
@@ -281,7 +281,7 @@ null,null,null,null,null,null,'T','D','T','F','T','F','F','F','F','T','T','F','F
 'D','O','T','F','F','F','F','F','F','F','F','F','F','F','F','F','F','O','O','O','O','O','O','O','T','F','T','T','T','T','T','T','F','F',0,0,'F','F','F','F','F','T',null,'F','F','F','T','F','O','T','T',
 null,null,null,null,null,'F','NEW','PP',null,'F','F','O','F','P','T','T','T','T','T','T','T','F','F','F','F','F','F','F','F','F','F','F','F','T','T','F','F','F','F','T','T','T','F','O','O','O','D','O',
 'O','F','T','T','F','F','F','T','O','T','F','T','P','T','F','F',null,null,'M','F','N','O','F','F','D','T','F','F','T','N','F','N','F','O','O','O','F','F','F','F','F','T','O','O','D','D','F','F','F',
-'F','N','F','F','O','T','F','T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','D','D','N','T','T','T','F',1,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B');
+'F','N','F','F','O','T','F','T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','D','D','N','T','T','T','F',1,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B','F');
 INSERT INTO NC_TYPE_HIST (TYPE_CODE,TYPE_REV,TYPE_DESC,TYPE_ORDER,TYPE_ADMIN,TYPE_PRE_POPUP,TYPE_DIS_POPUP,TYPE_PURCH_POPUP,PURCH_POPUP_SCREEN,TYPE_CLS_POPUP,TYPE_CA_POPUP,TYPE_QE_PRE,TYPE_QE_DIS,
 TYPE_QE_APPR,TYPE_SR_CLASS,DFLT_APPR_GRP_WPD,ACTIVATE_PRE,ACTIVATE_NCA,ACTIVATE_DIS,ACTIVATE_APP,ACTIVATE_CLS,ACTIVATE_SPR,DFLT_APPR_GRP_WCL,TYPE_SR_RATE,TYPE_SPEC_TITLE,REV_DATE,WHO_MODIFIED,
 PN_VALIDATE,R_NMBR_VALIDATE,CONTRACT_VALIDATE,PROJECT_VALIDATE,PRIORITY_VALIDATE,SN_VALIDATE,WC_VALIDATE,WO_VALIDATE,LOCK_PROJECT_FLD,LOCK_CONTRACT_FLD,LOCK_PRIORITY_FLD,LOCK_DATE_CRE_FLD,
@@ -319,7 +319,7 @@ ACTIVATE_MULTI_WO_SN_INT,ADJUST_NC_QTY_TO_WO_QTY,AUTO_ALLOCATE_WO_SN,ACTIVATE_MU
 CONSOLIDATE_TASK_PLAN,ALLOW_MULTI_IP_POPULATE,MANAGE_NC_APPROVED_DEVICE,EDIT_DEFECT_LOC_ON_CREATE_TAB,AUTO_ALLOCATE_SN_AT_WCL,STEP_ORDER_VALIDATE,STEP_ORDER_SUB_VALIDATE,MUST_ENTER_INVESTIGATION,
 EDIT_INVEST_ON_CREATE_TAB,EDIT_INVEST_ON_DISP_TAB,EDIT_LOCATION_CODE_WO_REVERSE,ENABLE_APPROVAL_RELATION,NC_TYPE_PK,DISP_SN_VALIDATE,LOCK_DISP_SN_FLD,DISP_REF_DESIG_VALIDATE,ENABLE_NC_HOLD,
 ACTIVATE_OUTBOUND_WORKFLOW,VALIDATE_ROUTING,REQUIRE_STEP_ORDER,REQUIRE_STEP_ORDER_SUB,FILTER_OPCODE_FIND_FORM,SPLIT_NC_WITH_TASK_PLAN,SUBTIER_SUPPLIER_VALIDATE,BIN_LOCATION_VALIDATE,
-SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO)
+SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO,REQUIRE_REF_DESIG)
 VALUES ('PD',2,'Production Defect',2,'admin',0,0,0,'C',0,0,null,null,null,'P',null,'F','T','T','T','T','F',null,'F','Production Defect Nonconformance',to_date('06-MAY-15','DD-MON-RR'),'admin','O','D',
 'O','O','O','O','O','V','T','T','T','T','T','T','T','T','F','F','F','T','T','T','T','T','T','T','F','F','F','F',0,null,null,null,null,'QENG',null,'F','F',null,null,'F','F','F','T','T','O','T',null,'T',
 'F','F','F','F','T','F','T','T','T','F','F','F','QENG','T','F','F','F','F','F','F','F','F',0,'F','F','F','F','F','F','F','O','T',null,null,null,null,null,null,null,null,null,null,null,null,null,null,
@@ -327,7 +327,7 @@ VALUES ('PD',2,'Production Defect',2,'admin',0,0,0,'C',0,0,null,null,null,'P',nu
 'F','F','F','F','F','F','F','T','F','O','O','O','O','O','O','O','T','F','T','T','T','T','T','T','F','F',0,0,'F','F','F','F','F','T',null,'F','F','F','T','F','O','F','T',null,null,null,null,null,'F',
 'NEW','PP',null,'F','F','O','F','P','T','T','T','T','T','T','T','F','F','F','F','F','F','F','F','F','F','F','F','T','T','F','F','F','F','T','T','T','F','O','O','O','O','O','O','F','T','T','F','F','F',
 'T','O','T','F','T','P','T','F','F',null,null,'M','F','N','O','F','F','O','T','F','F','T','N','F','N','F','O','O','O','T','F','F','F','F','T','O','O','O','O','F','F','F','F','N','F','F','O','T','F',
-'T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','O','O','N','T','T','T','F',2,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B');
+'T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','O','O','N','T','T','T','F',2,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B','F');
 INSERT INTO NC_TYPE_HIST (TYPE_CODE,TYPE_REV,TYPE_DESC,TYPE_ORDER,TYPE_ADMIN,TYPE_PRE_POPUP,TYPE_DIS_POPUP,TYPE_PURCH_POPUP,PURCH_POPUP_SCREEN,TYPE_CLS_POPUP,TYPE_CA_POPUP,TYPE_QE_PRE,TYPE_QE_DIS,
 TYPE_QE_APPR,TYPE_SR_CLASS,DFLT_APPR_GRP_WPD,ACTIVATE_PRE,ACTIVATE_NCA,ACTIVATE_DIS,ACTIVATE_APP,ACTIVATE_CLS,ACTIVATE_SPR,DFLT_APPR_GRP_WCL,TYPE_SR_RATE,TYPE_SPEC_TITLE,REV_DATE,WHO_MODIFIED,
 PN_VALIDATE,R_NMBR_VALIDATE,CONTRACT_VALIDATE,PROJECT_VALIDATE,PRIORITY_VALIDATE,SN_VALIDATE,WC_VALIDATE,WO_VALIDATE,LOCK_PROJECT_FLD,LOCK_CONTRACT_FLD,LOCK_PRIORITY_FLD,LOCK_DATE_CRE_FLD,
@@ -365,7 +365,7 @@ ACTIVATE_MULTI_WO_SN_INT,ADJUST_NC_QTY_TO_WO_QTY,AUTO_ALLOCATE_WO_SN,ACTIVATE_MU
 CONSOLIDATE_TASK_PLAN,ALLOW_MULTI_IP_POPULATE,MANAGE_NC_APPROVED_DEVICE,EDIT_DEFECT_LOC_ON_CREATE_TAB,AUTO_ALLOCATE_SN_AT_WCL,STEP_ORDER_VALIDATE,STEP_ORDER_SUB_VALIDATE,MUST_ENTER_INVESTIGATION,
 EDIT_INVEST_ON_CREATE_TAB,EDIT_INVEST_ON_DISP_TAB,EDIT_LOCATION_CODE_WO_REVERSE,ENABLE_APPROVAL_RELATION,NC_TYPE_PK,DISP_SN_VALIDATE,LOCK_DISP_SN_FLD,DISP_REF_DESIG_VALIDATE,ENABLE_NC_HOLD,
 ACTIVATE_OUTBOUND_WORKFLOW,VALIDATE_ROUTING,REQUIRE_STEP_ORDER,REQUIRE_STEP_ORDER_SUB,FILTER_OPCODE_FIND_FORM,SPLIT_NC_WITH_TASK_PLAN,SUBTIER_SUPPLIER_VALIDATE,BIN_LOCATION_VALIDATE,
-SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO)
+SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO,REQUIRE_REF_DESIG)
 VALUES ('PD',3,'Production Defect',2,'admin',0,0,0,'C',0,0,null,null,null,'P',null,'F','T','T','T','T','F',null,'F','Production Defect Nonconformance',to_date('06-MAY-15','DD-MON-RR'),'admin','O','D',
 'O','O','O','O','O','N','F','F','F','T','F','F','F','F','F','F','F','T','T','T','T','T','T','T','F','F','F','F',0,null,null,null,null,'QENG',null,'F','F',null,null,'F','F','F','T','T','O','T',null,'T',
 'F','F','F','F','T','T','T','T','F','F','F','F','QENG','T','F','F','F','F','F','F','F','F',0,'F','F','F','F','F','F','F','O','F',null,null,null,null,null,null,null,null,null,null,null,null,null,null,
@@ -373,7 +373,7 @@ VALUES ('PD',3,'Production Defect',2,'admin',0,0,0,'C',0,0,null,null,null,'P',nu
 'F','F','F','F','F','F','F','T','F','O','O','O','O','O','O','O','T','F','T','T','T','T','T','T','F','F',0,0,'F','F','F','F','F','T',null,'F','F','F','T','F','O','F','T',null,null,null,null,null,'F',
 'NEW','PP',null,'F','F','O','F','P','T','T','T','T','T','T','T','F','F','F','F','F','F','F','F','F','F','F','F','T','T','F','F','F','F','T','F','T','F','O','O','O','O','O','O','F','T','T','F','F','F',
 'T','O','F','F','T','P','T','F','F',null,null,'M','F','N','O','F','F','O','T','F','F','T','N','F','N','F','O','O','O','T','F','F','F','F','T','O','O','O','O','F','F','F','F','N','F','F','O','T','F',
-'T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','O','O','N','T','T','T','F',2,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B');
+'T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','O','O','N','T','T','T','F',2,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B','F');
 INSERT INTO NC_TYPE_HIST (TYPE_CODE,TYPE_REV,TYPE_DESC,TYPE_ORDER,TYPE_ADMIN,TYPE_PRE_POPUP,TYPE_DIS_POPUP,TYPE_PURCH_POPUP,PURCH_POPUP_SCREEN,TYPE_CLS_POPUP,TYPE_CA_POPUP,TYPE_QE_PRE,TYPE_QE_DIS,
 TYPE_QE_APPR,TYPE_SR_CLASS,DFLT_APPR_GRP_WPD,ACTIVATE_PRE,ACTIVATE_NCA,ACTIVATE_DIS,ACTIVATE_APP,ACTIVATE_CLS,ACTIVATE_SPR,DFLT_APPR_GRP_WCL,TYPE_SR_RATE,TYPE_SPEC_TITLE,REV_DATE,WHO_MODIFIED,
 PN_VALIDATE,R_NMBR_VALIDATE,CONTRACT_VALIDATE,PROJECT_VALIDATE,PRIORITY_VALIDATE,SN_VALIDATE,WC_VALIDATE,WO_VALIDATE,LOCK_PROJECT_FLD,LOCK_CONTRACT_FLD,LOCK_PRIORITY_FLD,LOCK_DATE_CRE_FLD,
@@ -411,7 +411,7 @@ ACTIVATE_MULTI_WO_SN_INT,ADJUST_NC_QTY_TO_WO_QTY,AUTO_ALLOCATE_WO_SN,ACTIVATE_MU
 CONSOLIDATE_TASK_PLAN,ALLOW_MULTI_IP_POPULATE,MANAGE_NC_APPROVED_DEVICE,EDIT_DEFECT_LOC_ON_CREATE_TAB,AUTO_ALLOCATE_SN_AT_WCL,STEP_ORDER_VALIDATE,STEP_ORDER_SUB_VALIDATE,MUST_ENTER_INVESTIGATION,
 EDIT_INVEST_ON_CREATE_TAB,EDIT_INVEST_ON_DISP_TAB,EDIT_LOCATION_CODE_WO_REVERSE,ENABLE_APPROVAL_RELATION,NC_TYPE_PK,DISP_SN_VALIDATE,LOCK_DISP_SN_FLD,DISP_REF_DESIG_VALIDATE,ENABLE_NC_HOLD,
 ACTIVATE_OUTBOUND_WORKFLOW,VALIDATE_ROUTING,REQUIRE_STEP_ORDER,REQUIRE_STEP_ORDER_SUB,FILTER_OPCODE_FIND_FORM,SPLIT_NC_WITH_TASK_PLAN,SUBTIER_SUPPLIER_VALIDATE,BIN_LOCATION_VALIDATE,
-SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO)
+SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO,REQUIRE_REF_DESIG)
 VALUES ('RI',6,'Receiving Inspection Nonconformance',1,'admin',0,0,0,'C',0,0,null,null,null,'R',null,'F','F','T','T','T','F','QENG','T','Receiving Inspection Nonconformance',to_date('06-MAY-15',
 'DD-MON-RR'),'admin','O','N','O','O','O','O','D','D','F','F','F','T','T','T','F','F','F','F','F','T','T','T','T','T','T','T','F','F','F','F',0,null,null,null,null,null,null,'F','F',null,null,'F','F',
 'F','T','T','O','T',null,'T','F','F','F','F','F','F','T','T','F','F','F','F','QENG','T','F','F','F','F','F','F','F','F',0,'F','F','F','F','F','F','F','O','F',null,null,null,null,null,null,null,null,
@@ -419,7 +419,7 @@ null,null,null,null,null,null,'T','D','F','F','T','F','F','F','F','T','T','F','F
 'D','O','F','F','F','F','F','F','F','F','F','F','F','F','F','F','F','O','O','O','O','O','O','O','T','F','T','T','T','T','T','T','F','F',0,0,'F','F','F','F','F','T',null,'F','F','F','T','F','O','F','T',
 null,null,null,null,null,'F','NEW','PP',null,'F','F','O','F','P','T','T','T','T','T','T','T','F','F','F','F','F','F','F','F','F','F','F','F','T','T','F','F','F','F','T','F','T','F','O','O','O','D','O',
 'O','F','T','T','F','F','F','T','O','F','F','T','P','T','F','F',null,null,'M','F','N','O','F','F','D','T','F','F','T','N','F','N','F','O','O','O','F','F','F','F','F','T','O','O','D','D','F','F','F',
-'F','N','F','F','O','T','F','T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','D','D','N','T','T','T','F',1,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B');
+'F','N','F','F','O','T','F','T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','D','D','N','T','T','T','F',1,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B','F');
 INSERT INTO NC_TYPE_HIST (TYPE_CODE,TYPE_REV,TYPE_DESC,TYPE_ORDER,TYPE_ADMIN,TYPE_PRE_POPUP,TYPE_DIS_POPUP,TYPE_PURCH_POPUP,PURCH_POPUP_SCREEN,TYPE_CLS_POPUP,TYPE_CA_POPUP,TYPE_QE_PRE,TYPE_QE_DIS,
 TYPE_QE_APPR,TYPE_SR_CLASS,DFLT_APPR_GRP_WPD,ACTIVATE_PRE,ACTIVATE_NCA,ACTIVATE_DIS,ACTIVATE_APP,ACTIVATE_CLS,ACTIVATE_SPR,DFLT_APPR_GRP_WCL,TYPE_SR_RATE,TYPE_SPEC_TITLE,REV_DATE,WHO_MODIFIED,
 PN_VALIDATE,R_NMBR_VALIDATE,CONTRACT_VALIDATE,PROJECT_VALIDATE,PRIORITY_VALIDATE,SN_VALIDATE,WC_VALIDATE,WO_VALIDATE,LOCK_PROJECT_FLD,LOCK_CONTRACT_FLD,LOCK_PRIORITY_FLD,LOCK_DATE_CRE_FLD,
@@ -457,7 +457,7 @@ ACTIVATE_MULTI_WO_SN_INT,ADJUST_NC_QTY_TO_WO_QTY,AUTO_ALLOCATE_WO_SN,ACTIVATE_MU
 CONSOLIDATE_TASK_PLAN,ALLOW_MULTI_IP_POPULATE,MANAGE_NC_APPROVED_DEVICE,EDIT_DEFECT_LOC_ON_CREATE_TAB,AUTO_ALLOCATE_SN_AT_WCL,STEP_ORDER_VALIDATE,STEP_ORDER_SUB_VALIDATE,MUST_ENTER_INVESTIGATION,
 EDIT_INVEST_ON_CREATE_TAB,EDIT_INVEST_ON_DISP_TAB,EDIT_LOCATION_CODE_WO_REVERSE,ENABLE_APPROVAL_RELATION,NC_TYPE_PK,DISP_SN_VALIDATE,LOCK_DISP_SN_FLD,DISP_REF_DESIG_VALIDATE,ENABLE_NC_HOLD,
 ACTIVATE_OUTBOUND_WORKFLOW,VALIDATE_ROUTING,REQUIRE_STEP_ORDER,REQUIRE_STEP_ORDER_SUB,FILTER_OPCODE_FIND_FORM,SPLIT_NC_WITH_TASK_PLAN,SUBTIER_SUPPLIER_VALIDATE,BIN_LOCATION_VALIDATE,
-SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO)
+SUPPRESS_MRP_DISP_UPDATES,ACTIVATE_DISPOSITION_MANAGER,DFLT_DISP_MNG_DISP_CODE,VALIDATE_ON_SUBASSY_APPLIES_TO,REQUIRE_REF_DESIG)
 VALUES ('RI',7,'Receiving Inspection Nonconformance',1,'admin',0,0,0,'C',0,0,null,null,null,'R',null,'F','F','T','T','T','F','QENG','T','Receiving Inspection Nonconformance',to_date('06-MAY-15',
 'DD-MON-RR'),'admin','O','N','O','O','O','O','D','D','F','F','F','T','F','F','F','F','F','F','F','T','T','T','T','T','T','T','F','F','F','F',0,null,null,null,null,null,null,'F','F',null,null,'F','F',
 'F','T','T','O','T',null,'T','F','F','F','F','F','F','T','T','F','F','F','F','QENG','T','F','F','F','F','F','F','F','F',0,'F','F','F','F','F','F','F','O','F',null,null,null,null,null,null,null,null,
@@ -465,6 +465,6 @@ null,null,null,null,null,null,'T','D','F','F','F','F','F','F','F','T','T','F','F
 ,'O','F','F','F','F','F','F','F','F','F','F','F','F','F','F','F','O','O','O','O','O','O','O','T','F','T','T','T','T','T','T','F','F',0,0,'F','F','F','F','F','T',null,'F','F','F','T','F','O','F','T',
 null,null,null,null,null,'F','NEW','PP',null,'F','F','O','F','P','T','T','T','T','T','T','T','F','F','F','F','F','F','F','F','F','F','F','F','T','T','F','F','F','F','T','F','T','F','O','O','O','D','O',
 'O','F','T','T','F','F','F','T','O','F','F','T','P','T','F','F',null,null,'M','F','N','O','F','F','D','T','F','F','T','N','F','N','F','O','O','O','F','F','F','F','F','T','O','O','D','D','F','F','F',
-'F','N','F','F','O','T','F','T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','D','D','N','T','T','T','F',1,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B');
+'F','N','F','F','O','T','F','T','F','N','F','F','N','F','F','F','F','F','F','F','F','F','F','F','T','T','D','D','N','T','T','T','F',1,'O','F','O','F','F','N','F','F','F','A','N','O','F','F',null,'B','F');
 Commit;
 Exit;

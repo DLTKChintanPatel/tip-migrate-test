@@ -395,6 +395,22 @@ export class GridComponent implements OnInit, OnChanges {
 		const dataGrid = e.component;
 		this.updateGridCurrentStateMetaData(dataGrid);
 
+		// Fix for Bug 2623616: Grid column headers not displaying on initial tab load
+		// Recalculate grid dimensions and repaint to ensure columnAutoWidth works correctly
+		setTimeout(() => {
+			try {
+				if (dataGrid && dataGrid.updateDimensions && typeof dataGrid.updateDimensions === 'function') {
+					dataGrid.updateDimensions();
+				}
+				if (dataGrid && dataGrid.repaint && typeof dataGrid.repaint === 'function') {
+					dataGrid.repaint();
+				}
+			} catch (error) {
+				// Safety catch - log error but don't break grid functionality
+				$log.error('Grid updateDimensions/repaint error:', error);
+			}
+		}, 0);
+
 		if (this.currentGridState.isGridRowDeletionPerformed) {
 			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex
 				&& this.currentGridState.pageData.get(this.currentGridState.selectedHeaderRow.pageIndex)?.length) {

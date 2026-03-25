@@ -46,6 +46,7 @@ export class GtProcessCommonController extends BaseComponentController {
     procedureCodeGridContainer: string;
     calibrationTypeList = signal<{ id: string; name: string; }[]>([]);
     defaultPmType: PmType;
+    defaultPmSn: number;
     temperature = signal<number>(null);
     humidity = signal<number>(null);
     allPreventMaintenanceData: GtPreventMaintenance[];
@@ -233,6 +234,7 @@ export class GtProcessCommonController extends BaseComponentController {
             }
         } else { //PM
             this.defaultPmType = this.pmTypeList().find(x => x.name === this.domain.gtSelectRow().pmType);
+            this.defaultPmSn = this.domain.gtSelectRow().gtPmSn;
             this.procedureListGridConfig.set(this.getProcedureListGridConfigs());
             this.getMasterPreventiveMaintenance().then(data => {
                 //Prepare the procedure code list
@@ -416,13 +418,15 @@ export class GtProcessCommonController extends BaseComponentController {
                 }
             }
         }
-        for (let i = 0; i < pmList.length; i++) {
-            if (pmList[i].name == this.defaultPmType.name) {
-                pmList[i].selected = true;
-            }
-        }
         this.pmTypeList.set(pmList);
-        this.changeSelectionForInitGird();
+        // Select only the specific PM record the user chose from the list, identified by gtPmSn.
+        // Previously this selected ALL PMs sharing the same pmType, making it impossible to
+        // initiate individual PMs when two same-type PMs (e.g. two Annual PMs) exist on one asset.
+        const initialPm = this.allPreventMaintenanceData.find(item => item.gtPmSn === this.defaultPmSn);
+        const dataGrid: dxDataGrid = this.procedureListGridComponent().getGridInstance();
+        if (dataGrid) {
+            dataGrid.selectRows(initialPm ? [initialPm] : [], false);
+        }
     }
 
     performAllPmDue() : void {
@@ -466,7 +470,11 @@ export class GtProcessCommonController extends BaseComponentController {
             pmType.selected = found ? true : false;
         });
         this.pmTypeList.set(pmList);
-        this.changeSelectionForInitGird();
+        // Do NOT call changeSelectionForInitGird here. This method is called when the user
+        // changes grid row selection directly; the grid already reflects what the user wants.
+        // Calling changeSelectionForInitGird would re-expand the selection to all rows of the
+        // checked PM type, making it impossible to deselect individual same-type PM records.
+        this.enableInitOk.set(pmTypesToBeChecked.length > 0);
     }
 
     getMasterPreventiveMaintenance() : Promise<void> {

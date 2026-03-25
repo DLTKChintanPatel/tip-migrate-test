@@ -121,6 +121,9 @@ public class NotificationService {
 
     @Autowired
     EmailMsgWebDAO emailMsgWebDAO;
+
+    @Autowired
+    OAuthTokenService oAuthTokenService;
     
     public final long RETRY_LIMIT = 3;
     
@@ -220,7 +223,11 @@ public class NotificationService {
             }
             SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailOptions, toEmail, emailOptions.smtpUserName, emailOptions.smtpUserName, emailSubject,
                     emailBody, "", dateUtils.getCurrentUTCDate(), true, false, true);
-            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
+            // Pass oAuthTokenService so EmailSendingService can acquire OAuth tokens.
+            // NotificationService is Spring-managed so @Autowired oAuthTokenService
+            // is available here — we hand it down to EmailSendingService which is
+            // created via `new` and cannot use @Autowired itself.
+            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO, oAuthTokenService);
             ExecutorService executor = executorService.getInstance();
             executor.submit(emailSendingService);
         } catch (Exception e) {
@@ -398,7 +405,130 @@ public class NotificationService {
         return statusMessage;
     }
     
-    /** 
+    /**
+     * Creates a Jakarta Mail Session configured for OAuth XOAUTH2 SASL authentication.
+     *
+     * Spring Framework lesson — why this is static:
+     *   The existing createEmailSession() is static so it can be called from
+     *   EmailSendingService constructors where no Spring-managed instance is available
+     *   (EmailSendingService is created via `new`, not by Spring).
+     *   We follow the same pattern here for consistency.
+     *
+     * Key SMTP properties for OAuth/XOAUTH2:
+     *   mail.smtp.sasl.enable=true       — enables SASL authentication mechanism
+     *   mail.smtp.sasl.mechanisms=XOAUTH2 — tells Jakarta Mail to use XOAUTH2
+     *   auth.login.disable / auth.plain.disable — prevents fallback to weaker auth
+     *
+     * @param smtpHost    e.g. "smtp.office365.com"
+     * @param smtpPort    e.g. "587"
+     * @param smtpUserName the mailbox email address (also the SMTP username)
+     * @param accessToken  raw Bearer token from Azure AD
+     * @return configured Jakarta Mail Session
+     */
+    public static Session createOAuthEmailSession(String smtpHost, String smtpPort,
+                                                   String smtpUserName, String accessToken) {
+        Properties props = new Properties();
+        props.put("mail.smtp.host", smtpHost);
+        props.put("mail.smtp.port", smtpPort);
+        props.put("mail.smtp.auth", "true");
+        props.put("mail.smtp.starttls.enable", "true");
+        props.put("mail.smtp.sasl.enable", "true");
+        props.put("mail.smtp.sasl.mechanisms", "XOAUTH2");
+        props.put("mail.smtp.auth.login.disable", "true");
+        props.put("mail.smtp.auth.plain.disable", "true");
+
+        /*
+         * The Authenticator provides credentials when Jakarta Mail connects.
+         * For XOAUTH2, the "password" it provides is the raw Bearer access token.
+         * Jakarta Mail's XOAUTH2 SASL provider internally builds the
+         * base64("user=<email>\001auth=Bearer <token>\001\001") string.
+         */
+        Authenticator auth = new Authenticator() {
+            protected PasswordAuthentication getPasswordAuthentication() {
+                return new PasswordAuthentication(smtpUserName, accessToken);
+            }
+        };
+
+        LogOutputStream logOutputStream = new LogOutputStream() {
+            @Override
+            protected void processLine(String line, int level) {
+                logger.debug(line);
+            }
+        };
+
+        Session session = Session.getInstance(props, auth);
+        session.setDebug(true);
+        session.setDebugOut(new PrintStream(logOutputStream));
+        return session;
+    }
+
+    /**
+     * Tests an OAuth SMTP connection end-to-end:
+     *   1. Acquires a token from Azure AD using the credentials in the request
+     *   2. Opens a real SMTP Transport connection to verify the token works
+     *
+     * Spring Framework lesson — why this is an INSTANCE method (not static):
+     *   It needs oAuthTokenService which is an @Autowired Spring bean.
+     *   Static methods cannot access instance fields, so static methods cannot
+     *   use @Autowired dependencies. This is a fundamental Spring rule:
+     *   Spring injects into instances, not into static contexts.
+     *
+     * @param request contains oauthClientId, oauthClientSecret (plain text),
+     *                oauthTenantId, oauthProvider, smtpServer, smtpPort, smtpUsername
+     * @return "CONNECTION_SUCCESS" or a descriptive error string
+     */
+    public String testOAuthSmtpConnection(com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO request) {
+        try {
+            // Build a TEmailOptions from the request so OAuthTokenService can use it
+            com.tiptech.tipqadatamodel.domain.TEmailOptions emailOptions =
+                    new com.tiptech.tipqadatamodel.domain.TEmailOptions();
+            emailOptions.smtpServer       = request.getSmtpServer();
+            emailOptions.smtpPort         = request.getSmtpPort();
+            emailOptions.smtpUserName     = request.getSmtpUsername();
+            emailOptions.oauthProvider    = request.getOauthProvider();
+            emailOptions.oauthClientId    = request.getOauthClientId();
+            emailOptions.oauthTenantId    = request.getOauthTenantId();
+            // Encrypt the secret here — oAuthTokenService.getMicrosoft365Token()
+            // will call decryptPassword() on it, matching how it is stored in DB
+            emailOptions.oauthClientSecret =
+                    emailOptions.encryptPassword(request.getOauthClientSecret());
+
+            // Step 1: acquire token — throws IOException with clear message if it fails
+            String accessToken = oAuthTokenService.getMicrosoft365Token(emailOptions);
+
+            // Step 2: open a real SMTP Transport connection with the token
+            Session session = createOAuthEmailSession(
+                    request.getSmtpServer(),
+                    Long.toString(request.getSmtpPort()),
+                    request.getSmtpUsername(),
+                    accessToken
+            );
+            Transport transport = session.getTransport("smtp");
+            transport.connect(
+                    request.getSmtpServer(),
+                    request.getSmtpPort().intValue(),
+                    request.getSmtpUsername(),
+                    accessToken
+            );
+            transport.close();
+            return "CONNECTION_SUCCESS";
+
+        } catch (AuthenticationFailedException e) {
+            logger.error("OAuth SMTP authentication failed: {}", e.getMessage());
+            return "OAUTH_AUTHENTICATION_FAILED";
+        } catch (java.io.IOException e) {
+            logger.error("OAuth token acquisition failed: {}", e.getMessage());
+            return e.getMessage();
+        } catch (MessagingException e) {
+            logger.error("OAuth SMTP connection error: {}", e.getMessage());
+            return e.getMessage();
+        } catch (Exception e) {
+            logger.error("OAuth test connection unexpected error: {}", e.getMessage());
+            return e.getMessage();
+        }
+    }
+
+    /**
      * @param session jakarta.mail.Session, if null will load the default configuration
      * @param fromEmail alias for from email
      * @param userName SMTP user name

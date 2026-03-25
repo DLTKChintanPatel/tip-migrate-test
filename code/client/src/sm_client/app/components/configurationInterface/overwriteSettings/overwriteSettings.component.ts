@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import * as lodash from 'lodash';
+import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { GAgentOverwriteSettings } from "src/sm_client/app/common/dataservice/domain/gAgentOverwriteSettings.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { GetAgentOverwriteSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentOverwriteSettingsRequestDTO.model";
@@ -59,7 +60,10 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
         let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (stateParams.agentData) {
             this.queryData = stateParams.agentData;
-        } 
+        } else if (!objectIsEmpty(this.domain.currentSelectedAgent)) {
+            // Bug 2446457: tab [routerLink] navigations don't pass state — fall back to domain
+            this.queryData = lodash.cloneDeep(this.domain.currentSelectedAgent);
+        }
       
         this.overwriteSettings = [];
         this.clonedOverwriteSettings = [];

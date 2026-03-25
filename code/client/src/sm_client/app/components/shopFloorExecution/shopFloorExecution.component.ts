@@ -281,6 +281,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     showDetailsForQty = signal<boolean>(false);
     suppressingMatAllocForInventory = signal<boolean>(false);
     tempInventoryItemData: TcmInventoryDTO = {};
+    transactModalHandlingLifeWarning: string = null;
+    transactModalMechanicalLifeWarning: string = null;
+    transactModalShelfLifeWarning: string = null;
+    transactModalHandlingLifeIsExpired: boolean = false;
+    transactModalMechanicalLifeIsExpired: boolean = false;
+    transactModalShelfLifeIsExpired: boolean = false;
     selectedLotCode = signal<string>(null);
     selectedLotCodeDisabled = signal<boolean>(true);
     productIdentReport: ProductIdentReportType = {};
@@ -3026,9 +3032,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (!this.domain.customElementsUpdated()) {
                 this.createDefferForSingleQuantity().then((customDataCaptureInstView) =>  {
                     this.triggerAutomaticBatchCreationForSingleQtyWO(customDataCaptureInstView, true);
-                }).then(() => {this.focusElementById("barCodeInput");});
+                });
             }
-            this.focusElementById("barCodeInput");
         };
 
         gridConfig.onRowClick = (e) => {
@@ -6493,13 +6498,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.domain.submitData.invItemNumber = data[0].inventoryItemNumber;
         }
         setTimeout(() => {
-            $('#' + this.selectedTab).trigger('click');
+            $('#' + this.selectedTab()).trigger('click');
         }, 0);
     }
 
     inventoryItemNumberFindFormClickCancel(): void {
         setTimeout(() => {
-            $('#' + this.selectedTab).trigger('click');
+            $('#' + this.selectedTab()).trigger('click');
         }, 0);
     }
 
@@ -7084,7 +7089,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         this.messageDialogBoxService.show(this.getVariMessage("QTY_TO_ALLOCATE_IS_GREATER_THAN_REMAINING_QTY_CONTINUE"),
                             MESSAGE_DIALOG_BOX.YESNO).then((response) => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
-                                this.continueTransactMaterialModalClickTransact();
+                                this.checkLifeWarningsBeforeTransact();
                             } else {
                                 this.focusId = "transactMaterialModalTransactionQuantity";
                                 setTimeout(() => {
@@ -7094,7 +7099,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         });
 
                 } else {
-                    this.continueTransactMaterialModalClickTransact();
+                    this.checkLifeWarningsBeforeTransact();
                 }
             }
         }
@@ -7103,6 +7108,81 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     continueTransactMaterialModalClickTransact(): void {
         this.applyTraceability(this.currentSelectedTransactionModalRecord);
         this.transactMaterialModalClickTransactMain();
+    }
+
+    checkLifeWarningsBeforeTransact(): void {
+        const isPositiveTransaction = this.currentLowerLevelTransactionType?.transactionType !== 'N';
+
+        // REQ-2.4: Hard block — Positive transaction with expired Mechanical Life
+        if (isPositiveTransaction && this.transactModalMechanicalLifeIsExpired) {
+            this.messageDialogBoxService.show(this.transactModalMechanicalLifeWarning, MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
+        // REQ-3.4: Hard block — Positive transaction with expired Shelf Life
+        if (isPositiveTransaction && this.transactModalShelfLifeIsExpired) {
+            this.messageDialogBoxService.show(this.transactModalShelfLifeWarning, MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
+        // REQ-1.2 / REQ-1.4: Handling Life soft confirmation (warning and expired both require Yes/No)
+        this.checkHandlingLifeWarningConfirmation(() => {
+            // REQ-2.2: Mechanical Life soft confirmation (only for warning, not expired)
+            this.checkMechanicalLifeWarningConfirmation(() => {
+                // REQ-3.2: Shelf Life soft confirmation (only for near-expiration, not expired)
+                this.checkShelfLifeWarningConfirmation(() => {
+                    this.continueTransactMaterialModalClickTransact();
+                });
+            });
+        });
+    }
+
+    checkHandlingLifeWarningConfirmation(onContinue: () => void): void {
+        if (this.transactModalHandlingLifeWarning) {
+            const confirmMsg = this.transactModalHandlingLifeWarning + ' ' + this.getVariMessage('DO_YOU_WISH_TO_CONTINUE');
+            this.messageDialogBoxService.show(confirmMsg, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response === MESSAGE_DIALOG_BOX.YES) {
+                    onContinue();
+                }
+            });
+        } else {
+            onContinue();
+        }
+    }
+
+    checkMechanicalLifeWarningConfirmation(onContinue: () => void): void {
+        // Expired + Positive is already hard-blocked above; Expired + Negative proceeds without confirmation
+        if (this.transactModalMechanicalLifeWarning && !this.transactModalMechanicalLifeIsExpired) {
+            const confirmMsg = this.transactModalMechanicalLifeWarning + ' ' + this.getVariMessage('DO_YOU_WISH_TO_CONTINUE');
+            this.messageDialogBoxService.show(confirmMsg, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response === MESSAGE_DIALOG_BOX.YES) {
+                    onContinue();
+                }
+            });
+        } else {
+            onContinue();
+        }
+    }
+
+    checkShelfLifeWarningConfirmation(onContinue: () => void): void {
+        // Expired + Positive is already hard-blocked above; Expired + Negative proceeds without confirmation
+        if (this.transactModalShelfLifeWarning && !this.transactModalShelfLifeIsExpired) {
+            const confirmMsg = this.transactModalShelfLifeWarning + ' ' + this.getVariMessage('DO_YOU_WISH_TO_CONTINUE');
+            this.messageDialogBoxService.show(confirmMsg, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response === MESSAGE_DIALOG_BOX.YES) {
+                    onContinue();
+                }
+            });
+        } else {
+            onContinue();
+        }
+    }
+
+    formatTransactWarningDate(date: Date): string {
+        return date.toLocaleString('en-US', {
+            month: '2-digit', day: '2-digit', year: 'numeric',
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+        });
     }
 
     checkAllocationPrompt() {
@@ -7153,6 +7233,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.isDateContainerOpenedEdit.set(false);
         $("#shelfLifeExpiration").css("color", "black");
         $("#shelfLifeWIPExpiration").css("color", "black");
+        this.transactModalHandlingLifeWarning = null;
+        this.transactModalMechanicalLifeWarning = null;
+        this.transactModalShelfLifeWarning = null;
+        this.transactModalHandlingLifeIsExpired = false;
+        this.transactModalMechanicalLifeIsExpired = false;
+        this.transactModalShelfLifeIsExpired = false;
     }
 
     openTransactMaterialLotCodePrompt(): void {
@@ -7191,16 +7277,84 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.shopFloorExecutionService.getItemMaster(params).subscribe(result =>{
             this.tempInventoryGridData = inventoryItem;
             let itemMaster = result.itemMaster;
-            if (!this.isNull(itemMaster.roomLifeWarningMinutes) && !this.isNull(inventoryItem.remainingRoomMinutes) && itemMaster.roomLifeWarningMinutes  > (+inventoryItem.remainingRoomMinutes)) {
-                let warningMessage = this.getVariMessage("THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES");
-                warningMessage = warningMessage.replace("%1%", inventoryItem.remainingRoomMinutes);
-                warningMessage = warningMessage.replace("%2%", itemMaster.roomLifeWarningMinutes?.toString());
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.continueTransaction();
-                });
-            } else {
-                this.continueTransaction();
+            const now = new Date();
+            this.transactModalHandlingLifeWarning = null;
+            this.transactModalMechanicalLifeWarning = null;
+            this.transactModalShelfLifeWarning = null;
+            this.transactModalHandlingLifeIsExpired = false;
+            this.transactModalMechanicalLifeIsExpired = false;
+            this.transactModalShelfLifeIsExpired = false;
+
+            // REQ-1.3 / REQ-1.1: Handling Life — expired takes precedence over warning (REQ-1.3.1)
+            // remainingHandlingLifeMinutes <= 0 is the definitive "expired" signal (avoids timezone-mismatch on handlingLifeExpirationDate)
+            const remainingHandlingMins = this.tempInventoryItemData?.remainingHandlingLifeMinutes != null
+                ? +(this.tempInventoryItemData.remainingHandlingLifeMinutes)
+                : null;
+            // Determine expiration date for display — prefer stored date, fall back to computing from minutes
+            const hlExpDate: Date = this.tempInventoryItemData?.handlingLifeExpirationDate
+                ? new Date(this.tempInventoryItemData.handlingLifeExpirationDate as string)
+                : (remainingHandlingMins != null
+                    ? new Date(now.getTime() + remainingHandlingMins * 60 * 1000)
+                    : null);
+            if (remainingHandlingMins != null && remainingHandlingMins <= 0) {
+                // Explicitly expired based on remaining minutes — use for decision; use hlExpDate for display
+                this.transactModalHandlingLifeIsExpired = true;
+                this.transactModalHandlingLifeWarning = this.getVariMessage('HANDLING_LIFE_EXPIRATION_DATE_HAS_EXPIRED')
+                    .replace('%1%', hlExpDate ? this.formatTransactWarningDate(hlExpDate) : '');
+            } else if (hlExpDate) {
+                if (hlExpDate <= now) {
+                    this.transactModalHandlingLifeIsExpired = true;
+                    this.transactModalHandlingLifeWarning = this.getVariMessage('HANDLING_LIFE_EXPIRATION_DATE_HAS_EXPIRED')
+                        .replace('%1%', this.formatTransactWarningDate(hlExpDate));
+                } else if (!this.isNull(itemMaster.handlingLifeWarningMinutes)) {
+                    const hlWarningThreshold = new Date(now.getTime() + itemMaster.handlingLifeWarningMinutes * 60 * 1000);
+                    if (hlExpDate < hlWarningThreshold) {
+                        this.transactModalHandlingLifeWarning = this.getVariMessage('HANDLING_LIFE_EXPIRATION_DATE_LESS_THAN_WARNING_MINUTES')
+                            .replace('%1%', this.formatTransactWarningDate(hlExpDate))
+                            .replace('%2%', itemMaster.handlingLifeWarningMinutes.toString());
+                    }
+                }
             }
+
+            // REQ-2.3 / REQ-2.1: Mechanical Life — expired takes precedence over warning (REQ-2.3.1)
+            const remainingRoomMins = inventoryItem.remainingRoomMinutes != null
+                ? +(inventoryItem.remainingRoomMinutes)
+                : (this.tempInventoryItemData?.remainingRoomMinutes != null
+                    ? +(this.tempInventoryItemData.remainingRoomMinutes)
+                    : null);
+            if (remainingRoomMins !== null) {
+                const remainingMs = remainingRoomMins * 60 * 1000;
+                const mlExpDate = new Date(now.getTime() + remainingMs);
+                if (remainingRoomMins <= 0) {
+                    this.transactModalMechanicalLifeIsExpired = true;
+                    this.transactModalMechanicalLifeWarning = this.getVariMessage('MECHANICAL_LIFE_EXPIRATION_DATE_HAS_EXPIRED')
+                        .replace('%1%', this.formatTransactWarningDate(mlExpDate));
+                } else if (!this.isNull(itemMaster.roomLifeWarningMinutes) && itemMaster.roomLifeWarningMinutes > remainingRoomMins) {
+                    this.transactModalMechanicalLifeWarning = this.getVariMessage('MECHANICAL_LIFE_EXPIRATION_DATE_IS_LESS_THAN_MECHANICAL_LIFE_WARNING_MINUTES')
+                        .replace('%1%', this.formatTransactWarningDate(mlExpDate))
+                        .replace('%2%', itemMaster.roomLifeWarningMinutes.toString());
+                }
+            }
+
+            // REQ-3.3 / REQ-3.1: Shelf Life — expired takes precedence over near-expiration (REQ-3.3.1)
+            if (!this.isNull(inventoryItem.shelfLifeExpirationDate)) {
+                const slExpDate = new Date(inventoryItem.shelfLifeExpirationDate);
+                const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                if (slExpDate < todayMidnight) {
+                    this.transactModalShelfLifeIsExpired = true;
+                    this.transactModalShelfLifeWarning = this.getVariMessage('SHELF_LIFE_EXPIRATION_DATE_IS_LESS_THAN_CURRENT_DATE')
+                        .replace('%1%', this.formatTransactWarningDate(slExpDate));
+                } else if (!this.isNull(itemMaster.shelfLifeWarningDays)) {
+                    const slWarningDate = new Date(todayMidnight.getTime());
+                    slWarningDate.setDate(slWarningDate.getDate() + itemMaster.shelfLifeWarningDays);
+                    if (slExpDate < slWarningDate) {
+                        this.transactModalShelfLifeWarning = this.getVariMessage('SHELF_LIFE_EXPIRED_OR_NEAR_EXPIRATION')
+                            .replace('%1%', this.formatTransactWarningDate(slExpDate));
+                    }
+                }
+            }
+
+            this.continueTransaction();
         });
     }
 
@@ -7315,8 +7469,21 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.shopFloorExecutionService.getItemMaster(params)
             .subscribe(result => {
                 this.lowerItemMaster = result.itemMaster;
-                this.suppressingMatAllocForInventory.set((result.itemMaster && result.itemMaster.suppressMatAllocToHost == 'T') ? true : false );
-                this.processInventoryItem(inventoryList[0]);
+                this.suppressingMatAllocForInventory.set((result.itemMaster && result.itemMaster.suppressMatAllocToHost == 'T') ? true : false);
+                // Populate tempInventoryItemData to get handlingLifeExpirationDate (not in find form DTO)
+                let invParams: TCMInventoryFindFormQueryRequestDTO = {
+                    "inventoryItemNumber": inventoryList[0].inventoryItemNumber,
+                    "partNumber":          this.currentLowerRecord().llPartNumber
+                };
+                this.shopFloorExecutionService.getInventoryList(invParams).subscribe(invData => {
+                    if (invData.inventoryList && invData.inventoryList.length > 0) {
+                        this.tempInventoryItemData = invData.inventoryList[0];
+                        if (invData.handlingLifeExpirationDate) {
+                            this.tempInventoryItemData.handlingLifeExpirationDate = invData.handlingLifeExpirationDate;
+                        }
+                    }
+                    this.processInventoryItem(inventoryList[0]);
+                });
             });
     }
 
@@ -7999,7 +8166,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     disableSaveDataCollection(groupManagementInfo?: OperationStepBatchDTO): boolean {
         let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo);
-        return sfeViewOnly || objectIsEmpty(this.domain.currentSelectedBatch()) || (!this.isCustomElementEdited
+        return sfeViewOnly || objectIsEmpty(this.domain.currentSelectedBatch()) || (!this.isCustomElementEdited()
                 && !this.domain.isBatchRecordEdited()) || this.domain.currentSelectedBatch().status == 'C' || this.domain.batchLockedByOther()
             || this.priorStepIncomplete() || !this.doesUserHaveSkill();
     }
@@ -11659,7 +11826,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             "dataType":           'boolean',
                             "dataField":          this.lowerLevelIdToElementMap.get(key).elementId.toString(),
                             "caption":            this.lowerLevelIdToElementMap.get(key).label,
-                            "allowEditing":       !this.recordIsViewOnly,
+                            "allowEditing":       !this.recordIsViewOnly(),
                             "visible":            true,
                             "calculateCellValue": (data) => {
                                 let cellvalue = (data[key] == 'T' || data[key] == true) ? true : false;

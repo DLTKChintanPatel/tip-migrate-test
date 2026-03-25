@@ -835,6 +835,8 @@ public class InterfaceToTipQaDataService {
         if(ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE )) {
             poolSize = Integer.min(5, poolSize);
         }
+        int awaitTerminationSeconds = Integer.parseInt(isNullorEmpty(PropertyUtil.getSystemPropertiesValue("BOM_AWAIT_TERMINATION_SECONDS")) ?
+                        "1800" : PropertyUtil.getSystemPropertiesValue("BOM_AWAIT_TERMINATION_SECONDS"));
         ExecutorService executorService = Executors.newFixedThreadPool(poolSize);
 
         // List to hold the tasks
@@ -885,7 +887,7 @@ public class InterfaceToTipQaDataService {
         } finally {
             executorService.shutdown();
             try {
-                executorService.awaitTermination(60, TimeUnit.SECONDS);
+                executorService.awaitTermination(awaitTerminationSeconds, TimeUnit.SECONDS);
             } catch (InterruptedException ie) {
                 Thread.currentThread().interrupt();
             }
@@ -1139,17 +1141,19 @@ public class InterfaceToTipQaDataService {
         if(isWOSubAgent) {
             woBomRecordCount.getAndAdd(stgBomLowers.size());
         }
+        Map<String, GItemMaster> itemMasterCache = new HashMap<>();
         for (StgBomLower stgBomlower : stgBomLowers) {
             uniqueIdentifier = "BOM Lower record - Lower Id: " + stgBomlower.getBomLowerId();
-    
+
             Long hostItemId = null;
             errorMessage = null;
             if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agentInfo.getMrpType()) ||
                         EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())) {
                 hostItemId = 0L;
             }
-            
-            GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), businessUnitList);
+
+            GItemMaster itemMasterForBom = itemMasterCache.computeIfAbsent(
+                    stgBomlower.getLlPartNumber(), partNum -> itemDAO.getItemMaster(partNum, businessUnitList));
     
             if (itemMasterForBom == null) {
                 String missingPartNumber = "Part Number " + stgBomlower.getLlPartNumber() + " is missing";
@@ -9075,6 +9079,11 @@ public class InterfaceToTipQaDataService {
             return;
         }
 
+        List<SnBomLower> availableNonRefDegLowers = itemDAO.getBomLower(snBomUpper.getUlsn(),
+                snBomUpper.getUlRev(), snBomUpper.getBusinessUnit()).stream()
+                .filter(data -> "N/A".equals(data.getLlRefDesignator()))
+                .collect(Collectors.toList());
+
         for (SnBomLower snBomLower : snBomLowers) {
             String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, snBomLower.getHostItemid(),
                     null, snBomLower);
@@ -9084,7 +9093,7 @@ public class InterfaceToTipQaDataService {
                         snBomLower.getHostItemid());
                 snBomLower.setUlRev(snBomUpper.getUlRev());
                 if (countMap.containsKey(countingKey) && countMap.get(countingKey) <= 0) {
-                    swapWithNonRefDegLLRecord(snBomUpper, previousUlRev, snBomLower);
+                    swapWithNonRefDegLLRecord(snBomUpper, previousUlRev, snBomLower, availableNonRefDegLowers);
                     continue;
                 }
                 stgBomDAO.saveOrUpdate(snBomLower);
@@ -9095,15 +9104,13 @@ public class InterfaceToTipQaDataService {
         }
     }
 
-    private void swapWithNonRefDegLLRecord(SnBomUpper snBomUpper, BigDecimal previousUlRev, SnBomLower snBomLower) {
+    private void swapWithNonRefDegLLRecord(SnBomUpper snBomUpper, BigDecimal previousUlRev, SnBomLower snBomLower,
+                                           List<SnBomLower> availableNonRefDegLowers) {
         if (snBomLower.getLlRefDesignator() != null && !"N/A".equals(snBomLower.getLlRefDesignator())) {
-            List<SnBomLower> updatedNonRefDegSnBomLowerList = itemDAO.getBomLower(snBomUpper.getUlsn(),
-                    snBomUpper.getUlRev(), snBomUpper.getBusinessUnit()).stream().filter(
-                    data -> data.getLlRefDesignator().equals("N/A")).collect(Collectors.toList());
-            if (updatedNonRefDegSnBomLowerList.size() <= 0) {
+            if (availableNonRefDegLowers.isEmpty()) {
                 return;
             }
-            SnBomLower updatedNonRefDegSnBomLower = updatedNonRefDegSnBomLowerList.get(0);
+            SnBomLower updatedNonRefDegSnBomLower = availableNonRefDegLowers.remove(0);
             updatedNonRefDegSnBomLower.setUlRev(previousUlRev);
             stgBomDAO.saveOrUpdate(updatedNonRefDegSnBomLower);
             stgBomDAO.saveOrUpdate(snBomLower);

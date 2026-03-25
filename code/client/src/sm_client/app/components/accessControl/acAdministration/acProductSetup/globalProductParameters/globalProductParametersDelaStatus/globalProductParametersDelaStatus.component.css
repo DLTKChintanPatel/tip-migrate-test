@@ -78,6 +78,10 @@
     color: #5cb85c; /* Green */
 }
 
+.status-stopped {
+    color: #d9534f; /* Red */
+}
+
 .status-error {
     color: #d9534f; /* Red */
 }

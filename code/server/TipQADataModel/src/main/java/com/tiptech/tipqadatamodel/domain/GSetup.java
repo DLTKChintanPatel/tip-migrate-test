@@ -91,8 +91,8 @@ public class GSetup extends DomainBase {
      private String completionApiUrl;
      private String completionApiKey;
      private Double aiAgentTemperature;
-     private Integer aiAgentMaxTokens;
-     private Integer aiAgentEmbeddingRateLimit;
+     private Long aiAgentMaxTokens;
+     private Long aiAgentEmbeddingRateLimit;
      private String indexingOption;
      private String indexStartDate;
      private String documentTypes;
@@ -611,19 +611,19 @@ public class GSetup extends DomainBase {
         this.aiAgentTemperature = aiAgentTemperature;
     }
 
-    public Integer getAiAgentMaxTokens() {
+    public Long getAiAgentMaxTokens() {
         return aiAgentMaxTokens;
     }
 
-    public void setAiAgentMaxTokens(Integer aiAgentMaxTokens) {
+    public void setAiAgentMaxTokens(Long aiAgentMaxTokens) {
         this.aiAgentMaxTokens = aiAgentMaxTokens;
     }
 
-    public Integer getAiAgentEmbeddingRateLimit() {
+    public Long getAiAgentEmbeddingRateLimit() {
         return aiAgentEmbeddingRateLimit;
     }
 
-    public void setAiAgentEmbeddingRateLimit(Integer aiAgentEmbeddingRateLimit) {
+    public void setAiAgentEmbeddingRateLimit(Long aiAgentEmbeddingRateLimit) {
         this.aiAgentEmbeddingRateLimit = aiAgentEmbeddingRateLimit;
     }
 

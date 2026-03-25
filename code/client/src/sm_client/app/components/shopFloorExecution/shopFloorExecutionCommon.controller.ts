@@ -2120,9 +2120,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.customDataCaptureView()[i].dataSource = this.customElementData();
                     this.customDataCaptureView()[i].dataSourceName = "customElementData";
                     if (this.customDataCaptureView()[i].elementType === 'timeControlled') {
-                        this.customDataCaptureView()[i].width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
-                        this.customDataCaptureView()[i].startDateFieldChangeEvent = this.startStampClickEvent.bind(this);
-                        this.customDataCaptureView()[i].stopDateFieldChangeEvent = this.stopStampClickEvent.bind(this);
+                        this.customDataCaptureView()[i].width = "col-xs-12 col-sm-8 col-md-8";
+                        this.customDataCaptureView()[i].startDateFieldChangeEvent = (e: Event, el: SfeTipQaUiElement) => this.startStampClickEvent(e, el, undefined, true);
+                        this.customDataCaptureView()[i].stopDateFieldChangeEvent = (e: Event, el: SfeTipQaUiElement) => this.stopStampClickEvent(e, el, true);
                     }
                     if (this.customDataCaptureView()[i].elementType === 'timeLapseEvent') {
                         this.customDataCaptureView()[i].width = "col-xs-12 col-sm-12 col-md-12";
@@ -2203,9 +2203,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     if (this.customDataCaptureView()[i].elementType === 'recordAsset' && this.customDataCaptureView()[i].assetInputType === "undefined") {
                         this.buildRecordAssetElementForUndefinedInputType(this.customDataCaptureView()[i]);
                     } else if (this.customDataCaptureView()[i].elementType === 'recordAsset') {
+                        // TFS 2618823: Capture element reference before async call to avoid closure issues
+                        const currentElement = this.customDataCaptureView()[i];
+                        const currentIndex = i;
+
                         let getAssetSpecParam = {
                             "GUiCustomRecordsPk": data.customRecordDetail.guiCustomRecordsPk,
-                            "GUiElementsId":      this.customDataCaptureView()[i].elementId,
+                            "GUiElementsId":      currentElement.elementId,
                             "screenName":         "shopData",
                             "businessUnit":       this.userData.businessUnit
                         };
@@ -2218,8 +2222,11 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 if (data.assetSpecData && data.assetSpecData.length > 0) {
                                     this.domain.recordAssetGroupsGridData = data.assetSpecData;
                                 } else {
-                                    this.domain.recordAssetGroupsGridData = this.customDataCaptureView()[i].recordAssetGroupsGrid ? this.customDataCaptureView()[i].recordAssetGroupsGrid : [];
+                                    
+                                    this.domain.recordAssetGroupsGridData = currentElement.recordAssetGroupsGrid ? currentElement.recordAssetGroupsGrid : [];
                                 }
+                                // TFS 2618823: Calculate isRequired but don't set on parent until after subElements
+                                let calculatedIsRequired = false;
                                 let subElements = [];
                                 if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
                                     let groupNames = [];
@@ -2238,37 +2245,65 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                     });
                                     //TWJ-3721: For record asset segment, only group level required checkbox will be applicable
                                     //therefore element isRequired needs to be derived from group level checkboxes
-                                    this.customDataCaptureView()[i].isRequired = false;
+                                    
+                                    
                                     for (let j = 0; j < groupsToShow.length; j++) {
-                                        let elem = lodash.clone(this.customDataCaptureView()[i]);
+                                        
+                                        let elem = lodash.clone(currentElement);
                                         elem.isRequired = groupsToShow[j].isRequired == 'T' ? true : false;
-                                        this.customDataCaptureView()[i].isRequired = this.customDataCaptureView()[i].isRequired || elem.isRequired;
+                                       
+                                        calculatedIsRequired = calculatedIsRequired || elem.isRequired;
                                         elem.drawRedBorder = elem.isRequired;
+                                        // TFS 2618823: tip-qa-ui template checks 'required' property, not 'isRequired'
+                                        elem.required = elem.isRequired;
                                         let label;
-                                        if (this.customDataCaptureView()[i].assetInputType == 'assetNumber') {
+                                        
+                                        if (currentElement.assetInputType == 'assetNumber') {
                                             label = this.lang().RECORD_ASSET_NUMBER_WHEN_USED;
-                                        } else if (this.customDataCaptureView()[i].assetInputType == 'assetFamily') {
+                                            elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
+                                        } else if (currentElement.assetInputType == 'assetFamily') {
                                             label = this.lang().RECORD_ASSET_FAMILY_WHEN_USED;
+                                            elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
+                                        } else {
+                                            // TFS 2618823: When assetInputType is undefined, use existing label
                                         }
-                                        elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
-                                        elem.id = this.customDataCaptureView()[i].id + "-" + j;
+                                        
+                                        elem.id = currentElement.id + "-" + j;
                                         elem.ngBlurEvent = this.assetNumberLostFocus.bind(this);
                                         elem.ngFocusEvent = this.assetNumberGotFocus.bind(this);
                                         elem.maxlength = 32;
                                         elem.hasValidInput = true;
                                         elem.labelOrig = elem.label;
                                         elem.groupNo = groupsToShow[j].groupNo;
-                                        elem.bindValue = this.formKeyForRecordAssetDataSegment(this.customDataCaptureView()[i].elementId, groupsToShow[j].groupNo);
+                                        elem.bindValue = this.formKeyForRecordAssetDataSegment(currentElement.elementId, groupsToShow[j].groupNo);
                                         subElements.push(elem);
                                     }
                                 } else {
-                                    let elem = lodash.cloneDeep(this.customDataCaptureView()[i]);
-                                    elem.isRequired = this.customDataCaptureView()[i].isRequired == 'T';
+                                    let elem = lodash.cloneDeep(currentElement);
+                                    elem.isRequired = currentElement.isRequired == 'T';
+                                    calculatedIsRequired = elem.isRequired;
+                                    elem.drawRedBorder = elem.isRequired;
+                                    // TFS 2618823: tip-qa-ui template checks 'required' property, not 'isRequired'
+                                    elem.required = elem.isRequired;
                                     elem.label = '""';
-                                    subElements.push(this.customDataCaptureView()[i]);
+                                    subElements.push(elem); // TFS 2618823: Push elem, not currentElement
                                 }
                                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(subElements);
-                                this.customDataCaptureView()[i].subElements = subElements;
+
+                                currentElement.subElements = subElements;
+
+                                // TFS 2618823: Force change detection by temporarily changing isRequired if it's already the target value
+                                // This ensures ngDoCheck() detects a change and triggers markForCheck()
+                                const originalIsRequired = currentElement.isRequired;
+
+                                if (originalIsRequired === calculatedIsRequired) {
+                                    currentElement.isRequired = !calculatedIsRequired; // Toggle to opposite
+                                    setTimeout(() => {
+                                        currentElement.isRequired = calculatedIsRequired; // Set to correct value after a tick
+                                    }, 0);
+                                } else {
+                                    currentElement.isRequired = calculatedIsRequired;
+                                }
                             }
                         });
                         asyncPromises.push(assetSpecPromise);
@@ -2320,8 +2355,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 // this.getSavedElementsData();
                 // this.loadUILayout();
                 
-                // Wait for all async operations to complete
-                return Promise.all(asyncPromises).then(() => {});
+                // Wait for all async operations to complete.
+                return Promise.all(asyncPromises).then(() => {
+                    this.customDataCaptureView.update(arr => arr.map(el => ({...el})));
+                });
             }
         }
         return Promise.resolve();
@@ -2515,6 +2552,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 //Stamp
                 this.angularDataService.getCurrentDBTime().subscribe(result => {
                     element.dataSource[element.bindValue] = frmtDateToDate(result.currentDate, true);
+                    this.refreshDataSource.update(v => v + 1); 
                 });
             } else if (!fromCalendarTool) {
                 //Un-Stamp
@@ -2526,6 +2564,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.angularDataService.getCurrentDBTime().subscribe(result => {
                     this.customElementData()[element.id] = frmtDateToDate(result.currentDate, true);
                     this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection.get(element.elementId), this.customElementData()[element.id], element.dateTimeRow.completionDate);
+                    this.refreshDataSource.update(v => v + 1); 
                 });
             } else if (!fromCalendarTool) {
                 //Un-Stamp
@@ -2540,7 +2579,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 } else if ( element.elementType == "datetime") {
                     element.dataSource[element.bindValue] = frmtDateToDate(result.currentDate, true);
                 }
-
+                this.refreshDataSource.update(v => v + 1); 
                 this.startOperationIfNotStarted(groupManagementInfo);
                 if (this.checkForOvenAutoclave(element)) {
                     this.initiateInventoryGrid(element, true);
@@ -2578,6 +2617,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.angularDataService.getCurrentDBTime().subscribe(result => {
                 element.dataSource[element.bindValue3] = frmtDateToDate(result.currentDate, true);
                 this.updateTimeDurationFields(element);
+                this.refreshDataSource.update(v => v + 1); 
                 // this.cureMaterialAllocationRecords(element);
             });
         } else {
@@ -3256,6 +3296,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (!frmValidation) {
             this.customDataCalcIndex = 0;
             this.customDataCalc(snTransHistSn);
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 
@@ -5959,7 +6000,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             } else {
                 this.setWorkOrderSerialRelatedFields(data.serializedWorkOrder, data.gSerialAssignList, data.gSerialUnassigned,
                     groupManagementInfo);
-                if (!skipGetBatch) {
+                if (!skipGetBatch && !this.domain.isNewBatch) {
                     return this.getBatchInfo(groupManagementInfo);
                 }
             }
@@ -6078,7 +6119,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                    this.navigate(['/app/shopfloorexecution/sfeinstructions'], {});
                 }
             }
-            this.focusElementById("barCodeInput", 0);
             return hasSkill;
         });
     }
@@ -7187,7 +7227,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     buildCustomDataElements(instructionData?: SFEInstructionDataResponseDTO, groupManagementInfo?: OperationStepBatchDTO, fromCompletion: boolean = false): Promise<void> {
         let customElementCounter = 0;
-        this.customElementData.set(!this.customElementData() ? {} : this.customElementData());
+        this.customElementData.update(data => ({...(data || {})}));
         let resolveFunc: () => void;
         let promise = new Promise<void>((resolve) => resolveFunc = resolve);
         let elementTypesThatRequiresToFetchMetaData = this.getElementTypesThatRequiresToFetchMetaData();
@@ -7216,8 +7256,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 element.dataSourceName = 'customElementData';
                 element.dataSource = this.customElementData;
                 if (element.elementType == 'timeControlled') {
-                    element.startDateFieldChangeEvent = this.startStampClickEvent.bind(this);
-                    element.stopDateFieldChangeEvent = this.stopStampClickEvent.bind(this);
+                    element.startDateFieldChangeEvent = (e: Event, el: SfeTipQaUiElement) => this.startStampClickEvent(e, el, undefined, true);
+                    element.stopDateFieldChangeEvent = (e: Event, el: SfeTipQaUiElement) => this.stopStampClickEvent(e, el, true);
                     if (element.dataGrid) {
                         this.invItemNumberGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.angularDataService,
                             this.invItemNumberGridContainer + element.elementId.toString(), this.invItemNumberGridGenericName,

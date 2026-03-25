@@ -281,6 +281,27 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             }
         };
 
+        let restoreHandled = false;
+        gridConfig.onContentReady = ((original) => (e) => {
+            original(e);
+            const gs = this.domain.gridStateInfo;
+            const gridComponent = this.getDataGridComponentBasedOnQueryType(queryType);
+            // Restore selection on return from operations; retry once if selectionOnGoing was blocking.
+            if (!restoreHandled && queryType === this.domain.current.queryType && e.component.totalCount() > 0 && gs.selectedHeaderRow && gs.shouldUpdateSelectionOnNextLoad != null) {
+                restoreHandled = true;
+                if (gridComponent?.selectionOnGoing) {
+                    gridComponent.selectionOnGoing = false;
+                    original(e);
+                }
+            } else if (restoreHandled && queryType === this.domain.current.queryType && e.component.totalCount() > 0 && gs.selectedHeaderRow) {
+                // Clear restore flags once selection is confirmed on the correct page.
+                if (e.component.pageIndex() === gs.selectedHeaderRow.pageIndex && this.getDataGridBasedOnQueryType(queryType)?.getSelectedRowKeys()?.length > 0) {
+                    gs.shouldUpdateSelectionOnNextLoad = false;
+                    gs.listQueryInitiated = false;
+                }
+            }
+        })(gridConfig.onContentReady);
+
         gridConfig.onCellPrepared = (e) => {
             if (e.rowType == "data" && e.column.dataField == "operationStatus") {
                 if ((e.data.openNcCount == 0) && (e.data.closedNcCount > 0)) {
@@ -368,7 +389,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         const queryBuilder = this.sfeQueryBuilderComponet();
         if (queryBuilder && !data.value) {
             queryBuilder.showRouteOperations.set('F');
-            queryBuilder.showGroupOp.set('F');
         }
         if (data.value) {
             this.domain.setQueryType("SFE_WO_ROUTE");
@@ -462,7 +482,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         if (fromDashboard) {
             this.domain.setQueryType("SFE_WO_ROUTE");
         } else {
-            params.showRouteOperations = params.showRouteOperations ?? this.domain.current.showRouteOperations;
+            params.showRouteOperations = params.showRouteOperations || this.domain.current.showRouteOperations;
 
             // Sync queryType with showRouteOperations state
             const currentQueryType = this.domain.getQueryType();
@@ -521,9 +541,11 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 }
             }
 
-          const gridSelectedKeys = dataGrid?.getSelectedRowKeys() ?? [];
-            if (!this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad && gridSelectedKeys.length === 0) {
-                this.domain.gridStateInfo.listQueryInitiated = true;
+            const gridSelectedKeys = dataGrid?.getSelectedRowKeys() ?? [];
+            const gs = this.domain.gridStateInfo;
+            // Ensure first-row selection on fresh query; skip in multi-select mode unless rows were previously selected.
+            if (!gs.shouldUpdateSelectionOnNextLoad && gridSelectedKeys.length === 0 && (dataGrid?.option("selection.mode") !== "multiple" || gs.allSelectedRows?.length > 0)) {
+                gs.listQueryInitiated = true;
             }
             const response$ = this.angularDataService[this.domain.current.query](params) as Observable<HttpResponse<SFEWorkOrderListResponseDTO & SFETraceableItemListResponseDTO>>;
             const data = await firstValueFrom(response$.pipe(map(res => res.body)));
@@ -540,11 +562,17 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 });
                 this.populateWoToBatchData();
 
-                const hadCustomDataFields = !objectIsEmpty(this.customDataFields);
+                const previousCustomDataKeys = new Set(Object.keys(this.customDataFields || {}));
                 this.customDataFields = data.customDataFields;
 
                 const nowHasCustomDataFields = !objectIsEmpty(this.customDataFields);
-                if (!hadCustomDataFields && nowHasCustomDataFields && queryType === 'SFE_WO_ROUTE') {
+                // Fire addCustomSegmentInGrid whenever new column keys appear in customDataFields,
+                // not just on the empty→non-empty transition. This ensures recordAsset columns
+                // (whose keys are added by populateCustomDataSegments after first save, e.g.
+                // "5_Record_Asset_Family") are added to the grid even when other columns were
+                // already present from a prior query.
+                const hasNewCustomDataKeys = Object.keys(this.customDataFields || {}).some(k => !previousCustomDataKeys.has(k));
+                if (hasNewCustomDataKeys && nowHasCustomDataFields && queryType === 'SFE_WO_ROUTE') {
                     setTimeout(() => {
                         this.addCustomSegmentInGrid(queryType);
                     }, 100);
