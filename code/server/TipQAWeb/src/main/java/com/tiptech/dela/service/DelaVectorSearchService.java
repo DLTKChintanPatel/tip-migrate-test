@@ -154,6 +154,8 @@ public class DelaVectorSearchService {
                 result.setBusinessUnit((String) raw.get("businessUnit"));
                 result.setUploadedBy((String) raw.get("uploadedBy"));
                 result.setFileType((String) raw.get("fileType"));
+                result.setDmStatus((String) raw.get("dmStatus"));
+                result.setDeptNumber((String) raw.get("deptNumber"));
                 searchResults.add(result);
             }
 
