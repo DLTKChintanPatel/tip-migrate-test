@@ -193,6 +193,12 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
             // Bug #2599197: Store DevExtreme instance so setupEmptyTableCleanup can clear via option() API
             quillInstane._dxInstance = instance;
             removeFontOnPasteFromHtml(quillInstane);
+
+            // OnPush blocks [(value)] updates set programmatically — push directly into the DevExtreme instance.
+            const el = this.element();
+            if (el.zoomMemoEvent) {
+                el.onZoomClose = (newValue: string) => instance.option('value', newValue);
+            }
         }
     }
 

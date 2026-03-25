@@ -1751,6 +1751,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
+            quillInstane._dxInstance = instance;
             removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(component, editorConfig);

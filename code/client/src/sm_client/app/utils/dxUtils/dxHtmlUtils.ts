@@ -140,6 +140,27 @@ export function removeFontOnPasteFromHtml(quillInstane: any){
 }
 
 /*
+Bug #2599197: Synchronously strip empty table shells from an HTML string.
+Used in zoomMemoFormClickOk to clean the value at OK-click time, because
+setupEmptyTableCleanup runs asynchronously (setTimeout 0) and may not have
+fired yet when the user clicks OK immediately after deleting table content.
+*/
+export function removeEmptyTablesFromHtml(html: string): string {
+    if (!html) return html;
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = html;
+    const tables = Array.from(tempDiv.querySelectorAll('table')) as HTMLElement[];
+    tables.forEach((table: HTMLElement) => {
+        const text = (table.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
+        const hasMedia = table.querySelector('img, video, iframe, embed, object') !== null;
+        if (!text && !hasMedia) {
+            table.parentNode?.removeChild(table);
+        }
+    });
+    return tempDiv.innerHTML.trim();
+}
+
+/*
 Bug #2599197: Shared empty-table cleanup for ALL DevExtreme HTML editors.
 When a user deletes all content inside a table pasted from MS Office, the empty
 table shell stays in the editor and prints as a visible grid on NC reports.
