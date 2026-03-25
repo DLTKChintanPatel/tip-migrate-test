@@ -1637,7 +1637,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 "newBlankCriteria":             true
 
             };
-            this.saveRow( blankCriteria, null );
+            this.saveRow( blankCriteria, true );
         } else {
             this.modifyBlankIpCriteria();
         }
