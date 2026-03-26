@@ -713,15 +713,11 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
         this.smCurrentRatingService.getCurrentRating(params)
             .subscribe(data => {
                 if (data.message) {
-                    if (data.message.indexOf("exception") >= 0) {
-                        this.warningMessage = data.message;
-                    } else {
-                        this.warningMessage = this.lang()[data.message];
-                    }
-                    if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
-                        this.performClickOk = this.navToAddressTab;
-                    }
-                    showModal("#warningMess");
+                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
+                        if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
+                            this.navToAddressTab();
+                        }
+                    });
                 } else {
                     this.currentRating = data;
                     // this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);

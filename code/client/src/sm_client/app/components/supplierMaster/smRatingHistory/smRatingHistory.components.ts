@@ -9,7 +9,7 @@ import { SupplierMasterCommonController } from "../supplierMasterCommon.controll
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmRatingHistoryService } from "./smRatingHistory.svc";
 import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import * as lodash from 'lodash';
@@ -232,15 +232,11 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         this.smRatingHistoryService.getSMRatingHistoryData(params)
             .subscribe(data => {
                 if (data.message) {
-                    if (data.message.indexOf("exception") >= 0) {
-                        this.warningMessage = data.message;
-                    } else {
-                        this.warningMessage = this.lang()[data.message];
-                    }
-                    if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
-                        this.performClickOk = this.navToAddressTab;
-                    }
-                    showModal('#warningMess');
+                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
+                        if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
+                            this.navToAddressTab();
+                        }
+                    });
                 } else {
                     this.smRatingHistoryGridData = data.supplierRatingList;
                     // this.smPwadmin = data.smPwadmin;
