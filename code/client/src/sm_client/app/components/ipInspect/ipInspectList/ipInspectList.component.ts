@@ -515,7 +515,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                 return item.ipsn == inspectionRecord.ipsn;
             });
             if(this.domain.currentIpRecordIndex >= 0) {
-                this.domain.ipSelectRow =  {...this.domain.currentIpGridResults[this.domain.currentIpRecordIndex]};
+                this.domain.ipSelectRow = lodash.cloneDeep(this.domain.currentIpGridResults[this.domain.currentIpRecordIndex]);
             }
             if(!isNullOrUndefined(navigateToPage) && navigateToPage){
                 this.navigateToTab();
