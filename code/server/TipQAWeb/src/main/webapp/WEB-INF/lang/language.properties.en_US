@@ -12517,3 +12517,4 @@ REQUIRE_REFERENCE_DESIGNATOR=Require Reference Designator
 DEFAULT_SEGMENT_LABEL=Default Segment Label
 PLEASE_SELECT_A_SEGMENT_TYPE_BEFORE_CONTINUING=Please select a Segment Type before continuing
 PLEASE_ENTER_A_DEFAULT_SEGMENT_LABEL_BEFORE_CONTINUING=Please enter a Default Segment Label before continuing
+CUSTOMER_REQUIRED_FOR_ASSOCIATED_PART_NUMBER=A customer associated with the part number must be entered.
