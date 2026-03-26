@@ -61,6 +61,7 @@ import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.StatelessSession;
+import org.hibernate.engine.jdbc.BlobProxy;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -1379,14 +1380,25 @@ public class AttachmentsDAO extends BaseDAO {
 
         GSetup gSetup = gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
         if(shouldUseFileStorage(gSetup)
-                && aRequest.getAttachment() != null
+                && (aRequest.getAttachment() != null || aRequest.getAttachmentStream() != null)
         ) {
-            if(!insertAttachmentToFileStorageWithDifferentRevision(gSetup.getFileStoragePath(), critTableName, aRequest, newAtRev)) {
+            boolean saved;
+            if (aRequest.getAttachmentStream() != null) {
+                saved = FileUtils.saveAttachmentToFileFromStream(gSetup.getFileStoragePath(),
+                        aRequest.getBusinessUnit(),
+                        critTableName,
+                        FileUtils.getFileNameInFileStorage(aRequest.getAtSn(), newAtRev, aRequest.getFilename()),
+                        aRequest.getAttachmentStream());
+            } else {
+                saved = insertAttachmentToFileStorageWithDifferentRevision(gSetup.getFileStoragePath(), critTableName, aRequest, newAtRev);
+            }
+            if (!saved) {
                 responseDTO.setMessage("Failure: Upload in File Storage");
                 responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return responseDTO;
             } else {
                 aRequest.setAttachment(null);
+                aRequest.setAttachmentStream(null);
             }
         }
 
@@ -1411,7 +1423,11 @@ public class AttachmentsDAO extends BaseDAO {
         query.setParameter("AT_REV", newAtRev);
         query.setParameter("FILENAME", aRequest.getFilename());
         query.setParameter("STORE_FILE", aRequest.getStoreFile());
-        query.setParameter("ATTACHMENT", aRequest.getAttachment());
+        if (aRequest.getAttachmentStream() != null && aRequest.getAttachment() == null) {
+            query.setParameter("ATTACHMENT", BlobProxy.generateProxy(aRequest.getAttachmentStream(), aRequest.getAttachmentStreamSize()));
+        } else {
+            query.setParameter("ATTACHMENT", aRequest.getAttachment());
+        }
         query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
         query.setParameter("STORE_DOC", aRequest.getStoreDoc());
         query.setParameter("DMSN", aRequest.getDmsn());
@@ -1482,18 +1498,29 @@ public class AttachmentsDAO extends BaseDAO {
         Long newAtRev = 0L;
 
         if (shouldUseFileStorage(gSetup)
-                && aRequest.getAttachment() != null
+                && (aRequest.getAttachment() != null || aRequest.getAttachmentStream() != null)
         ) {
-            if (!FileUtils.saveAttachmentToFile(gSetup.getFileStoragePath(),
-                    aRequest.getBusinessUnit(),
-                    critTableName,
-                    FileUtils.getFileNameInFileStorage(newAtSn, newAtRev, aRequest.getFilename()),
-                    aRequest.getAttachment())) {
+            boolean saved;
+            if (aRequest.getAttachmentStream() != null) {
+                saved = FileUtils.saveAttachmentToFileFromStream(gSetup.getFileStoragePath(),
+                        aRequest.getBusinessUnit(),
+                        critTableName,
+                        FileUtils.getFileNameInFileStorage(newAtSn, newAtRev, aRequest.getFilename()),
+                        aRequest.getAttachmentStream());
+            } else {
+                saved = FileUtils.saveAttachmentToFile(gSetup.getFileStoragePath(),
+                        aRequest.getBusinessUnit(),
+                        critTableName,
+                        FileUtils.getFileNameInFileStorage(newAtSn, newAtRev, aRequest.getFilename()),
+                        aRequest.getAttachment());
+            }
+            if (!saved) {
                 responseDTO.setMessage("Failure: Upload in File Storage " + gSetup.getFileStoragePath());
                 responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return responseDTO;
             } else {
                 aRequest.setAttachment(null);
+                aRequest.setAttachmentStream(null);
             }
         }
 
@@ -1518,7 +1545,11 @@ public class AttachmentsDAO extends BaseDAO {
         query.setParameter("AT_REV", newAtRev);
         query.setParameter("FILENAME", aRequest.getFilename());
         query.setParameter("STORE_FILE", aRequest.getStoreFile());
-        query.setParameter("ATTACHMENT", aRequest.getAttachment());
+        if (aRequest.getAttachmentStream() != null && aRequest.getAttachment() == null) {
+            query.setParameter("ATTACHMENT", BlobProxy.generateProxy(aRequest.getAttachmentStream(), aRequest.getAttachmentStreamSize()));
+        } else {
+            query.setParameter("ATTACHMENT", aRequest.getAttachment());
+        }
         query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
         query.setParameter("STORE_DOC", aRequest.getStoreDoc());
         query.setParameter("DMSN", aRequest.getDmsn());

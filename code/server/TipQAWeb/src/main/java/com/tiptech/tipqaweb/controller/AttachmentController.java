@@ -357,7 +357,8 @@ public class AttachmentController {
                         }
                     }
 
-                    req.setAttachment(attachmentFile.getBytes());
+                    req.setAttachmentStream(attachmentFile.getInputStream());
+                    req.setAttachmentStreamSize(attachmentFile.getSize());
                 }
                 return attachmentsService.updateAttachment(req);
             }

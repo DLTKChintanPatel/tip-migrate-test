@@ -184,6 +184,29 @@ public final class FileUtils {
         return isSuccess;
     }
 
+    public static boolean saveAttachmentToFileFromStream(String fileStoragePath, String businessUnit, String tableName, String fileNameInStorage, InputStream inputStream) {
+        String relativePathToSave = FileUtils.generateRelativePathForAttachment(businessUnit, tableName);
+        boolean isSuccess = true;
+        try {
+            if (doesDirectoryExist(fileStoragePath)) {
+                String absolutePath = fileStoragePath + File.separator + relativePathToSave;
+                if (createDirectoryIfNotExists(absolutePath)) {
+                    try (OutputStream out = new FileOutputStream(absolutePath + File.separator + fileNameInStorage)) {
+                        IOUtils.copy(inputStream, out);
+                    }
+                } else {
+                    throw new Exception("Could not write directory: " + absolutePath);
+                }
+            } else {
+                throw new Exception("File Storage Path not found");
+            }
+        } catch (Exception ex) {
+            logger.error(ex);
+            isSuccess = false;
+        }
+        return isSuccess;
+    }
+
     public static void writeNonEmptyListAsJsonFile(String absolutePath, List list, String fileName) throws IOException {
         if(list != null && !list.isEmpty()) {
             writeObjectAsJsonFile(absolutePath, list, fileName);
