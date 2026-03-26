@@ -108,6 +108,7 @@
             fields (pythonExecutable, vectorServiceScript, databasePath) are populated.
         -->
         <property name="pythonVectorService" ref="pythonVectorService"/>
+        <property name="gSetupDAO" ref="GSetupDAO"/>
     </bean>
 
     <!-- Task 2568750: Skipped Documents Repository for Retry Mechanism -->
@@ -122,6 +123,7 @@
     <!-- ============================================ -->
 
     <bean id="delaConfiguration" class="com.tiptech.dela.config.DelaConfiguration">
+        <property name="delaEnabled" value="${dela.enabled:false}"/>
         <property name="llmProvider" value="${dela.llm.provider}"/>
         <property name="openaiApiKey" value="${dela.openai.api.key}"/>
         <property name="openaiModel" value="${dela.openai.model}"/>
