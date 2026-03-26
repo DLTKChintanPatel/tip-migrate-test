@@ -263,10 +263,27 @@ public class DelaSQLiteRepository {
                 "  last_modified TIMESTAMP," +
                 "  indexing_status TEXT DEFAULT 'pending'," +
                 "  indexing_error TEXT," +
+                "  project_code TEXT," +
+                "  part_numbers TEXT," +
                 "  PRIMARY KEY (dmsn, business_unit)," +
                 "  CONSTRAINT valid_status CHECK (dm_status IN ('R', 'A', 'D', 'V'))" +
                 ")"
             );
+
+            // Migrate existing deployments: add columns that were added after initial schema creation.
+            // ALTER TABLE ADD COLUMN is a no-op-safe migration — catch and ignore if column already exists.
+            try {
+                jdbcTemplate.execute("ALTER TABLE dela_documents ADD COLUMN project_code TEXT");
+                logger.info("✓ Migration: added project_code column to dela_documents");
+            } catch (Exception e) {
+                logger.debug("project_code column already exists in dela_documents (migration skipped)");
+            }
+            try {
+                jdbcTemplate.execute("ALTER TABLE dela_documents ADD COLUMN part_numbers TEXT");
+                logger.info("✓ Migration: added part_numbers column to dela_documents");
+            } catch (Exception e) {
+                logger.debug("part_numbers column already exists in dela_documents (migration skipped)");
+            }
 
             // Create FTS5 full-text search table
             jdbcTemplate.execute(
@@ -390,8 +407,9 @@ public class DelaSQLiteRepository {
             String sql = "INSERT OR REPLACE INTO dela_documents " +
                 "(dmsn, business_unit, dept_number, dm_status, file_name, file_type, " +
                 "document_title, revision_number, document_path, content_type, chunk_count, " +
+                "project_code, part_numbers, " +
                 "indexed_date, last_modified, indexing_status) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'completed')";
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'completed')";
 
             jdbcTemplate.update(sql,
                 dmsn,
@@ -404,7 +422,9 @@ public class DelaSQLiteRepository {
                 metadata.get("revisionNumber"),
                 metadata.get("documentPath"),
                 metadata.get("contentType"),
-                chunkCount
+                chunkCount,
+                metadata.get("projectCode"),   // JMW-0001.05: project code access control
+                metadata.get("part_numbers")   // JMW-0002: associated part numbers for export control
             );
 
             logger.debug("Saved document metadata for DMSN: {}", dmsn);
@@ -1780,7 +1800,9 @@ public class DelaSQLiteRepository {
                .append("  d.business_unit, ")
                .append("  d.file_type, ")
                .append("  d.dm_status, ")
-               .append("  d.dept_number ")
+               .append("  d.dept_number, ")
+               .append("  d.project_code, ")   // JMW-0001.05
+               .append("  d.part_numbers ")    // JMW-0002
                .append("FROM dela_document_chunks c ")
                .append("INNER JOIN dela_documents d ON d.dmsn = c.dmsn ")
                .append("WHERE c.vector_id IN (");
@@ -1829,6 +1851,8 @@ public class DelaSQLiteRepository {
                 result.put("fileType", rs.getString("file_type"));
                 result.put("dmStatus", rs.getString("dm_status"));
                 result.put("deptNumber", rs.getString("dept_number"));
+                result.put("projectCode", rs.getString("project_code"));   // JMW-0001.05
+                result.put("partNumbers", rs.getString("part_numbers"));   // JMW-0002
                 result.put("similarityScore", similarity);
                 result.put("distance", distance);
 

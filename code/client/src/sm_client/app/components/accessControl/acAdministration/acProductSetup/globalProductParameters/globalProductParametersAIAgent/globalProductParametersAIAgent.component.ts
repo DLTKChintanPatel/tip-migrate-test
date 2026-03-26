@@ -82,6 +82,8 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
 
         // Register this component's validation so the parent saveData() can call it before saving
         this.domain.validateDelaSetup = () => this.validateAllDelaFields();
+        // Register stricter validation for Enable / Run Once — blocks when DELA is not configured at all
+        this.domain.validateDelaSetupForEnable = () => this.validateAllDelaFieldsForEnable();
 
         if (!this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn) {
             // Pre-set 'newOnly' synchronously before async getGSetup() call.
@@ -155,6 +157,7 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         clearTimeout(this.autoCloseTimer); // Risk 1: prevent timer firing on destroyed component
         // Unregister so other tabs aren't blocked by Dela validation
         this.domain.validateDelaSetup = null;
+        this.domain.validateDelaSetupForEnable = null;
         super.onDestroy();
     }
 
@@ -176,6 +179,23 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         const embeddingValid = this.validateEmbeddingFields();
         const completionValid = this.validateCompletionFields();
         return embeddingValid && completionValid;
+    }
+
+    // Called before Enable or Run Once (not Save).
+    // Unlike validateAllDelaFields(), this blocks when NO fields are configured at all —
+    // enabling an unconfigured DELA would cause the batch job to fail on every document.
+    validateAllDelaFieldsForEnable(): boolean {
+        const record = this.domain.currentSelectedRecord;
+        const hasAnyDelaData = !!(record.embeddingApiUrl || record.embeddingApiKey ||
+                                   record.aiAgentEmbeddingModel || record.completionApiUrl ||
+                                   record.completionApiKey || record.aiAgentCompletionModel ||
+                                   record.aiAgentEmbeddingRateLimit || record.aiAgentMaxTokens);
+        if (!hasAnyDelaData) {
+            this.combinedValidationErrors = ['DELA is not configured. Please fill in all required setup fields before enabling.'];
+            this.showValidationErrors = true;
+            return false;
+        }
+        return this.validateAllDelaFields();
     }
 
     onFieldChange(): void {
