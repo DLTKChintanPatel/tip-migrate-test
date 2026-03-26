@@ -452,6 +452,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         });
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
+            if (this.isSaving) return;
             this.saveCustomElementsData(this.chProductComplaint.product.chLetter);
             let chTypeObj = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
             if (chTypeObj.useCustomerToPartRel === 'T' && this.chProductComplaint.product.partNumber) {
@@ -2334,6 +2335,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                         let message = data.message;
                         if ( message ) {
                             this.warningMessage = this.getVariMessage(message);
+                            this.cdr.markForCheck();
                             showModal("#warningMessChDiscrep");
                         } else {
                             this.updateDmWhereUsedList();
@@ -3598,6 +3600,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     error: (error) => {
                         $log.error("Error validating customer-part relation:", error);
                         this.isCustomerPartDialogOpen = false;
+                        this.isSaving = false;
                         this.messageDialogBoxService.show(
                             "An error occurred while validating the part number. Please try again.",
                             MESSAGE_DIALOG_BOX.OK
