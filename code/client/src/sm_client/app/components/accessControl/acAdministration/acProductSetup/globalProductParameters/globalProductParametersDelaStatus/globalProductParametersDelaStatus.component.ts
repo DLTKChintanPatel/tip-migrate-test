@@ -476,6 +476,13 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
         console.log('[DEBUG] ========== ENABLE SCHEDULER BUTTON CLICKED ==========');
         console.log('[DEBUG] Enabling DELA auto-scheduling (12-hour interval)...');
 
+        // GAP-1/GAP-2 fix: validate setup fields before enabling.
+        // Uses validateDelaSetupForEnable (registered by AIAgent) which also blocks when
+        // no DELA data has been configured at all (unlike validateDelaSetup used by Save).
+        if (this.domain.validateDelaSetupForEnable && !this.domain.validateDelaSetupForEnable()) {
+            return;
+        }
+
         // Update button state immediately to prevent double-click
         this.indexingEnabled = true;
         this.cdr.detectChanges();
@@ -582,6 +589,12 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
     triggerRunOnce(): void {
         console.log('[DEBUG] ========== RUN ONCE BUTTON CLICKED ==========');
         console.log('[DEBUG] Triggering one-time batch job execution...');
+
+        // GAP-1/GAP-2 fix: same validation guard as enableBatchJob — Run Once with an
+        // unconfigured or invalid setup would fail on every document.
+        if (this.domain.validateDelaSetupForEnable && !this.domain.validateDelaSetupForEnable()) {
+            return;
+        }
 
         // Set Run Once state immediately
         this.isRunOnce = true;

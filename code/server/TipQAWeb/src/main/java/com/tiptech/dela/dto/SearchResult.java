@@ -24,6 +24,10 @@ public class SearchResult {
     private String fileType;
     private String dmStatus;
     private String deptNumber;
+    // JMW-0001.05: project code for project number access control filtering
+    private String projectCode;
+    // JMW-0002: comma-separated Part Numbers for export control filtering (nullable = no associated parts)
+    private String partNumbers;
 
     // Constructors
 
@@ -144,6 +148,22 @@ public class SearchResult {
 
     public void setDeptNumber(String deptNumber) {
         this.deptNumber = deptNumber;
+    }
+
+    public String getProjectCode() {
+        return projectCode;
+    }
+
+    public void setProjectCode(String projectCode) {
+        this.projectCode = projectCode;
+    }
+
+    public String getPartNumbers() {
+        return partNumbers;
+    }
+
+    public void setPartNumbers(String partNumbers) {
+        this.partNumbers = partNumbers;
     }
 
     @Override

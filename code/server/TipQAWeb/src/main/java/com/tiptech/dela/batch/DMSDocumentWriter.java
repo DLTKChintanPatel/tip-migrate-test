@@ -190,6 +190,25 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
                     0
                 );
 
+                // Record in dela_skipped_documents so the UI "Failed Documents" count is accurate.
+                // The SkipListener's onSkipInWrite only fires when the writer THROWS — but this
+                // catch block swallows the exception so Spring Batch never sees a write failure.
+                // We must record the failure here directly.
+                try {
+                    skippedDocRepository.recordSkippedDocument(
+                        String.valueOf(doc.getDmsn()),
+                        doc.getBusinessUnit(),
+                        doc.getSourceDocument() != null ? doc.getSourceDocument().getFilename() : null,
+                        doc.getSourceDocument() != null ? doc.getSourceDocument().getDocTitle() : null,
+                        "WRITE_FAILED",
+                        e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName(),
+                        stepExecution != null ? stepExecution.getJobExecutionId() : null
+                    );
+                } catch (Exception recordEx) {
+                    logger.warn("Failed to record write failure in skipped documents for DMSN:{}: {}",
+                        doc.getDmsn(), recordEx.getMessage());
+                }
+
                 failureCount.incrementAndGet();  // Thread-safe increment
             }
         }
@@ -226,6 +245,12 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
         metadata.put("fileType", getFileExtension(source.getFilename()));
         metadata.put("contentType", "text/plain");
         metadata.put("fileSizeBytes", source.getFileSizeBytes());
+        // JMW-0001.05: project code for project number access control filtering at query time
+        metadata.put("projectCode", source.getProject());
+        // JMW-0002: comma-separated Part Numbers for export control filtering + vector searchability
+        if (source.getPartNumbers() != null && !source.getPartNumbers().isEmpty()) {
+            metadata.put("part_numbers", source.getPartNumbers());
+        }
 
         return metadata;
     }
