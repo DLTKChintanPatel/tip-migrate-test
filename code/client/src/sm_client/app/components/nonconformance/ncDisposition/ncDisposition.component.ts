@@ -430,6 +430,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             this.setReadOnlyFlagForSupplierRestrictedUser().then(() => {
+                this.dataLoading.set(true);
                 this.ncData = this.domain.getNcData();
                 this.ncRecord = this.ncData.ncRecord;
                 this.ncDataCopy = lodash.cloneDeep(this.ncData);
@@ -437,6 +438,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.textLoadedSet.clear();
                 this.investTextLoadedSet.clear();
                 this.updateViews();
+                setTimeout(() => {
+                    this.dataLoading.set(false);
+                }, 250);
             });
         });
 
