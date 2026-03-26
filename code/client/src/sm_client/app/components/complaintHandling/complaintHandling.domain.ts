@@ -93,6 +93,7 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
     userHasEditAccess = signal<boolean>(false);
     userHasViewAccessForChType: boolean;
     isProcessing: boolean = false;
+    isSaving: boolean = false;
     relatedChTypeAllowsEdit = signal<boolean>(false);
     userCanViewProduct = signal<boolean>(false);
     userCanViewComplaint = signal<boolean>(false);
