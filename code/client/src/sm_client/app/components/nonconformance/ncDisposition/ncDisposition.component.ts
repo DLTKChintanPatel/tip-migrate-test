@@ -5067,6 +5067,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             super.unlockNc(this.ncRecord.ncsn, true);
                             this.domain.stateToReturn = null;
                             this.domain.previousState = null;
+                            this.domain.parentncsn = null;
                             this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                         }
                     }

@@ -610,8 +610,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
             // BUG FIX: Check if user selected a different record in the list but hasn't loaded its full data yet
             // This happens when user selects a record with checkbox (updates selectedListRow) then clicks Identification tab
+            // Skip selectedListRow override when viewing a child NC — selectedListRow still points to the
+            // parent NC (from the query builder), so overriding ncsn here would load the parent instead.
             const selectedListRow = this.domain.getSelectedListRow();
-            if (selectedListRow && selectedListRow.ncsn &&
+            if (!this.domain.parentncsn && selectedListRow && selectedListRow.ncsn &&
                 (!this.ncData || !this.ncData.ncRecord || this.ncData.ncRecord.ncsn !== selectedListRow.ncsn)) {
                 // User selected a different record - use the selected row's ncsn
                 this.ncsn = selectedListRow.ncsn;
@@ -5621,6 +5623,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
+                        this.domain.parentncsn = null;
                         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     //this.domain.lockedByOther = false;
