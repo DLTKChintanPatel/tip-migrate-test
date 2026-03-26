@@ -1265,6 +1265,9 @@
 <!-- Data Segment: recordAsset
 -->
 <div *ngIf="element.elementType == 'recordAsset' && !element.embeddedHtml" [hidden]="!element.isVisible">
+	<div class="col-sm-12">
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+	</div>
 	<div class="row" *ngFor="let subElement of element.subElements; trackBy: trackByIndex">
 		<div class="col-sm-12">
 			<label>{{subElement.label}}</label>
