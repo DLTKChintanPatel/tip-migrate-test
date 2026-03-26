@@ -655,6 +655,32 @@ public class SupplierMasterService {
 
     }
 
+    // Safely copies DTO fields to GVendor entity, preserving existing NOT NULL flag values when not provided in the request.
+    private void copySmRequestToRecord( SmCreateOrUpdateRequestDTO request, GVendor smRecord ) {
+        String[] excluded = { "dateLastLogin", "hostLastImportDate", "dockDate", "VLastRec",
+                "VStatus", "appliesToFracas", "fromHost", "toolMfgOnly",
+                "calibrationSupplier", "suppressEscalationEmail" };
+        BeanUtils.copyProperties( request, smRecord, excluded );
+        if ( !isNullorEmpty( request.getVStatus() ) ) {
+            smRecord.setVStatus( request.getVStatus() );
+        }
+        if ( !isNullorEmpty( request.getAppliesToFracas() ) ) {
+            smRecord.setAppliesToFracas( request.getAppliesToFracas() );
+        }
+        if ( !isNullorEmpty( request.getFromHost() ) ) {
+            smRecord.setFromHost( request.getFromHost() );
+        }
+        if ( !isNullorEmpty( request.getToolMfgOnly() ) ) {
+            smRecord.setToolMfgOnly( request.getToolMfgOnly() );
+        }
+        if ( !isNullorEmpty( request.getCalibrationSupplier() ) ) {
+            smRecord.setCalibrationSupplier( request.getCalibrationSupplier() );
+        }
+        if ( !isNullorEmpty( request.getSuppressEscalationEmail() ) ) {
+            smRecord.setSuppressEscalationEmail( request.getSuppressEscalationEmail() );
+        }
+    }
+
     public SmCreateOrUpdateResponseDTO createOrUpdate ( SmCreateOrUpdateRequestDTO request ) throws Exception {
         SmCreateOrUpdateResponseDTO response = new SmCreateOrUpdateResponseDTO();
         boolean isSuccess = false;
@@ -712,12 +738,7 @@ public class SupplierMasterService {
         }
 
         if ( ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) ) && isNullorEmpty( response.getMessage() ) ) {
-            String[] excluded = { "dateLastLogin", "hostLastImportDate", "dockDate", "VLastRec", "VStatus" };
-            BeanUtils.copyProperties( request, smRecord, excluded);
-            // Explicitly copy VStatus only if provided in request to prevent null overwrites
-            if ( !isNullorEmpty( request.getVStatus() ) ) {
-                smRecord.setVStatus( request.getVStatus() );
-            }
+            copySmRequestToRecord( request, smRecord );
             //this.initializeOrUpdateSM(request, smRecord);
             if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
                 String[] excludedProperties = { "isCommentsRevised" };
