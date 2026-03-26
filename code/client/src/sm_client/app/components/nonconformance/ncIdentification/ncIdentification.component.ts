@@ -1642,7 +1642,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 resolve(false);
             }
 
-            if (this.ncType && this.ncType.validateRouting && 'N' != this.ncType.validateRouting) {
+            if (this.ncType && this.ncType.validateRouting && 'N' != this.ncType.validateRouting && this.stateParams.fromModule != 'IP') {
                 this.isValidRouting().then(validRouting => {
                     if (validRouting == false) {
                         if ('M' == this.ncType.validateRouting) {
