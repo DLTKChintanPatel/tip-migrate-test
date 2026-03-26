@@ -34,9 +34,11 @@ public class UTCDateSerializer extends JsonSerializer<Date>{
 
         String formattedDate;
         if (isDateOnlyField) {
-            // For date-only fields: Display as date without timezone conversion
+            // For date-only fields: Format using JVM default timezone.
+            // JDBC reads DB datetime values using the JVM timezone, so formatting
+            // in the same timezone reverses that offset and gives the original DB date.
             SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
-            sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
+            sdf.setTimeZone(TimeZone.getDefault());
             formattedDate = sdf.format(date);
         } else {
             // For datetime fields: Convert to user's timezone

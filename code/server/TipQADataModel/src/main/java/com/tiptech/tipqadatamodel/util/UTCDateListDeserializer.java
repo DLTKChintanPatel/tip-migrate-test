@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.lang.reflect.Field;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -21,19 +22,17 @@ public class UTCDateListDeserializer extends JsonDeserializer<List<Date>> {
     @Override
     public List<Date> deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException {
         List<Date> dates = new ArrayList<>();
-        List<Object> dateList = jsonParser.readValueAs(List.class);
 
-        // Get the actual field name from the parent FilterOptionsDTO object
         String fieldName = null;
-        Object currentValue = jsonParser.getParsingContext().getCurrentValue();
+        Object currentValue = jsonParser.getParsingContext().getParent() != null
+                ? jsonParser.getParsingContext().getParent().getCurrentValue()
+                : jsonParser.getParsingContext().getCurrentValue();
         if (currentValue != null) {
             try {
-                // Use reflection to get the fieldName from FilterOptionsDTO
-                java.lang.reflect.Field field = currentValue.getClass().getDeclaredField("fieldName");
+                Field field = currentValue.getClass().getDeclaredField("fieldName");
                 field.setAccessible(true);
                 fieldName = (String) field.get(currentValue);
             } catch (Exception e) {
-                // Fallback to getCurrentName if reflection fails
                 fieldName = jsonParser.getCurrentName();
             }
         } else {
@@ -41,6 +40,7 @@ public class UTCDateListDeserializer extends JsonDeserializer<List<Date>> {
         }
 
         boolean isDateOnlyField = FieldTypeRegistry.isDateOnlyField(fieldName);
+        List<Object> dateList = jsonParser.readValueAs(List.class);
 
         for (Object obj : dateList) {
             if (obj instanceof String) {
@@ -51,14 +51,9 @@ public class UTCDateListDeserializer extends JsonDeserializer<List<Date>> {
 
                     Date date;
                     if (isDateOnlyField) {
-                        // For date-only fields: Parse as-is without timezone conversion
-                        // Set timezone to UTC to ensure the date is interpreted as UTC
-                        sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
+                        sdf.setTimeZone(TimeZone.getDefault());
                         date = sdf.parse(dateStr);
-                        // Remove any time component to ensure it's exactly midnight UTC
-                        date = DateUtils.removeTime(date);
                     } else {
-                        // For datetime fields: Apply timezone conversion
                         date = sdf.parse(dateStr);
                         date = dateUtils.convertToUTCTimezone(date);
                     }
