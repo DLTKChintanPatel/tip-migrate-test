@@ -14,6 +14,7 @@ import jakarta.persistence.Lob;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -90,7 +91,7 @@ public class GSetup extends DomainBase {
      private String embeddingApiKey;
      private String completionApiUrl;
      private String completionApiKey;
-     private Double aiAgentTemperature;
+     private BigDecimal aiAgentTemperature;
      private Long aiAgentMaxTokens;
      private Long aiAgentEmbeddingRateLimit;
      private String indexingOption;
@@ -603,11 +604,11 @@ public class GSetup extends DomainBase {
         this.completionApiKey = completionApiKey;
     }
 
-    public Double getAiAgentTemperature() {
+    public BigDecimal getAiAgentTemperature() {
         return aiAgentTemperature;
     }
 
-    public void setAiAgentTemperature(Double aiAgentTemperature) {
+    public void setAiAgentTemperature(BigDecimal aiAgentTemperature) {
         this.aiAgentTemperature = aiAgentTemperature;
     }
 
