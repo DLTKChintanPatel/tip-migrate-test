@@ -1229,7 +1229,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     queryCurrentReceiverNumber(onQuerySuccess: any) {
         // Query for the specific receiver instead of loading all receivers
         // Bug 2565697: This eliminates the 17-second delay from loading 50k+ receivers
-        if (!this.record().receiverNumber) {
+        if (!this.record.receiverNumber) {
             onQuerySuccess(null);
             return;
         }
