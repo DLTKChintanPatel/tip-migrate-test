@@ -71,7 +71,7 @@
             </div>
             <div class="col-md-4">
                 <div class="col-md-8" style="padding-top:10px">
-                    <button id='ipInspectResultButton6' type="button" class="btn btn-primary btn-block" (click)="AcceptAllTraceable()" attr.title="{{lang().ACCEPT_ALL_OPEN_AND_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo()?.partIsOnHold =='T' && domain.step()?.opControlInspection=='T' && domain.preventIPInspectionCompletion() ) || domain?.inspectDetails()?.ipRec?.inspStatus == 'C' || domain.inspectDetails()?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length" style="width: 100%; font-size:12px" >{{lang().ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
+                    <button id='ipInspectResultButton6' type="button" class="btn btn-primary btn-block" (click)="AcceptAllTraceable()" attr.title="{{lang().ACCEPT_ALL_OPEN_AND_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo()?.partIsOnHold =='T' && domain.step()?.opControlInspection=='T' && domain.preventIPInspectionCompletion() ) || domain?.inspectDetails()?.ipRec?.inspStatus == 'C' || domain.inspectDetails()?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons()"><div class="fixed-length" style="width: 100%; font-size:12px" >{{lang().ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-4" style="padding-top:10px">
                     <button id='ipInspectResultButton7' type="button" class="btn btn-primary btn-block" attr.title="{{lang().CREATE_NC}}" (click)="createNCFromIP()"  [disabled]="isCreateNcDisabled() || !canEditIP() || (domain?.inspectDetails()?.ipRec?.inspStatus == 'C' && this.domain.inspectDetails()?.ipPwadmin?.editClosedInsp == 'F')"><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{lang().CREATE_NC}}</div></button>
@@ -159,7 +159,7 @@
                     <button id='ipInspectResultButton20' (click)="addStandardRemarks()" [disabled]="!canEditIP() || domain?.inspectDetails()?.ipRec?.inspStatus == 'C'" type="button" class="btn btn-primary" attr.title="{{lang().STANDARD_REMARKS}}"><div class="fixed-length" >{{lang().STANDARD_REMARKS}}</div></button>
                 </div>
                 <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
-                    <button id='ipInspectResultButton21' type="button" class="btn btn-primary " (click)="completionsClick()" attr.title="{{lang().INSP_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo()?.partIsOnHold =='T' && domain.step()?.opControlInspection=='T' && domain.preventIPInspectionCompletion()) || domain?.inspectDetails()?.ipRec?.inspStatus == 'C' || domain.inspectDetails()?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length">{{lang().INSP_COMPLETE}}</div></button>
+                    <button id='ipInspectResultButton21' type="button" class="btn btn-primary " (click)="completionsClick()" attr.title="{{lang().INSP_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo()?.partIsOnHold =='T' && domain.step()?.opControlInspection=='T' && domain.preventIPInspectionCompletion()) || domain?.inspectDetails()?.ipRec?.inspStatus == 'C' || domain.inspectDetails()?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons()"><div class="fixed-length">{{lang().INSP_COMPLETE}}</div></button>
                 </div>
                 @if (!(userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F')) {
                     <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
@@ -206,7 +206,7 @@
             </div>
             <div class='col-md-4'>
                 <div class="col-md-12" style="padding-top:10px;">
-                    <button id='ipInspectResultButton27' type="button" class="btn btn-primary" (click)="AcceptAllNonTraceable()" attr.title="{{lang().ACCEPT_ALL_OPEN_AND_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo()?.partIsOnHold =='T' && domain.step()?.opControlInspection=='T' && domain.preventIPInspectionCompletion()) || domain?.inspectDetails()?.ipRec?.inspStatus == 'C'|| domain.inspectDetails()?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length" style="width:200px;">{{lang().ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
+                    <button id='ipInspectResultButton27' type="button" class="btn btn-primary" (click)="AcceptAllNonTraceable()" attr.title="{{lang().ACCEPT_ALL_OPEN_AND_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo()?.partIsOnHold =='T' && domain.step()?.opControlInspection=='T' && domain.preventIPInspectionCompletion()) || domain?.inspectDetails()?.ipRec?.inspStatus == 'C'|| domain.inspectDetails()?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons()"><div class="fixed-length" style="width:200px;">{{lang().ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-12" style="padding-top:10px;">
                     <button id='ipInspectResultButton28' type="button" class="btn btn-primary" attr.title="{{lang().CREATE_NC}}" (click)="createNCFromIP()" [disabled]="isCreateNcDisable()" ><div class="fixed-length" style="width:200px;">{{lang().CREATE_NC}}</div></button>
