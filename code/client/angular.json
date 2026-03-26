@@ -129,7 +129,7 @@
           },
           "configurations": {
             "production": {
-              "optimization": true,
+              "optimization": false,
               "budgets": [
                 {
                   "type": "initial",
