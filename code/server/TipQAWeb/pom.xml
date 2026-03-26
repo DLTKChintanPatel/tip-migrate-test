@@ -25,6 +25,13 @@
                 <enabled>true</enabled>
             </releases>
         </repository>
+        <!-- Local lib repo for vendored JARs in TipQADataModel (e.g. sourcehansans) -->
+        <repository>
+            <id>tipqa-datamodel-lib</id>
+            <url>file:${project.basedir}/../TipQADataModel/lib</url>
+            <releases><enabled>true</enabled></releases>
+            <snapshots><enabled>false</enabled></snapshots>
+        </repository>
         <!-- Shibboleth - Required for OpenSAML dependencies -->
         <!-- SSL certificate validation bypassed via settings.xml -->
         <repository>
