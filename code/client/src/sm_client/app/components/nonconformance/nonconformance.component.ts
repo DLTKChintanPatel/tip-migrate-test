@@ -2299,6 +2299,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;
                     this.domain.siState = null;
+                    this.domain.parentncsn = null;
                 }
             });
     }
