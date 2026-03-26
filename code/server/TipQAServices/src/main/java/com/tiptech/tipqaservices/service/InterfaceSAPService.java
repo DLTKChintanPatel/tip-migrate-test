@@ -33,6 +33,9 @@ public class InterfaceSAPService extends InterfaceERPService {
             restServiceMap.put(agentInfo.getBusinessUnit(), restService);
         }
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        if (interfaceProfile == null) {
+            throw new IllegalStateException("No interface profile found for business unit: " + agentInfo.getBusinessUnit());
+        }
         InterfaceRestService restService = restServiceMap.get(agentInfo.getBusinessUnit());
         JsonNode properties = JsonHelper.stringToJSON(interfaceProfile.getErpPropertiesString());
 

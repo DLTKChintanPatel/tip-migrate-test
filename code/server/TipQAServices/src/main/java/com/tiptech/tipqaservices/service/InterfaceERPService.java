@@ -297,6 +297,9 @@ public class InterfaceERPService extends BaseBackgroundService {
             String queryString = "";
 
             InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+            if (interfaceProfile == null) {
+                return false;
+            }
             if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
                 queryString = "SELECT 1 FROM dual";
             } else if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
@@ -696,6 +699,9 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     public String getInterfaceTimeZoneId(AgentInfoDTO agentInfo) {
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        if (interfaceProfile == null) {
+            throw new IllegalStateException("No interface profile found for business unit: " + agentInfo.getBusinessUnit());
+        }
         return interfaceProfile.getTimeZoneId();
     }
 
