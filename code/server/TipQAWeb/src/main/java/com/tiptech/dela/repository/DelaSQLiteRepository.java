@@ -61,6 +61,9 @@ public class DelaSQLiteRepository {
     // DelaConfiguration reference (for reading dimension config)
     private com.tiptech.dela.config.DelaConfiguration delaConfiguration;
 
+    // GSetupDAO reference (for checking DELA_ENABLED in G_SETUP)
+    private com.tiptech.tipqadatamodel.dao.GSetupDAO gSetupDAO;
+
     /**
      * Set DelaConfiguration (injected by Spring)
      * This must be called before setDataSource()
@@ -68,6 +71,13 @@ public class DelaSQLiteRepository {
     public void setDelaConfiguration(com.tiptech.dela.config.DelaConfiguration delaConfiguration) {
         this.delaConfiguration = delaConfiguration;
         initializeDimensionMapping();
+    }
+
+    /**
+     * Set GSetupDAO (injected by Spring)
+     */
+    public void setGSetupDAO(com.tiptech.tipqadatamodel.dao.GSetupDAO gSetupDAO) {
+        this.gSetupDAO = gSetupDAO;
     }
 
     /**
@@ -170,6 +180,21 @@ public class DelaSQLiteRepository {
      * Declared as init-method="init" in dela-context.xml on the delaSQLiteRepository bean.
      */
     public void init() {
+        if (Boolean.FALSE.equals(delaConfiguration.getDelaEnabled())) {
+            System.out.println("DELA is disabled (dela.enabled=false) — skipping database initialization");
+            return;
+        }
+        try {
+            com.tiptech.tipqadatamodel.domain.GSetup gSetup =
+                gSetupDAO.getGSetup(com.tiptech.tipqadatamodel.util.TipUtils.TIPWEB_IDENTIFIER);
+            if (gSetup == null || !Integer.valueOf(1).equals(gSetup.getDelaEnabled())) {
+                System.out.println("DELA is disabled in G_SETUP (DELA_ENABLED=0) — skipping database initialization");
+                return;
+            }
+        } catch (Exception e) {
+            System.out.println("Could not read G_SETUP at startup — skipping database initialization: " + e.getMessage());
+            return;
+        }
         // Retry initialization up to 3 times with 2 second delay
         int maxAttempts = 3;
         int attempt = 1;
