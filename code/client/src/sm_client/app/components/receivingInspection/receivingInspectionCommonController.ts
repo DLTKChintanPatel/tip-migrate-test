@@ -493,6 +493,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                                         this.domain.customElementData[ dataFromDb[i].elementId ] = data.text;
                                         this.domain.lookUpUIElementById.get(key).memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.domain.customElementData[ dataFromDb[i].elementId ]);
                                         this.domain.lookUpUIElementById.get(key).textMtsn = dataFromDb[i].textMtsn;
+                                        this.onCustomElementDataLoaded();
                                     });
                                 } else {
                                     this.domain.customElementData[ dataFromDb[i].elementId ] = "";
@@ -528,6 +529,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 }
             }
         }
+        this.onCustomElementDataLoaded();
     }
 
     /**Return memotext for mtsn*/
@@ -893,7 +895,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
 
     valueChanged() {
         if (!this.loading) {
-            this.domain.recordIsEdited = true;
+            this.domain.setFlagChange(true);
         }
     }
 

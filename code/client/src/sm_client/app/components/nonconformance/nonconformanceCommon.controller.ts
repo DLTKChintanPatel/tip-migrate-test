@@ -1427,12 +1427,14 @@ export class NonconformanceCommonController extends BaseComponentController {
                                                 value.memoTextOriginal = lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
                                                 customElementData[dataFromDb[i].elementId] = data.text;
                                                 this.customElementMemoUpdating.set(false);
+                                                this.onCustomElementDataLoaded();
                                             });
                                         } else {
                                             this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                                 customElementData[dataFromDb[i].elementId] = data.text;
                                                 value.memoTextOriginal = lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
                                                 this.customElementMemoUpdating.set(false);
+                                                this.onCustomElementDataLoaded();
                                             });
                                         }
                                         value.textMtsn = dataFromDb[i].textMtsn;
@@ -1483,6 +1485,9 @@ export class NonconformanceCommonController extends BaseComponentController {
                     }
                 }
             }
+        }
+        if (!validationOnly) {
+            this.onCustomElementDataLoaded();
         }
         return customElementData;
     }

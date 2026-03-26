@@ -67,6 +67,7 @@ interface TipQaUiState {
 
 export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDestroy, DoCheck {
     @Input() element: TipQaUiElement;
+    @Input() refreshDataSource: number;
     lang = input<Map<string, string>>();
     name: string;
     uniqueGroups: string[];

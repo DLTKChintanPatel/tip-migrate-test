@@ -388,6 +388,9 @@ class BaseComponentController {
         return USER.get(this);
     }
 
+    /** Hook called after custom element data is assigned to the UI. Override in subclasses to trigger change detection (e.g. increment refreshDataSource). */
+    protected onCustomElementDataLoaded(): void {}
+
     //Wrapper funtion so that whoever inherits the baseComponentController will have the function by default saving the import.
     protected focusElementById(elementId: string, timeoutMs: number = 100): void {
         focusElementByIdUtil(elementId, timeoutMs);

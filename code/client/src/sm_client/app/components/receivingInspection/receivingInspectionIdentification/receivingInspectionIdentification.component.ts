@@ -2283,6 +2283,11 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         }
     }
 
+    protected override onCustomElementDataLoaded(): void {
+        this.criticalView.update(arr => arr.map(el => el.isCustomElement ? { ...el } : el));
+        this.revisionView.update(arr => arr.map(el => el.isCustomElement ? { ...el } : el));
+    }
+
     valueChanged() {
         this.domain.isIdentificationTabEdited = true;
         if (this.domain.modifiedRiIdentRec.riRecord
@@ -2293,6 +2298,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         super.valueChanged();
         this.refreshDataSource.set(this.refreshDataSource() + 1);
     }
+
+
 
     manufacturerChanged () {
         if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.transactList) {

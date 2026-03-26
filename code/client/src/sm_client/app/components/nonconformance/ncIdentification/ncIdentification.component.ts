@@ -2796,6 +2796,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         });
     }
 
+    protected override onCustomElementDataLoaded(): void {
+        this.criticalView.update(arr => arr.map(el => el.isCustomElement ? { ...el } : el));
+        this.partView.update(arr => arr.map(el => el.isCustomElement ? { ...el } : el));
+        this.standardView.update(arr => arr.map(el => el.isCustomElement ? { ...el } : el));
+        this.quantityView.update(arr => arr.map(el => el.isCustomElement ? { ...el } : el));
+    }
+
     setAccess(): void {
         if (this.isFromNcUIConfig()) {
             this.setIsStatusViewOnly(true);
