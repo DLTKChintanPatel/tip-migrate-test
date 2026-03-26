@@ -2917,12 +2917,19 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         } else {
             hideModal("#warningMessYesNoDeleteLetter");
         }
-        for ( let chEvaluation of this.chData.chEvaluation ) {
-            if ( this.chProductComplaint.product.chLetter === chEvaluation.chLetter ) {
-                this.messageDialogBoxService.show(this.getVariMessage("CH_MATCHING_EVALUATION_LETTER"), MESSAGE_DIALOG_BOX.OK);
-                return;
+        // Only block deletion if letter has serial numbers (QTY > 0)
+        const letterQty = this.chProductComplaint.product.lineQty || 0;
+
+        if ( letterQty > 0 ) {
+            // Check for evaluation records only when letter has serial numbers
+            for ( let chEvaluation of this.chData.chEvaluation ) {
+                if ( this.chProductComplaint.product.chLetter === chEvaluation.chLetter ) {
+                    this.messageDialogBoxService.show(this.getVariMessage("CH_MATCHING_EVALUATION_LETTER"), MESSAGE_DIALOG_BOX.OK);
+                    return;
+                }
             }
         }
+        // If QTY=0, allow deletion (evaluation data remains intact)
         if ( this.currentNumber() > -1 ) {
             this.chData.chProductComplaint.splice( this.currentNumber(), 1 );
             if ( this.currentNumber() > 0 ) {
