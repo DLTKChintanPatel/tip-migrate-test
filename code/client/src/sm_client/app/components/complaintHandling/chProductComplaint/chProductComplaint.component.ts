@@ -3544,7 +3544,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 // Customer required but not selected
                 this.isCustomerPartDialogOpen = true;
                 this.messageDialogBoxService.show(
-                    "Please select a customer before entering a part number.",
+                    this.getVariMessage("PLEASE_SELECT_A_CUSTOMER_BEFORE_ENTERING_PART_NUMBER"),
                     MESSAGE_DIALOG_BOX.OK
                 ).then(() => {
                     const partNumberElement = this.lookUpUIElementById.get("partNumber");
