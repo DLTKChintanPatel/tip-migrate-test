@@ -59,7 +59,7 @@
             </tip-nav-bar>
             <button id='complaintHandlingButton14' class="btn" title="New" [disabled]="!canCreate()" (click)="createCh()" *ngIf="domain.userHasEditAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
             <!-- <button id='complaintHandlingButton15' class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()" *ngIf="domain.userHasEditAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button> -->
-            <button id='complaintHandlingButton16' class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button id='complaintHandlingButton16' class="btn" title="Save" [disabled]="!saveOrCancelData() || domain.isSaving" (click)="saveData()" *ngIf="domain.userHasEditAccess()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button id='complaintHandlingButton17' class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (click)="cancelChanges()" *ngIf="domain.userHasEditAccess()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <button id='complaintHandlingButton18' class="btn" [attr.title]="lang().AUDIT_TRAIL" (click)="showAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
             <!-- future report button -->

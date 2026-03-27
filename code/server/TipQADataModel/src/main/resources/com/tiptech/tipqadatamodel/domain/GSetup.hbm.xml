@@ -331,8 +331,8 @@
                 <comment>Completion API Key: Authentication key for the completion service</comment>
             </column>
         </property>
-        <property name="aiAgentTemperature" type="java.lang.Double">
-            <column name="AI_AGENT_TEMPERATURE">
+        <property name="aiAgentTemperature" type="java.math.BigDecimal">
+            <column name="AI_AGENT_TEMPERATURE" precision="19" scale="4">
                 <comment>AI Agent Temperature: Sampling temperature for completion model (0-2)</comment>
             </column>
         </property>

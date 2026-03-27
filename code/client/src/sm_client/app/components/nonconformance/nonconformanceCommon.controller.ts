@@ -2183,7 +2183,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     invalidGoingToStateForSFETestInspection(goingToState: string) {
-        return this.domain.isShopFloorNc
+        return this.domain.isShopFloorNc()
         && (!goingToState.includes("/app/shopfloorexecution/sfenonconformance") || goingToState.includes("/app/shopfloorexecution/sfenonconformance/sfenclist"));
     }
 

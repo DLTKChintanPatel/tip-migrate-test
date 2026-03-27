@@ -1,6 +1,9 @@
 package com.tiptech.dela.service;
 
 import com.tiptech.dela.model.ShardInfo;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -51,6 +54,12 @@ public class DelaShardManager {
     @Autowired
     private Environment env;
 
+    @Autowired
+    private GSetupDAO gSetupDAO;
+
+    @Value("${dela.enabled:false}")
+    private boolean delaEnabled;
+
     @Value("${dela.sharding.enabled:false}")
     private boolean shardingEnabled;
 
@@ -71,6 +80,20 @@ public class DelaShardManager {
 
     @PostConstruct
     public void init() {
+        if (!delaEnabled) {
+            logger.info("DELA is disabled (dela.enabled=false) — skipping shard initialization");
+            return;
+        }
+        try {
+            GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+            if (gSetup == null || !Integer.valueOf(1).equals(gSetup.getDelaEnabled())) {
+                logger.info("DELA is disabled in G_SETUP (DELA_ENABLED=0) — skipping shard initialization");
+                return;
+            }
+        } catch (Exception e) {
+            logger.warn("Could not read G_SETUP at startup — skipping shard initialization: {}", e.getMessage());
+            return;
+        }
         if (!shardingEnabled) {
             logger.info("DELA sharding is DISABLED (dela.sharding.enabled=false)");
             logger.info("Using legacy single-table mode");
