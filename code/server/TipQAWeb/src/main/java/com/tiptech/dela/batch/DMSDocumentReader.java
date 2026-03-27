@@ -272,7 +272,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 // Parse INDEX_START_DATE (required for this option)
                 if (indexStartDateStr != null && !indexStartDateStr.trim().isEmpty()) {
                     try {
-                        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+                        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
                         sdf.setLenient(false);
                         this.indexStartDate = sdf.parse(indexStartDateStr);
                         logger.info("  Parsed start date: {}", this.indexStartDate);
@@ -293,7 +293,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 logger.info("Indexing Option 3: Index Only New Documents");
                 this.indexingOption = "newOnly";
                 try {
-                    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+                    SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
                     sdf.setLenient(false);
                     this.indexStartDate = sdf.parse(indexStartDateStr);
                     logger.info("  Parsed start date: {}", this.indexStartDate);

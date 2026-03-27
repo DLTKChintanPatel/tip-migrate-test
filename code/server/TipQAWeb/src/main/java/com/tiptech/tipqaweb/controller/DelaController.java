@@ -1096,7 +1096,7 @@ public class DelaController {
      * Strips the raw "HTTP 4xx:" prefix, parses the JSON body for the real reason,
      * and returns a sentence the user can act on directly.
      */
-    private String buildHttpErrorMessage(org.springframework.web.client.HttpClientErrorException e, String providerName) {
+    private String buildHttpErrorMessage(org.springframework.web.client.HttpStatusCodeException e, String providerName) {
         int status = e.getStatusCode().value();
         String rawBody = e.getResponseBodyAsString();
 
@@ -1128,22 +1128,53 @@ public class DelaController {
 
         // Build clean message based on HTTP status
         switch (status) {
+            // ── 4xx Client Errors ──────────────────────────────────────────────────
+            case 400:
+                if (extractedMessage != null) {
+                    return providerName + ": Bad request — " + extractedMessage;
+                }
+                return providerName + ": Bad request (400). Check your model name and request parameters.";
             case 401:
-                return providerName + ": Authentication failed. Your API Key is invalid or not recognized. Please check your credentials.";
+                return providerName + ": Authentication failed (401). Your API Key is invalid or not recognized. Please check your credentials.";
+            case 402:
+                return providerName + ": Payment required (402). Your account quota may be exhausted or billing is not active.";
             case 403:
                 if (extractedMessage != null) {
                     return providerName + ": " + extractedMessage + " Please generate a new token from your provider console.";
                 }
-                return providerName + ": Access denied. Your API Key may be expired or lack the required permissions.";
+                return providerName + ": Access denied (403). Your API Key may be expired or lack the required permissions.";
             case 404:
-                return providerName + ": Endpoint not found. Check that the URL and model name are correct.";
+                return providerName + ": Endpoint not found (404). Check that the URL and model name are correct.";
+            case 408:
+                return providerName + ": Request timed out (408). The provider took too long to respond — try again.";
+            case 413:
+                return providerName + ": Request too large (413). Reduce the input size or max tokens value.";
+            case 422:
+                if (extractedMessage != null) {
+                    return providerName + ": Invalid request (422) — " + extractedMessage;
+                }
+                return providerName + ": Unprocessable request (422). Check your model name and configuration values.";
             case 429:
-                return providerName + ": Rate limit exceeded. Too many requests — wait a moment and try again.";
+                return providerName + ": Rate limit exceeded (429). Too many requests — wait a moment and try again.";
+            // ── 5xx Server Errors ──────────────────────────────────────────────────
+            case 500:
+                if (extractedMessage != null) {
+                    return providerName + ": Internal server error (500) — " + extractedMessage;
+                }
+                return providerName + ": Internal server error (500). The AI provider encountered an unexpected error — try again.";
+            case 502:
+                return providerName + ": Bad gateway (502). A proxy or load balancer between the client and the provider returned an error — try again.";
+            case 503:
+                return providerName + ": Service unavailable (503). The AI provider is temporarily down — wait a moment and try again.";
+            case 504:
+                return providerName + ": Gateway timeout (504). The request took too long — check your network or try again.";
+            case 529:
+                return providerName + ": Service overloaded (529). The AI provider is under heavy load — wait a moment and try again.";
             default:
                 if (extractedMessage != null) {
-                    return providerName + ": " + extractedMessage;
+                    return providerName + ": " + extractedMessage + " (HTTP " + status + ")";
                 }
-                return providerName + ": Request failed with status " + status + ". Check your configuration.";
+                return providerName + ": Request failed with HTTP status " + status + ". Check your configuration and try again.";
         }
     }
 
@@ -1274,6 +1305,9 @@ public class DelaController {
 
         } catch (org.springframework.web.client.HttpClientErrorException e) {
             logger.error("Embedding endpoint test failed with HTTP error: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
+            throw new RuntimeException(buildHttpErrorMessage(e, providerName));
+        } catch (org.springframework.web.client.HttpServerErrorException e) {
+            logger.error("Embedding endpoint test failed with HTTP server error: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
             throw new RuntimeException(buildHttpErrorMessage(e, providerName));
         } catch (Exception e) {
             logger.error("Embedding endpoint test failed: {}", e.getMessage());
@@ -1423,6 +1457,9 @@ public class DelaController {
 
         } catch (org.springframework.web.client.HttpClientErrorException e) {
             logger.error("Completion endpoint test failed with HTTP error: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
+            throw new RuntimeException(buildHttpErrorMessage(e, providerName));
+        } catch (org.springframework.web.client.HttpServerErrorException e) {
+            logger.error("Completion endpoint test failed with HTTP server error: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
             throw new RuntimeException(buildHttpErrorMessage(e, providerName));
         } catch (Exception e) {
             logger.error("Completion endpoint test failed: {}", e.getMessage());

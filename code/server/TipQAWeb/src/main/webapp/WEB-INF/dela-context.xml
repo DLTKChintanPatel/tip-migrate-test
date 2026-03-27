@@ -173,7 +173,7 @@
     <!-- OCR Configuration -->
     <bean id="ocrConfiguration" class="com.tiptech.dela.parser.ocr.OCRConfiguration">
         <property name="enabled" value="${dela.ocr.enabled:true}"/>
-        <property name="tesseractDataPath" value="${dela.ocr.tessdata.path:/usr/share/tesseract-ocr/4.00/tessdata}"/>
+        <property name="tesseractDataPath" value="${dela.ocr.tessdata.path:C:/Program Files/TIP Technologies, Inc/TIPWEB/dela/tessdata}"/>
         <property name="language" value="${dela.ocr.language:eng}"/>
         <property name="minConfidence" value="${dela.ocr.min.confidence:60}"/>
         <property name="maxFileSizeMB" value="${dela.ocr.max.file.size.mb:20}"/>
@@ -331,6 +331,8 @@
           lazy-init="true">
         <property name="permissionCheckEnabled" value="${dela.security.permission.check.enabled}"/>
         <property name="auditEnabled" value="${dela.security.audit.enabled}"/>
+        <!-- Export control filtering via ExportLicenseService -->
+        <property name="exportLicenseService" ref="ExportLicenseService"/>
     </bean>
 
     <!-- Vector Search Service -->

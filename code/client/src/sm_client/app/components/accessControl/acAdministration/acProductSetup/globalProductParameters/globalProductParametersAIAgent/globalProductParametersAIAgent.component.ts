@@ -48,6 +48,8 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
     embeddingValidated: boolean = false;
     completionValidationErrors: string[] = [];
     completionValidated: boolean = false;
+    indexingValidationErrors: string[] = [];
+    indexingValidated: boolean = false;
 
     // Single combined popup shown for all sections
     combinedValidationErrors: string[] = [];
@@ -84,6 +86,8 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         this.domain.validateDelaSetup = () => this.validateAllDelaFields();
         // Register stricter validation for Enable / Run Once — blocks when DELA is not configured at all
         this.domain.validateDelaSetupForEnable = () => this.validateAllDelaFieldsForEnable();
+        // Register reset so cancelData() in parent can clear validation state (red borders + popup)
+        this.domain.resetDelaValidation = () => this.closeValidationErrors();
 
         if (!this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn) {
             // Pre-set 'newOnly' synchronously before async getGSetup() call.
@@ -98,11 +102,15 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
             // If record already exists, initialize defaults
             this.initializeDefaults();
 
-            // Use setTimeout to ensure defaults are set before cloning original
+            // Use setTimeout to ensure defaults are set before cloning original.
+            // Guard: if the user has unsaved edits and navigates back to this tab,
+            // do NOT overwrite currentSelectedRecordOriginal — cancel must still revert
+            // to the last saved value, not the in-progress edits.
             setTimeout(() => {
-                this.domain.currentSelectedRecordOriginal = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                this.domain.saveDataDisable = true;
-                this.domain.recordEdited = false;
+                if (!this.domain.recordEdited) {
+                    this.domain.currentSelectedRecordOriginal = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                    this.domain.saveDataDisable = true;
+                }
             }, 0);
         }
     }
@@ -178,7 +186,8 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
 
         const embeddingValid = this.validateEmbeddingFields();
         const completionValid = this.validateCompletionFields();
-        return embeddingValid && completionValid;
+        const indexingValid = this.validateIndexingFields();
+        return embeddingValid && completionValid && indexingValid;
     }
 
     // Called before Enable or Run Once (not Save).
@@ -201,13 +210,13 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
     onFieldChange(): void {
         // CRITICAL FIX: Auto-set INDEX_START_DATE when "Index Only New Documents" is selected
         if (this.domain.currentSelectedRecord.indexingOption === 'newOnly') {
-            // Set INDEX_START_DATE to current date (DD/MM/YYYY format - backend expects this!)
+            // Set INDEX_START_DATE to current date (MM/DD/YYYY format - TIP standard)
             const today = new Date();
             const day = today.getDate().toString().padStart(2, '0');
             const month = (today.getMonth() + 1).toString().padStart(2, '0');
             const year = today.getFullYear();
-            this.domain.currentSelectedRecord.indexStartDate = `${day}/${month}/${year}`;
-            console.log('[DEBUG] Auto-set INDEX_START_DATE for newOnly option (DD/MM/YYYY):', this.domain.currentSelectedRecord.indexStartDate);
+            this.domain.currentSelectedRecord.indexStartDate = `${month}/${day}/${year}`;
+            console.log('[DEBUG] Auto-set INDEX_START_DATE for newOnly option (MM/DD/YYYY):', this.domain.currentSelectedRecord.indexStartDate);
         }
         // Clear INDEX_START_DATE when "Index All" is selected (not needed)
         else if (this.domain.currentSelectedRecord.indexingOption === 'all') {
@@ -292,6 +301,19 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         return this.getSelectedDocumentTypes().length === 0;
     }
 
+    isIndexStartDateInvalid(): boolean {
+        if (this.domain.currentSelectedRecord?.indexingOption !== 'fromDate') {
+            return false;
+        }
+        const date = this.domain.currentSelectedRecord?.indexStartDate;
+        if (!date || !date.trim()) {
+            return true;
+        }
+        // Must match MM/DD/YYYY where month 01-12 and day 01-31
+        const match = /^(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])\/\d{4}$/.test(date.trim());
+        return !match;
+    }
+
     // ─── Validation popup logic ────────────────────────────────────────────────
 
     validateEmbeddingFields(): boolean {
@@ -359,12 +381,26 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         return errors.length === 0;
     }
 
+    validateIndexingFields(): boolean {
+        const errors: string[] = [];
+
+        if (this.isIndexStartDateInvalid()) {
+            errors.push('Index From Date must be a valid date in MM/DD/YYYY format.');
+        }
+
+        this.indexingValidationErrors = errors;
+        this.indexingValidated = true;
+        this.updateCombinedErrors();
+        return errors.length === 0;
+    }
+
     // ─── Single combined popup actions ────────────────────────────────────────
 
     private updateCombinedErrors(): void {
         this.combinedValidationErrors = [
             ...this.embeddingValidationErrors,
-            ...this.completionValidationErrors
+            ...this.completionValidationErrors,
+            ...this.indexingValidationErrors
         ];
         this.showValidationErrors = this.combinedValidationErrors.length > 0;
     }
@@ -375,8 +411,10 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         // Reset validated flags so red borders clear and popup won't reappear on field change
         this.embeddingValidated = false;
         this.completionValidated = false;
+        this.indexingValidated = false;
         this.embeddingValidationErrors = [];
         this.completionValidationErrors = [];
+        this.indexingValidationErrors = [];
         this.combinedValidationErrors = [];
     }
 
