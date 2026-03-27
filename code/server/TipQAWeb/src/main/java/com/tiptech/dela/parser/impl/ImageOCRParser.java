@@ -86,6 +86,10 @@ public class ImageOCRParser implements DocumentParser {
             // Apply OCR to the image
             String text = ocrEngine.extractText(content, fileName);
 
+            if (text == null || text.trim().isEmpty()) {
+                throw new ParseException("No text could be extracted from image: " + fileName);
+            }
+
             doc.setRawText(text);
             doc.addMetadata("ocr_applied", "true");
             doc.addMetadata("file_type", getFileType(fileName));
