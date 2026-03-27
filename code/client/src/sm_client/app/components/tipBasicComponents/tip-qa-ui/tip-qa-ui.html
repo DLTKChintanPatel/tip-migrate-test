@@ -2427,11 +2427,11 @@
 			<label>{{lang()[subElement.displayLabelID] || subElement.label}}</label>
 			<span [hidden]="!subElement.required || (element.assetInputType == 'undefined' && element.isRequired)" class="required">*</span>
 			<input id="{{subElement.id}}" name="{{subElement.bindValue}}" type="text" maxlength="{{subElement.maxlength}}"
-				[(ngModel)]="element.dataSource[subElement.bindValue]" (click)="subElement.ngClickEvent && subElement.ngClickEvent($event, subElement)"
+				[(ngModel)]="subElement.currentValue" (click)="subElement.ngClickEvent && subElement.ngClickEvent($event, subElement)"
 				style="width: 200px;" class="customElementInputBox {{subElement.cssClass}}"
 				[ngClass]="{'required-field': subElement.required || (element.assetInputType == 'undefined' && element.isRequired)}"
 				(ngModelChange)="subElement.ngChangeEvent && subElement.ngChangeEvent($event, element)"
-				(blur)="subElement.ngBlurEvent && subElement.ngBlurEvent($event, element)" [readonly]="subElement.isReadOnly" capitalize="true"
+				(blur)="subElement.ngBlurEvent && subElement.ngBlurEvent($event, subElement)" [readonly]="subElement.isReadOnly" capitalize="true"
 				(focus)="subElement.ngFocusEvent && subElement.ngFocusEvent($event, subElement)"/>
 		</span>
 		<br><br>

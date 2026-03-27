@@ -2315,7 +2315,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly();
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(this.domain.selectedGroupManagementWoTabListingRow);
         let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(this.domain.selectedGroupManagementWoTabListingRow);
-
         for(let i=0; i<this.customDataCaptureView().length; i++)
         {
             if (sfeViewOnly || ((this.recordIsViewOnly() || this.priorStepIncomplete()) && !isStepAlreadyReversedFromComplete)) {
@@ -2324,7 +2323,26 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.customDataCaptureView()[i].isReadOnly = false;
             }
             this.customDataCaptureView()[i].isReadOnlyOrig = this.customDataCaptureView()[i].isReadOnly;
+            if (this.customDataCaptureView()[i].elementType === "recordAsset" && this.customDataCaptureView()[i].subElements) {
+                this.customDataCaptureView()[i].subElements.forEach(subElement => {
+                    subElement.isReadOnly = true;
+                });
+            }
         }
+        // Force signal update for recordAsset elements so TipQaUiSignalComponent re-renders with updated isReadOnly.
+        // Create new element AND new subElement references with isReadOnly:true so Angular's signal input detects the change.
+        this.customDataCaptureView.update(elements =>
+            elements.map(el => {
+                if (el.elementType === 'recordAsset') {
+                    const newEl = { ...el };
+                    if (newEl.subElements) {
+                        newEl.subElements = newEl.subElements.map((subEl: any) => ({ ...subEl, isReadOnly: true }));
+                    }
+                    return newEl;
+                }
+                return el;
+            })
+        );
     }
 
     applyValue(): void {
@@ -3951,7 +3969,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (!specificElemSet || specificElemSet.length == 0) {
                     this.saveCustomElementsDataFromShopDataModal(this.dataToSave, groupManagementInfo, this.domain.shopDataOpenedFromGroupManagement());
                 }
-            });
+            }).catch(() => {});
         }
     }
 
@@ -4231,6 +4249,18 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let customElementDataDTO: SfeSnCustomElementDataDTO[] = [];
         let customElementSource = fromGroupManagement ? this.customDataCaptureInstView() : this.customDataCaptureView();
         if ( this.customElementData()) {
+            // Restore currentValue from recordAsset subElements before DTO loop (survives signal resets)
+            customElementSource.filter(e => e.elementType === 'recordAsset' && e.subElements && e.subElements.length > 0).forEach(parentElem => {
+                parentElem.subElements.forEach((subElem: any) => {
+                    const valueToRestore = subElem.currentValue;
+                    if (valueToRestore && !this.customElementData()[subElem.bindValue]) {
+                        this.customElementData()[subElem.bindValue] = valueToRestore;
+                        if (parentElem.dataSource) {
+                            parentElem.dataSource[subElem.bindValue] = valueToRestore;
+                        }
+                    }
+                });
+            });
             for (let  key1 in this.customElementData()) {
                 if (key1.includes('ev2') && (!this.customElementData()[key1.replace('ev2', '')] && this.customElementData()[key1.replace('ev2', '')] != 0)) {
                     let newKey = key1.replace('ev2', '');
@@ -8156,7 +8186,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (element.elementType === "recordAsset") {
             if (element.subElements && element.subElements.length > 0) {
                 element.subElements.forEach(subElement => {
-                    subElement.isReadOnly = element.isReadOnly;
+                    subElement.isReadOnly = true; // recordAsset text box is always read-only; interaction is via click/scan
                 });
             }
         } else if (element.elementType == 'attachmentbarWithTextarea') {

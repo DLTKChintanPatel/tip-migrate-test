@@ -1753,8 +1753,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 "dataField":    'assetValue',
                 "allowEditing": !this.domain.screenIsViewOnly(),
                 "caption":      lang["ASSET_NUMBER_TO_CAPTURE"],
-                "cellTemplate": function(){
-                        if (!this.screenIsViewOnly) {
+                "cellTemplate": () => {
+                        if (!this.domain.screenIsViewOnly()) {
                             if (this.segmentRecord && this.segmentRecord()?.assetInputType === 'assetNumber') {
                                 return 'assetNumberViewTemplate';
                             } else if (this.segmentRecord && this.segmentRecord()?.assetInputType === 'assetFamily') {
@@ -1762,8 +1762,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                             }
                         }
                     },
-                    "editCellTemplate": function() {
-                        if (!this.screenIsViewOnly) {
+                    "editCellTemplate": () => {
+                        if (!this.domain.screenIsViewOnly()) {
                             if (this.segmentRecord && this.segmentRecord()?.assetInputType === 'assetNumber') {
                               return 'assetNumberEditTemplate';
                             } else if (this.segmentRecord && this.segmentRecord()?.assetInputType === 'assetFamily') {
