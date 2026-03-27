@@ -122,6 +122,12 @@ public class DelaController {
     @Autowired
     private com.tiptech.tipqadatamodel.dao.AccessControlDAO accessControlDAO;
 
+    @Autowired
+    private com.tiptech.tipqadatamodel.util.ProgramAccess programAccess;
+
+    @Autowired
+    private com.tiptech.tipqadatamodel.dao.ProgramDAO programDAO;
+
     /**
      * Serves the Agent Card at /.well-known/agent.json
      * This is required by the A2A protocol for service discovery.
@@ -407,7 +413,24 @@ public class DelaController {
                             }
                         }
 
-                        // Apply permission filter (BU + dept + dm_status + project rules)
+                        // JMW-0004: Load program code access control data
+                        com.tiptech.tipqadatamodel.domain.GBusinessUnitExt buExt =
+                                buInfo != null ? buInfo.getgBusinessUnitExt() : null;
+                        boolean programCodeControlEnabled = buExt != null && "T".equals(buExt.getActivateAcByProgCode());
+                        String programCodeAccessType = "";
+                        java.util.List<String> programCodeList = new java.util.ArrayList<>();
+                        if (programCodeControlEnabled) {
+                            try {
+                                programCodeAccessType = programAccess.getProgramCodeAccess(buInfo, userInfo.getLoginId());
+                            } catch (Exception e) {
+                                logger.warn("JMW-0004: getProgramCodeAccess failed for user {} — defaulting to no restriction: {}", userInfo.getLoginId(), e.getMessage());
+                            }
+                            if (!programCodeAccessType.isEmpty()) {
+                                programCodeList = programDAO.getProgramCodesByLoginIdAndBU(userInfo.getLoginId(), userInfo.getBusinessUnit());
+                            }
+                        }
+
+                        // Apply permission filter (BU + dept + dm_status + project + program code rules)
                         if (searchResults != null && !searchResults.isEmpty()) {
                             com.tiptech.dela.model.DelaUserContext userContext = com.tiptech.dela.model.DelaUserContext.builder()
                                     .loginId(userInfo.getLoginId())
@@ -419,6 +442,10 @@ public class DelaController {
                                     .projectAccessType(projectAccessType)
                                     .allowedProjects(userProjects)
                                     .inclNullProjects(inclNullProjects)
+                                    .securityGroups(userInfo.getSecurityGroups())
+                                    .programCodeControlEnabled(programCodeControlEnabled)
+                                    .programCodeAccessType(programCodeAccessType)
+                                    .programCodeList(programCodeList)
                                     .build();
                             searchResults = permissionFilterService.filterSearchResults(searchResults, userContext);
                         }
@@ -691,7 +718,24 @@ public class DelaController {
                             }
                         }
 
-                        // Apply permission filter (BU + dept + dm_status + project rules)
+                        // JMW-0004: Load program code access control data
+                        com.tiptech.tipqadatamodel.domain.GBusinessUnitExt buExt =
+                                buInfo != null ? buInfo.getgBusinessUnitExt() : null;
+                        boolean programCodeControlEnabled = buExt != null && "T".equals(buExt.getActivateAcByProgCode());
+                        String programCodeAccessType = "";
+                        java.util.List<String> programCodeList = new java.util.ArrayList<>();
+                        if (programCodeControlEnabled) {
+                            try {
+                                programCodeAccessType = programAccess.getProgramCodeAccess(buInfo, userInfo.getLoginId());
+                            } catch (Exception e) {
+                                logger.warn("JMW-0004: getProgramCodeAccess failed for user {} — defaulting to no restriction: {}", userInfo.getLoginId(), e.getMessage());
+                            }
+                            if (!programCodeAccessType.isEmpty()) {
+                                programCodeList = programDAO.getProgramCodesByLoginIdAndBU(userInfo.getLoginId(), userInfo.getBusinessUnit());
+                            }
+                        }
+
+                        // Apply permission filter (BU + dept + dm_status + project + program code rules)
                         if (searchResults != null && !searchResults.isEmpty()) {
                             com.tiptech.dela.model.DelaUserContext userContext = com.tiptech.dela.model.DelaUserContext.builder()
                                     .loginId(userInfo.getLoginId())
@@ -703,6 +747,10 @@ public class DelaController {
                                     .projectAccessType(projectAccessType)
                                     .allowedProjects(userProjects)
                                     .inclNullProjects(inclNullProjects)
+                                    .securityGroups(userInfo.getSecurityGroups())
+                                    .programCodeControlEnabled(programCodeControlEnabled)
+                                    .programCodeAccessType(programCodeAccessType)
+                                    .programCodeList(programCodeList)
                                     .build();
                             searchResults = permissionFilterService.filterSearchResults(searchResults, userContext);
                         }
