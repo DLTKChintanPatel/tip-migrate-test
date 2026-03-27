@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
+import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren, signal} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
@@ -51,6 +51,7 @@ interface RskClosureApqRecord extends ExtendedRskRecord {
 export class RskClosureComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskRecord: RskClosureApqRecord;
     generalView: TipQaUiElement[];
+    refreshDataSource = signal<number>(0);
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsGeneralView: TipUiSortableOptions;
     closureAttachSettings: TipAttachmentSettings;
@@ -163,6 +164,8 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
             }
             this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             this.subscribeForRecordLockNotification();
+            // Trigger change detection for OnPush parent strategy after async layout load
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         });
     }
 
@@ -235,7 +238,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     initUISortingOptions (): void {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsGeneralView = this.getSortableOptionsProperties('generalView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly())) {
             this.disableSortableOptions();
         }
     }
@@ -507,14 +510,14 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.rskTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin && !this.rskTypeDomain.isScreenReadOnly;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.rskTypeDomain.isScreenReadOnly();
                     }
                 });
         }
     }
 
     disableAllValidationIcons(): void {
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly())) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             uiLayoutUtils.disableValidationIcons(this.generalView);
         }

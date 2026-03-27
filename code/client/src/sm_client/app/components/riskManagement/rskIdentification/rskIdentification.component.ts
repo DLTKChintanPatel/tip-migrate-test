@@ -246,7 +246,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView);
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
-            if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.rskTypeDomain.isScreenReadOnly) {
+            if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.rskTypeDomain.isScreenReadOnly()) {
                 uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
                 uiLayoutUtils.disableValidationIcons(this.criticalView);
                 uiLayoutUtils.disableValidationIcons(this.partView);
@@ -496,7 +496,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties('criticalView');
         this.sortableOptionsPartView = this.getSortableOptionsProperties('partView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly())) {
             this.disableSortableOptions();
         }
     }
@@ -1788,7 +1788,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.rskTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin && !this.rskTypeDomain.isScreenReadOnly;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.rskTypeDomain.isScreenReadOnly();
                     }
                 });
         }
