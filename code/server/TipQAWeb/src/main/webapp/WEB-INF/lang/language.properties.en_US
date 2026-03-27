@@ -8592,6 +8592,7 @@ REQUIRE_CHANGE_EFFECTIVITY=Require Change Effectivity
 REQUIRE_CHANGE_PRIORITY=Require Change Priority
 REQUIRE_CODES_TO_BE_FILLED_IN_STATUS=Require These Codes(s) to be Filled In Before Processing is Allowed from the Following Status
 REQUIRE_COMPLETE_CM_RECORD_FOR_DOCUMENT_REVISION_RELEASE=Require Completed Change Management Record for Document Revision Release
+INCLUDE_IN_DELA_SEARCH_RESULTS=Include Documents in Dela Search Results
 REQUIRE_COMPLETE_CM_RECORD_FOR_MFG_PLAN_REVISION_APPROVAL=Require Completed Change Management Record for Manufacturing Plan Revision Approval
 REQUIRE_CONFIMATION_OF_DEFECT_INFORMATION=Require Confirmation of Defect Information
 REQUIRE_CORRECTIVE_ACTION_DESCRIPTION=Require Corrective Action Description

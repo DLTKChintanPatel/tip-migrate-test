@@ -216,6 +216,16 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
                 throw new DocumentProcessingException("No chunks generated");
             }
 
+            // JMW-0002: Append part number enrichment chunk so vector search can find this
+            // document via queries like "show me documents for part ABC-123".
+            // The part number is stored in metadata too (for export control at query time),
+            // but it must also appear in the embedded text to be vector-searchable.
+            if (doc.getPartNumbers() != null && !doc.getPartNumbers().isEmpty()) {
+                String enrichmentChunk = "[Associated Part Numbers: " + doc.getPartNumbers() + "]";
+                chunks.add(enrichmentChunk);
+                logger.info("  └─ Added part number enrichment chunk for DMSN:{}: {}", doc.getDmsn(), enrichmentChunk);
+            }
+
             // 4. Generate embeddings for ALL chunks in ONE batch call (100x faster!)
             logger.info("  └─ Generating embeddings (batch: {} chunks)...", chunks.size());
             long embeddingStart = System.currentTimeMillis();
