@@ -13,7 +13,7 @@ DECLARE
     filename varchar(10);
     res NUMBER;
 BEGIN
-    filename := 'o260218a';
+    filename := 'o260218b';
     res := update_begin_step(filename, '10.20');
     IF res = 1 THEN
         dbms_output.put_line(concat('skipped ', filename));
