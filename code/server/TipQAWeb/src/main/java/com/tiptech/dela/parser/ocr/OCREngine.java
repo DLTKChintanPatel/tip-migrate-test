@@ -144,8 +144,8 @@ public class OCREngine {
             String text = tesseract.doOCR(image);
 
             if (text == null || text.trim().isEmpty()) {
-                logger.warn("Tess4j OCR extracted no text from: {}", fileName);
-                throw new OCRException("No text found in image: " + fileName);
+                logger.warn("Tess4j OCR extracted no text from: {} - falling back to metadata", fileName);
+                return extractMetadata(imageBytes, fileName);
             }
 
             String cleanText = text.trim();

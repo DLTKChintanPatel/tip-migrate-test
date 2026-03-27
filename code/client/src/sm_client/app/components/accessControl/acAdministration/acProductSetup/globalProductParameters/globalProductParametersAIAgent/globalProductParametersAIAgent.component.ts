@@ -88,6 +88,9 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         this.domain.validateDelaSetupForEnable = () => this.validateAllDelaFieldsForEnable();
         // Register reset so cancelData() in parent can clear validation state (red borders + popup)
         this.domain.resetDelaValidation = () => this.closeValidationErrors();
+        // Register cancel callback so parent can trigger this component's own CD after record revert
+        // (router-outlet subtree is not reached by parent's detectChanges())
+        this.domain.onCancelRecord = () => this.cdr.detectChanges();
 
         if (!this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn) {
             // Pre-set 'newOnly' synchronously before async getGSetup() call.
@@ -289,12 +292,12 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
 
     isRateLimitInvalid(): boolean {
         const rateLimit = this.domain.currentSelectedRecord?.aiAgentEmbeddingRateLimit;
-        return rateLimit == null || (rateLimit as any) === '' || rateLimit <= 0 || rateLimit > 1000;
+        return rateLimit == null || (rateLimit as any) === '' || isNaN(rateLimit as number) || rateLimit <= 0 || rateLimit > 1000;
     }
 
     isMaxTokensInvalid(): boolean {
         const maxTokens = this.domain.currentSelectedRecord?.aiAgentMaxTokens;
-        return maxTokens == null || (maxTokens as any) === '' || maxTokens <= 0 || maxTokens > 100000;
+        return maxTokens == null || (maxTokens as any) === '' || isNaN(maxTokens as number) || maxTokens <= 0 || maxTokens > 100000;
     }
 
     isDocumentTypesInvalid(): boolean {
@@ -336,7 +339,7 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
 
         // JMW-0009.11: Rate Limit must be > 0 and ≤ 1000
         const rateLimit = this.domain.currentSelectedRecord?.aiAgentEmbeddingRateLimit;
-        if (rateLimit == null || rateLimit === '' as any || rateLimit <= 0 || rateLimit > 1000) {
+        if (rateLimit == null || rateLimit === '' as any || isNaN(rateLimit as number) || rateLimit <= 0 || rateLimit > 1000) {
             errors.push('Rate Limit must be a value greater than 0 and no more than 1000.');
         }
 
@@ -366,7 +369,7 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
 
         // JMW-0009.21: Max Tokens must be > 0 and ≤ 100000
         const maxTokens = this.domain.currentSelectedRecord?.aiAgentMaxTokens;
-        if (maxTokens == null || maxTokens === '' as any || maxTokens <= 0 || maxTokens > 100000) {
+        if (maxTokens == null || maxTokens === '' as any || isNaN(maxTokens as number) || maxTokens <= 0 || maxTokens > 100000) {
             errors.push('Max Tokens per Response must be a value greater than 0 and no more than 100,000.');
         }
 
@@ -403,6 +406,7 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
             ...this.indexingValidationErrors
         ];
         this.showValidationErrors = this.combinedValidationErrors.length > 0;
+        this.cdr.detectChanges();
     }
 
     closeValidationErrors(): void {
@@ -416,6 +420,7 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         this.completionValidationErrors = [];
         this.indexingValidationErrors = [];
         this.combinedValidationErrors = [];
+        this.cdr.detectChanges();
     }
 
     copyValidationErrors(): void {

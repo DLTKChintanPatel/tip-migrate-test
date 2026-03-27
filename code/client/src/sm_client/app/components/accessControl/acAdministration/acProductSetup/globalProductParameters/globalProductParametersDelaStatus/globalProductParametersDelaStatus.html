@@ -125,11 +125,11 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
+                <button type="button" class="close-button" (click)="closeErrorDialog()">&times;</button>
                 <div class="error-icon-title">
                     <span class="error-icon">⚠</span>
                     <h4 class="modal-title">Failed Documents</h4>
                 </div>
-                <button type="button" class="close-button" (click)="closeErrorDialog()">&times;</button>
             </div>
             <div class="modal-body">
                 <!-- Loading Spinner -->
