@@ -268,13 +268,15 @@ public class OperationDAO extends BaseDAO {
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
-        GOperation gOp = querySingle(session, GOperation.class, conditions);
+        List<GOperation> gOpList = queryList(GOperation.class, conditions, session);
+        GOperation gOp = (gOpList != null && !gOpList.isEmpty()) ? gOpList.get(0) : null;
         //grab and add any extension parameters (or default the value) to GOperation
         if(gOp != null){
             conditions = new ArrayList<>();
             conditions.add(new QueryCondition(ConditionType.EQ, "GOperationPk", gOp.getGOperationPk()));
             conditions.add(new QueryCondition(ConditionType.EQ, "revision", gOp.getRevision()));
-            GOperationHist gOpHist = querySingle(session, GOperationHist.class, conditions);
+            List<GOperationHist> gOpHistList = queryList(GOperationHist.class, conditions, session);
+            GOperationHist gOpHist = (gOpHistList != null && !gOpHistList.isEmpty()) ? gOpHistList.get(0) : null;
             if (!isNull(gOpHist)) {
                 gOp.setGOperationHistPk(gOpHist.getGOperationHistPk());
             }
