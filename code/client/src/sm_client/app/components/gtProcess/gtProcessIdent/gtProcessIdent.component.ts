@@ -91,8 +91,6 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
             }
         } );
 
-        this.sro.set(true);
-
         // Initialize gtProcessIdent to prevent undefined errors
         if(isNullOrUndefined(this.domain.gtProcessIdent)){
              this.domain.gtProcessIdent = {};
@@ -523,6 +521,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     updateViews(self) {
         $log.info('updateViews');
         self.dataLoading = true;
+        this.sro.set(this.domain.viewOnlyUser());
         this.domain.recordEdited.set(false);
         self.formatDate(self);
         self.loadCommentData();
@@ -551,7 +550,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                         if (data.message) {
                             this.warningMessage = this.getVariMessage(data.message);
                             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                        } else if ( data.isLocked && this.domain.lockedByOther) {
+                        } else if ( data.isLocked && this.domain.lockedByOther()) {
                             //Only two fields are editable in screen
                             this.setScreenViewOnly();
                             if (data.lockedBy != this.userData.loginId) {
@@ -564,6 +563,13 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                     }
                 });
             }
+        } else if (!this.sro() && this.domain.gtSelectRow()?.toolNum) {
+            // For waiting (W) records with no gtsn yet: reset lock state (no existing lock)
+            // and subscribe via toolNum so we receive real-time notifications when another user initiates
+            this.domain.lockedByOther.set(false);
+            this.domain.wasRecordLockbyOther = false;
+            this.domain.recordLockStatusMessage = "";
+            this.subscribeRecordLockUpdate(this.domain.gtSelectRow());
         }
     }
 
@@ -589,7 +595,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 // this.saveData();
                 if (this.domain.gtProcessIdent && this.domain.gtProcessIdent.gtsn > 0) {
-                    this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
+                    this.domain.wasRecordLockbyOther = this.domain.lockedByOther();
                     super.unlockRecord(this.domain.gtProcessIdent.gtsn);
                 }
                 //this.domain.lockedByOther = false;
@@ -620,5 +626,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     setScreenViewOnly() {
         let combinedArrayOfAllSection = [ this.criticalView(), this.commentsView() ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
+        this.criticalView.update(v => v.map(el => ({...el})));
+        this.commentsView.update(v => v.map(el => ({...el})));
     }
 }
