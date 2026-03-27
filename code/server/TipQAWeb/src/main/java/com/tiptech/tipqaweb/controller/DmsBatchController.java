@@ -258,8 +258,13 @@ public class DmsBatchController {
             String indexStartDateStr = gSetup.getIndexStartDate();
 
             // Build dynamic SQL — same filters as DMSDocumentReader
+            // JMW-0006: Must INNER JOIN DM_TYPE with INCLUDE_IN_DELA = 'Y' to mirror the reader SQL
+            // exactly. Without this join the count includes docs whose DM_TYPE opts out of DELA,
+            // causing the UI denominator to be larger than the number of docs the reader will fetch.
             StringBuilder sql = new StringBuilder(
-                "SELECT COUNT(*) FROM DM_DOCUMENT WHERE DM_STATUS = 'REL' AND FILENAME IS NOT NULL");
+                "SELECT COUNT(*) FROM DM_DOCUMENT d " +
+                "INNER JOIN DM_TYPE dt ON d.DM_TYPE_CODE = dt.DM_TYPE_CODE AND d.BUSINESS_UNIT = dt.BUSINESS_UNIT " +
+                "WHERE d.DM_STATUS = 'REL' AND d.FILENAME IS NOT NULL AND dt.INCLUDE_IN_DELA = 'Y'");
             List<Object> params = new ArrayList<>();
 
             // Date-scope filter
@@ -268,7 +273,7 @@ public class DmsBatchController {
                 java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
                 sdf.setLenient(false);
                 java.util.Date startDate = sdf.parse(indexStartDateStr.trim());
-                sql.append(" AND DATE_RELEASED >= ?");
+                sql.append(" AND d.DATE_RELEASED >= ?");
                 params.add(new java.sql.Timestamp(startDate.getTime()));
             }
 
@@ -278,7 +283,7 @@ public class DmsBatchController {
                 sql.append(" AND (");
                 for (int i = 0; i < allowedExtensions.size(); i++) {
                     if (i > 0) sql.append(" OR ");
-                    sql.append("LOWER(FILENAME) LIKE ?");
+                    sql.append("LOWER(d.FILENAME) LIKE ?");
                     params.add(allowedExtensions.get(i));
                 }
                 sql.append(")");
@@ -909,6 +914,15 @@ public class DmsBatchController {
                 jobExplorer.findJobInstancesByJobName("dmsVectorSyncJob", 0, 10);
 
             if (jobInstances.isEmpty()) {
+                // Spring Batch metadata is unavailable (in-memory store cleared after server restart).
+                // Fall back to DMS_SYNC_STATUS which persists in SQL Server across restarts.
+                java.util.Map<String, Object> syncSummary = syncStatusManager.getLastSyncSummary();
+                if (syncSummary != null) {
+                    String syncStatus = (String) syncSummary.get("SYNC_STATUS");
+                    String mappedStatus = mapSyncStatus(syncStatus);
+                    logger.info("Spring Batch has no history — falling back to DMS_SYNC_STATUS: {} -> {}", syncStatus, mappedStatus);
+                    return ResponseEntity.ok(buildStatusFromSyncSummary(syncSummary, mappedStatus));
+                }
                 logger.info("No job executions found - job has never been run");
                 Map<String, Object> response = new HashMap<>();
                 response.put("status", "NEVER_RUN");
@@ -1357,6 +1371,103 @@ public class DmsBatchController {
         summary.put("documentsProcessed", totalWriteCount);
 
         return summary;
+    }
+
+    /**
+     * Map DMS_SYNC_STATUS.SYNC_STATUS values to the Spring Batch BatchStatus names
+     * expected by the Angular status component's mapStatusFromResponse().
+     */
+    private String mapSyncStatus(String syncStatus) {
+        if (syncStatus == null) return "NEVER_RUN";
+        switch (syncStatus) {
+            case "COMPLETED":   return "COMPLETED";
+            case "IN_PROGRESS": return "STARTED";
+            case "FAILED":      return "FAILED";
+            case "STOPPED":     return "STOPPED";
+            default:            return "NEVER_RUN";
+        }
+    }
+
+    /**
+     * Build a status response from DMS_SYNC_STATUS data.
+     *
+     * Called when Spring Batch metadata is unavailable (e.g. after server restart with
+     * in-memory JobRepository). DMS_SYNC_STATUS is persisted in SQL Server and always
+     * reflects the last known job outcome.
+     *
+     * Populates the same keys as buildJobExecutionResponse() so the Angular component
+     * can display progress, elapsed time, and the last indexed document without change.
+     */
+    private Map<String, Object> buildStatusFromSyncSummary(java.util.Map<String, Object> syncSummary, String mappedStatus) {
+        Map<String, Object> response = new HashMap<>();
+        response.put("status", mappedStatus);
+        response.put("source", "DMS_SYNC_STATUS"); // diagnostic marker
+
+        // Timestamps
+        if (syncSummary.get("START_TIME") instanceof Timestamp) {
+            response.put("startTime", ((Timestamp) syncSummary.get("START_TIME")).getTime());
+        }
+        if (syncSummary.get("END_TIME") instanceof Timestamp) {
+            response.put("endTime", ((Timestamp) syncSummary.get("END_TIME")).getTime());
+        }
+
+        // Duration
+        Object durationSecs = syncSummary.get("DURATION_SECONDS");
+        if (durationSecs instanceof Number) {
+            long ms = ((Number) durationSecs).longValue() * 1000;
+            response.put("durationMs", ms);
+            response.put("durationFormatted", formatDuration(ms));
+            response.put("elapsedSeconds", ((Number) durationSecs).longValue());
+            response.put("elapsedFormatted", formatDuration(ms));
+        }
+
+        // Document counts from DMS_SYNC_STATUS
+        int totalProcessed = syncSummary.get("TOTAL_DOCUMENTS_PROCESSED") instanceof Number
+            ? ((Number) syncSummary.get("TOTAL_DOCUMENTS_PROCESSED")).intValue() : 0;
+        int successful = syncSummary.get("SUCCESSFUL_DOCUMENTS") instanceof Number
+            ? ((Number) syncSummary.get("SUCCESSFUL_DOCUMENTS")).intValue() : 0;
+        int failed = syncSummary.get("FAILED_DOCUMENTS") instanceof Number
+            ? ((Number) syncSummary.get("FAILED_DOCUMENTS")).intValue() : 0;
+
+        // Synthetic steps array so the Angular progress logic (steps[0].readCount etc.) works
+        Map<String, Object> step = new HashMap<>();
+        step.put("stepName", "dmsVectorSyncStep");
+        step.put("status", mappedStatus);
+        step.put("readCount",  totalProcessed);
+        step.put("writeCount", successful);
+        step.put("skipCount",  failed);
+        step.put("fileCount",  successful);
+        response.put("steps", java.util.Collections.singletonList(step));
+
+        // Live ground-truth counts from SQLite / SQL Server (same helpers as buildJobExecutionResponse)
+        response.put("indexedDocumentCount", getIndexedDocumentCount());
+        response.put("totalDocumentsInDB",   getTotalRelDocumentCount());
+        response.put("scopeFilteredTotal",   getScopeFilteredTotal());
+        response.put("pendingSkippedCount",  getPendingSkippedCount());
+
+        // Last-processed checkpoint from DMS_SYNC_STATUS
+        Object lastDmsn = syncSummary.get("LAST_PROCESSED_DMSN");
+        Object lastBU   = syncSummary.get("LAST_PROCESSED_BUSINESS_UNIT");
+        if (lastDmsn instanceof Number) {
+            response.put("checkpointLastDmsn", ((Number) lastDmsn).longValue());
+        }
+        if (lastBU != null) {
+            response.put("checkpointLastBu", lastBU.toString());
+        }
+
+        // Last indexed document (ground truth from SQLite)
+        try {
+            java.util.Map<String, Object> lastDoc = getLastIndexedDocument();
+            response.put("lastIndexedFileName", lastDoc.get("fileName"));
+            response.put("lastIndexedAt",
+                lastDoc.get("indexedAt") != null
+                    ? ((Timestamp) lastDoc.get("indexedAt")).getTime()
+                    : null);
+        } catch (Exception e) {
+            logger.debug("Could not read last indexed document in DMS_SYNC_STATUS fallback: {}", e.getMessage());
+        }
+
+        return response;
     }
 
     /**
