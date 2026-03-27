@@ -6675,6 +6675,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     updateDataAfterSaving(): void {
         this.checkModifyNclineD();
         this.updateViews();
+        this.applyDataSegmentEditLogic();
         setTimeout(() => {
             this.dataLoading.set(false);
         }, 250);
