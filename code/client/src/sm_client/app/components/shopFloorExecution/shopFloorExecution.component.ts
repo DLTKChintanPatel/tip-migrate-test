@@ -3029,6 +3029,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 let filter = dataGrid.getCombinedFilter();
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
+                if (!this.domain.opMapSource) { return; }
                 this.domain.opMapSource.filter(filter ? filter : null);
                 this.domain.opMapSource.sort(sortOptions ? sortOptions : null);
 
