@@ -28,6 +28,10 @@ public class DmsDocument {
     private String documentStoredAs;
     private long fileSizeBytes;
     private Date revisionDate;
+    // JMW-0001.05: project code for project number access control filtering
+    private String project;
+    // JMW-0002: comma-separated Part Numbers associated with this document via G_DM_ITEM_MASTER_REL (nullable)
+    private String partNumbers;
 
     // Getters and setters
     public long getDmsn() { return dmsn; }
@@ -80,4 +84,10 @@ public class DmsDocument {
 
     public long getFileSizeBytes() { return fileSizeBytes; }
     public void setFileSizeBytes(long fileSizeBytes) { this.fileSizeBytes = fileSizeBytes; }
+
+    public String getProject() { return project; }
+    public void setProject(String project) { this.project = project; }
+
+    public String getPartNumbers() { return partNumbers; }
+    public void setPartNumbers(String partNumbers) { this.partNumbers = partNumbers; }
 }

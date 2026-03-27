@@ -127,10 +127,6 @@ public class DMSDocumentSkipListener implements SkipListener<DmsDocument, Proces
         // Log to flat file (existing behavior - maintains backwards compatibility)
         errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(), errorType, errorMessage);
 
-        // Update checkpoint failureCount so processor skips are visible in metrics
-        // Previously only write failures were counted — processor skips were invisible
-        checkpointManager.updateProgress(doc.getDmsn(), doc.getBusinessUnit(), "FAILED", 0);
-
         // Record in skipped documents table (NEW - enables retry and UI display)
         try {
             skippedDocRepository.recordSkippedDocument(
