@@ -1572,10 +1572,10 @@ element().isVisible) {
 		<div class="col-sm-12">
 			<label>{{subElement.label}}</label>
 			<input id="{{subElement.id}}" type="text" maxlength="{{subElement.maxlength}}"
-				[ngModel]="element().dataSource?.[subElement.bindValue]"
+				[(ngModel)]="subElement.currentValue"
 				(click)="subElement.ngClickEvent && subElement.ngClickEvent($event, subElement)" class="form-control"
 				[ngClass]="{'required-field': subElement.required}"
-				(ngModelChange)="updateDataSourceProperty(subElement.bindValue, $event); subElement.ngChangeEvent && element().ngChangeEvent($event, element())"
+				(ngModelChange)="subElement.ngChangeEvent && subElement.ngChangeEvent($event, element())"
 				(blur)="subElement.ngBlurEvent && subElement.ngBlurEvent($event, subElement)"
 				[readonly]="subElement.isReadOnly" capitalize="true"
 				(focus)="subElement.ngFocusEvent && subElement.ngFocusEvent($event, subElement)" />
@@ -3004,12 +3004,12 @@ element().isVisible) {
 			<span [hidden]="!subElement.required || (element().assetInputType == 'undefined' && element().isRequired)"
 				class="required">*</span>
 			<input id="{{subElement.id}}" name="{{subElement.bindValue}}" type="text"
-				maxlength="{{subElement.maxlength}}" [ngModel]="element().dataSource?.[subElement.bindValue]"
+				maxlength="{{subElement.maxlength}}" [(ngModel)]="subElement.currentValue"
 				(click)="subElement.ngClickEvent && subElement.ngClickEvent($event, subElement)" style="width: 200px;"
 				class="customElementInputBox {{subElement.cssClass}}"
 				[ngClass]="{'required-field': subElement.required || (element().assetInputType == 'undefined' && element().isRequired)}"
-				(ngModelChange)="updateDataSourceProperty(subElement.bindValue, $event); subElement.ngChangeEvent && subElement.ngChangeEvent($event, element())"
-				(blur)="subElement.ngBlurEvent && subElement.ngBlurEvent($event, element())"
+				(ngModelChange)="subElement.ngChangeEvent && subElement.ngChangeEvent($event, element())"
+				(blur)="subElement.ngBlurEvent && subElement.ngBlurEvent($event, subElement)"
 				[readonly]="subElement.isReadOnly" capitalize="true"
 				(focus)="subElement.ngFocusEvent && subElement.ngFocusEvent($event, subElement)" />
 		</span>

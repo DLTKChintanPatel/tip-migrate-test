@@ -2259,7 +2259,16 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                         elem.labelOrig = elem.label;
                                         elem.groupNo = groupsToShow[j].groupNo;
                                         elem.bindValue = this.formKeyForRecordAssetDataSegment(this.customDataCaptureView()[i].elementId, groupsToShow[j].groupNo);
-                                        subElements.push(elem);
+                                        const capturedElem = elem;
+                                        capturedElem.ngChangeEvent = (event: Event, parentElem: SfeTipQaUiElement) => {
+                                            const value = event as unknown as string;
+                                            capturedElem.lastTypedValue = value;
+                                            this.customElementData()[capturedElem.bindValue] = value;
+                                            if (parentElem && parentElem.dataSource) {
+                                                parentElem.dataSource[capturedElem.bindValue] = value;
+                                            }
+                                        };
+                                        subElements.push(capturedElem);
                                     }
                                 } else {
                                     let elem = lodash.cloneDeep(this.customDataCaptureView()[i]);
@@ -2269,6 +2278,15 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 }
                                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(subElements);
                                 this.customDataCaptureView()[i].subElements = subElements;
+                                // Sync subelement dataSource to parent and seed currentValue from saved data.
+                                subElements.forEach(subElement => {
+                                    subElement.isReadOnly = true;
+                                    subElement.dataSource = this.customDataCaptureView()[i].dataSource;
+                                    const savedVal = this.customElementData()[subElement.bindValue];
+                                    if (savedVal !== undefined && savedVal !== null) {
+                                        subElement.currentValue = savedVal;
+                                    }
+                                });
                             }
                         });
                         asyncPromises.push(assetSpecPromise);
@@ -2851,7 +2869,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadSfeUILayout(groupManagementInfo?: OperationStepBatchDTO, fromShopDataModal: boolean = false): Promise<LoadLayoutResponseDTO> {
-        let operationCode = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.operation.operationCode;
+        let operationCode = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo?.operation?.operationCode;
         //layout is saved at operation BU level
         /** Use the current operation BU only when its available and not group managed.
          * if none is available, then use current user businessunit */
@@ -2859,7 +2877,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let buFromGroupManagementInfo = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opCodeBusinessUnit : null;
         let layoutBusinessUnit = lodash.isEmpty(buFromGroupManagementInfo) ? buFromCurrentSelectedRecord : buFromGroupManagementInfo;
 
-        let typeRev = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opcodeRevision : this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision;
+        let typeRev = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opcodeRevision : this.domain.currentOperationInfo?.woOperationStepRecord?.opcodeRevision;
         //let operationCode = 'OPCODE1'
         let params: LoadLayoutRequestDTO = {
             "loginId":      this.userData.loginId,
@@ -2932,7 +2950,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
 
         return new Promise((resolve, reject) => {
-            if ((groupManagementInfo && groupManagementInfo.stepSn) || this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
+            const stepSn = (groupManagementInfo && groupManagementInfo.stepSn) || this.domain.currentOperationInfo?.woOperationStepRecord?.stepSn;
+            if (stepSn) {
                 this.getMinStepSn(groupManagementInfo).then(minStepSn => {
                     if (minStepSn) {
                         this.getSavedElementsDataByMinStepSn(minStepSn, elementIdList, snTransHistSn, groupManagementInfo).then(() => {
@@ -3253,6 +3272,18 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( this.customDataCaptureView());
         uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureView()], this);
+        // Sync recordAsset subelement dataSource and currentValue after data loads.
+        this.customDataCaptureView()
+            .filter(e => e.elementType === 'recordAsset' && e.subElements && e.subElements.length > 0)
+            .forEach(element => {
+                element.subElements.forEach(subElement => {
+                    subElement.dataSource = element.dataSource;
+                    const savedVal = this.customElementData()[subElement.bindValue];
+                    if (savedVal !== undefined && savedVal !== null) {
+                        subElement.currentValue = savedVal;
+                    }
+                });
+            });
         if (!frmValidation) {
             this.customDataCalcIndex = 0;
             this.customDataCalc(snTransHistSn);
@@ -3348,6 +3379,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 case 'recordAsset': {
                     if (customElement.assetInputType === 'undefined') {
                         this.customElementData()[customElement.elementId] = dataFromDb.textValue;
+                        if (customElement.subElements && customElement.subElements.length > 0) {
+                            customElement.subElements[0].currentValue = dataFromDb.textValue;
+                        }
                     }
                     if (this.recordAssetSavedData && this.recordAssetSavedData.length > 0) {
                         let recordAssetSavedData = this.recordAssetSavedData.filter(record => record.snCustomDataPk == dataFromDb.snCustomDataPk);
@@ -3355,6 +3389,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             recordAssetSavedData.forEach(row => {
                                 let key = this.formKeyForRecordAssetDataSegment(dataFromDb.elementId, row.groupNo);
                                 this.customElementData()[key] = row.assetValue;
+                                if (customElement.subElements) {
+                                    const subElem = customElement.subElements.find(s => s.bindValue === key);
+                                    if (subElem) { subElem.currentValue = row.assetValue; }
+                                }
                             });
                         }
                     }
@@ -3849,9 +3887,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     assetNumberLostFocus(e: Event, subElement: SfeTipQaUiElement): void {
-        let currentValue = subElement.dataSource[subElement.bindValue];
-        if (currentValue && subElement.previousValue != currentValue) {
-            this.validateAssetNumber(subElement);
+        let currentValue = subElement.currentValue || (subElement.dataSource ? subElement.dataSource[subElement.bindValue] : null);
+        if (subElement.currentValue) {
+            this.customElementData()[subElement.bindValue] = subElement.currentValue;
+            if (subElement.dataSource) {
+                subElement.dataSource[subElement.bindValue] = subElement.currentValue;
+            }
         }
     }
 
@@ -3859,7 +3900,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let params: RecordAssetNumberValidationRequestDTO = this.getParamsForAssetNumberValidation(subElement);
         this.shopFloorExecutionService.validateRecordAssetNumber(params).subscribe(data => {
             if (data.message) {
-                let errorMessage = this.getVariMessage(data.message);
+                let translatedError = this.getVariMessage(data.message);
+                let elementLabel = subElement.labelOrig || subElement.label;
+                let detail = elementLabel + (params.assetNumber ? ' : ' + params.assetNumber : '') + ' - ' + translatedError;
+                let errorMessage = this.lang().FOLLOWING_RECORD_ASSET_ELEMENT_HAVE_ERRORS
+                    ? this.lang().FOLLOWING_RECORD_ASSET_ELEMENT_HAVE_ERRORS.replace('%1%', detail)
+                    : detail;
                 this.messageDialogBoxService.show(errorMessage, MESSAGE_DIALOG_BOX.OK);
                 subElement.hasValidInput = false;
             } else {
@@ -3870,11 +3916,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getParamsForAssetNumberValidation(element: SfeTipQaUiElement): RecordAssetNumberValidationRequestDTO {
         let allowedAssetNumberOrFamily = this.groupToRequiredAssetValMap && element.assetInputType !== 'undefined' ? this.getAllowedAssetNumberOrFamilyForRecordAsset(element) : null;
+        let assetNumber = element.currentValue
+            || (element.dataSource ? element.dataSource[element.bindValue] : null)
+            || (this.customElementData ? this.customElementData()[element.bindValue] : null);
         let params: RecordAssetNumberValidationRequestDTO = {
             'elementId':                  element.elementId,
             'subElementId':               element.id as string,
             'assetInputType':             element.assetInputType,
-            'assetNumber':                element.dataSource[element.bindValue],
+            'assetNumber':                assetNumber,
             'businessUnit':               this.userData.businessUnit,
             'allowedAssetNumberOrFamily': allowedAssetNumberOrFamily
         };
@@ -3882,11 +3931,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     assetNumberGotFocus(e: Event, subElement: SfeTipQaUiElement): void {
-        if (!subElement.dataSource[subElement.bindValue]) {
+        let focusValue = subElement.currentValue || (subElement.dataSource ? subElement.dataSource[subElement.bindValue] : null);
+        if (!focusValue) {
             subElement.hasValidInput = true;
         }
         if (subElement.hasValidInput) {
-            subElement.previousValue = subElement.dataSource[subElement.bindValue];
+            subElement.previousValue = focusValue;
         }
     }
 
@@ -3949,9 +3999,20 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let elem = lodash.clone(element);
         elem.isRequired = element.isRequired == 'T';
         elem.labelOrig = elem.label;
+        elem.ngChangeEvent = (event: Event, parentElem: SfeTipQaUiElement) => {
+            const value = event as unknown as string;
+            elem.lastTypedValue = value;
+            this.customElementData()[elem.bindValue] = value;
+            if (parentElem && parentElem.dataSource) {
+                parentElem.dataSource[elem.bindValue] = value;
+            }
+        };
         subElements.push(elem);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(subElements);
         element.subElements = subElements;
+        subElements.forEach(subElement => {
+            subElement.dataSource = element.dataSource;
+        });
     }
 
     numberToleranceValidation(e: Event, element: SfeTipQaUiElement): void {
@@ -6596,7 +6657,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "stepOrderSub":   objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub : groupManagementInfo.stepOrderSub,
             "partNumber":     objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.partNumber : groupManagementInfo.partNumber,
             "workOrder":      objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit":   this.domain.currentOperationInfo?.operation?.businessUnit || this.userData.businessUnit,
             "opcodeRevision": objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision : groupManagementInfo.opcodeRevision
         };
         return firstValueFrom(this.shopFloorExecutionService.getSFEAssetUsageData(params))
@@ -7438,6 +7499,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             }
                             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(subElements);
                             element.subElements = subElements;
+                            subElements.forEach(subElement => {
+                                subElement.dataSource = element.dataSource;
+                            });
                         }
 
                         customElementCounter += 1;
@@ -9062,21 +9126,28 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 let element = assetElements[0];
                                 let message = errorMap[elementId];
                                 let errorMsg = lang[message] || message;
-                                errorMessage += element.label + ' : ' + errorMsg + '\n';
+                                let assetNumber = element.currentValue || (element.dataSource ? element.dataSource[element.bindValue] : null);
+                                errorMessage += element.label + (assetNumber ? ' : ' + assetNumber : '') + ' - ' + errorMsg + '\n';
                             }
                         });
                         return errorMessage;
                     }
 
                     this.shopFloorExecutionService.validateAllRecordAssetElementData(params).subscribe(data => {
-                        if (data.message) {
-                            let errorMessage = this.lang().FOLLOWING_RECORD_ASSET_ELEMENT_HAVE_ERRORS.replace('%1%',
-                                getErrorMessageFromErrorMap(JSON.parse(data.message), subElementsForLabel, this.lang()));
-                            this.messageDialogBoxService.show(errorMessage, MESSAGE_DIALOG_BOX.OK);
+                        if (data && data.message) {
+                            try {
+                                let errorMessage = this.lang().FOLLOWING_RECORD_ASSET_ELEMENT_HAVE_ERRORS.replace('%1%',
+                                    getErrorMessageFromErrorMap(JSON.parse(data.message), subElementsForLabel, this.lang()));
+                                this.messageDialogBoxService.show(errorMessage, MESSAGE_DIALOG_BOX.OK);
+                            } catch (e) {
+                                this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                            }
                             reject();
                         } else {
                             resolve();
                         }
+                    }, error => {
+                        reject(error);
                     });
                 } else {
                     resolve();

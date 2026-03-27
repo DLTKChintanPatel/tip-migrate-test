@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { ChangeDetectionStrategy, Component, computed, effect, Inject, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, effect, Inject, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -36,6 +36,7 @@ import { TipOperationUpdateFormComponent } from 'src/sm_client/app/components/co
 import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 @Component({
 	selector: 'operation-code-details',
     templateUrl: './operationCodeDetails.html',
@@ -52,7 +53,8 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         AssetFamilyFindFormComponent,
         RouteCodeFindFormComponent,
         ReassigneeFindFormComponent,
-        TipOperationUpdateFormComponent
+        TipOperationUpdateFormComponent,
+        TipTrueFalseValueDirective
     ],  })
 export class OperationCodeDetailsComponent extends OperationCodeCommonController implements OnInit, OnDestroy{
     operationCodeDetailsService: OperationCodeDetailsService;
@@ -172,7 +174,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService,
         operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService : TipSharedService, mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router, private activatedRoute: ActivatedRoute ) {
+        navigationService: NavigationService, tipSharedService : TipSharedService, mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router, private activatedRoute: ActivatedRoute, private readonly cdr: ChangeDetectorRef ) {
         super("operationCodeDetails", angularDataService, navigationService, operationcodedomain, tipSharedService, router);   
    
         super.activate();
@@ -302,6 +304,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.goperationPk > 0) {
             this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
         }
+
+        this.requiredToolChanged(false);
     }
 
     getCommonOperationMethods() {
@@ -677,7 +681,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     requiredToolChanged (triggerDataModified = true) {
-        if ( this.operationRecord.reqToolUsage == "T" ) {
+        if ( this.operationRecord.reqToolUsage == "T" || (this.operationRecord.reqToolUsage as any) === true ) {
+            this.operationRecord.reqToolUsage = "T";
             if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.minToolsRequired) {
                 this.operationRecord.minToolsRequired = this.domain.currentSelectedOperationRecord.minToolsRequired;
             } else {
@@ -693,6 +698,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         if (triggerDataModified) {
             this.dataModified();
         }
+        this.cdr.detectChanges();
     }
 
     openSearchOnTypeFindForm(showOrHide, index?) {
