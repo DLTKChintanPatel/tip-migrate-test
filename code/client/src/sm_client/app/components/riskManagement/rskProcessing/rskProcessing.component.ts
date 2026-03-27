@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
+import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren, signal} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -57,6 +57,7 @@ interface RskProcessingRecord extends ExtendedRskRecord {
 export class RskProcessingComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskRecord: RskProcessingRecord;
     standardView: TipQaUiElement[];
+    refreshDataSource = signal<number>(0);
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
     processingCommentAttachSettings: TipAttachmentSettings;
@@ -173,6 +174,8 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
             }
             this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             this.subscribeForRecordLockNotification();
+            // Trigger change detection for OnPush parent strategy after async layout load
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         });
     }
 

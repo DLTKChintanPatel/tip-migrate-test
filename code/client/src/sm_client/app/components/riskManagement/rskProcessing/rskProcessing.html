@@ -23,9 +23,9 @@
             [sortableOptions]="sortableOptionsAdminDrawer">
         </tip-admin-ui-drawer>
 
-        <div>
+        <div [attr.data-r]="refreshDataSource()">
             <tip-ui-sortable
-                connectWith="#RSKProcessingParentId .tipitem" 
+                connectWith="#RSKProcessingParentId .tipitem"
                 className="tipitem margin-betn-divs"
                 [(list)]="standardView"
                 [options]="sortableOptionsStandardView"
