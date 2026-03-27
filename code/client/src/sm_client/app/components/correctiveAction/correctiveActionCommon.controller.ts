@@ -100,7 +100,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     caData = signal<CaData>({});
     caDataCopy = signal<CaData>({});
     // Signal to trigger UI refresh - toggle boolean to notify tip-qa-ui components to refresh their dataSource
-    refreshDataSource = signal<boolean>(false);
+    refreshDataSource = signal<number>(0);
     caPwadmin: CaPwadmin;
     isFromCaUIConfig: boolean;
     lookUpUIElementById = signal<Map<TipQaUiElementId, TipQaUiElement>>(new Map());
@@ -494,6 +494,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                         this.assignCustomDataToElement(data.customElementsData, false, caLetter);
                     }
                 }
+                this.refreshDataSource.update(v => v + 1);
             });
         } else {
             //if we have an CA record and an elementIdList without an casn, we are creating a record
@@ -592,6 +593,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                                                 this.getMemoTextByMtsn( dataFromDb[i].textMtsn).then( data => {
                                                     customElementData[ dataFromDb[i].elementId ] = data.text;
                                                     value.memoTextOriginal = "";
+                                                    this.refreshDataSource.update(v => v + 1);
                                                 });
                                             }
                                         }
@@ -1103,47 +1105,44 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             return false;
         }
 
-        // Check if segment has edit without reversing enabled
-        // For data segments, toggle must ALWAYS be ON (even for normal editable statuses)
-        if (!element.canEditWithoutReversing) {
-            return false;
-        }
-
         const caPwAdmin = this.domain.getCaPwadmin();
 
-        // Check for closed status - requires permission 2
+        // Check for closed status - requires specific permission for closed status
+        // TFS-2456350-AJG-0003.05: CLS + Toggle OFF + Permission ON → Read-only
         if (currentStatus === 'CLS') {
-            return caPwAdmin?.alwEditWoRevCls === 'T';
+            return element.canEditWithoutReversing === true && caPwAdmin?.alwEditWoRevCls === 'T';
         }
 
         // For ALL other statuses (including normal editable statuses like NEW, NA, WCA, WFL, WCL)
         // requires permission 1
-        return caPwAdmin?.alwEditWoRev === 'T';
+        return element.canEditWithoutReversing === true && caPwAdmin?.alwEditWoRev === 'T';
     }
 
     /**
      * Determines if a segment should be read-only based on comprehensive edit checks
      * @param element The UI element
-     * @param allowedStatuses Array of statuses where edit is normally allowed
+     * @param allowedStatuses Array of statuses where edit is normally allowed for this tab
      * @returns true if element should be read-only
      * Implements requirements TFS-2456350-AJG-0006.01, 0006.02, 0006.03
      */
     isSegmentReadOnly(element: TipQaUiElement, allowedStatuses: string[]): boolean {
         // Basic permission checks
-        if (!this.domain.userHasEditAccess ||
-            !this.domain.relatedCaTypeAllowsEdit) {
+        if (!this.domain.userHasEditAccess() ||
+            !this.domain.relatedCaTypeAllowsEdit()) {
             return true;
         }
 
-        // Check if can edit without reversing
-        // For data segments, toggle + permission control editability for ALL statuses
-        if (this.canEditSegmentWithoutReversing(element, allowedStatuses)) {
-            return false; // Editable
+        const currentStatus = this.caRecord()?.caStatus;
+
+        // If status is in the normally-editable set for this tab, the feature does not apply —
+        // fields remain editable as they always were. The "Edit without Reversing" feature only
+        // adds editability for statuses outside this set.
+        if (allowedStatuses.includes(currentStatus)) {
+            return false;
         }
 
-        // If canEditSegmentWithoutReversing returned false, segment is read-only
-        // (either toggle is OFF, or toggle is ON but permission is OFF)
-        return true;
+        // Status is outside the normal editable range → check toggle + permission
+        return !this.canEditSegmentWithoutReversing(element, allowedStatuses);
     }
 
     isRelatedCATypeAllowsToProcess () {
