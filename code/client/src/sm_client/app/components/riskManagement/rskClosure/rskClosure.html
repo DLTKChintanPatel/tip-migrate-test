@@ -4,7 +4,7 @@
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
                 <button id='rskClosureButton1' class="btn btn-sm btn-primary" type="button" name="button" 
-                    [hidden]="!isFromUIConfig || !userData.isWebAdmin || !rskTypeDomain || rskTypeDomain.isScreenReadOnly"
+                    [hidden]="!isFromUIConfig || !userData.isWebAdmin || !rskTypeDomain || rskTypeDomain.isScreenReadOnly()"
                     (click)="openAddDataSegment()">
                     {{lang().ADD_DATA_SEGMENT}}
                 </button>
