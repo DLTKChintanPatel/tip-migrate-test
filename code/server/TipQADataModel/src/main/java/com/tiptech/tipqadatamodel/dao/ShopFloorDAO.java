@@ -2331,16 +2331,16 @@ public class ShopFloorDAO extends BaseDAO {
             sqlBuilder.append("ORDER BY G_WORK_ORDERS_PK DESC");
         }
         
-        // Add pagination
-        sqlBuilder.append(" OFFSET :skipRows ROWS ");
-        if (takeRows > 0) {
-            sqlBuilder.append("FETCH NEXT :takeRows ROWS ONLY");
-        }
-        
         // Create the query and set parameters
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sqlBuilder.toString());
-        
+        // Apply pagination via Hibernate so the correct dialect-specific SQL is
+        // generated for both Oracle and SQL Server (avoids named-parameter binding
+        // failures on Oracle when parameters appear inside OFFSET/FETCH clauses).
+        query.setFirstResult(skipRows.intValue());
+        if (takeRows > 0) {
+            query.setMaxResults(takeRows.intValue());
+        }
         // Set the buList parameter for the CTE
         query.setParameterList("buList", buList);
         
@@ -2351,11 +2351,6 @@ public class ShopFloorDAO extends BaseDAO {
         
         for (String key : dates.keySet()) {
             query.setParameter(key, dates.get(key));
-        }
-        
-        query.setParameter("skipRows", skipRows);
-        if (takeRows > 0) {
-            query.setParameter("takeRows", takeRows);
         }
         for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
             query.setParameter(entry.getKey(), entry.getValue());
