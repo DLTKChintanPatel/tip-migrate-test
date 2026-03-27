@@ -1710,9 +1710,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     isTraceabilityReadOnly (data) {
-        return ((data.traceBySerialNumber == 'T' && data.llSerialNumber) ||
-                (data.traceByLotCode == 'T' && data.lotCode) ||
-                (data.traceByInventoryItemNumber == 'T' && data.inventoryItemNumber)) && data.receiverNumber;
+        return false;
     }
 
     gridValueChanged(field, value) {
