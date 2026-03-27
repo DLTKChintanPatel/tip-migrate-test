@@ -113,6 +113,15 @@ public class DelaController {
     @Autowired
     private com.tiptech.tipqaservices.service.AttachmentsService attachmentsService;
 
+    @Autowired
+    private com.tiptech.tipqaservices.service.BusinessUnitService businessUnitService;
+
+    @Autowired
+    private com.tiptech.tipqadatamodel.dao.BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private com.tiptech.tipqadatamodel.dao.AccessControlDAO accessControlDAO;
+
     /**
      * Serves the Agent Card at /.well-known/agent.json
      * This is required by the A2A protocol for service discovery.
@@ -273,11 +282,38 @@ public class DelaController {
     }
 
     /**
+     * JMW-0001.01/0001.02: Returns true if the logged-in user is supplier or customer restricted
+     * and must be denied access to the Dela assistant.
+     */
+    private boolean isDelaRestrictedUser() {
+        return (userInfo.getRestrictSupplier() != null && !userInfo.getRestrictSupplier().trim().isEmpty())
+                || (userInfo.getRestrictCustomer() != null && !userInfo.getRestrictCustomer().trim().isEmpty());
+    }
+
+    /**
      * Handle message/send JSON-RPC method
      * Sends a message to the AI assistant and returns a response
      */
     private ResponseEntity<?> handleMessageSend(Object params, Object id, HttpServletRequest request) {
         try {
+            // JMW-0001.01/0001.02: Block supplier and customer restricted users
+            if (isDelaRestrictedUser()) {
+                logger.warn("DELA access denied for restricted user: {}", userInfo.getLoginId());
+                return ResponseEntity.ok(createErrorResponse(-32603,
+                        "Access denied: Dela is not available for this account type.", id));
+            }
+
+            // JMW-0001.03/0001.04: Block users with Menu Item Access = 'N' for DELA
+            com.tiptech.dela.model.DelaUserContext accessCheckContext = com.tiptech.dela.model.DelaUserContext.builder()
+                    .loginId(userInfo.getLoginId())
+                    .menuAccessMap(userInfo.getMenuAccessMap())
+                    .build();
+            if (!permissionFilterService.hasDelaAccess(accessCheckContext)) {
+                logger.warn("DELA access denied for user without menu access: {}", userInfo.getLoginId());
+                return ResponseEntity.ok(createErrorResponse(-32603,
+                        "Access denied: You do not have permission to use the Dela assistant.", id));
+            }
+
             // Extract conversation ID (or create new conversation)
             String conversationIdFromClient = extractConversationId(params);
             String conversationId = conversationService.getOrCreateConversation(
@@ -316,21 +352,73 @@ public class DelaController {
                 } else {
                     // DOCUMENT_SEARCH intent - try to answer using documents
                     try {
+                        // JMW-0001.08/0001.09: Resolve MBU/CBU allowed BU list.
+                        // getListOfCBUAndMBU() returns [currentBU] for standalone, [mbuBU + allowed CBUs]
+                        // for MBU users with allowQueryLbuCodeMaint="T", or [cbuBU, mbuBU] for CBU users.
+                        // Null guard: getListOfCBUAndMBU() calls consolidatedSecurityGroup.getAllowQueryLbuCodeMaint()
+                        // internally — if consolidatedSecurityGroup is null (no SG assigned) it throws NPE.
+                        // Fall back to single-BU so the query still works rather than crashing.
+                        java.util.List<String> allowedBUs;
+                        try {
+                            allowedBUs = businessUnitService.getListOfCBUAndMBU();
+                        } catch (NullPointerException e) {
+                            logger.warn("getListOfCBUAndMBU failed for user {} — null consolidatedSecurityGroup, falling back to single BU",
+                                    userInfo.getLoginId());
+                            allowedBUs = java.util.Collections.singletonList(userInfo.getBusinessUnit());
+                        }
+                        boolean multibu = allowedBUs != null && allowedBUs.size() > 1;
+                        // When the user has access to more than one BU, pass null to the vector search
+                        // so it returns results from all BUs; filterSearchResults() then enforces the list.
+                        // Also boost topK to 100 for multi-BU: the DelaVectorSearchService x10 multiplier
+                        // only fires when businessUnit != null, so we compensate manually here (DEF-2 fix).
+                        String searchBU = multibu ? null : userInfo.getBusinessUnit();
+                        int topK = multibu ? 100 : 10;
+
                         // Step 1: Search for relevant document chunks using ENHANCED search
                         // (includes query preprocessing and question-to-statement rewriting)
                         List<com.tiptech.dela.dto.SearchResult> searchResults = vectorSearchService.searchDocumentsEnhanced(
                                 userInfo.getLoginId(),
                                 userMessage,
-                                10, // top 10 results (increased from 5 for better recall)
-                                userInfo.getBusinessUnit()
+                                topK,
+                                searchBU
                         );
 
-                        // Apply permission filter (BU + dm_status rules)
+                        // JMW-0001.05/0001.06/0001.07: Load project access data for filter
+                        com.tiptech.tipqadatamodel.domain.GBusinessUnit buInfo =
+                                businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+                        boolean activateProjAccs = buInfo != null && "T".equals(buInfo.getActivateProjAccs());
+                        boolean inclNullProjects  = buInfo != null && "T".equals(buInfo.getInclNullProjects());
+                        String projectAccessType = "";
+                        java.util.List<String> userProjects = new java.util.ArrayList<>();
+                        if (activateProjAccs) {
+                            com.tiptech.tipqadatamodel.domain.AcIdsBum userBuInfo =
+                                    businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), userInfo.getBusinessUnit());
+                            if (userBuInfo != null && userBuInfo.getProjectAccess() != null) {
+                                projectAccessType = userBuInfo.getProjectAccess();
+                            }
+                            // Only load project list when access type is set (0001.06: blank = no enforcement)
+                            if (!projectAccessType.isEmpty()) {
+                                java.util.List<com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO> projList =
+                                        accessControlDAO.getLoginIdProjectAccess(
+                                                userInfo.getLoginId(), userInfo.getBusinessUnit(), allowedBUs);
+                                userProjects = projList.stream()
+                                        .map(com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO::getProject)
+                                        .collect(java.util.stream.Collectors.toList());
+                            }
+                        }
+
+                        // Apply permission filter (BU + dept + dm_status + project rules)
                         if (searchResults != null && !searchResults.isEmpty()) {
                             com.tiptech.dela.model.DelaUserContext userContext = com.tiptech.dela.model.DelaUserContext.builder()
                                     .loginId(userInfo.getLoginId())
                                     .businessUnit(userInfo.getBusinessUnit())
                                     .deptResp(userInfo.getDeptResp())
+                                    .allowedBusinessUnits(allowedBUs)
+                                    .menuAccessMap(userInfo.getMenuAccessMap())
+                                    .activateProjAccs(activateProjAccs)
+                                    .projectAccessType(projectAccessType)
+                                    .allowedProjects(userProjects)
+                                    .inclNullProjects(inclNullProjects)
                                     .build();
                             searchResults = permissionFilterService.filterSearchResults(searchResults, userContext);
                         }
@@ -467,6 +555,38 @@ public class DelaController {
     private void handleMessageStream(Object params, Object id, HttpServletRequest request, HttpServletResponse response) {
         String conversationId = null;
         try {
+            // JMW-0001.01/0001.02: Block supplier and customer restricted users
+            if (isDelaRestrictedUser()) {
+                logger.warn("DELA access denied for restricted user (stream): {}", userInfo.getLoginId());
+                response.setContentType("application/json");
+                response.setCharacterEncoding("UTF-8");
+                response.setStatus(HttpServletResponse.SC_OK);
+                PrintWriter errorWriter = response.getWriter();
+                ObjectMapper mapper = new ObjectMapper();
+                errorWriter.write(mapper.writeValueAsString(createErrorResponse(-32603,
+                        "Access denied: Dela is not available for this account type.", id)));
+                errorWriter.flush();
+                return;
+            }
+
+            // JMW-0001.03/0001.04: Block users with Menu Item Access = 'N' for DELA
+            com.tiptech.dela.model.DelaUserContext accessCheckContext = com.tiptech.dela.model.DelaUserContext.builder()
+                    .loginId(userInfo.getLoginId())
+                    .menuAccessMap(userInfo.getMenuAccessMap())
+                    .build();
+            if (!permissionFilterService.hasDelaAccess(accessCheckContext)) {
+                logger.warn("DELA access denied for user without menu access (stream): {}", userInfo.getLoginId());
+                response.setContentType("application/json");
+                response.setCharacterEncoding("UTF-8");
+                response.setStatus(HttpServletResponse.SC_OK);
+                PrintWriter accessWriter = response.getWriter();
+                ObjectMapper accessMapper = new ObjectMapper();
+                accessWriter.write(accessMapper.writeValueAsString(createErrorResponse(-32603,
+                        "Access denied: You do not have permission to use the Dela assistant.", id)));
+                accessWriter.flush();
+                return;
+            }
+
             logger.debug("message/stream called for user: {}", userInfo.getLoginId());
 
             String conversationIdFromClient = extractConversationId(params);
@@ -516,21 +636,73 @@ public class DelaController {
                 } else {
                     // DOCUMENT_SEARCH intent - try to answer using documents
                     try {
+                        // JMW-0001.08/0001.09: Resolve MBU/CBU allowed BU list.
+                        // getListOfCBUAndMBU() returns [currentBU] for standalone, [mbuBU + allowed CBUs]
+                        // for MBU users with allowQueryLbuCodeMaint="T", or [cbuBU, mbuBU] for CBU users.
+                        // Null guard: getListOfCBUAndMBU() calls consolidatedSecurityGroup.getAllowQueryLbuCodeMaint()
+                        // internally — if consolidatedSecurityGroup is null (no SG assigned) it throws NPE.
+                        // Fall back to single-BU so the query still works rather than crashing.
+                        java.util.List<String> allowedBUs;
+                        try {
+                            allowedBUs = businessUnitService.getListOfCBUAndMBU();
+                        } catch (NullPointerException e) {
+                            logger.warn("getListOfCBUAndMBU failed for user {} — null consolidatedSecurityGroup, falling back to single BU",
+                                    userInfo.getLoginId());
+                            allowedBUs = java.util.Collections.singletonList(userInfo.getBusinessUnit());
+                        }
+                        boolean multibu = allowedBUs != null && allowedBUs.size() > 1;
+                        // When the user has access to more than one BU, pass null to the vector search
+                        // so it returns results from all BUs; filterSearchResults() then enforces the list.
+                        // Also boost topK to 100 for multi-BU: the DelaVectorSearchService x10 multiplier
+                        // only fires when businessUnit != null, so we compensate manually here (DEF-2 fix).
+                        String searchBU = multibu ? null : userInfo.getBusinessUnit();
+                        int topK = multibu ? 100 : 10;
+
                         // Step 1: Search for relevant document chunks using ENHANCED search
                         // (includes query preprocessing and question-to-statement rewriting)
                         List<com.tiptech.dela.dto.SearchResult> searchResults = vectorSearchService.searchDocumentsEnhanced(
                                 userInfo.getLoginId(),
                                 userMessage,
-                                10, // top 10 results (increased from 5 for better recall)
-                                userInfo.getBusinessUnit()
+                                topK,
+                                searchBU
                         );
 
-                        // Apply permission filter (BU + dm_status rules)
+                        // JMW-0001.05/0001.06/0001.07: Load project access data for filter
+                        com.tiptech.tipqadatamodel.domain.GBusinessUnit buInfo =
+                                businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+                        boolean activateProjAccs = buInfo != null && "T".equals(buInfo.getActivateProjAccs());
+                        boolean inclNullProjects  = buInfo != null && "T".equals(buInfo.getInclNullProjects());
+                        String projectAccessType = "";
+                        java.util.List<String> userProjects = new java.util.ArrayList<>();
+                        if (activateProjAccs) {
+                            com.tiptech.tipqadatamodel.domain.AcIdsBum userBuInfo =
+                                    businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), userInfo.getBusinessUnit());
+                            if (userBuInfo != null && userBuInfo.getProjectAccess() != null) {
+                                projectAccessType = userBuInfo.getProjectAccess();
+                            }
+                            // Only load project list when access type is set (0001.06: blank = no enforcement)
+                            if (!projectAccessType.isEmpty()) {
+                                java.util.List<com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO> projList =
+                                        accessControlDAO.getLoginIdProjectAccess(
+                                                userInfo.getLoginId(), userInfo.getBusinessUnit(), allowedBUs);
+                                userProjects = projList.stream()
+                                        .map(com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO::getProject)
+                                        .collect(java.util.stream.Collectors.toList());
+                            }
+                        }
+
+                        // Apply permission filter (BU + dept + dm_status + project rules)
                         if (searchResults != null && !searchResults.isEmpty()) {
                             com.tiptech.dela.model.DelaUserContext userContext = com.tiptech.dela.model.DelaUserContext.builder()
                                     .loginId(userInfo.getLoginId())
                                     .businessUnit(userInfo.getBusinessUnit())
                                     .deptResp(userInfo.getDeptResp())
+                                    .allowedBusinessUnits(allowedBUs)
+                                    .menuAccessMap(userInfo.getMenuAccessMap())
+                                    .activateProjAccs(activateProjAccs)
+                                    .projectAccessType(projectAccessType)
+                                    .allowedProjects(userProjects)
+                                    .inclNullProjects(inclNullProjects)
                                     .build();
                             searchResults = permissionFilterService.filterSearchResults(searchResults, userContext);
                         }
@@ -924,7 +1096,7 @@ public class DelaController {
      * Strips the raw "HTTP 4xx:" prefix, parses the JSON body for the real reason,
      * and returns a sentence the user can act on directly.
      */
-    private String buildHttpErrorMessage(org.springframework.web.client.HttpClientErrorException e, String providerName) {
+    private String buildHttpErrorMessage(org.springframework.web.client.HttpStatusCodeException e, String providerName) {
         int status = e.getStatusCode().value();
         String rawBody = e.getResponseBodyAsString();
 
@@ -956,22 +1128,53 @@ public class DelaController {
 
         // Build clean message based on HTTP status
         switch (status) {
+            // ── 4xx Client Errors ──────────────────────────────────────────────────
+            case 400:
+                if (extractedMessage != null) {
+                    return providerName + ": Bad request — " + extractedMessage;
+                }
+                return providerName + ": Bad request (400). Check your model name and request parameters.";
             case 401:
-                return providerName + ": Authentication failed. Your API Key is invalid or not recognized. Please check your credentials.";
+                return providerName + ": Authentication failed (401). Your API Key is invalid or not recognized. Please check your credentials.";
+            case 402:
+                return providerName + ": Payment required (402). Your account quota may be exhausted or billing is not active.";
             case 403:
                 if (extractedMessage != null) {
                     return providerName + ": " + extractedMessage + " Please generate a new token from your provider console.";
                 }
-                return providerName + ": Access denied. Your API Key may be expired or lack the required permissions.";
+                return providerName + ": Access denied (403). Your API Key may be expired or lack the required permissions.";
             case 404:
-                return providerName + ": Endpoint not found. Check that the URL and model name are correct.";
+                return providerName + ": Endpoint not found (404). Check that the URL and model name are correct.";
+            case 408:
+                return providerName + ": Request timed out (408). The provider took too long to respond — try again.";
+            case 413:
+                return providerName + ": Request too large (413). Reduce the input size or max tokens value.";
+            case 422:
+                if (extractedMessage != null) {
+                    return providerName + ": Invalid request (422) — " + extractedMessage;
+                }
+                return providerName + ": Unprocessable request (422). Check your model name and configuration values.";
             case 429:
-                return providerName + ": Rate limit exceeded. Too many requests — wait a moment and try again.";
+                return providerName + ": Rate limit exceeded (429). Too many requests — wait a moment and try again.";
+            // ── 5xx Server Errors ──────────────────────────────────────────────────
+            case 500:
+                if (extractedMessage != null) {
+                    return providerName + ": Internal server error (500) — " + extractedMessage;
+                }
+                return providerName + ": Internal server error (500). The AI provider encountered an unexpected error — try again.";
+            case 502:
+                return providerName + ": Bad gateway (502). A proxy or load balancer between the client and the provider returned an error — try again.";
+            case 503:
+                return providerName + ": Service unavailable (503). The AI provider is temporarily down — wait a moment and try again.";
+            case 504:
+                return providerName + ": Gateway timeout (504). The request took too long — check your network or try again.";
+            case 529:
+                return providerName + ": Service overloaded (529). The AI provider is under heavy load — wait a moment and try again.";
             default:
                 if (extractedMessage != null) {
-                    return providerName + ": " + extractedMessage;
+                    return providerName + ": " + extractedMessage + " (HTTP " + status + ")";
                 }
-                return providerName + ": Request failed with status " + status + ". Check your configuration.";
+                return providerName + ": Request failed with HTTP status " + status + ". Check your configuration and try again.";
         }
     }
 
@@ -1102,6 +1305,9 @@ public class DelaController {
 
         } catch (org.springframework.web.client.HttpClientErrorException e) {
             logger.error("Embedding endpoint test failed with HTTP error: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
+            throw new RuntimeException(buildHttpErrorMessage(e, providerName));
+        } catch (org.springframework.web.client.HttpServerErrorException e) {
+            logger.error("Embedding endpoint test failed with HTTP server error: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
             throw new RuntimeException(buildHttpErrorMessage(e, providerName));
         } catch (Exception e) {
             logger.error("Embedding endpoint test failed: {}", e.getMessage());
@@ -1251,6 +1457,9 @@ public class DelaController {
 
         } catch (org.springframework.web.client.HttpClientErrorException e) {
             logger.error("Completion endpoint test failed with HTTP error: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
+            throw new RuntimeException(buildHttpErrorMessage(e, providerName));
+        } catch (org.springframework.web.client.HttpServerErrorException e) {
+            logger.error("Completion endpoint test failed with HTTP server error: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
             throw new RuntimeException(buildHttpErrorMessage(e, providerName));
         } catch (Exception e) {
             logger.error("Completion endpoint test failed: {}", e.getMessage());

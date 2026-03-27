@@ -36,9 +36,17 @@
                     
                     <div class="active-box" style="display: inline-block;">
                         <input type="checkbox" id="requireCompleteCM" class="ng-pristine ng-untouched ng-valid ng-empty"
-                            [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmType.dmTypeExt.requireCompleteCm" 
+                            [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmType.dmTypeExt.requireCompleteCm"
                             (ngModelChange)="dataModified()" />
                         <label class="ng-binding" title="{{lang().REQUIRE_COMPLETE_CM_RECORD_FOR_DOCUMENT_REVISION_RELEASE}}">{{lang().REQUIRE_COMPLETE_CM_RECORD_FOR_DOCUMENT_REVISION_RELEASE}}</label>
+                    </div>
+                    <br>
+                    <div class="active-box" style="display: inline-block;">
+                        <input type="checkbox" id="includeInDela"
+                            [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="Y" falseValue="N" [(ngModel)]="domain.dmType.includeInDela"
+                            (ngModelChange)="domain.setEditedDMType('includeInDela', domain.dmType.includeInDela)"
+                            (focus)="helpModalListener(lang().INCLUDE_IN_DELA_SEARCH_RESULTS, 'Include_Docs_in_Dela_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:6')" />
+                        <label class="ng-binding" title="{{lang().INCLUDE_IN_DELA_SEARCH_RESULTS}}">{{lang().INCLUDE_IN_DELA_SEARCH_RESULTS}}</label>
                     </div>
                 </div>
             </fieldset>
