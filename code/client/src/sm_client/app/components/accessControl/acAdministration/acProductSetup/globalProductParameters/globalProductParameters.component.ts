@@ -55,6 +55,10 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginal);
             this.domain.saveCancel();
             this.domain.dispatchEvent('RESET_COMMENT_ATTACHMENT');
+            // Clear any DELA validation state (red borders + error popup) left from a failed save attempt
+            if (this.domain.resetDelaValidation) {
+                this.domain.resetDelaValidation();
+            }
         });
     }
 
