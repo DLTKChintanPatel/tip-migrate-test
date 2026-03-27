@@ -331,8 +331,10 @@
           lazy-init="true">
         <property name="permissionCheckEnabled" value="${dela.security.permission.check.enabled}"/>
         <property name="auditEnabled" value="${dela.security.audit.enabled}"/>
-        <!-- Export control filtering via ExportLicenseService -->
+        <!-- Export control filtering via ExportLicenseService (JMW-0002) -->
         <property name="exportLicenseService" ref="ExportLicenseService"/>
+        <!-- DmType DAO for OBS/VD and supersede filtering (JMW-0005) -->
+        <property name="dmTypeDAO" ref="DMTypeDAO"/>
     </bean>
 
     <!-- Vector Search Service -->
