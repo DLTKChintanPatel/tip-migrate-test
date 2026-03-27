@@ -20,7 +20,7 @@
             [sortableOptions]="sortableOptionsAdminDrawer">
         </tip-admin-ui-drawer>
 
-        <div>
+        <div [attr.data-r]="refreshDataSource()">
             <tip-ui-sortable *ngIf="isFromUIConfig || (generalView && generalView.length > 0)"
                 connectWith="#RSKClosureParentId .tipitem" 
                 className="row tipitem margin-betn-divs"
