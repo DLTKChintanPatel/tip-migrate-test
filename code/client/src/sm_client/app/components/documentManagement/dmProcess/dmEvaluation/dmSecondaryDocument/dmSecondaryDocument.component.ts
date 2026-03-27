@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, viewChild, signal, ChangeDetectionStrategy } from "@angular/core";
+import { Component, OnInit, OnDestroy, viewChild, signal, effect, ChangeDetectionStrategy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -38,20 +38,22 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
         super("dmParentDocument", domain, tipSharedService, dmProcessService, notificationService, router);
         this.domain = domain;
         this.angularDataService = angularDataService;
+
+        effect(() => {
+            const dmData = this.domain.dmData();
+            if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' &&
+                dmData && dmData.dmRecord && dmData.dmRecord.dmStatus === "WE" &&
+                dmData.dmType && dmData.dmType.activateSecdDocManagement === "T" && this.domain.screenViewOnly() == false && this.hasTypeEditAccess()) {
+                this.relationIsScreenReadOnly.set(false);
+            } else {
+                this.relationIsScreenReadOnly.set(true);
+            }
+        });
     }
 
 	ngOnInit(): void {
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
-
-        const dmData = this.domain.dmData();
-        if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' &&
-            dmData && dmData.dmRecord && dmData.dmRecord.dmStatus === "WE" &&
-            dmData.dmType.activateSecdDocManagement === "T" && this.domain.screenViewOnly() == false && this.hasTypeEditAccess()) {
-            this.relationIsScreenReadOnly.set(false);
-        } else {
-            this.relationIsScreenReadOnly.set(true);
-        }
 
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
             this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
@@ -116,10 +118,10 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
                         if (data.message) {
 							this.showWarningMessage(data.message);
                         } else if (data.dmDocument) {
-                            this.domain.dmData.update(dmData => {
-                                dmData.dmRecord = data.dmDocument;
-                                return dmData;
-                            });
+                            this.domain.dmData.update(dmData => ({
+                                ...dmData,
+                                dmRecord: data.dmDocument
+                            }));
                             this.domain.makeDmCopy();
                         }
                     });
@@ -163,10 +165,10 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
                         if (data.message) {
 							this.showWarningMessage(data.message);
                         } else if (data.dmDocument) {
-                            this.domain.dmData.update(dmData => {
-                                dmData.dmRecord = data.dmDocument;
-                                return dmData;
-                            });
+                            this.domain.dmData.update(dmData => ({
+                                ...dmData,
+                                dmRecord: data.dmDocument
+                            }));
                             this.domain.makeDmCopy();
                         }
                     });
