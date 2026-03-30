@@ -1,5 +1,5 @@
 'use strict';
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {GlobalProductParametersCommonController} from "./globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "./globalProductParameters.domain";
@@ -31,7 +31,8 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(globalProductParametersService: GlobalProductParametersService,
-                globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router) {
+                globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router,
+                private cdr: ChangeDetectorRef) {
         super("globalProductParameters", globalProductParametersDomain, tipSharedService, router);
 
         this.domain = globalProductParametersDomain;
@@ -51,13 +52,19 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
     }
 
     cancelData() : void {
+        // Clear DELA validation state first so popup and red borders disappear immediately
+        if (this.domain.resetDelaValidation) {
+            this.domain.resetDelaValidation();
+        }
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginal);
             this.domain.saveCancel();
             this.domain.dispatchEvent('RESET_COMMENT_ATTACHMENT');
-            // Clear any DELA validation state (red borders + error popup) left from a failed save attempt
-            if (this.domain.resetDelaValidation) {
-                this.domain.resetDelaValidation();
+            this.cdr.detectChanges();
+            // Trigger the AI Agent child's own CD — it lives in a router-outlet subtree
+            // that is not reached by the parent's detectChanges()
+            if (this.domain.onCancelRecord) {
+                this.domain.onCancelRecord();
             }
         });
     }

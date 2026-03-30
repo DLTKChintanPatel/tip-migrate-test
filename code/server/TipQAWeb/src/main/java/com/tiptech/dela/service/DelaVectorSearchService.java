@@ -158,6 +158,9 @@ public class DelaVectorSearchService {
                 result.setDeptNumber((String) raw.get("deptNumber"));
                 result.setProjectCode((String) raw.get("projectCode"));
                 result.setPartNumbers((String) raw.get("partNumbers")); // JMW-0002
+                result.setDmTypeCode((String) raw.get("dmTypeCode"));   // JMW-0005/0003
+                result.setSuperseded((String) raw.get("superseded"));   // JMW-0005
+                result.setProgramCode((String) raw.get("programCode")); // JMW-0004
                 searchResults.add(result);
             }
 
