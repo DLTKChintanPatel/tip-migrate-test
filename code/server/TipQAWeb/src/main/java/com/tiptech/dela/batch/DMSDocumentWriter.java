@@ -254,7 +254,7 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
         if (source.getPartNumbers() != null && !source.getPartNumbers().isEmpty()) {
             metadata.put("part_numbers", source.getPartNumbers());
         }
-        // JMW-0005: superseded flag — stored as 'Y' or 'N'; null from DB treated as 'N'
+        // JMW-0005: superseded flag — DB stores 'T' (superseded) or 'F' (not superseded); null from DB treated as 'F'
         metadata.put("superseded", source.getSuperseded() != null ? source.getSuperseded() : "N");
         // JMW-0004: program code — only stored when non-null; absence means no program code on this doc
         if (source.getProgramCode() != null && !source.getProgramCode().isEmpty()) {

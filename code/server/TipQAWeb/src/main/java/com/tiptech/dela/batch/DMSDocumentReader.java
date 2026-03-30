@@ -758,7 +758,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
             doc.setDocumentStoredAs(rs.getString("DOCUMENT_STORED_AS"));
             doc.setProject(rs.getString("PROJECT"));
             doc.setPartNumbers(rs.getString("PART_NUMBERS")); // JMW-0002: nullable, null = no associated part numbers
-            doc.setSuperseded(rs.getString("DOC_SUPERSEDED")); // JMW-0005: 'Y' if superseded, null otherwise
+            doc.setSuperseded(rs.getString("DOC_SUPERSEDED")); // JMW-0005: 'T' if superseded, 'F'/null otherwise (DB stores T/F — see AttachmentsDAO)
             doc.setProgramCode(rs.getString("PROGRAM_CODE"));  // JMW-0004: nullable, null = no program code
             doc.setFileSizeBytes(0L); // File size not available in DM_RELEASED table
             return doc;
