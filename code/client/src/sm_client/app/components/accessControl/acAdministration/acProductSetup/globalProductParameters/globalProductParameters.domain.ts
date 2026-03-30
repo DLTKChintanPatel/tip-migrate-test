@@ -43,6 +43,7 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
     validateDelaSetup: (() => boolean) | null = null;
     validateDelaSetupForEnable: (() => boolean) | null = null;
     resetDelaValidation: (() => void) | null = null;
+    onCancelRecord: (() => void) | null = null;
 
     constructor() {
         super();

@@ -267,10 +267,10 @@ public class ObsoleteCleanupTasklet implements Tasklet {
                                 logger.warn("  DMSN={} BU={} not matched in TIP DB (DMSN exists under BUs: {}) — skipping conservatively",
                                     dmsn, bu, tipBuStatuses.keySet());
                             }
-                        } else if ("OBS".equals(currentStatus) || "VD".equals(currentStatus)) {
-                            logger.debug("  DMSN={} BU={} status='{}' in TIP DB — marking obsolete", dmsn, bu, currentStatus);
-                            obsolete.computeIfAbsent(dmsn, k -> new LinkedHashSet<>()).add(bu);
                         }
+                        // JMW-0005: OBS/VD docs are intentionally kept in the DELA index.
+                        // DelaPermissionFilterService Rule 3 controls visibility at query time
+                        // based on DmType.alwViewObsDoc / alwViewSupersededDoc per DM Type.
                         // REL/WE/WA/WR → still active, leave in dela
                     }
                 }

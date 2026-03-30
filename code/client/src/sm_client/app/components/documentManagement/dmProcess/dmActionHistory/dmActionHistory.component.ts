@@ -240,6 +240,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
+            quillInstane._dxInstance = instance;
             removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.dmActionHistoryCommentsComponent(), editorConfig);
