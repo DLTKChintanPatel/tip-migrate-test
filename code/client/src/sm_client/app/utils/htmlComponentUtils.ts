@@ -140,7 +140,9 @@ export function addSingleCustomElementToEditor(customElements: SfeTipQaUiElement
         renderer.setAttribute(dsSpanElement, "contenteditable", "false");
 
         let htmlCode = '<p></p><br><p>' + dsSpanElement.outerHTML + '</p><br>';
-        tinyMceEditorElem.execCommand('mceInsertContent', false, htmlCode);
+        if (tinyMceEditorElem?.initialized) {
+            tinyMceEditorElem.execCommand('mceInsertContent', false, htmlCode);
+        }
     }
     // let htmlCode = '<br><span id="element' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
     // parentScope.specificInstructionRecord.specificInstruction = parentScope.specificInstructionRecord.specificInstruction + htmlCode;
