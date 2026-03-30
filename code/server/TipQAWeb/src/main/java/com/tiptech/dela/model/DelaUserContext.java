@@ -37,6 +37,13 @@ public class DelaUserContext implements Serializable {
     private String projectAccessType;
     private List<String> allowedProjects;
     private boolean inclNullProjects;
+    // JMW-0003: all security groups for this user — DM Type SG Relations filtering (Rule 6)
+    // UserInfo.getSecurityGroups() returns List<String>; a user can have multiple SGs via AC_ID_SECGRP_REL
+    private List<String> securityGroups;
+    // JMW-0004: program code access control fields
+    private boolean programCodeControlEnabled;  // GBusinessUnitExt.activateAcByProgCode = 'T'
+    private String programCodeAccessType;        // 'A' = Allow-only, 'D' = Deny
+    private List<String> programCodeList;        // allow or deny list of program codes for this user+BU
 
     // Constructors
 
@@ -68,6 +75,10 @@ public class DelaUserContext implements Serializable {
         private String projectAccessType;
         private List<String> allowedProjects;
         private boolean inclNullProjects;
+        private List<String> securityGroups;
+        private boolean programCodeControlEnabled;
+        private String programCodeAccessType;
+        private List<String> programCodeList;
 
         public Builder loginId(String loginId) {
             this.loginId = loginId;
@@ -124,6 +135,26 @@ public class DelaUserContext implements Serializable {
             return this;
         }
 
+        public Builder securityGroups(List<String> securityGroups) {
+            this.securityGroups = securityGroups;
+            return this;
+        }
+
+        public Builder programCodeControlEnabled(boolean programCodeControlEnabled) {
+            this.programCodeControlEnabled = programCodeControlEnabled;
+            return this;
+        }
+
+        public Builder programCodeAccessType(String programCodeAccessType) {
+            this.programCodeAccessType = programCodeAccessType;
+            return this;
+        }
+
+        public Builder programCodeList(List<String> programCodeList) {
+            this.programCodeList = programCodeList;
+            return this;
+        }
+
         public DelaUserContext build() {
             DelaUserContext context = new DelaUserContext();
             context.loginId = this.loginId;
@@ -137,6 +168,10 @@ public class DelaUserContext implements Serializable {
             context.projectAccessType = this.projectAccessType;
             context.allowedProjects = this.allowedProjects;
             context.inclNullProjects = this.inclNullProjects;
+            context.securityGroups = this.securityGroups;
+            context.programCodeControlEnabled = this.programCodeControlEnabled;
+            context.programCodeAccessType = this.programCodeAccessType;
+            context.programCodeList = this.programCodeList;
             return context;
         }
     }
@@ -211,6 +246,17 @@ public class DelaUserContext implements Serializable {
     public boolean isInclNullProjects() { return inclNullProjects; }
     public void setInclNullProjects(boolean inclNullProjects) { this.inclNullProjects = inclNullProjects; }
 
+    public List<String> getSecurityGroups() { return securityGroups; }
+    public void setSecurityGroups(List<String> securityGroups) { this.securityGroups = securityGroups; }
+
+    public boolean isProgramCodeControlEnabled() { return programCodeControlEnabled; }
+    public void setProgramCodeControlEnabled(boolean programCodeControlEnabled) { this.programCodeControlEnabled = programCodeControlEnabled; }
+
+    public String getProgramCodeAccessType() { return programCodeAccessType; }
+    public void setProgramCodeAccessType(String programCodeAccessType) { this.programCodeAccessType = programCodeAccessType; }
+
+    public List<String> getProgramCodeList() { return programCodeList; }
+    public void setProgramCodeList(List<String> programCodeList) { this.programCodeList = programCodeList; }
 
     @Override
     public String toString() {

@@ -1499,8 +1499,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         String workOrder = (String) queryResult[5];
                         if (!validatedWorkOrderMap.containsKey(workOrder)) {
                             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM record coming to the interface before Work Order, Work Order :" + workOrder, logs);
-                            currentDate = null;
-                            processAgentDTO.setCurrentDate(currentDate);
+                            Date hostRecordDate = (Date) queryResult[0];
+                            if (hostRecordDate != null && hostRecordDate.after(currentDate)) {
+                                currentDate = hostRecordDate;
+                            }
                             continue;
                         }
                         processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, snSetup, interfaceAgentLogDTO);

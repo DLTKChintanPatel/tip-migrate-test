@@ -347,4 +347,22 @@ public class ProgramDAO extends BaseDAO {
             return false;
         }
     }
+
+    /**
+     * Returns all program codes assigned to a user+BU from G_PROGRAM_CODE_REL.
+     * Used by DelaController to populate DelaUserContext.programCodeList for filtering with loginId+BU program code access control
+     */
+    public List<String> getProgramCodesByLoginIdAndBU(String loginId, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        String hql = "SELECT rel.programCode FROM GProgramCodeRel rel " +
+                     "WHERE rel.loginid = :loginId AND rel.businessUnit = :businessUnit";
+        Query<String> query = session.createQuery(hql, String.class);
+        query.setParameter("loginId", loginId);
+        query.setParameter("businessUnit", businessUnit);
+        try {
+            return query.getResultList();
+        } catch (Exception e) {
+            return new java.util.ArrayList<>();
+        }
+    }
 }

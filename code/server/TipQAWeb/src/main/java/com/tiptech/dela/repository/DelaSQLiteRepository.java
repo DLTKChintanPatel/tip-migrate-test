@@ -265,6 +265,9 @@ public class DelaSQLiteRepository {
                 "  indexing_error TEXT," +
                 "  project_code TEXT," +
                 "  part_numbers TEXT," +
+                "  dm_type_code TEXT," +
+                "  superseded CHAR(1) DEFAULT 'N'," +
+                "  program_code VARCHAR(50)," +
                 "  PRIMARY KEY (dmsn, business_unit)," +
                 "  CONSTRAINT valid_status CHECK (dm_status IN ('R', 'A', 'D', 'V'))" +
                 ")"
@@ -283,6 +286,24 @@ public class DelaSQLiteRepository {
                 logger.info("✓ Migration: added part_numbers column to dela_documents");
             } catch (Exception e) {
                 logger.debug("part_numbers column already exists in dela_documents (migration skipped)");
+            }
+            try {
+                jdbcTemplate.execute("ALTER TABLE dela_documents ADD COLUMN dm_type_code TEXT");
+                logger.info("✓ Migration: added dm_type_code column to dela_documents");
+            } catch (Exception e) {
+                logger.debug("dm_type_code column already exists in dela_documents (migration skipped)");
+            }
+            try {
+                jdbcTemplate.execute("ALTER TABLE dela_documents ADD COLUMN superseded CHAR(1) DEFAULT 'N'");
+                logger.info("✓ Migration: added superseded column to dela_documents");
+            } catch (Exception e) {
+                logger.debug("superseded column already exists in dela_documents (migration skipped)");
+            }
+            try {
+                jdbcTemplate.execute("ALTER TABLE dela_documents ADD COLUMN program_code VARCHAR(50)");
+                logger.info("✓ Migration: added program_code column to dela_documents");
+            } catch (Exception e) {
+                logger.debug("program_code column already exists in dela_documents (migration skipped)");
             }
 
             // Create FTS5 full-text search table
@@ -407,24 +428,28 @@ public class DelaSQLiteRepository {
             String sql = "INSERT OR REPLACE INTO dela_documents " +
                 "(dmsn, business_unit, dept_number, dm_status, file_name, file_type, " +
                 "document_title, revision_number, document_path, content_type, chunk_count, " +
-                "project_code, part_numbers, " +
+                "project_code, part_numbers, dm_type_code, superseded, program_code, " +
                 "indexed_date, last_modified, indexing_status) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'completed')";
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'completed')";
+            //    1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16
 
             jdbcTemplate.update(sql,
-                dmsn,
-                metadata.get("businessUnit"),
-                metadata.get("deptNumber"),
-                metadata.get("dm_status"),
-                metadata.get("fileName"),
-                metadata.get("fileType"),
-                metadata.get("documentTitle"),
-                metadata.get("revisionNumber"),
-                metadata.get("documentPath"),
-                metadata.get("contentType"),
-                chunkCount,
-                metadata.get("projectCode"),   // JMW-0001.05: project code access control
-                metadata.get("part_numbers")   // JMW-0002: associated part numbers for export control
+                dmsn,                              // 1
+                metadata.get("businessUnit"),      // 2
+                metadata.get("deptNumber"),        // 3
+                metadata.get("dm_status"),         // 4
+                metadata.get("fileName"),          // 5
+                metadata.get("fileType"),          // 6
+                metadata.get("documentTitle"),     // 7
+                metadata.get("revisionNumber"),    // 8
+                metadata.get("documentPath"),      // 9
+                metadata.get("contentType"),       // 10
+                chunkCount,                        // 11
+                metadata.get("projectCode"),       // 12 JMW-0001.05: project code access control
+                metadata.get("part_numbers"),      // 13 JMW-0002: associated part numbers for export control
+                metadata.get("dmTypeCode"),        // 14 JMW-0005/0003: dm type code for DmType cache lookup
+                metadata.get("superseded"),        // 15 JMW-0005: superseded flag
+                metadata.get("program_code")       // 16 JMW-0004: program code access control
             );
 
             logger.debug("Saved document metadata for DMSN: {}", dmsn);
@@ -997,53 +1022,59 @@ public class DelaSQLiteRepository {
         logger.info("BATCH INSERT SHARDED: Using shard {} (capacity: {}/{})",
             shard.getTableName(), shard.getCurrentCount(), shard.getMaxElements());
 
-        // Get starting rowid
-        long startingRowid = pythonVectorService.getNextRowid();
-        logger.debug("BATCH INSERT SHARDED: Starting rowid: {}", startingRowid);
+        // Synchronize on rowidLock to make getNextRowid → batchInsertIntoShard → updateEmbeddingSequence
+        // atomic. Without this lock, concurrent Spring Batch threads (throttleLimit=4) each call
+        // getNextRowid() before either has inserted, producing overlapping rowid ranges (e.g. both
+        // start at 100 and collide at 101–163). The same lock also serializes .hnsw file writes,
+        // preventing "Index seems to be corrupted or unsupported" errors from vectorlite.
+        synchronized (rowidLock) {
+            long startingRowid = pythonVectorService.getNextRowid();
+            logger.debug("BATCH INSERT SHARDED: Starting rowid: {}", startingRowid);
 
-        // Build batch: List of (rowid, embedding) pairs
-        List<Map.Entry<Long, List<Double>>> batch = new ArrayList<>();
-        List<Long> rowids = new ArrayList<>();
+            // Build batch: List of (rowid, embedding) pairs
+            List<Map.Entry<Long, List<Double>>> batch = new ArrayList<>();
+            List<Long> rowids = new ArrayList<>();
 
-        for (int i = 0; i < embeddings.size(); i++) {
-            long rowid = startingRowid + i;
-            batch.add(new java.util.AbstractMap.SimpleEntry<>(rowid, embeddings.get(i)));
-            rowids.add(rowid);
-        }
+            for (int i = 0; i < embeddings.size(); i++) {
+                long rowid = startingRowid + i;
+                batch.add(new java.util.AbstractMap.SimpleEntry<>(rowid, embeddings.get(i)));
+                rowids.add(rowid);
+            }
 
-        // Call Python batch insert into shard
-        int insertedCount = pythonVectorService.batchInsertIntoShard(
-            shard.getTableName(),
-            batch,
-            dimension
-        );
+            // Call Python batch insert into shard
+            int insertedCount = pythonVectorService.batchInsertIntoShard(
+                shard.getTableName(),
+                batch,
+                dimension
+            );
 
-        if (insertedCount == embeddings.size()) {
-            logger.info("BATCH INSERT SHARDED: ✓ Successfully inserted {} embeddings into shard {}",
-                insertedCount, shard.getTableName());
+            if (insertedCount == embeddings.size()) {
+                logger.info("BATCH INSERT SHARDED: ✓ Successfully inserted {} embeddings into shard {}",
+                    insertedCount, shard.getTableName());
 
-            // Update shard count
-            shardManager.incrementShardCount(shard.getShardId(), insertedCount);
+                // Update shard count
+                shardManager.incrementShardCount(shard.getShardId(), insertedCount);
 
-            // Update sequence to reserve rowids for next batch
-            updateEmbeddingSequence(insertedCount);
+                // Update sequence to reserve rowids for next batch
+                updateEmbeddingSequence(insertedCount);
 
-            return rowids;
-        } else if (insertedCount > 0) {
-            logger.warn("BATCH INSERT SHARDED: Partial success - inserted {}/{} embeddings",
-                insertedCount, embeddings.size());
+                return rowids;
+            } else if (insertedCount > 0) {
+                logger.warn("BATCH INSERT SHARDED: Partial success - inserted {}/{} embeddings",
+                    insertedCount, embeddings.size());
 
-            // Update shard count for partial success
-            shardManager.incrementShardCount(shard.getShardId(), insertedCount);
+                // Update shard count for partial success
+                shardManager.incrementShardCount(shard.getShardId(), insertedCount);
 
-            // Update sequence for partial inserts too
-            updateEmbeddingSequence(insertedCount);
+                // Update sequence for partial inserts too
+                updateEmbeddingSequence(insertedCount);
 
-            return rowids.subList(0, insertedCount);
-        } else {
-            logger.error("BATCH INSERT SHARDED: ✗ Failed to insert embeddings into shard {}",
-                shard.getTableName());
-            return new ArrayList<>();
+                return rowids.subList(0, insertedCount);
+            } else {
+                logger.error("BATCH INSERT SHARDED: ✗ Failed to insert embeddings into shard {}",
+                    shard.getTableName());
+                return new ArrayList<>();
+            }
         }
     }
 
@@ -1802,7 +1833,10 @@ public class DelaSQLiteRepository {
                .append("  d.dm_status, ")
                .append("  d.dept_number, ")
                .append("  d.project_code, ")   // JMW-0001.05
-               .append("  d.part_numbers ")    // JMW-0002
+               .append("  d.part_numbers, ")   // JMW-0002
+               .append("  d.dm_type_code, ")   // JMW-0005/0003: for DmType cache lookup at filter time
+               .append("  d.superseded, ")     // JMW-0005: superseded flag
+               .append("  d.program_code ")    // JMW-0004: program code access control
                .append("FROM dela_document_chunks c ")
                .append("INNER JOIN dela_documents d ON d.dmsn = c.dmsn ")
                .append("WHERE c.vector_id IN (");
@@ -1853,6 +1887,9 @@ public class DelaSQLiteRepository {
                 result.put("deptNumber", rs.getString("dept_number"));
                 result.put("projectCode", rs.getString("project_code"));   // JMW-0001.05
                 result.put("partNumbers", rs.getString("part_numbers"));   // JMW-0002
+                result.put("dmTypeCode", rs.getString("dm_type_code"));    // JMW-0005/0003
+                result.put("superseded", rs.getString("superseded"));      // JMW-0005
+                result.put("programCode", rs.getString("program_code"));   // JMW-0004
                 result.put("similarityScore", similarity);
                 result.put("distance", distance);
 

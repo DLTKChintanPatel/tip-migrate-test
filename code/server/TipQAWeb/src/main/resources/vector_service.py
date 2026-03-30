@@ -600,7 +600,10 @@ def insert_embedding_into_shard(db_path, table_name, rowid, embedding_json, dime
         # Connect and load extension
         conn = sqlite3.connect(db_path, timeout=30.0)
         conn.enable_load_extension(True)  # Enable extension loading
+        conn.execute("PRAGMA journal_mode=WAL")
+        conn.execute("PRAGMA busy_timeout=30000")
         if not load_vectorlite(conn):
+            conn.close()
             return {"success": False, "error": "Failed to load vectorlite extension"}
 
         cursor = conn.cursor()
@@ -620,6 +623,10 @@ def insert_embedding_into_shard(db_path, table_name, rowid, embedding_json, dime
         return {"success": True, "rowid": rowid, "shard": table_name}
 
     except Exception as e:
+        try:
+            conn.close()
+        except Exception:
+            pass
         return {"success": False, "error": str(e), "shard": table_name}
 
 
