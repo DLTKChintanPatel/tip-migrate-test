@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml, removeEmptyTablesFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import { makeModalResizableAndDraggable, showModal, hideModal, removeNegativeTabIndexFromExistingModals } from '../../../utils/htmlComponentUtils';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
@@ -87,6 +87,14 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
         // the component is marked dirty by an event. Directly push the value into the
         // DevExtreme instance so the editor renders the correct content immediately.
         if (this.zoomMemoHtmlEditorComponent?.instance) {
+            // MS Office tables are pasted as raw HTML outside Quill's blot tree.
+            // option('value', ...) only updates Quill blots and does NOT clear raw DOM nodes.
+            // Clear any raw tables from a previous session before re-rendering from the data source.
+            const quillInstance = this.zoomMemoHtmlEditorComponent.instance.getQuillInstance();
+            if (quillInstance?.root) {
+                Array.from(quillInstance.root.querySelectorAll('table'))
+                    .forEach((t: any) => t.parentNode?.removeChild(t));
+            }
             this.zoomMemoHtmlEditorComponent.instance.option('value', this.zoomMemoTextValue);
         }
     }
@@ -117,6 +125,13 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     }
 
     zoomMemoFormClickOk () {
+        // setupEmptyTableCleanup runs in setTimeout(0) and may not have fired yet when the user
+        // clicks OK immediately after deleting table content. Synchronously strip empty tables
+        // from the current instance value so the data source and inline editor get clean HTML.
+        if (!this.zoomElement?.isSummaryElement && this.zoomMemoHtmlEditorComponent?.instance) {
+            const raw = this.zoomMemoHtmlEditorComponent.instance.option('value');
+            this.zoomMemoTextValue = removeEmptyTablesFromHtml(raw);
+        }
         const dataSourceValue = this.getDataSourceValue(this.zoomElement.dataSource);
         if (!lodash.isEqual(this.zoomMemoTextValue, dataSourceValue[this.zoomElement.bindValue])) {
             this.updateDataSource(this.zoomElement.dataSource, this.zoomElement.bindValue as string, this.zoomMemoTextValue);
@@ -131,6 +146,11 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
             this.onOkClicked.emit(zoomMemoFormResponse);
         }
         hideModal(this.zoomMemoComponent.nativeElement);
+
+        // OnPush blocks [(value)] updates set programmatically — push directly into the DevExtreme instance.
+        if (this.zoomElement.onZoomClose) {
+            this.zoomElement.onZoomClose(this.zoomMemoTextValue);
+        }
 
         if (this.restoreTabIndex) {
             this.restoreTabIndex();

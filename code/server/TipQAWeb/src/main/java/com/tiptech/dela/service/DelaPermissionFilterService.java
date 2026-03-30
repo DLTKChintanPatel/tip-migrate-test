@@ -32,6 +32,15 @@ public class DelaPermissionFilterService {
     private boolean auditEnabled = true;
     // JMW-0002: injected via Spring XML setter
     private ExportLicenseService exportLicenseService;
+    // JMW-0005: injected via Spring XML setter — for DmType-aware OBS/VD/supersede filtering (Rule 3)
+    private com.tiptech.tipqadatamodel.dao.DMTypeDAO dmTypeDAO;
+
+    public void setDmTypeDAO(com.tiptech.tipqadatamodel.dao.DMTypeDAO dmTypeDAO) {
+        this.dmTypeDAO = dmTypeDAO;
+        if (dmTypeDAO == null) {
+            logger.warn("DELA: dmTypeDAO not injected — OBS/VD/supersede filtering (JMW-0005) will use restrictive defaults");
+        }
+    }
 
     /**
      * Filter documents based on user permissions
@@ -97,6 +106,23 @@ public class DelaPermissionFilterService {
         List<com.tiptech.dela.dto.SearchResult> authorized = new ArrayList<>();
         int deniedCount = 0;
 
+        // JMW-0005: Bulk-load DmType records for all unique (dmTypeCode|businessUnit) pairs in this result set.
+        // Prevents N+1 DB calls in the filter loop. Use '|' separator to avoid key collision with hyphens in codes.
+        java.util.Map<String, com.tiptech.tipqadatamodel.domain.DmType> dmTypeCache = new java.util.HashMap<>();
+        if (dmTypeDAO != null) {
+            for (com.tiptech.dela.dto.SearchResult r : results) {
+                if (r.getDmTypeCode() != null) {
+                    String key = r.getDmTypeCode() + "|" + r.getBusinessUnit();
+                    if (!dmTypeCache.containsKey(key)) {
+                        com.tiptech.tipqadatamodel.domain.DmType dt = dmTypeDAO.getDmType(
+                            java.util.Collections.singletonList(r.getBusinessUnit()), r.getDmTypeCode());
+                        dmTypeCache.put(key, dt);  // dt may be null — null-safe handling in loop below
+                    }
+                }
+            }
+            logger.debug("JMW-0005: Loaded {} DmType entries for result set of {} docs", dmTypeCache.size(), results.size());
+        }
+
         for (com.tiptech.dela.dto.SearchResult result : results) {
 
             // Rule 1: Business Unit must match — either exact single-BU match, or within the
@@ -127,10 +153,38 @@ public class DelaPermissionFilterService {
                 }
             }
 
-            // Rule 3: Document status must be Released ('R') or Approved ('A')
+            // Rule 3: Document status — OBS/VD and superseded filtered by DmType config (JMW-0005)
+            // OBS and VD both stored as 'V' by mapDmStatusToSingleChar(); REL='R', WE/WA/WR='A'
             String dmStatus = result.getDmStatus();
-            if (dmStatus == null || (!dmStatus.equals("R") && !dmStatus.equals("A"))) {
-                logger.debug("Access denied: invalid dm_status '{}' for DMSN: {}", dmStatus, result.getDmsn());
+            boolean isObsOrVd = "V".equals(dmStatus);
+            boolean isSuperseded = "Y".equalsIgnoreCase(result.getSuperseded());
+
+            if (isObsOrVd || isSuperseded) {
+                com.tiptech.tipqadatamodel.domain.DmType dmType = null;
+                if (result.getDmTypeCode() != null) {
+                    dmType = dmTypeCache.get(result.getDmTypeCode() + "|" + result.getBusinessUnit());
+                }
+                if (isObsOrVd) {
+                    // Deny if DmType not found or does not allow OBS/VD download
+                    boolean obsAllowed = dmType != null && "Y".equalsIgnoreCase(dmType.getAlwViewObsDoc());
+                    if (!obsAllowed) {
+                        logger.debug("Access denied (JMW-0005): OBS/VD doc dmTypeCode={} DMSN={}", result.getDmTypeCode(), result.getDmsn());
+                        deniedCount++;
+                        continue;
+                    }
+                }
+                if (isSuperseded) {
+                    boolean supersededAllowed = dmType != null && "Y".equalsIgnoreCase(dmType.getAlwViewSupersededDoc());
+                    if (!supersededAllowed) {
+                        logger.debug("Access denied (JMW-0005): superseded doc dmTypeCode={} DMSN={}", result.getDmTypeCode(), result.getDmsn());
+                        deniedCount++;
+                        continue;
+                    }
+                }
+            }
+            // Reject any unknown status (not REL, WE/WA/WR, OBS, or VD)
+            if (!isObsOrVd && !"R".equals(dmStatus) && !"A".equals(dmStatus)) {
+                logger.debug("Access denied: unknown dm_status '{}' for DMSN: {}", dmStatus, result.getDmsn());
                 deniedCount++;
                 continue;
             }
@@ -189,6 +243,31 @@ public class DelaPermissionFilterService {
                 // DEF-2: warn so misconfigured deploys don't silently bypass export control
                 logger.warn("JMW-0002 BYPASSED: exportLicenseService not wired — part(s) '{}' for DMSN:{} not export-checked",
                         partNumbers, result.getDmsn());
+            }
+
+            // Rule 7: Program Code Access Control (JMW-0004)
+            // Only active when BU has activateAcByProgCode='T' AND user has program code relations ('A' or 'D').
+            // Docs with no program code (programCode == null) are never restricted by this rule.
+            if (userContext.isProgramCodeControlEnabled() && result.getProgramCode() != null) {
+                String docProgramCode = result.getProgramCode().trim();
+                String accessType = userContext.getProgramCodeAccessType();
+                java.util.List<String> codeList = userContext.getProgramCodeList();
+                if ("D".equals(accessType)) {
+                    // Deny mode: exclude if doc's program code is in user's deny list
+                    if (codeList != null && codeList.contains(docProgramCode)) {
+                        logger.debug("Access denied (JMW-0004 Deny): programCode={} DMSN={}", docProgramCode, result.getDmsn());
+                        deniedCount++;
+                        continue;
+                    }
+                } else if ("A".equals(accessType)) {
+                    // Allow-only mode: only include if doc's program code is in allow list
+                    if (codeList == null || !codeList.contains(docProgramCode)) {
+                        logger.debug("Access denied (JMW-0004 Allow-only): programCode={} not in allow list DMSN={}", docProgramCode, result.getDmsn());
+                        deniedCount++;
+                        continue;
+                    }
+                }
+                // accessType null/empty = not enabled at user level (JMW-0004.01 skip path)
             }
 
             authorized.add(result);

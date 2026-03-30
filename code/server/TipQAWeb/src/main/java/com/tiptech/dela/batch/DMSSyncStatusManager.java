@@ -192,6 +192,37 @@ public class DMSSyncStatusManager {
     }
 
     /**
+     * Get complete summary of the last sync from DMS_SYNC_STATUS.
+     *
+     * Used as a fallback in DmsBatchController.getBatchJobStatus() when Spring Batch
+     * metadata is unavailable (e.g. in-memory JobRepository cleared after server restart).
+     * DMS_SYNC_STATUS is persisted in SQL Server and survives restarts.
+     *
+     * @return Map with keys SYNC_STATUS, JOB_EXECUTION_ID, START_TIME, END_TIME,
+     *         DURATION_SECONDS, TOTAL_DOCUMENTS_PROCESSED, SUCCESSFUL_DOCUMENTS,
+     *         FAILED_DOCUMENTS, TOTAL_CHUNKS_CREATED, LAST_PROCESSED_DMSN,
+     *         LAST_PROCESSED_BUSINESS_UNIT — or null if no record found.
+     */
+    public java.util.Map<String, Object> getLastSyncSummary() {
+        init();
+        try {
+            String sql = selectTop1() +
+                " SYNC_STATUS, JOB_EXECUTION_ID, START_TIME, END_TIME, DURATION_SECONDS," +
+                " TOTAL_DOCUMENTS_PROCESSED, SUCCESSFUL_DOCUMENTS, FAILED_DOCUMENTS," +
+                " TOTAL_CHUNKS_CREATED, LAST_PROCESSED_DMSN, LAST_PROCESSED_BUSINESS_UNIT\n" +
+                "FROM DMS_SYNC_STATUS\n" +
+                "WHERE JOB_NAME = ?\n" +
+                "ORDER BY ID DESC" + fetchFirst1();
+
+            List<java.util.Map<String, Object>> rows = jdbcTemplate.queryForList(sql, JOB_NAME);
+            return rows.isEmpty() ? null : rows.get(0);
+        } catch (Exception e) {
+            logger.error("Error getting last sync summary: {}", e.getMessage());
+            return null;
+        }
+    }
+
+    /**
      * Get blocking reason (for error messages)
      */
     public String getBlockingReason() {
