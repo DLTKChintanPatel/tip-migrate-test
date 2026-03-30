@@ -615,6 +615,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
+            quillInstane._dxInstance = instance;
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
                     this.updateTaskPlanText();
@@ -630,6 +631,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
+            quillInstane._dxInstance = instance;
             removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.dmTaskCodeComments(), editorConfig);
@@ -640,6 +642,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
+            quillInstane._dxInstance = instance;
             removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.dmTaskTemplateComments(), editorConfig);
@@ -651,6 +654,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
+            quillInstane._dxInstance = instance;
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
                     this.updateResultText();
