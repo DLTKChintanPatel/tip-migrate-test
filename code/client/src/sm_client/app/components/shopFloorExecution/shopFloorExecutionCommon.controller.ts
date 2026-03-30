@@ -6704,6 +6704,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (this.shopToolsGridData().length > 0 && this.reqToolListingData().length > 0) {
             this.compareToolNumAndAssetNum();
         }
+        this.reqToolListingData.update(list => [...list]);
     }
 
     normalizeAllReqAsset(): void {

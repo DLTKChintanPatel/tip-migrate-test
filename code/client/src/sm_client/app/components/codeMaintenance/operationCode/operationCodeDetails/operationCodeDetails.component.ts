@@ -641,6 +641,11 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     saveRequiredToolRecord() {
         if (!this.requiredToolsEdit) {
+            this.requiredToolsList.update(list => {
+                const newList = [...list];
+                newList[this.requiredToolselectedIndex] = {...this.customEditField()};
+                return newList;
+            });
             if (this.operationRecord.minToolsRequired < this.requiredToolsList().length) {
                 this.operationRecord.minToolsRequired = this.operationRecord.minToolsRequired + 1;
             }
