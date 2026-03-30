@@ -8,7 +8,7 @@
                         (click)="openTaskPlanning()" [disabled]="disableTaskPlanButton()" 
                         [hidden]="isFromUIConfig">{{lang().TASK_PLANNING}}</button>
                     <button id='rskProcessingButton2' class="btn btn-sm btn-primary" type="button" name="button" 
-                        [hidden]="!isFromUIConfig || !userData.isWebAdmin || !rskTypeDomain || rskTypeDomain.isScreenReadOnly"
+                        [hidden]="!isFromUIConfig || !userData.isWebAdmin || !rskTypeDomain || rskTypeDomain.isScreenReadOnly()"
                         (click)="openAddDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
@@ -23,9 +23,9 @@
             [sortableOptions]="sortableOptionsAdminDrawer">
         </tip-admin-ui-drawer>
 
-        <div>
+        <div [attr.data-r]="refreshDataSource()">
             <tip-ui-sortable
-                connectWith="#RSKProcessingParentId .tipitem" 
+                connectWith="#RSKProcessingParentId .tipitem"
                 className="tipitem margin-betn-divs"
                 [(list)]="standardView"
                 [options]="sortableOptionsStandardView"

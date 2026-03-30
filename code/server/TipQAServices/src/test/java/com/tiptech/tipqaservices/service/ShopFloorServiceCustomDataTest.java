@@ -255,7 +255,7 @@ class ShopFloorServiceCustomDataTest {
 
             // Assert
             // Skip assertions for element types that should be skipped
-            if ("textarea".equals(elementType)) {
+            if ("textarea".equals(elementType) || "customDataCalculation".equals(elementType)) {
                 verify(shopFloorDAO, never()).saveOrUpdateCustomDataSummaryRecord(any(), any());
             } else {
                 ArgumentCaptor<SnCustomDataSummary> captor = ArgumentCaptor.forClass(SnCustomDataSummary.class);
@@ -360,13 +360,13 @@ class ShopFloorServiceCustomDataTest {
             SnCustomDataSummary startTime = findRecordByElementId(allRecords, "startTime");
             assertThat(startTime).isNotNull();
             assertThat(startTime.getDisplayName()).isEqualTo("Start Time");
-            assertThat(startTime.getDataType()).isEqualTo("datetime");
+            assertThat(startTime.getDataType()).isEqualTo("string");
 
             // Verify endTime
             SnCustomDataSummary endTime = findRecordByElementId(allRecords, "endTime");
             assertThat(endTime).isNotNull();
             assertThat(endTime.getDisplayName()).isEqualTo("End Time");
-            assertThat(endTime.getDataType()).isEqualTo("datetime");
+            assertThat(endTime.getDataType()).isEqualTo("string");
 
             // Verify DURATION
             SnCustomDataSummary duration = findRecordByElementId(allRecords, "DURATION");

@@ -929,7 +929,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		if (this.domain.getIsCaCreating() && (!this.caRecord()?.casn || this.caRecord().casn === 0)) {
 			return;
 		}
-		if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
+		if (!this.canEditWithoutReverse() && !this.canEditThisStatus()) {
 			return;
 		}
 		const allowedStatuses = ['WFL'];

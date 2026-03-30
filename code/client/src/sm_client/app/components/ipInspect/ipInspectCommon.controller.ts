@@ -1317,22 +1317,22 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
     defaultTraceable () {
-        if ( this.ipTraceGridData ) {
-            for ( let i = 0; i < this.ipTraceGridData.length; i++ ) {
+        if ( this.ipTraceGridData() ) {
+            for ( let i = 0; i < this.ipTraceGridData().length; i++ ) {
                 if ( this.dateCode() ) {
-                    this.ipTraceGridData[i].dateCode = this.dateCode().toUpperCase();
+                    this.ipTraceGridData()[i].dateCode = this.dateCode().toUpperCase();
                 } else {
-                    delete this.ipTraceGridData[i].dateCode;
+                    delete this.ipTraceGridData()[i].dateCode;
                 }
                 if ( this.lotCode() ) {
-                    this.ipTraceGridData[i].lotCode = this.lotCode().toUpperCase();
+                    this.ipTraceGridData()[i].lotCode = this.lotCode().toUpperCase();
                 } else {
-                    delete this.ipTraceGridData[i].lotCode;
+                    delete this.ipTraceGridData()[i].lotCode;
                 }
                 if ( this.heatCode() ) {
-                    this.ipTraceGridData[i].heatCode = this.heatCode().toUpperCase();
+                    this.ipTraceGridData()[i].heatCode = this.heatCode().toUpperCase();
                 } else {
-                    delete this.ipTraceGridData[i].heatCode;
+                    delete this.ipTraceGridData()[i].heatCode;
                 }
             }
             this.dateCode.set(null);
@@ -1363,12 +1363,12 @@ export class IpInspectCommonController extends BaseComponentController {
             }
 
             //TWJ-4371: if only one lot code entered and qty is empty, then quantity should default to lot quantity
-            if (this.ipTraceGridData.length == 1 && isNullOrEmpty(this.ipTraceGridData[0].quantity) && !this.isSerialized()) {
-                this.ipTraceGridData[0].quantity = this.newRec().lotQty;
+            if (this.ipTraceGridData().length == 1 && isNullOrEmpty(this.ipTraceGridData()[0].quantity) && !this.isSerialized()) {
+                this.ipTraceGridData()[0].quantity = this.newRec().lotQty;
             }
 
             this.domain.ipDto.serialList = [];
-            this.domain.ipDto.serialList = structuredClone( this.ipTraceGridData );
+            this.domain.ipDto.serialList = structuredClone( this.ipTraceGridData() );
             this.domain.ipDto.serialList.forEach( function(elem) {
                 if ( elem.dateCode ) {
                     elem.dateCode = elem.dateCode.toUpperCase();

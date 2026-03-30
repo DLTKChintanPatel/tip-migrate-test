@@ -562,11 +562,17 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 });
                 this.populateWoToBatchData();
 
-                const hadCustomDataFields = !objectIsEmpty(this.customDataFields);
+                const previousCustomDataKeys = new Set(Object.keys(this.customDataFields || {}));
                 this.customDataFields = data.customDataFields;
 
                 const nowHasCustomDataFields = !objectIsEmpty(this.customDataFields);
-                if (!hadCustomDataFields && nowHasCustomDataFields && queryType === 'SFE_WO_ROUTE') {
+                // Fire addCustomSegmentInGrid whenever new column keys appear in customDataFields,
+                // not just on the empty→non-empty transition. This ensures recordAsset columns
+                // (whose keys are added by populateCustomDataSegments after first save, e.g.
+                // "5_Record_Asset_Family") are added to the grid even when other columns were
+                // already present from a prior query.
+                const hasNewCustomDataKeys = Object.keys(this.customDataFields || {}).some(k => !previousCustomDataKeys.has(k));
+                if (hasNewCustomDataKeys && nowHasCustomDataFields && queryType === 'SFE_WO_ROUTE') {
                     setTimeout(() => {
                         this.addCustomSegmentInGrid(queryType);
                     }, 100);

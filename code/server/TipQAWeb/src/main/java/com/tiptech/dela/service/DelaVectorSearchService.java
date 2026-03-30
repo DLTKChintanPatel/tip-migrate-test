@@ -154,8 +154,31 @@ public class DelaVectorSearchService {
                 result.setBusinessUnit((String) raw.get("businessUnit"));
                 result.setUploadedBy((String) raw.get("uploadedBy"));
                 result.setFileType((String) raw.get("fileType"));
+                result.setDmStatus((String) raw.get("dmStatus"));
+                result.setDeptNumber((String) raw.get("deptNumber"));
+                result.setProjectCode((String) raw.get("projectCode"));
+                result.setPartNumbers((String) raw.get("partNumbers")); // JMW-0002
+                result.setDmTypeCode((String) raw.get("dmTypeCode"));   // JMW-0005/0003
+                result.setSuperseded((String) raw.get("superseded"));   // JMW-0005
+                result.setProgramCode((String) raw.get("programCode")); // JMW-0004
                 searchResults.add(result);
             }
+
+            // JMW-0002 DEF-1: Deduplicate by DMSN keeping highest-score SearchResult per document.
+            // Both the enrichment chunk ("[Associated Part Numbers: ...]") and real content chunks
+            // can match the same query, causing the same document to appear twice in results.
+            int beforeDedup = searchResults.size();
+            java.util.Map<String, SearchResult> dmsnMap = new java.util.LinkedHashMap<>();
+            for (SearchResult r : searchResults) {
+                String dmsn = r.getDmsn();
+                if (!dmsnMap.containsKey(dmsn) ||
+                        r.getSimilarityScore() > dmsnMap.get(dmsn).getSimilarityScore()) {
+                    dmsnMap.put(dmsn, r);
+                }
+            }
+            searchResults = new ArrayList<>(dmsnMap.values());
+            logger.debug("After DMSN deduplication: {} unique documents (was {} chunks)",
+                searchResults.size(), beforeDedup);
 
             if (searchResults.size() > topK) {
                 logger.debug("Limiting results from {} to requested topK={}", searchResults.size(), topK);
@@ -393,12 +416,23 @@ public class DelaVectorSearchService {
         for (int i = 0; i < results.size(); i++) {
             SearchResult result = results.get(i);
 
+            // JMW-0002 DEF-3: Skip enrichment chunks — they contain synthetic metadata text like
+            // "[Associated Part Numbers: ABC-123]" which was added at index time for vector
+            // searchability only. Sending it to the LLM as document content confuses the model.
+            // The document is still cited in Sources[] via its title/DMSN.
+            String chunkText = result.getChunkText();
+            if (chunkText != null && chunkText.startsWith("[Associated Part Numbers:")) {
+                logger.debug("Skipping enrichment chunk for DMSN:{} (part number metadata — not LLM context)",
+                    result.getDmsn());
+                continue;
+            }
+
             // Format: [Document Title - Chunk N] Content
             String formattedChunk = String.format(
                 "[%s - Chunk %d]\n%s\n\n",
                 result.getDocumentTitle(),
                 result.getChunkIndex() + 1,
-                result.getChunkText()
+                chunkText
             );
 
             // Check if adding this chunk would exceed max length

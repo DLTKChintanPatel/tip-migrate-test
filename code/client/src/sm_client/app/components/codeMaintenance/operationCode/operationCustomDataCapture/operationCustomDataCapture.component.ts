@@ -761,9 +761,9 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 });
                 for (const element of groupsToShow) {
                     let elem = lodash.cloneDeep(elementToView);
-                    elem.required = false;       // config preview — don't show required validation
-                    elem.drawRedBorder = false;   // config preview — don't show red border
-                    elem.isReadOnly = true;       // config preview — always read-only
+                    elem.required = element.isRequired == 'T';
+                    elem.drawRedBorder = elem.required;
+                    elem.isReadOnly = this.screenIsViewOnly;
                     let label;
                     if (this.segmentRecord.assetInputType == 'assetNumber') {
                         label = this.getVariMessage("RECORD_ASSET_NUMBER_WHEN_USED");

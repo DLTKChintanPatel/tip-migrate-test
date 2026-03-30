@@ -881,7 +881,7 @@
 <div *ngIf="element.elementType == 'image'" [hidden]="!element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12">
-			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<img id="{{element.id}}" [src]="element.dataSource[element.bindValue]" alt="" style="width:300px; height:100px;">
 		</div>
@@ -1022,7 +1022,7 @@
 <div *ngIf="element.elementType == 'group'" [hidden]="!element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12">
-			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<hr>
 		</div>
@@ -1145,7 +1145,7 @@
 <div *ngIf="element.elementType == 'datetimewithstamp' && !element.embeddedHtml" [hidden]="!element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 		</div>
@@ -1231,7 +1231,7 @@
 <!-- input: Double date ??
 -->
 <div *ngIf="element.elementType == 'doubleDate'" [hidden]="!element.isVisible">
-	<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+	<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 	<span [hidden]="!element.isRequired" class="required">*</span>
 	<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 	<div class="row no-gutters">
@@ -1265,6 +1265,9 @@
 <!-- Data Segment: recordAsset
 -->
 <div *ngIf="element.elementType == 'recordAsset' && !element.embeddedHtml" [hidden]="!element.isVisible">
+	<div class="col-sm-12">
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+	</div>
 	<div class="row" *ngFor="let subElement of element.subElements; trackBy: trackByIndex">
 		<div class="col-sm-12">
 			<label>{{subElement.label}}</label>
@@ -1631,7 +1634,7 @@
 		<div class="col-sm-12">
 			<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
-			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 			<tip-date-field
 			inputId="{{element.id}}"
 			type="date"
@@ -1871,7 +1874,7 @@
 		<label>{{lang()['REQUIRED']}}</label>
 	</span>
 	<span id="{{element.elementId}}" contenteditable="false" [ngClass]="{'elem-span': element.updateElement }">
-		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 		<input id="{{element.id}}" type="text" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" maxlength="{{element.maxlength}}"
@@ -1906,7 +1909,7 @@
 		<label>{{lang()['REQUIRED']}}</label>
 	</span>
 	<span id="{{element.elementId}}" contenteditable="false" [(ngModel)]="input" [ngClass]="{'elem-span': element.updateElement }">
-		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 		<input id="{{element.id}}" type="checkbox" [(ngModel)]="element.dataSource[element.bindValue]" [readonly]="element.isReadOnly"
@@ -1929,7 +1932,7 @@
 		<label>{{lang()['REQUIRED']}}</label>
 	</span>
 	<span id="{{element.elementId}}" contenteditable="false" [(ngModel)]="input" [ngClass]="{'elem-span': element.updateElement }">
-		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 		<tip-qa-ui-check-box [element]="element" [(value)]="element.dataSource[element.bindValue]" [isDisabled]="element.isReadOnly || element.isDisabled">
@@ -1950,7 +1953,7 @@
 		<label>{{lang()['REQUIRED']}}</label>
 	</span>
 	<span id="{{element.elementId}}" contenteditable="false" [(ngModel)]="input" [ngClass]="{'elem-span': element.updateElement }">
-		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 		<input id="{{element.id}}" type="checkbox" [(ngModel)]="element.dataSource[element.bindValue]" [readonly]="element.isReadOnly"
@@ -1976,7 +1979,7 @@
 		<label>{{lang()['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
-		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 		<tip-date-field
@@ -2013,7 +2016,7 @@
 		<label>{{lang()['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
-		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 		<tip-date-field
@@ -2069,7 +2072,7 @@
 		<label>{{lang()['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
-		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 		<input id="{{element.id}}" type="text" validate-number maxlength="{{element.maxlength}}" min="{{element.numMinValue}}"
@@ -2113,7 +2116,7 @@
 		<label>{{lang()['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
-			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<tip-date-field
 				inputId="{{element.id}}"
@@ -2157,7 +2160,7 @@
 		<label>{{lang()['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
-		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 		<dx-html-editor id='tip-qa-uiHTMLEditor4' name="{{element.bindValue}}" class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" height="83px" valueType="html"
@@ -2184,7 +2187,7 @@
 		<label>{{lang()['REQUIRED']}}</label>
 	</span>
 	<span>
-		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 		<dx-html-editor id="{{element.id ? element.id+'_uiHTMLEditorId' : element.bindValue+'_uiHTMLEditorId'}}" class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
@@ -2219,7 +2222,7 @@
 		<label>{{lang()['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
-		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 		<select id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]" style="width: 200px;" class="customElementInputBox"
@@ -2241,7 +2244,7 @@
 		<input id='tip-qa-ui31' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang()['REQUIRED']}}</label>
 	</span>
-	<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+	<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 	<span [hidden]="!element.isRequired" class="required">*</span>
 	<span class="row has-feedback">
 		<span style="margin-bottom: 5px; display: block;">
@@ -2399,7 +2402,7 @@
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
 		<span>
-			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 		</span>
 		<span class="row">

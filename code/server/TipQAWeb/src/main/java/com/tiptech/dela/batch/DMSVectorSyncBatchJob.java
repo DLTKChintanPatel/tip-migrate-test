@@ -101,7 +101,8 @@ public class DMSVectorSyncBatchJob {
      * Thread Safety:
      * - Reader: Auto-wrapped in SynchronizedItemStreamReader by Spring Batch
      * - Processor: Already thread-safe (no shared state)
-     * - Writer: Synchronized by Spring Batch (only one thread writes at a time)
+     * - Writer: NOT synchronized by Spring Batch — multiple threads call write() simultaneously
+     *           (throttleLimit=4); .hnsw writes are serialized via rowidLock in DelaSQLiteRepository
      *
      * Configuration via dela.properties:
      * - dms.sync.thread.pool.size (default: 4)

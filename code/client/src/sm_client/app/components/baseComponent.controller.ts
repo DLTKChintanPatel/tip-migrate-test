@@ -86,11 +86,9 @@ class BaseComponentController {
     workOrderStatusList: any;
     workOrderStatusListWithEmptyString: any;
     appDomain: AppDomain;
-    angularDataService: AngularDataService;
     recordLockIsProcessing: boolean;
 
-    constructor(public name: string, angularDataService: AngularDataService, public navigationService: NavigationService, domain: DomainInterface|null, public tipSharedService: TipSharedService, protected router: Router) {
-        this.angularDataService = angularDataService;
+    constructor(public name: string, public angularDataService: AngularDataService, public navigationService: NavigationService, domain: DomainInterface|null, public tipSharedService: TipSharedService, protected router: Router) {
         USER.set(this, this.angularDataService.getUser());
         this.initialize();
         this.selectBoxInstance = {}; //dropdown menu of config list

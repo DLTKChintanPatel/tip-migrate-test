@@ -159,13 +159,11 @@
                                 id="gppAIAgentEmbeddingRateLimit"
                                 type="number"
                                 class="form-control"
-                                [class.is-invalid]="isRateLimitInvalid()"
+                                [class.is-invalid]="embeddingValidated && isRateLimitInvalid()"
                                 [disabled]="domain.viewOnly"
                                 (ngModelChange)="onFieldChange()"
                                 [(ngModel)]="domain.currentSelectedRecord.aiAgentEmbeddingRateLimit"
                                 placeholder=""
-                                min="1"
-                                max="1000"
                                 required>
                         </div>
                     </div>
@@ -268,13 +266,11 @@
                                 id="gppAIAgentMaxTokens"
                                 type="number"
                                 class="form-control"
-                                [class.is-invalid]="isMaxTokensInvalid()"
+                                [class.is-invalid]="completionValidated && isMaxTokensInvalid()"
                                 [disabled]="domain.viewOnly"
                                 (ngModelChange)="onFieldChange()"
                                 [(ngModel)]="domain.currentSelectedRecord.aiAgentMaxTokens"
                                 placeholder=""
-                                min="1"
-                                max="100000"
                                 required>
                         </div>
                     </div>
@@ -320,10 +316,11 @@
                                         id="gppIndexStartDate"
                                         type="text"
                                         class="form-control date-picker-inline"
+                                        [class.is-invalid]="indexingValidated && isIndexStartDateInvalid()"
                                         [disabled]="domain.viewOnly || domain.currentSelectedRecord.indexingOption !== 'fromDate'"
                                         (ngModelChange)="onFieldChange()"
                                         [(ngModel)]="domain.currentSelectedRecord.indexStartDate"
-                                        placeholder="DD/MM/YYYY"
+                                        placeholder="MM/DD/YYYY"
                                         tipDatePicker
                                         style="width: 150px; display: inline-block; margin-left: 8px;">
                                 </label>
@@ -358,12 +355,11 @@
                                         (change)="onDocumentTypeSelect($event)"
                                         [value]="''">
                                         <option value="" disabled selected>Select types...</option>
-                                        <option value="word" [disabled]="isDocumentTypeSelected('word')">{{lang().AI_AGENT_DOC_TYPE_WORD || 'Word Processing'}}</option>
-                                        <option value="pdf" [disabled]="isDocumentTypeSelected('pdf')">{{lang().AI_AGENT_DOC_TYPE_PDF || 'PDF'}}</option>
-                                        <option value="images" [disabled]="isDocumentTypeSelected('images')">{{lang().AI_AGENT_DOC_TYPE_IMAGES || 'Imaging'}}</option>
-                                        <option value="excel" [disabled]="isDocumentTypeSelected('excel')">{{lang().AI_AGENT_DOC_TYPE_EXCEL || 'XLS'}}</option>
-                                        <option value="powerpoint" [disabled]="isDocumentTypeSelected('powerpoint')">{{lang().AI_AGENT_DOC_TYPE_POWERPOINT || 'PowerPoint'}}</option>
-                                        <option value="text" [disabled]="isDocumentTypeSelected('text')">{{lang().AI_AGENT_DOC_TYPE_TEXT || 'Text Files'}}</option>
+                                        <option value="word" [disabled]="isDocumentTypeSelected('word')">Word Processing (.doc, .docx, .odt, .rtf, .txt)</option>
+                                        <option value="spreadsheets" [disabled]="isDocumentTypeSelected('spreadsheets')">Spreadsheets (.xls, .xlsx, .ods, .csv)</option>
+                                        <option value="presentations" [disabled]="isDocumentTypeSelected('presentations')">Presentations (.ppt, .pptx, .odp)</option>
+                                        <option value="pdf" [disabled]="isDocumentTypeSelected('pdf')">PDF (.pdf)</option>
+                                        <option value="images" [disabled]="isDocumentTypeSelected('images')">Images (.jpg, .jpeg, .png, .gif, .bmp, .tiff)</option>
                                     </select>
                                 </div>
                             </div>

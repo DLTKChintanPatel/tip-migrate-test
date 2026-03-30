@@ -351,12 +351,12 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     }
 
     partNumberFindFormGridClickOK(partNumberSelectedRows) {
-        //angular.element("#partNumberQuery").modal("hide");
         hideModal("#partNumberQuery");
         if (partNumberSelectedRows.length > 0) {
-            const currentRecord = this.domain.currentSelectedSpecificInstructionRecord();
-            currentRecord.partNumber = partNumberSelectedRows[0].partNumber;
-            this.domain.currentSelectedSpecificInstructionRecord.set(currentRecord);
+            this.domain.currentSelectedSpecificInstructionRecord.update(r => ({
+                ...r,
+                partNumber: partNumberSelectedRows[0].partNumber
+            }));
         }
     }
 
@@ -367,30 +367,36 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         if (this.domain.alwEditRouteInspStepOnly()) {
             this.findFormParams.launchExternalTypeList = this.domain.allowedOpMethods();
         }
-        //showModal("#OperationFind");
-        this.operationFindFormComponent()?.showFindForm();
-       // openOperationFindForm( this, findFormParams );
+        // Directly set lookupParams on the child before calling showFindForm() so that
+        // setAppliesToCheckbox() inside showFindForm() reads the correct params.
+        // The parent is OnPush, so the [lookupParams] template binding won't propagate
+        // until the next CD cycle — which is AFTER showFindForm() has already run.
+        const opFindForm = this.operationFindFormComponent();
+        if (opFindForm) {
+            opFindForm.lookupParams = this.findFormParams;
+            opFindForm.showFindForm();
+        }
     }
 
     selectOperationFind(selectRow) {
         hideModal("#OperationFind");
-        const currentRecord = this.domain.currentSelectedSpecificInstructionRecord();
-        currentRecord.operationCode = selectRow[0].operationCode;
-        this.domain.currentSelectedSpecificInstructionRecord.set(currentRecord);
+        this.domain.currentSelectedSpecificInstructionRecord.update(r => ({
+            ...r,
+            operationCode: selectRow[0].operationCode
+        }));
     }
 
     openWorkOrderFindForm () {
         showModal("#WorkOrderFind");
         this.workOrderFindFormComponent()?.showFindForm();
-        //openWorkOrderFindForm(this);
     }
 
     selectWorkOrderFind ( selectedRow ) {
-        //angular.element("#WorkOrderFind").modal("hide");
         hideModal("#WorkOrderFind");
-        const currentRecord = this.domain.currentSelectedSpecificInstructionRecord();
-        currentRecord.workOrder = selectedRow.workOrder;
-        this.domain.currentSelectedSpecificInstructionRecord.set(currentRecord);
+        this.domain.currentSelectedSpecificInstructionRecord.update(r => ({
+            ...r,
+            workOrder: selectedRow.workOrder
+        }));
     }
 
     openRouteCodeFindForm() {
@@ -399,13 +405,13 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     }
 
     routeCodeFindFormGridClickOK(selectedRow) {
-        //angular.element('#routeCodeQuery').modal('hide');
         hideModal("#routeCodeQuery");
         if (selectedRow && selectedRow.length > 0) {
-            const currentRecord = this.domain.currentSelectedSpecificInstructionRecord();
-            currentRecord.routeCode = selectedRow[0].routeCode;
-            currentRecord.routeNumber = selectedRow[0].routeNumber;
-            this.domain.currentSelectedSpecificInstructionRecord.set(currentRecord);
+            this.domain.currentSelectedSpecificInstructionRecord.update(r => ({
+                ...r,
+                routeCode:   selectedRow[0].routeCode,
+                routeNumber: selectedRow[0].routeNumber
+            }));
         }
     }
 

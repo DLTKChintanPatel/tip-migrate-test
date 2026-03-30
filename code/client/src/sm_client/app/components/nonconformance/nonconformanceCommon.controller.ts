@@ -432,11 +432,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             return false;
         }
 
-        if (!element.canEditWithoutReversing) {
-            return false;
-        }
-
-        // From this point, toggle is ON. Now check status-based rules.
+        // From this point, check status-based rules.
 
         // VD (Void) status: NEVER editable, even with toggle and permission
         if (currentStatus === 'VD') {
@@ -452,42 +448,42 @@ export class NonconformanceCommonController extends BaseComponentController {
         // CLS (Closed) status: Requires specific permission for closed status
         // TFS-2456350-AJG-0002.04: CLS + Toggle ON + Permission ON → Editable
         // TFS-2456350-AJG-0002.06: CLS + Toggle ON + Permission OFF → Read-only
+        // TFS-2456350-AJG-0003.05: CLS + Toggle OFF + Permission ON → Read-only
         if (currentStatus === 'CLS') {
-            return ncPwAdmin?.alwEditWoRevCls === 'T';
+            return element.canEditWithoutReversing === true && ncPwAdmin?.alwEditWoRevCls === 'T';
         }
 
         // For ALL other statuses (including normal editable statuses like NEW, SPR, WPD, and others like WCA, WD, WCL)
         // requires permission 1
         // TFS-2456350-AJG-0002.01 & 0002.02
-        return ncPwAdmin?.alwEditWoRev === 'T';
+        return element.canEditWithoutReversing === true && ncPwAdmin?.alwEditWoRev === 'T';
     }
 
     /**
      * Determines if a segment should be read-only based on comprehensive edit checks
      * @param element The UI element
-     * @param allowedStatuses Array of statuses where edit is normally allowed
+     * @param allowedStatuses Array of statuses where edit is normally allowed for this tab
      * @returns true if element should be read-only
      */
     isSegmentReadOnly(element: TipQaUiElement, allowedStatuses: string[]): boolean {
         // Basic permission checks
-        if (!this.domain.userHasEditAccess ||
-            this.domain.readOnlyForSupplierRestrictedUser ||
-            !this.domain.relatedNcTypeAllowsEdit) {
+        if (!this.domain.userHasEditAccess() ||
+            this.domain.readOnlyForSupplierRestrictedUser() ||
+            !this.domain.relatedNcTypeAllowsEdit()) {
             return true;
         }
 
-        // Check if can edit without reversing
-        const canEdit = this.canEditSegmentWithoutReversing(element, allowedStatuses);
+        const currentStatus = this.ncRecord?.ncStatus;
 
-        if (canEdit) {
+        // If status is in the normally-editable set for this tab, the feature does not apply —
+        // fields remain editable as they always were. The "Edit without Reversing" feature only
+        // adds editability for statuses outside this set.
+        if (allowedStatuses.includes(currentStatus)) {
             return false;
         }
 
-        // If canEditSegmentWithoutReversing returned false, element should be read-only
-        // This means either:
-        // 1. Toggle is OFF, OR
-        // 2. Status requires permission but permission is not granted
-        return true;
+        // Status is outside the normal editable range → check toggle + permission
+        return !this.canEditSegmentWithoutReversing(element, allowedStatuses);
     }
 
     getNcTypeAllowEdit(): boolean {
@@ -1346,6 +1342,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                     }
                 }
                 this.domain.isCustomDataLoading.set(false);
+                this.refreshDataSource.update(v => v + 1);
             });
         } else {
             if (this.ncRecord && !listNullOrEmpty(elementIdList)) {
@@ -1433,6 +1430,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                                                 customElementData[dataFromDb[i].elementId] = data.text;
                                                 value.memoTextOriginal = lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
                                                 this.customElementMemoUpdating.set(false);
+                                                this.refreshDataSource.update(v => v + 1);
                                             });
                                         }
                                         value.textMtsn = dataFromDb[i].textMtsn;
@@ -2183,7 +2181,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     invalidGoingToStateForSFETestInspection(goingToState: string) {
-        return this.domain.isShopFloorNc
+        return this.domain.isShopFloorNc()
         && (!goingToState.includes("/app/shopfloorexecution/sfenonconformance") || goingToState.includes("/app/shopfloorexecution/sfenonconformance/sfenclist"));
     }
 

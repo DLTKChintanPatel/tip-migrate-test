@@ -580,7 +580,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     getGridConfig ( lang ) {
         let gridConfig = GridComponent.getGridDefaultConfig<InspectionSaveCritDTO>(this.ipInspectInspectionGridContainer);
-        gridConfig.columns = this.ipInspectInspectService.getIpInspectInspectionColumns( lang, this.ipType, this.inspectionData().ipRec, this.domain.inspectDetails().ipPwadmin, this);
+        gridConfig.columns = this.ipInspectInspectService.getIpInspectInspectionColumns( lang, this.ipType(), this.inspectionData().ipRec, this.domain.inspectDetails().ipPwadmin, this);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
@@ -1637,7 +1637,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 "newBlankCriteria":             true
 
             };
-            this.saveRow( blankCriteria, null );
+            this.saveRow( blankCriteria, true );
         } else {
             this.modifyBlankIpCriteria();
         }

@@ -194,13 +194,12 @@ public class DelaRAGOrchestrator {
     /**
      * Create user context from TIP UserInfo service
      */
-    @SuppressWarnings("unchecked")
     private DelaUserContext createUserContext() {
         return DelaUserContext.builder()
             .loginId(userInfo.getLoginId())
             .businessUnit(userInfo.getBusinessUnit())
             .deptResp(userInfo.getDeptResp())
-            .menuAccessMap((Map<String, Object>) (Map<?, ?>) userInfo.getMenuAccessMap())
+            .menuAccessMap(userInfo.getMenuAccessMap())
             .firstName(userInfo.getFirstName())
             .lastName(userInfo.getLastName())
             .build();
