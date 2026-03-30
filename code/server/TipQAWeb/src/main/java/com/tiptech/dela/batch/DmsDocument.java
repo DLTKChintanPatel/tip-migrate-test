@@ -32,6 +32,10 @@ public class DmsDocument {
     private String project;
     // JMW-0002: comma-separated Part Numbers associated with this document via G_DM_ITEM_MASTER_REL (nullable)
     private String partNumbers;
+    // JMW-0005: DOC_SUPERSEDED flag — 'Y' if the document is superseded, null/other otherwise
+    private String superseded;
+    // JMW-0004: DM_DOCUMENT.PROGRAM_CODE — nullable; null means no program code assigned to this doc
+    private String programCode;
 
     // Getters and setters
     public long getDmsn() { return dmsn; }
@@ -90,4 +94,10 @@ public class DmsDocument {
 
     public String getPartNumbers() { return partNumbers; }
     public void setPartNumbers(String partNumbers) { this.partNumbers = partNumbers; }
+
+    public String getSuperseded() { return superseded; }
+    public void setSuperseded(String superseded) { this.superseded = superseded; }
+
+    public String getProgramCode() { return programCode; }
+    public void setProgramCode(String programCode) { this.programCode = programCode; }
 }

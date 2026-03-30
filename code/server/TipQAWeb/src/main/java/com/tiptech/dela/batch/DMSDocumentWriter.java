@@ -13,6 +13,7 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -109,17 +110,19 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
                 logger.info("  └─ Inserting DMSN:{} ({} chunks, {} embeddings)",
                     doc.getDmsn(), doc.getChunks().size(), doc.getEmbeddings().size());
 
-                // 1. Insert embeddings and chunks
+                // 1. Batch insert all embeddings for this document in one Python call.
+                // Fixes two concurrent-write bugs: .hnsw file corruption and rowid collision.
+                // (Previously called insertEmbedding() once per chunk = 64 Python spawns per doc.)
+                List<Long> embeddingRowIds = sqliteRepository.batchInsertEmbeddings(doc.getEmbeddings());
+                if (embeddingRowIds.size() != doc.getChunks().size()) {
+                    throw new RuntimeException("Batch embedding insert returned " + embeddingRowIds.size()
+                        + " rowids, expected " + doc.getChunks().size());
+                }
+
+                logger.debug("    └─ INSERT: ✓ {} embeddings batch-inserted via Python", embeddingRowIds.size());
+
+                // Save chunks with embedding references
                 for (int i = 0; i < doc.getChunks().size(); i++) {
-                    // Insert embedding via Python bridge (bypasses Java/JNI crash)
-                    long embeddingRowId = sqliteRepository.insertEmbedding(
-                        doc.getEmbeddings().get(i)
-                    );
-
-                    logger.debug("    └─ INSERT: ✓ Embedding inserted successfully via Python (rowid={})",
-                        embeddingRowId);
-
-                    // Save chunk with embedding reference
                     String chunkId = UUID.randomUUID().toString();
                     sqliteRepository.saveDocumentChunk(
                         chunkId,
@@ -127,7 +130,7 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
                         i,
                         doc.getChunks().get(i),
                         doc.getChunks().get(i).length(),
-                        String.valueOf(embeddingRowId)
+                        String.valueOf(embeddingRowIds.get(i))
                     );
 
                     logger.debug("    └─ Saved chunk {} (chunk_id: {})", i, chunkId);
@@ -250,6 +253,12 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
         // JMW-0002: comma-separated Part Numbers for export control filtering + vector searchability
         if (source.getPartNumbers() != null && !source.getPartNumbers().isEmpty()) {
             metadata.put("part_numbers", source.getPartNumbers());
+        }
+        // JMW-0005: superseded flag — stored as 'Y' or 'N'; null from DB treated as 'N'
+        metadata.put("superseded", source.getSuperseded() != null ? source.getSuperseded() : "N");
+        // JMW-0004: program code — only stored when non-null; absence means no program code on this doc
+        if (source.getProgramCode() != null && !source.getProgramCode().isEmpty()) {
+            metadata.put("program_code", source.getProgramCode());
         }
 
         return metadata;
