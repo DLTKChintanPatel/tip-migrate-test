@@ -208,6 +208,7 @@ export type TipQaUiElement = {
     removeEvent?: TipQaUiEvent;
     clearEvent?: TipQaUiEvent;
     zoomMemoEvent?: TipQaUiEvent;
+    onZoomClose?: (newValue: string) => void;
     allOpenEvent?: TipQaUiEvent;
     ngFocusEvent?: TipQaUiEvent;
     startStampClickEvent?: TipQaUiEvent;

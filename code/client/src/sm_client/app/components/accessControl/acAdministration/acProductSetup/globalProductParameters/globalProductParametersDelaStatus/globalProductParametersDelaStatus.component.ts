@@ -157,14 +157,11 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
                         // and scope-correct for every mode (unlike totalDocumentsInDB which is
                         // always the full REL count, wrong for date-filtered modes).
                         //
-                        // Subtract failures so the bar reaches 100% once all processable
-                        // documents are indexed  (requirement: successful / (total - failures)).
-                        //
                         // Fallback chain: scopeFilteredTotal → totalInDB → step.readCount
                         const scopeTotal: number = response.scopeFilteredTotal > 0
                             ? response.scopeFilteredTotal
                             : (totalInDB > 0 ? totalInDB : (step.readCount || 0));
-                        const denominator: number = Math.max(scopeTotal - failedCount, indexedCount, 1);
+                        const denominator: number = Math.max(scopeTotal, indexedCount, 1);
 
                         this.statusData.indexingProgress.current = indexedCount;
                         this.statusData.indexingProgress.total   = denominator;
@@ -194,8 +191,9 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
 
                     this.updateRunOnceState(response.status);
 
-                    // Auto-start polling when navigating to the tab during a running job
-                    if (!this.shouldStopPolling(response.status) && !this.isPolling) {
+                    // Auto-start polling when navigating to the tab during a running job.
+                    // Never poll when DELA is disabled — the batch has been stopped server-side.
+                    if (!this.shouldStopPolling(response.status) && !this.isPolling && this.indexingEnabled) {
                         console.log(`[DEBUG] Job is ${response.status} - auto-starting polling`);
                         this.startStatusPolling();
                     }
@@ -254,8 +252,10 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
             case 'STARTING':
                 this.statusData.indexingStatus = 'Indexing';
                 break;
-            case 'FAILED':
             case 'STOPPED':
+                this.statusData.indexingStatus = 'Stopped';
+                break;
+            case 'FAILED':
             case 'UNKNOWN':
                 this.statusData.indexingStatus = 'Error';
                 break;
@@ -273,7 +273,7 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
         const ampm = hours >= 12 ? 'pm' : 'am';
         const displayHours = hours % 12 || 12;
         const displayMinutes = minutes < 10 ? '0' + minutes : minutes;
-        return `${day}/${month}/${year} : ${displayHours}:${displayMinutes}${ampm}`;
+        return `${month}/${day}/${year} : ${displayHours}:${displayMinutes}${ampm}`;
     }
 
     /**
@@ -313,6 +313,8 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
                 return 'status-indexing';
             case 'Completed':
                 return 'status-completed';
+            case 'Stopped':
+                return 'status-stopped';
             case 'Error':
                 return 'status-error';
             default:
@@ -345,6 +347,7 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
                 }
 
                 this.isLoadingErrorDocuments = false;
+                this.cdr.detectChanges();
 
                 // Show message if no documents found
                 if (this.errorDocuments.length === 0) {
@@ -354,6 +357,7 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
             error: (error: any) => {
                 console.error('Error loading skipped documents:', error);
                 this.isLoadingErrorDocuments = false;
+                this.cdr.detectChanges();
 
                 // Show error message in dialog
                 this.errorDocuments = [{
@@ -392,7 +396,7 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
             const displayHours = hours % 12 || 12;
             const displayMinutes = minutes < 10 ? '0' + minutes : minutes;
 
-            return `${day}/${month}/${year} : ${displayHours}:${displayMinutes}${ampm}`;
+            return `${month}/${day}/${year} : ${displayHours}:${displayMinutes}${ampm}`;
         } catch (e) {
             return String(skipDate); // Return as-is if parsing fails
         }
@@ -471,6 +475,13 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
     private enableBatchJob(): void {
         console.log('[DEBUG] ========== ENABLE SCHEDULER BUTTON CLICKED ==========');
         console.log('[DEBUG] Enabling DELA auto-scheduling (12-hour interval)...');
+
+        // GAP-1/GAP-2 fix: validate setup fields before enabling.
+        // Uses validateDelaSetupForEnable (registered by AIAgent) which also blocks when
+        // no DELA data has been configured at all (unlike validateDelaSetup used by Save).
+        if (this.domain.validateDelaSetupForEnable && !this.domain.validateDelaSetupForEnable()) {
+            return;
+        }
 
         // Update button state immediately to prevent double-click
         this.indexingEnabled = true;
@@ -578,6 +589,12 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
     triggerRunOnce(): void {
         console.log('[DEBUG] ========== RUN ONCE BUTTON CLICKED ==========');
         console.log('[DEBUG] Triggering one-time batch job execution...');
+
+        // GAP-1/GAP-2 fix: same validation guard as enableBatchJob — Run Once with an
+        // unconfigured or invalid setup would fail on every document.
+        if (this.domain.validateDelaSetupForEnable && !this.domain.validateDelaSetupForEnable()) {
+            return;
+        }
 
         // Set Run Once state immediately
         this.isRunOnce = true;

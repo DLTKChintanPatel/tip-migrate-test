@@ -52,6 +52,12 @@ public class DelaSkippedDocumentRepository {
         try {
             logger.info("Initializing dela_skipped_documents schema...");
 
+            // Enable WAL mode: allows concurrent reads during batch writes (no read/write blocking)
+            jdbcTemplate.execute("PRAGMA journal_mode=WAL");
+
+            // Wait up to 5s on a locked write before throwing SQLITE_BUSY
+            jdbcTemplate.execute("PRAGMA busy_timeout=5000");
+
             // Create skipped documents table
             jdbcTemplate.execute(
                 "CREATE TABLE IF NOT EXISTS dela_skipped_documents (" +

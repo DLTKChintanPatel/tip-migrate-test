@@ -1882,7 +1882,10 @@ public class QueryService {
             }
         } else if (isContainsOperation(opTemplate)) {
             // Contains - optimized infix search
-            if (isOracle) {
+            // When blank value is used with "Which Contains", return all records
+            if (searchValue.isEmpty()) {
+                sql.append("1 = 1");
+            } else if (isOracle) {
                 sql.append("(" + colName + " IS NOT NULL AND INSTR(" + colName + ", ")
                         .append(StringHelper.stringToSQLString(searchValue))
                         .append(") > 0)");

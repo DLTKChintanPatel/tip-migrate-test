@@ -2875,10 +2875,10 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.allCriteriaUsed = false;
         if ( !this.traceableRecord() ) { //For Non-serialized W/O all criteria are used to generate the NC.
             this.allCriteriaUsed = true;
-            this.selectedCriteria = lodash.merge( [], this.criteriaSelectGridData );
+            this.selectedCriteria = lodash.merge( [], this.criteriaSelectGridData() );
             this.addToExistingNcOrCreateNC();
         } else {
-            if ( this.criteriaSelectGridData && this.criteriaSelectGridData.length == 1 ) {
+            if ( this.criteriaSelectGridData() && this.criteriaSelectGridData().length == 1 ) {
                 this.addToExistingNcOrCreateNC();
             } else {
                 //JPC 3/14/16 ID#32159 Had to use this timeout solution with dxdatagrid version 15.2.5 and 15.2.7. With 15.2.4 the onInitialized event was used.
@@ -4326,7 +4326,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     isCreateNcDisabled() {
-        return this.isCreateNcDisable || !this.traceableRecord() || this.getSelectedMrbSerials().length == 0;
+        return this.isCreateNcDisable() || !this.traceableRecord() || this.getSelectedMrbSerials().length == 0;
     }
 
     getSelectedMrbSerials () {

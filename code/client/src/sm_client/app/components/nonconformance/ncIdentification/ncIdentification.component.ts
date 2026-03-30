@@ -1642,7 +1642,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 resolve(false);
             }
 
-            if (this.ncType && this.ncType.validateRouting && 'N' != this.ncType.validateRouting) {
+            if (this.ncType && this.ncType.validateRouting && 'N' != this.ncType.validateRouting && this.stateParams.fromModule != 'IP') {
                 this.isValidRouting().then(validRouting => {
                     if (validRouting == false) {
                         if ('M' == this.ncType.validateRouting) {
@@ -3334,6 +3334,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.lotCode = woData.lotCode;
         this.ncRecord.dueDate = (woData.schCompleteDate ? frmtDateToDate(woData.schCompleteDate) : null);
         this.locationFactoryWorkCenterChanged();
+        // Re-evaluate supplier/site code lock state after WO populates — if PO was previously
+        // cleared before WO entry, this ensures the fields are no longer locked from the old PO.
+        this.setSupplierAndSiteCodeReadOnly();
     }
 
     loadPartNumberDetails(partNumber: string, modLink?: boolean): void {
@@ -5049,12 +5052,18 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             return;
         }
 
-        // Only load PO and associated details if all three PO fields are populated
         if (this.ncRecord.ncPo && this.ncRecord.ncLn != null && this.ncRecord.releaseNum != null) {
-            // All three PO fields filled - proceed with validation
+            // All three PO fields filled - load PO and associated details
             this.loadPOAndAssociatedDetails([ "V", "N", "L" ].includes(this.ncType.poNumberValidate));
+        } else if (!this.ncRecord.ncPo && isNullOrEmpty(this.ncRecord.ncRecNum)) {
+            // PO Number cleared with no Receiver — clear supplier/site code values and unlock fields.
+            // Matches legacy behavior: removing the PO source releases the supplier lock when no
+            // other source (Receiver) is holding it.
+            this.updateSupplierAndSiteCodeField();
+        } else {
+            // Partial PO fields, or a Receiver is present — re-evaluate lock state without clearing.
+            this.setSupplierAndSiteCodeReadOnly();
         }
-        // Do not clear part fields when PO fields are incomplete - only load new data when all fields are complete
     }
 
     lookUpPO(): void {
@@ -6140,6 +6149,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
                 this.loadedRecNum = this.ncRecord.ncRecNum;
             } );
+        } else if (this.ncRecord && !this.ncRecord.ncRecNum && this.loadedRecNum) {
+            // Receiver was cleared - reset tracking and re-evaluate supplier/site code lock state
+            this.loadedRecNum = null;
+            if (!this.ncRecord.ncPo) {
+                // Neither Receiver nor PO populated - clear and unlock supplier/site code
+                this.updateSupplierAndSiteCodeField();
+            } else {
+                // PO is still set - just refresh read-only state (PO keeps fields locked)
+                this.setSupplierAndSiteCodeReadOnly();
+            }
         }
     }
 

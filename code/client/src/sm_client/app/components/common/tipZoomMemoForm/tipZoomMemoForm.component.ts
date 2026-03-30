@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml, removeEmptyTablesFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import { makeModalResizableAndDraggable, showModal, hideModal, removeNegativeTabIndexFromExistingModals } from '../../../utils/htmlComponentUtils';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
@@ -82,6 +82,21 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
         this.zoomMemoTextValue = dataSourceValue[this.zoomElement.bindValue];
         this.zoomElement.isSummaryElement = element?.isSummaryElement;
         // TODO: Fix hlog usage - $log.info( this.zoomElement.dataSource[this.zoomElement.bindValue] );
+
+        // ChangeDetectionStrategy.OnPush means Angular won't re-evaluate [(value)] unless
+        // the component is marked dirty by an event. Directly push the value into the
+        // DevExtreme instance so the editor renders the correct content immediately.
+        if (this.zoomMemoHtmlEditorComponent?.instance) {
+            // MS Office tables are pasted as raw HTML outside Quill's blot tree.
+            // option('value', ...) only updates Quill blots and does NOT clear raw DOM nodes.
+            // Clear any raw tables from a previous session before re-rendering from the data source.
+            const quillInstance = this.zoomMemoHtmlEditorComponent.instance.getQuillInstance();
+            if (quillInstance?.root) {
+                Array.from(quillInstance.root.querySelectorAll('table'))
+                    .forEach((t: any) => t.parentNode?.removeChild(t));
+            }
+            this.zoomMemoHtmlEditorComponent.instance.option('value', this.zoomMemoTextValue);
+        }
     }
 
     setEditorConfig() {
@@ -99,6 +114,8 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
                     }
                 }
             });
+            // Bug #2599197: Store DevExtreme instance so setupEmptyTableCleanup can clear via option() API
+            quillInstane._dxInstance = instance;
             removeFontOnPasteFromHtml(quillInstane);
         }
         editorConfig.readOnly = this.zoomElement?.isReadOnly;
@@ -108,6 +125,13 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     }
 
     zoomMemoFormClickOk () {
+        // setupEmptyTableCleanup runs in setTimeout(0) and may not have fired yet when the user
+        // clicks OK immediately after deleting table content. Synchronously strip empty tables
+        // from the current instance value so the data source and inline editor get clean HTML.
+        if (!this.zoomElement?.isSummaryElement && this.zoomMemoHtmlEditorComponent?.instance) {
+            const raw = this.zoomMemoHtmlEditorComponent.instance.option('value');
+            this.zoomMemoTextValue = removeEmptyTablesFromHtml(raw);
+        }
         const dataSourceValue = this.getDataSourceValue(this.zoomElement.dataSource);
         if (!lodash.isEqual(this.zoomMemoTextValue, dataSourceValue[this.zoomElement.bindValue])) {
             this.updateDataSource(this.zoomElement.dataSource, this.zoomElement.bindValue as string, this.zoomMemoTextValue);
@@ -123,6 +147,11 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
         }
         hideModal(this.zoomMemoComponent.nativeElement);
 
+        // OnPush blocks [(value)] updates set programmatically — push directly into the DevExtreme instance.
+        if (this.zoomElement.onZoomClose) {
+            this.zoomElement.onZoomClose(this.zoomMemoTextValue);
+        }
+
         if (this.restoreTabIndex) {
             this.restoreTabIndex();
             this.restoreTabIndex = null;
@@ -133,14 +162,20 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
         // TODO: Fix hlog usage - $log.info( "openTipZoomMemoForm" );
         this.textChanged = false;
 
-        showModal(this.zoomMemoComponent.nativeElement);
-
-        // TFS-2528907: Remove tabindex=-1 from modals to allow nested DevExtreme dialog inputs to receive focus
+        // Defer until after any pending paste microtasks (e.g. Quill's Promise-based
+        // clipboard processing) and Angular bindings have updated the dataSource value.
+        // Without this, pasting from Excel and immediately expanding the field reads
+        // the stale pre-paste value from the dataSource.
         setTimeout(() => {
-            this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
-        }, 100);
+            showModal(this.zoomMemoComponent.nativeElement);
 
-        this.setElement( zoomElement, header );
+            // TFS-2528907: Remove tabindex=-1 from modals to allow nested DevExtreme dialog inputs to receive focus
+            setTimeout(() => {
+                this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+            }, 100);
+
+            this.setElement( zoomElement, header );
+        }, 0);
     }
 }
 

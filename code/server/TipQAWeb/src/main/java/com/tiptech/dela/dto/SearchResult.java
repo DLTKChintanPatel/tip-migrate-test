@@ -22,6 +22,18 @@ public class SearchResult {
     private String businessUnit;
     private String uploadedBy;
     private String fileType;
+    private String dmStatus;
+    private String deptNumber;
+    // JMW-0001.05: project code for project number access control filtering
+    private String projectCode;
+    // JMW-0002: comma-separated Part Numbers for export control filtering (nullable = no associated parts)
+    private String partNumbers;
+    // JMW-0005/0003: dm type code for DmType cache lookup in DelaPermissionFilterService Rule 3
+    private String dmTypeCode;
+    // JMW-0005: superseded flag — 'Y' if document is superseded
+    private String superseded;
+    // JMW-0004: program code for program code access control filtering Rule 7
+    private String programCode;
 
     // Constructors
 
@@ -127,6 +139,47 @@ public class SearchResult {
     public void setFileType(String fileType) {
         this.fileType = fileType;
     }
+
+    public String getDmStatus() {
+        return dmStatus;
+    }
+
+    public void setDmStatus(String dmStatus) {
+        this.dmStatus = dmStatus;
+    }
+
+    public String getDeptNumber() {
+        return deptNumber;
+    }
+
+    public void setDeptNumber(String deptNumber) {
+        this.deptNumber = deptNumber;
+    }
+
+    public String getProjectCode() {
+        return projectCode;
+    }
+
+    public void setProjectCode(String projectCode) {
+        this.projectCode = projectCode;
+    }
+
+    public String getPartNumbers() {
+        return partNumbers;
+    }
+
+    public void setPartNumbers(String partNumbers) {
+        this.partNumbers = partNumbers;
+    }
+
+    public String getDmTypeCode() { return dmTypeCode; }
+    public void setDmTypeCode(String dmTypeCode) { this.dmTypeCode = dmTypeCode; }
+
+    public String getSuperseded() { return superseded; }
+    public void setSuperseded(String superseded) { this.superseded = superseded; }
+
+    public String getProgramCode() { return programCode; }
+    public void setProgramCode(String programCode) { this.programCode = programCode; }
 
     @Override
     public String toString() {

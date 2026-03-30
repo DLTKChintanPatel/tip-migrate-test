@@ -562,6 +562,9 @@ public class RiskManagementService extends BaseDAO {
                 List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
                 RskTypeHist rskTypeHist = rskTypeDAO.getRskTypeHist(session, requestRskRecord.getRskType(), requestRskRecord.getTypeRev(), businessUnitList);
                 BeanUtils.copyProperties(requestRskRecord, rskRecordToSave);
+                if (!req.isIsCreating() && !isNull(originalRskRecordInDB)) {
+                    rskRecordToSave.setRevision(originalRskRecordInDB.getRevision());
+                }
                 this.initializeOrUpdateRskRecord(rskRecordToSave, businessUnit, userInfo.getLoginId(), req.isIsCreating());
                 this.updateMemoTextsForRskRecord(session, req, rskRecordToSave);
                 canSave = req.isIsCreating() || (req.isIsUpdating() && this.isRskRecordModified(originalRskRecordInDB, rskRecordToSave));
