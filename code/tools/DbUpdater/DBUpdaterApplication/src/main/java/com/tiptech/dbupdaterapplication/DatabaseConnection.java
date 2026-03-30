@@ -60,8 +60,6 @@ public class DatabaseConnection {
     public static String severTimeZoneId = TimeZone.getDefault().getID();
     private static boolean checkConnectionFromDeployedCredential = true;
     public static boolean isProcessCompletedWithError = false;
-    private static SessionFactory cachedSessionFactory = null;
-    private static String cachedSessionFactoryKey = null;
 
     public static ResultSet executeSql(Connection connection, String sql) throws SQLException {
         Statement stmt = connection.createStatement();
@@ -725,11 +723,6 @@ public class DatabaseConnection {
             throw new IllegalArgumentException("dbType must be Oracle or MSSQL");
         }
 
-        String cacheKey = connectionUrl + "|" + connectionSettings.getUserName();
-        if (cachedSessionFactory != null && cacheKey.equals(cachedSessionFactoryKey)) {
-            return cachedSessionFactory;
-        }
-
         prop.setProperty("hibernate.dialect", dialect);
         prop.setProperty("hibernate.connection.driver_class", driverClass);
         prop.setProperty("hibernate.connection.url", connectionUrl);
@@ -739,13 +732,12 @@ public class DatabaseConnection {
 
         prop.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_SERIALIZABLE));
 
-        StandardServiceRegistry registry = new StandardServiceRegistryBuilder()
+         StandardServiceRegistry registry = new StandardServiceRegistryBuilder()
                 .configure("hibernate.cfg.xml").applySettings(prop) // configures settings from hibernate.cfg.xml
                 .build();
-        cachedSessionFactory = new MetadataSources( registry ).buildMetadata().buildSessionFactory();
-        cachedSessionFactoryKey = cacheKey;
+        SessionFactory sessionFactory = new MetadataSources( registry ).buildMetadata().buildSessionFactory();
 
-        return cachedSessionFactory;
+        return sessionFactory;
     }
 
     public static boolean duplicatePersonnelIdExists(ConnectionSettings connectionSettings, TmPersonnelMasterUtil tmPersonnelMasterUtil) throws Exception {
