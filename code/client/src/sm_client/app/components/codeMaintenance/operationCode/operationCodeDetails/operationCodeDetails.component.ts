@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, effect, Inject, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, Inject, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -174,7 +174,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService,
         operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService : TipSharedService, mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router, private activatedRoute: ActivatedRoute, private readonly cdr: ChangeDetectorRef ) {
+        navigationService: NavigationService, tipSharedService : TipSharedService, mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router, private activatedRoute: ActivatedRoute ) {
         super("operationCodeDetails", angularDataService, navigationService, operationcodedomain, tipSharedService, router);   
    
         super.activate();
@@ -703,7 +703,6 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         if (triggerDataModified) {
             this.dataModified();
         }
-        this.cdr.detectChanges();
     }
 
     openSearchOnTypeFindForm(showOrHide, index?) {
