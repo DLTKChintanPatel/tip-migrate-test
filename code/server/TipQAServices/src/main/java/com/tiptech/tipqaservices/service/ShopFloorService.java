@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dto.ExternalClockDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExternalClockedInDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GLotTransactMaterialGridDataDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetCustomElementsFromBothOpAndSpecInstResponseDTO;
@@ -5336,6 +5337,14 @@ public class ShopFloorService {
         sfeToolUsage.setDateModified(dateUtils.getCurrentSQLDate());
         sfeToolUsageDAO.saveSFEToolUsage(sfeToolUsage, true);
         GtMaster toolRecord = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
+        if (toolRecord == null) {
+            GtMasterRequestDTO gtReq = new GtMasterRequestDTO();
+            gtReq.setToolNum(req.getToolNum());
+            List<GtMaster> toolRecords = gtMasterDAO.getGtMaster(new ArrayList<>(), gtReq);
+            if (toolRecords != null && !toolRecords.isEmpty()) {
+                toolRecord = toolRecords.get(0);
+            }
+        }
 
         if(toolRecord != null) {
             req.setToolNumDesc(toolRecord.getToolNumDesc());

@@ -40,8 +40,12 @@ public class SFEToolUsageDAO extends BaseDAO{
         sql.append("SELECT STU.TOOL_NUM, GT.TOOL_NUM_DESC, GT.TOOL_FAMILY, STU.OPERATION_CODE, STU.STEP_ORDER, STU.STEP_ORDER_SUB, STU.WORK_ORDER, STU.PART_NUMBER, STU.BUSINESS_UNIT \n");
         sql.append("FROM SFE_TOOL_USAGE STU \n");
         sql.append("LEFT OUTER JOIN GT_MASTER GT \n");
-        sql.append("  ON STU.BUSINESS_UNIT = GT.BUSINESS_UNIT \n");
-        sql.append("  AND STU.TOOL_NUM = GT.TOOL_NUM \n");
+        sql.append("  ON STU.TOOL_NUM = GT.TOOL_NUM \n");
+        sql.append("  AND GT.BUSINESS_UNIT = ( \n");
+        sql.append("    SELECT TOP 1 GT2.BUSINESS_UNIT FROM GT_MASTER GT2 \n");
+        sql.append("    WHERE GT2.TOOL_NUM = STU.TOOL_NUM \n");
+        sql.append("    ORDER BY CASE WHEN GT2.BUSINESS_UNIT = STU.BUSINESS_UNIT THEN 0 ELSE 1 END \n");
+        sql.append("  ) \n");
         sql.append("WHERE STU.BUSINESS_UNIT = :businessUnit \n");
         if ( !isNullorEmpty(req.getOperationCode())) {
             sql.append("AND STU.OPERATION_CODE = :operation \n");

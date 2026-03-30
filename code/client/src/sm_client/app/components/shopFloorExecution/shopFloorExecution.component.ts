@@ -2890,7 +2890,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "toolNum":         toolNumEntry.toolNum,
             "loginid":         this.userData.loginId,
             "dateUsed":        null,
-            "businessUnit":    this.userData.businessUnit,
+            "businessUnit":    this.domain.currentOperationInfo?.operation?.businessUnit || this.userData.businessUnit,
             "partNumber":      this.domain.selectedWorkOrderData.partNumber,
             "workOrder":       this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
             "operation":       this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
@@ -2903,8 +2903,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (result.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
             } else if (result.sfeToolUsageDTO) {
-                shopToolsGridData.push(result.sfeToolUsageDTO);
-                this.reqToolSatisfied();
+                this.loadAssetUsageData(false);
             }
         }).then(() => {
             this.toolNumEntry.toolBeingValidated = false;
@@ -2940,13 +2939,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 "operation":    this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 "stepOrder":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.domain.currentOperationInfo?.operation?.businessUnit || this.userData.businessUnit,
                 "workOrder":    this.domain.currentOperationInfo.woOperationStepRecord.workOrder
             };
             this.shopFloorExecutionService.deleteSFEAssetUsageTool(params).subscribe(result => {
                 this.startOperationIfNotStarted();
             }); //Delete from database.
-            shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
+            this.shopToolsGridData.update(list => list.filter((_, i) => i !== index)); //Delete tool from tool storage array.
             this.reqToolSatisfied();
         }
     }
