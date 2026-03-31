@@ -586,7 +586,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     resetRequalificationData(): void {
-         this.domain.newLifeLimitExpDate.set("");
+         this.domain.newLifeLimitExpDate.set(null);
         this.domain.requalificationAttachmentGrp = 0;
         this.requalificationAttachSettings.attachmentGrp = 0;
         this.requalificationCommentText = '';
