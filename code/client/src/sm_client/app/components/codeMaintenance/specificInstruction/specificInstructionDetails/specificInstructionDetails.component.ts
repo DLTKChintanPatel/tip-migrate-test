@@ -2704,7 +2704,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     showSegmentLabelEditModal(elementId: number, currentLabel: string): void {
-        if (this.domain?.screenIsViewOnly) return;
+        if (this.domain?.screenIsViewOnly()) return;
         this._segmentLabelEditElementId = elementId;
         this.segmentLabelEditValue = currentLabel || '';
         showModal('#segmentLabelEditModal');
