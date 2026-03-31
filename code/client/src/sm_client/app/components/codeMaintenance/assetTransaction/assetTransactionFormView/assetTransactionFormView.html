@@ -96,10 +96,12 @@
                                 <label class="wrap-lablel" attr.title="{{lang().WORK_ORDER}}">{{lang().WORK_ORDER}}</label>
                                 <input id='assetTransactionFormView9' type="text" list="workOrderMRUList" maxlength="50" class="form-control" [(ngModel)]="record.workOrder" (ngModelChange)="domain.recordIsEdited()"
                                     capitalize="true" id="workOrder" name="workOrder" autocomplete="off"  [disabled]="isScreenReadOnly || record.gtStatusCode != 'OE'"
-                                    (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:8')" >
-                                    <datalist id="workOrderMRUList">
-                                        <option *ngFor="let mruData of workOrderMRUValues" [value]="mruData">{{mruData}}</option>
-                                    </datalist>    
+                                    (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:8')" ><span (click)="openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                                <datalist id="workOrderMRUList">
+                                    <option *ngFor="let mruData of workOrderMRUValues" [value]="mruData">{{mruData}}</option>
+                                </datalist>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -424,4 +426,5 @@
     </div>
 
 <tip-customer-find-form [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-work-order-find-form [lang]="lang()" (onOkClicked)="workOrderFindFormOkClicked($event)"></tip-work-order-find-form>
 <tip-info-drill-down [lang]="lang()" style="z-index: 1070;"></tip-info-drill-down>

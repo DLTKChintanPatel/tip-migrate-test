@@ -616,6 +616,10 @@
     font-size: 14px;
     color: #444;
     line-height: 1.5;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    max-height: 200px;
+    overflow-y: auto;
 }
 
 /* ── Auto-close countdown bar (Risk 4) ─────────────────────────────────── */

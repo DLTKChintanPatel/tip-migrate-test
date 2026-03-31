@@ -144,8 +144,13 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
             try {
                 // Build the count SQL with the same filters that readNormalDocuments() will apply,
                 // so the progress denominator matches what the reader will actually process.
+                // CRITICAL: Must include the same INNER JOIN on DM_TYPE with INCLUDE_IN_DELA = 'Y'
+                // that readNormalDocuments() uses — otherwise the denominator counts all REL docs
+                // while the reader only processes those whose DM_TYPE is opted-in to DELA (JMW-0006).
                 StringBuilder countSqlBuilder = new StringBuilder(
-                    "SELECT COUNT(*) FROM DM_DOCUMENT d WHERE d.DM_STATUS = 'REL' AND d.FILENAME IS NOT NULL");
+                    "SELECT COUNT(*) FROM DM_DOCUMENT d " +
+                    "INNER JOIN DM_TYPE dt ON d.DM_TYPE_CODE = dt.DM_TYPE_CODE AND d.BUSINESS_UNIT = dt.BUSINESS_UNIT " +
+                    "WHERE d.DM_STATUS IN ('REL','OBS','VD') AND d.FILENAME IS NOT NULL AND dt.INCLUDE_IN_DELA = 'Y'");
                 List<Object> countParams = new ArrayList<>();
 
                 // Document type filter (populated by loadIndexingConfiguration above)
@@ -267,7 +272,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 // Parse INDEX_START_DATE (required for this option)
                 if (indexStartDateStr != null && !indexStartDateStr.trim().isEmpty()) {
                     try {
-                        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+                        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
                         sdf.setLenient(false);
                         this.indexStartDate = sdf.parse(indexStartDateStr);
                         logger.info("  Parsed start date: {}", this.indexStartDate);
@@ -288,7 +293,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 logger.info("Indexing Option 3: Index Only New Documents");
                 this.indexingOption = "newOnly";
                 try {
-                    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+                    SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
                     sdf.setLenient(false);
                     this.indexStartDate = sdf.parse(indexStartDateStr);
                     logger.info("  Parsed start date: {}", this.indexStartDate);
@@ -465,8 +470,10 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                     d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME,
                     d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER,
                     d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER,
-                    d.DATE_MODIFIED, d.DATE_RELEASED,
-                    r.DOCUMENT_STORED_AS
+                    d.DATE_MODIFIED, d.DATE_RELEASED, d.PROJECT,
+                    r.DOCUMENT_STORED_AS,
+                    d.DOC_SUPERSEDED, d.PROGRAM_CODE,
+                    LISTAGG(pn.PART_NUMBER, ',') WITHIN GROUP (ORDER BY pn.PART_NUMBER) AS PART_NUMBERS
                 FROM DM_DOCUMENT d
                 LEFT JOIN (
                     SELECT DMSN, BUSINESS_UNIT, DMRSN, MAX(DOCUMENT_STORED_AS) AS DOCUMENT_STORED_AS
@@ -475,20 +482,30 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 ) r ON d.DMSN = r.DMSN
                     AND d.BUSINESS_UNIT = r.BUSINESS_UNIT
                     AND d.DMRSN = r.DMRSN
-                WHERE d.DM_STATUS = 'REL'
+                LEFT JOIN G_DM_ITEM_MASTER_REL pn ON d.DMSN = pn.DMSN AND d.BUSINESS_UNIT = pn.BUSINESS_UNIT
+                INNER JOIN DM_TYPE dt ON d.DM_TYPE_CODE = dt.DM_TYPE_CODE AND d.BUSINESS_UNIT = dt.BUSINESS_UNIT
+                WHERE d.DM_STATUS IN ('REL','OBS','VD')
                     AND d.FILENAME IS NOT NULL
+                    AND dt.INCLUDE_IN_DELA = 'Y'
                     AND d.DMSN > ?
             """);
             params.add(lastProcessedDmsn);
         } else {
             // SQL Server / default: SELECT TOP (n)
+            // JMW-0002 DEF-4: Use STUFF+FOR XML PATH instead of STRING_AGG so this works on
+            // SQL Server 2014/2016 as well as 2017+. Correlated subquery replaces the LEFT JOIN
+            // + GROUP BY approach, so no GROUP BY is needed in the MSSQL path.
             sqlBuilder.append("""
                 SELECT TOP (?)
                     d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME,
                     d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER,
                     d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER,
-                    d.DATE_MODIFIED, d.DATE_RELEASED,
-                    r.DOCUMENT_STORED_AS
+                    d.DATE_MODIFIED, d.DATE_RELEASED, d.PROJECT,
+                    r.DOCUMENT_STORED_AS,
+                    d.DOC_SUPERSEDED, d.PROGRAM_CODE,
+                    STUFF((SELECT ',' + pn.PART_NUMBER FROM G_DM_ITEM_MASTER_REL pn
+                           WHERE pn.DMSN = d.DMSN AND pn.BUSINESS_UNIT = d.BUSINESS_UNIT
+                           FOR XML PATH('')), 1, 1, '') AS PART_NUMBERS
                 FROM DM_DOCUMENT d
                 LEFT JOIN (
                     SELECT DMSN, BUSINESS_UNIT, DMRSN, MAX(DOCUMENT_STORED_AS) AS DOCUMENT_STORED_AS
@@ -497,8 +514,10 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 ) r ON d.DMSN = r.DMSN
                     AND d.BUSINESS_UNIT = r.BUSINESS_UNIT
                     AND d.DMRSN = r.DMRSN
-                WHERE d.DM_STATUS = 'REL'
+                INNER JOIN DM_TYPE dt ON d.DM_TYPE_CODE = dt.DM_TYPE_CODE AND d.BUSINESS_UNIT = dt.BUSINESS_UNIT
+                WHERE d.DM_STATUS IN ('REL','OBS','VD')
                     AND d.FILENAME IS NOT NULL
+                    AND dt.INCLUDE_IN_DELA = 'Y'
                     AND d.DMSN > ?
             """);
             params.add(getPageSize());
@@ -545,6 +564,11 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
             logger.info("  - No document type filter (all file types)");
         }
 
+        // Oracle: GROUP BY required because LISTAGG is an aggregate over the LEFT JOIN.
+        // SQL Server: no GROUP BY needed — STUFF uses a correlated subquery, not a join aggregate.
+        if (isOracle) {
+            sqlBuilder.append("    GROUP BY d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME, d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER, d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER, d.DATE_MODIFIED, d.DATE_RELEASED, d.PROJECT, r.DOCUMENT_STORED_AS, d.DOC_SUPERSEDED, d.PROGRAM_CODE\n");
+        }
         sqlBuilder.append("    ORDER BY d.DMSN ASC\n");
 
         // Oracle: append FETCH FIRST clause AFTER ORDER BY, and add pageSize param last
@@ -626,22 +650,53 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         }
         whereClause.append(")");
 
-        String sql = """
-            SELECT
-                d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME,
-                d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER,
-                d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER,
-                d.DATE_MODIFIED, d.DATE_RELEASED,
-                r.DOCUMENT_STORED_AS
-            FROM DM_DOCUMENT d
-            LEFT JOIN DM_RELEASED r ON d.DMSN = r.DMSN
-                AND d.BUSINESS_UNIT = r.BUSINESS_UNIT
-                AND d.DMRSN = r.DMRSN
-            WHERE d.DM_STATUS IN ('REL')
-                AND d.FILENAME IS NOT NULL
-                AND """ + whereClause + """
-            ORDER BY d.DMSN ASC, d.BUSINESS_UNIT ASC
-        """;
+        // JMW-0002 DEF-4: Oracle uses LISTAGG (with LEFT JOIN + GROUP BY); SQL Server uses
+        // STUFF+FOR XML PATH correlated subquery (no LEFT JOIN G_DM_ITEM_MASTER_REL, no GROUP BY).
+        String sql;
+        if (isOracle) {
+            sql = "SELECT\n" +
+                "    d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME,\n" +
+                "    d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER,\n" +
+                "    d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER,\n" +
+                "    d.DATE_MODIFIED, d.DATE_RELEASED, d.PROJECT,\n" +
+                "    r.DOCUMENT_STORED_AS,\n" +
+                "    d.DOC_SUPERSEDED, d.PROGRAM_CODE,\n" +
+                "    LISTAGG(pn.PART_NUMBER, ',') WITHIN GROUP (ORDER BY pn.PART_NUMBER) AS PART_NUMBERS\n" +
+                "FROM DM_DOCUMENT d\n" +
+                "LEFT JOIN DM_RELEASED r ON d.DMSN = r.DMSN\n" +
+                "    AND d.BUSINESS_UNIT = r.BUSINESS_UNIT\n" +
+                "    AND d.DMRSN = r.DMRSN\n" +
+                "LEFT JOIN G_DM_ITEM_MASTER_REL pn ON d.DMSN = pn.DMSN AND d.BUSINESS_UNIT = pn.BUSINESS_UNIT\n" +
+                "INNER JOIN DM_TYPE dt ON d.DM_TYPE_CODE = dt.DM_TYPE_CODE AND d.BUSINESS_UNIT = dt.BUSINESS_UNIT\n" +
+                "WHERE d.DM_STATUS IN ('REL','OBS','VD')\n" +
+                "    AND d.FILENAME IS NOT NULL\n" +
+                "    AND dt.INCLUDE_IN_DELA = 'Y'\n" +
+                "    AND " + whereClause + "\n" +
+                "GROUP BY d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME, d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER, d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER, d.DATE_MODIFIED, d.DATE_RELEASED, d.PROJECT, r.DOCUMENT_STORED_AS, d.DOC_SUPERSEDED, d.PROGRAM_CODE\n" +
+                "ORDER BY d.DMSN ASC, d.BUSINESS_UNIT ASC";
+        } else {
+            // SQL Server: STUFF+FOR XML PATH works on 2008+ (vs STRING_AGG which needs 2017+)
+            sql = "SELECT\n" +
+                "    d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME,\n" +
+                "    d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER,\n" +
+                "    d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER,\n" +
+                "    d.DATE_MODIFIED, d.DATE_RELEASED, d.PROJECT,\n" +
+                "    r.DOCUMENT_STORED_AS,\n" +
+                "    d.DOC_SUPERSEDED, d.PROGRAM_CODE,\n" +
+                "    STUFF((SELECT ',' + pn.PART_NUMBER FROM G_DM_ITEM_MASTER_REL pn\n" +
+                "           WHERE pn.DMSN = d.DMSN AND pn.BUSINESS_UNIT = d.BUSINESS_UNIT\n" +
+                "           FOR XML PATH('')), 1, 1, '') AS PART_NUMBERS\n" +
+                "FROM DM_DOCUMENT d\n" +
+                "LEFT JOIN DM_RELEASED r ON d.DMSN = r.DMSN\n" +
+                "    AND d.BUSINESS_UNIT = r.BUSINESS_UNIT\n" +
+                "    AND d.DMRSN = r.DMRSN\n" +
+                "INNER JOIN DM_TYPE dt ON d.DM_TYPE_CODE = dt.DM_TYPE_CODE AND d.BUSINESS_UNIT = dt.BUSINESS_UNIT\n" +
+                "WHERE d.DM_STATUS IN ('REL','OBS','VD')\n" +
+                "    AND d.FILENAME IS NOT NULL\n" +
+                "    AND dt.INCLUDE_IN_DELA = 'Y'\n" +
+                "    AND " + whereClause + "\n" +
+                "ORDER BY d.DMSN ASC, d.BUSINESS_UNIT ASC";
+        }
 
         logger.info("DEBUG: Executing RETRY mode SQL query");
         logger.info("  - WHERE clause: {}", whereClause);
@@ -701,6 +756,10 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
             doc.setDateModified(rs.getTimestamp("DATE_MODIFIED"));
             doc.setDateReleased(rs.getTimestamp("DATE_RELEASED"));
             doc.setDocumentStoredAs(rs.getString("DOCUMENT_STORED_AS"));
+            doc.setProject(rs.getString("PROJECT"));
+            doc.setPartNumbers(rs.getString("PART_NUMBERS")); // JMW-0002: nullable, null = no associated part numbers
+            doc.setSuperseded(rs.getString("DOC_SUPERSEDED")); // JMW-0005: 'Y' if superseded, null otherwise
+            doc.setProgramCode(rs.getString("PROGRAM_CODE"));  // JMW-0004: nullable, null = no program code
             doc.setFileSizeBytes(0L); // File size not available in DM_RELEASED table
             return doc;
         }

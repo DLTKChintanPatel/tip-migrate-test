@@ -108,6 +108,7 @@
             fields (pythonExecutable, vectorServiceScript, databasePath) are populated.
         -->
         <property name="pythonVectorService" ref="pythonVectorService"/>
+        <property name="gSetupDAO" ref="GSetupDAO"/>
     </bean>
 
     <!-- Task 2568750: Skipped Documents Repository for Retry Mechanism -->
@@ -122,6 +123,7 @@
     <!-- ============================================ -->
 
     <bean id="delaConfiguration" class="com.tiptech.dela.config.DelaConfiguration">
+        <property name="delaEnabled" value="${dela.enabled:false}"/>
         <property name="llmProvider" value="${dela.llm.provider}"/>
         <property name="openaiApiKey" value="${dela.openai.api.key}"/>
         <property name="openaiModel" value="${dela.openai.model}"/>
@@ -171,7 +173,7 @@
     <!-- OCR Configuration -->
     <bean id="ocrConfiguration" class="com.tiptech.dela.parser.ocr.OCRConfiguration">
         <property name="enabled" value="${dela.ocr.enabled:true}"/>
-        <property name="tesseractDataPath" value="${dela.ocr.tessdata.path:/usr/share/tesseract-ocr/4.00/tessdata}"/>
+        <property name="tesseractDataPath" value="${dela.ocr.tessdata.path:C:/Program Files/TIP Technologies, Inc/TIPWEB/dela/tessdata}"/>
         <property name="language" value="${dela.ocr.language:eng}"/>
         <property name="minConfidence" value="${dela.ocr.min.confidence:60}"/>
         <property name="maxFileSizeMB" value="${dela.ocr.max.file.size.mb:20}"/>
@@ -329,6 +331,10 @@
           lazy-init="true">
         <property name="permissionCheckEnabled" value="${dela.security.permission.check.enabled}"/>
         <property name="auditEnabled" value="${dela.security.audit.enabled}"/>
+        <!-- Export control filtering via ExportLicenseService (JMW-0002) -->
+        <property name="exportLicenseService" ref="ExportLicenseService"/>
+        <!-- DmType DAO for OBS/VD and supersede filtering (JMW-0005) -->
+        <property name="dmTypeDAO" ref="DMTypeDAO"/>
     </bean>
 
     <!-- Vector Search Service -->

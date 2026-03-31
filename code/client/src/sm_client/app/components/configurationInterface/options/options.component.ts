@@ -259,7 +259,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
             return this.saveVendor();
         }
    
-        let agentOptionsString = this.queryData.interfaceOptions;
+        let agentOptionsString = this.queryData.interfaceOptionsString;
         let agentOptionsJson = {};
         if (agentOptionsString != null && agentOptionsString != undefined && agentOptionsString != "") {
             agentOptionsJson = JSON.parse(agentOptionsString);
