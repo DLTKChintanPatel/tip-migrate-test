@@ -276,6 +276,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             console.error('Required child components not initialized');
             return;
         }
+        this.domain.inventoryMasterListGridComponent = listGridComponent;
 
         this.inventoryMasterListGridHelper = new GridHelper(this.tipSharedService.angularDataService,
             this.inventoryMasterListGridContainer,
