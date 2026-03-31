@@ -164,6 +164,14 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                     countSqlBuilder.append(")");
                 }
 
+                // Date filter — must match the same DATE_RELEASED filter applied in readNormalDocuments()
+                // Without this, "fromDate" and "newOnly" runs show an inflated denominator (all docs vs scoped docs)
+                if (("fromDate".equalsIgnoreCase(indexingOption) || "newOnly".equalsIgnoreCase(indexingOption))
+                        && indexStartDate != null) {
+                    countSqlBuilder.append(" AND d.DATE_RELEASED >= ?");
+                    countParams.add(new java.sql.Timestamp(indexStartDate.getTime()));
+                }
+
                 Long total = jdbcTemplate.queryForObject(
                     countSqlBuilder.toString(), Long.class, countParams.toArray());
                 if (total != null) {

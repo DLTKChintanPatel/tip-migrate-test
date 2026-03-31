@@ -401,14 +401,28 @@ public class DelaSQLiteRepository {
 
             System.out.println("✓ Conversation history tables initialized");
 
-            // Create vector tables if extension loaded successfully
+            // Create vector tables — try Java-side DLL first, fall back to Python
             if (vectorExtensionLoaded) {
                 System.out.println("✅ Vector extension is loaded, creating vector tables...");
                 createVectorTables();
                 System.out.println("✅ Vector tables created successfully");
             } else {
-                System.out.println("⚠️ Vector extension NOT loaded - vector search will NOT be available!");
-                System.out.println("⚠️ Documents can be uploaded but will NOT be indexed for semantic search");
+                System.out.println("⚠️ Java-side vectorlite.dll not available — falling back to Python for vector table creation");
+                if (pythonVectorService != null) {
+                    for (Map.Entry<Integer, String> entry : dimensionTables.entrySet()) {
+                        int dimension = entry.getKey();
+                        String tableName = entry.getValue();
+                        System.out.println("  Creating vector table via Python: " + tableName + " (" + dimension + "d)");
+                        boolean success = pythonVectorService.initializeDatabaseWithDimension(tableName, dimension);
+                        if (success) {
+                            System.out.println("  ✅ Python created vector table: " + tableName);
+                        } else {
+                            System.out.println("  ❌ Python failed to create vector table: " + tableName);
+                        }
+                    }
+                } else {
+                    System.out.println("⚠️ PythonVectorService not available — vector search will NOT be available!");
+                }
             }
 
             System.out.println("Dela SQLite schema initialized successfully");
