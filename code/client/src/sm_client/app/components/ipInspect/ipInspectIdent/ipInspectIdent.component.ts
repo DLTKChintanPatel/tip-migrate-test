@@ -2030,8 +2030,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
-        elementToView.segmentLabelEditEnabled = this.isFromIpUiConfig;
-        if (this.isFromIpUiConfig) {
+        elementToView.segmentLabelEditEnabled = this.isFromIpUiConfig();
+        if (this.isFromIpUiConfig()) {
             elementToView.onSegmentLabelEdit = (newLabel: string) => {
                 elementToView.segmentLabel = newLabel;
                 this.isCustomElementUpdated = true;
@@ -2083,7 +2083,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if ( elementToView.defaultSelectedOption ) {
-            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+            this.customElementData.update(data => ({...data, [elementToView.bindValue]: elementToView.defaultSelectedOption}));
         }
         if ( elementToView.maxLimitTc ) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;

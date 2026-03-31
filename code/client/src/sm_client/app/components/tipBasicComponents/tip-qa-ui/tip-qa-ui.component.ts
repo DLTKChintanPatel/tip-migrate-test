@@ -40,6 +40,9 @@ interface TipQaUiState {
     elementType: string;  // BUG FIX: Track elementType changes for OnPush change detection
     isRequired: boolean | string;  // BUG FIX: Track isRequired changes for OnPush change detection
     dropdownSelectionLength: number;  // BUG FIX: Track dropdown list length so OnPush re-renders when async siteCodeList populates
+    subElementsLength: number | null;  // BUG FIX: Track subElements population so OnPush re-renders when async getGUiAssetSpecData populates recordAsset groups
+    startTimeValue: any;  // BUG FIX: Track bindValue2 (Start Time) so OnPush re-renders after async stamp handler sets the value
+    endTimeValue: any;    // BUG FIX: Track bindValue3 (End Time) so OnPush re-renders after async stamp handler sets the value
 }
 
 @Component({
@@ -85,7 +88,10 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         dropdownSelectionLength: 0,  // BUG FIX: Track dropdown list length changes
         isRequired: null,  // BUG FIX: Track isRequired changes
         isVisible: null,
-        drawRedBorder: null
+        drawRedBorder: null,
+        subElementsLength: null,  // BUG FIX: Track subElements population
+        startTimeValue: null,  // BUG FIX: Track start time changes for timeControlled
+        endTimeValue: null     // BUG FIX: Track end time changes for timeControlled
     };
 
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
@@ -219,6 +225,11 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
             // Bug #2599197: Store DevExtreme instance so setupEmptyTableCleanup can clear via option() API
             quillInstane._dxInstance = instance;
             removeFontOnPasteFromHtml(quillInstane);
+
+            // OnPush blocks [(value)] updates set programmatically — push directly into the DevExtreme instance.
+            if (this.element.zoomMemoEvent) {
+                this.element.onZoomClose = (newValue: string) => instance.option('value', newValue);
+            }
         }
     }
 
@@ -240,7 +251,10 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
             drawRedBorder: this.element?.drawRedBorder,
             elementType: this.element?.elementType,  // BUG FIX: Capture elementType for comparison
             isRequired: this.element?.isRequired,  // BUG FIX: Capture isRequired for comparison
-            dropdownSelectionLength
+            dropdownSelectionLength,
+            subElementsLength: this.element?.subElements?.length ?? null,  // BUG FIX: Capture subElements length for comparison
+            startTimeValue: (this.element?.dataSource as any)?.[this.element?.bindValue2] ?? null,  // BUG FIX: Detect async stamp update for Start Time
+            endTimeValue:   (this.element?.dataSource as any)?.[this.element?.bindValue3] ?? null   // BUG FIX: Detect async stamp update for End Time
         };
     }
 

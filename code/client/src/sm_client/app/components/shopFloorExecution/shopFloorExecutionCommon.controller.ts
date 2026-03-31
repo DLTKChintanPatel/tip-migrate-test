@@ -2120,9 +2120,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.customDataCaptureView()[i].dataSource = this.customElementData();
                     this.customDataCaptureView()[i].dataSourceName = "customElementData";
                     if (this.customDataCaptureView()[i].elementType === 'timeControlled') {
-                        this.customDataCaptureView()[i].width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
-                        this.customDataCaptureView()[i].startDateFieldChangeEvent = this.startStampClickEvent.bind(this);
-                        this.customDataCaptureView()[i].stopDateFieldChangeEvent = this.stopStampClickEvent.bind(this);
+                        this.customDataCaptureView()[i].width = "col-xs-12 col-sm-8 col-md-8";
+                        this.customDataCaptureView()[i].startDateFieldChangeEvent = (e: Event, el: SfeTipQaUiElement) => this.startStampClickEvent(e, el, undefined, true);
+                        this.customDataCaptureView()[i].stopDateFieldChangeEvent = (e: Event, el: SfeTipQaUiElement) => this.stopStampClickEvent(e, el, true);
                     }
                     if (this.customDataCaptureView()[i].elementType === 'timeLapseEvent') {
                         this.customDataCaptureView()[i].width = "col-xs-12 col-sm-12 col-md-12";
@@ -2355,8 +2355,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 // this.getSavedElementsData();
                 // this.loadUILayout();
                 
-                // Wait for all async operations to complete
-                return Promise.all(asyncPromises).then(() => {});
+                // Wait for all async operations to complete.
+                return Promise.all(asyncPromises).then(() => {
+                    this.customDataCaptureView.update(arr => arr.map(el => ({...el})));
+                });
             }
         }
         return Promise.resolve();
@@ -2550,6 +2552,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 //Stamp
                 this.angularDataService.getCurrentDBTime().subscribe(result => {
                     element.dataSource[element.bindValue] = frmtDateToDate(result.currentDate, true);
+                    this.refreshDataSource.update(v => v + 1); 
                 });
             } else if (!fromCalendarTool) {
                 //Un-Stamp
@@ -2561,6 +2564,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.angularDataService.getCurrentDBTime().subscribe(result => {
                     this.customElementData()[element.id] = frmtDateToDate(result.currentDate, true);
                     this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection.get(element.elementId), this.customElementData()[element.id], element.dateTimeRow.completionDate);
+                    this.refreshDataSource.update(v => v + 1); 
                 });
             } else if (!fromCalendarTool) {
                 //Un-Stamp
@@ -2575,7 +2579,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 } else if ( element.elementType == "datetime") {
                     element.dataSource[element.bindValue] = frmtDateToDate(result.currentDate, true);
                 }
-
+                this.refreshDataSource.update(v => v + 1); 
                 this.startOperationIfNotStarted(groupManagementInfo);
                 if (this.checkForOvenAutoclave(element)) {
                     this.initiateInventoryGrid(element, true);
@@ -2613,6 +2617,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.angularDataService.getCurrentDBTime().subscribe(result => {
                 element.dataSource[element.bindValue3] = frmtDateToDate(result.currentDate, true);
                 this.updateTimeDurationFields(element);
+                this.refreshDataSource.update(v => v + 1); 
                 // this.cureMaterialAllocationRecords(element);
             });
         } else {
@@ -5995,7 +6000,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             } else {
                 this.setWorkOrderSerialRelatedFields(data.serializedWorkOrder, data.gSerialAssignList, data.gSerialUnassigned,
                     groupManagementInfo);
-                if (!skipGetBatch) {
+                if (!skipGetBatch && !this.domain.isNewBatch) {
                     return this.getBatchInfo(groupManagementInfo);
                 }
             }
@@ -7251,8 +7256,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 element.dataSourceName = 'customElementData';
                 element.dataSource = this.customElementData;
                 if (element.elementType == 'timeControlled') {
-                    element.startDateFieldChangeEvent = this.startStampClickEvent.bind(this);
-                    element.stopDateFieldChangeEvent = this.stopStampClickEvent.bind(this);
+                    element.startDateFieldChangeEvent = (e: Event, el: SfeTipQaUiElement) => this.startStampClickEvent(e, el, undefined, true);
+                    element.stopDateFieldChangeEvent = (e: Event, el: SfeTipQaUiElement) => this.stopStampClickEvent(e, el, true);
                     if (element.dataGrid) {
                         this.invItemNumberGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.angularDataService,
                             this.invItemNumberGridContainer + element.elementId.toString(), this.invItemNumberGridGenericName,
