@@ -455,6 +455,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
             if (this.domain.isSaving) return;
             this.saveCustomElementsData(this.chProductComplaint.product.chLetter);
+            this.domain.isSaving = true;
             let chTypeObj = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
             const partDetailLoad = this.chProductComplaint.product.partNumber
                 ? this.loadPartNumberDetails()
@@ -2377,6 +2378,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     } );
             }
         } else {
+            this.domain.isSaving = false;
             return Promise.resolve([]);
         }
     }
@@ -4349,9 +4351,9 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         }
     }
 
-    loadPartNumberDetails(): void {
+    loadPartNumberDetails(): Promise<void> {
         if (this.domain.isFromChUIConfig) {
-            return;
+            return Promise.resolve();
         }
         let params1: ItemMasterRequestDTO = {
             "partNumber":                  this.chProductComplaint.product.partNumber,
@@ -4359,21 +4361,25 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             "fetchFlowableCustomElements": true
         };
         if (this.chProductComplaint.product.partNumber != null && this.chProductComplaint.product.partNumber != undefined && this.chProductComplaint.product.partNumber != "") {
-            this.chProductComplaintService.getItemMaster(params1).subscribe(data1 => {
-                if (data1.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data1.message), MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data1.itemMaster) {
-                        let itemMaster = data1.itemMaster;
-                        this.chProductComplaint.product.partDescription = itemMaster.partDesc;
-                        if (data1.flowableCustomElements && data1.flowableCustomElements.length > 0) {
-                            this.flowItemMasterCustomDataToChRecord(data1.flowableCustomElements);
+            return new Promise<void>(resolve => {
+                this.chProductComplaintService.getItemMaster(params1).subscribe(data1 => {
+                    if (data1.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data1.message), MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (data1.itemMaster) {
+                            let itemMaster = data1.itemMaster;
+                            this.chProductComplaint.product.partDescription = itemMaster.partDesc;
+                            if (data1.flowableCustomElements && data1.flowableCustomElements.length > 0) {
+                                this.flowItemMasterCustomDataToChRecord(data1.flowableCustomElements);
+                            }
                         }
                     }
-                }
+                    resolve();
+                });
             });
         } else {
             this.chProductComplaint.product.partDescription = "";
+            return Promise.resolve();
         }
     }
 
