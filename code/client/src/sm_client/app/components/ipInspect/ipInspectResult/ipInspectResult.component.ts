@@ -58,7 +58,7 @@ import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dat
 import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { SpcNumResultsRegisterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcNumResultsRegisterRequestDTO.model';
@@ -119,7 +119,7 @@ export interface NonconformanceListDto  {
         TipAuditTrailComponent,
         TipUidFormComponent,
         SpcPastResultsDetailsStandaloneComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAttributeDirectivesModule,
         TipDateFieldModule
     ]
@@ -1229,8 +1229,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         newTrans.quantity = this.splitCount();
         newTrans.ipTransactSn = 0;
         delete newTrans.ipTransactPk;
-        // add to list
-        this.domain.inspectDetails().serialList.push( newTrans );
+        // add to list — use signal update to trigger OnPush change detection
+        this.domain.inspectDetails.update( d => ( { ...d, serialList: [ ...( d.serialList || [] ), newTrans ] } ) );
 
         // update existing record
         exist.quantity = newQty;
