@@ -66,7 +66,7 @@
         <button id='lockRecordBtn'
 			class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"
 			[hidden]="domain.lockedNcsn == 0 && !domain.lockedByOther()"
-			[disabled] = "isNullOrEmpty(domain.selectedListRow())">
+			[disabled]="!domain.lockedByOther()">
 				<i class="fa fa-lock fa-lg"></i>
 		</button>
         <button id='lockRecordBtn'
@@ -108,15 +108,15 @@
                     <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
         }
-        <button id='auditTrailBtn' 
-			class="btn" title="{{lang().AUDIT_TRAIL}}" 
-			(click)="showNcAuditTrails()" 
+        <button id='auditTrailBtn'
+			class="btn" title="{{lang().AUDIT_TRAIL}}"
+			(click)="showNcAuditTrails()"
 			[hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
 				<i class="fa fa-history"></i>
 		</button>
-        <button id='printReportBtn' 
-			class="btn" title="Report" 
-			[disabled]="!allowPrintReport()" 
+        <button id='printReportBtn'
+			class="btn" title="Report"
+			[disabled]="!allowPrintReport()"
 			(click)="openReportModal()">
 				<i class="glyphicon glyphicon-download-alt noMargin"></i>
 		</button>
@@ -214,7 +214,7 @@
                     </a>
                 </li>
             }
-            <li id="ncActionHistory" routerLinkActive="active" role="presentation" style="max-width:12em" 
+            <li id="ncActionHistory" routerLinkActive="active" role="presentation" style="max-width:12em"
                 [attr.disabled]="getMenuAccessMatch('NCfrmNcProcess65') == 'N'">
                 <a id="tab_8" attr.title="{{lang().ACTION_HISTORY}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncActionHistory')]"
                     aria-controls="tab_disposition" role="tab">
@@ -307,13 +307,13 @@
                     <div class="row">{{lang().COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}@if (this.domain?.ncTypeObject?.forceReverseComment === 'T') {<span class="red-color">*</span>}</div>
                     <div class="row">
                         <div [ngClass]="{'tip-red-border': this.domain?.ncTypeObject?.forceReverseComment === 'T'}">
-                            <dx-html-editor id='nonconformanceHTMLEditor1' 
+                            <dx-html-editor id='nonconformanceHTMLEditor1'
                                 #documentReversalCommentsContainer
                                 [(value)]="documentReversalCommentModel"
                             ></dx-html-editor>
                         </div>
                     </div>
-                    
+
                 </div>
             </div>
             <div class="modal-footer">
@@ -352,7 +352,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid 
+                        <tip-grid
                             #forceReassignGrid
                             [gridContainer]="forceReassignContainer"
                             [gridConfig]="forceReassignGridConfig"
@@ -419,7 +419,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid 
+                        <tip-grid
                             #splitGrid
                             [gridContainer]="splitGridContainer"
                             [gridConfig]="splitGridConfig"
@@ -459,7 +459,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid 
+                        <tip-grid
                             #splitLetterGrid
                             [gridContainer]="splitLetterContainer"
                             [gridConfig]="splitLetterConfig"
@@ -495,7 +495,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <tip-grid 
+                    <tip-grid
                         #modifyKeyDataGrid
                         [gridContainer]="keyDataGridContainer"
                         [gridConfig]="keyDataGridConfig"
@@ -575,7 +575,7 @@
                                     }
                                 </select>
                             </div>
-                        </div> 
+                        </div>
                     </div>
                     <div class="col-sm-6">
                         <fieldset class="scheduler-border">
@@ -599,7 +599,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row"> 
+                            <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{lang().PRINT_RELATED_ATTACHMENTS}}</label>
@@ -895,11 +895,11 @@
                     </div>
                 </div>
                 <hr style="margin-bottom: 2px">
-                <hr style="margin-top: 2px">            
+                <hr style="margin-top: 2px">
                 <div class="row">
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{lang().REPLACEMENT_SERIAL_NUMBER}}">{{lang().REPLACEMENT_SERIAL_NUMBER}}</label>
-                        <input type="text" class="form-control" id="replaceSerialId" [(ngModel)]="domain.updateTcModalRecord.replaceSerialNumber" 
+                        <input type="text" class="form-control" id="replaceSerialId" [(ngModel)]="domain.updateTcModalRecord.replaceSerialNumber"
                             [disabled]="!isReplaceSerialNumEnabled()" capitalize="true" name="none" autocomplete="off" >
                         <span (click)="openSerialAssignFindForm()" [hidden]="!isReplaceSerialNumEnabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -907,7 +907,7 @@
                 <div class="row">
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{lang().REPLACEMENT_PART_NUMBER}}">{{lang().REPLACEMENT_PART_NUMBER}}</label>
-                        <input type="text" class="form-control" id="replacePartId" list="partNumberMRUList" [(ngModel)]="domain.updateTcModalRecord.replacePartNumber" 
+                        <input type="text" class="form-control" id="replacePartId" list="partNumberMRUList" [(ngModel)]="domain.updateTcModalRecord.replacePartNumber"
                             [disabled]="!isReplacePartNumEnabled()" capitalize="true" name="none" autocomplete="off">
                         <datalist id="partNumberMRUList">
                             @for (partNumberMRUData of partNumberMRUValues; track partNumberMRUData) {
@@ -997,7 +997,7 @@
                                         [readOnly]="true"
                                         style="height:83px;"
                                     ></dx-html-editor>
-                                    <tip-attachment-bar 
+                                    <tip-attachment-bar
                                         #ncDiscDescAttachment
                                         [lang]="lang()"
                                         [(settings)]="ncDiscDescAttachmentSettings"
@@ -1011,7 +1011,7 @@
                                         [readOnly]="true"
                                         style="height:83px;"
                                     ></dx-html-editor>
-                                    <tip-attachment-bar 
+                                    <tip-attachment-bar
                                         #ncDispInstAttachment
                                         [lang]="lang()"
                                         [(settings)]="ncDispInstAttachmentSettings"
@@ -1110,7 +1110,7 @@
 @if (linkedCaCreationPrompt.isComponentLoaded()) {
     <tip-linked-ca-creation-prompt #linkedCaCreationPrompt [lang]="lang()" (cancelCreationUnlock)="cancelCreationUnlock()"></tip-linked-ca-creation-prompt>
 }
-    
+
 @if (domain.ncWorkFlowStatus.isComponentLoaded()) {
     <nc-work-flow-hold-status-prompt></nc-work-flow-hold-status-prompt>
 }
@@ -1127,5 +1127,4 @@
         (onOkClicked)="domain.ncTypeListModalOkClick($event)"
     ></tip-nc-type-list-modal>
 }
-    
-    
+
