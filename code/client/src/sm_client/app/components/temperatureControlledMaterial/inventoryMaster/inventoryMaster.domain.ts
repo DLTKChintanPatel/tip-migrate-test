@@ -155,14 +155,14 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     associatedContainerQty = signal<number>(0);
     grandTotal = signal<number>(0);
     dateOfRequalification = signal<Date>(new Date());
-    newShelfLifeExpirationDate = signal<string>('');
+    newShelfLifeExpirationDate = signal<Date | null>(null);
     newRemainingRoomMinutes = signal<number>(null);
     requalifiedBy = signal<string>('');
     authorizingDocument = signal<string>('');
     requalificationCommentText = signal<string>('');
-    newShelfLifeWipExpirationDate = signal<string>('');
-    newLifeLimitExpDate = signal<string>('');
-    newStorageLifeExpirationDate = signal<string>('');
+    newShelfLifeWipExpirationDate = signal<Date | null>(null);
+    newLifeLimitExpDate = signal<Date | null>(null);
+    newStorageLifeExpirationDate = signal<Date | null>(null);
     curretnlySelectedInventoryMasterRows = signal<TCMInventoryRecordDTOExtenedType[]>([]);
     qfQuery = signal<QueryBuilderQueryType>(undefined);
     partNumberOnly = signal<boolean>(false);
@@ -181,8 +181,8 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     statusUpdateOnly: boolean;
     massUpdateType: string;
     allowShelfLifeExpEdit: boolean;
-    newShelfLifeExpirationDateMass: string;
-    newShelfLifeWipExpirationDateMass: string;
+    newShelfLifeExpirationDateMass: Date | null;
+    newShelfLifeWipExpirationDateMass: Date | null;
     newRemainingRoomMinutesMass: number;
     newRemainingHandlingLifeMinutes: number;
     remainingRoomMinutesUpdate: number;
@@ -193,7 +193,7 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     clearPreReleaseNumber: string;
     shelfLifeCalcDateType: string;
     shelfLifeCalcDateTypeOptions: keyValueType[];
-    dateOfInvManRecShi: string;
+    dateOfInvManRecShi: Date | null;
     dateOfInvManRecShiUpdated: boolean;
     newRemainingContainerQty: number;
     remainingContainerQtyUpdate: number;
