@@ -97,7 +97,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
             this.isFromUIConfig = true;
             this.domain.clear();
             this.rskRecord = {};
-            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord());
             this.setLanguageFromUiConfiguration();
         }
 
@@ -114,7 +114,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         });
 
         this.subscribeToEventQueueService(this.rskTypeDomain, "RSK_TYPE_RECORD_CHANGED", (recordSaved) => {
-            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord());
             if (recordSaved.payload) {
                 this.saveConfiguration();
             } else {
@@ -123,7 +123,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         });
 
         this.subscribeToEventQueueService(this.rskTypeDomain, "CANCEL_RSK_TYPE_CHANGES", () => {
-            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord());
             this.initializeUILayout();
         });
 
@@ -132,7 +132,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         });
 
         this.subscribeToEventQueueService(this.rskTypeDomain, "RSK_SHOW_HISTORY_CHANGED", () => {
-            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord());
             this.initializeUILayout();
         });
     }
