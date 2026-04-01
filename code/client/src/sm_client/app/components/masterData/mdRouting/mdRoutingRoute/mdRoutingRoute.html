@@ -49,7 +49,7 @@
                             </div>
                             <div class="col-md-6" style="padding-top: 20px">
                                 <input id='hostManagedCheckbox' type="checkbox" tipTrueFalseValue (change)="onHostManagedChange($event)"
-                                [disabled]="domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly"
+                                [disabled]="domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly || domain.mdSetup?.alwManageHostRouting !== 'T'"
                                 [(ngModel)]="routeCode.hostManaged" trueValue="T" falseValue="F">
                                 <label attr.title="{{lang().HOST_MANAGED}}">{{lang().HOST_MANAGED}}</label>
                             </div>
