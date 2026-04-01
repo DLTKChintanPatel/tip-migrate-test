@@ -1,4 +1,5 @@
 import lodash from "lodash";
+import { setPropSignalTrigger } from '../../utils/signalUtils';
 import $log from 'hlog';
 import { Router } from '@angular/router';
 import { Signal, signal, WritableSignal } from '@angular/core';
@@ -249,7 +250,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, router: Router) {
 
 			super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
-
+            setPropSignalTrigger(this, 'customElementData');
 	}
 
     onInit() {

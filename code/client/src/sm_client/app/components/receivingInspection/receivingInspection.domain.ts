@@ -1,5 +1,6 @@
 'use strict';
 import { Injectable, signal } from '@angular/core';
+import { setPropSignalTrigger } from '../../utils/signalUtils';
 import lodash from 'lodash';
 import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
@@ -205,6 +206,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.validationMap = new Map();
 
         this.clear();
+        setPropSignalTrigger(this, 'customElementData');
     }
 
     onBusinessUnitUpdated(userData: UserData): void {
