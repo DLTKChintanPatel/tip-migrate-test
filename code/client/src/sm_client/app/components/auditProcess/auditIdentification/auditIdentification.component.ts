@@ -255,7 +255,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.auditParams = this.stateParams.auditDTO;
         this.auditamsn = this.stateParams.amsn;
-        this.showRecordLinkData = false;        
+        this.showRecordLinkData = false;
         //if redirected from an am-link
         let url = new URL(window.location.href);
         console.log("URLLLLLLLLLLLLLLLLLL: ", url);
@@ -281,11 +281,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.partGroupListData.set([]);
         this.commodityCodeListData.set([]);
         this.partNumberListData.set([]);
-        this.isRecordLocked = false;  
+        this.isRecordLocked = false;
         this.isFromPreview = false;
         this.isFromInitiate = false;
         this.assignVariables();
-        this.isFromAmUIConfig = false;        
+        this.isFromAmUIConfig = false;
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('amtypeuiconfig')) {
             this.isFromAmUIConfig = true;
             this.domain.isFromUIConfiguration.set(true);
@@ -371,7 +371,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
         this.subscribeToEventQueueService(this.amTypeDomain, 'AM_SHOW_HISTORY_CHANGED', () =>{
             this.reflectChangesInAmTypeRecord();
-        });  
+        });
     }
 
     ngOnDestroy(): void {
@@ -379,7 +379,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     ngAfterViewInit(): void {
-        this.activate();  
+        this.activate();
         if (this.isFromAmUIConfig) {
             this.setLanguageFromUiConfiguration();
             this.adminUiDrawer()?.handleAdminUIPaneOpenClose("auditIdentificationParentId", false);
@@ -388,7 +388,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             setTimeout(() => {
             this.setAuditIdentificationReadOnlyWhenApproved();
             }, 0);
-        }  
+        }
     }
 
     reflectChangesInAmTypeRecord() {
@@ -587,8 +587,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     setTimeout(() => {
                         this.setAuditIdentificationReadOnlyWhenApproved();
                     }, 0);
-                } 
-                
+                }
+
                 if (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn > 0) {
                     // Need this for buttons as well as screen read only status...
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
@@ -1052,7 +1052,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "ngClickEvent":            this.insertMemoText.bind(this),
                 "isVisible":               true,
                 "isReadOnly":              this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData,
+                "dataSource":              this.auditIdentificationData.amRecord,
                 "bindValue":               "objCommentText",
                 "ngChangeEvent":           this.updatedObjComment.bind(this),
                 "attachmentSettings":      this.standardAuditObjectiveAttachSettings,
@@ -1635,6 +1635,14 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         data.amRecord.dateStarted = data.amRecord.dateStarted ? ((typeof data.amRecord.dateStarted) == "string" ? frmtDateToDate(data.amRecord.dateStarted) : dateToFrmtDate(data.amRecord.dateStarted)) : data.amRecord.dateStarted;
         data.amRecord.dateModified = data.amRecord.dateModified ? ((typeof data.amRecord.dateModified) == "string" ? frmtDateToDate(data.amRecord.dateModified) : dateToFrmtDate(data.amRecord.dateModified)) : data.amRecord.dateModified;
 
+        // Server stores objCommentText at AuditIdentificationResponseDTO top-level (not inside amRecord).
+        // The constructor effect always sets element dataSource = amRecord for non-custom elements,
+        // so copy the top-level text into amRecord.objCommentText before setting signals.
+        if (data.objCommentText !== undefined) {
+            // AmRecordAndDescriptionDTO doesn't declare objCommentText (it lives at response top-level),
+            // but AmRecord (the save request DTO) does. Cast to any to bridge the gap.
+            (data.amRecord as any).objCommentText = data.objCommentText;
+        }
         this.auditIdentificationData = data;
         this.domain.amRecord = data.amRecord;
         this.amTypeData = data.amType ? data.amType : this.domain.getAmType();
@@ -1725,7 +1733,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             && !(this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.auditIdentificationData.amRecord.assignedTo, "AM")))
             || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) {
             this.setScreenViewOnly();
-        } 
+        }
     }
 
     /**Set screen in view only mode */
@@ -1887,7 +1895,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && this.lookUpUIElementById.get("supplier").isRequired) {
                 this.lookUpUIElementById.get("siteCode").isRequired = true;
             }
-            
+
 
             this.lookUpUIElementById.get("scheduledDate").isRequired = false;
             if (!this.lookUpUIElementById.get("scheduledDate").isReadOnly) {
@@ -1918,7 +1926,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 amAuditToPartGrp = this.partGroupListData();
                 amAuditToProcessCode = this.processCodeListData();
             }
-            this.auditIdentificationData.amRecord.objCommentText = this.auditIdentificationData.objCommentText;
             if (this.auditIdentificationData.amRecord.scheduledDate) {
                 this.auditIdentificationData.amRecord.scheduledDate = dateToFrmtDate(this.auditIdentificationData.amRecord.scheduledDate);
             }
@@ -1961,6 +1968,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         this.domain.amRecord = this.auditIdentificationData.amRecord;
                         this.saveCustomElementsData();
                         this.bindDataToScreen(data.auditIdentificationData);
+                        this.pushObjCommentToEditor();
                         this.setHeaderInfo(data.auditIdentificationData.amRecord);
                         this.setRecord(data.auditIdentificationData.amRecord);
                     } else {
@@ -1968,6 +1976,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         this.domain.amRecord = this.auditIdentificationData.amRecord;
                         this.saveCustomElementsData();
                         this.bindDataToScreen(data.auditIdentificationData);
+                        this.pushObjCommentToEditor();
                         this.setHeaderInfo(data.auditIdentificationData.amRecord);
                         this.setRecord(data.auditIdentificationData.amRecord);
                         let auditList = this.domain.getAuditList();
@@ -2020,7 +2029,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             availableFieldMap.set(fieldObj.id, fieldObj);
         });
         validatingFieldObjectList.forEach(fieldObj => {
-            if (!isNullOrUndefined(availableFieldMap.get(fieldObj.requiredField)) && availableFieldMap.get(fieldObj.requiredField).isRequired 
+            if (!isNullOrUndefined(availableFieldMap.get(fieldObj.requiredField)) && availableFieldMap.get(fieldObj.requiredField).isRequired
                 && this.isNullOrEmpty(this.auditIdentificationData.amRecord[fieldObj.amRecordBindField])) {
                 this.lookUpUIElementById.get(fieldObj.requiredField).drawRedBorder = true;
                 isValid = false;
@@ -2410,12 +2419,14 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     memoTextFindFormGridClickOK(selectedRows: any) {
         let text = (selectedRows.memoText) ? selectedRows.memoText : "";
-        if (this.auditIdentificationData.objCommentText) {
-            this.auditIdentificationData.objCommentText = text + this.auditIdentificationData.objCommentText;
-        } else {
-            this.auditIdentificationData.objCommentText = text;
-        }
+        // Read from amRecord (authoritative source after constructor effect replaces dataSource)
+        const existing = this.auditIdentificationData.amRecord.objCommentText || '';
+        const newValue = existing ? text + existing : text;
+        this.auditIdentificationData.amRecord.objCommentText = newValue;
         this.updatedObjComment();
+        // Push the new value directly into the DevExtreme instance via the persistent component instance.
+        const objCommentComp = this.elementComponentList()?.find(c => c.getElementId() === 'objCommentText');
+        objCommentComp?.setHtmlEditorValue(newValue);
     }
 
     openAssignedToFindForm() {
@@ -2523,6 +2534,19 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.auditIdentificationData.amRecord.isTextRevised = "T";
             this.dataUpdated();
         }
+    }
+
+    /**
+     * After save/bindDataToScreen, DevExtreme html-editor doesn't reliably pick up [value] binding
+     * changes in OnPush mode. Push the value directly into the editor instance after a tick so that
+     * Angular effects (which rebuild element references) have already run.
+     */
+    pushObjCommentToEditor(): void {
+        const value = this.auditIdentificationData.amRecord.objCommentText;
+        setTimeout(() => {
+            const comp = this.elementComponentList()?.find(c => c.getElementId() === 'objCommentText');
+            comp?.setHtmlEditorValue(value || '');
+        }, 0);
     }
 
     saveObjectiveAttachments(attachmentGrp: number) {
@@ -2966,7 +2990,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.viewInfoDrilldown(this.auditIdentificationData.amRecord.auditPerformedBy, this.lang().AUDIT_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    drilldownCompletedBy() {        
+    drilldownCompletedBy() {
         this.viewInfoDrilldown(this.auditIdentificationData.amRecord.inspBy, this.lang().COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
@@ -3181,7 +3205,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             "mode": 'infinite'
         };
         gridConfig.height = 250;
-        
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
