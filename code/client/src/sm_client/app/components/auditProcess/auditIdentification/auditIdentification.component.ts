@@ -1486,7 +1486,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     loadAuditIdentificationData(auditParams) {
-        this.domain.isAuditReadOnly.set((auditParams && auditParams.isAuditViewOnly) ? true : this.domain.isAuditReadOnly());
+        // Reset stale lock state before each load so that applyMenuItemAccess() and
+        // checkRecordLockStatus() re-derive the correct editable/read-only state from
+        // the server response. Without this reset, isRecordLocked and isAuditReadOnly
+        // remain stuck as true after a lock is released, permanently blocking edits.
+        this.isRecordLocked = false;
+        this.domain.isAuditReadOnly.set((auditParams && auditParams.isAuditViewOnly) ? true : false);
         let request: AuditIdentificationRequestDTO = {
             "amSn":          auditParams?.amsn,
             "auditTypeRev":  auditParams?.auditTypeRev,
