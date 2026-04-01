@@ -32,7 +32,7 @@
             <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
         </div>
         <div class="pull-right">
-            <button id='riskManagementButton1' class="btn btn-primary" [hidden]="!isCurrentRecordLocked()" attr.title="{{getRecordLockStatusMessage()}}"><i class="fa fa-lock fa-lg"></i></button>
+            <button id='riskManagementButton1' class="btn btn-primary" [hidden]="!isCurrentRecordLocked()" attr.title="{{getRecordLockStatusMessage()}}" [disabled]="!isCurrentRecordLockedByOther()"><i class="fa fa-lock fa-lg"></i></button>
             <button id='riskManagementButton2' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="isCurrentRecordLocked()"><i class="fa fa-unlock fa-lg"></i></button>
             <button id='riskManagementButton3' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button id='riskManagementButton4' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
@@ -159,7 +159,7 @@
                     <hr>
                     <div class="row">{{lang().COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor id='riskManagementHTMLEditor1' 
+                        <dx-html-editor id='riskManagementHTMLEditor1'
                             #documentReversalCommentsContainer
                             [(value)]="documentReversalComment"
                         ></dx-html-editor>
@@ -265,7 +265,7 @@
     </div>
 </div>
 
-<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" 
+<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded"
     [lang]="lang()"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"
     [parentType]="reassignFindFormSettings.parentType"
