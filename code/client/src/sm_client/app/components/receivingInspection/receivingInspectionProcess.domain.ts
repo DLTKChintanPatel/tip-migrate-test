@@ -62,6 +62,18 @@ export class ReceivingInspectionProcessDomain extends ReceivingInspectionDomain 
         this.previewCriteriaLoaded = false;
         this.isRecordRefreshing = false;
         this.isPivotGridUpdated = false;
+
+        // Intercept direct assignments to recordIsEdited so the signal recordIsEditedSignal stays in sync
+        let _recordIsEdited = false;
+        Object.defineProperty(this, 'recordIsEdited', {
+            get: () => _recordIsEdited,
+            set: (value: boolean) => {
+                _recordIsEdited = value;
+                this.recordIsEditedSignal.set(value);
+            },
+            enumerable: true,
+            configurable: true
+        });
     }
 
     // Setters to update both signal and base class property - keeps them in sync

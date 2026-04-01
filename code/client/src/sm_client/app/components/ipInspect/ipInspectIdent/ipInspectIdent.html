@@ -5,7 +5,7 @@
                 @if (dateRevisedLabelElement()) {
                     <tip-qa-ui-label [element]="dateRevisedLabelElement()" [lang]="lang()" parentSelector=".form-group" class="tipui-label"></tip-qa-ui-label>
                 }
-                <input id='ipInspectIdent1' type="text" class="form-control" readonly [value]="domain.inspectDetails().ipRec.dateModified"  name="none" autocomplete="off"
+                <input id='ipInspectIdent1' type="text" class="form-control" readonly [value]="domain.inspectDetails()?.ipRec?.dateModified ?? ''"  name="none" autocomplete="off"
                 (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:0')" />
             </div>
             <div class="form-group col-xs-12 col-sm-6 col-md-4">
@@ -14,7 +14,7 @@
                 }
                 <div class="row">
                     <div class="col-sm-12">
-                        <input id='ipInspectIdent2' type="text" class="form-control" readonly [value]="domain.inspectDetails().ipRec.whoModified"  name="none" autocomplete="off"
+                        <input id='ipInspectIdent2' type="text" class="form-control" readonly [value]="domain.inspectDetails()?.ipRec?.whoModified ?? ''"  name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:1')" />
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown()"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
@@ -24,7 +24,7 @@
                 @if (revisionLabelElement()) {
                     <tip-qa-ui-label [element]="revisionLabelElement()" [lang]="lang()" parentSelector=".form-group" class="tipui-label"></tip-qa-ui-label>
                 }
-                <input id='ipInspectIdent3' type="text" validate-number class="form-control" readonly name="none" [value]="domain.inspectDetails().ipRec.revision"
+                <input id='ipInspectIdent3' type="text" validate-number class="form-control" readonly name="none" [value]="domain.inspectDetails()?.ipRec?.revision ?? ''"
                 (focus)="helpModalListener(lang().REVISION, 'Revision', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:2')" />
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">

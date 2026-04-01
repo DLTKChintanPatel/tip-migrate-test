@@ -48,7 +48,7 @@
                 <span *ngIf="domain.isProcessing"><i class="fa fa-spinner fa-spin"></i> {{lang().PROCESSING}}</span>
             </button>
             <button id='complaintHandlingButton7' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isChUpdating" *ngIf="canClickDone()">{{lang().DONE}}</button>
-            <button id='complaintHandlingButton8' class="btn btn-primary noMargin" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedChsn() == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+            <button id='complaintHandlingButton8' class="btn btn-primary noMargin" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedChsn() == 0 && !domain.lockedByOther" [disabled]="!domain.lockedByOther()"><i class="fa fa-lock fa-lg"></i></button>
             <button id='complaintHandlingButton9' class="btn" [attr.title]="lang().RECORD_IS_NOT_LOCKED" [hidden]="domain.lockedChsn() != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
             <tip-nav-bar *ngIf="!areNavigationButtonsHidden()"
                 [lang]="lang()"
@@ -359,7 +359,7 @@
                 <h5 class="modal-title text-center">{{lang().CH_PROCESS_REPORTING}}</h5>
             </div>
             <div class="modal-body">
-                <div class="row"> 
+                <div class="row">
                     <div class="col-sm-12">
                         <div class=" pull-right">
                             <button id='complaintHandlingButton46' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
@@ -375,7 +375,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='complaintHandling1' type="radio" [(ngModel)]="processParams.reportOption" 
+                                        <input id='complaintHandling1' type="radio" [(ngModel)]="processParams.reportOption"
                                             (ngModelChange)="changeReportOption()" value="selectedCh"/>
                                         {{lang().PRINT_CURRENT_RECORD}}
                                     </label>
@@ -384,7 +384,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='complaintHandling2' type="radio" [(ngModel)]="processParams.reportOption" 
+                                        <input id='complaintHandling2' type="radio" [(ngModel)]="processParams.reportOption"
                                             (ngModelChange)="changeReportOption()" value="allSelected"/>
                                         {{lang().PRINT_SELECTED_CH_RECORDS}}
                                     </label>
@@ -393,7 +393,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='complaintHandling3' type="radio" [(ngModel)]="processParams.reportOption" 
+                                        <input id='complaintHandling3' type="radio" [(ngModel)]="processParams.reportOption"
                                             (ngModelChange)="changeReportOption()" value="allInQuery"/>
                                         {{lang().PRINT_ALL_CH_RECORDS_IN_QUERY}}
                                     </label>
@@ -402,7 +402,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='complaintHandling4' type="radio" [(ngModel)]="processParams.reportOption" 
+                                        <input id='complaintHandling4' type="radio" [(ngModel)]="processParams.reportOption"
                                             (ngModelChange)="changeReportOption()" value="listOfAllCh"/>
                                         {{lang().PRINT_LIST_CH_RECORDS_IN_QUERY}}
                                     </label>
@@ -462,8 +462,8 @@
     <div class="cell-findform-editbox">
         {{options.data.loginId}}
         <i *ngIf="domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
-        domain.getPwadmin().allowSubscribeAllLogin === 'T'" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+        domain.getPwadmin().allowSubscribeAllLogin === 'T'"
+            class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openLoginIdFindForm(options.rowIndex)">
         </i>
     </div>
@@ -471,12 +471,12 @@
 
 <ng-template #chSubscriptionLoginIdEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.loginId" [disabled]="domain.getPwadmin().allowSubscribeOwnLogin == 'T'" [maxLength]="8" 
-            (onValueChanged)="onChSubscriptionLoginIdValueChanged($event, options)" (onKeyDown)="onChSubscriptionLoginIdKeyDown($event)" 
-            [inputAttr]="{'style': 'text-transform: lowercase'}">   
+        <dx-text-box [value]="options.data.loginId" [disabled]="domain.getPwadmin().allowSubscribeOwnLogin == 'T'" [maxLength]="8"
+            (onValueChanged)="onChSubscriptionLoginIdValueChanged($event, options)" (onKeyDown)="onChSubscriptionLoginIdKeyDown($event)"
+            [inputAttr]="{'style': 'text-transform: lowercase'}">
         </dx-text-box>
-        <i *ngIf="domain.getPwadmin().allowSubscribeOwnLogin != 'T'" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+        <i *ngIf="domain.getPwadmin().allowSubscribeOwnLogin != 'T'"
+            class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openLoginIdFindForm(options.rowIndex)">
         </i>
     </div>
@@ -494,7 +494,7 @@
     [parentScope]="domain.thisContext"></tip-reassignee-find-form>
 <tip-login-id-find-form [lang]="lang()" *ngIf="domain.loginIdFindFormComponet.componentLoaded" (onOkClicked)="domain.loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 <tip-info-drill-down *ngIf="domain.infoDrillDownComponent.componentLoaded" [lang]="lang()"></tip-info-drill-down>
-<tip-linked-ca-creation-prompt #linkedCaCreationPrompt *ngIf="domain.linkedCaCreationPrompt.componentLoaded" [lang]="lang()" 
+<tip-linked-ca-creation-prompt #linkedCaCreationPrompt *ngIf="domain.linkedCaCreationPrompt.componentLoaded" [lang]="lang()"
     (cancelCreationUnlock)="cancelCreationUnlock()">
 </tip-linked-ca-creation-prompt>
 <tip-linked-nc-creation-prompt [lang]="lang()" *ngIf="domain.linkedNcCreationPrompt.componentLoaded"

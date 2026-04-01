@@ -4819,11 +4819,17 @@ public class NonconformanceService {
             }
         }
 
-        BaseDTO validateDispPnDTO = validateDispPn(req, nonconformObj, ncTypeHistObj.getDispPnValidate());
-        if (!isNullorEmpty(validateDispPnDTO.getMessage())) {
-            setMessage(response, validateDispPnDTO);
-            if (!response.getMessageType().equals(EnumTypes.MESSAGE_TYPE.WARNING)) {
-                return response;
+        String subassyAppliesTo = ncTypeHistObj.getValidateOnSubassyAppliesTo();
+        boolean isDispositionStage = "WD".equals(nonconformObj.getNcStatus());
+        boolean skipDispPnValidation = ("D".equals(subassyAppliesTo) && !isDispositionStage)
+                                    || ("C".equals(subassyAppliesTo) && isDispositionStage);
+        if (!skipDispPnValidation) {
+            BaseDTO validateDispPnDTO = validateDispPn(req, nonconformObj, ncTypeHistObj.getDispPnValidate());
+            if (!isNullorEmpty(validateDispPnDTO.getMessage())) {
+                setMessage(response, validateDispPnDTO);
+                if (!response.getMessageType().equals(EnumTypes.MESSAGE_TYPE.WARNING)) {
+                    return response;
+                }
             }
         }
         List<Ncline> nclines = nonconformanceDAO.getNclines(req.getNcsn(), req.getBusinessUnit());
@@ -10396,8 +10402,25 @@ public class NonconformanceService {
         if ("NEW".equals(nonconform.getNcStatus()) || "SPR".equals(nonconform.getNcStatus()) ||
                 "WPD".equals(nonconform.getNcStatus()) || "WD".equals(nonconform.getNcStatus())) {
             ValidationType validation = ValidationType.fromString(dispPnValidate);
-            List<Ncline> ncLines = nonconformanceLineDAO.getOrderedNCLineDiscrepancy(nonconform.getNcsn(), nonconform.getBusinessUnit());
-            for(Ncline line : ncLines) {
+            if ("WD".equals(nonconform.getNcStatus())) {
+                // At Disposition stage, validate dispPn from NCLINE_D (disposition records)
+                List<NclineD> ncLinesD = nonconformanceDAO.getNclinesD(nonconform.getNcsn(), nonconform.getBusinessUnit());
+                for (NclineD lineD : ncLinesD) {
+                    ResultAndMessage resultPair = validationService.validatePart(lineD.getDispPn(), nonconform.getBusinessUnit(), validation);
+                    if (addThisFailure(resultPair, validation, req.getUserAcceptedAllWarnings())) {
+                        if (dispPnValidate.equals("L")) {
+                            response.setMessage("SUBASSY_COMPONENT_PART_NUMBER_WARN");
+                            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                        } else {
+                            response.setMessage("SUBASSY_COMPONENT_PART_NUMBER_INVALID");
+                        }
+                        break;
+                    }
+                }
+            } else {
+                // At Create/Pre-Disposition/Supervisor stage, validate dispPn from NCLINE (discrepancy records)
+                List<Ncline> ncLines = nonconformanceLineDAO.getOrderedNCLineDiscrepancy(nonconform.getNcsn(), nonconform.getBusinessUnit());
+                for (Ncline line : ncLines) {
                     ResultAndMessage resultPair = validationService.validatePart(line.getDispPn(), nonconform.getBusinessUnit(), validation);
                     if (addThisFailure(resultPair, validation, req.getUserAcceptedAllWarnings())) {
                         if (dispPnValidate.equals("L")) {
@@ -10407,6 +10430,7 @@ public class NonconformanceService {
                             response.setMessage("SUBASSY_COMPONENT_PART_NUMBER_INVALID");
                         }
                         break;
+                    }
                 }
             }
         }

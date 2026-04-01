@@ -46,6 +46,7 @@ export class GtProcessCommonController extends BaseComponentController {
     procedureCodeGridContainer: string;
     calibrationTypeList = signal<{ id: string; name: string; }[]>([]);
     defaultPmType: PmType;
+    defaultPmSn: number;
     temperature = signal<number>(null);
     humidity = signal<number>(null);
     allPreventMaintenanceData: GtPreventMaintenance[];
@@ -217,7 +218,7 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     canInitiate() : boolean {
-        return (this.domain && this.domain.gtSelectRow() && this.domain.gtSelectRow().toolNum && this.domain.gtSelectRow().inspStatus == 'W' && !this.domain.viewOnlyUser());
+        return (this.domain && this.domain.gtSelectRow() && this.domain.gtSelectRow().toolNum && this.domain.gtSelectRow().inspStatus == 'W' && !this.domain.viewOnlyUser() && !this.domain.lockedByOther());
     }
 
     initiate() : void {
@@ -233,6 +234,7 @@ export class GtProcessCommonController extends BaseComponentController {
             }
         } else { //PM
             this.defaultPmType = this.pmTypeList().find(x => x.name === this.domain.gtSelectRow().pmType);
+            this.defaultPmSn = this.domain.gtSelectRow().gtPmSn;
             this.procedureListGridConfig.set(this.getProcedureListGridConfigs());
             this.getMasterPreventiveMaintenance().then(data => {
                 //Prepare the procedure code list
@@ -416,13 +418,15 @@ export class GtProcessCommonController extends BaseComponentController {
                 }
             }
         }
-        for (let i = 0; i < pmList.length; i++) {
-            if (pmList[i].name == this.defaultPmType.name) {
-                pmList[i].selected = true;
-            }
-        }
         this.pmTypeList.set(pmList);
-        this.changeSelectionForInitGird();
+        // Select only the specific PM record the user chose from the list, identified by gtPmSn.
+        // Previously this selected ALL PMs sharing the same pmType, making it impossible to
+        // initiate individual PMs when two same-type PMs (e.g. two Annual PMs) exist on one asset.
+        const initialPm = this.allPreventMaintenanceData.find(item => item.gtPmSn === this.defaultPmSn);
+        const dataGrid: dxDataGrid = this.procedureListGridComponent().getGridInstance();
+        if (dataGrid) {
+            dataGrid.selectRows(initialPm ? [initialPm] : [], false);
+        }
     }
 
     performAllPmDue() : void {
@@ -466,7 +470,11 @@ export class GtProcessCommonController extends BaseComponentController {
             pmType.selected = found ? true : false;
         });
         this.pmTypeList.set(pmList);
-        this.changeSelectionForInitGird();
+        // Do NOT call changeSelectionForInitGird here. This method is called when the user
+        // changes grid row selection directly; the grid already reflects what the user wants.
+        // Calling changeSelectionForInitGird would re-expand the selection to all rows of the
+        // checked PM type, making it impossible to deselect individual same-type PM records.
+        this.enableInitOk.set(pmTypesToBeChecked.length > 0);
     }
 
     getMasterPreventiveMaintenance() : Promise<void> {
@@ -506,13 +514,22 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     subscribeRecordLockUpdate(gtRecord: any): void {
-        //GT process is implemented differently than other module.
+        //GT process uses toolNum-based topic so notifications work across gtsn changes (e.g. initiation)
         if (this.notificationService) {
-            if (gtRecord && gtRecord.gtsn > 0) {
-                //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
-                this.notificationService.unsubscribe("GT" + gtRecord.gtsn + this.userData.businessUnit, this);
+            let toolNum = this.domain.gtSelectRow()?.toolNum || gtRecord?.toolNum;
+            if (toolNum) {
+                let newTopic = "GT" + toolNum + this.userData.businessUnit;
+                // Unsubscribe and remove stale subscriptions for this scope before subscribing to the new topic.
+                // This prevents old tool subscriptions from firing when the user navigates between records.
+                for (let i = this.domain.topicSubscribers.length - 1; i >= 0; i--) {
+                    let s = this.domain.topicSubscribers[i];
+                    if (s.topic !== newTopic && s.scope === this) {
+                        this.notificationService.unsubscribe(s.topic, this);
+                        this.domain.topicSubscribers.splice(i, 1);
+                    }
+                }
+                this.manageSubscription(newTopic, this, this.domain.topicSubscribers, this.notificationService);
             }
-            this.manageSubscription("GT" + gtRecord.gtsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
         }
     }
 
@@ -719,7 +736,8 @@ export class GtProcessCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
                 "lockSN":       gtsn,
-                "moduleCode":   "GT"
+                "moduleCode":   "GT",
+                "lockValue":    this.domain.gtSelectRow()?.toolNum
             };
             this.tipSharedService.angularDataService.unLockRecord( params, cleanup).subscribe();
             this.updateLockStatus(0, false);
@@ -741,7 +759,8 @@ export class GtProcessCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
                 "lockSN":       lockSn,
-                "moduleCode":   "GT"
+                "moduleCode":   "GT",
+                "lockValue":    this.domain.gtSelectRow()?.toolNum
             };
             return firstValueFrom(this.gtProcessService.lockGtRecord(params)).then( result => {
                 if (result && result && result.lockStatus) {
@@ -767,8 +786,8 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn: any): Promise<any> {
-        let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.wasRecordLockbyOther) ? true : false;
-        this.domain.lockedByOther = false;
+        let previouslock = (this.domain.lockedByOther() || this.domain.wasRecordLockbyOther) ? true : false;
+        this.domain.lockedByOther.set(false);
         this.domain.wasRecordLockbyOther = false;
         this.domain.recordLockStatusMessage = "";
         let params : RecordLockingRequestDTO = {
@@ -818,7 +837,7 @@ export class GtProcessCommonController extends BaseComponentController {
             this.setScreenViewOnly(true);
             let message = this.generateRecordLockInfoMessage(data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
-            this.domain.lockedByOther = true;
+            this.domain.lockedByOther.set(true);
             this.tipSharedService.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
@@ -831,6 +850,11 @@ export class GtProcessCommonController extends BaseComponentController {
                 },
                 "onClickOkInPrompt": () => this.clearRecordChanged()
             });
+        } else if (!data.isLocked && this.domain.lockedByOther()) {
+            // Record was unlocked by another user — refresh so this user can resume editing
+            this.domain.lockedByOther.set(false);
+            this.domain.recordLockStatusMessage = "";
+            this.refreshSelectedRecord();
         }
     }
 
@@ -1252,7 +1276,7 @@ export class GtProcessCommonController extends BaseComponentController {
 
     updateLockStatus(lockSn, lockByOther) {
         this.domain.lockedSn = lockSn;
-        this.domain.lockedByOther = lockByOther;
+        this.domain.lockedByOther.set(lockByOther);
     }
 
     updatePwAdminForGt() {

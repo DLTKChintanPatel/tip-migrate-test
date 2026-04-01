@@ -868,7 +868,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.setElementState("customerNumber", !this.userData.restrictCustomer ? this.caType.lockCustomerNumber : "T", this.caType.customerNumberValidate, "F");
 			this.setElementState("customerName", !this.userData.restrictCustomer ? this.caType.lockCustomerName : "T", this.caType.customerNameValidate, "F");
 			this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate == "P" ? "V" : this.caType.dateSubmitToCustValidate, 'F', this.caType.editDateSubCustWoReverse);
-			this.setElementState("fracasIdentifier", "F'", this.domain.caPwadmin().allowFracasReporting == 'T' ? this.caType.validateFracasIdentifier : "D", "F", this.caType.editFracasWoReverse);
+			this.setElementState("fracasIdentifier", "F'", this.domain.caPwadmin()?.allowFracasReporting == 'T' ? this.caType.validateFracasIdentifier : "D", "F", this.caType.editFracasWoReverse);
 			this.setElementState("lotNumber", "F", this.caType.lotNumValidate, "F");
 			this.setElementState("mfgPartNumber", "F", this.caType.manPartNumValidate, "F");
 			this.setElementState("mslLevel", "T", this.caType.mslLevelIdentifier, "F");
@@ -949,16 +949,16 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		if (this.domain.getIsCaCreating() && (!this.caRecord()?.casn || this.caRecord().casn === 0)) {
 			return;
 		}
-		if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
+		if (!this.canEditWithoutReverse() && !this.canEditThisStatus()) {
 			return;
 		}
 		const allowedStatuses = ['NEW', 'NA'];
 		const allViews = [
-			this.criticalView,
-			this.quantityView,
-			this.standardView,
-			this.partView,
-			this.adminDrawerView,
+			this.criticalView(),
+			this.quantityView(),
+			this.standardView(),
+			this.partView(),
+			this.adminDrawerView(),
 			this.popupView
 		];
 		allViews.forEach(view => {
@@ -1245,6 +1245,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	/**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
 	updateCaType(): void {
 		if (this.userData.isWebAdmin && this.caTypeDomain && !this.caTypeDomain.isScreenReadOnly) {
+			// Rebuild lookup map so updateCaType reads the latest element state from view signals,
+			// not stale references caused by the effect spreading new objects on caRecord changes.
+			const combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView];
+			this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection));
 			this.updateCustomElementsValidations();
 			this.caType.contractValidate = this.lookUpUIElementById().get("caContract").validationType;
 			this.caType.customerNumberValidate = this.lookUpUIElementById().get("customerNumber").validationType;
@@ -1666,12 +1670,13 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         if (element.isRequired &&
             ((element.isCustomElement && isNullOrEmpty(this.customElementData[element.bindValue])) ||
                 (element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') ||
-                (!element.isCustomElement && element.elementType !== 'number' && isNullOrEmpty(this.caRecord[element.id])) ||
+                // Fix: caRecord is a signal — must call caRecord() to get current value, not caRecord directly.
+                (!element.isCustomElement && element.elementType !== 'number' && isNullOrEmpty(this.caRecord()[element.id])) ||
                 (
                     !element.isCustomElement && element.elementType == 'number' &&
                     (
-                        ((element.minimum == null || element.minimum == undefined) && (this.caRecord[element.bindValue] <= 0 || isNullOrEmpty(this.caRecord[element.bindValue]))) ||
-                        (typeof element.minimum === 'number' && this.caRecord[element.bindValue] < element.minimum)
+                        ((element.minimum == null || element.minimum == undefined) && (this.caRecord()[element.bindValue] <= 0 || isNullOrEmpty(this.caRecord()[element.bindValue]))) ||
+                        (typeof element.minimum === 'number' && this.caRecord()[element.bindValue] < element.minimum)
                     )))) {
             this.lookUpUIElementById().get(element.id).drawRedBorder = true;
             this.validData.set(false);

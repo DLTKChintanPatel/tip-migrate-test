@@ -41,6 +41,9 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
     latestGsetupSn?: number;
     originalIndexingOptionFromDB?: string; // Track original value from DB before defaults
     validateDelaSetup: (() => boolean) | null = null;
+    validateDelaSetupForEnable: (() => boolean) | null = null;
+    resetDelaValidation: (() => void) | null = null;
+    onCancelRecord: (() => void) | null = null;
 
     constructor() {
         super();

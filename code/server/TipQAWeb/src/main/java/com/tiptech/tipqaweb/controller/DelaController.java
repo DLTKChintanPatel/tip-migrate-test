@@ -14,11 +14,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestTemplate;
 
 import java.io.ByteArrayInputStream;
 import java.io.PrintWriter;
@@ -89,6 +90,9 @@ public class DelaController {
     @Autowired
     private com.tiptech.dela.service.DelaVectorSearchService vectorSearchService;
 
+    @Autowired
+    private com.tiptech.dela.service.DelaPermissionFilterService permissionFilterService;
+
     // Using AIProviderFactory for multi-provider support (OpenAI/Azure/Bedrock/Anthropic)
 
     @Autowired
@@ -108,6 +112,21 @@ public class DelaController {
 
     @Autowired
     private com.tiptech.tipqaservices.service.AttachmentsService attachmentsService;
+
+    @Autowired
+    private com.tiptech.tipqaservices.service.BusinessUnitService businessUnitService;
+
+    @Autowired
+    private com.tiptech.tipqadatamodel.dao.BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private com.tiptech.tipqadatamodel.dao.AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private com.tiptech.tipqadatamodel.util.ProgramAccess programAccess;
+
+    @Autowired
+    private com.tiptech.tipqadatamodel.dao.ProgramDAO programDAO;
 
     /**
      * Serves the Agent Card at /.well-known/agent.json
@@ -269,11 +288,38 @@ public class DelaController {
     }
 
     /**
+     * JMW-0001.01/0001.02: Returns true if the logged-in user is supplier or customer restricted
+     * and must be denied access to the Dela assistant.
+     */
+    private boolean isDelaRestrictedUser() {
+        return (userInfo.getRestrictSupplier() != null && !userInfo.getRestrictSupplier().trim().isEmpty())
+                || (userInfo.getRestrictCustomer() != null && !userInfo.getRestrictCustomer().trim().isEmpty());
+    }
+
+    /**
      * Handle message/send JSON-RPC method
      * Sends a message to the AI assistant and returns a response
      */
     private ResponseEntity<?> handleMessageSend(Object params, Object id, HttpServletRequest request) {
         try {
+            // JMW-0001.01/0001.02: Block supplier and customer restricted users
+            if (isDelaRestrictedUser()) {
+                logger.warn("DELA access denied for restricted user: {}", userInfo.getLoginId());
+                return ResponseEntity.ok(createErrorResponse(-32603,
+                        "Access denied: Dela is not available for this account type.", id));
+            }
+
+            // JMW-0001.03/0001.04: Block users with Menu Item Access = 'N' for DELA
+            com.tiptech.dela.model.DelaUserContext accessCheckContext = com.tiptech.dela.model.DelaUserContext.builder()
+                    .loginId(userInfo.getLoginId())
+                    .menuAccessMap(userInfo.getMenuAccessMap())
+                    .build();
+            if (!permissionFilterService.hasDelaAccess(accessCheckContext)) {
+                logger.warn("DELA access denied for user without menu access: {}", userInfo.getLoginId());
+                return ResponseEntity.ok(createErrorResponse(-32603,
+                        "Access denied: You do not have permission to use the Dela assistant.", id));
+            }
+
             // Extract conversation ID (or create new conversation)
             String conversationIdFromClient = extractConversationId(params);
             String conversationId = conversationService.getOrCreateConversation(
@@ -312,14 +358,97 @@ public class DelaController {
                 } else {
                     // DOCUMENT_SEARCH intent - try to answer using documents
                     try {
+                        // JMW-0001.08/0001.09: Resolve MBU/CBU allowed BU list.
+                        // getListOfCBUAndMBU() returns [currentBU] for standalone, [mbuBU + allowed CBUs]
+                        // for MBU users with allowQueryLbuCodeMaint="T", or [cbuBU, mbuBU] for CBU users.
+                        // Null guard: getListOfCBUAndMBU() calls consolidatedSecurityGroup.getAllowQueryLbuCodeMaint()
+                        // internally — if consolidatedSecurityGroup is null (no SG assigned) it throws NPE.
+                        // Fall back to single-BU so the query still works rather than crashing.
+                        java.util.List<String> allowedBUs;
+                        try {
+                            allowedBUs = businessUnitService.getListOfCBUAndMBU();
+                        } catch (NullPointerException e) {
+                            logger.warn("getListOfCBUAndMBU failed for user {} — null consolidatedSecurityGroup, falling back to single BU",
+                                    userInfo.getLoginId());
+                            allowedBUs = java.util.Collections.singletonList(userInfo.getBusinessUnit());
+                        }
+                        boolean multibu = allowedBUs != null && allowedBUs.size() > 1;
+                        // When the user has access to more than one BU, pass null to the vector search
+                        // so it returns results from all BUs; filterSearchResults() then enforces the list.
+                        // Also boost topK to 100 for multi-BU: the DelaVectorSearchService x10 multiplier
+                        // only fires when businessUnit != null, so we compensate manually here (DEF-2 fix).
+                        String searchBU = multibu ? null : userInfo.getBusinessUnit();
+                        int topK = multibu ? 100 : 10;
+
                         // Step 1: Search for relevant document chunks using ENHANCED search
                         // (includes query preprocessing and question-to-statement rewriting)
                         List<com.tiptech.dela.dto.SearchResult> searchResults = vectorSearchService.searchDocumentsEnhanced(
                                 userInfo.getLoginId(),
                                 userMessage,
-                                10, // top 10 results (increased from 5 for better recall)
-                                userInfo.getBusinessUnit()
+                                topK,
+                                searchBU
                         );
+
+                        // JMW-0001.05/0001.06/0001.07: Load project access data for filter
+                        com.tiptech.tipqadatamodel.domain.GBusinessUnit buInfo =
+                                businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+                        boolean activateProjAccs = buInfo != null && "T".equals(buInfo.getActivateProjAccs());
+                        boolean inclNullProjects  = buInfo != null && "T".equals(buInfo.getInclNullProjects());
+                        String projectAccessType = "";
+                        java.util.List<String> userProjects = new java.util.ArrayList<>();
+                        if (activateProjAccs) {
+                            com.tiptech.tipqadatamodel.domain.AcIdsBum userBuInfo =
+                                    businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), userInfo.getBusinessUnit());
+                            if (userBuInfo != null && userBuInfo.getProjectAccess() != null) {
+                                projectAccessType = userBuInfo.getProjectAccess();
+                            }
+                            // Only load project list when access type is set (0001.06: blank = no enforcement)
+                            if (!projectAccessType.isEmpty()) {
+                                java.util.List<com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO> projList =
+                                        accessControlDAO.getLoginIdProjectAccess(
+                                                userInfo.getLoginId(), userInfo.getBusinessUnit(), allowedBUs);
+                                userProjects = projList.stream()
+                                        .map(com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO::getProject)
+                                        .collect(java.util.stream.Collectors.toList());
+                            }
+                        }
+
+                        // JMW-0004: Load program code access control data
+                        com.tiptech.tipqadatamodel.domain.GBusinessUnitExt buExt =
+                                buInfo != null ? buInfo.getgBusinessUnitExt() : null;
+                        boolean programCodeControlEnabled = buExt != null && "T".equals(buExt.getActivateAcByProgCode());
+                        String programCodeAccessType = "";
+                        java.util.List<String> programCodeList = new java.util.ArrayList<>();
+                        if (programCodeControlEnabled) {
+                            try {
+                                programCodeAccessType = programAccess.getProgramCodeAccess(buInfo, userInfo.getLoginId());
+                            } catch (Exception e) {
+                                logger.warn("JMW-0004: getProgramCodeAccess failed for user {} — defaulting to no restriction: {}", userInfo.getLoginId(), e.getMessage());
+                            }
+                            if (!programCodeAccessType.isEmpty()) {
+                                programCodeList = programDAO.getProgramCodesByLoginIdAndBU(userInfo.getLoginId(), userInfo.getBusinessUnit());
+                            }
+                        }
+
+                        // Apply permission filter (BU + dept + dm_status + project + program code rules)
+                        if (searchResults != null && !searchResults.isEmpty()) {
+                            com.tiptech.dela.model.DelaUserContext userContext = com.tiptech.dela.model.DelaUserContext.builder()
+                                    .loginId(userInfo.getLoginId())
+                                    .businessUnit(userInfo.getBusinessUnit())
+                                    .deptResp(userInfo.getDeptResp())
+                                    .allowedBusinessUnits(allowedBUs)
+                                    .menuAccessMap(userInfo.getMenuAccessMap())
+                                    .activateProjAccs(activateProjAccs)
+                                    .projectAccessType(projectAccessType)
+                                    .allowedProjects(userProjects)
+                                    .inclNullProjects(inclNullProjects)
+                                    .securityGroups(userInfo.getSecurityGroups())
+                                    .programCodeControlEnabled(programCodeControlEnabled)
+                                    .programCodeAccessType(programCodeAccessType)
+                                    .programCodeList(programCodeList)
+                                    .build();
+                            searchResults = permissionFilterService.filterSearchResults(searchResults, userContext);
+                        }
 
                         if (searchResults != null && !searchResults.isEmpty()) {
                             // Step 2: Build context from search results
@@ -327,13 +456,15 @@ public class DelaController {
 
                             // Step 3: Create RAG prompt with context
                             String systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
-                                    "Answer the user's question based on the provided document context. " +
-                                    "If the context doesn't contain relevant information, say so clearly. " +
-                                    "Always cite the document names when providing information.";
+                                    "Answer the user's question ONLY using information explicitly present in the provided document context. " +
+                                    "If the context contains a relevant answer, cite the document names. " +
+                                    "If the context does NOT contain relevant information to answer the question, " +
+                                    "respond only with: 'I don't have any relevant information about this topic in the available documents.' " +
+                                    "Do NOT list, enumerate, or mention any document names if you cannot answer the question.";
 
-                            String userPrompt = "Context from uploaded documents:\n\n" + context + "\n\n" +
+                            String userPrompt = "Context from documents:\n\n" + context + "\n\n" +
                                     "User Question: " + userMessage + "\n\n" +
-                                    "Please answer based on the context above and cite the document names.";
+                                    "Answer strictly from the context above. If unrelated, use only the exact fallback phrase specified.";
 
                             List<com.tiptech.dela.model.ai.AICompletionRequest.Message> messages = new ArrayList<>();
                             messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message("system", systemPrompt));
@@ -366,26 +497,35 @@ public class DelaController {
 
                             if (completionResponse != null && completionResponse.getContent() != null) {
 
-                                responseText.append(completionResponse.getContent());
+                                String llmContent = completionResponse.getContent();
+                                responseText.append(llmContent);
 
-                                String sources = searchResults.stream()
-                                    .filter(r -> r.getDmsn() != null && !r.getDmsn().isEmpty())
-                                    .collect(java.util.stream.Collectors.toMap(
-                                        r -> r.getDmsn(),
-                                        r -> r,
-                                        (existing, replacement) -> existing,
-                                        java.util.LinkedHashMap::new
-                                    ))
-                                    .values().stream()
-                                    .limit(3)
-                                    .map(r -> {
-                                        String bu = (r.getBusinessUnit() != null && !r.getBusinessUnit().isEmpty())
-                                            ? r.getBusinessUnit() : userInfo.getBusinessUnit();
-                                        return "[" + r.getDocumentTitle() + "](" + delaBaseUrl + "/sm/dela/document/download?dmsn="
-                                            + r.getDmsn() + "&businessUnit=" + bu + ")";
-                                    })
-                                    .collect(java.util.stream.Collectors.joining("  \n"));
-                                responseText.append("\n\n---\n**Sources:**  \n").append(sources);
+                                if (!isNoAnswerResponse(llmContent)) {
+                                    String sources = searchResults.stream()
+                                        .filter(r -> r.getDmsn() != null && !r.getDmsn().isEmpty() && !"null".equals(r.getDmsn()))
+                                        .collect(java.util.stream.Collectors.toMap(
+                                            r -> r.getDmsn(),
+                                            r -> r,
+                                            (existing, replacement) -> existing,
+                                            java.util.LinkedHashMap::new
+                                        ))
+                                        .values().stream()
+                                        .limit(3)
+                                        .map(r -> {
+                                            String bu = (r.getBusinessUnit() != null && !r.getBusinessUnit().isEmpty())
+                                                ? r.getBusinessUnit() : userInfo.getBusinessUnit();
+                                            String dmPrefix = "DM" + r.getDmsn() + ": ";
+                                            String title = dmPrefix + (r.getDocumentTitle() != null ? r.getDocumentTitle()
+                                                : r.getFileName() != null ? r.getFileName()
+                                                : r.getDmsn());
+                                            return "[" + title + "](" + delaBaseUrl + "/sm/dela/document/download?dmsn="
+                                                + r.getDmsn() + "&businessUnit=" + bu + ")";
+                                        })
+                                        .collect(java.util.stream.Collectors.joining("  \n"));
+                                    if (!sources.isEmpty()) {
+                                        responseText.append("\n\n---\n**Sources:**  \n").append(sources);
+                                    }
+                                }
                             } else {
                                 responseText.append("I found relevant documents but couldn't generate a response. Please try again.");
                             }
@@ -442,6 +582,38 @@ public class DelaController {
     private void handleMessageStream(Object params, Object id, HttpServletRequest request, HttpServletResponse response) {
         String conversationId = null;
         try {
+            // JMW-0001.01/0001.02: Block supplier and customer restricted users
+            if (isDelaRestrictedUser()) {
+                logger.warn("DELA access denied for restricted user (stream): {}", userInfo.getLoginId());
+                response.setContentType("application/json");
+                response.setCharacterEncoding("UTF-8");
+                response.setStatus(HttpServletResponse.SC_OK);
+                PrintWriter errorWriter = response.getWriter();
+                ObjectMapper mapper = new ObjectMapper();
+                errorWriter.write(mapper.writeValueAsString(createErrorResponse(-32603,
+                        "Access denied: Dela is not available for this account type.", id)));
+                errorWriter.flush();
+                return;
+            }
+
+            // JMW-0001.03/0001.04: Block users with Menu Item Access = 'N' for DELA
+            com.tiptech.dela.model.DelaUserContext accessCheckContext = com.tiptech.dela.model.DelaUserContext.builder()
+                    .loginId(userInfo.getLoginId())
+                    .menuAccessMap(userInfo.getMenuAccessMap())
+                    .build();
+            if (!permissionFilterService.hasDelaAccess(accessCheckContext)) {
+                logger.warn("DELA access denied for user without menu access (stream): {}", userInfo.getLoginId());
+                response.setContentType("application/json");
+                response.setCharacterEncoding("UTF-8");
+                response.setStatus(HttpServletResponse.SC_OK);
+                PrintWriter accessWriter = response.getWriter();
+                ObjectMapper accessMapper = new ObjectMapper();
+                accessWriter.write(accessMapper.writeValueAsString(createErrorResponse(-32603,
+                        "Access denied: You do not have permission to use the Dela assistant.", id)));
+                accessWriter.flush();
+                return;
+            }
+
             logger.debug("message/stream called for user: {}", userInfo.getLoginId());
 
             String conversationIdFromClient = extractConversationId(params);
@@ -491,14 +663,97 @@ public class DelaController {
                 } else {
                     // DOCUMENT_SEARCH intent - try to answer using documents
                     try {
+                        // JMW-0001.08/0001.09: Resolve MBU/CBU allowed BU list.
+                        // getListOfCBUAndMBU() returns [currentBU] for standalone, [mbuBU + allowed CBUs]
+                        // for MBU users with allowQueryLbuCodeMaint="T", or [cbuBU, mbuBU] for CBU users.
+                        // Null guard: getListOfCBUAndMBU() calls consolidatedSecurityGroup.getAllowQueryLbuCodeMaint()
+                        // internally — if consolidatedSecurityGroup is null (no SG assigned) it throws NPE.
+                        // Fall back to single-BU so the query still works rather than crashing.
+                        java.util.List<String> allowedBUs;
+                        try {
+                            allowedBUs = businessUnitService.getListOfCBUAndMBU();
+                        } catch (NullPointerException e) {
+                            logger.warn("getListOfCBUAndMBU failed for user {} — null consolidatedSecurityGroup, falling back to single BU",
+                                    userInfo.getLoginId());
+                            allowedBUs = java.util.Collections.singletonList(userInfo.getBusinessUnit());
+                        }
+                        boolean multibu = allowedBUs != null && allowedBUs.size() > 1;
+                        // When the user has access to more than one BU, pass null to the vector search
+                        // so it returns results from all BUs; filterSearchResults() then enforces the list.
+                        // Also boost topK to 100 for multi-BU: the DelaVectorSearchService x10 multiplier
+                        // only fires when businessUnit != null, so we compensate manually here (DEF-2 fix).
+                        String searchBU = multibu ? null : userInfo.getBusinessUnit();
+                        int topK = multibu ? 100 : 10;
+
                         // Step 1: Search for relevant document chunks using ENHANCED search
                         // (includes query preprocessing and question-to-statement rewriting)
                         List<com.tiptech.dela.dto.SearchResult> searchResults = vectorSearchService.searchDocumentsEnhanced(
                                 userInfo.getLoginId(),
                                 userMessage,
-                                10, // top 10 results (increased from 5 for better recall)
-                                userInfo.getBusinessUnit()
+                                topK,
+                                searchBU
                         );
+
+                        // JMW-0001.05/0001.06/0001.07: Load project access data for filter
+                        com.tiptech.tipqadatamodel.domain.GBusinessUnit buInfo =
+                                businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+                        boolean activateProjAccs = buInfo != null && "T".equals(buInfo.getActivateProjAccs());
+                        boolean inclNullProjects  = buInfo != null && "T".equals(buInfo.getInclNullProjects());
+                        String projectAccessType = "";
+                        java.util.List<String> userProjects = new java.util.ArrayList<>();
+                        if (activateProjAccs) {
+                            com.tiptech.tipqadatamodel.domain.AcIdsBum userBuInfo =
+                                    businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), userInfo.getBusinessUnit());
+                            if (userBuInfo != null && userBuInfo.getProjectAccess() != null) {
+                                projectAccessType = userBuInfo.getProjectAccess();
+                            }
+                            // Only load project list when access type is set (0001.06: blank = no enforcement)
+                            if (!projectAccessType.isEmpty()) {
+                                java.util.List<com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO> projList =
+                                        accessControlDAO.getLoginIdProjectAccess(
+                                                userInfo.getLoginId(), userInfo.getBusinessUnit(), allowedBUs);
+                                userProjects = projList.stream()
+                                        .map(com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO::getProject)
+                                        .collect(java.util.stream.Collectors.toList());
+                            }
+                        }
+
+                        // JMW-0004: Load program code access control data
+                        com.tiptech.tipqadatamodel.domain.GBusinessUnitExt buExt =
+                                buInfo != null ? buInfo.getgBusinessUnitExt() : null;
+                        boolean programCodeControlEnabled = buExt != null && "T".equals(buExt.getActivateAcByProgCode());
+                        String programCodeAccessType = "";
+                        java.util.List<String> programCodeList = new java.util.ArrayList<>();
+                        if (programCodeControlEnabled) {
+                            try {
+                                programCodeAccessType = programAccess.getProgramCodeAccess(buInfo, userInfo.getLoginId());
+                            } catch (Exception e) {
+                                logger.warn("JMW-0004: getProgramCodeAccess failed for user {} — defaulting to no restriction: {}", userInfo.getLoginId(), e.getMessage());
+                            }
+                            if (!programCodeAccessType.isEmpty()) {
+                                programCodeList = programDAO.getProgramCodesByLoginIdAndBU(userInfo.getLoginId(), userInfo.getBusinessUnit());
+                            }
+                        }
+
+                        // Apply permission filter (BU + dept + dm_status + project + program code rules)
+                        if (searchResults != null && !searchResults.isEmpty()) {
+                            com.tiptech.dela.model.DelaUserContext userContext = com.tiptech.dela.model.DelaUserContext.builder()
+                                    .loginId(userInfo.getLoginId())
+                                    .businessUnit(userInfo.getBusinessUnit())
+                                    .deptResp(userInfo.getDeptResp())
+                                    .allowedBusinessUnits(allowedBUs)
+                                    .menuAccessMap(userInfo.getMenuAccessMap())
+                                    .activateProjAccs(activateProjAccs)
+                                    .projectAccessType(projectAccessType)
+                                    .allowedProjects(userProjects)
+                                    .inclNullProjects(inclNullProjects)
+                                    .securityGroups(userInfo.getSecurityGroups())
+                                    .programCodeControlEnabled(programCodeControlEnabled)
+                                    .programCodeAccessType(programCodeAccessType)
+                                    .programCodeList(programCodeList)
+                                    .build();
+                            searchResults = permissionFilterService.filterSearchResults(searchResults, userContext);
+                        }
 
                         if (searchResults != null && !searchResults.isEmpty()) {
                             // Step 2: Build context from search results
@@ -506,13 +761,15 @@ public class DelaController {
 
                             // Step 3: Create RAG prompt with context
                             String systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
-                                    "Answer the user's question based on the provided document context. " +
-                                    "If the context doesn't contain relevant information, say so clearly. " +
-                                    "Always cite the document names when providing information.";
+                                    "Answer the user's question ONLY using information explicitly present in the provided document context. " +
+                                    "If the context contains a relevant answer, cite the document names. " +
+                                    "If the context does NOT contain relevant information to answer the question, " +
+                                    "respond only with: 'I don't have any relevant information about this topic in the available documents.' " +
+                                    "Do NOT list, enumerate, or mention any document names if you cannot answer the question.";
 
-                            String userPrompt = "Context from uploaded documents:\n\n" + context + "\n\n" +
+                            String userPrompt = "Context from documents:\n\n" + context + "\n\n" +
                                     "User Question: " + userMessage + "\n\n" +
-                                    "Please answer based on the context above and cite the document names.";
+                                    "Answer strictly from the context above. If unrelated, use only the exact fallback phrase specified.";
 
                             List<com.tiptech.dela.model.ai.AICompletionRequest.Message> messages = new ArrayList<>();
                             messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message("system", systemPrompt));
@@ -545,26 +802,35 @@ public class DelaController {
 
                             if (completionResponse != null && completionResponse.getContent() != null) {
 
-                                responseText.append(completionResponse.getContent());
+                                String llmContent = completionResponse.getContent();
+                                responseText.append(llmContent);
 
-                                String sources = searchResults.stream()
-                                    .filter(r -> r.getDmsn() != null && !r.getDmsn().isEmpty())
-                                    .collect(java.util.stream.Collectors.toMap(
-                                        r -> r.getDmsn(),
-                                        r -> r,
-                                        (existing, replacement) -> existing,
-                                        java.util.LinkedHashMap::new
-                                    ))
-                                    .values().stream()
-                                    .limit(3)
-                                    .map(r -> {
-                                        String bu = (r.getBusinessUnit() != null && !r.getBusinessUnit().isEmpty())
-                                            ? r.getBusinessUnit() : userInfo.getBusinessUnit();
-                                        return "[" + r.getDocumentTitle() + "](" + delaBaseUrl + "/sm/dela/document/download?dmsn="
-                                            + r.getDmsn() + "&businessUnit=" + bu + ")";
-                                    })
-                                    .collect(java.util.stream.Collectors.joining("  \n"));
-                                responseText.append("\n\n---\n**Sources:**  \n").append(sources);
+                                if (!isNoAnswerResponse(llmContent)) {
+                                    String sources = searchResults.stream()
+                                        .filter(r -> r.getDmsn() != null && !r.getDmsn().isEmpty() && !"null".equals(r.getDmsn()))
+                                        .collect(java.util.stream.Collectors.toMap(
+                                            r -> r.getDmsn(),
+                                            r -> r,
+                                            (existing, replacement) -> existing,
+                                            java.util.LinkedHashMap::new
+                                        ))
+                                        .values().stream()
+                                        .limit(3)
+                                        .map(r -> {
+                                            String bu = (r.getBusinessUnit() != null && !r.getBusinessUnit().isEmpty())
+                                                ? r.getBusinessUnit() : userInfo.getBusinessUnit();
+                                            String dmPrefix = "DM" + r.getDmsn() + ": ";
+                                            String title = dmPrefix + (r.getDocumentTitle() != null ? r.getDocumentTitle()
+                                                : r.getFileName() != null ? r.getFileName()
+                                                : r.getDmsn());
+                                            return "[" + title + "](" + delaBaseUrl + "/sm/dela/document/download?dmsn="
+                                                + r.getDmsn() + "&businessUnit=" + bu + ")";
+                                        })
+                                        .collect(java.util.stream.Collectors.joining("  \n"));
+                                    if (!sources.isEmpty()) {
+                                        responseText.append("\n\n---\n**Sources:**  \n").append(sources);
+                                    }
+                                }
                             } else {
                                 responseText.append("I found relevant documents but couldn't generate a response. Please try again.");
                             }
@@ -878,7 +1144,7 @@ public class DelaController {
      * Strips the raw "HTTP 4xx:" prefix, parses the JSON body for the real reason,
      * and returns a sentence the user can act on directly.
      */
-    private String buildHttpErrorMessage(org.springframework.web.client.HttpClientErrorException e, String providerName) {
+    private String buildHttpErrorMessage(org.springframework.web.client.HttpStatusCodeException e, String providerName) {
         int status = e.getStatusCode().value();
         String rawBody = e.getResponseBodyAsString();
 
@@ -910,22 +1176,53 @@ public class DelaController {
 
         // Build clean message based on HTTP status
         switch (status) {
+            // ── 4xx Client Errors ──────────────────────────────────────────────────
+            case 400:
+                if (extractedMessage != null) {
+                    return providerName + ": Bad request — " + extractedMessage;
+                }
+                return providerName + ": Bad request (400). Check your model name and request parameters.";
             case 401:
-                return providerName + ": Authentication failed. Your API Key is invalid or not recognized. Please check your credentials.";
+                return providerName + ": Authentication failed (401). Your API Key is invalid or not recognized. Please check your credentials.";
+            case 402:
+                return providerName + ": Payment required (402). Your account quota may be exhausted or billing is not active.";
             case 403:
                 if (extractedMessage != null) {
                     return providerName + ": " + extractedMessage + " Please generate a new token from your provider console.";
                 }
-                return providerName + ": Access denied. Your API Key may be expired or lack the required permissions.";
+                return providerName + ": Access denied (403). Your API Key may be expired or lack the required permissions.";
             case 404:
-                return providerName + ": Endpoint not found. Check that the URL and model name are correct.";
+                return providerName + ": Endpoint not found (404). Check that the URL and model name are correct.";
+            case 408:
+                return providerName + ": Request timed out (408). The provider took too long to respond — try again.";
+            case 413:
+                return providerName + ": Request too large (413). Reduce the input size or max tokens value.";
+            case 422:
+                if (extractedMessage != null) {
+                    return providerName + ": Invalid request (422) — " + extractedMessage;
+                }
+                return providerName + ": Unprocessable request (422). Check your model name and configuration values.";
             case 429:
-                return providerName + ": Rate limit exceeded. Too many requests — wait a moment and try again.";
+                return providerName + ": Rate limit exceeded (429). Too many requests — wait a moment and try again.";
+            // ── 5xx Server Errors ──────────────────────────────────────────────────
+            case 500:
+                if (extractedMessage != null) {
+                    return providerName + ": Internal server error (500) — " + extractedMessage;
+                }
+                return providerName + ": Internal server error (500). The AI provider encountered an unexpected error — try again.";
+            case 502:
+                return providerName + ": Bad gateway (502). A proxy or load balancer between the client and the provider returned an error — try again.";
+            case 503:
+                return providerName + ": Service unavailable (503). The AI provider is temporarily down — wait a moment and try again.";
+            case 504:
+                return providerName + ": Gateway timeout (504). The request took too long — check your network or try again.";
+            case 529:
+                return providerName + ": Service overloaded (529). The AI provider is under heavy load — wait a moment and try again.";
             default:
                 if (extractedMessage != null) {
-                    return providerName + ": " + extractedMessage;
+                    return providerName + ": " + extractedMessage + " (HTTP " + status + ")";
                 }
-                return providerName + ": Request failed with status " + status + ". Check your configuration.";
+                return providerName + ": Request failed with HTTP status " + status + ". Check your configuration and try again.";
         }
     }
 
@@ -1056,6 +1353,9 @@ public class DelaController {
 
         } catch (org.springframework.web.client.HttpClientErrorException e) {
             logger.error("Embedding endpoint test failed with HTTP error: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
+            throw new RuntimeException(buildHttpErrorMessage(e, providerName));
+        } catch (org.springframework.web.client.HttpServerErrorException e) {
+            logger.error("Embedding endpoint test failed with HTTP server error: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
             throw new RuntimeException(buildHttpErrorMessage(e, providerName));
         } catch (Exception e) {
             logger.error("Embedding endpoint test failed: {}", e.getMessage());
@@ -1205,6 +1505,9 @@ public class DelaController {
 
         } catch (org.springframework.web.client.HttpClientErrorException e) {
             logger.error("Completion endpoint test failed with HTTP error: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
+            throw new RuntimeException(buildHttpErrorMessage(e, providerName));
+        } catch (org.springframework.web.client.HttpServerErrorException e) {
+            logger.error("Completion endpoint test failed with HTTP server error: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
             throw new RuntimeException(buildHttpErrorMessage(e, providerName));
         } catch (Exception e) {
             logger.error("Completion endpoint test failed: {}", e.getMessage());
@@ -1849,9 +2152,16 @@ public class DelaController {
         }
 
         // 2. System help questions - don't need document search
-        if (lower.contains("how do i") || lower.contains("how can i") ||
-                lower.contains("how to use") || lower.contains("what can you do") ||
-                lower.contains("help me") || lower.contains("show me how")) {
+        // NOTE: "how do i" and "how can i" intentionally removed — too broad, catches
+        // off-topic questions (e.g. "how do i tie a fishing knot") and routes them to
+        // handleChatWithoutDocuments() allowing LLM to answer from general knowledge.
+        // These now fall to DOCUMENT_SEARCH → vector search → clean "no docs found" response.
+        if (lower.contains("how to use") || lower.contains("what can you do") || lower.contains("what do you do") ||
+                lower.contains("help me") || lower.contains("show me how") ||
+                lower.contains("what you can do") || lower.contains("who are you") ||
+                lower.contains("what are you") || lower.contains("your capabilities") ||
+                lower.contains("tell me about yourself") ||
+                lower.matches("what is dela[\\s?!.]*")) {
             return MessageIntent.SYSTEM_HELP;
         }
 
@@ -1867,7 +2177,8 @@ public class DelaController {
         }
 
         // 4. Questions (?) usually indicate information seeking - try document search
-        if (lower.contains("?")) {
+        // Identity/capability questions are excluded so they fall through to GENERAL_CHAT (Fix C)
+        if (lower.contains("?") && !isIdentityQuery(lower)) {
             return MessageIntent.DOCUMENT_SEARCH;
         }
 
@@ -1895,16 +2206,22 @@ public class DelaController {
             String systemPrompt;
             if (intent == MessageIntent.SYSTEM_HELP) {
                 systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
+                        "You ONLY help users with TIP QA system usage and DM document content. " +
                         "Help the user understand how to use the system. You can: " +
                         "1) Answer questions about uploaded documents (users need to upload documents first) " +
                         "2) Search through previously uploaded document content " +
                         "3) Provide information from the knowledge base " +
-                        "4) Have general conversations about quality assurance topics. " +
-                        "Be helpful and guide users on how to get the most out of Dela.";
+                        "4) Answer questions about TIP Quality Assurance system features and workflows. " +
+                        "If the question is NOT related to the TIP QA system or document management, " +
+                        "respond exactly with: 'I can only assist with TIP Quality Assurance system and document-related questions.' " +
+                        "Do NOT answer general knowledge questions under any circumstances.";
             } else {
                 systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
+                        "You ONLY help users with TIP QA system usage and DM document content. " +
                         "You help users with quality assurance tasks and can answer questions about uploaded documents. " +
-                        "Be friendly, helpful, and professional. Maintain context from the conversation.";
+                        "If the question is NOT related to the TIP QA system or document management, " +
+                        "respond exactly with: 'I can only assist with TIP Quality Assurance system and document-related questions.' " +
+                        "Do NOT answer general knowledge questions under any circumstances.";
             }
 
             List<com.tiptech.dela.model.ai.AICompletionRequest.Message> messages = new ArrayList<>();
@@ -1947,6 +2264,43 @@ public class DelaController {
         } catch (Exception e) {
             logger.error("Error in chat without documents", e);
             return "Hello! I'm Dela, your AI assistant. I can answer questions about your uploaded documents. How can I help you today?";
+        }
+    }
+
+    /**
+     * Get the most recent N messages across all conversations — single query, no N+1.
+     * GET /sm/dela/conversations/recent-messages?limit=50
+     *
+     * Returns: { conversationId: "most-recent-conv-id", messages: [...] }
+     */
+    @RequestMapping(value = "/sm/dela/conversations/recent-messages", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getRecentMessages(
+            @RequestParam(value = "limit", defaultValue = "50") int limit,
+            HttpServletRequest request) {
+        try {
+            String userLoginId = userInfo.getLoginId();
+
+            // Cap limit to prevent abuse
+            int safeLimit = Math.min(limit, 200);
+
+            List<Map<String, Object>> messages = conversationService.getRecentMessages(userLoginId, safeLimit);
+
+            // Extract most recent conversationId (last message = most recent after reverse)
+            String mostRecentConversationId = null;
+            if (!messages.isEmpty()) {
+                mostRecentConversationId = (String) messages.get(messages.size() - 1).get("conversationId");
+            }
+
+            Map<String, Object> response = new java.util.LinkedHashMap<>();
+            response.put("conversationId", mostRecentConversationId);
+            response.put("messages", messages);
+
+            return ResponseEntity.ok(response);
+
+        } catch (Exception e) {
+            logger.error("Error retrieving recent messages for user", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Failed to retrieve recent messages: " + e.getMessage()));
         }
     }
 
@@ -2723,5 +3077,36 @@ public class DelaController {
                 "Connection responded but no completion data was found in the response. " +
                 "Check that the correct completion model name is configured.");
         }
+    }
+
+    /**
+     * Returns true when the message is an identity or capability question about Dela.
+     * Used to exclude these from the ? catch-all DOCUMENT_SEARCH route in classifyMessageIntent() (Fix C).
+     * Covers variants not caught by the Step 2 SYSTEM_HELP patterns (Fix A).
+     */
+    private boolean isIdentityQuery(String lower) {
+        return lower.contains("are you")
+            || lower.contains("is this system")
+            || lower.contains("your purpose")
+            || lower.contains("describe yourself")
+            || lower.contains("what's your")
+            || lower.contains("whats your");
+    }
+
+    /**
+     * Returns true when the LLM signals it could not answer from the provided context.
+     * Used to suppress Sources disclosure on no-answer responses.
+     * The exact fallback phrase is enforced by the system prompt (Fix 2).
+     */
+    private boolean isNoAnswerResponse(String llmContent) {
+        if (llmContent == null) return true;
+        String lower = llmContent.toLowerCase();
+        return lower.contains("don't have any relevant information")
+            || lower.contains("do not have any relevant information")
+            || lower.contains("no relevant information")
+            || lower.contains("cannot find")
+            || lower.contains("not found in")
+            || lower.contains("no information about")
+            || lower.contains("i couldn't find");
     }
 }

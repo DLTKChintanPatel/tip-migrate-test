@@ -49,18 +49,11 @@ public class ScannedPDFParser implements DocumentParser {
 
     @Override
     public boolean supports(String mimeType, String fileName) {
-        // Check if OCR is enabled (user configuration)
-        // Note: We check config.isEnabled() rather than ocrEngine.isAvailable()
-        // because the parser can still gracefully handle PDFs even when Tesseract
-        // is not fully available (it uses regular text extraction or returns metadata)
-        if (!ocrEngine.getConfig().isEnabled()) {
-            return false; // Don't claim support if OCR is disabled
-        }
-
-        boolean isPdf = (mimeType != null && mimeType.contains("pdf")) ||
-                       (fileName != null && fileName.toLowerCase().endsWith(".pdf"));
-
-        return isPdf;
+        // Always support all PDFs regardless of OCR config.
+        // Text-layer PDFs are handled via PDFTextStripper (no OCR needed).
+        // Scanned PDFs are handled via OCR only when OCR is enabled.
+        return (mimeType != null && mimeType.contains("pdf")) ||
+               (fileName != null && fileName.toLowerCase().endsWith(".pdf"));
     }
 
     @Override
@@ -75,22 +68,29 @@ public class ScannedPDFParser implements DocumentParser {
         try (ByteArrayInputStream inputStream = new ByteArrayInputStream(content);
              PDDocument document = PDDocument.load(inputStream)) {
 
-            // First, try regular text extraction
+            // Path A: attempt text extraction first — works for all digital (text-layer) PDFs
             PDFTextStripper stripper = new PDFTextStripper();
             String extractedText = stripper.getText(document);
 
-            // If PDF has sufficient text, it's not scanned - reject it
-            // Let a regular PDF parser handle it instead
             if (extractedText != null && extractedText.trim().length() > MIN_TEXT_LENGTH) {
-                logger.debug("{} has text layer ({} chars), rejecting as it's not a scanned PDF",
-                    fileName, extractedText.length());
-                throw new ParseException("PDF has text layer - not a scanned PDF. Use regular PDF parser instead.");
+                // Text-layer PDF — use extracted text directly, no OCR needed
+                logger.info("{} is a text-layer PDF ({} chars), using PDFBox extraction",
+                    fileName, extractedText.trim().length());
+                doc.setRawText(extractedText.trim());
+                doc.addMetadata("extraction_method", "text_layer");
+                doc.addMetadata("page_count", String.valueOf(document.getNumberOfPages()));
+                return doc;
             }
 
-            logger.info("{} appears to be scanned (only {} chars), applying OCR",
+            // Path B: little or no text found — treat as scanned PDF, apply OCR
+            logger.info("{} appears to be scanned ({} chars extracted), applying OCR",
                 fileName, extractedText != null ? extractedText.trim().length() : 0);
 
-            // This is a scanned PDF - apply OCR
+            if (!ocrEngine.getConfig().isEnabled()) {
+                throw new ParseException("PDF appears to be scanned but OCR is disabled. Enable OCR in configuration to index scanned PDFs.");
+            }
+
+            // Scanned PDF — apply OCR
             String ocrText = performOCR(document, fileName);
 
             doc.setRawText(ocrText);
@@ -166,6 +166,6 @@ public class ScannedPDFParser implements DocumentParser {
 
     @Override
     public String getParserName() {
-        return "ScannedPDFParser";
+        return "PDFParser";
     }
 }

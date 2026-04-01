@@ -216,7 +216,7 @@
                         [elementId]="'dateOfInventoryElementId'"
                         [inputId]="'dateOfInventoryInputId'"
                         [value]="record().dateOfInventory"
-                        (onValueChanged)="updateRecordField('dateOfInventory', $event)"
+                        (onValueChanged)="updateRecordField('dateOfInventory', $event.value)"
                         [readOnly]="disableFldBasedOnCondition() || !domain.newRecord()"
                         min="1900-01-01"
                         max="9999-12-31"
@@ -459,7 +459,7 @@
                     inputId="inventory25"
                     className="form-control"
                     [value]="record().shelfLifeExpirationDate"
-                    (onValueChanged)="updateRecordField('shelfLifeExpirationDate', $event); dataChanged()"
+                    (onValueChanged)="updateRecordField('shelfLifeExpirationDate', $event.value); dataChanged()"
                     [readOnly]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()"
                     width="80%"
                     (onFocusIn)="helpModalListener(lang().SHELF_LIFE_EXPIRATION_DATE, 'SHELF_LIFE_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:27')">
@@ -500,7 +500,7 @@
                     inputId="inventory28"
                     className="form-control"
                     [value]="record().manufactureDate"
-                    (onValueChanged)="updateRecordField('manufactureDate', $event); dataChanged(); updateExpirationDate()"
+                    (onValueChanged)="updateRecordField('manufactureDate', $event.value); dataChanged(); updateExpirationDate()"
                     [readOnly]="disableEditRecord()"
                     [cssClassMap]="{'required-field': domain.newRecord() && record().requireManufactureDate == 'T'}"
                     width="80%"
@@ -517,7 +517,7 @@
                     inputId="inventory29"
                     className="form-control"
                     [value]="record().lifeLimitExpDate"
-                    (onValueChanged)="updateRecordField('lifeLimitExpDate', $event); dataChanged()"
+                    (onValueChanged)="updateRecordField('lifeLimitExpDate', $event.value); dataChanged()"
                     [readOnly]="true"
                     width="80%"
                     (onFocusIn)="helpModalListener(lang().LIFE_LIMIT_EXPIRATION_DATE, 'LIFE_LIMIT_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:31')">
@@ -583,7 +583,7 @@
                     inputId="storageLifeExpirationDate"
                     className="form-control"
                     [value]="record().storageLifeExpirationDate"
-                    (onValueChanged)="updateRecordField('storageLifeExpirationDate', $event); dataChanged()"
+                    (onValueChanged)="updateRecordField('storageLifeExpirationDate', $event.value); dataChanged()"
                     [readOnly]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()"
                     width="80%">
                 </tip-date-field>
@@ -611,7 +611,7 @@
                     inputId="inventory34"
                     className="form-control"
                     [value]="record().dateReceiverCompleted"
-                    (onValueChanged)="updateRecordField('dateReceiverCompleted', $event)"
+                    (onValueChanged)="updateRecordField('dateReceiverCompleted', $event.value)"
                     [readOnly]="true"
                     width="80%"
                     (onFocusIn)="helpModalListener(lang().DATE_RECEIVER_COMPLETED, 'DATE_RECEIVER_COMPLETED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:36')">

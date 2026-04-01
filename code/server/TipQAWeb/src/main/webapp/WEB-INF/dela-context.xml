@@ -75,7 +75,7 @@
     <!-- Custom SQLite DataSource with extension loading enabled on every connection -->
     <bean id="delaSqliteDataSource" class="com.tiptech.dela.config.DelaSQLiteDataSource"
           lazy-init="true">
-        <property name="url" value="jdbc:sqlite:${dela.sqlite.path}"/>
+        <property name="url" value="jdbc:sqlite:${dela.sqlite.path}?busy_timeout=5000"/>
     </bean>
 
     <bean id="delaSqliteJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate"
@@ -108,6 +108,7 @@
             fields (pythonExecutable, vectorServiceScript, databasePath) are populated.
         -->
         <property name="pythonVectorService" ref="pythonVectorService"/>
+        <property name="gSetupDAO" ref="GSetupDAO"/>
     </bean>
 
     <!-- Task 2568750: Skipped Documents Repository for Retry Mechanism -->
@@ -118,56 +119,11 @@
     </bean>
 
     <!-- ============================================ -->
-    <!-- Spring AI Configuration                      -->
-    <!-- NOTE: These beans require Spring AI         -->
-    <!-- dependencies to be added to POM.xml          -->
-    <!-- ============================================ -->
-
-    <!--
-    UNCOMMENT WHEN SPRING AI DEPENDENCIES ARE ADDED TO POM.XML
-
-    <! - - Embedding Model (Local - ONNX Runtime) - - >
-    <bean id="delaEmbeddingModel"
-          class="org.springframework.ai.transformers.TransformersEmbeddingModel">
-        <constructor-arg index="0" value="${dela.embedding.model.path}"/>
-        <constructor-arg index="1" value="${dela.embedding.tokenizer.path}"/>
-    </bean>
-
-    <! - - Vector Store (SimpleVectorStore - File-based) - - >
-    <bean id="delaVectorStore"
-          class="org.springframework.ai.vectorstore.SimpleVectorStore">
-        <constructor-arg ref="delaEmbeddingModel"/>
-    </bean>
-
-    <! - - OpenAI API - - >
-    <bean id="openAiApi"
-          class="org.springframework.ai.openai.api.OpenAiApi"
-          lazy-init="true">
-        <constructor-arg value="${dela.openai.api.key}"/>
-    </bean>
-
-    <! - - OpenAI Chat Model - - >
-    <bean id="openAiChatModel"
-          class="org.springframework.ai.openai.OpenAiChatModel"
-          lazy-init="true">
-        <constructor-arg ref="openAiApi"/>
-        <constructor-arg>
-            <bean class="org.springframework.ai.openai.OpenAiChatOptions"
-                  factory-method="builder">
-                <property name="model" value="${dela.openai.model}"/>
-                <property name="temperature" value="${dela.openai.temperature}"/>
-                <property name="maxTokens" value="${dela.openai.max.tokens}"/>
-            </bean>
-        </constructor-arg>
-    </bean>
-
-    -->
-
-    <!-- ============================================ -->
     <!-- Dela Configuration Classes                   -->
     <!-- ============================================ -->
 
     <bean id="delaConfiguration" class="com.tiptech.dela.config.DelaConfiguration">
+        <property name="delaEnabled" value="${dela.enabled:false}"/>
         <property name="llmProvider" value="${dela.llm.provider}"/>
         <property name="openaiApiKey" value="${dela.openai.api.key}"/>
         <property name="openaiModel" value="${dela.openai.model}"/>
@@ -217,7 +173,7 @@
     <!-- OCR Configuration -->
     <bean id="ocrConfiguration" class="com.tiptech.dela.parser.ocr.OCRConfiguration">
         <property name="enabled" value="${dela.ocr.enabled:true}"/>
-        <property name="tesseractDataPath" value="${dela.ocr.tessdata.path:/usr/share/tesseract-ocr/4.00/tessdata}"/>
+        <property name="tesseractDataPath" value="${dela.ocr.tessdata.path:C:/Program Files/TIP Technologies, Inc/TIPWEB/dela/tessdata}"/>
         <property name="language" value="${dela.ocr.language:eng}"/>
         <property name="minConfidence" value="${dela.ocr.min.confidence:60}"/>
         <property name="maxFileSizeMB" value="${dela.ocr.max.file.size.mb:20}"/>
@@ -375,6 +331,10 @@
           lazy-init="true">
         <property name="permissionCheckEnabled" value="${dela.security.permission.check.enabled}"/>
         <property name="auditEnabled" value="${dela.security.audit.enabled}"/>
+        <!-- Export control filtering via ExportLicenseService (JMW-0002) -->
+        <property name="exportLicenseService" ref="ExportLicenseService"/>
+        <!-- DmType DAO for OBS/VD and supersede filtering (JMW-0005) -->
+        <property name="dmTypeDAO" ref="DMTypeDAO"/>
     </bean>
 
     <!-- Vector Search Service -->
@@ -429,17 +389,5 @@
         <!-- <property name="userInfo" ref="userInfo"/> -->
         <property name="auditEnabled" value="${dela.security.audit.enabled}"/>
     </bean>
-
-    <!-- ============================================ -->
-    <!-- DelaController Bean (if not auto-detected)   -->
-    <!-- ============================================ -->
-    <!--
-    The DelaController is already created and should be auto-detected
-    via @RestController annotation. If needed, can be explicitly defined:
-
-    <bean id="delaController" class="com.tiptech.tipqaweb.controller.DelaController">
-        <property name="delaRAGOrchestrator" ref="delaRAGOrchestrator"/>
-    </bean>
-    -->
 
 </beans>

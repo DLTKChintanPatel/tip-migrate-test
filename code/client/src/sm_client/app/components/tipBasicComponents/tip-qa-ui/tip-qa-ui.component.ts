@@ -18,7 +18,7 @@ import { TipQaUiLabelComponent } from './tip-qa-ui-label/tip-qa-ui-label.compone
 import { ValidationSetupComponent } from './validation-setup/validation-setup.component';
 import { TipQaUiDropDownComponent } from './tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
 import { TipQaUiCheckBoxComponent } from './tip-qa-ui-check-box/tip-qa-ui-check-box.component';
-import { setupEmptyTableCleanup } from '../../../utils/dxUtils/dxHtmlUtils';
+import { removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import { setupEditorLinkHandlers } from '../../../utils/dxUtils/dxHtmlUtils';
 
 /**
@@ -40,6 +40,10 @@ interface TipQaUiState {
     elementType: string;  // BUG FIX: Track elementType changes for OnPush change detection
     isRequired: boolean | string;  // BUG FIX: Track isRequired changes for OnPush change detection
     dropdownSelectionLength: number;  // BUG FIX: Track dropdown list length so OnPush re-renders when async siteCodeList populates
+    subElementValues: string;  // BUG FIX [2620747]: Track recordAsset subElement currentValues for OnPush change detection
+    subElementsLength: number | null;  // BUG FIX: Track subElements population so OnPush re-renders when async getGUiAssetSpecData populates recordAsset groups
+    startTimeValue: any;  // BUG FIX: Track bindValue2 (Start Time) so OnPush re-renders after async stamp handler sets the value
+    endTimeValue: any;    // BUG FIX: Track bindValue3 (End Time) so OnPush re-renders after async stamp handler sets the value
 }
 
 @Component({
@@ -64,6 +68,7 @@ interface TipQaUiState {
 
 export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDestroy, DoCheck {
     @Input() element: TipQaUiElement;
+    @Input() refreshDataSource: number;  // BUG FIX [2620747]: Trigger markForCheck when data reloads (e.g. after async getSavedElementsData)
     lang = input<Map<string, string>>();
     name: string;
     uniqueGroups: string[];
@@ -85,7 +90,11 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         dropdownSelectionLength: 0,  // BUG FIX: Track dropdown list length changes
         isRequired: null,  // BUG FIX: Track isRequired changes
         isVisible: null,
-        drawRedBorder: null
+        drawRedBorder: null,
+        subElementValues: null,  // BUG FIX [2620747]: Track recordAsset subElement currentValues
+        subElementsLength: null,  // BUG FIX: Track subElements population
+        startTimeValue: null,  // BUG FIX: Track start time changes for timeControlled
+        endTimeValue: null     // BUG FIX: Track end time changes for timeControlled
     };
 
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
@@ -94,7 +103,6 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     }
 
     ngOnInit(): void {
-        console.log('🔵 TipQaUiComponent (OLD): ngOnInit called', { elementId: this.element?.id });
         if (this.element) {
             this.updatePreviousState();
             this.cdr.markForCheck();
@@ -108,6 +116,11 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     }
 
     ngOnChanges(changes: SimpleChanges): void {
+        if (changes['refreshDataSource']) {
+            // BUG FIX [2620747]: refreshDataSource increments when async data loads (e.g. getSavedElementsData).
+            // Calling markForCheck() here ensures OnPush re-evaluates the template so subElement.currentValue is shown.
+            this.cdr.markForCheck();
+        }
         if (changes['element']) {
             this.updatePreviousState();
             this.cdr.markForCheck();
@@ -216,8 +229,14 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
                 }
             });
 
-            // Bug #2599197: Remove empty table shells left after user deletes content
-            setupEmptyTableCleanup(quillInstane);
+            // Bug #2599197: Store DevExtreme instance so setupEmptyTableCleanup can clear via option() API
+            quillInstane._dxInstance = instance;
+            removeFontOnPasteFromHtml(quillInstane);
+
+            // OnPush blocks [(value)] updates set programmatically — push directly into the DevExtreme instance.
+            if (this.element.zoomMemoEvent) {
+                this.element.onZoomClose = (newValue: string) => instance.option('value', newValue);
+            }
         }
     }
 
@@ -239,7 +258,14 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
             drawRedBorder: this.element?.drawRedBorder,
             elementType: this.element?.elementType,  // BUG FIX: Capture elementType for comparison
             isRequired: this.element?.isRequired,  // BUG FIX: Capture isRequired for comparison
-            dropdownSelectionLength
+            dropdownSelectionLength,
+            // BUG FIX [2620747]: Track recordAsset subElement currentValues so ngDoCheck detects async load
+            subElementValues: this.element?.elementType === 'recordAsset' && this.element?.subElements?.length
+                ? this.element.subElements.map((s: any) => s.currentValue ?? '').join(',')
+                : null,
+            subElementsLength: this.element?.subElements?.length ?? null,  // BUG FIX: Capture subElements length for comparison
+            startTimeValue: (this.element?.dataSource as any)?.[this.element?.bindValue2] ?? null,  // BUG FIX: Detect async stamp update for Start Time
+            endTimeValue:   (this.element?.dataSource as any)?.[this.element?.bindValue3] ?? null   // BUG FIX: Detect async stamp update for End Time
         };
     }
 

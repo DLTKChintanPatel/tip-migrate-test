@@ -284,6 +284,9 @@ public class InterfaceService {
     NotificationTemplateService notificationTemplateService;
 
     @Autowired
+    OAuthTokenService oAuthTokenService;
+
+    @Autowired
     StgBomDAO stgBomDAO;
 
     @Autowired
@@ -692,6 +695,9 @@ public class InterfaceService {
                 ObjectMapper mapper = new ObjectMapper();
                 AgentTEmailOptions res = mapper.readValue((String)request.getAgentOptions(),  AgentTEmailOptions.class);
                 res.tEmailOptions.smtpPwd = res.tEmailOptions.encryptPassword(res.tEmailOptions.smtpPwd);
+                if (res.tEmailOptions.oauthClientSecret != null && !res.tEmailOptions.oauthClientSecret.isEmpty()) {
+                    res.tEmailOptions.oauthClientSecret = res.tEmailOptions.encryptPassword(res.tEmailOptions.oauthClientSecret);
+                }
                 String jsonString = mapper.writeValueAsString(res);
                 request.setAgentOptions(jsonString);
             }
@@ -798,13 +804,33 @@ public class InterfaceService {
     
     public BaseDTO testSMTPConnection(SmtpConnectionTestRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-        response.setMessage(NotificationService.testSmtpConnection(request.getSmtpServer(),
-                Long.toString(request.getSmtpPort()),
-                request.getSmtpUsername(),
-                request.getSmtpPassword(),
-                request.isSmtpUserAuth(),
-                request.isSmtpUseTls()
-        ));
+
+        /*
+         * Detect OAuth vs Basic Auth by whether oauthClientId is populated.
+         * The UI sends oauthClientId only when "Open Authorization" is selected.
+         *
+         * Spring Framework lesson: notificationService here is @Autowired — it is
+         * a Spring-managed bean, so its own @Autowired fields (oAuthTokenService)
+         * are fully injected and usable. This is why testOAuthSmtpConnection()
+         * is an instance method on NotificationService and NOT static.
+         */
+        boolean isOAuth = request.getOauthClientId() != null
+                && !request.getOauthClientId().isEmpty()
+                && request.getOauthClientSecret() != null
+                && !request.getOauthClientSecret().isEmpty();
+
+        if (isOAuth) {
+            response.setMessage(notificationService.testOAuthSmtpConnection(request));
+        } else {
+            response.setMessage(NotificationService.testSmtpConnection(
+                    request.getSmtpServer(),
+                    Long.toString(request.getSmtpPort()),
+                    request.getSmtpUsername(),
+                    request.getSmtpPassword(),
+                    request.isSmtpUserAuth(),
+                    request.isSmtpUseTls()
+            ));
+        }
         return response;
     }
 
@@ -847,7 +873,7 @@ public class InterfaceService {
             String errorMsgHeader = commonMessage;
             TEmailOptions emailConfig = agentInfo.getAgentOptions().tEmailOptions;
             SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailMsg, emailConfig, errorMsgHeader, successMessage, today, true, false, false, true);
-            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
+            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO, oAuthTokenService);
             ExecutorService executor = executorService.getInstance();
             Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
             emailSendingFuture.get();

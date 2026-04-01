@@ -564,6 +564,7 @@ public class ShopFloorService {
                 .collect(Collectors.toCollection(HashSet::new));
         Map<String, Boolean> workOrderOperationMap = new HashMap<>();
         workOrderService.specInstByWorkOrderAndOperation(workOrderOperationList, businessUnitList, workOrderOperationMap);
+        List<CustomElementDTO> timeLapseEventElements = new ArrayList<>();
 
         // Pre-populate customDataFields from element definitions if any operation has custom data enabled
         // This ensures columns appear even when no data captured yet
@@ -582,8 +583,25 @@ public class ShopFloorService {
                 if (elemResponse != null && elemResponse.getElements() != null) {
                     for (CustomElementDTO element : elemResponse.getElements()) {
                         if ("O".equals(element.getDataCaptureLevel())) {
-                            String elementId = String.valueOf(element.getElementId());
-                            customDataFields.put(elementId, new CustomDataFieldDTO(elementId, element.getLabel(), "string"));
+                            if ("timeControlled".equals(element.getElementType())) {
+                                if (!customDataFields.containsKey("timeDuration")) {
+                                    customDataFields.put("timeDuration",   new CustomDataFieldDTO("timeDuration",   "Time Duration",  "string"));
+                                    customDataFields.put("startTime",      new CustomDataFieldDTO("startTime",      "Start Time",     "string"));
+                                    customDataFields.put("endTime",        new CustomDataFieldDTO("endTime",        "End Time",       "string"));
+                                    customDataFields.put("elapsedTime",    new CustomDataFieldDTO("elapsedTime",    "Elapsed Time",   "number"));
+                                    customDataFields.put("remainingTime",  new CustomDataFieldDTO("remainingTime",  "Remaining Time", "number"));
+                                }
+                            } else if ("timeLapseEvent".equals(element.getElementType())) {
+                                if (!customDataFields.containsKey("timeLapseExpirationDate")) {
+                                    customDataFields.put("timeLapseExpirationDate", new CustomDataFieldDTO("timeLapseExpirationDate", "Time Lapse Expiration Date", "string"));
+                                    customDataFields.put("timeLapseWarning",         new CustomDataFieldDTO("timeLapseWarning",         "Time Lapse Warning",          "string"));
+                                }
+                                timeLapseEventElements.add(element);
+                            } else if (!"recordAsset".equals(element.getElementType())
+                                    && !"customDataCalculation".equals(element.getElementType())) {
+                                String elementId = String.valueOf(element.getElementId());
+                                customDataFields.put(elementId, new CustomDataFieldDTO(elementId, element.getLabel(), "string"));
+                            }
                         }
                     }
                 }
@@ -608,6 +626,15 @@ public class ShopFloorService {
             List<SnCustomDataSummary> customDataRows = customDataByDynamicKey.get(row.getDynamicKey());
             Map<String, OperationCustomElement> customDataSegmentsResponse = populateCustomDataSegments(customDataRows, customDataFields);
             calculateTimeDurationFields(customDataSegmentsResponse, customDataFields);
+            if ("T".equals(row.getDataCapture()) && !timeLapseEventElements.isEmpty()) {
+                for (CustomElementDTO timeLapseElement : timeLapseEventElements) {
+                    try {
+                        fillTimeLapseElementData(timeLapseElement, customDataSegmentsResponse, row);
+                    } catch (Exception e) {
+                        logger.error("Error filling time lapse element data for operation {}", row.getDynamicKey(), e);
+                    }
+                }
+            }
 
             row.setCustomDataSegments(customDataSegmentsResponse);
         }
@@ -749,9 +776,9 @@ public class ShopFloorService {
                     OperationCustomElement element = new OperationCustomElement();
                     element.setElementId(customData.getElementId());
                     element.setDisplayName(customData.getDisplayName());
-                    element.setElementValue(customData.getElementValue());
                     element.setDataType(customData.getDataType());
                     element.setElementType(customData.getDataType());
+                    element.setElementValue(customData.getElementValue());
                     customDataSegmentsResponse.put(element.getElementId(), element);
 
                     if (!customDataFields.containsKey(element.getElementId())) {
@@ -782,6 +809,26 @@ public class ShopFloorService {
 
         if (!customDataSegments.containsKey("timeDuration")) {
             return;
+        }
+        if (!customDataFields.containsKey("startTime")) {
+            customDataFields.put("startTime", new CustomDataFieldDTO("startTime", "Start Time", "string"));
+        }
+        if (!customDataFields.containsKey("endTime")) {
+            customDataFields.put("endTime", new CustomDataFieldDTO("endTime", "End Time", "string"));
+        }
+        if (!customDataSegments.containsKey("startTime")) {
+            OperationCustomElement st = new OperationCustomElement();
+            st.setElementId("startTime");
+            st.setDisplayName("Start Time");
+            st.setElementValue("");
+            customDataSegments.put("startTime", st);
+        }
+        if (!customDataSegments.containsKey("endTime")) {
+            OperationCustomElement et = new OperationCustomElement();
+            et.setElementId("endTime");
+            et.setDisplayName("End Time");
+            et.setElementValue("");
+            customDataSegments.put("endTime", et);
         }
 
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
@@ -900,7 +947,7 @@ public class ShopFloorService {
                     //Create columns for custom elements
                     if((customDataFields.get(String.valueOf(elementDto.getElementId())) == null && !elementDto.getElementType().equals("timeControlled")) || (customDataFields.get("timeDuration") == null && elementDto.getElementType().equals("timeControlled")) || (customDataFields.get("timeLapseWarning") == null && elementDto.getElementType().equals("timeLapseEvent"))) {
                         //if not timeControlled and timeLapseEvent
-                        if(!elementDto.getElementType().equals("timeControlled") && !elementDto.getElementType().equals("sectionHeader") && !elementDto.getElementType().equals("timeLapseEvent")) {
+                        if(!elementDto.getElementType().equals("timeControlled") && !elementDto.getElementType().equals("sectionHeader") && !elementDto.getElementType().equals("timeLapseEvent") && !elementDto.getElementType().equals("customDataCalculation")) {
                             CustomDataFieldDTO customDataField = new CustomDataFieldDTO();
                             customDataField.setElementId(String.valueOf(elementDto.getElementId()));
                             customDataField.setDisplayName(elementDto.getLabel());
@@ -5327,7 +5374,7 @@ public class ShopFloorService {
         return resp;
     }
 
-    public SFEToolUsageSaveResponseDTO saveSfeAssetUsageTool(SFEToolUsageDTO req) throws Exception{
+    public SFEToolUsageSaveResponseDTO saveSfeAssetUsageTool(SFEToolUsageDTO req) throws Exception {
         SFEToolUsageSaveResponseDTO resp = new SFEToolUsageSaveResponseDTO();
         SFEToolUsage sfeToolUsage = new SFEToolUsage();
         BeanUtils.copyProperties(req, sfeToolUsage);
@@ -5336,8 +5383,10 @@ public class ShopFloorService {
         sfeToolUsage.setDateModified(dateUtils.getCurrentSQLDate());
         sfeToolUsageDAO.saveSFEToolUsage(sfeToolUsage, true);
         GtMaster toolRecord = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
-
-        if(toolRecord != null) {
+        if (toolRecord == null && !isNullorEmpty(req.getUserBusinessUnit())) {
+            toolRecord = toolDAO.getGtMaster(req.getToolNum(), req.getUserBusinessUnit(), null, null);
+        }
+        if (toolRecord != null) {
             req.setToolNumDesc(toolRecord.getToolNumDesc());
             req.setToolFamily(toolRecord.getToolFamily());
         }
@@ -6128,7 +6177,7 @@ public class ShopFloorService {
                JsonNode attributesJson = mapper.readTree(element.getAttributes());
                if(attributesJson != null) {
                    JsonNode assetInputType = attributesJson.get("assetInputType");
-                   EnumTypes.RECORD_ASSET_INPUT_TYPE recAssetInputType = EnumTypes.RECORD_ASSET_INPUT_TYPE.from(assetInputType.toString());
+                   EnumTypes.RECORD_ASSET_INPUT_TYPE recAssetInputType = EnumTypes.RECORD_ASSET_INPUT_TYPE.from(assetInputType.asText());
                    if(!recAssetInputType.equals(EnumTypes.RECORD_ASSET_INPUT_TYPE.UNDEFINED)) {
                    JsonNode recordAssetGroupGrid = attributesJson.get("recordAssetGroupsGrid");
                    List<GUiAssetSpecData> assetSpecDataList = new ArrayList<>();
@@ -10241,7 +10290,8 @@ public class ShopFloorService {
 
         // Check dateValue
         if (snCustomData.getDateValue() != null) {
-            return snCustomData.getDateValue().toString();
+            Date dateInUserTz = dateUtils.convertTimezoneUTCToUser(snCustomData.getDateValue());
+            return new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(dateInUserTz);
         }
 
         // No value found
@@ -10382,6 +10432,8 @@ public class ShopFloorService {
                     insertTimeLapseEventPlaceholderRecords(session, businessUnit, minStepSn);
                 } else if ("recordAsset".equals(elementType)) {
                     insertRecordAssetPlaceholderRecords(session, businessUnit, element, objectMapper, minStepSn);
+                } else if ("customDataCalculation".equals(elementType)) {
+                    // CDC is not displayed in SFE list grid — skip placeholder creation
                 } else {
                     // Standard element
                     insertStandardElementPlaceholder(session, businessUnit, element, minStepSn);
@@ -10459,7 +10511,7 @@ public class ShopFloorService {
         record2.setElementId("startTime");
         record2.setDisplayName("Start Time");
         record2.setElementValue("");
-        record2.setDataType("datetime");
+        record2.setDataType("string");
         shopFloorDAO.saveOrUpdateCustomDataSummaryRecord(session, record2);
 
         // END_TIME
@@ -10470,7 +10522,7 @@ public class ShopFloorService {
         record3.setElementId("endTime");
         record3.setDisplayName("End Time");
         record3.setElementValue("");
-        record3.setDataType("datetime");
+        record3.setDataType("string");
         shopFloorDAO.saveOrUpdateCustomDataSummaryRecord(session, record3);
 
         // DURATION - extract from element attributes JSON

@@ -2315,7 +2315,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly();
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(this.domain.selectedGroupManagementWoTabListingRow);
         let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(this.domain.selectedGroupManagementWoTabListingRow);
-
         for(let i=0; i<this.customDataCaptureView().length; i++)
         {
             if (sfeViewOnly || ((this.recordIsViewOnly() || this.priorStepIncomplete()) && !isStepAlreadyReversedFromComplete)) {
@@ -2324,7 +2323,26 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.customDataCaptureView()[i].isReadOnly = false;
             }
             this.customDataCaptureView()[i].isReadOnlyOrig = this.customDataCaptureView()[i].isReadOnly;
+            if (this.customDataCaptureView()[i].elementType === "recordAsset" && this.customDataCaptureView()[i].subElements) {
+                this.customDataCaptureView()[i].subElements.forEach(subElement => {
+                    subElement.isReadOnly = true;
+                });
+            }
         }
+        // Force signal update for recordAsset elements so TipQaUiSignalComponent re-renders with updated isReadOnly.
+        // Create new element AND new subElement references with isReadOnly:true so Angular's signal input detects the change.
+        this.customDataCaptureView.update(elements =>
+            elements.map(el => {
+                if (el.elementType === 'recordAsset') {
+                    const newEl = { ...el };
+                    if (newEl.subElements) {
+                        newEl.subElements = newEl.subElements.map((subEl: any) => ({ ...subEl, isReadOnly: true }));
+                    }
+                    return newEl;
+                }
+                return el;
+            })
+        );
     }
 
     applyValue(): void {
@@ -2872,8 +2890,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "toolNum":         toolNumEntry.toolNum,
             "loginid":         this.userData.loginId,
             "dateUsed":        null,
-            "businessUnit":    this.userData.businessUnit,
-            "partNumber":      this.domain.selectedWorkOrderData.partNumber,
+            "businessUnit":     this.domain.currentOperationInfo?.operation?.businessUnit || this.userData.businessUnit,
+            "userBusinessUnit": this.userData.businessUnit,
+            "partNumber":       this.domain.selectedWorkOrderData.partNumber,
             "workOrder":       this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
             "operation":       this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
             "stepOrder":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
@@ -2885,8 +2904,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (result.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
             } else if (result.sfeToolUsageDTO) {
-                shopToolsGridData.push(result.sfeToolUsageDTO);
-                this.reqToolSatisfied();
+                this.loadAssetUsageData(false);
             }
         }).then(() => {
             this.toolNumEntry.toolBeingValidated = false;
@@ -2922,13 +2940,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 "operation":    this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 "stepOrder":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.domain.currentOperationInfo?.operation?.businessUnit || this.userData.businessUnit,
                 "workOrder":    this.domain.currentOperationInfo.woOperationStepRecord.workOrder
             };
             this.shopFloorExecutionService.deleteSFEAssetUsageTool(params).subscribe(result => {
                 this.startOperationIfNotStarted();
             }); //Delete from database.
-            shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
+            this.shopToolsGridData.update(list => list.filter((_, i) => i !== index)); //Delete tool from tool storage array.
             this.reqToolSatisfied();
         }
     }
@@ -3011,6 +3029,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 let filter = dataGrid.getCombinedFilter();
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
+                if (!this.domain.opMapSource) { return; }
                 this.domain.opMapSource.filter(filter ? filter : null);
                 this.domain.opMapSource.sort(sortOptions ? sortOptions : null);
 
@@ -3032,9 +3051,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (!this.domain.customElementsUpdated()) {
                 this.createDefferForSingleQuantity().then((customDataCaptureInstView) =>  {
                     this.triggerAutomaticBatchCreationForSingleQtyWO(customDataCaptureInstView, true);
-                }).then(() => {this.focusElementById("barCodeInput");});
+                });
             }
-            this.focusElementById("barCodeInput");
         };
 
         gridConfig.onRowClick = (e) => {
@@ -3952,7 +3970,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (!specificElemSet || specificElemSet.length == 0) {
                     this.saveCustomElementsDataFromShopDataModal(this.dataToSave, groupManagementInfo, this.domain.shopDataOpenedFromGroupManagement());
                 }
-            });
+            }).catch(() => {});
         }
     }
 
@@ -4232,6 +4250,18 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let customElementDataDTO: SfeSnCustomElementDataDTO[] = [];
         let customElementSource = fromGroupManagement ? this.customDataCaptureInstView() : this.customDataCaptureView();
         if ( this.customElementData()) {
+            // Restore currentValue from recordAsset subElements before DTO loop (survives signal resets)
+            customElementSource.filter(e => e.elementType === 'recordAsset' && e.subElements && e.subElements.length > 0).forEach(parentElem => {
+                parentElem.subElements.forEach((subElem: any) => {
+                    const valueToRestore = subElem.currentValue;
+                    if (valueToRestore && !this.customElementData()[subElem.bindValue]) {
+                        this.customElementData()[subElem.bindValue] = valueToRestore;
+                        if (parentElem.dataSource) {
+                            parentElem.dataSource[subElem.bindValue] = valueToRestore;
+                        }
+                    }
+                });
+            });
             for (let  key1 in this.customElementData()) {
                 if (key1.includes('ev2') && (!this.customElementData()[key1.replace('ev2', '')] && this.customElementData()[key1.replace('ev2', '')] != 0)) {
                     let newKey = key1.replace('ev2', '');
@@ -8157,7 +8187,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (element.elementType === "recordAsset") {
             if (element.subElements && element.subElements.length > 0) {
                 element.subElements.forEach(subElement => {
-                    subElement.isReadOnly = element.isReadOnly;
+                    subElement.isReadOnly = true; // recordAsset text box is always read-only; interaction is via click/scan
                 });
             }
         } else if (element.elementType == 'attachmentbarWithTextarea') {
