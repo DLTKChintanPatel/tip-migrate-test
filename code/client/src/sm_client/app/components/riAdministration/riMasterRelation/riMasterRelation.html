@@ -125,7 +125,7 @@
     </div>
     
     <tip-code-maintenance-header-button-row headerButtonRow [lang]="lang()" [domain]="domain"
-        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+        [tabMoveTo]="'skipLot'" (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
     </tip-code-maintenance-header-button-row>
 
     <tip-code-maintenance-tabs tabs [lang]="lang()" [tabInfoList]="domain.getTabInfoList()">
