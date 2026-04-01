@@ -98,14 +98,10 @@ class ShopFloorDAOPaginationTest {
             Object[] mockRow = createMockWorkOrderRowWithTotalCount(150L);
             lenient().when(nativeQuery.list()).thenReturn(Collections.singletonList(mockRow));
             
-            // Mock parameter setting
-            lenient().when(nativeQuery.setParameter("skipRows", skipRows)).thenReturn(nativeQuery);
-            lenient().when(nativeQuery.setParameter("takeRows", takeRows)).thenReturn(nativeQuery);
-            
             // Act & Assert
             assertThat(skipRows).isEqualTo(20L);
             assertThat(takeRows).isEqualTo(10L);
-            // Verify SQL would contain "OFFSET :skipRows ROWS FETCH NEXT :takeRows ROWS ONLY"
+            // Pagination is now applied via setFirstResult/setMaxResults, not named parameters
         }
 
         @Test
@@ -119,7 +115,7 @@ class ShopFloorDAOPaginationTest {
             
             // Act & Assert
             assertThat(takeRows).isEqualTo(0L);
-            // When takeRows is 0, only OFFSET clause should be added, no FETCH NEXT
+            // When takeRows is 0, setMaxResults is not called — results are unbounded
         }
     }
 
