@@ -1567,6 +1567,9 @@ element().isVisible) {
 -->
 @if (element().elementType == 'recordAsset' && !element().embeddedHtml) {
 <div [hidden]="!element().isVisible">
+	<div class="col-sm-12">
+		<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+	</div>
 	@for (subElement of element().subElements; track subElement.id || subElement) {
 	<div class="row">
 		<div class="col-sm-12">
