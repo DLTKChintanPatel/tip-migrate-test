@@ -1184,14 +1184,12 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     loadChangeComments(): void {
         let mtsn = this.domain.workInstructions().header.changeCommentsMtsn;
-        console.log('[WI ChangeComments] loadChangeComments called. header.changeCommentsMtsn:', mtsn);
         if(!mtsn) {
             this.domain.workInstructions.update(wi => {
                 wi.header.changeCommentsText = "";
                 wi.selectedWo.changeCommentsText = "";
                 return wi;
             });
-            console.log('[WI ChangeComments] No mtsn - cleared changeCommentsText');
             this.cdr.markForCheck();
             return;
         }
