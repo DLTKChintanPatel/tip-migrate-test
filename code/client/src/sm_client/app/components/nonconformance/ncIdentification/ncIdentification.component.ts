@@ -5060,9 +5060,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             // Matches legacy behavior: removing the PO source releases the supplier lock when no
             // other source (Receiver) is holding it.
             this.updateSupplierAndSiteCodeField();
+            this.refreshDataSource.update(v => v + 1);
         } else {
             // Partial PO fields, or a Receiver is present — re-evaluate lock state without clearing.
             this.setSupplierAndSiteCodeReadOnly();
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 
@@ -6146,6 +6148,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     // Flow over custom elements from receiver first, then part number if needed
                     this.handleFlowableCustomElementFromReceiver(receiverData);
                     this.loadPartNumberDetails(this.ncRecord.ncPn);
+                    // Lock Supplier/Site Code fields — receiver is a supplier source, same as PO
+                    this.setSupplierAndSiteCodeReadOnly();
                 }
                 this.loadedRecNum = this.ncRecord.ncRecNum;
             } );
@@ -6159,6 +6163,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 // PO is still set - just refresh read-only state (PO keeps fields locked)
                 this.setSupplierAndSiteCodeReadOnly();
             }
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 
