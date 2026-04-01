@@ -13,6 +13,7 @@ public class SFEToolUsageRequestDTO {
     private String partNumber;
     private String workOrder;
     private long opcodeRevision;
+    private String userBusinessUnit;
 
     public SFEToolUsageRequestDTO() {
     }
@@ -82,4 +83,13 @@ public class SFEToolUsageRequestDTO {
     public void setOpcodeRevision(long opcodeRevision) {
         this.opcodeRevision = opcodeRevision;
     }
+
+    public String getUserBusinessUnit() {
+        return userBusinessUnit;
+    }
+
+    public void setUserBusinessUnit(String userBusinessUnit) {
+        this.userBusinessUnit = userBusinessUnit;
+    }
+
 }

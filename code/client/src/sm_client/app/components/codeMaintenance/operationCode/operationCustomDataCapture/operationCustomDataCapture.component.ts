@@ -763,7 +763,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     let elem = lodash.cloneDeep(elementToView);
                     elem.required = element.isRequired == 'T';
                     elem.drawRedBorder = elem.required;
-                    elem.isReadOnly = this.screenIsViewOnly;
+                    elem.isReadOnly = this.screenIsViewOnly();
                     let label;
                     if (this.segmentRecord.assetInputType == 'assetNumber') {
                         label = this.getVariMessage("RECORD_ASSET_NUMBER_WHEN_USED");

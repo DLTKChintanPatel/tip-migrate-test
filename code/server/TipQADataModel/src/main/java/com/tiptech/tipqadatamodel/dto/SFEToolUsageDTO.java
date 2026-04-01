@@ -26,6 +26,7 @@ public class SFEToolUsageDTO {
     private String deptNumber;
     private Long stepOrderSub;
     private String toolFamily;
+    private String userBusinessUnit;
 
     public SFEToolUsageDTO(){
         
@@ -158,7 +159,15 @@ public class SFEToolUsageDTO {
     public void setToolFamily(String toolFamily) {
         this.toolFamily = toolFamily;
     }
-    
+
+    public String getUserBusinessUnit() {
+        return userBusinessUnit;
+    }
+
+    public void setUserBusinessUnit(String userBusinessUnit) {
+        this.userBusinessUnit = userBusinessUnit;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

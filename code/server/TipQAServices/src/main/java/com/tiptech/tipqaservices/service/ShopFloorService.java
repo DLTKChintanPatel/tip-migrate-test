@@ -34,7 +34,6 @@ import com.tiptech.tipqadatamodel.dto.ExternalClockDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExternalClockedInDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GLotTransactMaterialGridDataDTO;
-import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetCustomElementsFromBothOpAndSpecInstResponseDTO;
@@ -5375,7 +5374,7 @@ public class ShopFloorService {
         return resp;
     }
 
-    public SFEToolUsageSaveResponseDTO saveSfeAssetUsageTool(SFEToolUsageDTO req) throws Exception{
+    public SFEToolUsageSaveResponseDTO saveSfeAssetUsageTool(SFEToolUsageDTO req) throws Exception {
         SFEToolUsageSaveResponseDTO resp = new SFEToolUsageSaveResponseDTO();
         SFEToolUsage sfeToolUsage = new SFEToolUsage();
         BeanUtils.copyProperties(req, sfeToolUsage);
@@ -5384,16 +5383,10 @@ public class ShopFloorService {
         sfeToolUsage.setDateModified(dateUtils.getCurrentSQLDate());
         sfeToolUsageDAO.saveSFEToolUsage(sfeToolUsage, true);
         GtMaster toolRecord = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
-        if (toolRecord == null) {
-            GtMasterRequestDTO gtReq = new GtMasterRequestDTO();
-            gtReq.setToolNum(req.getToolNum());
-            List<GtMaster> toolRecords = gtMasterDAO.getGtMaster(new ArrayList<>(), gtReq);
-            if (toolRecords != null && !toolRecords.isEmpty()) {
-                toolRecord = toolRecords.get(0);
-            }
+        if (toolRecord == null && !isNullorEmpty(req.getUserBusinessUnit())) {
+            toolRecord = toolDAO.getGtMaster(req.getToolNum(), req.getUserBusinessUnit(), null, null);
         }
-
-        if(toolRecord != null) {
+        if (toolRecord != null) {
             req.setToolNumDesc(toolRecord.getToolNumDesc());
             req.setToolFamily(toolRecord.getToolFamily());
         }
