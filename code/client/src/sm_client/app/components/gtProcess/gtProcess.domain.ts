@@ -98,7 +98,7 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
     newRecord: boolean;
     commentUpdated: boolean;
     attachmentUpdated: boolean;
-    lockedByOther: boolean;
+    lockedByOther = signal<boolean>(false);
     isRecordRefreshing?: boolean = false;
     wasRecordLockbyOther?: boolean = false;
     previousQueryScheduleAssetOnly: boolean = true;

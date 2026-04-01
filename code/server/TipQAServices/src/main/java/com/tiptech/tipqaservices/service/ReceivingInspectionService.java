@@ -10145,13 +10145,17 @@ public class ReceivingInspectionService {
                 riMaster.setAllowSkipLotTmpl("T");  //Allow Automatic Updates From Skip Lot Template
                 riMaster.setForceFOnNextR("F");
                 riMaster.setRStatus("A");
-                riMaster.setPartNumber(riRecord.getPartNumber());
+                // Use the same key-field logic as the search to ensure search and creation use identical keys.
+                // Fields not relevant to skipLotKeyRel default to dfltKeyRelVal ("N/A") via setMasterKeyDefault/setMasterKeyRequest.
+                RIMasterRequestDTO keyDTO = getRiMasterRequestDTO(riRecord, riSetup, buForRiMaster,
+                        gBusinessUnit.getActivateSupplierBySiteCode(), "S");
+                riMaster.setPartNumber(keyDTO.getPartNumber());
                 riMaster.setBusinessUnit(buForRiMaster);
-                riMaster.setPartRevision("T".equals(riSetup.getIgnorePartRev()) || isNull(riRecord.getPartRevision()) ? riSetup.getSubstPartRev() : riRecord.getPartRevision());
-                riMaster.setPartFamily(!isNull(riRecord.getPartFamily()) ? riRecord.getPartFamily() : "N/A");
-                riMaster.setManufacturer(!isNull(riRecord.getManufacturer()) ? riRecord.getManufacturer() : "N/A");
-                riMaster.setSupplier(!isNull(riRecord.getSupplier()) ? riRecord.getSupplier() : "N/A");
-                riMaster.setSiteCode(!isNull(riRecord.getSiteCode()) ? riRecord.getSiteCode() : userInfo.getDefaultSiteCode());
+                riMaster.setPartRevision(keyDTO.getPartRevision());
+                riMaster.setPartFamily(keyDTO.getPartFamily());
+                riMaster.setManufacturer(keyDTO.getManufacturer());
+                riMaster.setSupplier(keyDTO.getSupplier());
+                riMaster.setSiteCode(keyDTO.getSiteCode());
                 riMaster.setUseAsSkipLot("T");  //Record Used In Skip Lot Checking
                 riMaster.setUseAsFirstRcpt("F");
                 riMaster.setSkipFrequency(template.getSkipFrequency());

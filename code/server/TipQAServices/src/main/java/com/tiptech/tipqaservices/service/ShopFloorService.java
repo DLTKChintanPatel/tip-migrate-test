@@ -5374,7 +5374,7 @@ public class ShopFloorService {
         return resp;
     }
 
-    public SFEToolUsageSaveResponseDTO saveSfeAssetUsageTool(SFEToolUsageDTO req) throws Exception{
+    public SFEToolUsageSaveResponseDTO saveSfeAssetUsageTool(SFEToolUsageDTO req) throws Exception {
         SFEToolUsageSaveResponseDTO resp = new SFEToolUsageSaveResponseDTO();
         SFEToolUsage sfeToolUsage = new SFEToolUsage();
         BeanUtils.copyProperties(req, sfeToolUsage);
@@ -5383,8 +5383,10 @@ public class ShopFloorService {
         sfeToolUsage.setDateModified(dateUtils.getCurrentSQLDate());
         sfeToolUsageDAO.saveSFEToolUsage(sfeToolUsage, true);
         GtMaster toolRecord = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
-
-        if(toolRecord != null) {
+        if (toolRecord == null && !isNullorEmpty(req.getUserBusinessUnit())) {
+            toolRecord = toolDAO.getGtMaster(req.getToolNum(), req.getUserBusinessUnit(), null, null);
+        }
+        if (toolRecord != null) {
             req.setToolNumDesc(toolRecord.getToolNumDesc());
             req.setToolFamily(toolRecord.getToolFamily());
         }

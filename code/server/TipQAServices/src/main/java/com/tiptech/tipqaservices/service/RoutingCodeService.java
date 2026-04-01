@@ -661,15 +661,20 @@ public class RoutingCodeService {
     /**
      * TFS-2093935-JMW-0012.06: Check if hostOrganization is populated
      * TFS-2093935-JMW-0012.07: Used to determine if outbound records should be generated
-     * Check both hostManaged='T' AND hostOrganization is populated
+     * Check both hostManaged='T' AND (hostOrganization is populated OR hostMrpType='TIPQA')
      */
     private boolean isHostOrganizationPopulated(com.tiptech.tipqadatamodel.domain.GRouteCode routeCode) {
-        // Must be Host Managed AND have hostOrganization populated
+        // Must be Host Managed
         boolean isHostManaged = "T".equals(routeCode.getHostManaged());
+        if (!isHostManaged) {
+            return false;
+        }
+        // TIPQA mrpType does not require hostOrganization
+        if ("TIPQA".equals(routeCode.getHostMrpType())) {
+            return true;
+        }
         String hostOrg = routeCode.getHostOrganization();
-        boolean hasHostOrg = hostOrg != null && !hostOrg.trim().isEmpty();
-
-        return isHostManaged && hasHostOrg;
+        return hostOrg != null && !hostOrg.trim().isEmpty();
     }
 
     /**

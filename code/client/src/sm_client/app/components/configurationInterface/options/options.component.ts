@@ -300,6 +300,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
                 } else {
                     this.domain.recordEdited = false;
                     lodash.merge(this.queryData, data.agentInfo);
+                    this.domain.currentSelectedAgent = lodash.cloneDeep(this.queryData);
                     let index = this.domain.originalGridData.findIndex(row => row.agentStatusPk == this.queryData.agentStatusPk);
 
                     if (index != -1) {

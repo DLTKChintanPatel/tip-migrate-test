@@ -13,7 +13,7 @@ import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TCMInventoryFindFormQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd, frmtDateToDate, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { TCMInventoryMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventoryMassUpdateRequestDTO.model';
@@ -24,7 +24,7 @@ import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml, setHtmlConfigToC
 import { isValidNumber } from 'src/sm_client/app/utils/numberUtils';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 
-type modifiedType = "poReleaseNum" | "dateOfInventory" | "shelfLifeExpirationDate" | "lifeLimitExpDate" | "storageLifeExpirationDate" | "dateOfReceiver";
+type modifiedType = "poReleaseNum" | "dateOfInventory" | "shelfLifeExpirationDate" | "lifeLimitExpDate" | "storageLifeExpirationDate" | "dateOfReceiver" | "manufactureDate";
 
 export type keyValueType = {
     displayValue: string,
@@ -41,6 +41,7 @@ export interface TcmInventoryRecordType extends Omit<TCMInventoryRecordDTOExtene
     priorityRating?: string;
     dateOfReceiver?: string | Date;
     storageLifeExpirationDate?: string | Date;
+    manufactureDate?: string | Date;
 };
 
 export class InventoryMasterCommonController extends BaseComponentController {
@@ -254,7 +255,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
 
         if (this.domain.selectedRowsDataForMassUpdate && this.domain.selectedRowsDataForMassUpdate.length > 0) {
             this.domain.shelfLifeCalcDateType = this.domain.selectedRowsDataForMassUpdate[0].shelfLifeCalcDateType;
-            this.domain.dateOfInvManRecShi = dateToFrmtDateYyyyMmDd(this.domain.selectedRowsDataForMassUpdate[0].manufactureDate);
+            this.domain.dateOfInvManRecShi = frmtDateToDate(this.domain.selectedRowsDataForMassUpdate[0].manufactureDate);
         }
 
         if (this.validateAllStatusTypeEqual(this.domain.selectedRowsDataForMassUpdate)) {
@@ -429,9 +430,9 @@ export class InventoryMasterCommonController extends BaseComponentController {
 
     handleMassUpdateShelfLifeCalcDateTypeChange() {
 		if(this.domain.shelfLifeCalcDateType == 'I') {
-			this.domain.dateOfInvManRecShi = dateToFrmtDateYyyyMmDd(this.domain.selectedRowsDataForMassUpdate[0].dateOfInventory);
+			this.domain.dateOfInvManRecShi = frmtDateToDate(this.domain.selectedRowsDataForMassUpdate[0].dateOfInventory);
 		} else if(this.domain.shelfLifeCalcDateType == 'R') {
-			this.domain.dateOfInvManRecShi = dateToFrmtDateYyyyMmDd(this.domain.selectedRowsDataForMassUpdate[0].dateOfReceiver);
+			this.domain.dateOfInvManRecShi = frmtDateToDate(this.domain.selectedRowsDataForMassUpdate[0].dateOfReceiver);
 		} else {
 			this.domain.dateOfInvManRecShi = null;
 		}
@@ -552,10 +553,10 @@ export class InventoryMasterCommonController extends BaseComponentController {
     updateExpirationDatesForMassUpdateModal(): void {
         this.domain.newShelfLifeWipExpirationDateMass = null;
         this.domain.dateOfInvManRecShiUpdated = true;
-		this.domain.manufactureDateToCalculateShelfExpDate = this.domain.dateOfInvManRecShi;
+		this.domain.manufactureDateToCalculateShelfExpDate = dateToFrmtDateYyyyMmDd(this.domain.dateOfInvManRecShi);
 
         this.domain.selectedRowsDataForMassUpdate.forEach((row, index) => {
-            row.manufactureDate = this.domain.dateOfInvManRecShi;
+            row.manufactureDate = dateToFrmtDateYyyyMmDd(this.domain.dateOfInvManRecShi);
             row.shelfLifeCalcDateType = this.domain.shelfLifeCalcDateType;
 
             if (row.shelfLife != null && row.shelfLife != undefined) {
@@ -563,7 +564,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
                     d.setDate((d.getDate() + row.shelfLife));
                     row.shelfLifeExpirationDate = dateToFrmtDateYyyyMmDd(d);
                     if (index === 0) {
-                        this.domain.newShelfLifeExpirationDateMass = row.shelfLifeExpirationDate;
+                        this.domain.newShelfLifeExpirationDateMass = frmtDateToDate(row.shelfLifeExpirationDate);
                     }
             } else {
                 row.lifeLimitExpDate = null;
