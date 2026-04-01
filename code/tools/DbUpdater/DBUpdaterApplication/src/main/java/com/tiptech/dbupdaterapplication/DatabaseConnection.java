@@ -615,7 +615,7 @@ public class DatabaseConnection {
         }
 
         prop.setProperty("hibernate.hbm2ddl.auto", "create");
-        prop.setProperty("hibernate.show_sql", "true");
+        prop.setProperty("hibernate.show_sql", "false");
         prop.setProperty("dialect", dialect);
         prop.setProperty("hibernate.connection.driver_class", driverClass);
         prop.setProperty("hibernate.connection.url", connectionUrl);
@@ -722,6 +722,7 @@ public class DatabaseConnection {
         } else {
             throw new IllegalArgumentException("dbType must be Oracle or MSSQL");
         }
+
         prop.setProperty("hibernate.dialect", dialect);
         prop.setProperty("hibernate.connection.driver_class", driverClass);
         prop.setProperty("hibernate.connection.url", connectionUrl);
