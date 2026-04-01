@@ -16,4 +16,5 @@ export interface SFEToolUsageDTO {
     deptNumber?: string;
     stepOrderSub?: number;
     toolFamily?: string;
+    userBusinessUnit?: string;
 }
