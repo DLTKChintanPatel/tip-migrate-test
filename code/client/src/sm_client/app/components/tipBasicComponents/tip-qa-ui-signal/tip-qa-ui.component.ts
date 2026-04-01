@@ -58,6 +58,7 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
 
     tipSharedService: TipSharedService;
     private changeTimeout: any;
+    private htmlEditorInstance: dxHtmlEditor | null = null;
 
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
         this.tipSharedService = tipSharedService;
@@ -156,6 +157,8 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
 
     htmlEditorOnContentReady(e: EventInfo<dxHtmlEditor>) {
         let instance = e.component;
+        // Always store the DevExtreme instance — independent of Quill initialization state.
+        this.htmlEditorInstance = instance;
         let quillInstane = instance.getQuillInstance();
         // Performance optimizations for faster typing
         if (quillInstane) {
@@ -183,8 +186,15 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
                     clearTimeout(this.changeTimeout);
                     this.changeTimeout = setTimeout(() => {
                         const el = this.element();
+                        const currentValue = instance.option('value');
+                        // Write typed value directly to el.dataSource[bindValue].
+                        // Template (valueChange)/(onValueChanged) handlers have been removed because
+                        // they fire for BOTH user typing AND programmatic [value] binding changes
+                        // (e.g., after bindDataToScreen), causing spurious dataSource overwrites.
+                        if (el && el.dataSource && el.bindValue) {
+                            el.dataSource[el.bindValue] = currentValue;
+                        }
                         el.ngChangeEvent && el.ngChangeEvent(new Event("text-change"), el);
-                        // ✨ No markForCheck needed with signals!
                     }, 50); // Small delay to batch rapid typing
                 }
             });
@@ -196,7 +206,15 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
             // OnPush blocks [(value)] updates set programmatically — push directly into the DevExtreme instance.
             const el = this.element();
             if (el.zoomMemoEvent) {
-                el.onZoomClose = (newValue: string) => instance.option('value', newValue);
+                el.onZoomClose = (newValue: string) => {
+                    instance.option('value', newValue);
+                    // Directly update el.dataSource[bindValue] — template (onValueChanged) no longer handles this.
+                    const currentEl = this.element();
+                    if (currentEl && currentEl.dataSource && currentEl.bindValue) {
+                        currentEl.dataSource[currentEl.bindValue] = newValue;
+                    }
+                    currentEl.ngChangeEvent && currentEl.ngChangeEvent(new Event('zoom-close'), currentEl);
+                };
             }
         }
     }
@@ -211,7 +229,17 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
         if (el && el.dataSource && el.bindValue) {
             el.dataSource[el.bindValue] = newValue;
         }
-        // ✨ No markForCheck needed with signals!
+    }
+
+    /**
+     * Directly update the DevExtreme html-editor value by calling instance.option() on the
+     * stored instance. Bypasses Angular [value] binding (which OnPush can block for programmatic
+     * updates) and survives element object recreation across loadUILayoutIdentification calls.
+     */
+    setHtmlEditorValue(value: string): void {
+        if (this.htmlEditorInstance) {
+            this.htmlEditorInstance.option('value', value);
+        }
     }
 
     // ✨ Helper to update element property directly
