@@ -177,7 +177,17 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         this.setupGrid();
 
         if(!isNullOrUndefined(this.domain.currentGtGridResults[this.domain.currentGtRecordIndex])) {
-            this.checkRecordLockStatusForRefreshingList(this.domain.currentGtGridResults[this.domain.currentGtRecordIndex].gtsn);
+            let currentRecord = this.domain.currentGtGridResults[this.domain.currentGtRecordIndex];
+            this.checkRecordLockStatusForRefreshingList(currentRecord.gtsn);
+            // Re-establish WebSocket subscription when returning to list tab (component is recreated on navigation)
+            if (currentRecord.gtsn > 0) {
+                this.subscribeRecordLockUpdate(currentRecord);
+            } else if (currentRecord.toolNum) {
+                this.domain.lockedByOther.set(false);
+                this.domain.wasRecordLockbyOther = false;
+                this.domain.recordLockStatusMessage = "";
+                this.subscribeRecordLockUpdate(currentRecord);
+            }
         }
     }
 
@@ -645,6 +655,13 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             if (rowData.gtsn > 0) {
                 this.checkRecordLockStatus(rowData.gtsn);
                 this.subscribeRecordLockUpdate(rowData);
+            } else if (rowData.toolNum) {
+                // W record (no gtsn yet): reset any stale lock state and subscribe via toolNum
+                // so we receive real-time notifications when another user initiates this record
+                this.domain.lockedByOther.set(false);
+                this.domain.wasRecordLockbyOther = false;
+                this.domain.recordLockStatusMessage = "";
+                this.subscribeRecordLockUpdate(rowData);
             }
 
             // Load detailed GT process data now that we have a selected row
@@ -823,7 +840,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     checkRecordLockStatusForRefreshingList(lockSn: any): Promise<any> {
-        let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.wasRecordLockbyOther) ? true : false;
+        let previouslock = (this.domain.lockedByOther() || this.domain.wasRecordLockbyOther) ? true : false;
         let params : RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
