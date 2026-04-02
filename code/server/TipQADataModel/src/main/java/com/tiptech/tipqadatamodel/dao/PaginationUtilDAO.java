@@ -798,19 +798,19 @@ public class PaginationUtilDAO extends BaseDAO {
                 .append(finalCteName)
                 .append(" AS ( \n")
                 .append("   SELECT baseRecord.* \n")
-                .append("   FROM ").append(params.getBaseCte().getCteName()).append(" baseRecord").append(getNolockString())
-                .append("   LEFT JOIN ").append(itemMasterInfoCte.getCteName()).append(" IMI").append(getNolockString())
+                .append("   FROM ").append(params.getBaseCte().getCteName()).append(" baseRecord").append(getNolockString()).append("\n")
+                .append("   LEFT JOIN ").append(itemMasterInfoCte.getCteName()).append(" IMI").append(getNolockString()).append("\n")
                 .append("   ON (baseRecord.").append(pnColumn).append(" = IMI.PART_NUMBER) \n")
                 .append("   CROSS JOIN ").append(exportControlActiveCte.getCteName()).append(" ECA")
-                .append(getNolockString())
+                .append(getNolockString()).append("\n")
                 .append("   WHERE 1 = 1 \n")
                 // apply export control and proprietary logic
+                // Note: filterExportUnrestrictedQueryString provides the closing ')' for this CTE
                 .append("   AND ")
                 .append(exportLicenseDAO.filterExportUnrestrictedQueryString(getNolockString(), "IMI",
                         exportControlActiveCte.getCteName(), securityGroupCte.getCteName(),
                         countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName()))
-                .append("\n")
-                .append(") \n");
+                .append("\n");
     }
 
     public void appendSortClause(StringBuilder sql, PaginationQueryParams params, List<Pair<String, String>> sortOptions, String queryAlias) {
