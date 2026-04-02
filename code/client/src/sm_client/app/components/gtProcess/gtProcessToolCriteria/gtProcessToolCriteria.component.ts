@@ -324,7 +324,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     if (!this.objectIsEmpty(data)) {
                         if (data.message) {
                             this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                        } else if ( data.isLocked && this.domain.lockedByOther) {
+                        } else if ( data.isLocked && this.domain.lockedByOther()) {
                             //Set screen view onlyresultRemarksAttachSettings
                             this.setScreenViewOnly();
                             if (data.lockedBy != this.userData.loginId) {
@@ -1612,7 +1612,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 break;
             case "stateChange": {
                 $log.info( "cleanup event: ", transitionInfo );
-                this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
+                this.domain.wasRecordLockbyOther = this.domain.lockedByOther();
                 if ( transitionInfo) {
                     let goingTo = transitionInfo.goingToState;
                     $log.info( "goingtostate=", goingTo );

@@ -1555,10 +1555,13 @@ class NonconformanceServiceTest extends BaseServiceTest {
                 // ValidationService is already mocked in the class
                 testNonconform.setNcStatus("WD");
                 
-                List<Ncline> ncLines = createTestNclines();
-                when(nonconformanceLineDao.getOrderedNCLineDiscrepancy(testNonconform.getNcsn(), testNonconform.getBusinessUnit()))
-                    .thenReturn(ncLines);
-                
+                List<NclineD> ncLinesD = new ArrayList<>();
+                NclineD nclineD = new NclineD();
+                nclineD.setDispPn("PART001");
+                ncLinesD.add(nclineD);
+                when(nonconformanceDAO.getNclinesD(testNonconform.getNcsn(), testNonconform.getBusinessUnit()))
+                    .thenReturn(ncLinesD);
+
                 ResultAndMessage validResult = new ResultAndMessage();
                 validResult.isSuccessful = true;
                 when(validationService.validatePart(anyString(), anyString(), any(ValidationType.class)))

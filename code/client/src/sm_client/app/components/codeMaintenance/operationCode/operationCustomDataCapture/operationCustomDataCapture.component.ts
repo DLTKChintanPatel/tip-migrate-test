@@ -777,7 +777,9 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 }
             } else if (this.segmentRecord.assetInputType == 'undefined') {
                 let elem = lodash.cloneDeep(elementToView);
-                elem.required = this.segmentRecord.required == 'T';
+                elem.required = false;
+                elem.drawRedBorder = false;
+                elem.isReadOnly = true;
                 subElements.push(elem);
             }
             elementToView.subElements = subElements;

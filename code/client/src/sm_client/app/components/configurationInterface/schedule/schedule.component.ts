@@ -339,6 +339,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
                             } else {
                                 this.domain.recordEdited = false;
                                 lodash.merge(this.queryData, data.agentInfo);
+                                this.domain.currentSelectedAgent = lodash.cloneDeep(this.queryData);
                                 this.interfaceAgentOptionsData = lodash.cloneDeep(this.queryData.agentOptions['TInterfaceAgentOptions.Data']);
                                 this.setScheduleTime();
                                 this.getResults();

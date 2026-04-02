@@ -315,7 +315,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                         if (data.message) {
                             this.warningMessage = this.getVariMessage(data.message);
                             showModal('#gtCalibResultsWarningModal');
-                        } else if ( data.isLocked && this.domain.lockedByOther) {
+                        } else if ( data.isLocked && this.domain.lockedByOther()) {
                             this.setScreenViewOnly();
                             if (data.lockedBy != this.userData.loginId) {
                                 this.warningMessage = this.generateRecordLockInfoMessage(data);
@@ -340,7 +340,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     screenIsReadOnly(): boolean {
-        return this.domain.viewOnlyUser() || !this.domain.gtSelectRow() || !this.domain.gtSelectRow().gtsn || this.domain.gtSelectRow().inspStatus == "W" || this.domain.lockedByOther;
+        return this.domain.viewOnlyUser() || !this.domain.gtSelectRow() || !this.domain.gtSelectRow().gtsn || this.domain.gtSelectRow().inspStatus == "W" || this.domain.lockedByOther();
     }
 
     isReadOnlyOrNoEditClsAccess(): boolean {
@@ -1486,7 +1486,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                     doLogout = false;
                 } else {
                     if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
-                        this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
+                        this.domain.wasRecordLockbyOther = this.domain.lockedByOther();
                         super.unlockRecord(this.domain.gtSelectRow().gtsn);
                         this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow().gtsn + this.userData.businessUnit, this);
                     }

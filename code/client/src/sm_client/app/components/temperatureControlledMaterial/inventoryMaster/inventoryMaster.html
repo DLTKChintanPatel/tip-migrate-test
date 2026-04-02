@@ -390,7 +390,7 @@
                                     min="1900-01-01"
                                     [readOnly]="!canEdit()"
                                     [value]="domain.dateOfRequalification()"
-                                    (valueChange)="domain.dateOfRequalification.set($event)"
+                                    (onValueChanged)="domain.dateOfRequalification.set($event.value)"
                                     width="80%">
                                 </tip-date-field>
                             </div>
@@ -400,7 +400,8 @@
                                 <tip-date-field
                                     inputId="newShelfLife"
                                     className="form-control"
-                                    [(value)]="domain.newShelfLifeExpirationDateMass"
+                                    [value]="domain.newShelfLifeExpirationDateMass"
+                                    (onValueChanged)="domain.newShelfLifeExpirationDateMass = $event.value"
                                     [readOnly]="!domain.allowShelfLifeExpEdit || domain.statusUpdateOnly || !canEdit()"
                                     width="80%">
                                 </tip-date-field>
@@ -419,7 +420,8 @@
                             <div class = "col-md-6">
                                 <label class="formText">{{lang().NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
                                 <tip-date-field
-                                    [(value)]="domain.newShelfLifeWipExpirationDateMass"
+                                    [value]="domain.newShelfLifeWipExpirationDateMass"
+                                    (onValueChanged)="domain.newShelfLifeWipExpirationDateMass = $event.value"
                                     type="datetime"
                                     [cssClassMap]="{'form-control': true}"
                                     [readOnly]="!canEdit()"
@@ -483,7 +485,7 @@
                                     inputId="newLifeLimitExpDate"
                                     className="form-control"
                                     [value]="domain.newLifeLimitExpDate()"
-                                    (valueChange)="domain.newLifeLimitExpDate.set($event)"
+                                    (onValueChanged)="domain.newLifeLimitExpDate.set($event.value)"
                                     [readOnly]="!canEdit()" 
                                     width="80%">
                                 </tip-date-field>
@@ -495,7 +497,7 @@
                                     inputId="newStorageLife"
                                     className="form-control"
                                     [value]="domain.newStorageLifeExpirationDate()"
-                                    (valueChange)="domain.newStorageLifeExpirationDate.set($event)"
+                                    (onValueChanged)="domain.newStorageLifeExpirationDate.set($event.value)"
                                     [readOnly]="!domain.allowShelfLifeExpEdit || domain.statusUpdateOnly"
                                     width="80%">
                                 </tip-date-field>
@@ -519,7 +521,8 @@
                                     <label class="formText">{{lang().DATE_OF_INV_MANUFACTURE_SHIPPED}}</label>
                                     <br>
                                     <tip-date-field
-                                        [(value)]="domain.dateOfInvManRecShi"
+                                        [value]="domain.dateOfInvManRecShi"
+                                        (onValueChanged)="domain.dateOfInvManRecShi = $event.value"
                                         type="datetime"
                                         showMessageInModal="true"
                                         [cssClassMap]="{'form-control': true}">

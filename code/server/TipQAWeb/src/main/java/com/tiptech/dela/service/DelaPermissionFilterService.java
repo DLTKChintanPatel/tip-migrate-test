@@ -42,6 +42,16 @@ public class DelaPermissionFilterService {
         }
     }
 
+    // JMW-0003: injected via Spring XML setter — for DM Type SG Relations filtering (Rule 6)
+    private com.tiptech.dela.repository.GSecToDmTypeDAO gSecToDmTypeDAO;
+
+    public void setGSecToDmTypeDAO(com.tiptech.dela.repository.GSecToDmTypeDAO gSecToDmTypeDAO) {
+        this.gSecToDmTypeDAO = gSecToDmTypeDAO;
+        if (gSecToDmTypeDAO == null) {
+            logger.warn("DELA: gSecToDmTypeDAO not injected — DM Type SG filtering (JMW-0003) disabled");
+        }
+    }
+
     /**
      * Filter documents based on user permissions
      *
@@ -123,6 +133,29 @@ public class DelaPermissionFilterService {
             logger.debug("JMW-0005: Loaded {} DmType entries for result set of {} docs", dmTypeCache.size(), results.size());
         }
 
+        // JMW-0003: Bulk-load G_SEC_TO_DM_TYPE rows for user's security groups + allowed BUs.
+        // Builds a deny set of "dmTypeCode|BU" keys for rows where the user cannot view:
+        //   0003.03: DENY_VIEW_EDIT='T'  → explicit deny relation
+        //   0003.02: ALLOW_VIEW != 'T'   → allow relation but view not selected
+        // No row in G_SEC_TO_DM_TYPE = allow (permissive default, matches TIP DM module behaviour).
+        java.util.Set<String> secGroupDeniedDmTypes = new java.util.HashSet<>();
+        java.util.List<String> userSecGroups = userContext.getSecurityGroups();
+        if (gSecToDmTypeDAO != null && userSecGroups != null && !userSecGroups.isEmpty()) {
+            java.util.List<String> buList = userContext.getAllowedBusinessUnits();
+            if (buList == null || buList.isEmpty()) {
+                buList = java.util.Collections.singletonList(userContext.getBusinessUnit());
+            }
+            java.util.List<com.tiptech.tipqadatamodel.domain.GSecToDmType> secToDmTypes =
+                gSecToDmTypeDAO.getSecToDmTypeForSecurityGroups(userSecGroups, buList);
+            for (com.tiptech.tipqadatamodel.domain.GSecToDmType s : secToDmTypes) {
+                if ("T".equals(s.getDenyViewEdit()) || !"T".equals(s.getAllowView())) {
+                    secGroupDeniedDmTypes.add(s.getDmTypeCode() + "|" + s.getBusinessUnit());
+                }
+            }
+            logger.debug("JMW-0003: Loaded {} G_SEC_TO_DM_TYPE rows, {} denied DM types for SGs: {}",
+                secToDmTypes.size(), secGroupDeniedDmTypes.size(), userSecGroups);
+        }
+
         for (com.tiptech.dela.dto.SearchResult result : results) {
 
             // Rule 1: Business Unit must match — either exact single-BU match, or within the
@@ -157,7 +190,7 @@ public class DelaPermissionFilterService {
             // OBS and VD both stored as 'V' by mapDmStatusToSingleChar(); REL='R', WE/WA/WR='A'
             String dmStatus = result.getDmStatus();
             boolean isObsOrVd = "V".equals(dmStatus);
-            boolean isSuperseded = "Y".equalsIgnoreCase(result.getSuperseded());
+            boolean isSuperseded = "T".equalsIgnoreCase(result.getSuperseded());
 
             if (isObsOrVd || isSuperseded) {
                 com.tiptech.tipqadatamodel.domain.DmType dmType = null;
@@ -166,7 +199,7 @@ public class DelaPermissionFilterService {
                 }
                 if (isObsOrVd) {
                     // Deny if DmType not found or does not allow OBS/VD download
-                    boolean obsAllowed = dmType != null && "Y".equalsIgnoreCase(dmType.getAlwViewObsDoc());
+                    boolean obsAllowed = dmType != null && !"P".equalsIgnoreCase(dmType.getAlwViewObsDoc());
                     if (!obsAllowed) {
                         logger.debug("Access denied (JMW-0005): OBS/VD doc dmTypeCode={} DMSN={}", result.getDmTypeCode(), result.getDmsn());
                         deniedCount++;
@@ -174,7 +207,7 @@ public class DelaPermissionFilterService {
                     }
                 }
                 if (isSuperseded) {
-                    boolean supersededAllowed = dmType != null && "Y".equalsIgnoreCase(dmType.getAlwViewSupersededDoc());
+                    boolean supersededAllowed = dmType != null && !"P".equalsIgnoreCase(dmType.getAlwViewSupersededDoc());
                     if (!supersededAllowed) {
                         logger.debug("Access denied (JMW-0005): superseded doc dmTypeCode={} DMSN={}", result.getDmTypeCode(), result.getDmsn());
                         deniedCount++;
@@ -243,6 +276,20 @@ public class DelaPermissionFilterService {
                 // DEF-2: warn so misconfigured deploys don't silently bypass export control
                 logger.warn("JMW-0002 BYPASSED: exportLicenseService not wired — part(s) '{}' for DMSN:{} not export-checked",
                         partNumbers, result.getDmsn());
+            }
+
+            // Rule 6: DM Type Security Group Relations (JMW-0003)
+            // If user's security group has DENY_VIEW_EDIT='T' for this document's DM type, deny access.
+            // No row in G_SEC_TO_DM_TYPE = allow (permissive default — no explicit denial configured).
+            // Docs with no dmTypeCode stored in the index are not subject to this rule.
+            if (!secGroupDeniedDmTypes.isEmpty() && result.getDmTypeCode() != null) {
+                String dmTypeKey = result.getDmTypeCode() + "|" + result.getBusinessUnit();
+                if (secGroupDeniedDmTypes.contains(dmTypeKey)) {
+                    logger.debug("Access denied (JMW-0003): DM Type '{}' denied by SG for DMSN: {}",
+                        result.getDmTypeCode(), result.getDmsn());
+                    deniedCount++;
+                    continue;
+                }
             }
 
             // Rule 7: Program Code Access Control (JMW-0004)
