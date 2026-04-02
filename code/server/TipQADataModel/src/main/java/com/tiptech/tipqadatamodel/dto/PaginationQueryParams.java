@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import org.hibernate.query.NativeQuery;
 
+import java.util.List;
 import java.util.Map;
 import java.util.function.BinaryOperator;
 import java.util.function.Consumer;
@@ -20,6 +21,7 @@ public class PaginationQueryParams {
     private String defaultOrderByColumn;
     private boolean orderAscendingByDefault;
     private String tiebreakerOrderByColumn;
+    private List<String> tiebreakerOrderByColumns;
     private Map<String, Map<String, String>> columnMapping;
     private UnaryOperator<String> filterClauseModifier;
     private UnaryOperator<String> sortClauseModifier;
@@ -107,6 +109,11 @@ public class PaginationQueryParams {
 
         public Builder tiebreakerOrderByColumn(String tiebreakerOrderByColumn) {
             params.tiebreakerOrderByColumn = tiebreakerOrderByColumn;
+            return this;
+        }
+
+        public Builder tiebreakerOrderByColumns(List<String> tiebreakerOrderByColumns) {
+            params.tiebreakerOrderByColumns = tiebreakerOrderByColumns;
             return this;
         }
 
@@ -204,6 +211,14 @@ public class PaginationQueryParams {
 
     public void setTiebreakerOrderByColumn(String tiebreakerOrderByColumn) {
         this.tiebreakerOrderByColumn = tiebreakerOrderByColumn;
+    }
+
+    public List<String> getTiebreakerOrderByColumns() {
+        return tiebreakerOrderByColumns;
+    }
+
+    public void setTiebreakerOrderByColumns(List<String> tiebreakerOrderByColumns) {
+        this.tiebreakerOrderByColumns = tiebreakerOrderByColumns;
     }
 
     public Map<String, Map<String, String>> getColumnMapping() {
