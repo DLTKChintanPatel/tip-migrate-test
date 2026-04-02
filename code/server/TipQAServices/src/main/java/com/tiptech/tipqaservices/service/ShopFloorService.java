@@ -566,18 +566,17 @@ public class ShopFloorService {
         workOrderService.specInstByWorkOrderAndOperation(workOrderOperationList, businessUnitList, workOrderOperationMap);
         List<CustomElementDTO> timeLapseEventElements = new ArrayList<>();
 
-        // Pre-populate customDataFields from element definitions if any operation has custom data enabled
-        // This ensures columns appear even when no data captured yet
-        SFEWorkOrderDTO firstOpWithCustomData = operationList.stream()
-                .filter(op -> "T".equals(op.getDataCapture()))
-                .findFirst()
-                .orElse(null);
-
-        if (firstOpWithCustomData != null) {
+        // Pre-populate customDataFields from element definitions for ALL operations with custom data enabled.
+        // This ensures columns for every operation step appear even when no batch data has been captured yet.
+        // Deduplicate by gOperationPk+opcodeRevision so identical configs are only fetched once.
+        Set<String> processedOpConfigs = new HashSet<>();
+        for (SFEWorkOrderDTO op : operationList) {
+            if (!"T".equals(op.getDataCapture())) continue;
+            if (!processedOpConfigs.add(op.getGOperationPk() + "_" + op.getOpcodeRevision())) continue;
             try {
                 CustomElementGetRequestDTO elementsRequest = new CustomElementGetRequestDTO(
-                        firstOpWithCustomData.getGOperationPk(), firstOpWithCustomData.getOpcodeRevision(),
-                        "SN", "", firstOpWithCustomData.getStepSn(), firstOpWithCustomData.getBusinessUnit());
+                        op.getGOperationPk(), op.getOpcodeRevision(),
+                        "SN", "", op.getStepSn(), op.getBusinessUnit());
                 CustomElementGetResponseDTO elemResponse = customDataCaptureService.getElementsByCustomRecord(elementsRequest);
 
                 if (elemResponse != null && elemResponse.getElements() != null) {
@@ -597,8 +596,9 @@ public class ShopFloorService {
                                     customDataFields.put("timeLapseWarning",         new CustomDataFieldDTO("timeLapseWarning",         "Time Lapse Warning",          "string"));
                                 }
                                 timeLapseEventElements.add(element);
-                            } else if (!"recordAsset".equals(element.getElementType())
-                                    && !"customDataCalculation".equals(element.getElementType())) {
+                            } else if ("recordAsset".equals(element.getElementType())) {
+                                prepopulateRecordAssetColumns(element, customDataFields);
+                            } else if (!"customDataCalculation".equals(element.getElementType())) {
                                 String elementId = String.valueOf(element.getElementId());
                                 customDataFields.put(elementId, new CustomDataFieldDTO(elementId, element.getLabel(), "string"));
                             }
@@ -606,7 +606,7 @@ public class ShopFloorService {
                     }
                 }
             } catch (Exception e) {
-                logger.error("Error fetching custom element definitions", e);
+                logger.error("Error fetching custom element definitions for op {}", op.getDynamicKey(), e);
             }
         }
 
@@ -832,6 +832,10 @@ public class ShopFloorService {
         }
 
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        String userTZ = (userInfo != null && userInfo.getTimeZoneInfo() != null) ? userInfo.getTimeZoneInfo().getTimeZone() : null;
+        if (userTZ != null) {
+            sdf.setTimeZone(TimeZone.getTimeZone(userTZ));
+        }
         Date currentTime = dateUtils.getCurrentUTCDate();
 
         OperationCustomElement startTimeElement = customDataSegments.get("startTime");
@@ -6544,10 +6548,9 @@ public class ShopFloorService {
                 timeLapseDataRow.setgUiElementsPk(element.getGUiElementsPk());
                 timeLapseDataRow.setSegmentName(element.getLabel());
                 timeLapseDataRow.setSegmentType(element.getElementType());
-                if (element.getAttributes() != null) {
-                    Clob clobObject = element.getAttributes();
-                    String clobString = clobObject.getSubString(1, (int) clobObject.length());
-                    timeLapseDataRow.setAttributes(clobString);
+                String elementAttributes = customElementDao.getUiElementAttributesString(element.getGUiElementsPk());
+                if (elementAttributes != null) {
+                    timeLapseDataRow.setAttributes(elementAttributes);
                 }
                 timeLapseDataRow.setgOperationPk(operation.getGOperationPk());
                 timeLapseDataRow.setOperationCode(operation.getOperationCode());
@@ -6562,10 +6565,7 @@ public class ShopFloorService {
         }
 
         response.setGridRows(timeLapseDataRows);
-        GUiElements eventElement = customElementDao.getUiElementByPk(request.getgUiElementPk());
-        Clob clob = eventElement.getAttributes();
-        String clobString = clob.getSubString(1, (int) clob.length());
-        response.setAttribute(clobString);
+        response.setAttribute(customElementDao.getUiElementAttributesString(request.getgUiElementPk()));
         response.setgOperationPk(request.getgOperationPk());
         response.setgUiElementsPk(request.getgUiElementPk());
         return response;
@@ -7275,10 +7275,9 @@ public class ShopFloorService {
                 timeLapseDataRow.setgUiElementsPk(element.getGUiElementsPk());
                 timeLapseDataRow.setSegmentName(element.getLabel());
                 timeLapseDataRow.setSegmentType(element.getElementType());
-                if (element.getAttributes() != null) {
-                    Clob clobObject = element.getAttributes();
-                    String clobString = clobObject.getSubString(1, (int) clobObject.length());
-                    timeLapseDataRow.setAttributes(clobString);
+                String elementAttributes = customElementDao.getUiElementAttributesString(element.getGUiElementsPk());
+                if (elementAttributes != null) {
+                    timeLapseDataRow.setAttributes(elementAttributes);
                 }
                 timeLapseDataRow.setgOperationPk(operation.getGOperationPk());
                 timeLapseDataRow.setOperationCode(operation.getOperationCode());
@@ -7309,12 +7308,7 @@ public class ShopFloorService {
             }
         }
 
-        GUiElements eventElement = customElementDao.getUiElementByPk(request.getgUiElementPk());
-        Clob clob = eventElement.getAttributes();
-        if(clob != null ) {
-            String clobString = clob.getSubString(1, (int) clob.length());
-            response.setAttribute(clobString);
-        }
+        response.setAttribute(customElementDao.getUiElementAttributesString(request.getgUiElementPk()));
         response.setgOperationPk(request.getgOperationPk());
         response.setgUiElementsPk(request.getgUiElementPk());
         timeLapseDataListForBatch.forEach((n) -> n.setGridRows(gridRows));
@@ -10007,12 +10001,14 @@ public class ShopFloorService {
                             "timeDuration", "Time Duration", gUiElement.getLabel(), "string");
 
                     if (snCustomData.getStartTime() != null) {
-                        String startTimeStr = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(snCustomData.getStartTime());
+                        Date displayStartTime = dateUtils.convertTimezoneUTCToUser(snCustomData.getStartTime());
+                        String startTimeStr = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(displayStartTime);
                         shopFloorDAO.upsertCustomDataSummaryValue(businessUnit, moduleSn, batchNumber,
                                 "startTime", "Start Time", startTimeStr, "datetime");
                     }
                     if (snCustomData.getEndTime() != null) {
-                        String endTimeStr = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(snCustomData.getEndTime());
+                        Date displayEndTime = dateUtils.convertTimezoneUTCToUser(snCustomData.getEndTime());
+                        String endTimeStr = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(displayEndTime);
                         shopFloorDAO.upsertCustomDataSummaryValue(businessUnit, moduleSn, batchNumber,
                                 "endTime", "End Time", endTimeStr, "datetime");
                     }
@@ -10204,9 +10200,8 @@ public class ShopFloorService {
             String warnMinutesStr = null;
             String maxDurationStr = null;
             try {
-                if (timeLapseElement.getAttributes() != null) {
-                    String attributesJson = timeLapseElement.getAttributes().getSubString(1,
-                            (int) timeLapseElement.getAttributes().length());
+                String attributesJson = customElementDao.getUiElementAttributesString(gUiElementPk);
+                if (attributesJson != null) {
                     ObjectMapper mapper = new ObjectMapper();
                     JsonNode jsonArray = mapper.readTree(attributesJson);
                     if (jsonArray != null && jsonArray.isArray()) {
@@ -10583,6 +10578,41 @@ public class ShopFloorService {
         record2.setElementValue("");
         record2.setDataType("datetime");
         shopFloorDAO.saveOrUpdateCustomDataSummaryRecord(session, record2);
+    }
+
+    private void prepopulateRecordAssetColumns(CustomElementDTO element, Map<String, CustomDataFieldDTO> customDataFields) {
+        try {
+            String attrs = element.getAttributes();
+            String assetInputType = "undefined";
+            JsonNode groupsNode = null;
+            if (attrs != null && !attrs.trim().isEmpty()) {
+                JsonNode attrNode = new ObjectMapper().readTree(attrs);
+                JsonNode typeNode = attrNode.get("assetInputType");
+                assetInputType = typeNode != null ? typeNode.asText() : "undefined";
+                groupsNode = attrNode.get("recordAssetGroupsGrid");
+            }
+            if (("assetNumber".equals(assetInputType) || "assetFamily".equals(assetInputType))
+                    && groupsNode != null && groupsNode.isArray()) {
+                java.util.Set<String> groupNames = new java.util.LinkedHashSet<>();
+                for (JsonNode g : groupsNode) {
+                    if (g.get("groupName") != null) groupNames.add(g.get("groupName").asText());
+                }
+                for (String groupName : groupNames) {
+                    String eid = element.getElementId() + "_" + groupName.replace(" ", "_");
+                    String dn = element.getLabel();
+                    if (!customDataFields.containsKey(eid)) {
+                        customDataFields.put(eid, new CustomDataFieldDTO(eid, dn, "string"));
+                    }
+                }
+            } else {
+                String eid = String.valueOf(element.getElementId());
+                if (!customDataFields.containsKey(eid)) {
+                    customDataFields.put(eid, new CustomDataFieldDTO(eid, element.getLabel(), "string"));
+                }
+            }
+        } catch (Exception e) {
+            logger.error("Error pre-populating recordAsset column definitions", e);
+        }
     }
 
     private void insertRecordAssetPlaceholderRecords(Session session, String businessUnit, CustomElementDTO element, ObjectMapper objectMapper, long minStepSn) {
