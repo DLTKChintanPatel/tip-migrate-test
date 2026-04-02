@@ -173,6 +173,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
                         this.domain.currentRecordIndex = -1;
                         this.domain.currentSelectedOriginalRecord = this.domain.currentSelectedRecord;
                         this.domain.recordEdited = false;
+                        this.domain.refreshDataSource.update(v => v + 1);
                         this.domain.dispatchEvent('SPC_PARAMETERS_RECORD_CHANGED');
                     }
                 }
