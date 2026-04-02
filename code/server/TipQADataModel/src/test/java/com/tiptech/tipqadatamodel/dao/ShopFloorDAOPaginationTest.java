@@ -101,7 +101,8 @@ class ShopFloorDAOPaginationTest {
             // Act & Assert
             assertThat(skipRows).isEqualTo(20L);
             assertThat(takeRows).isEqualTo(10L);
-            // Pagination is now applied via setFirstResult/setMaxResults, not named parameters
+            // SQL Server: OFFSET :skipRows ROWS FETCH NEXT :takeRows ROWS ONLY (named params)
+            // Oracle: OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY (literal values)
         }
 
         @Test
@@ -115,7 +116,7 @@ class ShopFloorDAOPaginationTest {
             
             // Act & Assert
             assertThat(takeRows).isEqualTo(0L);
-            // When takeRows is 0, setMaxResults is not called — results are unbounded
+            // When takeRows is 0, FETCH NEXT is omitted — results are unbounded (OFFSET only)
         }
     }
 
