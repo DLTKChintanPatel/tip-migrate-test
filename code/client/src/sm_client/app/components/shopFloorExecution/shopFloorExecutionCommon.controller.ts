@@ -2951,7 +2951,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     element.subElements.forEach(subElement => {
                         subElement.dataSource = element.dataSource;
                     });
-                } else {
                 }
             });
         }
