@@ -357,26 +357,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             //     //$("#opInstDiv").html("");
             //     document.getElementById('opInstDiv').appendChild(div);
             // }
-            if (this.currentIndex === -1) {
-                const allElements: SfeTipQaUiElement[] = [];
-                this.instructionData.instructionData.forEach((inst, idx) => {
-                    if (inst?.customElementsData) {
-                        allElements.push(...(inst.customElementsData as SfeTipQaUiElement[]));
-                    }
-                });
-                this.customDataCaptureInstView.set(allElements);
-                this.customRecordDetail = this.instructionData.instructionData.find(inst => inst?.customRecordDetail)?.customRecordDetail || null;
-            } else {
-                this.customDataCaptureInstView.set(this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customElementsData as SfeTipQaUiElement[] : []);
-                this.customRecordDetail = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customRecordDetail : null;
-            }
-            if (this.customDataCaptureInstView().length === 0 && this._fallbackInstElements?.length > 0) {
-                this.customDataCaptureInstView.set(this._fallbackInstElements);
-                if (!this.customRecordDetail && this._fallbackCustomRecordDetail) {
-                    this.customRecordDetail = this._fallbackCustomRecordDetail;
-                    this.setHasCustomElementData(this._fallbackCustomRecordDetail.moduleFk, this._fallbackCustomRecordDetail.moduleRev, this._fallbackCustomRecordDetail.moduleName);
-                }
-            }
+            this.customDataCaptureInstView.set(this.currentIndex >= 0 && this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customElementsData as SfeTipQaUiElement[] : []);
+            this.customRecordDetail = this.currentIndex >= 0 && this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customRecordDetail : null;
             this.populateInstPkToCustomElement( this.customDataCaptureInstView(), this.currentIndex >= 0 ? this.instructionData.instructionData[this.currentIndex] : null);
             let timeLapseElement = this.customDataCaptureInstView().find(element => element.elementType === 'timeLapseEvent');
             this.setTimeLapseRowsInfo(timeLapseElement, "specificInstructions", this.customDataCaptureInstView().indexOf(timeLapseElement), this.currentIndex >= 0 && this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].snSpecInstructionsPk : null);
@@ -649,7 +631,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                     const capturedElem = elem;
                                     capturedElem.ngChangeEvent = (event: Event) => {
                                         const value = event as unknown as string;
-                                        capturedElem.currentValue = value;
                                         this.customElementInstData[capturedElem.bindValue] = value;
                                         this.customeElementDataInstUpdated();
                                     };
@@ -663,7 +644,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                             }
                             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(subElements);
                             element.subElements = subElements;
-                            // Sync subelement dataSource and seed currentValue from saved data.
+                            // Sync subelement dataSource and seed element.dataSource from saved data.
                             element.subElements.forEach(subElement => {
                                 subElement.dataSource = element.dataSource;
                                 let savedVal = this.customElementInstData[subElement.bindValue];
@@ -671,12 +652,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                     const record = this.domain.recordAssetSavedData.find((r: any) => r.groupNo === subElement.groupNo);
                                     if (record && record.assetValue) {
                                         savedVal = record.assetValue;
-                                        // Also sync to customElementInstData so the dataSource is consistent
                                         this.customElementInstData[subElement.bindValue] = savedVal;
                                     }
-                                }
-                                if (savedVal !== undefined && savedVal !== null) {
-                                    subElement.currentValue = savedVal;
                                 }
                             });
                         }
@@ -730,13 +707,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureInstView()], this);
             const specInstDisplay = this.specInstDisplayComponent();
             if (specInstDisplay) {
-                let memoTextForDisplay = this.memoText;
-                if ((!memoTextForDisplay || memoTextForDisplay.trim() === '') && this.customDataCaptureInstView().length > 0) {
-                    memoTextForDisplay = this.customDataCaptureInstView()
-                        .map(el => `<span id="${el.elementId}" class="customElement"></span>`)
-                        .join('');
-                }
-                specInstDisplay.buildSpecificInstructionView( this.customDataCaptureInstView(), memoTextForDisplay);
+                specInstDisplay.buildSpecificInstructionView(this.customDataCaptureInstView(), this.memoText);
                 this.domain.customDataCalcDataGridsOnInstruction = specInstDisplay.getAllCustomDataCalcDataGrids();
                 this.domain.sfeTimeLapseInfoDataGridsOnInstruction = specInstDisplay.getAllTimeLapseDataGrids();
             }
@@ -1183,6 +1154,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         this.isCustomElementEdited.set(false);
                         this.customCalcNeedToBeSaved = false;
                         this.domain.isBatchRecordEdited.set(false);
+                        this.domain.isNewBatch = false;
                         this.unlockBatchRecord(this.domain.currentSelectedBatch().sfeBatchRecordsPk);
                         this.domain.batchInfoFetchedAfterSaving = false;
                         this.getSavedElementsInstData();
@@ -2298,8 +2270,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     batchCreateDisable(): boolean {
         return this.domain.currentOperationInfo.woOperationStepRecord?.stepQty <= 1 || this.domain.isBatchRecordEdited() || this.domain.orderQty === this.domain.totalBatchQty
-        || this.domain.sfeViewOnly() || this.domain.readonlyOpSteps() || this.domain.readonlyGroupOpStep()
-        || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
-        || this.domain.currentOperationInfo.isOperationReadOnly || !this.doesUserHaveSkill();
+            || this.domain.sfeViewOnly() || this.domain.readonlyOpSteps() || this.domain.readonlyGroupOpStep()
+            || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
+            || this.domain.currentOperationInfo.isOperationReadOnly || !this.doesUserHaveSkill();
     }
 }
