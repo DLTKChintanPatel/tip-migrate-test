@@ -1081,7 +1081,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     processWorkOrderChangeEventInformationForWorkOrder(workOrderData: ShopFloorWorkOrderItem,
             stepsThatAreChangedInApprovedChangeEvent: WorkOrderOperationStepModifiedResponseDTO[], fromNotification: boolean = false) {
         this.populateStepsToColor(stepsThatAreChangedInApprovedChangeEvent);
-        if (workOrderData.planApprovalStatus != 'APPROVED') {
+        if (workOrderData.planApprovalStatus && workOrderData.planApprovalStatus != 'APPROVED') {
             if (fromNotification) {
                 this.refreshSfeOperationQuickGrid();
             } else {
