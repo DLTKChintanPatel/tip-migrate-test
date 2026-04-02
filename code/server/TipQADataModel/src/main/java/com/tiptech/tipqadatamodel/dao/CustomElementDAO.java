@@ -968,6 +968,30 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
 
+    /**
+     * Reads G_UI_ELEMENTS.ATTRIBUTES as a plain String within a single transaction.
+     *
+     * On Oracle, GUiElements.getAttributes() returns a LOB locator whose backing JDBC
+     * connection is released when getUiElementByPk() commits its own @Transactional boundary.
+     * Calling clob.getSubString() after that point fails with "Closed Connection".
+     * This method fetches the entity AND reads the Clob within the same transaction so
+     * the connection is held open for both steps. SQL Server behaviour is unchanged.
+     */
+    public String getUiElementAttributesString(long elementPk) {
+        Session session = sessionFactory.getCurrentSession();
+        GUiElements element = getUiElementByPk(session, elementPk);
+        if (element == null || element.getAttributes() == null) {
+            return null;
+        }
+        try {
+            Clob clob = element.getAttributes();
+            return clob.getSubString(1, (int) clob.length());
+        } catch (Exception e) {
+            logger.error("Error reading ATTRIBUTES for G_UI_ELEMENTS PK {}: {}", elementPk, e.getMessage());
+            return null;
+        }
+    }
+
     public GUiElements getUiElementByElementId(long elementId) {
         Session session = sessionFactory.getCurrentSession();
 
