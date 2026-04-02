@@ -51,7 +51,7 @@ import { TipSfeClockComponent } from 'src/sm_client/app/components/common/tipSfe
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { IpReverseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipReverseRequestDTO.model';
 import { IpModifyKeyDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipModifyKeyDataRequestDTO.model';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -118,7 +118,7 @@ import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasic
         TipInfoDrilldownComponent,
         TipSfeIncompleteOperationComponent,
         TipNavigationBarComponent,
-        TipQaUiComponent
+        TipQaUiSignalComponent
     ]
 })
 export class IpInspectComponent extends IpInspectCommonController  implements OnInit, AfterViewInit, OnDestroy {
@@ -234,7 +234,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     readonly infoDrillDownRef = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
     readonly tipSfeClockRef = viewChild<TipSfeClockComponent>(TipSfeClockComponent);
     readonly ipTypeFindFormRef = viewChild<IpTypeFindFormComponent>(IpTypeFindFormComponent);
-    @ViewChildren(TipQaUiComponent) localCreateElementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiSignalComponent) localCreateElementComponentList!: QueryList<TipQaUiSignalComponent>;
     assigned: string[];
 
     readonly inspectionProcessCodeGridComponent = viewChild<GridComponent>('inspectionProcessCodeGridComponent');
@@ -382,7 +382,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if (this.domain.isShopFloorIP()) {
             this.updateIpTabUrls(true);
         }
-        this.domain.IPAccess = lodash.get(this, 'userData.menuAccessMap.IPfrmIpInspect4.accessType');
+        this.domain.IPAccess = lodash.get(this, 'userData.menuAccessMap.IPfrmIpInspect4.accessType') || (this.domain.isShopFloorIP() ? 'E' : '');
         this.disableIncludeInspectionCriteria = false;
         this.disableIncludeDetailedManagementResult = false;
         this.disableMeasurements = false;

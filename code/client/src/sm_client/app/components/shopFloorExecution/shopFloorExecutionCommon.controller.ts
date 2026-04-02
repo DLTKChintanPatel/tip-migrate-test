@@ -2284,6 +2284,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                             if (parentElem && parentElem.dataSource) {
                                                 parentElem.dataSource[capturedElem.bindValue] = value;
                                             }
+                                            this.customeElementDataUpdated();
                                         };
                                         subElements.push(capturedElem);
                                     }
@@ -2300,12 +2301,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(subElements);
                                 currentElement.subElements = subElements;
                                 // Sync subelement dataSource to parent and seed currentValue from saved data.
+                                // Also populate element.dataSource[subElement.bindValue] so the non-embeddedHtml
+                                // [(ngModel)]="element.dataSource[subElement.bindValue]" binding shows the saved value.
                                 subElements.forEach(subElement => {
-                                    subElement.isReadOnly = true;
                                     subElement.dataSource = currentElement.dataSource;
                                     const savedVal = this.customElementData()[subElement.bindValue];
                                     if (savedVal !== undefined && savedVal !== null) {
-                                        subElement.currentValue = savedVal;
+                                        currentElement.dataSource[subElement.bindValue] = savedVal;
                                     }
                                 });
                             }
@@ -3298,14 +3300,18 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( this.customDataCaptureView());
         uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureView()], this);
-        // Sync recordAsset subelement dataSource and currentValue after data loads.
-        this.customDataCaptureView()
-            .filter(e => e.elementType === 'recordAsset' && e.subElements && e.subElements.length > 0)
+        // Sync recordAsset subelement dataSource, currentValue, and element.dataSource after data loads.
+        // Non-embeddedHtml template binds [(ngModel)]="element.dataSource[subElement.bindValue]",
+        // so we must populate element.dataSource[subElement.bindValue] to display saved values.
+        const recordAssetElems = this.customDataCaptureView().filter(e => e.elementType === 'recordAsset');
+        recordAssetElems
+            .filter(e => e.subElements && e.subElements.length > 0)
             .forEach(element => {
                 element.subElements.forEach(subElement => {
                     subElement.dataSource = element.dataSource;
                     const savedVal = this.customElementData()[subElement.bindValue];
                     if (savedVal !== undefined && savedVal !== null) {
+                        element.dataSource[subElement.bindValue] = savedVal;
                         subElement.currentValue = savedVal;
                     }
                 });
@@ -3405,9 +3411,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 case 'recordAsset': {
                     if (customElement.assetInputType === 'undefined') {
                         this.customElementData()[customElement.elementId] = dataFromDb.textValue;
-                        if (customElement.subElements && customElement.subElements.length > 0) {
-                            customElement.subElements[0].currentValue = dataFromDb.textValue;
-                        }
                     }
                     if (this.recordAssetSavedData && this.recordAssetSavedData.length > 0) {
                         let recordAssetSavedData = this.recordAssetSavedData.filter(record => record.snCustomDataPk == dataFromDb.snCustomDataPk);
@@ -3415,10 +3418,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             recordAssetSavedData.forEach(row => {
                                 let key = this.formKeyForRecordAssetDataSegment(dataFromDb.elementId, row.groupNo);
                                 this.customElementData()[key] = row.assetValue;
-                                if (customElement.subElements) {
-                                    const subElem = customElement.subElements.find(s => s.bindValue === key);
-                                    if (subElem) { subElem.currentValue = row.assetValue; }
-                                }
                             });
                         }
                     }
@@ -3913,12 +3912,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     assetNumberLostFocus(e: Event, subElement: SfeTipQaUiElement): void {
-        let currentValue = subElement.currentValue || (subElement.dataSource ? subElement.dataSource[subElement.bindValue] : null);
-        if (subElement.currentValue) {
-            this.customElementData()[subElement.bindValue] = subElement.currentValue;
-            if (subElement.dataSource) {
-                subElement.dataSource[subElement.bindValue] = subElement.currentValue;
-            }
+        let currentValue = subElement.dataSource ? subElement.dataSource[subElement.bindValue] : null;
+        if (currentValue && subElement.previousValue != currentValue) {
+            this.validateAssetNumber(subElement);
         }
     }
 
@@ -3942,14 +3938,11 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getParamsForAssetNumberValidation(element: SfeTipQaUiElement): RecordAssetNumberValidationRequestDTO {
         let allowedAssetNumberOrFamily = this.groupToRequiredAssetValMap && element.assetInputType !== 'undefined' ? this.getAllowedAssetNumberOrFamilyForRecordAsset(element) : null;
-        let assetNumber = element.currentValue
-            || (element.dataSource ? element.dataSource[element.bindValue] : null)
-            || (this.customElementData ? this.customElementData()[element.bindValue] : null);
         let params: RecordAssetNumberValidationRequestDTO = {
             'elementId':                  element.elementId,
             'subElementId':               element.id as string,
             'assetInputType':             element.assetInputType,
-            'assetNumber':                assetNumber,
+            'assetNumber':                element.dataSource ? element.dataSource[element.bindValue] : null,
             'businessUnit':               this.userData.businessUnit,
             'allowedAssetNumberOrFamily': allowedAssetNumberOrFamily
         };
@@ -3957,7 +3950,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     assetNumberGotFocus(e: Event, subElement: SfeTipQaUiElement): void {
-        let focusValue = subElement.currentValue || (subElement.dataSource ? subElement.dataSource[subElement.bindValue] : null);
+        let focusValue = subElement.dataSource ? subElement.dataSource[subElement.bindValue] : null;
         if (!focusValue) {
             subElement.hasValidInput = true;
         }
@@ -6035,10 +6028,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let params: GetGSerialAssignRecordsRequestDTO = {
             "workOrder":    !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrder : this.domain.selectedWorkOrderData.workOrder,
             "businessUnit": this.userData.businessUnit,
-            "operation":    !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-            "stepOrder":    !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepOrder : this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-            "subStepOrder": !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepOrderSub : this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-            "controlMfg":   !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opControlManufacturing : this.domain.currentOperationInfo.woOperationStepRecord.opControlManufacturing
+            "operation":    !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.woOperationStepRecord?.operationCode,
+            "stepOrder":    !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepOrder : this.domain.currentOperationInfo.woOperationStepRecord?.stepOrder,
+            "subStepOrder": !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepOrderSub : this.domain.currentOperationInfo.woOperationStepRecord?.stepOrderSub,
+            "controlMfg":   !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opControlManufacturing : this.domain.currentOperationInfo.woOperationStepRecord?.opControlManufacturing
         };
 
         return firstValueFrom(this.shopFloorExecutionService.getGSerialAssignRecords(params)).then(data => {
@@ -6677,6 +6670,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     // This method get data from SFE_TOOL_USAGE table only for Asset Usage button
     loadAssetUsageData(openShopDataModal: boolean, groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
+        const operationBusinessUnit = objectIsEmpty(groupManagementInfo)
+            ? (this.domain.currentOperationInfo?.operation?.businessUnit || this.userData.businessUnit)
+            : (groupManagementInfo.businessUnit || this.userData.businessUnit);
         let params: SFEToolUsageRequestDTO = {
             "operationCode":  objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.operationCode : groupManagementInfo.operationCode,
             "stepOrder":      objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : groupManagementInfo.stepOrder,

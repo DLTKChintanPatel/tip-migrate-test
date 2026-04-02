@@ -31,7 +31,7 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { IpCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/ipCritRequiredTools.model';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { SfePwadmin } from 'src/sm_client/app/common/dataservice/domain/sfePwadmin.model';
 import { ShopFloorOperationInfo } from '../shopFloorExecution/shopFloorExecution.types';
 import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
@@ -211,7 +211,7 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
     dataGrid: GridComponent;
     gridSettings: any;
     ipInspectListGridDataSource: TipGridDataSource<IPInspectRecord>;
-    createElementComponentList!: QueryList<TipQaUiComponent>;
+    createElementComponentList!: QueryList<TipQaUiSignalComponent>;
     ipTraceGrid: GridComponent
     editClosedComment: string;
     stepQty: number;
