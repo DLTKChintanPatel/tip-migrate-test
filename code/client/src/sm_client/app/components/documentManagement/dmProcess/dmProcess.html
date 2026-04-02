@@ -43,8 +43,8 @@
                         </div>
 
                         <div class="pull-right">
-                            <button id='dmProcessButton2' class="btn btn-primary" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedDmsn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-                            <button id='dmProcessButton3' class="btn" [attr.title]="lang().RECORD_IS_NOT_LOCKED" [hidden]="domain.lockedDmsn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>    
+                            <button id='dmProcessButton2' class="btn btn-primary" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedDmsn == 0 && !domain.lockedByOther" [disabled]="!domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+                            <button id='dmProcessButton3' class="btn" [attr.title]="lang().RECORD_IS_NOT_LOCKED" [hidden]="domain.lockedDmsn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
                             <tip-nav-bar #dmNavBar
                             *ngIf = "!hidden()"
                             [lang]= "lang()"
@@ -86,7 +86,7 @@
             </li>
             <li id="dmEvaluation" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}"
                 *ngIf="userData.menuAccessMap.DMtsEvaluation659" >
-                <a id="tab_2" [attr.title]="lang().EVALUATION" class="inner_tab wrap-lablel" 
+                <a id="tab_2" [attr.title]="lang().EVALUATION" class="inner_tab wrap-lablel"
                     [routerLink]="['/app/documentmanagement/dmprocess/dmevaluation']" aria-controls="tab_disposition" role="tab">
                     {{lang().EVALUATION}}
                 </a>
@@ -168,7 +168,7 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid 
+                                <tip-grid
                                     #dmTypeListGrid
                                     [gridContainer]="dmTypeListGridContainer"
                                     [gridConfig]="dmTypeListGridConfig"
@@ -202,7 +202,7 @@
                     <hr>
                     <div class="row">{{lang().COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor id='dmProcessHTMLEditor1' 
+                        <dx-html-editor id='dmProcessHTMLEditor1'
                             #documentReversalCommentsContainer
                             [(value)]="documentReversalCommentModel"
                             [height]="450"
@@ -376,7 +376,7 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid 
+                                <tip-grid
                                     #dmAttachGrid
                                     [gridContainer]="dmAttachGridContainer"
                                     [gridConfig]="dmAttachGridConfig"
@@ -409,7 +409,7 @@
                     <div class="col-md-12 col-sm-12">
                         <hr>
                         <div class="row">
-                            <dx-html-editor id='dmProcessHTMLEditor2' 
+                            <dx-html-editor id='dmProcessHTMLEditor2'
                                 #documentObsoletedCommentsContainer
                                 [(value)]="documentObsoleteCommentModel"
                                 [height]="450"
@@ -441,7 +441,7 @@
                         <div *ngIf="errorMessageShow" style="color: red"><span>{{ lang().PLEASE_ENTER_REVERSE_COMMENTS }}</span></div>
                         <div class="row">
                             <div class="col-md-12">
-                                <dx-html-editor id='dmProcessHTMLEditor3' 
+                                <dx-html-editor id='dmProcessHTMLEditor3'
                                     #documentReverseCommentsContainer
                                     [(value)]="documentReverseCommentModel"
                                     [height]="450"
@@ -504,7 +504,7 @@
                             <div *ngIf="errorMessageShow" style="color: red"><span>{{ lang().PLEASE_ENTER_REASSIGN_COMMENTS }}</span></div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <dx-html-editor id='dmProcessHTMLEditor4' 
+                                    <dx-html-editor id='dmProcessHTMLEditor4'
                                         #documentReassignCommentContainer
                                         [(value)]="documentReassignCommentModel"
                                         [height]="450"
@@ -535,7 +535,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid 
+                        <tip-grid
                             #loginIdGrid
                             [gridContainer]="loginIdContainer"
                             [gridConfig]="domain.loginIdGridConfig"

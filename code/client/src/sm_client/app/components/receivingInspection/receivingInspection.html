@@ -41,7 +41,7 @@
             [disabled]= "domain.isScreenReadOnly" [hidden]="!canCreateSiModule() || !canCreateSiSetup()" (click)="openSourceCreateModal()">
             <div class="fixed-length">{{lang().RECORD_SI }}</div>
         </button>
-        <button id='receivingInspectionButton7' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+        <button id='receivingInspectionButton7' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther" [disabled]="!domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
         <button id='receivingInspectionButton8' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}"  [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
 
          @if (!areNavigationButtonsHidden()) {
@@ -234,7 +234,7 @@
                                 <label>{{lang().PART_REVISION}}</label>
                                 <input id='receivingInspection3' type="text" maxlength="20" [(ngModel)]="previewCriteriaFields.partRevision"
                                     class="form-control" capitalize="true"
-                                    (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:11')" /> 
+                                    (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:11')" />
                             </div>
                         </div>
                     </div>
@@ -379,7 +379,7 @@
         </div>
     </div>
 </div>
-    
+
 <!-- <div class="modal" id="createSourceInspCriteria" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1045">
     <div class="modal-dialog" role="document" style="margin-top: 40px;">
         <div class="modal-content">
@@ -532,7 +532,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label>{{ lang().CLAUSE_ID_NOTES }}</label>
-                                <div id="clauseIdNotesContainer"> 
+                                <div id="clauseIdNotesContainer">
                                     <dx-html-editor id='receivingInspectionHTMLEditor1'
                                     #ClauseNoteEditor
                                     [(value)] = "clauseIdNotesText"
@@ -544,8 +544,8 @@
                         <div class="row">
                             <div class="col-sm-12" style="height:24px;">
                                 <tip-attachment-bar
-                                #ClauseIdNotesAttachmentbar 
-                                class="dropdown" 
+                                #ClauseIdNotesAttachmentbar
+                                class="dropdown"
                                 [lang]="lang()"
                                 [(settings)]="clauseAttachSettings"
                                 ></tip-attachment-bar>
@@ -596,8 +596,8 @@
                         </div>
                     <div class="row">
                             <div class="col-sm-12" style="height:24px;">
-                                <tip-attachment-bar 
-                                class="dropdown" 
+                                <tip-attachment-bar
+                                class="dropdown"
                                 [(settings)]="disableAttachSettings"
                                 [lang]="lang()"
                                 ></tip-attachment-bar>
@@ -716,9 +716,9 @@
             </div>
             <div class="modal-body">
                 <!-- TODO -->
-                <!-- <tip-grid 
+                <!-- <tip-grid
                 #invalidInventoryGrid
-                [gridContainer]="invalidInventoryListGridContainer" 
+                [gridContainer]="invalidInventoryListGridContainer"
                 [gridConfig]="invalidInventoryGridConfig"
                 [results]="invalidInventories">
                 </tip-grid> -->
@@ -763,7 +763,7 @@
                                         (focus)="helpModalListener(lang().PRINT_SELECTED_RECEIVING_INSPECTIONS, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:32')" />
                                         {{lang().PRINT_SELECTED_RECEIVING_INSPECTIONS}}</label>
                                 </div>
-                            </div>                          
+                            </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
@@ -913,7 +913,7 @@
                                     <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}
                                         <input id='receivingInspection39' type="checkbox"
                                             [(ngModel)]="processReport.showSqlQueryOnReport"
-                                            (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:41')" 
+                                            (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:41')"
                                             [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                                     </label>
                                 </div>
@@ -929,31 +929,31 @@
 
 <ng-template #keyDataSerialNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.beginningSn" [maxLength]="40" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        <dx-text-box [value]="options.data.beginningSn" [maxLength]="40" [inputAttr]="{'style': 'text-transform: uppercase'}"
         (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
     </div>
 </ng-template>
 <ng-template #keyDataDateCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.dateCode" [maxLength]="20" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        <dx-text-box [value]="options.data.dateCode" [maxLength]="20" [inputAttr]="{'style': 'text-transform: uppercase'}"
         (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
     </div>
 </ng-template>
 <ng-template #keyDataLotCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.lotCode" [maxLength]="50" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        <dx-text-box [value]="options.data.lotCode" [maxLength]="50" [inputAttr]="{'style': 'text-transform: uppercase'}"
         (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
     </div>
 </ng-template>
 <ng-template #keyDataHeatCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.heatCode" [maxLength]="20" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        <dx-text-box [value]="options.data.heatCode" [maxLength]="20" [inputAttr]="{'style': 'text-transform: uppercase'}"
         (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
     </div>
 </ng-template>
 <ng-template #keyDataManufacturerEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.manufacturer" [maxLength]="25" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        <dx-text-box [value]="options.data.manufacturer" [maxLength]="25" [inputAttr]="{'style': 'text-transform: uppercase'}"
         (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
         <i  class="fa fa-ellipsis-v pull-right"
             (click)="openKeyDataManufacturerFindForm(options.rowIndex)"></i>
@@ -1052,7 +1052,7 @@
                     <hr>
                     <div class="row">{{lang().COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor id='receivingInspectionHTMLEditor4' 
+                        <dx-html-editor id='receivingInspectionHTMLEditor4'
                             #documentReversalCommentsContainer
                             [(value)]="documentReversalCommentModel"
                         ></dx-html-editor>
@@ -1077,7 +1077,7 @@
                     <hr>
                     <div class="row">{{lang().COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_EDITED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor id='receivingInspectionHTMLEditor5' 
+                        <dx-html-editor id='receivingInspectionHTMLEditor5'
                             #documentEditClosedCommentsContainer
                             [(value)]="documentEditClosedCommentModel"
                         ></dx-html-editor>
