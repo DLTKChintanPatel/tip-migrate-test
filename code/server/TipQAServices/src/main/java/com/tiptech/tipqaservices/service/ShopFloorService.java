@@ -566,9 +566,6 @@ public class ShopFloorService {
         workOrderService.specInstByWorkOrderAndOperation(workOrderOperationList, businessUnitList, workOrderOperationMap);
         List<CustomElementDTO> timeLapseEventElements = new ArrayList<>();
 
-        // Pre-populate customDataFields from element definitions for ALL operations with custom data enabled.
-        // This ensures columns for every operation step appear even when no batch data has been captured yet.
-        // Deduplicate by gOperationPk+opcodeRevision so identical configs are only fetched once.
         Set<String> processedOpConfigs = new HashSet<>();
         for (SFEWorkOrderDTO op : operationList) {
             if (!"T".equals(op.getDataCapture())) continue;
@@ -6719,6 +6716,31 @@ public class ShopFloorService {
                     maxDuration = duration;
                     break;
                 }
+            }
+        }
+
+        // Fallback: if maxDuration was not found in the data segment's own ATTRIBUTES
+        // (e.g. Oracle where data segments do not store timing config in their ATTRIBUTES column),
+        // read it from the timeLapseEvent element's own ATTRIBUTES JSON array — the authoritative
+        // source. getUiElementAttributesString uses native SQL and correctly materialises the
+        // Oracle CLOB, unlike the Hibernate entity proxy approach used by the loop above.
+        if (maxDuration == null) {
+            try {
+                String eventAttrJson = customElementDao.getUiElementAttributesString(currentElement.getGUiElementsPk());
+                if (!isNullorEmpty(eventAttrJson)) {
+                    ObjectMapper eventMapper = new ObjectMapper();
+                    List<TimeLapseEventAttributesDTO> attrRows = eventMapper.readValue(eventAttrJson,
+                            eventMapper.getTypeFactory().constructCollectionType(List.class, TimeLapseEventAttributesDTO.class));
+                    for (TimeLapseEventAttributesDTO attrRow : attrRows) {
+                        if (attrRow.getMaxDuration() != null) {
+                            maxDuration = attrRow.getMaxDuration();
+                            break;
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                logger.warn("Could not read maxDuration from timeLapseEvent attributes for element pk {}: {}",
+                        currentElement.getGUiElementsPk(), e.getMessage());
             }
         }
 
