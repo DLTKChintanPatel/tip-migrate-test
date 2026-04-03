@@ -155,6 +155,19 @@ public class PaginationUtilDAO extends BaseDAO {
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
         return response;
     }
+
+    public static CteQueryResponseDTO getSecurityGroupInfoCTE(String cteName, String lockString, String businessUnitsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" " + cteName + " AS (\n" +
+                "    SELECT \n" +
+                "        CASE WHEN ALLOW_PROPRIETARY_ATTACHMENTS = 'T' THEN 1 ELSE 0 END AS ALLOW_PROPRIETARY_ATTACHMENTS \n" +
+                "    FROM AC_SECURITY_GROUP " + lockString + "\n" +
+                "    WHERE SECURITY_GROUP IN (SELECT SECURITY_GROUP FROM AC_ID_SECGRP_REL " + lockString + " WHERE LOGINID = :loginId) \n" +
+                "    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ") AND R_Status = 'A' \n" +
+                ")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
     public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping, Map<String, Object> filterParameters) {
         return parseFilterOptionsToSqlString( filterOptions,  columnMapping,  false, filterParameters);
     }
@@ -786,7 +799,7 @@ public class PaginationUtilDAO extends BaseDAO {
         CteQueryResponseDTO exportLicenseCte = getExportLicensesCTE("ExportLicenses", getNolockString(),
                 getCurrentDateSQLFunction(), businessUnitsCte.getCteName());
         CteQueryResponseDTO exportControlActiveCte = getExportControlActiveCTE("ExportControlActive", getNolockString());
-        CteQueryResponseDTO securityGroupCte = getSecurityGroupInfoCTE("SecurityGroupInfo", getNolockString());
+        CteQueryResponseDTO securityGroupCte = getSecurityGroupInfoCTE("SecurityGroupInfo", getNolockString(), businessUnitsCte.getCteName());
 
         sql.append(", \n")
                 .append(countryCodesByLoginIdCte.getQueryString()).append(", \n")
