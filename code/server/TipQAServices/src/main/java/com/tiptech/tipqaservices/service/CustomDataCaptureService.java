@@ -2751,7 +2751,7 @@ public class CustomDataCaptureService {
             businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
         List<GUiElements> customElements = customElementDao.findCustomElements(
-                session, request.getLabel(), null, request.getElementType(), businessUnits,
+                session, request.getLabel(), request.getDefaultSegmentLabel(), request.getElementType(), businessUnits,
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(),
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
                 request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToCM(), request.getAppliesToSN(),
@@ -3914,7 +3914,7 @@ public class CustomDataCaptureService {
         
         // Call the paginated DAO method
         Map<Long, List<GUiElements>> resultMap = customElementDao.findCustomElementsPagination(
-                session, request.getLabel(), null, request.getElementType(), businessUnits,
+                session, request.getLabel(), request.getDefaultSegmentLabel(), request.getElementType(), businessUnits,
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(),
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
                 request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToCM(), request.getAppliesToSN(),
