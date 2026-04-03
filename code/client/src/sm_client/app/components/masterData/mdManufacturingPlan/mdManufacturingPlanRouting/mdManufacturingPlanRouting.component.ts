@@ -108,11 +108,12 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
 
-        // Fix Bug #2319898: Check SFE Routing permission instead of MD Routing permission
-        if ( this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == "V" || !this.userData.menuAccessMap.SFEfrmGRouting827 ||
-                !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
+        // Fix Bug #2319898 + regression fix: Accept Edit access from either SFE Routing or MD Routing
+        const hasRoutingEditAccess = this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == 'E'
+            || this.userData.menuAccessMap.MDfrmRouting953?.accessType == 'E';
+        if ( !hasRoutingEditAccess || !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
             this.domain.routeScreenReadOnly.set(true);
-            if ( !this.userData.menuAccessMap.SFEfrmGRouting827 && !this.planAccessType ) {
+            if ( !this.userData.menuAccessMap.SFEfrmGRouting827 && !this.userData.menuAccessMap.MDfrmRouting953 && !this.planAccessType ) {
                 this.warningMessage = this.lang().NOT_AUTHORIZED_ROUTING;
                 this.navigate(['/error'], { "data": this.warningMessage });
             }
@@ -145,8 +146,10 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.getManufacturingPlanRouteCodeData();
             this.domain.findRoutingStart.set(false);
-            // Fix Bug #2319898: Check SFE Routing permission instead of MD Routing permission
-            this.domain.routeScreenReadOnly.set(this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == "V" || !this.userData.menuAccessMap.SFEfrmGRouting827);
+            // Fix Bug #2319898 + regression fix: Accept Edit access from either SFE Routing or MD Routing
+            const hasRoutingEditAccess = this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == 'E'
+                || this.userData.menuAccessMap.MDfrmRouting953?.accessType == 'E';
+            this.domain.routeScreenReadOnly.set(!hasRoutingEditAccess);
             this.domain.routeScreenReadOnly.set(this.domain.routeScreenReadOnly() || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
             || this.domain.currentSelectedRecord.rStatus == 'I');
             this.domain.routeScreenReadOnly.set(this.domain.routeScreenReadOnly() || this.planAccessType != 'E' || !this.domain.ifMfgPlanLatest());
@@ -548,8 +551,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     canFindRouting() {
-        return !this.domain.routeScreenReadOnly
-            && !this.domain.routeRecordEdited
+        return !this.domain.routeScreenReadOnly()
+            && !this.domain.routeRecordEdited()
             && (this.objectIsEmpty(this.domain.routingData.gRouteCode) ? true : (this.domain.routingData.gRouteCode.planNumber ?
                 (this.domain.routingData.gRouteCode.planNumber != this.domain.currentSelectedRecord.planNumber
                     || this.domain.routingData.gRouteCode.planRevision != this.domain.currentSelectedRecord.planRevision) : true))
