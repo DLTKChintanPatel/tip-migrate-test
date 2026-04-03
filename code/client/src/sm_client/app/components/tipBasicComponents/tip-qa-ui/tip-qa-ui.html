@@ -1273,7 +1273,7 @@
 			<label>{{subElement.label}}</label>
 			<input id="{{subElement.id}}" type="text" maxlength="{{subElement.maxlength}}" [(ngModel)]="element.dataSource[subElement.bindValue]"
 				(click)="subElement.ngClickEvent && subElement.ngClickEvent($event, subElement)" class="form-control"
-				[ngClass]="{'required-field': subElement.required}" (ngModelChange)="subElement.ngChangeEvent && element.ngChangeEvent($event, element)"
+				[ngClass]="{'required-field': subElement.required}" (ngModelChange)="subElement.ngChangeEvent && subElement.ngChangeEvent($event, element)"
 				(blur)="subElement.ngBlurEvent && subElement.ngBlurEvent($event, subElement)" [readonly]="subElement.isReadOnly" capitalize="true"
 				(focus)="subElement.ngFocusEvent && subElement.ngFocusEvent($event, subElement)"/>
 		</div>

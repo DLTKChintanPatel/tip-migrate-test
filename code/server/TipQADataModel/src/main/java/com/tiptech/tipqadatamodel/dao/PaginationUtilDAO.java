@@ -155,6 +155,19 @@ public class PaginationUtilDAO extends BaseDAO {
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
         return response;
     }
+
+    public static CteQueryResponseDTO getSecurityGroupInfoCTE(String cteName, String lockString, String businessUnitsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" " + cteName + " AS (\n" +
+                "    SELECT \n" +
+                "        CASE WHEN ALLOW_PROPRIETARY_ATTACHMENTS = 'T' THEN 1 ELSE 0 END AS ALLOW_PROPRIETARY_ATTACHMENTS \n" +
+                "    FROM AC_SECURITY_GROUP " + lockString + "\n" +
+                "    WHERE SECURITY_GROUP IN (SELECT SECURITY_GROUP FROM AC_ID_SECGRP_REL " + lockString + " WHERE LOGINID = :loginId) \n" +
+                "    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ") AND R_Status = 'A' \n" +
+                ")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
     public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping, Map<String, Object> filterParameters) {
         return parseFilterOptionsToSqlString( filterOptions,  columnMapping,  false, filterParameters);
     }
@@ -786,7 +799,7 @@ public class PaginationUtilDAO extends BaseDAO {
         CteQueryResponseDTO exportLicenseCte = getExportLicensesCTE("ExportLicenses", getNolockString(),
                 getCurrentDateSQLFunction(), businessUnitsCte.getCteName());
         CteQueryResponseDTO exportControlActiveCte = getExportControlActiveCTE("ExportControlActive", getNolockString());
-        CteQueryResponseDTO securityGroupCte = getSecurityGroupInfoCTE("SecurityGroupInfo", getNolockString());
+        CteQueryResponseDTO securityGroupCte = getSecurityGroupInfoCTE("SecurityGroupInfo", getNolockString(), businessUnitsCte.getCteName());
 
         sql.append(", \n")
                 .append(countryCodesByLoginIdCte.getQueryString()).append(", \n")
@@ -801,8 +814,7 @@ public class PaginationUtilDAO extends BaseDAO {
                 .append("   FROM ").append(params.getBaseCte().getCteName()).append(" baseRecord").append(getNolockString()).append("\n")
                 .append("   LEFT JOIN ").append(itemMasterInfoCte.getCteName()).append(" IMI").append(getNolockString()).append("\n")
                 .append("   ON (baseRecord.").append(pnColumn).append(" = IMI.PART_NUMBER) \n")
-                .append("   CROSS JOIN ").append(exportControlActiveCte.getCteName()).append(" ECA")
-                .append(getNolockString()).append("\n")
+                .append("   CROSS JOIN ").append(exportControlActiveCte.getCteName()).append(" ECA").append(getNolockString()).append("\n")
                 .append("   WHERE 1 = 1 \n")
                 // apply export control and proprietary logic
                 // Note: filterExportUnrestrictedQueryString provides the closing ')' for this CTE
@@ -821,9 +833,7 @@ public class PaginationUtilDAO extends BaseDAO {
             } else {
                 sql.append(" DESC");
             }
-            if (params.getTiebreakerOrderByColumn() != null) {
-                sql.append(", ").append(queryAlias).append(".").append(params.getTiebreakerOrderByColumn()).append(" ASC");
-            }
+            appendTiebreakerColumns(sql, params, queryAlias);
             return;
         }
         StringBuilder sortQueryString = new StringBuilder();
@@ -847,7 +857,19 @@ public class PaginationUtilDAO extends BaseDAO {
         } else {
             sql.append(sortQueryString);
         }
-        if (params.getTiebreakerOrderByColumn() != null) {
+        appendTiebreakerColumns(sql, params, queryAlias);
+    }
+
+    private void appendTiebreakerColumns(StringBuilder sql, PaginationQueryParams params, String queryAlias) {
+        if (params.getTiebreakerOrderByColumns() != null && !params.getTiebreakerOrderByColumns().isEmpty()) {
+            for (String col : params.getTiebreakerOrderByColumns()) {
+                sql.append(", ").append(queryAlias).append(".").append(col).append(" ASC");
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    sql.append(" NULLS FIRST");
+                }
+                sql.append("\n");
+            }
+        } else if (params.getTiebreakerOrderByColumn() != null) {
             sql.append(", ").append(queryAlias).append(".").append(params.getTiebreakerOrderByColumn()).append(" ASC\n");
         }
     }

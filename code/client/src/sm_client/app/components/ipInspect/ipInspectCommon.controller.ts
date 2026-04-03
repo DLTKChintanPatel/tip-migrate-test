@@ -166,7 +166,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     isDisabledFromSFE() {
-        return (this.domain.isShopFloorIP() && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
+        return (this.domain.isShopFloorIP() && ((this.domain.externalDomain?.sfeViewOnly() ?? true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
     }
 
     setConditionalAttributes ( rec, luobj ) {
@@ -482,7 +482,7 @@ export class IpInspectCommonController extends BaseComponentController {
             returnVal = false;
         } else if ( this.domain.locus() === 'SFE' ) {
             returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain
-                && (this.domain.externalDomain.sfeViewOnly || (!objectIsEmpty(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord) && this.domain.externalDomain.readonlyOpSteps && this.domain.externalDomain.readonlyGroupOpStep))) && !this.domain.ncHoldStatusWorkflow();
+                && ((this.domain.externalDomain.sfeViewOnly() ?? false) || (!objectIsEmpty(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord) && this.domain.externalDomain.readonlyOpSteps() && this.domain.externalDomain.readonlyGroupOpStep?.())))  && !this.domain.ncHoldStatusWorkflow();
         } else if (this.domain.ncHoldStatusWorkflow()) {
             returnVal = false;
         }
