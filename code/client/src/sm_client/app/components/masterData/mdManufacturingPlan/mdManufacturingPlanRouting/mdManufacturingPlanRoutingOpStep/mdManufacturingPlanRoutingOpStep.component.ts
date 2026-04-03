@@ -96,9 +96,10 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.domain.routeScreenReadOnly.set(false);
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
 
-        // Fix Bug #2319898: Check SFE Routing permission instead of MD Routing permission
-        if ( this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == "V" || !this.userData.menuAccessMap.SFEfrmGRouting827 ||
-                !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
+        // Fix Bug #2319898 + regression fix: Accept Edit access from either SFE Routing or MD Routing
+        const hasRoutingEditAccess = this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == 'E'
+            || this.userData.menuAccessMap.MDfrmRouting953?.accessType == 'E';
+        if ( !hasRoutingEditAccess || !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
             this.domain.routeScreenReadOnly.set(true);
         }
         if (!objectIsEmpty(this.domain.currentSelectedRecord)) {
@@ -209,7 +210,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             "reworkStep":             'F',
             "businessUnit":           this.userData.businessUnit,
             // TFS-2093935-JMW-0014.04: Date effectiveness fields
-            "startDate":              null,         // Start Date is optional (not required)
+            "startDate":              new Date(),   // TFS-2093935-JMW-0013.03: Default to current system date
             "endDate":                null,        // Default to NULL
             "addedAt":                new Date().getTime(), // this is a unique id for the step without pk,
             "auditTrailRevision":     self.domain.routingData.gRouteCode?.auditTrailRevision
@@ -684,7 +685,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             e.data.stepOrderSub = 1;
             e.data.routingNumber = this.domain.routingData.gRouteCode.routeNumber;
             e.data.altOperation = "N";
-            e.data.launchExternalType = !this.domain.alwEditRouteInspStepOnly ? "N" : "I";
+            e.data.launchExternalType = !this.domain.alwEditRouteInspStepOnly() ? "N" : "I";
             e.data.routingSequenceId = this.domain.routingData.gRouteCode.routingSequenceId;
             e.data.opControlInspection = 'F';
             e.data.opControlManufacturing = 'F';
@@ -744,7 +745,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             $.each( columns, function ( index, col ) {
                 if ( col.dataField === 'launchExternalType' ) {
                     let dropDownList = [{}];
-                    if (self.domain.alwEditRouteInspStepOnly) {
+                    if (self.domain.alwEditRouteInspStepOnly()) {
                         dropDownList = [
                             { "key": 'I', "value": 'I' },
                             { "key": 'S', "value": 'S' }
@@ -1140,7 +1141,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     canEditOpStep(data) {
-        return !this.domain.alwEditRouteInspStepOnly || this.domain.allowedOpMethods.includes(lodash.get(data, "launchExternalType", ""));
+        return !this.domain.alwEditRouteInspStepOnly() || this.domain.allowedOpMethods.includes(lodash.get(data, "launchExternalType", ""));
     }
 
     onValueChangedForEditableCheckboxInStepGrid(e, args) {
@@ -1380,7 +1381,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     allowUpdatingPlanRouting(){
-        return !this.domain.findRoutingStart() && !this.domain.routeScreenReadOnly && !objectIsEmpty(this.domain.routingData.gRouteCode)
+        return !this.domain.findRoutingStart() && !this.domain.routeScreenReadOnly() && !objectIsEmpty(this.domain.routingData.gRouteCode)
         && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW';
     }
 

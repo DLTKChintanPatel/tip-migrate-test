@@ -4,17 +4,17 @@
         <div class="col-md-12">
             <div style="padding-bottom: 10px" class="pull-right">
                 <button id='mdManufacturingPlanRoutingOpStepButton1' class="btn btn-md btn-primary" attr.title="{{lang().APPLY_CHANGES_AS_REVISION}}" [disabled]="!opStepListGridData() || !recordEdited()" (mousedown)="cancelRequest()">{{lang().CANCEL}}</button>
-                <button id='mdManufacturingPlanRoutingOpStepButton2' class="btn btn-md btn-primary" [disabled]="!opStepListGridData()  || domain.routeScreenReadOnly ||!recordEdited" (click)="applyRequest()">{{lang().APPLY}}</button>
-                <button id='mdManufacturingPlanRoutingOpStepButton3' class="btn" attr.title="{{lang().NEW}}" [disabled]="!allowUpdatingPlanRouting() || !domain.routingData || opRecordedEdited() == true  || domain.routeScreenReadOnly" (click)="addStepRelation()">
+                <button id='mdManufacturingPlanRoutingOpStepButton2' class="btn btn-md btn-primary" [disabled]="!opStepListGridData()  || domain.routeScreenReadOnly() ||!recordEdited()" (click)="applyRequest()">{{lang().APPLY}}</button>
+                <button id='mdManufacturingPlanRoutingOpStepButton3' class="btn" attr.title="{{lang().NEW}}" [disabled]="!allowUpdatingPlanRouting() || !domain.routingData || opRecordedEdited() == true  || domain.routeScreenReadOnly()" (click)="addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='mdManufacturingPlanRoutingOpStepButton4' class="btn" attr.title="{{lang().DELETE}}" [disabled]="(!allowUpdatingPlanRouting() || !selectedStep() || (!domain.routingData) || opRecordedEdited() == true  || domain.routeScreenReadOnly) || !canEditOpStep(domain.currentSelectedRoutingOperationStep)" (click)="deleteStepRelation()">
+                <button id='mdManufacturingPlanRoutingOpStepButton4' class="btn" attr.title="{{lang().DELETE}}" [disabled]="(!allowUpdatingPlanRouting() || !selectedStep() || (!domain.routingData) || opRecordedEdited() == true  || domain.routeScreenReadOnly()) || !canEditOpStep(domain.currentSelectedRoutingOperationStep)" (click)="deleteStepRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='mdManufacturingPlanRoutingOpStepButton5' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!allowUpdatingPlanRouting() || !selectedStep() || opRecordedEdited() == false  || domain.routeScreenReadOnly" (click)="saveStepRelation()">
+                <button id='mdManufacturingPlanRoutingOpStepButton5' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!allowUpdatingPlanRouting() || !selectedStep() || opRecordedEdited() == false  || domain.routeScreenReadOnly()" (click)="saveStepRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='mdManufacturingPlanRoutingOpStepButton6' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!allowUpdatingPlanRouting() || !selectedStep() || opRecordedEdited() == false  || domain.routeScreenReadOnly" (click)="rowCancelChanges()">
+                <button id='mdManufacturingPlanRoutingOpStepButton6' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!allowUpdatingPlanRouting() || !selectedStep() || opRecordedEdited() == false  || domain.routeScreenReadOnly()" (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
