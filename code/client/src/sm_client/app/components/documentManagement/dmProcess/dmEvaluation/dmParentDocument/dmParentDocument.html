@@ -19,9 +19,18 @@
                         [disabled]="isFromUIConfiguration || !allowTaskPlanning()" (click)="showTaskPlanning()">{{lang().TASK_PLANNING}}</button>
                     <button id='dmParentDocumentButton7' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfiguration || userData.menuAccessMap.DMfrmDmType651.accessType != 'E' || (domain.dmData() && domain.dmData().dmType && (domain.dmData().dmType.businessUnit != userData.businessUnit)) || !userData.isWebAdmin"
                     (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
-                    <button id='dmParentDocumentButton8' class="btn btn-sm btn-primary" type="button" name="button" 
+                    <button id='dmParentDocumentButton8' class="btn btn-sm btn-primary" type="button" name="button"
                         [disabled]="isFromUIConfiguration || !allowPrintReportHeader()" (click)="clickDownload(true)">{{lang().PRINT}}</button>
+                    <button id='dmParentDocumentButton9' class="btn btn-sm btn-primary" type="button"
+                        title="View 3D Model" (click)="toggleCadViewer()">
+                        <i class="fa fa-cube"></i> View 3D Model
+                    </button>
                 </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="showCadViewer()">
+            <div class="col-md-12" style="padding: 10px 15px;">
+                <cad-viewer (closed)="showCadViewer.set(false)"></cad-viewer>
             </div>
         </div>
         <tip-admin-ui-drawer

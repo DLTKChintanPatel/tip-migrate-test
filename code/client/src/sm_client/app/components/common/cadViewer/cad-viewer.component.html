@@ -1,0 +1,76 @@
+<div class="cad-viewer-wrapper">
+
+    <!-- Toolbar -->
+    <div class="cad-toolbar">
+        <span class="cad-title">
+            <i class="fa fa-cube"></i>&nbsp;3D Model — {{ fileName() }}
+        </span>
+        <div class="cad-toolbar-actions">
+            <button class="btn btn-xs btn-default" title="Reset View" (click)="resetView()">
+                <i class="fa fa-refresh"></i> Reset View
+            </button>
+            <button class="btn btn-xs btn-default cad-close-btn" title="Close" (click)="closeViewer()">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Body: parts panel + canvas side by side -->
+    <div class="cad-body">
+
+        <!-- Parts panel -->
+        <div class="cad-parts-panel" *ngIf="!loading() && !error() && parts().length > 0">
+            <div class="cad-parts-header">
+                <i class="fa fa-list"></i> Parts
+                <span class="cad-parts-count">{{ parts().length }}</span>
+            </div>
+            <ul class="cad-parts-list" #partsList>
+                <li *ngFor="let part of parts()"
+                    class="cad-part-item"
+                    [class.cad-part-selected]="selectedPartName() === part.name"
+                    [class.cad-part-hovered]="hoveredPartName() === part.name && selectedPartName() !== part.name"
+                    (click)="selectPart(part)"
+                    [title]="part.name">
+                    <i class="fa fa-cube cad-part-icon"></i>
+                    <span class="cad-part-name">{{ part.name }}</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Canvas -->
+        <div class="cad-canvas-container">
+            <canvas #cadCanvas class="cad-canvas"></canvas>
+
+            <!-- Loading overlay -->
+            <div class="cad-overlay" *ngIf="loading() && !error()">
+                <div class="cad-loading-box">
+                    <i class="fa fa-spinner fa-spin fa-2x"></i>
+                    <p>Loading 3D model...</p>
+                </div>
+            </div>
+
+            <!-- Error overlay -->
+            <div class="cad-overlay cad-overlay-error" *ngIf="error()">
+                <div class="cad-error-box">
+                    <i class="fa fa-exclamation-triangle fa-2x"></i>
+                    <p>{{ error() }}</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer hint -->
+    <div class="cad-footer" *ngIf="!loading() && !error()">
+        <small>
+            Left-drag: Rotate &nbsp;|&nbsp; Scroll: Zoom &nbsp;|&nbsp; Right-drag: Pan
+            <span *ngIf="hoveredPartName() && !selectedPartName()">&nbsp;|&nbsp;
+                <i class="fa fa-hand-o-up" style="color:#f5c96a"></i>&nbsp;{{ hoveredPartName() }}
+            </span>
+            <span *ngIf="selectedPartName()">&nbsp;|&nbsp;
+                <i class="fa fa-cube" style="color:#f39c12"></i>&nbsp;{{ selectedPartName() }}
+            </span>
+        </small>
+    </div>
+
+</div>
