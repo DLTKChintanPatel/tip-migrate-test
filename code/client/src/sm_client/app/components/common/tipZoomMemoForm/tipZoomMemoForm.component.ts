@@ -70,7 +70,12 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
                 [field]: value
             }));
         } else {
-            (dataSource as any)[field] = value;
+            const existingField = (dataSource as any)[field];
+            if (this.isSignal(existingField)) {
+                existingField.set(value);
+            } else {
+                (dataSource as any)[field] = value;
+            }
         }
     }
 
@@ -79,7 +84,8 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
         this.setEditorConfig();
         this.header = header;
         const dataSourceValue = this.getDataSourceValue(this.zoomElement.dataSource);
-        this.zoomMemoTextValue = dataSourceValue[this.zoomElement.bindValue];
+        const rawValue = dataSourceValue[this.zoomElement.bindValue];
+        this.zoomMemoTextValue = this.isSignal(rawValue) ? rawValue() : rawValue;
         this.zoomElement.isSummaryElement = element?.isSummaryElement;
         // TODO: Fix hlog usage - $log.info( this.zoomElement.dataSource[this.zoomElement.bindValue] );
 
@@ -133,7 +139,9 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
             this.zoomMemoTextValue = removeEmptyTablesFromHtml(raw);
         }
         const dataSourceValue = this.getDataSourceValue(this.zoomElement.dataSource);
-        if (!lodash.isEqual(this.zoomMemoTextValue, dataSourceValue[this.zoomElement.bindValue])) {
+        const existingValue = dataSourceValue[this.zoomElement.bindValue];
+        const currentValue = this.isSignal(existingValue) ? existingValue() : existingValue;
+        if (!lodash.isEqual(this.zoomMemoTextValue, currentValue)) {
             this.updateDataSource(this.zoomElement.dataSource, this.zoomElement.bindValue as string, this.zoomMemoTextValue);
             this.textChanged = true;
         }

@@ -4302,6 +4302,17 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     openZoomMemo(id: string) {
+        // Tables pasted from MS Office are stored as raw HTML outside Quill's blot
+        // tree. instance.option('value') only reads blots and misses raw table nodes,
+        // so valueChanged never syncs the table into the signal. Read directly from
+        // quill.root.innerHTML (the true DOM) and update the signal before opening.
+        const editor = this.inspectorRemarksEditor();
+        if (editor?.instance) {
+            const quill = editor.instance.getQuillInstance();
+            if (quill?.root) {
+                this.currentInspectorRemarks.set(quill.root.innerHTML);
+            }
+        }
         let inspectorRemarksElement: ZoomElementDataType = {
             "id":            id,
             "dataSource":    this,
