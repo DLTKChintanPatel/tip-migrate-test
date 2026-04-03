@@ -1261,6 +1261,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                     this.editCustomDataRow = false;
                     this.numOfCurrentCustomRows = this.domain.customDataCalcGridData.length;
                     this.currentCustomGrid = lodash.cloneDeep(this.domain.customDataCalcGridData);
+                    // Update preview to reflect saved changes
+                    this.updatePreviewElement();
                 }
                 // refresh timelapse grid lookup
                 this.loadTimeLapseEventListGrid();
