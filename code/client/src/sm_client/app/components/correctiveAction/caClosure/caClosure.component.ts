@@ -381,6 +381,22 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 						if (uiLayoutObj.d7EffectivenessView) {
 							this.d7EffectivenessView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.d7EffectivenessView, this.d7EffectivenessView(), allSavedElements, allDefaultElements));
 						}
+						// FIX: mergeUiLayout only merges saved properties for elements that moved sections
+						// (Case 3). For elements that stayed in their original section (Case 1),
+						// canEditWithoutReversing is NOT a DB column so it is absent from loadCustomElements()
+						// and is lost after merge. Restore it here from allSavedElements.
+						[this.generalView(), this.teamRecognitionView(), this.adminDrawerView(), this.d7EffectivenessView()].forEach(view => {
+							if (view) {
+								view.forEach(element => {
+									if (element.isCustomElement) {
+										const savedEl = allSavedElements.get(element.id);
+										if (savedEl && savedEl.canEditWithoutReversing !== undefined) {
+											element.canEditWithoutReversing = savedEl.canEditWithoutReversing;
+										}
+									}
+								});
+							}
+						});
 					}
 				} else {
 					let caTypeLocal = this.caType && this.caType.type ? this.caType.type : "";
@@ -550,7 +566,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		if (this.domain.getIsCaCreating() && (!this.caRecord()?.casn || this.caRecord().casn === 0)) {
 			return;
 		}
-		if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
+		if (!this.canEditWithoutReverse() && !this.canEditThisStatus()) {
 			return;
 		}
 		const allowedStatuses = ['WCL'];
@@ -565,6 +581,9 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				view.forEach(element => {
 					if (element.isCustomElement) {
 						element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+						if (element.attachmentSettings) {
+							element.attachmentSettings = { ...element.attachmentSettings, isViewOnly: element.isReadOnly };
+						}
 					}
 				});
 			}
