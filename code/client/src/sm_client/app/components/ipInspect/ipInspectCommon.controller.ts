@@ -166,7 +166,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     isDisabledFromSFE() {
-        return (this.domain.isShopFloorIP() && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
+        return (this.domain.isShopFloorIP() && ((this.domain.externalDomain?.sfeViewOnly() ?? true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
     }
 
     setConditionalAttributes ( rec, luobj ) {
@@ -482,7 +482,7 @@ export class IpInspectCommonController extends BaseComponentController {
             returnVal = false;
         } else if ( this.domain.locus() === 'SFE' ) {
             returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain
-                && (this.domain.externalDomain.sfeViewOnly || (!objectIsEmpty(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord) && this.domain.externalDomain.readonlyOpSteps && this.domain.externalDomain.readonlyGroupOpStep))) && !this.domain.ncHoldStatusWorkflow();
+                && ((this.domain.externalDomain.sfeViewOnly() ?? false) || (!objectIsEmpty(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord) && this.domain.externalDomain.readonlyOpSteps() && this.domain.externalDomain.readonlyGroupOpStep?.())))  && !this.domain.ncHoldStatusWorkflow();
         } else if (this.domain.ncHoldStatusWorkflow()) {
             returnVal = false;
         }
@@ -1317,22 +1317,22 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
     defaultTraceable () {
-        if ( this.ipTraceGridData ) {
-            for ( let i = 0; i < this.ipTraceGridData.length; i++ ) {
+        if ( this.ipTraceGridData() ) {
+            for ( let i = 0; i < this.ipTraceGridData().length; i++ ) {
                 if ( this.dateCode() ) {
-                    this.ipTraceGridData[i].dateCode = this.dateCode().toUpperCase();
+                    this.ipTraceGridData()[i].dateCode = this.dateCode().toUpperCase();
                 } else {
-                    delete this.ipTraceGridData[i].dateCode;
+                    delete this.ipTraceGridData()[i].dateCode;
                 }
                 if ( this.lotCode() ) {
-                    this.ipTraceGridData[i].lotCode = this.lotCode().toUpperCase();
+                    this.ipTraceGridData()[i].lotCode = this.lotCode().toUpperCase();
                 } else {
-                    delete this.ipTraceGridData[i].lotCode;
+                    delete this.ipTraceGridData()[i].lotCode;
                 }
                 if ( this.heatCode() ) {
-                    this.ipTraceGridData[i].heatCode = this.heatCode().toUpperCase();
+                    this.ipTraceGridData()[i].heatCode = this.heatCode().toUpperCase();
                 } else {
-                    delete this.ipTraceGridData[i].heatCode;
+                    delete this.ipTraceGridData()[i].heatCode;
                 }
             }
             this.dateCode.set(null);
@@ -1363,12 +1363,12 @@ export class IpInspectCommonController extends BaseComponentController {
             }
 
             //TWJ-4371: if only one lot code entered and qty is empty, then quantity should default to lot quantity
-            if (this.ipTraceGridData.length == 1 && isNullOrEmpty(this.ipTraceGridData[0].quantity) && !this.isSerialized()) {
-                this.ipTraceGridData[0].quantity = this.newRec().lotQty;
+            if (this.ipTraceGridData().length == 1 && isNullOrEmpty(this.ipTraceGridData()[0].quantity) && !this.isSerialized()) {
+                this.ipTraceGridData()[0].quantity = this.newRec().lotQty;
             }
 
             this.domain.ipDto.serialList = [];
-            this.domain.ipDto.serialList = structuredClone( this.ipTraceGridData );
+            this.domain.ipDto.serialList = structuredClone( this.ipTraceGridData() );
             this.domain.ipDto.serialList.forEach( function(elem) {
                 if ( elem.dateCode ) {
                     elem.dateCode = elem.dateCode.toUpperCase();

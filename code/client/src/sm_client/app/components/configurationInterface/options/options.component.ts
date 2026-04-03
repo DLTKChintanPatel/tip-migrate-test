@@ -259,7 +259,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
             return this.saveVendor();
         }
    
-        let agentOptionsString = this.queryData.interfaceOptions;
+        let agentOptionsString = this.queryData.interfaceOptionsString;
         let agentOptionsJson = {};
         if (agentOptionsString != null && agentOptionsString != undefined && agentOptionsString != "") {
             agentOptionsJson = JSON.parse(agentOptionsString);
@@ -300,6 +300,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
                 } else {
                     this.domain.recordEdited = false;
                     lodash.merge(this.queryData, data.agentInfo);
+                    this.domain.currentSelectedAgent = lodash.cloneDeep(this.queryData);
                     let index = this.domain.originalGridData.findIndex(row => row.agentStatusPk == this.queryData.agentStatusPk);
 
                     if (index != -1) {

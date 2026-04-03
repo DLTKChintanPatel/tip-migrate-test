@@ -2276,7 +2276,17 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                         elem.labelOrig = elem.label;
                                         elem.groupNo = groupsToShow[j].groupNo;
                                         elem.bindValue = this.formKeyForRecordAssetDataSegment(currentElement.elementId, groupsToShow[j].groupNo);
-                                        subElements.push(elem);
+                                        const capturedElem = elem;
+                                        capturedElem.ngChangeEvent = (event: Event, parentElem: SfeTipQaUiElement) => {
+                                            const value = event as unknown as string;
+                                            capturedElem.lastTypedValue = value;
+                                            this.customElementData()[capturedElem.bindValue] = value;
+                                            if (parentElem && parentElem.dataSource) {
+                                                parentElem.dataSource[capturedElem.bindValue] = value;
+                                            }
+                                            this.customeElementDataUpdated();
+                                        };
+                                        subElements.push(capturedElem);
                                     }
                                 } else {
                                     let elem = lodash.cloneDeep(currentElement);
@@ -2289,21 +2299,17 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                     subElements.push(elem); // TFS 2618823: Push elem, not currentElement
                                 }
                                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(subElements);
-
                                 currentElement.subElements = subElements;
-
-                                // TFS 2618823: Force change detection by temporarily changing isRequired if it's already the target value
-                                // This ensures ngDoCheck() detects a change and triggers markForCheck()
-                                const originalIsRequired = currentElement.isRequired;
-
-                                if (originalIsRequired === calculatedIsRequired) {
-                                    currentElement.isRequired = !calculatedIsRequired; // Toggle to opposite
-                                    setTimeout(() => {
-                                        currentElement.isRequired = calculatedIsRequired; // Set to correct value after a tick
-                                    }, 0);
-                                } else {
-                                    currentElement.isRequired = calculatedIsRequired;
-                                }
+                                // Sync subelement dataSource to parent and seed currentValue from saved data.
+                                // Also populate element.dataSource[subElement.bindValue] so the non-embeddedHtml
+                                // [(ngModel)]="element.dataSource[subElement.bindValue]" binding shows the saved value.
+                                subElements.forEach(subElement => {
+                                    subElement.dataSource = currentElement.dataSource;
+                                    const savedVal = this.customElementData()[subElement.bindValue];
+                                    if (savedVal !== undefined && savedVal !== null) {
+                                        currentElement.dataSource[subElement.bindValue] = savedVal;
+                                    }
+                                });
                             }
                         });
                         asyncPromises.push(assetSpecPromise);
@@ -2891,7 +2897,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadSfeUILayout(groupManagementInfo?: OperationStepBatchDTO, fromShopDataModal: boolean = false): Promise<LoadLayoutResponseDTO> {
-        let operationCode = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.operation.operationCode;
+        let operationCode = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo?.operation?.operationCode;
         //layout is saved at operation BU level
         /** Use the current operation BU only when its available and not group managed.
          * if none is available, then use current user businessunit */
@@ -2899,7 +2905,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let buFromGroupManagementInfo = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opCodeBusinessUnit : null;
         let layoutBusinessUnit = lodash.isEmpty(buFromGroupManagementInfo) ? buFromCurrentSelectedRecord : buFromGroupManagementInfo;
 
-        let typeRev = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opcodeRevision : this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision;
+        let typeRev = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opcodeRevision : this.domain.currentOperationInfo?.woOperationStepRecord?.opcodeRevision;
         //let operationCode = 'OPCODE1'
         let params: LoadLayoutRequestDTO = {
             "loginId":      this.userData.loginId,
@@ -2972,7 +2978,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
 
         return new Promise((resolve, reject) => {
-            if ((groupManagementInfo && groupManagementInfo.stepSn) || this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
+            const stepSn = (groupManagementInfo && groupManagementInfo.stepSn) || this.domain.currentOperationInfo?.woOperationStepRecord?.stepSn;
+            if (stepSn) {
                 this.getMinStepSn(groupManagementInfo).then(minStepSn => {
                     if (minStepSn) {
                         this.getSavedElementsDataByMinStepSn(minStepSn, elementIdList, snTransHistSn, groupManagementInfo).then(() => {
@@ -3293,6 +3300,22 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( this.customDataCaptureView());
         uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureView()], this);
+        // Sync recordAsset subelement dataSource, currentValue, and element.dataSource after data loads.
+        // Non-embeddedHtml template binds [(ngModel)]="element.dataSource[subElement.bindValue]",
+        // so we must populate element.dataSource[subElement.bindValue] to display saved values.
+        const recordAssetElems = this.customDataCaptureView().filter(e => e.elementType === 'recordAsset');
+        recordAssetElems
+            .filter(e => e.subElements && e.subElements.length > 0)
+            .forEach(element => {
+                element.subElements.forEach(subElement => {
+                    subElement.dataSource = element.dataSource;
+                    const savedVal = this.customElementData()[subElement.bindValue];
+                    if (savedVal !== undefined && savedVal !== null) {
+                        element.dataSource[subElement.bindValue] = savedVal;
+                        subElement.currentValue = savedVal;
+                    }
+                });
+            });
         if (!frmValidation) {
             this.customDataCalcIndex = 0;
             this.customDataCalc(snTransHistSn);
@@ -3889,7 +3912,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     assetNumberLostFocus(e: Event, subElement: SfeTipQaUiElement): void {
-        let currentValue = subElement.dataSource[subElement.bindValue];
+        let currentValue = subElement.dataSource ? subElement.dataSource[subElement.bindValue] : null;
         if (currentValue && subElement.previousValue != currentValue) {
             this.validateAssetNumber(subElement);
         }
@@ -3899,7 +3922,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let params: RecordAssetNumberValidationRequestDTO = this.getParamsForAssetNumberValidation(subElement);
         this.shopFloorExecutionService.validateRecordAssetNumber(params).subscribe(data => {
             if (data.message) {
-                let errorMessage = this.getVariMessage(data.message);
+                let translatedError = this.getVariMessage(data.message);
+                let elementLabel = subElement.labelOrig || subElement.label;
+                let detail = elementLabel + (params.assetNumber ? ' : ' + params.assetNumber : '') + ' - ' + translatedError;
+                let errorMessage = this.lang().FOLLOWING_RECORD_ASSET_ELEMENT_HAVE_ERRORS
+                    ? this.lang().FOLLOWING_RECORD_ASSET_ELEMENT_HAVE_ERRORS.replace('%1%', detail)
+                    : detail;
                 this.messageDialogBoxService.show(errorMessage, MESSAGE_DIALOG_BOX.OK);
                 subElement.hasValidInput = false;
             } else {
@@ -3914,7 +3942,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             'elementId':                  element.elementId,
             'subElementId':               element.id as string,
             'assetInputType':             element.assetInputType,
-            'assetNumber':                element.dataSource[element.bindValue],
+            'assetNumber':                element.dataSource ? element.dataSource[element.bindValue] : null,
             'businessUnit':               this.userData.businessUnit,
             'allowedAssetNumberOrFamily': allowedAssetNumberOrFamily
         };
@@ -3922,11 +3950,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     assetNumberGotFocus(e: Event, subElement: SfeTipQaUiElement): void {
-        if (!subElement.dataSource[subElement.bindValue]) {
+        let focusValue = subElement.dataSource ? subElement.dataSource[subElement.bindValue] : null;
+        if (!focusValue) {
             subElement.hasValidInput = true;
         }
         if (subElement.hasValidInput) {
-            subElement.previousValue = subElement.dataSource[subElement.bindValue];
+            subElement.previousValue = focusValue;
         }
     }
 
@@ -3989,9 +4018,20 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let elem = lodash.clone(element);
         elem.isRequired = element.isRequired == 'T';
         elem.labelOrig = elem.label;
+        elem.ngChangeEvent = (event: Event, parentElem: SfeTipQaUiElement) => {
+            const value = event as unknown as string;
+            elem.lastTypedValue = value;
+            this.customElementData()[elem.bindValue] = value;
+            if (parentElem && parentElem.dataSource) {
+                parentElem.dataSource[elem.bindValue] = value;
+            }
+        };
         subElements.push(elem);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(subElements);
         element.subElements = subElements;
+        subElements.forEach(subElement => {
+            subElement.dataSource = element.dataSource;
+        });
     }
 
     numberToleranceValidation(e: Event, element: SfeTipQaUiElement): void {
@@ -5988,10 +6028,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let params: GetGSerialAssignRecordsRequestDTO = {
             "workOrder":    !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrder : this.domain.selectedWorkOrderData.workOrder,
             "businessUnit": this.userData.businessUnit,
-            "operation":    !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-            "stepOrder":    !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepOrder : this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-            "subStepOrder": !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepOrderSub : this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-            "controlMfg":   !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opControlManufacturing : this.domain.currentOperationInfo.woOperationStepRecord.opControlManufacturing
+            "operation":    !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.woOperationStepRecord?.operationCode,
+            "stepOrder":    !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepOrder : this.domain.currentOperationInfo.woOperationStepRecord?.stepOrder,
+            "subStepOrder": !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepOrderSub : this.domain.currentOperationInfo.woOperationStepRecord?.stepOrderSub,
+            "controlMfg":   !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opControlManufacturing : this.domain.currentOperationInfo.woOperationStepRecord?.opControlManufacturing
         };
 
         return firstValueFrom(this.shopFloorExecutionService.getGSerialAssignRecords(params)).then(data => {
@@ -6630,14 +6670,18 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     // This method get data from SFE_TOOL_USAGE table only for Asset Usage button
     loadAssetUsageData(openShopDataModal: boolean, groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
+        const operationBusinessUnit = objectIsEmpty(groupManagementInfo)
+            ? (this.domain.currentOperationInfo?.operation?.businessUnit || this.userData.businessUnit)
+            : (groupManagementInfo.businessUnit || this.userData.businessUnit);
         let params: SFEToolUsageRequestDTO = {
             "operationCode":  objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.operationCode : groupManagementInfo.operationCode,
             "stepOrder":      objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : groupManagementInfo.stepOrder,
             "stepOrderSub":   objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub : groupManagementInfo.stepOrderSub,
             "partNumber":     objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.partNumber : groupManagementInfo.partNumber,
             "workOrder":      objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
-            "businessUnit":   this.userData.businessUnit,
-            "opcodeRevision": objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision : groupManagementInfo.opcodeRevision
+            "businessUnit":     this.domain.currentOperationInfo?.operation?.businessUnit || this.userData.businessUnit,
+            "userBusinessUnit": this.userData.businessUnit,
+            "opcodeRevision":   objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision : groupManagementInfo.opcodeRevision
         };
         return firstValueFrom(this.shopFloorExecutionService.getSFEAssetUsageData(params))
             .then(data => {
@@ -6683,6 +6727,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (this.shopToolsGridData().length > 0 && this.reqToolListingData().length > 0) {
             this.compareToolNumAndAssetNum();
         }
+        this.reqToolListingData.update(list => [...list]);
     }
 
     normalizeAllReqAsset(): void {
@@ -7478,6 +7523,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             }
                             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(subElements);
                             element.subElements = subElements;
+                            subElements.forEach(subElement => {
+                                subElement.dataSource = element.dataSource;
+                            });
                         }
 
                         customElementCounter += 1;
@@ -9102,21 +9150,28 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 let element = assetElements[0];
                                 let message = errorMap[elementId];
                                 let errorMsg = lang[message] || message;
-                                errorMessage += element.label + ' : ' + errorMsg + '\n';
+                                let assetNumber = element.currentValue || (element.dataSource ? element.dataSource[element.bindValue] : null);
+                                errorMessage += element.label + (assetNumber ? ' : ' + assetNumber : '') + ' - ' + errorMsg + '\n';
                             }
                         });
                         return errorMessage;
                     }
 
                     this.shopFloorExecutionService.validateAllRecordAssetElementData(params).subscribe(data => {
-                        if (data.message) {
-                            let errorMessage = this.lang().FOLLOWING_RECORD_ASSET_ELEMENT_HAVE_ERRORS.replace('%1%',
-                                getErrorMessageFromErrorMap(JSON.parse(data.message), subElementsForLabel, this.lang()));
-                            this.messageDialogBoxService.show(errorMessage, MESSAGE_DIALOG_BOX.OK);
+                        if (data && data.message) {
+                            try {
+                                let errorMessage = this.lang().FOLLOWING_RECORD_ASSET_ELEMENT_HAVE_ERRORS.replace('%1%',
+                                    getErrorMessageFromErrorMap(JSON.parse(data.message), subElementsForLabel, this.lang()));
+                                this.messageDialogBoxService.show(errorMessage, MESSAGE_DIALOG_BOX.OK);
+                            } catch (e) {
+                                this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                            }
                             reject();
                         } else {
                             resolve();
                         }
+                    }, error => {
+                        reject(error);
                     });
                 } else {
                     resolve();

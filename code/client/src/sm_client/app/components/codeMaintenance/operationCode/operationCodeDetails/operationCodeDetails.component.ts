@@ -36,6 +36,7 @@ import { TipOperationUpdateFormComponent } from 'src/sm_client/app/components/co
 import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 @Component({
 	selector: 'operation-code-details',
     templateUrl: './operationCodeDetails.html',
@@ -52,7 +53,8 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         AssetFamilyFindFormComponent,
         RouteCodeFindFormComponent,
         ReassigneeFindFormComponent,
-        TipOperationUpdateFormComponent
+        TipOperationUpdateFormComponent,
+        TipTrueFalseValueDirective
     ],  })
 export class OperationCodeDetailsComponent extends OperationCodeCommonController implements OnInit, OnDestroy{
     operationCodeDetailsService: OperationCodeDetailsService;
@@ -302,6 +304,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.goperationPk > 0) {
             this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
         }
+
+        this.requiredToolChanged(false);
     }
 
     getCommonOperationMethods() {
@@ -637,6 +641,11 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     saveRequiredToolRecord() {
         if (!this.requiredToolsEdit) {
+            this.requiredToolsList.update(list => {
+                const newList = [...list];
+                newList[this.requiredToolselectedIndex] = {...this.customEditField()};
+                return newList;
+            });
             if (this.operationRecord.minToolsRequired < this.requiredToolsList().length) {
                 this.operationRecord.minToolsRequired = this.operationRecord.minToolsRequired + 1;
             }
@@ -677,7 +686,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     requiredToolChanged (triggerDataModified = true) {
-        if ( this.operationRecord.reqToolUsage == "T" ) {
+        if ( this.operationRecord.reqToolUsage == "T" || (this.operationRecord.reqToolUsage as any) === true ) {
+            this.operationRecord.reqToolUsage = "T";
             if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.minToolsRequired) {
                 this.operationRecord.minToolsRequired = this.domain.currentSelectedOperationRecord.minToolsRequired;
             } else {

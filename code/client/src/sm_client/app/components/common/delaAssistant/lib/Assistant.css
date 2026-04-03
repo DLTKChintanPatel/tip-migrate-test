@@ -130,12 +130,16 @@ deltek-assistant-conversation {
   font-weight: regular;
   font-size: 12px;
   line-height: 18pt;
-  margin-left: 6px;
+  margin-left: auto;
   cursor: pointer;
   transition: opacity 0.3s ease;
   display: flex;
   align-items: center;
   gap: 4px;
+}
+
+.header #disclaimerLink img {
+  filter: brightness(0) invert(1);
 }
 
 .header #disclaimerLink:hover {
@@ -155,6 +159,7 @@ deltek-assistant-conversation {
   margin-right: 8px;
   cursor: pointer;
   transition: opacity 0.3s ease;
+  filter: brightness(0) invert(1);
 }
 
 #container.standalone #closer {
@@ -165,14 +170,26 @@ deltek-assistant-conversation {
   opacity: 0.6;
 }
 
+/* Sub-header row: clear chat + help icons below the main header */
+.sub-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4px 8px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  min-height: 32px;
+  gap: 4px;
+}
+
 /* Clear Chat Button */
 .clear-chat-btn {
   border: none;
   background-color: transparent;
-  color: white;
+  color: #555;
   cursor: pointer;
   padding: 4px 8px;
-  margin-left: 8px;
   transition: opacity 0.3s ease;
 }
 
@@ -279,7 +296,6 @@ deltek-assistant-conversation {
   background-color: transparent;
   cursor: pointer;
   padding: 0;
-  margin-left: auto;
   transition: opacity 0.3s ease;
   display: flex;
   align-items: center;
