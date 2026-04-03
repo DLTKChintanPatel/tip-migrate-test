@@ -207,8 +207,9 @@ BEGIN
           );
 
           -- Insert regular elements (non-recordAsset, non-timeControlled, non-timeLapseEvent)
-          INSERT INTO SN_CUSTOM_DATA_SUMMARY (BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
+          INSERT INTO SN_CUSTOM_DATA_SUMMARY (SN_CUSTOM_DATA_SUMMARY_PK, BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
           SELECT
+            SN_CUSTOM_DATA_SUMMARY_SEQ.NEXTVAL,
             stg_cds.BUSINESS_UNIT,
             stg_cds.SNSN,
             stg_cds.BATCH_NUMBER,
@@ -220,8 +221,9 @@ BEGIN
           WHERE stg_cds.ELEMENT_TYPE NOT IN ('recordAsset', 'timeControlled', 'timeLapseEvent');
 
           -- Insert recordAsset elements (undefined type only - simplified)
-          INSERT INTO SN_CUSTOM_DATA_SUMMARY (BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
+          INSERT INTO SN_CUSTOM_DATA_SUMMARY (SN_CUSTOM_DATA_SUMMARY_PK, BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
           SELECT
+            SN_CUSTOM_DATA_SUMMARY_SEQ.NEXTVAL,
             stg_cds.BUSINESS_UNIT,
             stg_cds.SNSN,
             stg_cds.BATCH_NUMBER,
@@ -234,7 +236,7 @@ BEGIN
             AND NVL(JSON_VALUE(stg_cds.ATTRIBUTES, '$.assetInputType'), 'undefined') = 'undefined';
 
           -- Insert recordAsset grouped elements (assetNumber/assetFamily)
-          INSERT INTO SN_CUSTOM_DATA_SUMMARY (BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
+          INSERT INTO SN_CUSTOM_DATA_SUMMARY (SN_CUSTOM_DATA_SUMMARY_PK, BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
           WITH recordAssetGroupsRaw AS (
             SELECT
               stg_cds.BUSINESS_UNIT,
@@ -264,6 +266,7 @@ BEGIN
               AND stg_cds.ATTRIBUTES IS JSON
           )
           SELECT
+            SN_CUSTOM_DATA_SUMMARY_SEQ.NEXTVAL,
             BUSINESS_UNIT,
             SNSN,
             BATCH_NUMBER,
@@ -279,73 +282,71 @@ BEGIN
           FROM recordAssetGroupsRaw
           WHERE rn = 1;
 
-          -- Insert timeControlled elements (4 rows per element: timeDuration, startTime, endTime, duration)
-          INSERT INTO SN_CUSTOM_DATA_SUMMARY (BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
-          SELECT * FROM (
-            -- timeDuration
-            SELECT
-              stg_cds.BUSINESS_UNIT,
-              stg_cds.SNSN,
-              stg_cds.BATCH_NUMBER,
-              'timeDuration' AS ELEMENT_ID,
-              'Time Duration' AS DISPLAY_NAME,
-              stg_cds.LABEL AS ELEMENT_VALUE,
-              'string' AS DATA_TYPE
-            FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
-            WHERE stg_cds.ELEMENT_TYPE = 'timeControlled'
+          -- Insert timeControlled timeDuration
+          INSERT INTO SN_CUSTOM_DATA_SUMMARY (SN_CUSTOM_DATA_SUMMARY_PK, BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
+          SELECT
+            SN_CUSTOM_DATA_SUMMARY_SEQ.NEXTVAL,
+            stg_cds.BUSINESS_UNIT,
+            stg_cds.SNSN,
+            stg_cds.BATCH_NUMBER,
+            'timeDuration' AS ELEMENT_ID,
+            'Time Duration' AS DISPLAY_NAME,
+            stg_cds.LABEL AS ELEMENT_VALUE,
+            'string' AS DATA_TYPE
+          FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
+          WHERE stg_cds.ELEMENT_TYPE = 'timeControlled';
 
-            UNION ALL
+          -- Insert timeControlled startTime
+          INSERT INTO SN_CUSTOM_DATA_SUMMARY (SN_CUSTOM_DATA_SUMMARY_PK, BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
+          SELECT
+            SN_CUSTOM_DATA_SUMMARY_SEQ.NEXTVAL,
+            stg_cds.BUSINESS_UNIT,
+            stg_cds.SNSN,
+            stg_cds.BATCH_NUMBER,
+            'startTime' AS ELEMENT_ID,
+            'Start Time' AS DISPLAY_NAME,
+            CASE
+              WHEN stg_cds.START_TIME IS NOT NULL THEN TO_CHAR(stg_cds.START_TIME, 'YYYY-MM-DD HH24:MI:SS')
+              ELSE ''
+            END AS ELEMENT_VALUE,
+            'datetime' AS DATA_TYPE
+          FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
+          WHERE stg_cds.ELEMENT_TYPE = 'timeControlled';
 
-            -- startTime
-            SELECT
-              stg_cds.BUSINESS_UNIT,
-              stg_cds.SNSN,
-              stg_cds.BATCH_NUMBER,
-              'startTime' AS ELEMENT_ID,
-              'Start Time' AS DISPLAY_NAME,
-              CASE
-                WHEN stg_cds.START_TIME IS NOT NULL THEN TO_CHAR(stg_cds.START_TIME, 'YYYY-MM-DD HH24:MI:SS')
-                ELSE ''
-              END AS ELEMENT_VALUE,
-              'datetime' AS DATA_TYPE
-            FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
-            WHERE stg_cds.ELEMENT_TYPE = 'timeControlled'
+          -- Insert timeControlled endTime
+          INSERT INTO SN_CUSTOM_DATA_SUMMARY (SN_CUSTOM_DATA_SUMMARY_PK, BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
+          SELECT
+            SN_CUSTOM_DATA_SUMMARY_SEQ.NEXTVAL,
+            stg_cds.BUSINESS_UNIT,
+            stg_cds.SNSN,
+            stg_cds.BATCH_NUMBER,
+            'endTime' AS ELEMENT_ID,
+            'End Time' AS DISPLAY_NAME,
+            CASE
+              WHEN stg_cds.END_TIME IS NOT NULL THEN TO_CHAR(stg_cds.END_TIME, 'YYYY-MM-DD HH24:MI:SS')
+              ELSE ''
+            END AS ELEMENT_VALUE,
+            'datetime' AS DATA_TYPE
+          FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
+          WHERE stg_cds.ELEMENT_TYPE = 'timeControlled';
 
-            UNION ALL
+          -- Insert timeControlled duration
+          INSERT INTO SN_CUSTOM_DATA_SUMMARY (SN_CUSTOM_DATA_SUMMARY_PK, BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
+          SELECT
+            SN_CUSTOM_DATA_SUMMARY_SEQ.NEXTVAL,
+            stg_cds.BUSINESS_UNIT,
+            stg_cds.SNSN,
+            stg_cds.BATCH_NUMBER,
+            'duration' AS ELEMENT_ID,
+            'Duration' AS DISPLAY_NAME,
+            NVL(JSON_VALUE(stg_cds.ATTRIBUTES, '$.duration'), '') AS ELEMENT_VALUE,
+            'number' AS DATA_TYPE
+          FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
+          WHERE stg_cds.ELEMENT_TYPE = 'timeControlled'
+            AND stg_cds.ATTRIBUTES IS JSON;
 
-            -- endTime
-            SELECT
-              stg_cds.BUSINESS_UNIT,
-              stg_cds.SNSN,
-              stg_cds.BATCH_NUMBER,
-              'endTime' AS ELEMENT_ID,
-              'End Time' AS DISPLAY_NAME,
-              CASE
-                WHEN stg_cds.END_TIME IS NOT NULL THEN TO_CHAR(stg_cds.END_TIME, 'YYYY-MM-DD HH24:MI:SS')
-                ELSE ''
-              END AS ELEMENT_VALUE,
-              'datetime' AS DATA_TYPE
-            FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
-            WHERE stg_cds.ELEMENT_TYPE = 'timeControlled'
-
-            UNION ALL
-
-            -- duration
-            SELECT
-              stg_cds.BUSINESS_UNIT,
-              stg_cds.SNSN,
-              stg_cds.BATCH_NUMBER,
-              'duration' AS ELEMENT_ID,
-              'Duration' AS DISPLAY_NAME,
-              NVL(JSON_VALUE(stg_cds.ATTRIBUTES, '$.duration'), '') AS ELEMENT_VALUE,
-              'number' AS DATA_TYPE
-            FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
-            WHERE stg_cds.ELEMENT_TYPE = 'timeControlled'
-              AND stg_cds.ATTRIBUTES IS JSON
-          );
-
-          -- Insert timeLapseEvent elements (2 rows per element: timeLapseWarning, timeLapseExpirationDate)
-          INSERT INTO SN_CUSTOM_DATA_SUMMARY (BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
+          -- Insert timeLapseEvent timeLapseWarning
+          INSERT INTO SN_CUSTOM_DATA_SUMMARY (SN_CUSTOM_DATA_SUMMARY_PK, BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
           WITH timeLapseCompletionDatesRaw AS (
             SELECT
               stg_cds.BUSINESS_UNIT,
@@ -376,77 +377,105 @@ BEGIN
             FROM timeLapseCompletionDatesRaw
             WHERE rn = 1
           )
-          SELECT * FROM (
-            -- timeLapseWarning
+          SELECT
+            SN_CUSTOM_DATA_SUMMARY_SEQ.NEXTVAL,
+            stg_cds.BUSINESS_UNIT,
+            stg_cds.SNSN,
+            stg_cds.BATCH_NUMBER,
+            'timeLapseWarning' AS ELEMENT_ID,
+            'Time Lapse Warning' AS DISPLAY_NAME,
+            CASE
+              WHEN tlcd.COMPLETION_DATE IS NOT NULL AND jt.warnMinutes IS NOT NULL THEN
+                TO_CHAR(TO_TIMESTAMP(tlcd.COMPLETION_DATE, 'YYYY-MM-DD HH24:MI:SS') + NUMTODSINTERVAL(TO_NUMBER(jt.warnMinutes), 'MINUTE'), 'YYYY-MM-DD HH24:MI:SS')
+              ELSE ''
+            END AS ELEMENT_VALUE,
+            'datetime' AS DATA_TYPE
+          FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
+          LEFT JOIN timeLapseCompletionDates tlcd
+            ON tlcd.BUSINESS_UNIT = stg_cds.BUSINESS_UNIT
+            AND tlcd.SNSN = stg_cds.SNSN
+            AND tlcd.BATCH_NUMBER = stg_cds.BATCH_NUMBER
+            AND tlcd.ELEMENT_ID = stg_cds.ELEMENT_ID
+          LEFT JOIN LATERAL (
+            SELECT warnMinutes
+            FROM JSON_TABLE(
+              stg_cds.ATTRIBUTES, '$[*]'
+              COLUMNS (
+                elementId NUMBER PATH '$.elementId',
+                warnMinutes VARCHAR2(50) PATH '$.warnMinutes'
+              )
+            ) jt_inner
+            WHERE jt_inner.elementId = stg_cds.ELEMENT_ID
+            FETCH FIRST 1 ROWS ONLY
+          ) jt ON 1=1
+          WHERE stg_cds.ELEMENT_TYPE = 'timeLapseEvent'
+            AND stg_cds.ATTRIBUTES IS JSON;
+
+          -- Insert timeLapseEvent timeLapseExpirationDate
+          INSERT INTO SN_CUSTOM_DATA_SUMMARY (SN_CUSTOM_DATA_SUMMARY_PK, BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
+          WITH timeLapseCompletionDatesRaw AS (
             SELECT
               stg_cds.BUSINESS_UNIT,
-              stg_cds.SNSN,
-              stg_cds.BATCH_NUMBER,
-              'timeLapseWarning' AS ELEMENT_ID,
-              'Time Lapse Warning' AS DISPLAY_NAME,
-              CASE
-                WHEN tlcd.COMPLETION_DATE IS NOT NULL AND jt.warnMinutes IS NOT NULL THEN
-                  TO_CHAR(TO_TIMESTAMP(tlcd.COMPLETION_DATE, 'YYYY-MM-DD HH24:MI:SS') + NUMTODSINTERVAL(TO_NUMBER(jt.warnMinutes), 'MINUTE'), 'YYYY-MM-DD HH24:MI:SS')
-                ELSE ''
-              END AS ELEMENT_VALUE,
-              'datetime' AS DATA_TYPE
+              ue.ELEMENT_ID,
+              otlbr.SNSN,
+              otlbr.BATCH_NUMBER,
+              stg_cds.FormattedValue AS COMPLETION_DATE,
+              ROW_NUMBER() OVER (
+                PARTITION BY stg_cds.BUSINESS_UNIT, otlbr.SNSN, otlbr.BATCH_NUMBER, ue.ELEMENT_ID
+                ORDER BY stg_cds.SN_CUSTOM_DATA_PK DESC
+              ) AS rn
             FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
-            LEFT JOIN timeLapseCompletionDates tlcd
-              ON tlcd.BUSINESS_UNIT = stg_cds.BUSINESS_UNIT
-              AND tlcd.SNSN = stg_cds.SNSN
-              AND tlcd.BATCH_NUMBER = stg_cds.BATCH_NUMBER
-              AND tlcd.ELEMENT_ID = stg_cds.ELEMENT_ID
-            LEFT JOIN LATERAL (
-              SELECT warnMinutes
-              FROM JSON_TABLE(
-                stg_cds.ATTRIBUTES, '$[*]'
-                COLUMNS (
-                  elementId NUMBER PATH '$.elementId',
-                  warnMinutes VARCHAR2(50) PATH '$.warnMinutes'
-                )
-              ) jt_inner
-              WHERE jt_inner.elementId = stg_cds.ELEMENT_ID
-              FETCH FIRST 1 ROWS ONLY
-            ) jt ON 1=1
-            WHERE stg_cds.ELEMENT_TYPE = 'timeLapseEvent'
-              AND stg_cds.ATTRIBUTES IS JSON
-
-            UNION ALL
-
-            -- timeLapseExpirationDate
-            SELECT
-              stg_cds.BUSINESS_UNIT,
-              stg_cds.SNSN,
-              stg_cds.BATCH_NUMBER,
-              'timeLapseExpirationDate' AS ELEMENT_ID,
-              'Time Lapse Expiration Date' AS DISPLAY_NAME,
-              CASE
-                WHEN tlcd.COMPLETION_DATE IS NOT NULL AND jt.maxDuration IS NOT NULL THEN
-                  TO_CHAR(TO_TIMESTAMP(tlcd.COMPLETION_DATE, 'YYYY-MM-DD HH24:MI:SS') + NUMTODSINTERVAL(TO_NUMBER(jt.maxDuration), 'MINUTE'), 'YYYY-MM-DD HH24:MI:SS')
-                ELSE ''
-              END AS ELEMENT_VALUE,
-              'datetime' AS DATA_TYPE
-            FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
-            LEFT JOIN timeLapseCompletionDates tlcd
-              ON tlcd.BUSINESS_UNIT = stg_cds.BUSINESS_UNIT
-              AND tlcd.SNSN = stg_cds.SNSN
-              AND tlcd.BATCH_NUMBER = stg_cds.BATCH_NUMBER
-              AND tlcd.ELEMENT_ID = stg_cds.ELEMENT_ID
-            LEFT JOIN LATERAL (
-              SELECT maxDuration
-              FROM JSON_TABLE(
-                stg_cds.ATTRIBUTES, '$[*]'
-                COLUMNS (
-                  elementId NUMBER PATH '$.elementId',
-                  maxDuration VARCHAR2(50) PATH '$.maxDuration'
-                )
-              ) jt_inner
-              WHERE jt_inner.elementId = stg_cds.ELEMENT_ID
-              FETCH FIRST 1 ROWS ONLY
-            ) jt ON 1=1
-            WHERE stg_cds.ELEMENT_TYPE = 'timeLapseEvent'
-              AND stg_cds.ATTRIBUTES IS JSON
-          );
+            INNER JOIN OPERATION_TIME_LAPSE_DATA otld
+              ON otld.OPERATION_CODE_COLLECTION_PK = stg_cds.G_OPERATION_PK
+              AND otld.DATA_SEGMENT_PK = stg_cds.G_UI_ELEMENTS_PK
+              AND otld.STEP_ORDER = stg_cds.STEP_ORDER
+              AND otld.SUB_STEP_ORDER = stg_cds.STEP_ORDER_SUB
+            INNER JOIN OP_TIME_LAPSE_BATCH_REL otlbr
+              ON otlbr.OPERATION_TIME_LAPSE_DATA_PK = otld.OPERATION_TIME_LAPSE_DATA_PK
+              AND otlbr.SNSN = stg_cds.SNSN
+              AND otlbr.OP_COLLECTION_BATCH_NUMBER = stg_cds.BATCH_NUMBER
+            INNER JOIN G_UI_ELEMENTS ue
+              ON ue.G_UI_ELEMENTS_PK = otld.G_UI_ELEMENT_PK
+            WHERE stg_cds.ELEMENT_TYPE = 'datetime'
+          ),
+          timeLapseCompletionDates AS (
+            SELECT BUSINESS_UNIT, ELEMENT_ID, SNSN, BATCH_NUMBER, COMPLETION_DATE
+            FROM timeLapseCompletionDatesRaw
+            WHERE rn = 1
+          )
+          SELECT
+            SN_CUSTOM_DATA_SUMMARY_SEQ.NEXTVAL,
+            stg_cds.BUSINESS_UNIT,
+            stg_cds.SNSN,
+            stg_cds.BATCH_NUMBER,
+            'timeLapseExpirationDate' AS ELEMENT_ID,
+            'Time Lapse Expiration Date' AS DISPLAY_NAME,
+            CASE
+              WHEN tlcd.COMPLETION_DATE IS NOT NULL AND jt.maxDuration IS NOT NULL THEN
+                TO_CHAR(TO_TIMESTAMP(tlcd.COMPLETION_DATE, 'YYYY-MM-DD HH24:MI:SS') + NUMTODSINTERVAL(TO_NUMBER(jt.maxDuration), 'MINUTE'), 'YYYY-MM-DD HH24:MI:SS')
+              ELSE ''
+            END AS ELEMENT_VALUE,
+            'datetime' AS DATA_TYPE
+          FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
+          LEFT JOIN timeLapseCompletionDates tlcd
+            ON tlcd.BUSINESS_UNIT = stg_cds.BUSINESS_UNIT
+            AND tlcd.SNSN = stg_cds.SNSN
+            AND tlcd.BATCH_NUMBER = stg_cds.BATCH_NUMBER
+            AND tlcd.ELEMENT_ID = stg_cds.ELEMENT_ID
+          LEFT JOIN LATERAL (
+            SELECT maxDuration
+            FROM JSON_TABLE(
+              stg_cds.ATTRIBUTES, '$[*]'
+              COLUMNS (
+                elementId NUMBER PATH '$.elementId',
+                maxDuration VARCHAR2(50) PATH '$.maxDuration'
+              )
+            ) jt_inner
+            WHERE jt_inner.elementId = stg_cds.ELEMENT_ID
+            FETCH FIRST 1 ROWS ONLY
+          ) jt ON 1=1
+          WHERE stg_cds.ELEMENT_TYPE = 'timeLapseEvent'
+            AND stg_cds.ATTRIBUTES IS JSON;
 
           -- Delete successfully processed batch from control table
           EXECUTE IMMEDIATE '
@@ -493,18 +522,18 @@ BEGIN
         dbms_output.put_line('Check SN_CUSTOM_DATA_BATCH_CTRL for failed batches');
         RAISE_APPLICATION_ERROR(-20001, 'Batch processing incomplete: ' || v_total_batches_failed || ' batches failed');
       ELSE
-        -- Drop temporary tables only if they exist
+        -- Truncate temporary tables (keep tables in schema so this script compiles on re-runs)
         DECLARE
           v_table_exists NUMBER;
         BEGIN
           SELECT COUNT(*) INTO v_table_exists FROM user_tables WHERE table_name = 'SN_CUSTOM_DATA_BATCH_CTRL';
           IF v_table_exists > 0 THEN
-            EXECUTE IMMEDIATE 'DROP TABLE SN_CUSTOM_DATA_BATCH_CTRL';
-            dbms_output.put_line('Dropped SN_CUSTOM_DATA_BATCH_CTRL table');
+            EXECUTE IMMEDIATE 'TRUNCATE TABLE SN_CUSTOM_DATA_BATCH_CTRL';
+            dbms_output.put_line('Truncated SN_CUSTOM_DATA_BATCH_CTRL table');
           END IF;
         EXCEPTION
           WHEN OTHERS THEN
-            dbms_output.put_line('  Warning: Could not drop SN_CUSTOM_DATA_BATCH_CTRL table - ' || SQLERRM);
+            dbms_output.put_line('  Warning: Could not truncate SN_CUSTOM_DATA_BATCH_CTRL table - ' || SQLERRM);
         END;
 
         DECLARE
@@ -512,12 +541,12 @@ BEGIN
         BEGIN
           SELECT COUNT(*) INTO v_table_exists FROM user_tables WHERE table_name = 'LATEST_OP_STEPS';
           IF v_table_exists > 0 THEN
-            EXECUTE IMMEDIATE 'DROP TABLE LATEST_OP_STEPS';
-            dbms_output.put_line('Dropped LATEST_OP_STEPS table');
+            EXECUTE IMMEDIATE 'TRUNCATE TABLE LATEST_OP_STEPS';
+            dbms_output.put_line('Truncated LATEST_OP_STEPS table');
           END IF;
         EXCEPTION
           WHEN OTHERS THEN
-            dbms_output.put_line('  Warning: Could not drop LATEST_OP_STEPS table - ' || SQLERRM);
+            dbms_output.put_line('  Warning: Could not truncate LATEST_OP_STEPS table - ' || SQLERRM);
         END;
 
         DECLARE
@@ -525,12 +554,12 @@ BEGIN
         BEGIN
           SELECT COUNT(*) INTO v_table_exists FROM user_tables WHERE table_name = 'STG_SN_CUSTOM_DATA_SUMMARY';
           IF v_table_exists > 0 THEN
-            EXECUTE IMMEDIATE 'DROP TABLE STG_SN_CUSTOM_DATA_SUMMARY';
-            dbms_output.put_line('Dropped STG_SN_CUSTOM_DATA_SUMMARY table');
+            EXECUTE IMMEDIATE 'TRUNCATE TABLE STG_SN_CUSTOM_DATA_SUMMARY';
+            dbms_output.put_line('Truncated STG_SN_CUSTOM_DATA_SUMMARY table');
           END IF;
         EXCEPTION
           WHEN OTHERS THEN
-            dbms_output.put_line('  Warning: Could not drop STG_SN_CUSTOM_DATA_SUMMARY table - ' || SQLERRM);
+            dbms_output.put_line('  Warning: Could not truncate STG_SN_CUSTOM_DATA_SUMMARY table - ' || SQLERRM);
         END;
 
       END IF;
