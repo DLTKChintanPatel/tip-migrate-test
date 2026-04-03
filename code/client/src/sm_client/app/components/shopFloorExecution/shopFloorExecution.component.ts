@@ -2315,7 +2315,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly();
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(this.domain.selectedGroupManagementWoTabListingRow);
         let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(this.domain.selectedGroupManagementWoTabListingRow);
-
         for(let i=0; i<this.customDataCaptureView().length; i++)
         {
             if (sfeViewOnly || ((this.recordIsViewOnly() || this.priorStepIncomplete()) && !isStepAlreadyReversedFromComplete)) {
@@ -2872,8 +2871,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "toolNum":         toolNumEntry.toolNum,
             "loginid":         this.userData.loginId,
             "dateUsed":        null,
-            "businessUnit":    this.userData.businessUnit,
-            "partNumber":      this.domain.selectedWorkOrderData.partNumber,
+            "businessUnit":     this.domain.currentOperationInfo?.operation?.businessUnit || this.userData.businessUnit,
+            "userBusinessUnit": this.userData.businessUnit,
+            "partNumber":       this.domain.selectedWorkOrderData.partNumber,
             "workOrder":       this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
             "operation":       this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
             "stepOrder":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
@@ -2885,8 +2885,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (result.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
             } else if (result.sfeToolUsageDTO) {
-                shopToolsGridData.push(result.sfeToolUsageDTO);
-                this.reqToolSatisfied();
+                this.loadAssetUsageData(false);
             }
         }).then(() => {
             this.toolNumEntry.toolBeingValidated = false;
@@ -2922,13 +2921,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 "operation":    this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 "stepOrder":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.domain.currentOperationInfo?.operation?.businessUnit || this.userData.businessUnit,
                 "workOrder":    this.domain.currentOperationInfo.woOperationStepRecord.workOrder
             };
             this.shopFloorExecutionService.deleteSFEAssetUsageTool(params).subscribe(result => {
                 this.startOperationIfNotStarted();
             }); //Delete from database.
-            shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
+            this.shopToolsGridData.update(list => list.filter((_, i) => i !== index)); //Delete tool from tool storage array.
             this.reqToolSatisfied();
         }
     }
@@ -3011,6 +3010,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 let filter = dataGrid.getCombinedFilter();
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
+                if (!this.domain.opMapSource) { return; }
                 this.domain.opMapSource.filter(filter ? filter : null);
                 this.domain.opMapSource.sort(sortOptions ? sortOptions : null);
 
@@ -3951,7 +3951,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (!specificElemSet || specificElemSet.length == 0) {
                     this.saveCustomElementsDataFromShopDataModal(this.dataToSave, groupManagementInfo, this.domain.shopDataOpenedFromGroupManagement());
                 }
-            });
+            }).catch(() => {});
         }
     }
 

@@ -1265,12 +1265,15 @@
 <!-- Data Segment: recordAsset
 -->
 <div *ngIf="element.elementType == 'recordAsset' && !element.embeddedHtml" [hidden]="!element.isVisible">
+	<div class="col-sm-12">
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+	</div>
 	<div class="row" *ngFor="let subElement of element.subElements; trackBy: trackByIndex">
 		<div class="col-sm-12">
 			<label>{{subElement.label}}</label>
 			<input id="{{subElement.id}}" type="text" maxlength="{{subElement.maxlength}}" [(ngModel)]="element.dataSource[subElement.bindValue]"
 				(click)="subElement.ngClickEvent && subElement.ngClickEvent($event, subElement)" class="form-control"
-				[ngClass]="{'required-field': subElement.required}" (ngModelChange)="subElement.ngChangeEvent && element.ngChangeEvent($event, element)"
+				[ngClass]="{'required-field': subElement.required}" (ngModelChange)="subElement.ngChangeEvent && subElement.ngChangeEvent($event, element)"
 				(blur)="subElement.ngBlurEvent && subElement.ngBlurEvent($event, subElement)" [readonly]="subElement.isReadOnly" capitalize="true"
 				(focus)="subElement.ngFocusEvent && subElement.ngFocusEvent($event, subElement)"/>
 		</div>
@@ -2427,11 +2430,11 @@
 			<label>{{lang()[subElement.displayLabelID] || subElement.label}}</label>
 			<span [hidden]="!subElement.required || (element.assetInputType == 'undefined' && element.isRequired)" class="required">*</span>
 			<input id="{{subElement.id}}" name="{{subElement.bindValue}}" type="text" maxlength="{{subElement.maxlength}}"
-				[(ngModel)]="element.dataSource[subElement.bindValue]" (click)="subElement.ngClickEvent && subElement.ngClickEvent($event, subElement)"
+				[(ngModel)]="subElement.currentValue" (click)="subElement.ngClickEvent && subElement.ngClickEvent($event, subElement)"
 				style="width: 200px;" class="customElementInputBox {{subElement.cssClass}}"
 				[ngClass]="{'required-field': subElement.required || (element.assetInputType == 'undefined' && element.isRequired)}"
 				(ngModelChange)="subElement.ngChangeEvent && subElement.ngChangeEvent($event, element)"
-				(blur)="subElement.ngBlurEvent && subElement.ngBlurEvent($event, element)" [readonly]="subElement.isReadOnly" capitalize="true"
+				(blur)="subElement.ngBlurEvent && subElement.ngBlurEvent($event, subElement)" [readonly]="subElement.isReadOnly" capitalize="true"
 				(focus)="subElement.ngFocusEvent && subElement.ngFocusEvent($event, subElement)"/>
 		</span>
 		<br><br>

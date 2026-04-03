@@ -58,7 +58,7 @@ import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dat
 import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { SpcNumResultsRegisterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcNumResultsRegisterRequestDTO.model';
@@ -119,7 +119,7 @@ export interface NonconformanceListDto  {
         TipAuditTrailComponent,
         TipUidFormComponent,
         SpcPastResultsDetailsStandaloneComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAttributeDirectivesModule,
         TipDateFieldModule
     ]
@@ -1229,8 +1229,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         newTrans.quantity = this.splitCount();
         newTrans.ipTransactSn = 0;
         delete newTrans.ipTransactPk;
-        // add to list
-        this.domain.inspectDetails().serialList.push( newTrans );
+        // add to list — use signal update to trigger OnPush change detection
+        this.domain.inspectDetails.update( d => ( { ...d, serialList: [ ...( d.serialList || [] ), newTrans ] } ) );
 
         // update existing record
         exist.quantity = newQty;
@@ -2875,10 +2875,10 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.allCriteriaUsed = false;
         if ( !this.traceableRecord() ) { //For Non-serialized W/O all criteria are used to generate the NC.
             this.allCriteriaUsed = true;
-            this.selectedCriteria = lodash.merge( [], this.criteriaSelectGridData );
+            this.selectedCriteria = lodash.merge( [], this.criteriaSelectGridData() );
             this.addToExistingNcOrCreateNC();
         } else {
-            if ( this.criteriaSelectGridData && this.criteriaSelectGridData.length == 1 ) {
+            if ( this.criteriaSelectGridData() && this.criteriaSelectGridData().length == 1 ) {
                 this.addToExistingNcOrCreateNC();
             } else {
                 //JPC 3/14/16 ID#32159 Had to use this timeout solution with dxdatagrid version 15.2.5 and 15.2.7. With 15.2.4 the onInitialized event was used.
@@ -4326,7 +4326,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     isCreateNcDisabled() {
-        return this.isCreateNcDisable || !this.traceableRecord() || this.getSelectedMrbSerials().length == 0;
+        return this.isCreateNcDisable() || !this.traceableRecord() || this.getSelectedMrbSerials().length == 0;
     }
 
     getSelectedMrbSerials () {

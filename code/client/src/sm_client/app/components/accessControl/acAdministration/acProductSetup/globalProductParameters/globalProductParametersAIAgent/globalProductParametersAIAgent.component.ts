@@ -48,6 +48,8 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
     embeddingValidated: boolean = false;
     completionValidationErrors: string[] = [];
     completionValidated: boolean = false;
+    indexingValidationErrors: string[] = [];
+    indexingValidated: boolean = false;
 
     // Single combined popup shown for all sections
     combinedValidationErrors: string[] = [];
@@ -82,6 +84,13 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
 
         // Register this component's validation so the parent saveData() can call it before saving
         this.domain.validateDelaSetup = () => this.validateAllDelaFields();
+        // Register stricter validation for Enable / Run Once — blocks when DELA is not configured at all
+        this.domain.validateDelaSetupForEnable = () => this.validateAllDelaFieldsForEnable();
+        // Register reset so cancelData() in parent can clear validation state (red borders + popup)
+        this.domain.resetDelaValidation = () => this.closeValidationErrors();
+        // Register cancel callback so parent can trigger this component's own CD after record revert
+        // (router-outlet subtree is not reached by parent's detectChanges())
+        this.domain.onCancelRecord = () => this.cdr.detectChanges();
 
         if (!this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn) {
             // Pre-set 'newOnly' synchronously before async getGSetup() call.
@@ -96,11 +105,15 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
             // If record already exists, initialize defaults
             this.initializeDefaults();
 
-            // Use setTimeout to ensure defaults are set before cloning original
+            // Use setTimeout to ensure defaults are set before cloning original.
+            // Guard: if the user has unsaved edits and navigates back to this tab,
+            // do NOT overwrite currentSelectedRecordOriginal — cancel must still revert
+            // to the last saved value, not the in-progress edits.
             setTimeout(() => {
-                this.domain.currentSelectedRecordOriginal = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                this.domain.saveDataDisable = true;
-                this.domain.recordEdited = false;
+                if (!this.domain.recordEdited) {
+                    this.domain.currentSelectedRecordOriginal = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                    this.domain.saveDataDisable = true;
+                }
             }, 0);
         }
     }
@@ -155,6 +168,7 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         clearTimeout(this.autoCloseTimer); // Risk 1: prevent timer firing on destroyed component
         // Unregister so other tabs aren't blocked by Dela validation
         this.domain.validateDelaSetup = null;
+        this.domain.validateDelaSetupForEnable = null;
         super.onDestroy();
     }
 
@@ -175,19 +189,37 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
 
         const embeddingValid = this.validateEmbeddingFields();
         const completionValid = this.validateCompletionFields();
-        return embeddingValid && completionValid;
+        const indexingValid = this.validateIndexingFields();
+        return embeddingValid && completionValid && indexingValid;
+    }
+
+    // Called before Enable or Run Once (not Save).
+    // Unlike validateAllDelaFields(), this blocks when NO fields are configured at all —
+    // enabling an unconfigured DELA would cause the batch job to fail on every document.
+    validateAllDelaFieldsForEnable(): boolean {
+        const record = this.domain.currentSelectedRecord;
+        const hasAnyDelaData = !!(record.embeddingApiUrl || record.embeddingApiKey ||
+                                   record.aiAgentEmbeddingModel || record.completionApiUrl ||
+                                   record.completionApiKey || record.aiAgentCompletionModel ||
+                                   record.aiAgentEmbeddingRateLimit || record.aiAgentMaxTokens);
+        if (!hasAnyDelaData) {
+            this.combinedValidationErrors = ['DELA is not configured. Please fill in all required setup fields before enabling.'];
+            this.showValidationErrors = true;
+            return false;
+        }
+        return this.validateAllDelaFields();
     }
 
     onFieldChange(): void {
         // CRITICAL FIX: Auto-set INDEX_START_DATE when "Index Only New Documents" is selected
         if (this.domain.currentSelectedRecord.indexingOption === 'newOnly') {
-            // Set INDEX_START_DATE to current date (DD/MM/YYYY format - backend expects this!)
+            // Set INDEX_START_DATE to current date (MM/DD/YYYY format - TIP standard)
             const today = new Date();
             const day = today.getDate().toString().padStart(2, '0');
             const month = (today.getMonth() + 1).toString().padStart(2, '0');
             const year = today.getFullYear();
-            this.domain.currentSelectedRecord.indexStartDate = `${day}/${month}/${year}`;
-            console.log('[DEBUG] Auto-set INDEX_START_DATE for newOnly option (DD/MM/YYYY):', this.domain.currentSelectedRecord.indexStartDate);
+            this.domain.currentSelectedRecord.indexStartDate = `${month}/${day}/${year}`;
+            console.log('[DEBUG] Auto-set INDEX_START_DATE for newOnly option (MM/DD/YYYY):', this.domain.currentSelectedRecord.indexStartDate);
         }
         // Clear INDEX_START_DATE when "Index All" is selected (not needed)
         else if (this.domain.currentSelectedRecord.indexingOption === 'all') {
@@ -260,16 +292,29 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
 
     isRateLimitInvalid(): boolean {
         const rateLimit = this.domain.currentSelectedRecord?.aiAgentEmbeddingRateLimit;
-        return rateLimit == null || (rateLimit as any) === '' || rateLimit <= 0 || rateLimit > 1000;
+        return rateLimit == null || (rateLimit as any) === '' || isNaN(rateLimit as number) || rateLimit <= 0 || rateLimit > 1000;
     }
 
     isMaxTokensInvalid(): boolean {
         const maxTokens = this.domain.currentSelectedRecord?.aiAgentMaxTokens;
-        return maxTokens == null || (maxTokens as any) === '' || maxTokens <= 0 || maxTokens > 100000;
+        return maxTokens == null || (maxTokens as any) === '' || isNaN(maxTokens as number) || maxTokens <= 0 || maxTokens > 100000;
     }
 
     isDocumentTypesInvalid(): boolean {
         return this.getSelectedDocumentTypes().length === 0;
+    }
+
+    isIndexStartDateInvalid(): boolean {
+        if (this.domain.currentSelectedRecord?.indexingOption !== 'fromDate') {
+            return false;
+        }
+        const date = this.domain.currentSelectedRecord?.indexStartDate;
+        if (!date || !date.trim()) {
+            return true;
+        }
+        // Must match MM/DD/YYYY where month 01-12 and day 01-31
+        const match = /^(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])\/\d{4}$/.test(date.trim());
+        return !match;
     }
 
     // ─── Validation popup logic ────────────────────────────────────────────────
@@ -294,7 +339,7 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
 
         // JMW-0009.11: Rate Limit must be > 0 and ≤ 1000
         const rateLimit = this.domain.currentSelectedRecord?.aiAgentEmbeddingRateLimit;
-        if (rateLimit == null || rateLimit === '' as any || rateLimit <= 0 || rateLimit > 1000) {
+        if (rateLimit == null || rateLimit === '' as any || isNaN(rateLimit as number) || rateLimit <= 0 || rateLimit > 1000) {
             errors.push('Rate Limit must be a value greater than 0 and no more than 1000.');
         }
 
@@ -324,7 +369,7 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
 
         // JMW-0009.21: Max Tokens must be > 0 and ≤ 100000
         const maxTokens = this.domain.currentSelectedRecord?.aiAgentMaxTokens;
-        if (maxTokens == null || maxTokens === '' as any || maxTokens <= 0 || maxTokens > 100000) {
+        if (maxTokens == null || maxTokens === '' as any || isNaN(maxTokens as number) || maxTokens <= 0 || maxTokens > 100000) {
             errors.push('Max Tokens per Response must be a value greater than 0 and no more than 100,000.');
         }
 
@@ -339,14 +384,29 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         return errors.length === 0;
     }
 
+    validateIndexingFields(): boolean {
+        const errors: string[] = [];
+
+        if (this.isIndexStartDateInvalid()) {
+            errors.push('Index From Date must be a valid date in MM/DD/YYYY format.');
+        }
+
+        this.indexingValidationErrors = errors;
+        this.indexingValidated = true;
+        this.updateCombinedErrors();
+        return errors.length === 0;
+    }
+
     // ─── Single combined popup actions ────────────────────────────────────────
 
     private updateCombinedErrors(): void {
         this.combinedValidationErrors = [
             ...this.embeddingValidationErrors,
-            ...this.completionValidationErrors
+            ...this.completionValidationErrors,
+            ...this.indexingValidationErrors
         ];
         this.showValidationErrors = this.combinedValidationErrors.length > 0;
+        this.cdr.detectChanges();
     }
 
     closeValidationErrors(): void {
@@ -355,9 +415,12 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         // Reset validated flags so red borders clear and popup won't reappear on field change
         this.embeddingValidated = false;
         this.completionValidated = false;
+        this.indexingValidated = false;
         this.embeddingValidationErrors = [];
         this.completionValidationErrors = [];
+        this.indexingValidationErrors = [];
         this.combinedValidationErrors = [];
+        this.cdr.detectChanges();
     }
 
     copyValidationErrors(): void {

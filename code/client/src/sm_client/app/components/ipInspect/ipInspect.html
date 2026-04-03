@@ -25,7 +25,7 @@
                     {{ lang().INITIATE }}
                 </button>
                 @if (!(domain.lockedSn() == 0 && !domain.lockedByOther())) {
-                    <button id='ipInspectButton3' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage()}}"><i class="fa fa-lock fa-lg"></i></button>
+                    <button id='ipInspectButton3' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage()}}" [disabled]="!domain.lockedByOther()"><i class="fa fa-lock fa-lg"></i></button>
                 }
                 @if (!(domain.lockedSn() != 0 || domain.lockedByOther())) {
                     <button id='ipInspectButton4' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}"><i class="fa fa-unlock fa-lg"></i></button>
@@ -40,7 +40,7 @@
                         (onNavigation) = "navigationClicked($event)"
                     ></tip-nav-bar>
                 }
-                <button id='ipInspectButton9' class="btn" attr.title="{{lang().NEW}}" [disabled]="!canEditIP() || !noSaveCancel()" 
+                <button id='ipInspectButton9' class="btn" attr.title="{{lang().NEW}}" [disabled]="!canEditIP() || !noSaveCancel()"
                     (click)="domain.isShopFloorIP() ? ipCreateSfeClockOnCheck() : createIPInspect()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
@@ -416,9 +416,9 @@
     <tip-process-find-form [lang]="lang()" (onOkClicked)="processCodeFindFormGridClickOK($event)"></tip-process-find-form>
 }
 
-<tip-two-pane-form style="z-index: 1090;" 
-    [lang]="lang()" 
-    (onOkClicked)="twoPaneDone()" 
+<tip-two-pane-form style="z-index: 1090;"
+    [lang]="lang()"
+    (onOkClicked)="twoPaneDone()"
     (onCancelClicked)="twoPaneCanceled()">
 </tip-two-pane-form>
 

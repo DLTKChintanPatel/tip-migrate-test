@@ -949,16 +949,16 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		if (this.domain.getIsCaCreating() && (!this.caRecord()?.casn || this.caRecord().casn === 0)) {
 			return;
 		}
-		if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
+		if (!this.canEditWithoutReverse() && !this.canEditThisStatus()) {
 			return;
 		}
 		const allowedStatuses = ['NEW', 'NA'];
 		const allViews = [
-			this.criticalView,
-			this.quantityView,
-			this.standardView,
-			this.partView,
-			this.adminDrawerView,
+			this.criticalView(),
+			this.quantityView(),
+			this.standardView(),
+			this.partView(),
+			this.adminDrawerView(),
 			this.popupView
 		];
 		allViews.forEach(view => {

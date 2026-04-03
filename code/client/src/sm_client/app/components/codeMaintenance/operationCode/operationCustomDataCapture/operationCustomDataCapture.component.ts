@@ -708,11 +708,11 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = this.screenIsViewOnly;
+        elementToView.isReadOnly = this.screenIsViewOnly();
         elementToView.isVisible = elementToView.dataCaptureLevel == "O" ? true : false; //Hide piece level elements from screen. we need to display it in grid instead
         elementToView.canDelete = false;
-        elementToView.segmentLabelEditEnabled = !this.screenIsViewOnly;
-        if (!this.screenIsViewOnly) {
+        elementToView.segmentLabelEditEnabled = !this.screenIsViewOnly();
+        if (!this.screenIsViewOnly()) {
             elementToView.onSegmentLabelEdit = (newLabel: string) => {
                 elementToView.segmentLabel = newLabel;
                 this.dataModified();
@@ -763,7 +763,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     let elem = lodash.cloneDeep(elementToView);
                     elem.required = element.isRequired == 'T';
                     elem.drawRedBorder = elem.required;
-                    elem.isReadOnly = this.screenIsViewOnly;
+                    elem.isReadOnly = this.screenIsViewOnly();
                     let label;
                     if (this.segmentRecord.assetInputType == 'assetNumber') {
                         label = this.getVariMessage("RECORD_ASSET_NUMBER_WHEN_USED");
@@ -787,7 +787,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             if (isObjectNullOrEmpty(lodash.get(elementToView, "attachmentSettings", null))) {
                 elementToView.attachmentSettings = this.getAttachmentSettings();
             }
-            elementToView.attachmentSettings.isViewOnly = this.screenIsViewOnly;
+            elementToView.attachmentSettings.isViewOnly = this.screenIsViewOnly();
         }
     }
 

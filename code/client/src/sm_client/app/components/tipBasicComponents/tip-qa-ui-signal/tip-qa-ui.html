@@ -706,7 +706,7 @@ element().isVisible) {
 				[ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
 				(click)="element().ngClickEvent && element().ngClickEvent($event, element())"
 				[readOnly]="element().isReadOnly" [value]="element().dataSource?.[element().bindValue]"
-				(valueChange)="updateElementValue($event)" height="83px" valueType="html"
+				height="83px" valueType="html"
 				(onFocusIn)="helpModalListener(element().displayLabelID, element().helpdoc_key, element().helpdoc_key)"
 				(onFocusOut)="element().ngBlurEvent && element().ngBlurEvent($event, element())"
 				(onContentReady)="htmlEditorOnContentReady($event)"></dx-html-editor>
@@ -1234,7 +1234,6 @@ element().isVisible) {
 				(onFocusOut)="element().ngBlurEvent && element().ngBlurEvent($event, element())"
 				(onContentReady)="htmlEditorOnContentReady($event)" name="{{element().bindValue}}"
 				[readOnly]="element().isReadOnly" [value]="element().dataSource?.[element().bindValue]"
-				(valueChange)="updateElementValue($event)"
 				[stylingMode]="(element().isReadOnly && element().stylingMode) ? element().stylingMode : 'outlined'"></dx-html-editor>
 		</div>
 	</div>
@@ -1285,8 +1284,7 @@ element().isVisible) {
 				(onFocusIn)="helpModalListener(element().displayLabelID, element().helpdoc_key, element().helpdoc_key)"
 				(onFocusOut)="element().ngBlurEvent && element().ngBlurEvent($event, element())"
 				(onContentReady)="htmlEditorOnContentReady($event)" name="{{element().bindValue}}"
-				[readOnly]="element().isReadOnly" [value]="element().dataSource?.[element().bindValue]"
-				(valueChange)="updateElementValue($event)"></dx-html-editor>
+				[readOnly]="element().isReadOnly" [value]="element().dataSource?.[element().bindValue]"></dx-html-editor>
 		</div>
 	</div>
 	<div class="row">
@@ -1567,15 +1565,18 @@ element().isVisible) {
 -->
 @if (element().elementType == 'recordAsset' && !element().embeddedHtml) {
 <div [hidden]="!element().isVisible">
+	<div class="col-sm-12">
+		<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+	</div>
 	@for (subElement of element().subElements; track subElement.id || subElement) {
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{subElement.label}}</label>
 			<input id="{{subElement.id}}" type="text" maxlength="{{subElement.maxlength}}"
-				[ngModel]="element().dataSource?.[subElement.bindValue]"
+				[(ngModel)]="subElement.currentValue"
 				(click)="subElement.ngClickEvent && subElement.ngClickEvent($event, subElement)" class="form-control"
 				[ngClass]="{'required-field': subElement.required}"
-				(ngModelChange)="updateDataSourceProperty(subElement.bindValue, $event); subElement.ngChangeEvent && element().ngChangeEvent($event, element())"
+				(ngModelChange)="subElement.ngChangeEvent && subElement.ngChangeEvent($event, element())"
 				(blur)="subElement.ngBlurEvent && subElement.ngBlurEvent($event, subElement)"
 				[readonly]="subElement.isReadOnly" capitalize="true"
 				(focus)="subElement.ngFocusEvent && subElement.ngFocusEvent($event, subElement)" />
@@ -2676,8 +2677,7 @@ element().isVisible) {
 			(onFocusIn)="helpModalListener(element().displayLabelID, element().helpdoc_key, element().helpdoc_key)"
 			(onFocusOut)="element().ngBlurEvent && element().ngBlurEvent($event, element())"
 			(onContentReady)="htmlEditorOnContentReady($event)" [readOnly]="element().isReadOnly"
-			[value]="element().dataSource?.[element().bindValue]"
-			(valueChange)="updateElementValue($event)"></dx-html-editor>
+			[value]="element().dataSource?.[element().bindValue]"></dx-html-editor>
 	</span>
 </span>
 }
@@ -2716,8 +2716,7 @@ element().isVisible) {
 			(onFocusIn)="helpModalListener(element().displayLabelID, element().helpdoc_key, element().helpdoc_key)"
 			(onFocusOut)="element().ngBlurEvent && element().ngBlurEvent($event, element())"
 			(onContentReady)="htmlEditorOnContentReady($event)" name="{{element().bindValue}}"
-			[readOnly]="element().isReadOnly" [value]="element().dataSource?.[element().bindValue]"
-			(valueChange)="updateElementValue($event)"></dx-html-editor>
+			[readOnly]="element().isReadOnly" [value]="element().dataSource?.[element().bindValue]"></dx-html-editor>
 	</span>
 	<span style="height:24px;">
 		<tip-attachment-bar class="dropdown" [lang]="lang()" [settings]="element().attachmentSettings"
@@ -3004,12 +3003,12 @@ element().isVisible) {
 			<span [hidden]="!subElement.required || (element().assetInputType == 'undefined' && element().isRequired)"
 				class="required">*</span>
 			<input id="{{subElement.id}}" name="{{subElement.bindValue}}" type="text"
-				maxlength="{{subElement.maxlength}}" [ngModel]="element().dataSource?.[subElement.bindValue]"
+				maxlength="{{subElement.maxlength}}" [(ngModel)]="subElement.currentValue"
 				(click)="subElement.ngClickEvent && subElement.ngClickEvent($event, subElement)" style="width: 200px;"
 				class="customElementInputBox {{subElement.cssClass}}"
 				[ngClass]="{'required-field': subElement.required || (element().assetInputType == 'undefined' && element().isRequired)}"
-				(ngModelChange)="updateDataSourceProperty(subElement.bindValue, $event); subElement.ngChangeEvent && subElement.ngChangeEvent($event, element())"
-				(blur)="subElement.ngBlurEvent && subElement.ngBlurEvent($event, element())"
+				(ngModelChange)="subElement.ngChangeEvent && subElement.ngChangeEvent($event, element())"
+				(blur)="subElement.ngBlurEvent && subElement.ngBlurEvent($event, subElement)"
 				[readonly]="subElement.isReadOnly" capitalize="true"
 				(focus)="subElement.ngFocusEvent && subElement.ngFocusEvent($event, subElement)" />
 		</span>

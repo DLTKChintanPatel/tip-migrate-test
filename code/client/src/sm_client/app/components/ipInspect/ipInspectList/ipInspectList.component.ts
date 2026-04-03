@@ -121,6 +121,8 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                 this.domain.externalDomain.tab = 'IP';
                 if (this.isDisabledFromSFE()) {
                     this.domain.IPAccess = 'V';
+                } else {
+                    this.domain.IPAccess = 'E';
                 }
             }
             this.domain.locus.set('SFE');
@@ -184,6 +186,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
 
         this.ipInspectListGridConfig = this.getListGridConfig( this.lang() );
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent().getPivotInstance());
+        if (this.domain.isShopFloorIP()) {
+            setTimeout(() => { this.dataGrid()?.getGridInstance()?.repaint(); }, 100);
+        }
 
         if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
 			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.domain.dataGrid);

@@ -16,6 +16,7 @@ import jakarta.persistence.Basic;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Lob;
 
+import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
 import java.util.List;
@@ -95,7 +96,7 @@ public class GSetupDTO extends BaseDTO {
     private String embeddingApiKey;
     private String completionApiUrl;
     private String completionApiKey;
-    private Double aiAgentTemperature;
+    private BigDecimal aiAgentTemperature;
     private Long aiAgentMaxTokens;
     private Long aiAgentEmbeddingRateLimit;
     private String indexingOption;
@@ -686,11 +687,11 @@ public class GSetupDTO extends BaseDTO {
         this.completionApiKey = completionApiKey;
     }
 
-    public Double getAiAgentTemperature() {
+    public BigDecimal getAiAgentTemperature() {
         return aiAgentTemperature;
     }
 
-    public void setAiAgentTemperature(Double aiAgentTemperature) {
+    public void setAiAgentTemperature(BigDecimal aiAgentTemperature) {
         this.aiAgentTemperature = aiAgentTemperature;
     }
 

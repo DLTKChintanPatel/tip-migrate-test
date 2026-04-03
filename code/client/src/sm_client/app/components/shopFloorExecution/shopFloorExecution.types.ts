@@ -133,6 +133,8 @@ export type SfeTipQaUiElement = Omit<TipQaUiElement, "subElements"> & {
     subElements?: SfeTipQaUiElement[];
     machineEventName?: string;
     acceptPolingValueEventName?: string;
+    lastTypedValue?: string;  // Stores last typed value from ngChangeEvent, survives customElementData.set({}) resets
+    currentValue?: string;    // Bound directly by [(ngModel)] in the embedded template, always reflects what user typed
 }
 
 export type TransactMaterialGridData = SnTransactMaterialGridDataDTO & GLotTransactMaterialGridDataDTO & {

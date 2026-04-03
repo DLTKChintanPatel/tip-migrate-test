@@ -6223,8 +6223,6 @@ public class GageAndToolService {
                     }
                     gtCustTransDAO.saveOrUpdateOutTransactions(gtCustTrans, false);
                     logger.info("Customer Transaction saved successfully");
-                    // Fix for Bug 2499502: Update custodian in GT_MASTER
-                    updateGtMasterCustodian(gtTransRecordDTO.getToolNum(), gtTransRecordDTO.getBusinessUnit(), gtTransRecordDTO.getCustodian());
                     break;
                 case "E":
                     GtToolUse gtToolUse = gtToolUseDAO.getGtToolUse(gtTransRecordDTO.getGtToolUsePk());
@@ -6249,8 +6247,6 @@ public class GageAndToolService {
                     }
                     gtToolUseDAO.saveOrUpdateInTransactions(gtToolUse, false);
                     logger.info("Employee Transaction saved successfully");
-                    // Fix for Bug 2499502: Update custodian in GT_MASTER
-                    updateGtMasterCustodian(gtTransRecordDTO.getToolNum(), gtTransRecordDTO.getBusinessUnit(), gtTransRecordDTO.getCustodian());
                     break;
                 case "S":
                     GtVendUse gtVendUse = gtVendUseDAO.getVendUseByPk(gtTransRecordDTO.getGtVendUsePk());
@@ -6269,8 +6265,6 @@ public class GageAndToolService {
                     }
                     gtVendUseDAO.saveOrUpdateVendUse(gtVendUse, false);
                     logger.info("Supplier Transaction saved successfully");
-                    // Fix for Bug 2499502: Update custodian in GT_MASTER
-                    updateGtMasterCustodian(gtTransRecordDTO.getToolNum(), gtTransRecordDTO.getBusinessUnit(), gtTransRecordDTO.getCustodian());
                     break;
                 default:
                     break;
@@ -6290,23 +6284,19 @@ public class GageAndToolService {
         if (gtMaster != null) {
             boolean needsUpdate = false;
 
-            // Update custodian - handle both null and empty string (to allow clearing)
-            String newCustodian = gtTransRecordDTO.getCustodian();
-            String currentCustodian = gtMaster.getCustodian();
-            // Always update if value is present (including empty strings to allow clearing)
-            if (newCustodian != null && !newCustodian.equals(currentCustodian)) {
-                // Convert empty string to null for database
-                gtMaster.setCustodian(isNullorEmpty(newCustodian) ? null : newCustodian);
+            // Update custodian - normalize empty string to null, then compare
+            String newCustodian = isNullorEmpty(gtTransRecordDTO.getCustodian()) ? null : gtTransRecordDTO.getCustodian();
+            String currentCustodian = isNullorEmpty(gtMaster.getCustodian()) ? null : gtMaster.getCustodian();
+            if (!Objects.equals(newCustodian, currentCustodian)) {
+                gtMaster.setCustodian(newCustodian);
                 needsUpdate = true;
             }
 
-            // Update location code - handle both null and empty string (to allow clearing)
-            String newLocation = gtTransRecordDTO.getLocation();
-            String currentLocation = gtMaster.getLocationCode();
-            // Always update if value is present (including empty strings to allow clearing)
-            if (newLocation != null && !newLocation.equals(currentLocation)) {
-                // Convert empty string to null for database
-                gtMaster.setLocationCode(isNullorEmpty(newLocation) ? null : newLocation);
+            // Update location code - normalize empty string to null, then compare
+            String newLocation = isNullorEmpty(gtTransRecordDTO.getLocation()) ? null : gtTransRecordDTO.getLocation();
+            String currentLocation = isNullorEmpty(gtMaster.getLocationCode()) ? null : gtMaster.getLocationCode();
+            if (!Objects.equals(newLocation, currentLocation)) {
+                gtMaster.setLocationCode(newLocation);
                 needsUpdate = true;
             }
 

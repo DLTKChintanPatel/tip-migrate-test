@@ -247,16 +247,30 @@ public class ObsoleteCleanupTasklet implements Tasklet {
                     List<String> delaBus = dmsnToBuList.getOrDefault(dmsn, Collections.emptyList());
                     Map<String, String> tipBuStatuses = tipStatusesByDmsnBu.getOrDefault(dmsn, Collections.emptyMap());
 
+                    // True only when TIP DB returned zero rows for this DMSN — the document
+                    // was physically deleted from DM_DOCUMENT and is safe to purge from dela.
+                    // If TIP DB has the DMSN under ANY BU, the DMSN still exists; a null lookup
+                    // below just means a BU-code mismatch (e.g. "PRD" vs "CP8"), not deletion.
+                    boolean dmsnAbsentFromTip = tipBuStatuses.isEmpty();
+
                     for (String bu : delaBus) {
                         String currentStatus = tipBuStatuses.get(bu);
                         if (currentStatus == null) {
-                            // (DMSN, BU) not found in TIP DB at all — safe to purge
-                            logger.debug("  DMSN={} BU={} not found in TIP DB — marking obsolete", dmsn, bu);
-                            obsolete.computeIfAbsent(dmsn, k -> new LinkedHashSet<>()).add(bu);
-                        } else if ("OBS".equals(currentStatus) || "VD".equals(currentStatus)) {
-                            logger.debug("  DMSN={} BU={} status='{}' in TIP DB — marking obsolete", dmsn, bu, currentStatus);
-                            obsolete.computeIfAbsent(dmsn, k -> new LinkedHashSet<>()).add(bu);
+                            if (dmsnAbsentFromTip) {
+                                // DMSN not in TIP DB under any BU — document physically deleted → purge
+                                logger.debug("  DMSN={} BU={} — DMSN absent from TIP DB entirely, marking obsolete", dmsn, bu);
+                                obsolete.computeIfAbsent(dmsn, k -> new LinkedHashSet<>()).add(bu);
+                            } else {
+                                // DMSN exists in TIP DB but not under this BU — likely a BU-code
+                                // mismatch between the indexing environment and the current DB.
+                                // Skip conservatively to avoid wiping valid indexed content.
+                                logger.warn("  DMSN={} BU={} not matched in TIP DB (DMSN exists under BUs: {}) — skipping conservatively",
+                                    dmsn, bu, tipBuStatuses.keySet());
+                            }
                         }
+                        // JMW-0005: OBS/VD docs are intentionally kept in the DELA index.
+                        // DelaPermissionFilterService Rule 3 controls visibility at query time
+                        // based on DmType.alwViewObsDoc / alwViewSupersededDoc per DM Type.
                         // REL/WE/WA/WR → still active, leave in dela
                     }
                 }

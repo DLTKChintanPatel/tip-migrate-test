@@ -87,7 +87,7 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     subscribedRecords: number[];
     showTaskPlanningDetail: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
-    allAttachmentBarSettings: TipAttachmentSettings[];
+    allAttachmentBarSettings: TipAttachmentSettings[] = [];
     lockedByOther: boolean;
     supplierRestrictionObj: any;
     defaultContacts: any[];

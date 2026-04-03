@@ -132,11 +132,11 @@ public class PaginationUtilDAO extends BaseDAO {
                     "    ORDER BY GSETUP_SN DESC\n" +
                     ")");
         } else {
+            // Oracle: ROWNUM filter in WHERE applies before ORDER BY, so wrap in subquery to sort first
             sql.append(" " + cteName + " AS (\n" +
                     "    SELECT CASE WHEN ACTIVATE_EXPORT_CONTROL='T' THEN 1 ELSE 0 END ACTIVATE_EXPORT_CONTROL\n" +
-                    "    FROM G_SETUP " + lockString + "\n" +
-                    "    WHERE ROWNUM = 1\n"+
-                    "    ORDER BY GSETUP_SN DESC\n" +
+                    "    FROM (SELECT ACTIVATE_EXPORT_CONTROL FROM G_SETUP " + lockString + " ORDER BY GSETUP_SN DESC)\n" +
+                    "    WHERE ROWNUM = 1\n" +
                     ")");
         }
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
@@ -727,13 +727,23 @@ public class PaginationUtilDAO extends BaseDAO {
         appendSortClause(sql, params, sortOptions, queryAlias);
 
         if (!Boolean.TRUE.equals(params.getExportingData())) {
-            getSkipAndTakeRowQueryString(loadOptions, sql);
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                // SQL Server: use named parameters for OFFSET/FETCH
+                getSkipAndTakeRowQueryString(loadOptions, sql);
+            } else {
+                // Oracle: embed literal values to avoid Hibernate named-parameter recognition issues
+                sql.append(" OFFSET ").append(skipRows).append(" ROWS ");
+                if (takeRows > 0) {
+                    sql.append("FETCH NEXT ").append(takeRows).append(" ROWS ONLY ");
+                }
+            }
         }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery<Object[]> query = session.createNativeQuery(sql.toString(), Object[].class);
 
-        if (!Boolean.TRUE.equals(params.getExportingData())) {
+        if (!Boolean.TRUE.equals(params.getExportingData())
+                && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             query.setParameter("skipRows", skipRows);
             if (takeRows > 0) {
                 query.setParameter("takeRows", takeRows);
@@ -791,7 +801,8 @@ public class PaginationUtilDAO extends BaseDAO {
                 .append("   FROM ").append(params.getBaseCte().getCteName()).append(" baseRecord").append(getNolockString())
                 .append("   LEFT JOIN ").append(itemMasterInfoCte.getCteName()).append(" IMI").append(getNolockString())
                 .append("   ON (baseRecord.").append(pnColumn).append(" = IMI.PART_NUMBER) \n")
-                .append("   CROSS APPLY ").append(exportControlActiveCte.getCteName()).append(" ECA").append(getNolockString())
+                .append("   CROSS JOIN ").append(exportControlActiveCte.getCteName()).append(" ECA")
+                .append(getNolockString())
                 .append("   WHERE 1 = 1 \n")
                 // apply export control and proprietary logic
                 .append("   AND ")
@@ -809,9 +820,7 @@ public class PaginationUtilDAO extends BaseDAO {
             } else {
                 sql.append(" DESC");
             }
-            if (params.getTiebreakerOrderByColumn() != null) {
-                sql.append(", ").append(queryAlias).append(".").append(params.getTiebreakerOrderByColumn()).append(" ASC");
-            }
+            appendTiebreakerColumns(sql, params, queryAlias);
             return;
         }
         StringBuilder sortQueryString = new StringBuilder();
@@ -835,7 +844,19 @@ public class PaginationUtilDAO extends BaseDAO {
         } else {
             sql.append(sortQueryString);
         }
-        if (params.getTiebreakerOrderByColumn() != null) {
+        appendTiebreakerColumns(sql, params, queryAlias);
+    }
+
+    private void appendTiebreakerColumns(StringBuilder sql, PaginationQueryParams params, String queryAlias) {
+        if (params.getTiebreakerOrderByColumns() != null && !params.getTiebreakerOrderByColumns().isEmpty()) {
+            for (String col : params.getTiebreakerOrderByColumns()) {
+                sql.append(", ").append(queryAlias).append(".").append(col).append(" ASC");
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    sql.append(" NULLS FIRST");
+                }
+                sql.append("\n");
+            }
+        } else if (params.getTiebreakerOrderByColumn() != null) {
             sql.append(", ").append(queryAlias).append(".").append(params.getTiebreakerOrderByColumn()).append(" ASC\n");
         }
     }

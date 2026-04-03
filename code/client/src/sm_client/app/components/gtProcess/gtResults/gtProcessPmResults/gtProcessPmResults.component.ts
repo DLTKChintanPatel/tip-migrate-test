@@ -344,7 +344,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                         if (data.message) {
                             this.warningMessage = this.getVariMessage(data.message);
                             showModal('#gtPrevMaintResultsWarningModal');
-                        } else if ( data.isLocked && this.domain.lockedByOther) {
+                        } else if ( data.isLocked && this.domain.lockedByOther()) {
                             this.setScreenViewOnly();
                             if (data.lockedBy != this.userData.loginId) {
                                 this.warningMessage = this.generateRecordLockInfoMessage(data);
@@ -1375,7 +1375,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                     doLogout = false;
                 } else {
                     if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
-                        this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
+                        this.domain.wasRecordLockbyOther = this.domain.lockedByOther();
                         super.unlockRecord(this.domain.gtSelectRow().gtsn);
                     }
                     if (transitionInfo.goingToState.includes("/app/gtprocess")) {

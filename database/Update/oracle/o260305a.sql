@@ -178,11 +178,12 @@ BEGIN
       END;
 
       -- G_SETUP: DELA Enable/Disable Flag --
+      -- DELA_ENABLED defaults to 0: DELA is opt-in — admin must explicitly enable after configuring Python + AI keys.
       -- UPDATE via EXECUTE IMMEDIATE to avoid compile-time column resolution error
       BEGIN
         EXECUTE IMMEDIATE 'ALTER TABLE G_SETUP ADD DELA_ENABLED NUMBER(1,0)';
-        EXECUTE IMMEDIATE 'UPDATE G_SETUP SET DELA_ENABLED = 1 WHERE DELA_ENABLED IS NULL';
-        dbms_output.put_line('Column DELA_ENABLED added to G_SETUP, all existing records set to 1 (enabled)');
+        EXECUTE IMMEDIATE 'UPDATE G_SETUP SET DELA_ENABLED = 0 WHERE DELA_ENABLED IS NULL';
+        dbms_output.put_line('Column DELA_ENABLED added to G_SETUP, all existing records set to 0 (disabled)');
         EXCEPTION
           WHEN column_exists THEN
             dbms_output.put_line('Column DELA_ENABLED already exists in G_SETUP');

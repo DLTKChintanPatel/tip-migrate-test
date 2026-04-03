@@ -30,7 +30,7 @@
         </div>
         <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT}}">
             <button id='auditProcessButton1' [disabled]="!allowCopyToClipboard()" class="btn btn-link" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></button>
-        </div>   
+        </div>
     </div>
     <div class="pull-right">
         <!-- <div class="div-display-inline"> -->
@@ -64,7 +64,7 @@
         <!-- </div> -->
     </div>
     <div class="pull-right">
-        <button id='auditProcessButton2' class="btn btn-primary btn-md" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn() == 0 && !domain.lockedByOther()"><i class="fa fa-lock fa-lg"></i></button>
+        <button id='auditProcessButton2' class="btn btn-primary btn-md" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn() == 0 && !domain.lockedByOther()" [disabled]="!domain.lockedByOther()"><i class="fa fa-lock fa-lg"></i></button>
         <button id='auditProcessButton3' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn() != 0 || domain.lockedByOther()"><i class="fa fa-unlock fa-lg"></i></button>
 
 		@if (!isHidden()) {
@@ -82,7 +82,7 @@
         <button id='auditProcessButton11' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!canSaveOrCancelAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
         <button id='auditProcessButton12' class="btn" attr.title="{{lang().AUDIT_TRAIL}}" [disabled]="!domain.sequenceNumber" [hidden]="domain.getQuery().rStatus == 'I' || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
         <button id='auditProcessButton13' class="btn btn-primary btn-md" attr.title="{{lang().REACTIVATE}}" type="button" name="button" [hidden]="!viewReactivateButton()"  (click)="reactivateWarning()">{{lang().REACTIVATE}}</button>
-        <button id='auditProcessButton14' class="btn" attr.title="{{lang().DOWNLOAD_REPORT}}" [disabled]="!canPrintOrPreviewReport()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>        
+        <button id='auditProcessButton14' class="btn" attr.title="{{lang().DOWNLOAD_REPORT}}" [disabled]="!canPrintOrPreviewReport()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
 </h4>
 <div style="clear:both;">
@@ -145,7 +145,7 @@
                 <button id='auditProcessButton22' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="amTypeSelectOkClick()">{{lang().OK}}</button>
             </div>
         </div>
-    </div> 
+    </div>
 </div>
 
 <!--Reverse Completed Warning -->
@@ -193,7 +193,7 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
 
 <!-- Delete Warning -->
 <div class="modal" id="deleteWarning" tabindex="-1" role="dialog" data-backdrop="static">
@@ -208,7 +208,7 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
 
 <!-- General AM Warning -->
 <div class="modal" id="generalWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
@@ -237,7 +237,7 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
 
 <!-- CA Process Print -->
 <div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
@@ -246,7 +246,7 @@
             <div class="modal-header">
                 <button id='auditProcessButton32' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{lang().AUDIT_MANAGEMENT_REPORT}}</h5>
-                <div class="modal-title text-right">    
+                <div class="modal-title text-right">
                     <button id='auditProcessButton33' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
                     <button id='auditProcessButton34' type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
                     <button id='auditProcessButton35' type="button" class="btn-sm btn-primary" (click)="downloadProcessReport()" [disabled]="processReport().useEmail"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
@@ -285,12 +285,12 @@
                                     <label>{{lang().PRINT_LIST_OF_ALL_AUDIT_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
-                            
+
                         </fieldset>
                     </div>
                     <div class="col-sm-6">
                         <fieldset class="scheduler-border">
-                            <div class="row"> 
+                            <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{lang().PRINT_RELATED_ATTACHMENTS}}</label>

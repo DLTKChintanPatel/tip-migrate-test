@@ -2991,7 +2991,7 @@ constructor(
         if (!this.chRecord?.customerNumber || this.chRecord.customerNumber.trim() === '') {
             // If no customer but part numbers exist, block save
             if (hasPartNumbers) {
-                this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SELECT_A_CUSTOMER_BEFORE_ENTERING_PART_NUMBER"), MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.messageDialogBoxService.show(this.getVariMessage("CUSTOMER_REQUIRED_FOR_ASSOCIATED_PART_NUMBER"), MESSAGE_DIALOG_BOX.OK).then(() => {
                     mainResolve(false);
                 });
                 return;

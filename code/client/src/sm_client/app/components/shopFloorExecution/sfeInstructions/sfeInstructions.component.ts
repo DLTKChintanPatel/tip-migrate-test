@@ -21,7 +21,7 @@ import { SnCustDataCalcHistDTO } from "src/sm_client/app/common/dataservice/dto/
 import { GetGUiAssetSpecDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGUiAssetSpecDataRequestDTO.model";
 import { GUiAssetSpecData } from "src/sm_client/app/common/dataservice/domain/gUiAssetSpecData.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { SfeSnCustomElementDataDTO, SfeTipQaUiElement } from "../shopFloorExecution.types";
+import { SfeCustomElementsInfo, SfeSnCustomElementDataDTO, SfeTipQaUiElement } from "../shopFloorExecution.types";
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TimeLapseOperationDataRowDTO } from "src/sm_client/app/common/dataservice/dto/timeLapseOperationDataRowDTO.model";
@@ -29,6 +29,7 @@ import { findDataGridByContainerName, GridComponent } from "src/sm_client/app/co
 import { SnAssetCustomDataSaveDTO } from "src/sm_client/app/common/dataservice/dto/snAssetCustomDataSaveDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { CustomElementGetSaveDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model";
+import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import { SnCustomData } from "src/sm_client/app/common/dataservice/domain/snCustomData.model";
 import { SfeBatchRecords } from "src/sm_client/app/common/dataservice/domain/sfeBatchRecords.model";
 import { OperationStepBatchDTO } from "src/sm_client/app/common/dataservice/dto/operationStepBatchDTO.model";
@@ -97,6 +98,9 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     viewOverrideAttahmentComponent = viewChild<GridComponent>('viewOverrideAttachment');
     specInstDisplayComponent = viewChild<SpecInstComponent>('specInstDisplayForSfeInt');
 
+    private _fallbackInstElements: SfeTipQaUiElement[] = [];
+    private _fallbackCustomRecordDetail: any = null;
+
     constructor(public sfeInstructionsService: SfeInstructionsService, public domain: ShopFloorExecutionDomain, public shopFloorExecutionService: ShopFloorExecutionService, public tipSharedService: TipSharedService, router: Router) {
             super("sfeInstructions", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
     }
@@ -142,9 +146,9 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
         this.subscribeToEventQueueService(this.domain, "BATCH_NUMBER_UPDATE", () => {
             self.customElementInstData = {};
-            self.buildCustomDataInstElement();
-            self.updateInstView(self.customInstElementsDataFromDb, null, self.domain.currentSelectedBatch());
-            
+            self.buildCustomDataInstElement().then(() => {
+                self.updateInstView(self.customInstElementsDataFromDb, null, self.domain.currentSelectedBatch());
+            });
         })
 
         this.subscribeToEventQueueService(this.domain, "FOCUS_ON_INSTRUCTION_DATA_SEGMENT", () => {
@@ -262,6 +266,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         // this.router.navigate(['error'], { queryParams: { "data": data.message }  });
                     }
                     this.instructionData = data;
+                    this._fallbackInstElements = []; // clear stale fallback on new instruction load
+                    this._fallbackCustomRecordDetail = null;
                     if (this.instructionData.instructionData.length > 1) {
                         this.currentIndex = -1;
                     } else {
@@ -351,11 +357,11 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             //     //$("#opInstDiv").html("");
             //     document.getElementById('opInstDiv').appendChild(div);
             // }
-            this.customDataCaptureInstView.set(this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customElementsData as SfeTipQaUiElement[] : []);
-            this.populateInstPkToCustomElement( this.customDataCaptureInstView(), this.instructionData.instructionData[this.currentIndex]);
+            this.customDataCaptureInstView.set(this.currentIndex >= 0 && this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customElementsData as SfeTipQaUiElement[] : []);
+            this.customRecordDetail = this.currentIndex >= 0 && this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customRecordDetail : null;
+            this.populateInstPkToCustomElement( this.customDataCaptureInstView(), this.currentIndex >= 0 ? this.instructionData.instructionData[this.currentIndex] : null);
             let timeLapseElement = this.customDataCaptureInstView().find(element => element.elementType === 'timeLapseEvent');
-            this.setTimeLapseRowsInfo(timeLapseElement, "specificInstructions", this.customDataCaptureInstView().indexOf(timeLapseElement), this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].snSpecInstructionsPk : null);
-            this.customRecordDetail = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customRecordDetail : null;
+            this.setTimeLapseRowsInfo(timeLapseElement, "specificInstructions", this.customDataCaptureInstView().indexOf(timeLapseElement), this.currentIndex >= 0 && this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].snSpecInstructionsPk : null);
 
             // Set ModuleFk and ModuleRev
             if (this.customRecordDetail) {
@@ -376,7 +382,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         }
     }
 
-    buildCustomDataInstElement(): void {
+    buildCustomDataInstElement(): Promise<void> {
         this.setSpecificInstructions();
         this.allAttachmentBarSettings = [];
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(null);
@@ -385,6 +391,10 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
             || !this.doesUserHaveSkill());
         this.initializeCustomDataMeasurementVariables();
+        let elementTypesThatRequiresToFetchMetaData = this.getElementTypesThatRequiresToFetchMetaData();
+        let customElementCounter = 0;
+        let resolveFunc: () => void;
+        let promise = new Promise<void>((resolve) => resolveFunc = resolve);
         if (this.customDataCaptureInstView() != null) {
             this.customDataCaptureInstView().forEach(element => {
                 element.drawRedBackGround = false;
@@ -524,6 +534,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                     this.updateTimeLapseView();
                                 }
                             }
+                            customElementCounter += 1;
+                            if (customElementCounter == this.customDataCaptureInstView().length) { resolveFunc(); }
                         });
                     });
                 }
@@ -557,6 +569,11 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 if (element.elementType == 'recordAsset' && element.assetInputType == 'undefined') {
                     this.buildRecordAssetElementForUndefinedInputType(element);
                 } else if (element.elementType === 'recordAsset') {
+                    if (!this.customRecordDetail) {
+                        customElementCounter += 1;
+                        if (customElementCounter == this.customDataCaptureInstView().length) { resolveFunc(); }
+                        return;
+                    }
                     let getAssetSpecParam: GetGUiAssetSpecDataRequestDTO = {
                         "GUiCustomRecordsPk": this.customRecordDetail.guiCustomRecordsPk,
                         "GUiElementsId":      element.elementId,
@@ -611,6 +628,12 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                     elem.labelOrig = elem.label;
                                     elem.groupNo = groupsToShow[j].groupNo;
                                     elem.bindValue = this.formKeyForRecordAssetDataSegment(element.elementId, groupsToShow[j].groupNo, element.assetInputType);
+                                    const capturedElem = elem;
+                                    capturedElem.ngChangeEvent = (event: Event) => {
+                                        const value = event as unknown as string;
+                                        this.customElementInstData[capturedElem.bindValue] = value;
+                                        this.customeElementDataInstUpdated();
+                                    };
                                     subElements.push(elem);
                                 }
                             } else {
@@ -621,7 +644,21 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                             }
                             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(subElements);
                             element.subElements = subElements;
+                            // Sync subelement dataSource and seed element.dataSource from saved data.
+                            element.subElements.forEach(subElement => {
+                                subElement.dataSource = element.dataSource;
+                                let savedVal = this.customElementInstData[subElement.bindValue];
+                                if ((savedVal === undefined || savedVal === null) && this.domain.recordAssetSavedData) {
+                                    const record = this.domain.recordAssetSavedData.find((r: any) => r.groupNo === subElement.groupNo);
+                                    if (record && record.assetValue) {
+                                        savedVal = record.assetValue;
+                                        this.customElementInstData[subElement.bindValue] = savedVal;
+                                    }
+                                }
+                            });
                         }
+                        customElementCounter += 1;
+                        if (customElementCounter == this.customDataCaptureInstView().length) { resolveFunc(); }
                     });
                     // element.ngBlurEventName = 'assetNumberLostFocus';
                     // element.ngfocusEventName = 'assetNumberGotFocus';
@@ -646,6 +683,10 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     //     element.id = element.id + spec;
                     // }
                 }
+                if (!elementTypesThatRequiresToFetchMetaData.includes(element.elementType) || (element.assetInputType == 'undefined')) {
+                    customElementCounter += 1;
+                    if (customElementCounter == this.customDataCaptureInstView().length) { resolveFunc(); }
+                }
             });
             //this.assignUILayoutDataSources( this.customDataCaptureInstView());
             let self = this;
@@ -666,7 +707,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureInstView()], this);
             const specInstDisplay = this.specInstDisplayComponent();
             if (specInstDisplay) {
-                specInstDisplay.buildSpecificInstructionView( this.customDataCaptureInstView(), this.memoText);
+                specInstDisplay.buildSpecificInstructionView(this.customDataCaptureInstView(), this.memoText);
                 this.domain.customDataCalcDataGridsOnInstruction = specInstDisplay.getAllCustomDataCalcDataGrids();
                 this.domain.sfeTimeLapseInfoDataGridsOnInstruction = specInstDisplay.getAllTimeLapseDataGrids();
             }
@@ -686,16 +727,23 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             //Get data grid instances and initialize grid helpers for all the time lapse info grids
             let timeLapseElements: SfeTipQaUiElement[] = this.customDataCaptureInstView().filter(element => element.elementType == "timeLapseEvent");
             timeLapseElements.forEach(timeLapseElement => {
-                timeLapseElement.dataGrid = findDataGridByContainerName(this.domain.sfeTimeLapseInfoDataGridsOnInstruction, 
+                timeLapseElement.dataGrid = findDataGridByContainerName(this.domain.sfeTimeLapseInfoDataGridsOnInstruction,
                     this.sfeTimeLapseInfoGridContainer + timeLapseElement.elementId.toString());
                 if (timeLapseElement.dataGrid) {
-                    this.sfeTimeLapseInfoGridHelper.set(timeLapseElement.elementId, new GridHelper(this.tipSharedService.angularDataService, 
-                        this.sfeTimeLapseInfoGridContainer + timeLapseElement.elementId.toString(), this.sfeTimeLapseInfoGridGenericName, 
+                    this.sfeTimeLapseInfoGridHelper.set(timeLapseElement.elementId, new GridHelper(this.tipSharedService.angularDataService,
+                        this.sfeTimeLapseInfoGridContainer + timeLapseElement.elementId.toString(), this.sfeTimeLapseInfoGridGenericName,
                         timeLapseElement.dataGrid.getGridInstance()));
                 }
             })
 
+            // Resolve immediately if no elements need async loading
+            if (this.customDataCaptureInstView().length === 0) {
+                resolveFunc();
+            }
+        } else {
+            resolveFunc();
         }
+        return promise;
     }
 
     setElementReadOnly(element: SfeTipQaUiElement): void {
@@ -1055,7 +1103,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         if (!failed) {
             this.validateAllRecordAssetNumberElementData( this.customDataCaptureInstView()).then(() => {
                 this.saveCustomInstElementsData(dataToSave);
-            });
+            }).catch(() => {});
         }
     }
 
@@ -1106,6 +1154,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         this.isCustomElementEdited.set(false);
                         this.customCalcNeedToBeSaved = false;
                         this.domain.isBatchRecordEdited.set(false);
+                        this.domain.isNewBatch = false;
                         this.unlockBatchRecord(this.domain.currentSelectedBatch().sfeBatchRecordsPk);
                         this.domain.batchInfoFetchedAfterSaving = false;
                         this.getSavedElementsInstData();
@@ -1260,23 +1309,76 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 this.domain.timeLapseNonSerializedBatchSelectGridConfig = this.getTimeLapseNonSerializedBatchSelectGridConfig();
             }
 
-            let elementIdList = [];
-            if ( this.customDataCaptureInstView()) {
-                for (let key in this.customDataCaptureInstView()) {
-                    if (this.customDataCaptureInstView()[key] && this.customDataCaptureInstView()[key].elementId) {
-                        elementIdList.push(this.customDataCaptureInstView()[key].elementId);
+            let buildElementIdList = () => {
+                let list: number[] = [];
+                if (this.customDataCaptureInstView()) {
+                    for (let key in this.customDataCaptureInstView()) {
+                        if (this.customDataCaptureInstView()[key]?.elementId) {
+                            list.push(this.customDataCaptureInstView()[key].elementId);
+                        }
                     }
                 }
-            }
+                return list;
+            };
 
-            this.getMinStepSn(null).then(minStepSn => {
-                if (minStepSn) {
-                    this.elementIdSn = minStepSn;
-                    return this.getSavedElementsInstDataByMinStepSn(minStepSn, elementIdList, snTransHistSn); // ModuleSn
-                } else {
-                    return;
+            let elementIdList = buildElementIdList();
+
+            // Fall back to getAllCustomElements if no elements are embedded in the spec text
+            const fallback = elementIdList.length === 0
+                ? this.loadInstCustomElementsFromOperationFallback()
+                : Promise.resolve();
+
+            return fallback.then(() => {
+                if (elementIdList.length === 0) {
+                    elementIdList = buildElementIdList(); // rebuild after fallback populated view
                 }
+                this.getMinStepSn(null).then(minStepSn => {
+                    if (minStepSn) {
+                        this.elementIdSn = minStepSn;
+                        return this.getSavedElementsInstDataByMinStepSn(minStepSn, elementIdList, snTransHistSn); // ModuleSn
+                    } else {
+                        // Brand new step - no stepSn yet; still render the custom elements with empty data
+                        return this.buildCustomDataInstElement().then(() => {
+                            this.updateInstView([], snTransHistSn, this.domain.currentSelectedBatch());
+                        });
+                    }
+                });
             });
+        });
+    }
+
+    // Fallback: load custom elements via getAllCustomElements when customElementsData is absent
+    private loadInstCustomElementsFromOperationFallback(): Promise<void> {
+        const operationStepObj = this.domain.currentOperationInfo?.woOperationStepRecord;
+        const goperationPk = operationStepObj?.goperationPk;
+        const opcodeRevision = operationStepObj?.opcodeRevision;
+        if (!goperationPk || goperationPk == 0 || !opcodeRevision || opcodeRevision == 0) {
+            return Promise.resolve();
+        }
+        const params: CustomElementGetRequestDTO = {
+            "moduleFk":   goperationPk,
+            "moduleRev":  opcodeRevision,
+            "moduleName": "SN",
+            "screenName": "shopData"
+        };
+        return firstValueFrom(this.sfeInstructionsService.getAllCustomElements(params)).then((data: SfeCustomElementsInfo) => {
+            if (!data || data.message || !data.elements || data.elements.length === 0) {
+                return;
+            }
+            const elements = this.getElementsByLevel(data.elements, "O") as SfeTipQaUiElement[];
+            if (elements.length === 0) return;
+            for (let i = 0; i < elements.length; i++) {
+                elements[i].id = elements[i].elementId;
+                elements[i].isRequired = (elements[i].isRequired === "T" || elements[i].isRequired == true) ? true : false;
+            }
+            this._fallbackInstElements = elements; // persist so setSpecificInstructions can restore on re-entry
+            this._fallbackCustomRecordDetail = data.customRecordDetail || null;
+            this.customDataCaptureInstView.set(elements);
+            if (data.customRecordDetail) {
+                this.customRecordDetail = data.customRecordDetail;
+                this.setHasCustomElementData(data.customRecordDetail.moduleFk, data.customRecordDetail.moduleRev, data.customRecordDetail.moduleName);
+            }
+            this.domain.sfeInstEnableCustomDataCapture = elements.length > 0;
         });
     }
 
@@ -1289,7 +1391,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 "businessUnit":  this.userData.businessUnit,
                 "screenName":    "specificInstructions"
             };
-            return firstValueFrom(this.sfeInstructionsService.getSavedCustomElementDataForSn(params)).then(data => {
+            // Use getSavedCustomElementDataForSnAll to include records saved under any screenName
+            return firstValueFrom(this.sfeInstructionsService.getSavedCustomElementDataForSnAll(params)).then(data => {
                 let message = data.message;
                 if (message) {
                     this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
@@ -1297,20 +1400,25 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     if (data.customElementsData) {
                         //this.customDataCaptureInstView.set(data.customElementsData);
                         this.customInstElementsDataFromDb = data.customElementsData;
+                        // Always update recordAssetSavedData to clear stale data from previous steps
+                        this.domain.recordAssetSavedData = (data.assetCustomData && data.assetCustomData.length > 0) ? data.assetCustomData : [];
                         if (data.assetCustomData && data.assetCustomData.length > 0) {
-                            this.domain.recordAssetSavedData = data.assetCustomData;
+                        } else {
                         }
                         this.domain.customElementsInstDataFromDb = data.customElementsData;
                         this.customElementInstData = {};
-                        this.buildCustomDataInstElement();
-                        this.updateInstView(data.customElementsData, snTransHistSn, this.domain.currentSelectedBatch());
+                        // Run updateInstView after buildCustomDataInstElement so subElements exist
+                        this.buildCustomDataInstElement().then(() => {
+                            this.updateInstView(data.customElementsData, snTransHistSn, this.domain.currentSelectedBatch());
+                        });
                         //this.updateInstView(this.instructionData.instructionData[this.currentIndex].customElementsData);
                     } else {
-                        const specInstDisplay = this.specInstDisplayComponent();
-                        if (specInstDisplay) {
-                            specInstDisplay.clearViewContaienrRef();
-                            specInstDisplay.buildSpecificInstructionView([], this.memoText);
-                        }
+                        // No saved data (brand new step) - still render the elements so user can enter values
+                        this.domain.recordAssetSavedData = [];
+                        this.customElementInstData = {};
+                        this.buildCustomDataInstElement().then(() => {
+                            this.updateInstView([], snTransHistSn, this.domain.currentSelectedBatch());
+                        });
                     }
                 }
             });
@@ -1444,6 +1552,11 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 if (element.subElements && element.subElements.length > 0) {
                     element.subElements.forEach(subElement => {
                         subElement.dataSource = element.dataSource;
+                        // Seed currentValue so [(ngModel)] binding shows the saved value
+                        const savedVal = this.customElementInstData[subElement.bindValue];
+                        if (savedVal !== undefined && savedVal !== null) {
+                            subElement.currentValue = savedVal;
+                        }
                     });
                 }
             });
@@ -1454,6 +1567,10 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         }
         this.customDataCalcIndex = 0;
         this.customDataCalc(snTransHistSn);
+        // Refresh signal to trigger OnPush change detection after seeding currentValue
+        if (recordAssetElements && recordAssetElements.length > 0) {
+            this.customDataCaptureInstView.set([...this.customDataCaptureInstView()]);
+        }
     }
 
     clearCustomDataCaptureElementValues(customDataCaptureInst: SfeTipQaUiElement): void {
@@ -1931,7 +2048,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         if (!failed) {
             this.validateAllRecordAssetNumberElementData( this.customDataCaptureInstView()).then(() => {
                 this.saveCustomInstElementsData(this.dataToSave);
-            });
+            }).catch(() => {});
         }
     }
 
@@ -2128,9 +2245,11 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             }
         });
         this.customElementInstData = {};
-        this.buildCustomDataInstElement();
-        this.updateInstView(this.domain.customElementsInstDataFromDb, null, this.domain.currentSelectedBatch());
-        uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureInstView()], this);
+        // Run updateInstView after buildCustomDataInstElement so subElements exist
+        this.buildCustomDataInstElement().then(() => {
+            this.updateInstView(this.domain.customElementsInstDataFromDb, null, this.domain.currentSelectedBatch());
+            uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureInstView()], this);
+        });
     }
 
     doFocus(): void {
@@ -2151,8 +2270,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     batchCreateDisable(): boolean {
         return this.domain.currentOperationInfo.woOperationStepRecord?.stepQty <= 1 || this.domain.isBatchRecordEdited() || this.domain.orderQty === this.domain.totalBatchQty
-        || this.domain.sfeViewOnly() || this.domain.readonlyOpSteps() || this.domain.readonlyGroupOpStep()
-        || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
-        || this.domain.currentOperationInfo.isOperationReadOnly || !this.doesUserHaveSkill();
+            || this.domain.sfeViewOnly() || this.domain.readonlyOpSteps() || this.domain.readonlyGroupOpStep()
+            || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
+            || this.domain.currentOperationInfo.isOperationReadOnly || !this.doesUserHaveSkill();
     }
 }
