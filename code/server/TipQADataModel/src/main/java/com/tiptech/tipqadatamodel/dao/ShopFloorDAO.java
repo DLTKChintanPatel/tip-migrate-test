@@ -229,6 +229,9 @@ public class ShopFloorDAO extends BaseDAO {
             for (String crit : qOptions.getCriteria()) {
                 if (crit.contains("G_WORK_ORDER_OPERATION_STEPS.")) {
                     rewrittenCriteria.add(rewriteGwoosToExists(crit));
+                } else if (crit.contains("G_WORK_ORDERS.WO_OFFSET")
+                        || crit.contains("G_WORK_ORDERS.WO_PRIORITY")) {
+                    rewrittenCriteria.add(rewriteNumericColumnTextOp(crit));
                 } else {
                     rewrittenCriteria.add(crit);
                 }
@@ -413,6 +416,18 @@ public class ShopFloorDAO extends BaseDAO {
                + " WHERE gwoos_f.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER"
                + " AND gwoos_f.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT"
                + " AND " + condition + ")";
+    }
+
+    /**
+     * Rewrites a saved-query criteria string for a numeric WO column (WO_OFFSET, WO_PRIORITY)
+     * that was built with a text-style operation (LIKE, quoted equals) from Q_FIELD.
+     * Wraps the column reference in CAST(... AS VARCHAR(50)) so text templates work safely
+     * on both SQL Server and Oracle without an implicit numeric-to-varchar conversion error.
+     */
+    private String rewriteNumericColumnTextOp(String crit) {
+        return crit
+                .replace("G_WORK_ORDERS.WO_OFFSET",   "CAST(G_WORK_ORDERS.WO_OFFSET AS VARCHAR(50))")
+                .replace("G_WORK_ORDERS.WO_PRIORITY",  "CAST(G_WORK_ORDERS.WO_PRIORITY AS VARCHAR(50))");
     }
 
     private void addSfeWorkOrderQueryConditions(
