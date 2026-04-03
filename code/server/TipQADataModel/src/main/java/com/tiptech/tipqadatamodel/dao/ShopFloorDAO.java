@@ -731,7 +731,8 @@ public class ShopFloorDAO extends BaseDAO {
                 .baseCte(baseCte)
                 .defaultOrderByColumn(req.getIsInspectionQuery() ? "DATE_ADDED" : "G_WORK_ORDERS_PK")
                 .orderAscendingByDefault(req.getIsInspectionQuery())
-                .tiebreakerOrderByColumn(req.getIsInspectionQuery() ? null : "BATCH_NUMBER")
+                .tiebreakerOrderByColumns(req.getIsInspectionQuery() ? null :
+                        java.util.Arrays.asList("STEP_ORDER", "STEP_ORDER_SUB", "BATCH_NUMBER"))
                 .columnMapping(SfeWorkOrderRouteColumns.toMap())
                 .filterClauseModifier(this::applyFilterPlaceholderReplacements)
                 .sortClauseModifier(this::applySortPlaceholderReplacements)

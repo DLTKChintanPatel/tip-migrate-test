@@ -832,9 +832,7 @@ public class PaginationUtilDAO extends BaseDAO {
             } else {
                 sql.append(" DESC");
             }
-            if (params.getTiebreakerOrderByColumn() != null) {
-                sql.append(", ").append(queryAlias).append(".").append(params.getTiebreakerOrderByColumn()).append(" ASC");
-            }
+            appendTiebreakerColumns(sql, params, queryAlias);
             return;
         }
         StringBuilder sortQueryString = new StringBuilder();
@@ -858,7 +856,19 @@ public class PaginationUtilDAO extends BaseDAO {
         } else {
             sql.append(sortQueryString);
         }
-        if (params.getTiebreakerOrderByColumn() != null) {
+        appendTiebreakerColumns(sql, params, queryAlias);
+    }
+
+    private void appendTiebreakerColumns(StringBuilder sql, PaginationQueryParams params, String queryAlias) {
+        if (params.getTiebreakerOrderByColumns() != null && !params.getTiebreakerOrderByColumns().isEmpty()) {
+            for (String col : params.getTiebreakerOrderByColumns()) {
+                sql.append(", ").append(queryAlias).append(".").append(col).append(" ASC");
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    sql.append(" NULLS FIRST");
+                }
+                sql.append("\n");
+            }
+        } else if (params.getTiebreakerOrderByColumn() != null) {
             sql.append(", ").append(queryAlias).append(".").append(params.getTiebreakerOrderByColumn()).append(" ASC\n");
         }
     }

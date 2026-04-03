@@ -217,7 +217,6 @@ import java.util.Optional;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.TimeZone;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -681,9 +680,11 @@ public class ShopFloorService {
      */
     List<WorkOrderOperationStepBatchDTO> buildWorkOrderBatchRecords(
             List<SFEWorkOrderDTO> operationList) {
-        ConcurrentHashMap<Pair<String, String>, WorkOrderOperationStepBatchDTO> woBatchMap = new ConcurrentHashMap<>();
+        // LinkedHashMap preserves insertion order so WOs and their steps appear in the same
+        // sequence as operationList (already sorted by STEP_ORDER, STEP_ORDER_SUB from the DB query).
+        LinkedHashMap<Pair<String, String>, WorkOrderOperationStepBatchDTO> woBatchMap = new LinkedHashMap<>();
 
-        operationList.parallelStream().forEach(operationData -> {
+        for (SFEWorkOrderDTO operationData : operationList) {
             Pair<String, String> key = new Pair<>(operationData.getWorkOrder(), operationData.getBusinessUnit());
 
             List<SfeWorkOrderGroups> groupInfo = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(operationData.getMinStepSn(), operationData.getBusinessUnit());
@@ -711,18 +712,15 @@ public class ShopFloorService {
                 }
             }
 
-            // Atomically merge this operation's batches into the WO-level entry
-            woBatchMap.compute(key, (k, existing) -> {
-                WorkOrderOperationStepBatchDTO dto = (existing != null) ? existing : new WorkOrderOperationStepBatchDTO();
-                dto.setWorkOrder(operationData.getWorkOrder());
-                dto.setBusinessUnit(operationData.getBusinessUnit());
-                if (dto.getBatchesUnderWo() == null) {
-                    dto.setBatchesUnderWo(new ArrayList<>());
-                }
-                dto.getBatchesUnderWo().addAll(operationBatches);
-                return dto;
+            WorkOrderOperationStepBatchDTO dto = woBatchMap.computeIfAbsent(key, k -> {
+                WorkOrderOperationStepBatchDTO newDto = new WorkOrderOperationStepBatchDTO();
+                newDto.setWorkOrder(operationData.getWorkOrder());
+                newDto.setBusinessUnit(operationData.getBusinessUnit());
+                newDto.setBatchesUnderWo(new ArrayList<>());
+                return newDto;
             });
-        });
+            dto.getBatchesUnderWo().addAll(operationBatches);
+        }
 
         return new ArrayList<>(woBatchMap.values());
     }
