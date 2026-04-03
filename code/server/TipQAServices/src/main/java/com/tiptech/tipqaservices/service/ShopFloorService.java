@@ -1617,12 +1617,10 @@ public class ShopFloorService {
 
             if(!isNull(request.isIsFromManufacturingPlan()) && request.isIsFromManufacturingPlan()) {
                 GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(specificInstructionToSave.getPlanNumber(), specificInstructionToSave.getPlanRevision(), businessUnits, null);
-                if(!isNull(gManufacturingPlan)) {
-                    gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
-                    gManufacturingPlan.setWhoModified(currentLoginId);
-                    gManufacturingPlan.setDateModified(now);
-                    manufacturingPlanDAO.saveOrUpdateManufacturingPlan(gManufacturingPlan, null);
-                }
+                gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
+                gManufacturingPlan.setWhoModified(currentLoginId);
+                gManufacturingPlan.setDateModified(now);
+                manufacturingPlanDAO.saveOrUpdateManufacturingPlan(gManufacturingPlan, null);
             }
             SFEInstructionDataRequestDTO sfeInstDataRequestDto = new SFEInstructionDataRequestDTO(specificInstructionToSave.getBusinessUnit(),
                                                                                                       specificInstructionToSave.getSpecInstSn(),

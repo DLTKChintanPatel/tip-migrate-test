@@ -1078,9 +1078,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.domain.saveDataDisable.set(true);
                         this.domain.auditTrailDisable.set(false);
                         this.domain.isCopyHeaderDisable.set(true);
-                        if (!data.snSpecificInstruction) {
-                            return;
-                        }
                         data.snSpecificInstruction.specificInstruction = lodash.cloneDeep(this.specificInstructionRecord.specificInstruction);
                         this.specificInstructionRecord = data.snSpecificInstruction;
                         if (this.currentInstOpPk()) {
