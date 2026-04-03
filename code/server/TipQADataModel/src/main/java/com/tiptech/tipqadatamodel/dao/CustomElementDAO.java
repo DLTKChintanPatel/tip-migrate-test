@@ -971,25 +971,20 @@ public class CustomElementDAO extends BaseDAO {
     /**
      * Reads G_UI_ELEMENTS.ATTRIBUTES as a plain String within a single transaction.
      *
-     * On Oracle, GUiElements.getAttributes() returns a LOB locator whose backing JDBC
-     * connection is released when getUiElementByPk() commits its own @Transactional boundary.
-     * Calling clob.getSubString() after that point fails with "Closed Connection".
-     * This method fetches the entity AND reads the Clob within the same transaction so
-     * the connection is held open for both steps. SQL Server behaviour is unchanged.
+     * Uses a native SQL query with addScalar(STRING) so Oracle JDBC materialises the
+     * CLOB via ResultSet.getString() during query execution, bypassing Hibernate 6's
+     * ClobJdbcType / LOB-locator proxy entirely.  The previous entity-based approach
+     * still failed on Oracle because Hibernate closes the ResultSet internally before
+     * our code calls getSubString(), invalidating the Oracle LOB locator even inside
+     * a @Transactional method.  SQL Server behaviour is unchanged.
      */
     public String getUiElementAttributesString(long elementPk) {
         Session session = sessionFactory.getCurrentSession();
-        GUiElements element = getUiElementByPk(session, elementPk);
-        if (element == null || element.getAttributes() == null) {
-            return null;
-        }
-        try {
-            Clob clob = element.getAttributes();
-            return clob.getSubString(1, (int) clob.length());
-        } catch (Exception e) {
-            logger.error("Error reading ATTRIBUTES for G_UI_ELEMENTS PK {}: {}", elementPk, e.getMessage());
-            return null;
-        }
+        NativeQuery<?> query = session.createNativeQuery(
+                "SELECT ATTRIBUTES FROM G_UI_ELEMENTS WHERE G_UI_ELEMENTS_PK = :pk");
+        query.addScalar("ATTRIBUTES", StandardBasicTypes.STRING);
+        query.setParameter("pk", elementPk);
+        return (String) query.uniqueResult();
     }
 
     public GUiElements getUiElementByElementId(long elementId) {
