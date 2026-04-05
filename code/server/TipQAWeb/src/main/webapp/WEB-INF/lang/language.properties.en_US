@@ -12526,3 +12526,4 @@ PLEASE_SELECT_A_SEGMENT_TYPE_BEFORE_CONTINUING=Please select a Segment Type befo
 PLEASE_ENTER_A_DEFAULT_SEGMENT_LABEL_BEFORE_CONTINUING=Please enter a Default Segment Label before continuing
 CUSTOMER_REQUIRED_FOR_ASSOCIATED_PART_NUMBER=A customer associated with the part number must be entered.
 SEGMENT_LABEL=Segment Label
+DEALLOCATE_SERIAL_NUMBERS_BEFORE_DELETE_LETTER=Cannot delete this letter because serial numbers are still allocated. Please deallocate all serial numbers before deleting the letter.
