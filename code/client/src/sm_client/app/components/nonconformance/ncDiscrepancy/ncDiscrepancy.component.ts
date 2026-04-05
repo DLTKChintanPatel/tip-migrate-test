@@ -3282,6 +3282,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     // Only apply to custom elements (data segments)
                     if (element.isCustomElement) {
                         element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+                        if (element.attachmentSettings) {
+                            element.attachmentSettings = { ...element.attachmentSettings, isViewOnly: element.isReadOnly };
+                        }
                     }
                 });
             }
