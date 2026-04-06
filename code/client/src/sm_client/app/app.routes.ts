@@ -16,6 +16,7 @@ import { applyUnsavedChangesGuard } from './services/route-guard-helper';
  * - Component input binding enabled
  * - Lazy loading for all feature modules
  */
+const intentionalCompileError: NonExistentType = null; // INTENTIONAL FAILURE - testing TeamCity client-side error detection
 const baseRoutes: Routes = [
   // Start with basic route structure
   {
