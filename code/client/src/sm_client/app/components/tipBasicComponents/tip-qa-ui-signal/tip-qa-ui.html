@@ -2989,6 +2989,7 @@ element().isVisible) {
 -->
 @if (element().elementType == 'recordAsset' && element().embeddedHtml) {
 <span [hidden]="!element().isVisible">
+	<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 	@for (subElement of element().subElements; track subElement.id || subElement) {
 	<span>
 		@if (element().updateElement && element().assetInputType == 'undefined') {
