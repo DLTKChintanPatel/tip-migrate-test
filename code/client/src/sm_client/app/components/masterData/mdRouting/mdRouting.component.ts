@@ -130,7 +130,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     getAccessTypeForCurrentModule(stateParams: any) {
         this.domain.screenIsViewOnly = false;
        // let stateParams = this.activatedRoute.snapshot.params;
-        //this.domain.accessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : 'V';
+        this.domain.accessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : 'V';
 
         if (stateParams && stateParams.accessType) {
             this.domain.accessType = stateParams.accessType;
