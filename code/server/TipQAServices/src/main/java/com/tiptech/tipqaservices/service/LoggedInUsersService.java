@@ -62,6 +62,9 @@ public class LoggedInUsersService {
     }
 
     public void saveOrUpdateLoggedInUsers(LoggedInUsersRequestDTO request, String sessionId, String client) throws Throwable {
+        if (loggedInUsersDAO.isSessionLoggedOut(request.getLoginId(), request.getBusinessUnit(), sessionId)) {
+            return;
+        }
         try {
             GLoggedInUsers userDetails = new GLoggedInUsers();
             userDetails.setLoginid(request.getLoginId());
