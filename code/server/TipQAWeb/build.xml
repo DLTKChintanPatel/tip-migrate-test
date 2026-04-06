@@ -121,6 +121,7 @@
     -dontwarn jakarta.servlet.**
     -dontwarn com.tiptech.tipqaweb.security.MyResponseWrapper
     -dontwarn com.tiptech.tipqaweb.security.RequestFilter
+    -dontwarn org.springframework.test.**
 
 </proguard>
 

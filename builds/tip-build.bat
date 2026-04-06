@@ -33,6 +33,8 @@ if errorlevel 1 (
 )
 
 call npm install --force
+REM Fail the build if npm install fails - a broken node_modules would produce a broken client build.
+if %errorlevel% neq 0 exit /b %errorlevel%
 
 REM Make backups of files that need to change for production build. 
 copy /Y .\src\sm_client\login.html .\src\sm_client\login.bak.html
@@ -61,6 +63,9 @@ del /Q .\dist\*
 
 echo %time%
 call npm run build:production
+REM Fail the build if the Angular compilation fails. Without this check a TypeScript error
+REM would be silently ignored and a broken or empty dist would get packaged into the WAR.
+if %errorlevel% neq 0 exit /b %errorlevel%
 echo %time%
 
 REM Copy artifacts to product folder.
@@ -136,10 +141,15 @@ set teamcityBuildNum=%~3
 set CostpointViewCompatibleVersion=2.1
 set OracleViewCompatibleVersion=1.4
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DteamcityBuildNum=%teamcityBuildNum% -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion% -DOracleViewCompatibleVersion=%OracleViewCompatibleVersion% -DexcludedFolders="asset/**, handheldasset/**"
+REM Fail the build immediately if the main server build fails (compilation or test failures
+REM will now be visible to TeamCity instead of being silently swallowed).
+if %errorlevel% neq 0 exit /b %errorlevel%
 
 cd TipQAWeb
 
 call mvn antrun:run
+REM Fail the build if ProGuard obfuscation fails.
+if %errorlevel% neq 0 exit /b %errorlevel%
 cd ..
 
 MKDIR ..\..\builds\product
@@ -161,6 +171,7 @@ REM xcopy /s TipQAWeb\target\TipQAWeb\WEB-INF\lib ..\..\builds\product\TipQAWeb\
 cd ..
 cd tools\DbUpdater\DBUpdaterApplication
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash%
+if %errorlevel% neq 0 exit /b %errorlevel%
 cd ..
 copy /B DBUpdaterApplication\target\DB-Updater.jar ..\..\..\builds\product\DB-Updater.jar
 copy /B DBUpdaterApplication\target\DB-Updater.jar ..\..\..\builds\build_root\DB-Updater.jar
@@ -168,20 +179,25 @@ copy /B DBUpdaterApplication\target\DB-Updater.jar ..\..\..\builds\build_root\DB
 cd ..
 cd CleanDBTool\CleanDBToolApplication
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash%
+if %errorlevel% neq 0 exit /b %errorlevel%
 cd ..
 copy /B CleanDBToolApplication\target\CleanDB-Tool.jar ..\..\..\builds\product\CleanDB-Tool.jar
 copy /B CleanDBToolApplication\target\CleanDB-Tool.jar ..\..\..\builds\build_root\CleanDB-Tool.jar
 
 cd ..\CryptoUtility
 call mvn clean && call mvn compile && call mvn install
+if %errorlevel% neq 0 exit /b %errorlevel%
 copy /B target\CryptoUtility.jar ..\product\CryptoUtility.jar
 copy /B target\CryptoUtility.jar ..\..\..\builds\build_root\CryptoUtility.jar
 
 cd ..
 cd SQLViewUtilty\SQLViewUtiltyApplication
-call mvn clean && call mvn compile 
+call mvn clean && call mvn compile
+if %errorlevel% neq 0 exit /b %errorlevel%
 call mvn antrun:run -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion% -DOracleViewCompatibleVersion=%OracleViewCompatibleVersion%
+if %errorlevel% neq 0 exit /b %errorlevel%
 call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion% -DOracleViewCompatibleVersion=%OracleViewCompatibleVersion%
+if %errorlevel% neq 0 exit /b %errorlevel%
 cd ..
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\..\..\builds\product\SQLViewUtility.jar
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\..\..\builds\build_root\SQLViewUtility.jar
