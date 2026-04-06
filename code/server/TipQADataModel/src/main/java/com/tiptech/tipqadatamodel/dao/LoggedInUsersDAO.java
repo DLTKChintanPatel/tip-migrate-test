@@ -144,6 +144,23 @@ public class LoggedInUsersDAO extends BaseDAO {
         }
     }
 
+    public boolean isSessionLoggedOut(String loginId, String businessUnit, String sessionId) {
+        Session session = sessionFactory.openSession();
+        try {
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "sessionName", sessionId));
+            GAudit gAudit = querySingle(session, GAudit.class, conditions);
+            return gAudit != null && "F".equals(gAudit.getIsLoggedIn());
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        } finally {
+            session.close();
+        }
+    }
+
     @Transactional
     public void saveOrUpdateGAudit(GAudit request, String client) {
         Session session = sessionFactory.openSession();
