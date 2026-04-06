@@ -376,7 +376,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 "planRevision":           0,
                 "operator":               "",
                 // TFS-2093935-JMW-0013.03: Date effectiveness fields
-                "startDate":              null,         // Start Date is optional (not required)
+                "startDate":              new Date(),   // TFS-2093935-JMW-0013.03: Default to current system date
                 "endDate":                null,         // Optional field
                 // TFS-2093935-JMW-0005.22: Mark new row as 'Add' (only for Host Managed)
                 "transtat":               isHostManaged ? 'A' : null
