@@ -652,13 +652,12 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		this.domain.ncType.set({});
 		this.domain.ncTypeObject.set(null);
 		// Patch ncData with known list-row values and clear record-specific data so toolbar buttons reflect the newly selected record immediately.
+		// nclines/nclinesD/ncHoldRel are only cleared when staying on the List tab; when navigating to a detail tab the full record loads immediately.
 		this.domain.ncData.update(data => ({
 			...data,
 			ncStatus: rowData.ncStatus,
 			ncTypeObject: null,
-			nclines: [],
-			nclinesD: [],
-			ncHoldRel: null,
+			...(navigateToPage ? {} : { nclines: [], nclinesD: [], ncHoldRel: null }),
 			ncRecord: data.ncRecord ? {
 				...data.ncRecord,
 				ncStatus: rowData.ncStatus,
