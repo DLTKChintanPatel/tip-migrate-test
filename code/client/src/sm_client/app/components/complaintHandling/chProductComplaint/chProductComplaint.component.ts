@@ -2919,19 +2919,20 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         } else {
             hideModal("#warningMessYesNoDeleteLetter");
         }
-        // Only block deletion if letter has serial numbers (QTY > 0)
+
+        // Refresh current letter from array to ensure lineQty is current after any deallocations
+        this.chProductComplaint = this.getChProductComplaint( this.currentNumber() );
+
+        // Block deletion if letter still has serial numbers allocated (QTY > 0)
         const letterQty = this.chProductComplaint.product.lineQty || 0;
 
         if ( letterQty > 0 ) {
-            // Check for evaluation records only when letter has serial numbers
-            for ( let chEvaluation of this.chData.chEvaluation ) {
-                if ( this.chProductComplaint.product.chLetter === chEvaluation.chLetter ) {
-                    this.messageDialogBoxService.show(this.getVariMessage("CH_MATCHING_EVALUATION_LETTER"), MESSAGE_DIALOG_BOX.OK);
-                    return;
-                }
-            }
+            // User must deallocate all serial numbers before deleting the letter
+            this.messageDialogBoxService.show(this.lang().DEALLOCATE_SERIAL_NUMBERS_BEFORE_DELETE_LETTER, MESSAGE_DIALOG_BOX.OK);
+            return;
         }
-        // If QTY=0, allow deletion (evaluation data remains intact)
+
+        // QTY=0, allow deletion (evaluation data remains intact)
         if ( this.currentNumber() > -1 ) {
             this.chData.chProductComplaint.splice( this.currentNumber(), 1 );
             if ( this.currentNumber() > 0 ) {
@@ -2966,10 +2967,14 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             // Update local data with backend response
                             this.chData.chProductComplaint = data.chProductComplaint;
                             this.domain.chData.chProductComplaint = data.chProductComplaint;
-                            // Now create a fresh new letter without old serial products
+                            // Reset to no letter selected - clear all letter data
                             this.currentNumber.set(-1);
-                            this.creatingCH = true;
-                            this.clickAdd();
+                            this.chProductComplaint = {
+                                product: { chLetter: '' },
+                                complaint: {}
+                            };
+                            this.letterHighest = '';
+                            this.updateViews();
                         }
                     });
             }
