@@ -651,7 +651,22 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
 		this.domain.ncType.set({});
 		this.domain.ncTypeObject.set(null);
-		this.domain.ncData.update(data => ({ ...data, ncTypeObject: null }));
+		// Patch ncData with known list-row values and clear record-specific data so toolbar buttons reflect the newly selected record immediately.
+		this.domain.ncData.update(data => ({
+			...data,
+			ncStatus: rowData.ncStatus,
+			ncTypeObject: null,
+			nclines: [],
+			nclinesD: [],
+			ncHoldRel: null,
+			ncRecord: data.ncRecord ? {
+				...data.ncRecord,
+				ncStatus: rowData.ncStatus,
+				ncType: rowData.ncType,
+				ncTypeRev: rowData.ncTypeRev,
+				ncRecNum: rowData.ncRecNum
+			} : data.ncRecord
+		}));
 
 		this.changeSelectedRow();
 
