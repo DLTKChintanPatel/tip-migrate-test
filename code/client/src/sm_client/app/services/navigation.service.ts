@@ -111,8 +111,10 @@ export class NavigationService {
      * Replaces UI-Router's $stateParams functionality
      */
     getCurrentParams(): any {
+        const activeNavState = this.router.getCurrentNavigation()?.extras?.state;
         return {
-            ...this.stateInfoService.getCurrentStateParams()
+            ...this.stateInfoService.getCurrentStateParams(),
+            ...(activeNavState || {})
         };
     }
 

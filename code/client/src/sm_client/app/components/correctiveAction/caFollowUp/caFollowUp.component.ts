@@ -946,6 +946,9 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 				view.forEach(element => {
 					if (element.isCustomElement) {
 						element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+						if (element.attachmentSettings) {
+							element.attachmentSettings = { ...element.attachmentSettings, isViewOnly: element.isReadOnly };
+						}
 					}
 				});
 			}

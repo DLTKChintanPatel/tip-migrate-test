@@ -1378,6 +1378,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     // Only apply to custom elements (data segments)
                     if (element.isCustomElement) {
                         element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+                        if (element.attachmentSettings) {
+                            element.attachmentSettings = { ...element.attachmentSettings, isViewOnly: element.isReadOnly };
+                        }
                     }
                 });
             }
@@ -1449,7 +1452,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
         let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView(), this.popupView() ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType.bind(this));
     }
 
     /** Save UI layout configuration into the database */

@@ -966,6 +966,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				view.forEach(element => {
 					if (element.isCustomElement) {
 						element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+						if (element.attachmentSettings) {
+							element.attachmentSettings = { ...element.attachmentSettings, isViewOnly: element.isReadOnly };
+						}
 					}
 				});
 			}
@@ -1433,19 +1436,21 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 										// this.saveCustomElementsData();
 										// let dataSegmentSaved = this.saveCustomElementsData();
 
+										this.domain.setCaRecord(this.caRecord());
 										this.saveCustomElementsData().then(() => {
 											// Update the data copy after ALL data updates complete
 											this.caDataWasSaved();
 											this.updateViews();
 											this.setIsStatusViewOnly(false);
 
-											this.domain.setCaRecord(this.caRecord());
-
 											// this.caLinkedDocumentGridData = data.caLinkedDocuments;
 										});
 										this.saveCustomDataFromOtherModule = false;
 									}
 									this.domain.setCaData(this.caData());
+									// setCaData restores stale isCaCreating/isCaUpdating from component caData; re-clear them
+									this.domain.setIsCaCreating(false);
+									this.domain.setIsCaUpdating(false);
 									if(prevPn != this.caRecord().caPn) {
 										this.applyDmWhereUsedChanges(this.userData.businessUnit, "CA", this.caRecord().casn,
                                         this.caRecord().casn, this.caRecord().caPn);
