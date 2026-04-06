@@ -2421,6 +2421,7 @@
 <span *ngIf="element.elementType == 'recordAsset' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<br><br>
 	<br>
+	<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 	<span *ngFor="let subElement of element.subElements; trackBy: trackByIndex">
 		<span *ngIf="element.updateElement && element.assetInputType == 'undefined'" class="req-span">
 			<input id='tip-qa-ui34' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
