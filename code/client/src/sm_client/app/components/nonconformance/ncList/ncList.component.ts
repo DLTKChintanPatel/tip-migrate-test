@@ -651,6 +651,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
 		this.domain.ncType.set({});
 		this.domain.ncTypeObject.set(null);
+		this.domain.ncData.update(data => ({ ...data, ncTypeObject: null }));
 
 		this.changeSelectedRow();
 
