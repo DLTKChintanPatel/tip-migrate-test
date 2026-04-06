@@ -4,24 +4,16 @@
         <Console name="Console" target="SYSTEM_OUT">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
         </Console>
-        <RollingFile name="RollingFile" fileName="${sys:catalina.home}/TipQA/logs/app.log"
-                     filePattern="logs/$${date:yyyy-MM}/app-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
-            <Policies>
-               <TimeBasedTriggeringPolicy />
-               <SizeBasedTriggeringPolicy size="20 MB"/> 
-            </Policies>
-            <DefaultRolloverStrategy max="20"/>
-        </RollingFile>
-        <RollingFile name="HibernateRollingFile" fileName="${sys:catalina.home}/TipQA/logs/dberrors.log"
-                     filePattern="logs/$${date:yyyy-MM}/app-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
-            <Policies>
-               <TimeBasedTriggeringPolicy />
-               <SizeBasedTriggeringPolicy size="5 MB"/> 
-            </Policies>
-            <DefaultRolloverStrategy max="15"/>
-        </RollingFile>
+        <!-- RollingFile appenders removed from test config: ${sys:catalina.home} is not set in the unit
+             test environment (no Tomcat running), causing an IOException on Windows and preventing all
+             rolling appenders from initialising. Production logging is unaffected — the RollingFile
+             appenders remain in src/main/webapp/WEB-INF/log4j2.xml where catalina.home is available. -->
+        <File name="RollingFile" fileName="target/test-logs/app.log">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+        </File>
+        <File name="HibernateRollingFile" fileName="target/test-logs/dberrors.log">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+        </File>
         
         <!-- UNIT TEST APPENDERS - ADDED FOR TESTING -->
         <File name="UnitTestFile" fileName="target/test-logs/unit-tests.log">

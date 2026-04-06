@@ -113,8 +113,15 @@ cd server
 rd /s /q "TipQAWeb\src\main\webapp\WEB-INF\database_scripts"
 xcopy /s ..\..\database TipQAWeb\src\main\webapp\WEB-INF\database_scripts /e /i /Y 
 
+REM Pre-install vendored JARs into the local Maven cache (.m2/repository) so Maven does not
+REM attempt to resolve them from remote repositories. Without this step Maven falls through
+REM to the Shibboleth repo after failing to find a .pom alongside the JAR in the local lib
+REM folder, which causes a PKIX SSL failure on the build agent and a BUILD FAILURE.
 call mvn install:install-file -Dfile=.\TipQAServices\lib\com\pd4ml\pd4mljava\3.10.7\pd4mljava-3.10.7.jar -DgroupId=com.pd4ml -DartifactId=pd4mljava -Dversion=3.10.7 -Dpackaging=jar
 call mvn install:install-file -Dfile=.\TipQAServices\lib\com\habarisoft\ScroogeXHTML\6.5.0\ScroogeXHTML-6.5.0.jar -DgroupId=com.habarisoft -DartifactId=ScroogeXHTML -Dversion=6.5.0 -Dpackaging=jar
+REM sourcehansans is a font JAR vendored in TipQADataModel/lib. It was missing from this
+REM pre-install block causing the same PKIX fallback failure as described above.
+call mvn install:install-file -Dfile=.\TipQADataModel\lib\com\sourcehansans\sourcehansans\1.0.01\sourcehansans-1.0.01.jar -DgroupId=com.sourcehansans -DartifactId=sourcehansans -Dversion=1.0.01 -Dpackaging=jar
 
 del .\TipQAWeb\src\main\webapp\WEB-INF\web.xml
 copy /B .\TipQAWeb\src\main\webapp\WEB-INF\web.xml.prod .\TipQAWeb\src\main\webapp\WEB-INF\web.xml

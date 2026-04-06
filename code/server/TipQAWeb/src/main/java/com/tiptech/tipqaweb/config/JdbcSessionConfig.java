@@ -51,6 +51,9 @@ public class JdbcSessionConfig {
         // ConnectionStats.USED_DATABASE is set at startup by ConnectionStats.initializeOnStartup().
         if (ConnectionStats.USED_DATABASE == ConnectionStats.SUPPORTED_DATABASES.ORACLE) {
             new OracleJdbcIndexedSessionRepositoryCustomizer().customize(repo);
+            repo.setCreateSessionAttributeQuery(
+                    "INSERT INTO SPRING_SESSION_ATTRIBUTES (SESSION_PRIMARY_ID, ATTRIBUTE_NAME, ATTRIBUTE_BYTES) " +
+                            "VALUES (?, ?, ?)");
         } else {
             new SqlServerJdbcIndexedSessionRepositoryCustomizer().customize(repo);
         }
