@@ -246,6 +246,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     tcLowerLevelGridContainer: string;
     duplicateInventoryModalGridData: DuplicateInventoryForSingleUseItemNumberResultDTO[] = [];
     duplicateInventoryModalGridConfig: TipGridConfig<DuplicateInventoryForSingleUseItemNumberResultDTO>;
+    pendingInventoryListAfterDuplicateWarning: TCMInventoryListFindFormRecordDTO[] = [];
     skillLevelInfoGridData: UserSkillLevelAccessInfo[] = [];
     skillLevelInfoGridConfig: TipGridConfig<UserSkillLevelAccessInfo>;
     originalViewTimeGridData: SfeClock[] = [];
@@ -5204,8 +5205,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     getSelectedRow(): TcLowerLevel {
-        let rows = this.tcLowerLevelGrid().getGridInstance().getSelectedRowsData();
-        return rows[0];
+        let rows = this.tcLowerLevelGrid()?.getGridInstance()?.getSelectedRowsData();
+        return rows?.[0];
     }
 
     refreshTcGrid(): void {
@@ -7418,7 +7419,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         await this.isInventoryStatusValidForTransact(transOut);
         if (this.selectedInventoryItemNumber() != this.originalLowerTcInventoryItemNumber()) {
             this.duplicateInventoryValidated.set(true);
-            const validInventory = await this.validateDuplicateInventoryItemNumber();
+            const validInventory = await this.validateDuplicateInventoryItemNumber(inventoryList);
             if (validInventory) {
                 this.continueSelectInventoryItemNumber(inventoryList);
             }
@@ -7437,7 +7438,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    validateDuplicateInventoryItemNumber(): Promise<boolean> {
+    validateDuplicateInventoryItemNumber(inventoryList?: TCMInventoryListFindFormRecordDTO[]): Promise<boolean> {
         let params: ValidateInventoryForSingleUseItemNumberRequestDTO = {
             "inventoryItemNumber": this.tempInventoryItemData.inventoryItemNumber,
             "partNumber":          this.tempInventoryItemData.partNumber,
@@ -7453,6 +7454,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.duplicateInventoryModalGridConfig = this.getDuplicateInventoryWarningGridConfig();
                 this.warningMessage = this.getVariMessage(' DUPLICATE_SINGLE_USE_INVENTORY_ITEM_NUMBER_FOUND_IN_TRACEABLE_CONFIGURATION');
                 this.warningMessage = this.warningMessage.replace('%1%', this.currentLowerRecord().inventoryItemNumber);
+                this.pendingInventoryListAfterDuplicateWarning = inventoryList ?? [];
                 showModal("#duplicateInventoryWarningModalForTCLower");
             } else {
                 isSelectedInventoryDuplicateCheckPassed = true;
@@ -11525,6 +11527,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     getDuplicateInventoryWarningGridConfig(): TipGridConfig<DuplicateInventoryForSingleUseItemNumberResultDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.duplicateInventoryForTcLowerGridContainer);  //Load default config from Grid Component
+        this.duplicateInventoryTcLowerGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.duplicateInventoryForTcLowerGridContainer,
+            this.duplicateInventoryForTcLowerGridGenericName, this.duplicateInventoryTcLowerDataGrid().getGridInstance());
         gridConfig.columns = this.shopFloorExecutionService.getDuplicateInventoryWarningGridConfigColumns(this.lang());
 
         gridConfig.height = 300;
@@ -11542,8 +11546,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     duplicateInventoryModalClickOk() {
         hideModal("#duplicateInventoryWarningModalForTCLower");
-        this.focusElementById("selectedInventoryItemNumber");
-        showModal('#inventoryItemNumberPrompt');
+        this.continueSelectInventoryItemNumber(this.pendingInventoryListAfterDuplicateWarning);
+        this.pendingInventoryListAfterDuplicateWarning = [];
     }
 
     handleLlSerialNumberChange (row: TcLowerLevel, newValue: string): void {
