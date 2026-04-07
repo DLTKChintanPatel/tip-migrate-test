@@ -144,6 +144,12 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     private getElementCurrentValue(): any {
         if (!this.element) return null;
 
+        // For user-editable text types, [(ngModel)] already keeps the view in sync.
+        // Tracking elementValue here would cause ngDoCheck to call markForCheck() on
+        // every keystroke, re-rendering the input and resetting the cursor to position 0.
+        const userEditableTypes = ['input', 'textarea', 'number', 'attachmentbarWithTextarea', 'attachmentbarWithTextareaAndButton'];
+        if (userEditableTypes.includes(this.element.elementType)) return null;
+
         // Check the actual bound value in dataSource
         if (this.element.dataSource && this.element.bindValue) {
             return this.element.dataSource[this.element.bindValue];
