@@ -143,6 +143,8 @@ public class ShopFloorDAO extends BaseDAO {
         CteQueryResponseDTO baseCte = buildPaginatedSfeWorkOrderCte(
                 req, qOptions, customer, loginId, businessUnitList.get(0));
 
+        boolean hasBusinessUnit = baseCte.getQueryString().contains(":businessUnit");
+
         PaginationQueryParams params = PaginationQueryParams.builder()
                 .qOptions(qOptions)
                 .loadOptions(req.getLoadOptions())
@@ -154,7 +156,7 @@ public class ShopFloorDAO extends BaseDAO {
                 .filterClauseModifier(getSfeWoFilterClauseModifier())
                 .exportRestrictionConfig("G_WORK_ORDERS", "PART_NUMBER", false)
                 .queryParametersSetter(getSfePaginationQueryParametersSetter(
-                        businessUnitList, customer, loginId, req))
+                        businessUnitList, customer, loginId, req, hasBusinessUnit))
                 .build();
 
         List<Object[]> qlist = paginationUtilDAO.executePaginationQuery(params);
@@ -709,6 +711,8 @@ public class ShopFloorDAO extends BaseDAO {
         CteQueryResponseDTO baseCte = buildPaginatedSfeWorkOrderOperationCte(
                 req, qOptions, businessUnitList.get(0), loginId, customer, customDataColumns);
 
+        boolean hasBusinessUnit = baseCte.getQueryString().contains(":businessUnit");
+
         PaginationQueryParams params = PaginationQueryParams.builder()
                 .qOptions(qOptions)
                 .loadOptions(req.getLoadOptions())
@@ -724,7 +728,7 @@ public class ShopFloorDAO extends BaseDAO {
                 .exportRestrictionConfig("G_WORK_ORDERS", "PART_NUMBER", false)
                 .additionalFilterApplier(getDeduplicationFilterApplierForSfeWoRoute())
                 .queryParametersSetter(getSfePaginationQueryParametersSetter(
-                        businessUnitList, customer, loginId, req))
+                        businessUnitList, customer, loginId, req, hasBusinessUnit))
                 .build();
 
         List<Object[]> queryResult = paginationUtilDAO.executePaginationQuery(params);
@@ -1068,15 +1072,25 @@ public class ShopFloorDAO extends BaseDAO {
 
     /**
      * Creates a Consumer that sets query parameters for SFE pagination query.
+     *
+     * @param hasBusinessUnit true when :businessUnit appears in the base CTE SQL (project access
+     *                        enabled or dashboard inspection/witness conditions). After the
+     *                        SecurityGroupInfo CTE was changed to use a BusinessUnits subquery,
+     *                        :businessUnit is no longer unconditionally present in the full query,
+     *                        so binding it without a guard causes
+     *                        "No parameter named ':businessUnit'" at runtime.
      */
     public Consumer<NativeQuery<Object[]>> getSfePaginationQueryParametersSetter(
             List<String> businessUnitList,
             String customer,
             String loginId,
-            QueryRequestDTO req) {
+            QueryRequestDTO req,
+            boolean hasBusinessUnit) {
 
         return query -> {
-            query.setParameter("businessUnit", businessUnitList.get(0));
+            if (hasBusinessUnit) {
+                query.setParameter("businessUnit", businessUnitList.get(0));
+            }
             query.setParameterList("buList", businessUnitList);
             query.setParameter("loginId", loginId);
             if (!isNullorEmpty(customer)) {
@@ -1106,6 +1120,8 @@ public class ShopFloorDAO extends BaseDAO {
         CteQueryResponseDTO baseCte = buildPaginatedSfeTraceableItemCte(
                 businessUnitList.get(0), loginId, customer, req.getrStatus(), qOptions);
 
+        boolean hasBusinessUnit = baseCte.getQueryString().contains(":businessUnit");
+
         PaginationQueryParams params = PaginationQueryParams.builder()
                 .qOptions(qOptions)
                 .loadOptions(req.getLoadOptions())
@@ -1116,7 +1132,7 @@ public class ShopFloorDAO extends BaseDAO {
                 .filterClauseModifier(getSfeTraceableItemFilterClauseModifier())
                 .exportRestrictionConfig("G_WORK_ORDERS", "PART_NUMBER", false)
                 .queryParametersSetter(getSfePaginationQueryParametersSetter(
-                                businessUnitList, customer, loginId, req))
+                                businessUnitList, customer, loginId, req, hasBusinessUnit))
                 .build();
 
         List<Object[]> qlist = paginationUtilDAO.executePaginationQuery(params);
