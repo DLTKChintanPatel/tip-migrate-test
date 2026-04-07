@@ -8,7 +8,7 @@ public class FieldTypeRegistryTest {
     @Test
     public void testDateOnlyField() {
         assertTrue(FieldTypeRegistry.isDateOnlyField("dateRec"));
-        assertTrue(FieldTypeRegistry.isDateTimeField("dateRec")); // INTENTIONAL FAILURE - testing TeamCity error detection
+        assertFalse(FieldTypeRegistry.isDateTimeField("dateRec"));
     }
 
     @Test

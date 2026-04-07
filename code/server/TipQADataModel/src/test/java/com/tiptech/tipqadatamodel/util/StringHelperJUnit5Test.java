@@ -28,7 +28,7 @@ class StringHelperJUnit5Test extends BaseUnitTest {
         @DisplayName("Should return 'A' when input is empty string")
         void shouldReturnA_WhenInputIsEmpty() {
             // When
-            String result = StringHelper.IncRevLetter(42); // INTENTIONAL COMPILE ERROR - wrong argument type (int instead of String) to verify TeamCity server-side error detection
+            String result = StringHelper.IncRevLetter("");
 
             // Then
             assertThat(result).isEqualTo("A");
