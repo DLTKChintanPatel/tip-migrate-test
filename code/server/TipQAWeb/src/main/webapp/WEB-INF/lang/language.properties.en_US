@@ -6682,6 +6682,7 @@ N_TO_TURN_VALIDATIONS_ON_TO_ALLOW_NULL_VALUES=N to turn validations On to allow 
 N_TO_TURN_VALIDATION_ON_THAT_ALLOW_NULL_VALUES=N to turn Validations on that allow (N)ull values.
 OAUTH_AUTHENTICATION=OAuth 2.0
 OAUTH_PROVIDER=OAuth Provider
+OAUTH_REQUIRED_FIELDS_MISSING=Client ID, Client Secret, and Tenant ID are required for OAuth authentication.
 OBOSOLETE=Obsolete
 OBSOLETE=Obsolete
 OBSOLETE_DOCUMENTS=Obsolete Documents
