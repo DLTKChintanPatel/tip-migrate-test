@@ -1927,6 +1927,89 @@ public class DelaSQLiteRepository {
     }
 
     /**
+     * Keyword fallback search on chunk_text using LIKE.
+     *
+     * Called when vector similarity search returns 0 results. Searches the raw stored
+     * chunk text for any of the provided keywords. This handles queries like
+     * "tell me about alcazar" where the term appears only as a passing mention
+     * in a document and its chunk embedding is dominated by unrelated semantics.
+     *
+     * Results are assigned a fixed low similarity score (0.1) so the LLM still
+     * receives the context, but callers can distinguish keyword matches from
+     * real vector matches if needed.
+     *
+     * @param keywords list of search terms (already lower-cased by caller)
+     * @param limit max rows to return
+     * @param businessUnit optional BU filter
+     * @return list of result maps using the same keys as vectorSearchViaPython
+     */
+    public List<Map<String, Object>> keywordSearchChunks(List<String> keywords, int limit, String businessUnit) {
+        if (keywords == null || keywords.isEmpty()) return new ArrayList<>();
+
+        try {
+            StringBuilder sql = new StringBuilder();
+            sql.append("SELECT DISTINCT c.chunk_id, c.dmsn, c.chunk_index, c.chunk_text, ")
+               .append("  c.chunk_tokens, c.vector_id, ")
+               .append("  d.document_title, d.file_name, d.document_path, d.business_unit, ")
+               .append("  d.file_type, d.dm_status, d.dept_number, d.project_code, ")
+               .append("  d.part_numbers, d.dm_type_code, d.superseded, d.program_code ")
+               .append("FROM dela_document_chunks c ")
+               .append("INNER JOIN dela_documents d ON d.dmsn = c.dmsn ")
+               .append("WHERE (");
+
+            List<Object> params = new ArrayList<>();
+            for (int i = 0; i < keywords.size(); i++) {
+                if (i > 0) sql.append(" OR ");
+                sql.append("LOWER(c.chunk_text) LIKE ?");
+                params.add("%" + keywords.get(i).toLowerCase() + "%");
+            }
+            sql.append(")");
+
+            if (businessUnit != null && !businessUnit.trim().isEmpty()) {
+                sql.append(" AND d.business_unit = ?");
+                params.add(businessUnit);
+            }
+
+            sql.append(" LIMIT ?");
+            params.add(limit);
+
+            logger.info("Keyword fallback search: keywords={}, BU={}", keywords, businessUnit);
+
+            return jdbcTemplate.query(sql.toString(), params.toArray(), (rs, rowNum) -> {
+                String vectorIdStr = rs.getString("vector_id");
+                Long vectorId = vectorIdStr != null ? Long.parseLong(vectorIdStr) : null;
+
+                Map<String, Object> result = new HashMap<>();
+                result.put("chunkId",       rs.getString("chunk_id"));
+                result.put("dmsn",          rs.getString("dmsn"));
+                result.put("chunkIndex",    rs.getInt("chunk_index"));
+                result.put("chunkText",     rs.getString("chunk_text"));
+                result.put("chunkTokens",   rs.getInt("chunk_tokens"));
+                result.put("vectorId",      vectorId);
+                result.put("documentTitle", rs.getString("document_title"));
+                result.put("fileName",      rs.getString("file_name"));
+                result.put("documentPath",  rs.getString("document_path"));
+                result.put("businessUnit",  rs.getString("business_unit"));
+                result.put("fileType",      rs.getString("file_type"));
+                result.put("dmStatus",      rs.getString("dm_status"));
+                result.put("deptNumber",    rs.getString("dept_number"));
+                result.put("projectCode",   rs.getString("project_code"));
+                result.put("partNumbers",   rs.getString("part_numbers"));
+                result.put("dmTypeCode",    rs.getString("dm_type_code"));
+                result.put("superseded",    rs.getString("superseded"));
+                result.put("programCode",   rs.getString("program_code"));
+                result.put("similarityScore", 0.1);
+                result.put("distance",        0.9);
+                return result;
+            });
+
+        } catch (Exception e) {
+            logger.error("Keyword fallback search failed: {}", e.getMessage(), e);
+            return new ArrayList<>();
+        }
+    }
+
+    /**
      * Search across all shards (NEW - multi-table sharding)
      */
     private List<Map<String, Object>> vectorSearchSharded(List<Double> queryEmbedding, int topK,

@@ -151,19 +151,37 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
 
                         // --- DENOMINATOR ---
                         // scopeFilteredTotal is computed by the backend from G_SETUP:
-                        //   "all"              → COUNT(REL docs)                  (= totalDocumentsInDB)
-                        //   "fromDate"/"newOnly" → COUNT(REL docs WHERE DATE_RELEASED >= startDate)
-                        // It is stable mid-run (unlike step.readCount which grows chunk-by-chunk)
-                        // and scope-correct for every mode (unlike totalDocumentsInDB which is
-                        // always the full REL count, wrong for date-filtered modes).
+                        //   "all"              → COUNT(REL docs)
+                        //   "fromDate"         → COUNT(REL docs WHERE DATE_RELEASED >= INDEX_START_DATE)
+                        //   "newOnly"          → COUNT(REL docs WHERE DATE_RELEASED >= today-midnight)
                         //
-                        // Fallback chain: scopeFilteredTotal → totalInDB → step.readCount
-                        const scopeTotal: number = response.scopeFilteredTotal > 0
-                            ? response.scopeFilteredTotal
-                            : (totalInDB > 0 ? totalInDB : (step.readCount || 0));
-                        const denominator: number = Math.max(scopeTotal, indexedCount, 1);
+                        // For scoped modes (newOnly/fromDate), scopeFilteredTotal IS the denominator.
+                        // Do NOT fall back to totalInDB — it counts all REL docs regardless of scope,
+                        // which inflates the denominator (e.g. "1 of 133" instead of "1 of 1").
+                        //
+                        // For all mode: keep the existing fallback chain since there is no scope.
+                        const indexingOption: string = response.indexingOption || 'all';
+                        const scopeCount: number = response.scopeFilteredTotal || 0;
 
-                        this.statusData.indexingProgress.current = indexedCount;
+                        let denominator: number;
+                        let displayCurrent: number;
+
+                        if (indexingOption === 'newOnly' || indexingOption === 'fromDate') {
+                            // Scoped mode: trust scopeFilteredTotal directly.
+                            // Cap current at scope to prevent >100% when SQLite has historical
+                            // docs from prior full-index runs (Root Cause 3, deferred).
+                            denominator = Math.max(scopeCount, 1);
+                            displayCurrent = Math.min(indexedCount, scopeCount);
+                        } else {
+                            // 'all' mode: fallback chain handles cases where scope query failed.
+                            const scopeTotal: number = scopeCount > 0
+                                ? scopeCount
+                                : (totalInDB > 0 ? totalInDB : (step.readCount || 0));
+                            denominator = Math.max(scopeTotal, indexedCount, 1);
+                            displayCurrent = indexedCount;
+                        }
+
+                        this.statusData.indexingProgress.current = displayCurrent;
                         this.statusData.indexingProgress.total   = denominator;
                         this.statusData.failedDocuments.count    = failedCount;
                         this.statusData.failedDocuments.hasErrors = failedCount > 0;

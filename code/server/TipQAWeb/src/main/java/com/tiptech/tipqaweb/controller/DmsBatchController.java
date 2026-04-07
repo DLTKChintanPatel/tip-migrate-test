@@ -267,10 +267,23 @@ public class DmsBatchController {
                 "WHERE d.DM_STATUS IN ('REL','OBS','VD') AND d.FILENAME IS NOT NULL AND dt.INCLUDE_IN_DELA = 'Y'");
             List<Object> params = new ArrayList<>();
 
-            // Date-scope filter
-            if (("fromDate".equalsIgnoreCase(indexingOption) || "newOnly".equalsIgnoreCase(indexingOption))
+            // Date-scope filter — mirrors DMSDocumentReader logic exactly
+            if ("newOnly".equalsIgnoreCase(indexingOption)) {
+                // For newOnly, always use start of today at query time — same as DMSDocumentReader.
+                // INDEX_START_DATE from G_SETUP is intentionally ignored: it is stale by design
+                // because initializeDefaults() sets the option programmatically without updating it.
+                java.util.Calendar cal = java.util.Calendar.getInstance();
+                cal.set(java.util.Calendar.HOUR_OF_DAY, 0);
+                cal.set(java.util.Calendar.MINUTE, 0);
+                cal.set(java.util.Calendar.SECOND, 0);
+                cal.set(java.util.Calendar.MILLISECOND, 0);
+                sql.append(" AND d.DATE_RELEASED >= ?");
+                params.add(new java.sql.Timestamp(cal.getTimeInMillis()));
+                logger.debug("  newOnly scope: using today's start-of-day: {}",
+                    new java.text.SimpleDateFormat("MM/dd/yyyy").format(cal.getTime()));
+            } else if ("fromDate".equalsIgnoreCase(indexingOption)
                     && indexStartDateStr != null && !indexStartDateStr.trim().isEmpty()) {
-                java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+                java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("MM/dd/yyyy");
                 sdf.setLenient(false);
                 java.util.Date startDate = sdf.parse(indexStartDateStr.trim());
                 sql.append(" AND d.DATE_RELEASED >= ?");
@@ -1308,6 +1321,18 @@ public class DmsBatchController {
         long scopeFilteredTotal = getScopeFilteredTotal();
         response.put("scopeFilteredTotal", scopeFilteredTotal);
 
+        // Expose indexingOption so Angular can choose the correct denominator logic per mode.
+        // For scoped modes (newOnly/fromDate), Angular must NOT fall back to totalInDB when
+        // scopeFilteredTotal is 0 (e.g. no docs today) — that would show the wrong denominator.
+        try {
+            GSetup gsOpt = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+            String opt = (gsOpt != null && gsOpt.getIndexingOption() != null)
+                ? gsOpt.getIndexingOption() : "all";
+            response.put("indexingOption", opt);
+        } catch (Exception e) {
+            response.put("indexingOption", "all");
+        }
+
         // Ground-truth failed-document count: PENDING rows in dela_skipped_documents.
         // Spring Batch step.skipCount only reflects skips in the CURRENT execution via the
         // official fault-tolerance path.  Documents that failed in a previous run, or were
@@ -1452,6 +1477,14 @@ public class DmsBatchController {
         response.put("totalDocumentsInDB",   getTotalRelDocumentCount());
         response.put("scopeFilteredTotal",   getScopeFilteredTotal());
         response.put("pendingSkippedCount",  getPendingSkippedCount());
+        try {
+            GSetup gsOpt = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+            String opt = (gsOpt != null && gsOpt.getIndexingOption() != null)
+                ? gsOpt.getIndexingOption() : "all";
+            response.put("indexingOption", opt);
+        } catch (Exception e) {
+            response.put("indexingOption", "all");
+        }
 
         // Last-processed checkpoint from DMS_SYNC_STATUS
         Object lastDmsn = syncSummary.get("LAST_PROCESSED_DMSN");

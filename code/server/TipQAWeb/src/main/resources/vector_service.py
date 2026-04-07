@@ -13,6 +13,7 @@ Usage from Java:
 
 import sys
 import json
+import os
 import sqlite3
 import numpy as np
 from pathlib import Path
@@ -597,9 +598,10 @@ def insert_embedding_into_shard(db_path, table_name, rowid, embedding_json, dime
                 "error": f"Dimension mismatch: expected {dimension}, got {len(embedding_vector)}"
             }
 
-        # Connect and load extension
-        conn = sqlite3.connect(db_path, timeout=30.0)
-        conn.enable_load_extension(True)  # Enable extension loading
+        # Use isolation_level=None + conn.execute("COMMIT") to bypass Python 3.12+ conn.commit()
+        # no-op behavior for explicitly-started transactions (see batch_insert_into_shard for details).
+        conn = sqlite3.connect(db_path, timeout=30.0, isolation_level=None)
+        conn.enable_load_extension(True)
         conn.execute("PRAGMA journal_mode=WAL")
         conn.execute("PRAGMA busy_timeout=30000")
         if not load_vectorlite(conn):
@@ -608,16 +610,14 @@ def insert_embedding_into_shard(db_path, table_name, rowid, embedding_json, dime
 
         cursor = conn.cursor()
 
-        # Convert to numpy array and serialize as binary blob (required by vectorlite)
         vec = np.array(embedding_vector, dtype=np.float32)
 
-        # Insert into shard table
+        conn.execute("BEGIN")
         cursor.execute(
             f"INSERT INTO {table_name}(rowid, embedding) VALUES (?, ?)",
             (rowid, vec.tobytes())
         )
-
-        conn.commit()
+        conn.execute("COMMIT")
         conn.close()
 
         return {"success": True, "rowid": rowid, "shard": table_name}
@@ -655,41 +655,103 @@ def batch_insert_into_shard(db_path, table_name, embeddings_json, dimension):
 
         print(f"[SHARD] Batch inserting {len(embeddings_data)} vectors into {table_name}", file=sys.stderr)
 
-        # Connect and load extension
-        conn = sqlite3.connect(db_path, timeout=30.0)
-        conn.enable_load_extension(True)  # Enable extension loading
-        conn.execute("PRAGMA journal_mode=WAL")
-        conn.execute("PRAGMA busy_timeout=30000")
+        # Derive .hnsw file path (same directory as the .db file, named after the table)
+        db_path_obj = Path(db_path)
+        db_dir = db_path_obj.parent
+        index_file_path = str(db_dir / f"{table_name}.hnsw")
 
-        if not load_vectorlite(conn):
-            return {"success": False, "error": "Failed to load vectorlite extension", "shard": table_name}
+        size_before = os.path.getsize(index_file_path) if os.path.exists(index_file_path) else -1
+        print(f"[SHARD] HNSW file before insert: {size_before} bytes at {index_file_path}", file=sys.stderr)
 
-        cursor = conn.cursor()
-
-        # Begin transaction for batch insert
-        conn.execute("BEGIN TRANSACTION")
-
-        inserted_count = 0
+        # Validate and collect vectors — filter out dimension mismatches first
+        valid_rowids = []
+        valid_vectors = []
         for item in embeddings_data:
             rowid = item['rowid']
             embedding_vector = item['embedding']
-
-            # Validate dimension
             if len(embedding_vector) != dimension:
                 print(f"[SHARD WARNING] Dimension mismatch for rowid {rowid}: expected {dimension}, got {len(embedding_vector)}", file=sys.stderr)
                 continue
+            valid_rowids.append(rowid)
+            valid_vectors.append(embedding_vector)
 
-            # Convert to numpy array and serialize as binary blob (required by vectorlite)
-            vec = np.array(embedding_vector, dtype=np.float32)
+        if not valid_rowids:
+            print(f"[SHARD] No valid vectors to insert (all had dimension mismatches)", file=sys.stderr)
+            return {"success": True, "count": 0, "shard": table_name}
 
-            cursor.execute(
-                f"INSERT INTO {table_name}(rowid, embedding) VALUES (?, ?)",
-                (rowid, vec.tobytes())
+        # --- Primary path: hnswlib direct API ---
+        # hnswlib writes the .hnsw file directly, bypassing vectorlite's broken xDisconnect path.
+        # The .hnsw binary format is identical between hnswlib and vectorlite (same C++ library).
+        # vectorlite knn_search reads this file on each new connection, so search still works.
+        try:
+            import hnswlib
+
+            # Read max_elements from shard metadata so we can pre-allocate correctly
+            meta_conn = sqlite3.connect(db_path, timeout=30.0)
+            meta_cursor = meta_conn.cursor()
+            meta_cursor.execute(
+                "SELECT max_elements FROM dela_vector_shards WHERE shard_id = ?", (table_name,)
             )
-            inserted_count += 1
+            row = meta_cursor.fetchone()
+            max_elements = int(row[0]) if row else 100000
+            meta_conn.close()
 
-        conn.commit()
-        conn.close()
+            index = hnswlib.Index(space='cosine', dim=dimension)
+            if os.path.exists(index_file_path) and size_before > 100:
+                # Load existing index (may already contain vectors from earlier batches)
+                index.load_index(index_file_path, max_elements=max_elements)
+                print(f"[SHARD] Loaded existing index: {index.get_current_count()} vectors already present", file=sys.stderr)
+            else:
+                # Initialize fresh index with same parameters used in create_sharded_table
+                index.init_index(max_elements=max_elements, ef_construction=200, M=32)
+                index.set_ef(50)
+                print(f"[SHARD] Initialized new hnswlib index (max_elements={max_elements})", file=sys.stderr)
+
+            labels = np.array(valid_rowids, dtype=np.int64)
+            data = np.array(valid_vectors, dtype=np.float32)
+            index.add_items(data, labels)
+            index.save_index(index_file_path)
+
+            inserted_count = len(valid_rowids)
+            size_after = os.path.getsize(index_file_path)
+            print(f"[SHARD] ✓ hnswlib saved: {size_after} bytes (was {size_before} bytes), total in index: {index.get_current_count()}", file=sys.stderr)
+
+        except ImportError:
+            # hnswlib not installed — fall back to vectorlite INSERT.
+            # CRITICAL: use isolation_level=None (autocommit) + conn.execute("COMMIT") directly.
+            # Python 3.12+ changed conn.commit() so it is a no-op for explicitly-started
+            # transactions, causing a silent ROLLBACK on conn.close() that reverts all inserts.
+            # conn.execute("COMMIT") bypasses Python's transaction layer and goes straight to
+            # SQLite's xCommit callback, which triggers vectorlite's saveIndex call.
+            print(f"[SHARD] hnswlib not available — using vectorlite INSERT path", file=sys.stderr)
+
+            conn = sqlite3.connect(db_path, timeout=30.0, isolation_level=None)  # autocommit
+            conn.enable_load_extension(True)
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("PRAGMA busy_timeout=30000")
+
+            if not load_vectorlite(conn):
+                return {"success": False, "error": "Failed to load vectorlite extension", "shard": table_name}
+
+            cursor = conn.cursor()
+            conn.execute("BEGIN")  # explicit transaction via direct SQL
+
+            inserted_count = 0
+            for rowid, embedding_vector in zip(valid_rowids, valid_vectors):
+                vec = np.array(embedding_vector, dtype=np.float32)
+                cursor.execute(
+                    f"INSERT INTO {table_name}(rowid, embedding) VALUES (?, ?)",
+                    (rowid, vec.tobytes())
+                )
+                inserted_count += 1
+
+            conn.execute("COMMIT")  # direct SQL — bypasses Python's conn.commit() no-op behavior
+            conn.close()
+
+            size_after = os.path.getsize(index_file_path) if os.path.exists(index_file_path) else -1
+            print(f"[SHARD] vectorlite COMMIT done: file={size_after} bytes (was {size_before} bytes)", file=sys.stderr)
+            if size_after <= size_before:
+                print(f"[SHARD ERROR] File size did not grow — vectorlite saveIndex may have failed silently!", file=sys.stderr)
 
         print(f"[SHARD] ✓ Inserted {inserted_count}/{len(embeddings_data)} vectors into {table_name}", file=sys.stderr)
         return {"success": True, "count": inserted_count, "shard": table_name}
@@ -697,6 +759,8 @@ def batch_insert_into_shard(db_path, table_name, embeddings_json, dimension):
     except Exception as e:
         error_msg = str(e)
         print(f"[SHARD ERROR] Batch insert failed: {error_msg}", file=sys.stderr)
+        import traceback
+        traceback.print_exc(file=sys.stderr)
         return {"success": False, "error": error_msg, "shard": table_name}
 
 
