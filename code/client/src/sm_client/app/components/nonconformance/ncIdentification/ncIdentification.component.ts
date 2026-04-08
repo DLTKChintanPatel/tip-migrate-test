@@ -2950,7 +2950,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.setElementState("unitOfMeasure", "T", this.ncType.unitOfMeasureValidate, "F");
         this.setElementState("workCenter", this.ncType.lockWorkCntrFld, this.ncType.wcValidate, "F");
         this.setElementState("workSupervisor", this.ncType.lockWorkSupervisorFld, this.ncType.workSupervisorValidate, "F");
-        if (!listNullOrEmpty(this.associatedReceiversGridData) || (this.ncRecord.ncRecNum && !this.domain.isNcCreating)) {
+        if (!listNullOrEmpty(this.associatedReceiversGridData()) || (this.ncRecord.ncRecNum && !this.domain.isNcCreating)) {
             this.lookUpUIElementById.get("ncRecNum").isReadOnly = true;
         }
         this.lookUpUIElementById.get("ncRecNum").isAddButtonEnable = this.ncType.allowMultipleReceivers == "T" && !this.domain.isNcCreating ? true : false;
@@ -6800,8 +6800,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     } else {
                         this.assignGridData.set([]);
                         this.traceGridData.set([]);
-                        this.associatedReceiversGridData = this.associatedReceiversGridData.filter(r => r !== this.newlyAddedReceiverRow);
-                        this.tipSharedService.messageDialogBoxService.show(this.vari[0].TRACEABLE_ELEMENTS_CANNOT_BE_ADDED_WITH_ONLY_PARTIAL_SERIAL_NUMBER_ASSIGNMENT, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.associatedReceiversGridData.set(this.associatedReceiversGridData().filter(r => r !== this.newlyAddedReceiverRow));
+                        this.tipSharedService.messageDialogBoxService.show(this.lang().TRACEABLE_ELEMENTS_CANNOT_BE_ADDED_WITH_ONLY_PARTIAL_SERIAL_NUMBER_ASSIGNMENT, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 }
             });
@@ -7327,12 +7327,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     injectPrimaryReceiverAndSort(updatedNcRecord?: any): void {
         if (this.ncRecord.ncRecNum) {
-            const primaryExists = this.associatedReceiversGridData.some(r => r.receiverNum === this.ncRecord.ncRecNum);
+            const primaryExists = this.associatedReceiversGridData().some(r => r.receiverNum === this.ncRecord.ncRecNum);
             if (!primaryExists) {
                 let ncRecord = updatedNcRecord || this.ncRecord;
                 let mainRecNcQty = ncRecord.ncQtyNc || 0;
                 let mainRecLotQty = ncRecord.ncLotQty || this.ncRecord.ncLotQty || 0;
-                this.associatedReceiversGridData.forEach(rec => {
+                this.associatedReceiversGridData().forEach(rec => {
                     if (rec.addedReceiverQty) { mainRecNcQty -= rec.addedReceiverQty; }
                     if (rec.lotQty) { mainRecLotQty -= rec.lotQty; }
                 });
@@ -7350,12 +7350,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     "lotQty":                mainRecLotQty > 0 ? mainRecLotQty : 0,
                     "addedReceiverQty":      mainRecNcQty > 0 ? mainRecNcQty : 0
                 };
-                this.associatedReceiversGridData.unshift(primaryRow);
+                this.associatedReceiversGridData.update(data => [primaryRow, ...data]);
             }
         }
         this.sortAssociatedReceivers();
         if (this.lookUpUIElementById) {
-            if (!listNullOrEmpty(this.associatedReceiversGridData)) {
+            if (!listNullOrEmpty(this.associatedReceiversGridData())) {
                 this.lookUpUIElementById.get("ncRecNum").isReadOnly = true;
             } else {
                 if (!this.isStatusViewOnly) {
@@ -7367,13 +7367,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     sortAssociatedReceivers(): void {
         // Sort array to ensure primary receiver (from identification tab) is always first
-        if (this.ncRecord && this.ncRecord.ncRecNum && this.associatedReceiversGridData) {
+        if (this.ncRecord && this.ncRecord.ncRecNum && this.associatedReceiversGridData()) {
             const primaryRecNum = this.ncRecord.ncRecNum;
-            this.associatedReceiversGridData.sort((a, b) => {
+            this.associatedReceiversGridData.update(data => [...data].sort((a, b) => {
                 if (a.receiverNum === primaryRecNum) return -1;
                 if (b.receiverNum === primaryRecNum) return 1;
                 return 0;
-            });
+            }));
         }
     }
 
