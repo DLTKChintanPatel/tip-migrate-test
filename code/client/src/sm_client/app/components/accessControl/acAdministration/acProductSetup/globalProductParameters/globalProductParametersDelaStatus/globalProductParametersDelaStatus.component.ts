@@ -163,15 +163,34 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
                         const indexingOption: string = response.indexingOption || 'all';
                         const scopeCount: number = response.scopeFilteredTotal || 0;
 
+                        // A terminal job is one that has finished running (any outcome).
+                        // For terminal jobs the live scopeFilteredTotal reflects the CURRENT
+                        // config at poll time, not the scope that was active when the job ran.
+                        // "newOnly" uses today-midnight: docs indexed yesterday are no longer
+                        // "in scope", making scopeCount=0 → Math.min(12, 0) = 0 → "0 of 1".
+                        // Fix: for terminal jobs show indexedCount directly; skip the cap.
+                        const isTerminalStatus: boolean = response.status === 'COMPLETED' ||
+                            response.status === 'FAILED' || response.status === 'STOPPED';
+
                         let denominator: number;
                         let displayCurrent: number;
 
                         if (indexingOption === 'newOnly' || indexingOption === 'fromDate') {
-                            // Scoped mode: trust scopeFilteredTotal directly.
-                            // Cap current at scope to prevent >100% when SQLite has historical
-                            // docs from prior full-index runs (Root Cause 3, deferred).
-                            denominator = Math.max(scopeCount, 1);
-                            displayCurrent = Math.min(indexedCount, scopeCount);
+                            if (isTerminalStatus) {
+                                // Job finished: show N of N (100%) based on what is actually in SQLite.
+                                // Do NOT include scopeCount in denominator — it is a live DM_DOCUMENT
+                                // query that grows as new docs are released today, causing the denominator
+                                // to silently inflate (e.g. "20 of 25") without any indexing action.
+                                // indexedCount is the ground truth: SELECT COUNT(*) FROM dela_documents.
+                                denominator = Math.max(indexedCount, 1);
+                                displayCurrent = indexedCount;
+                            } else {
+                                // Job running: cap current at scope to prevent >100% when
+                                // SQLite has historical docs from prior full-index runs
+                                // (Root Cause 3, deferred).
+                                denominator = Math.max(scopeCount, 1);
+                                displayCurrent = Math.min(indexedCount, scopeCount);
+                            }
                         } else {
                             // 'all' mode: fallback chain handles cases where scope query failed.
                             const scopeTotal: number = scopeCount > 0
