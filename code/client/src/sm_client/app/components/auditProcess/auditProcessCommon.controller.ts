@@ -35,6 +35,7 @@ import { AmRecord } from 'src/sm_client/app/common/dataservice/domain/amRecord.m
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
     customElementData = signal<any>({});
+    refreshDataSource = signal<number>(0);
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
     adminDrawerView = signal<TipQaUiElement[]>([]);
@@ -301,6 +302,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                             }
                             this.prepareElementToDisplay(data.elements[i], this.tipSharedService.stateInfoService.getCurrentState().includes('amtypeuiconfig'), index === -1);
                         }
+                        this.refreshDataSource.update(v => v + 1);
                     }
                 }
             });
@@ -431,6 +433,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                         this.assignCustomDataToElement(data.customElementsData);
                     }
                 }
+                this.refreshDataSource.update(v => v + 1);
             });
         }
     }
