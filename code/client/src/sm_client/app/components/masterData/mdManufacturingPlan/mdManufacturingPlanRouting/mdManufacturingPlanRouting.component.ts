@@ -875,7 +875,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     canRemoveRouting() {
-        return !this.domain.routeScreenReadOnly() && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && !this.domain.findRoutingStart() && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
+        return !this.domain.routeScreenReadOnly() && !!this.domain.routingData?.gRouteCode?.grouteCodePk && !this.domain.findRoutingStart() && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
     removeRoutingClick() {
@@ -912,7 +912,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                     this.unsubscribeRecord(this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService , this.mfgRoutingDomain);
                     this.domain.oldRouteCode = this.domain.routingData.gRouteCode;
                     this.domain.routingData = {
-                        "gRouteCode": data.routeCode || { hostManaged: "F" },
+                        "gRouteCode": { hostManaged: "F" },
                         "operationSteps": []
                     };
 
