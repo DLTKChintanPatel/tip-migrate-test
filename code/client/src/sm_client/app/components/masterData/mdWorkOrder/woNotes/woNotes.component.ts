@@ -225,7 +225,12 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                         this.domain.recordEdited = false;
                         this.domain.selectedListRow.attachmentGrp = data.attachmentGrp;
                         this.domain.selectedListRow.workOrderNoteMtsn = data.notesMtsn;
-                        this.cdr.markForCheck();
+                        // Sync revision to prevent G_WORK_ORDERS_AUDIT001 unique constraint violation on subsequent saves (Bug-2642372)
+                        if (data.workOrderRevision != null) {
+                            this.domain.selectedListRow.workOrderRevision = data.workOrderRevision;
+                            this.domain.currentGridResults[this.domain.currentWoRecordIndex].workOrderRevision = data.workOrderRevision;
+                        }
+						this.cdr.markForCheck();
                         setTimeout(() => {
                             this.isDataLoading = false;
                         }, 600);

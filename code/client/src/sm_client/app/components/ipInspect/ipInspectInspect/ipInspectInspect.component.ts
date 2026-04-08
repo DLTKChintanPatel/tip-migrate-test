@@ -463,7 +463,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         // Parent component already loads fresh data from server, so no additional server calls are made
         // This ensures grid always shows current server state and prevents stale cache bugs
         // Trade-off: User loses unsaved edits when navigating between tabs (standard UX pattern)
-        this.domain.ipInspectInspectionGridData = lodash.cloneDeep(this.inspectionData.specificCriteriaDTOList);
+        this.domain.ipInspectInspectionGridData.set(lodash.cloneDeep(this.inspectionData().specificCriteriaDTOList));
 
         /* COMMENTED OUT: Cache validation logic removed
         const gridIsEmpty = !this.domain.ipInspectInspectionGridData || this.domain.ipInspectInspectionGridData.length === 0;

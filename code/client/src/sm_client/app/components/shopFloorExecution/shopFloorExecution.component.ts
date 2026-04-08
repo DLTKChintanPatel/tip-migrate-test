@@ -7487,7 +7487,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.processInventoryItem(inventoryList[0]);
                 });
             });
-        });
     }
 
     checkAndPrepInventoryItemDataOnBlur(): void {
