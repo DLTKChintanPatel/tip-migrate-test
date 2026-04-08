@@ -1051,10 +1051,12 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     this.auditorsRemarksAttachSettings.isViewOnly = true;
                     this.lookUpUIElementById.get("passFail").isReadOnly = true;
                     this.lookUpUIElementById.get("auditPerformedBy").isReadOnly = true;
+                    this.refreshDataSource.update(v => v + 1);
                 }
                 if (this.internalUser) {
                     this.lookUpUIElementById.get("resultText").isReadOnly = this.domain.isAuditReadOnly();
                     this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly();
+                    this.refreshDataSource.update(v => v + 1);
                 }
                 if(this.params?.auditApproved == 'T'){
                     setTimeout(() => {
@@ -1283,6 +1285,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         if ( result ) {
             this.resultSectionElements.set([...result]);
         }
+        this.refreshDataSource.update(v => v + 1);
     }
 
     // Set screen in edit mode
@@ -3394,6 +3397,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         }
         this.lookUpUIElementById.get("resultText").isReadOnly = true;
         this.resultAttachSettings.isViewOnly = true;
+        this.refreshDataSource.update(v => v + 1);
         this.setGridConfigForCriteriaGrid();
 
     }
@@ -3430,6 +3434,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         }
         this.lookUpUIElementById.get("resultText").isReadOnly = false;
         this.resultAttachSettings.isViewOnly = false;
+        this.refreshDataSource.update(v => v + 1);
         this.setGridConfigForCriteriaGrid();
     }
 
