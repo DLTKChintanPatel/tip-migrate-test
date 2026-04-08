@@ -1551,6 +1551,7 @@ public class WorkOrderService {
         ret.setBusinessUnit(req.getBusinessUnit());
         ret.setAttachmentGrp(workOrder.getAttachmentGrp());
         response = getWorkOrderNotes(ret);
+        response.setWorkOrderRevision(workOrder.getWorkOrderRevision());
 
         return response;
     }
