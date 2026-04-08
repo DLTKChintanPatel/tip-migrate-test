@@ -437,6 +437,7 @@ class BaseComponentController {
 
     logout(dologout) {
         $log.info("Component Logout");
+        this.angularDataService.setIsProcessingLogout(true);
         let user = this.getUser();
         let isSamlUser = false;
         if (dologout) {

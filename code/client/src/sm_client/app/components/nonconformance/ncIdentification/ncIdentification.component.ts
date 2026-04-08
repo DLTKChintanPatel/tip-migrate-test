@@ -5058,14 +5058,18 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.ncRecord.ncPo && this.ncRecord.ncLn != null && this.ncRecord.releaseNum != null) {
             // All three PO fields filled - load PO and associated details
             this.loadPOAndAssociatedDetails([ "V", "N", "L" ].includes(this.ncType.poNumberValidate));
-        } else if (!this.ncRecord.ncPo && isNullOrEmpty(this.ncRecord.ncRecNum)) {
-            // PO Number cleared with no Receiver — clear supplier/site code values and unlock fields.
-            // Matches legacy behavior: removing the PO source releases the supplier lock when no
-            // other source (Receiver) is holding it.
+        } else if (!this.ncRecord.ncPo) {
+            // PO Number cleared — clear all PO-related sub-fields and receiver.
+            this.ncRecord.ncLn = null;
+            this.ncRecord.releaseNum = null;
+            this.ncRecord.ncRecNum = null;
+            // No PO or Receiver — clear supplier/site code values and unlock fields.
             this.updateSupplierAndSiteCodeField();
+            this.refreshDataSource.update(v => v + 1);
         } else {
-            // Partial PO fields, or a Receiver is present — re-evaluate lock state without clearing.
+            // Partial PO fields — re-evaluate lock state without clearing.
             this.setSupplierAndSiteCodeReadOnly();
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 
@@ -6149,6 +6153,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     // Flow over custom elements from receiver first, then part number if needed
                     this.handleFlowableCustomElementFromReceiver(receiverData);
                     this.loadPartNumberDetails(this.ncRecord.ncPn);
+                    // Lock Supplier/Site Code fields — receiver is a supplier source, same as PO
+                    this.setSupplierAndSiteCodeReadOnly();
                 }
                 this.loadedRecNum = this.ncRecord.ncRecNum;
             } );
@@ -6162,6 +6168,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 // PO is still set - just refresh read-only state (PO keeps fields locked)
                 this.setSupplierAndSiteCodeReadOnly();
             }
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 

@@ -224,6 +224,13 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     }
 
     testConnection() {
+        if (this.selectedAuthMethod === 'OAUTH') {
+            if (!this.TEmailOptions.OAuthClientId || !this.TEmailOptions.OAuthClientSecret || !this.TEmailOptions.OAuthTenantId) {
+                this.showWarningMessage('OAUTH_REQUIRED_FIELDS_MISSING');
+                return;
+            }
+        }
+
         let params: SmtpConnectionTestRequestDTO = {
             "smtpServer":   this.TEmailOptions.SMTPServer,
             "smtpPort":     this.TEmailOptions.SMTPPort,

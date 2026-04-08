@@ -1970,6 +1970,7 @@ element().isVisible) {
 				class="form-control {{element().cssClass}}"
 				[ngClass]="{'required-field': element().drawRedBorder  || element().isRequired}"
 				[capitalize]="element().isReadOnly"
+				(ngModelChange)="updateElementValue($event)"
 				(change)="element().ngChangeEvent && element().ngChangeEvent($event, element())"
 				(blur)="element().ngBlurEvent && element().ngBlurEvent($event, element())"
 				[readonly]="element().isReadOnly"
@@ -2193,6 +2194,7 @@ element().isVisible) {
 				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control"
 				[ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
 				[readonly]="element().isReadOnly"
+				(ngModelChange)="updateElementValue($event)"
 				(keyup)="$event.keyCode == 13 && element().ngEnterEvent && element().ngEnterEvent($event, element())" />
 		</div>
 	</div>
@@ -2206,11 +2208,13 @@ element().isVisible) {
 				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control"
 				[ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
 				[readonly]="element().isReadOnly"
+				(ngModelChange)="updateElementValue($event)"
 				(keyup)="$event.keyCode == 13 && element().ngEnterEvent && element().ngEnterEvent($event, element())" />
 			<input id='tip-qa-ui19' type="text" validate-number [ngModel]="element().dataSource?.[element().bindValue2]"
 				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control"
 				[ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
 				[readonly]="element().isReadOnly"
+				(ngModelChange)="updateElementValue2($event)"
 				(keyup)="$event.keyCode == 13 && element().ngEnterEvent && element().ngEnterEvent($event, element())" />
 		</div>
 	</div>
@@ -2989,6 +2993,7 @@ element().isVisible) {
 -->
 @if (element().elementType == 'recordAsset' && element().embeddedHtml) {
 <span [hidden]="!element().isVisible">
+	<tip-qa-ui-label [element]="element()" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 	@for (subElement of element().subElements; track subElement.id || subElement) {
 	<span>
 		@if (element().updateElement && element().assetInputType == 'undefined') {

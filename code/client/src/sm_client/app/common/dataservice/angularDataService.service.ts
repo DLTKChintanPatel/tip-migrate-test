@@ -3332,6 +3332,9 @@ export class AngularDataService {
     }
 
     updateLoggedInUsers(api: string = "ServiceCall", bypassTime: boolean = false) {
+        if (this.isProcessingLogout) {
+            return;
+        }
         this.getDateCalibration().then(dateCalibration => {
             this.lastUserActivity = dateCalibration + new Date().getTime();
             if ((this.lastUserActivity - this.lastUserActivityUpdated < this.getUserActivityCheckInterval()) && !bypassTime) {

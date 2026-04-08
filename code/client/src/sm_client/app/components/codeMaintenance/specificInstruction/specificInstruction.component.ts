@@ -71,7 +71,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
   findFormParams: any = {};
   showSpecificInstruction = signal<boolean | undefined>(undefined);
   readonly customTopicCode: string = "PLAN-UPDATE";
-  topicSubscribers = signal<any[]>([]);
+  topicSubscribers: any[] = [];
 
   operationStepsGridComponent = viewChild<GridComponent>('operationStepsGridComponent');
   partNumberFindFormComponent = viewChild(PartNumberFindFormComponent);

@@ -66,16 +66,6 @@ export class TipProcessSubscriptionComponent implements OnInit {
     processSubscriptionGrid: GridComponent;
     @ViewChild(GridComponent) set subscriptionGridInit(element: GridComponent) {
         this.processSubscriptionGrid = element;
-        if(this.processSubscriptionGrid != element) {
-            this.processSubscriptionGrid = element;
-        }
-        if(element && this.dataSource && !this.processSubscriptionGridConfig) {
-            this.setGridHelper();
-            this.subscriptionIdentifierLoaded
-                .then(() => {
-                    this.processSubscriptionGridConfig = this.getSubscriptionGridConfig();
-                })
-        }
     }
     loginFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginFindFormInit(e: LoginIdFindFormComponent) {
@@ -136,8 +126,9 @@ export class TipProcessSubscriptionComponent implements OnInit {
                 });
                 this.currentGridResults = this.mapSource.store()._array;
                 if(this.processSubscriptionGrid) {
+                    // repaint() recalculates dimensions (hidden container fix) and reloads data.
                     setTimeout(() => {
-                        this.processSubscriptionGrid.getGridInstance().refresh();
+                        this.processSubscriptionGrid.getGridInstance().repaint();
                     }, 100);
                 }
             })
@@ -648,6 +639,10 @@ export class TipProcessSubscriptionComponent implements OnInit {
     openSubscriptionPrompt(params: SubscriptionParentInfo) {
         this.parentInfo = params;
         this.configure();
+        // repaint() after modal animation completes fixes DxDataGrid dimensions rendered inside a hidden container.
+        $('#processSubscriptionModal').one('shown.bs.modal', () => {
+            this.processSubscriptionGrid?.getGridInstance()?.repaint();
+        });
         showModal('#processSubscriptionModal');
     }
 }// Missing CommonModule export

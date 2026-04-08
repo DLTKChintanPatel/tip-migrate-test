@@ -192,10 +192,11 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			if (this.lettersForCreateCAListData.length > 0) {
 				//view Multi select letter modal
 				if (!this.params.skipLetterSelection) {
-					showModal(this.letterSelectForCa.nativeElement);
-					setTimeout(() => {
+					// Refresh after modal animation so the DxDataGrid instance is fully initialized on first load.
+					$(this.letterSelectForCa.nativeElement).one('shown.bs.modal', () => {
 						this.letterDataGrid.getGridInstance().refresh();
-					}, 100);
+					});
+					showModal(this.letterSelectForCa.nativeElement);
 				} else {
 					this.selectedLetters = this.lettersForCreateCAListData.slice();
 					this.initCA();
@@ -250,10 +251,11 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 				if (this.caTypeListGridData.length == 1) {
 					this.createCaWithCaType(this.caTypeListGridData[0]);
 				} else {
+					// repaint() recalculates dimensions (hidden container fix) and reloads data after modal animation completes.
+					$(this.caTypeModal.nativeElement).one('shown.bs.modal', () => {
+						this.caTypeListGrid.getGridInstance().repaint();
+					});
 					showModal(this.caTypeModal.nativeElement);
-					setTimeout(() => {
-						this.caTypeListGrid.getGridInstance().refresh();
-					}, 100);
 				}
 			}
 		});
