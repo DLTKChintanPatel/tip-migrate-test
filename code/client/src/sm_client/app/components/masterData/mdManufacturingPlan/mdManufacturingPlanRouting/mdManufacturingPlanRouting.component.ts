@@ -357,7 +357,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     allowCreate() {
         let result = true;
         if (this.domain.routeRecordEdited() == true
-            || !this.objectIsEmpty(this.domain.routingData.gRouteCode)
+            || (this.domain.routingData.gRouteCode?.grouteCodePk > 0 || this.domain.newRouteRecord())
             || this.domain.routeScreenReadOnly()
             || this.domain.findRoutingStart()
             || this.domain.currentSelectedRecord.planApprovalStatus != 'NEW'
@@ -875,7 +875,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     canRemoveRouting() {
-        return !this.domain.routeScreenReadOnly() && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && !this.domain.findRoutingStart() && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
+        return !this.domain.routeScreenReadOnly() && this.domain.routingData.gRouteCode?.grouteCodePk > 0 && !this.domain.findRoutingStart() && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
     removeRoutingClick() {
