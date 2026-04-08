@@ -140,7 +140,10 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         }
 
         //If user open screen from supplier master then hide header and query fields
-        if (this.tipSharedService.stateInfoService.getCurrentState() === "/app/suppliermaster/smsupplierrecovery") {
+        const isChildOfSupplierMaster = activatedRoute.snapshot.pathFromRoot.some(
+            r => r.routeConfig?.path === 'suppliermaster'
+        );
+        if (isChildOfSupplierMaster) {
             this.isFromSupplierMaster = true;
             this.createParamsAndLoadData();
             // this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {

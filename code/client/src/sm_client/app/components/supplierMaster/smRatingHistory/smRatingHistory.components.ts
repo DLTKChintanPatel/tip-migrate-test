@@ -109,6 +109,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         this.isSmRatingViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmRatingViewOnly;
         this.showRatingHistoryDetailView = false;
+        this.smRatingHistoryGridConfig = this.getBaseRatingHistoryGridConfig();
         this.activate();
         this.initUISortingOptions();
         var self = this;
@@ -219,6 +220,31 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         return gridConfig;
     }
 
+    /*
+     * Returns a base grid config (columns + event handlers, no stateStoring/toolbar).
+     * Called in ngOnInit so the grid renders with correct columns on the very first load,
+     * before ngAfterViewInit can create the GridHelper and build the full config.
+     */
+    private getBaseRatingHistoryGridConfig(): TipGridConfig<SupplierRatingDTO> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.smRatingHistoryGridContainer, true);
+        gridConfig['columns'] = this.smRatingHistoryService.getListGridColumns(this.lang());
+        gridConfig['editing'] = {
+            "mode": 'row'
+        };
+        gridConfig['bindingOptions'] = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': false,
+            'editing.allowDeleting': false,
+            'editing.allowAdding':   false,
+        };
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['scrolling'] = {
+            'mode': 'virtual'
+        };
+        return gridConfig;
+    }
+
     loadRatingHistoryGrid(): void {
         let params = {
             "supplier":                 this.domain.currentSupplierNumber,
@@ -240,7 +266,9 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                     if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                         this.performClickOk = this.navToAddressTab;
                     }
-                    showModal('#warningMess');
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.clickedOk();
+                    });
                 } else {
                     this.smRatingHistoryGridData = data.supplierRatingList;
                     // this.smPwadmin = data.smPwadmin;
