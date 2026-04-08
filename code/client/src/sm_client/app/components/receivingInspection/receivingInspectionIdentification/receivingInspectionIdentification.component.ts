@@ -138,6 +138,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         public riParametersDomain: RiParametersDomain, router: Router) {
 		super('receivingInspectionIdentification', receivingInspectionService, domain, notificationService,
         tipSharedService, !tipSharedService.stateInfoService.getCurrentState().includes('uiconfiguration'), router);
+        this.setupDataSourceTracking();
 
         // Setup effect() blocks for LazyLoadedChildHelper components
         effect(() => {
@@ -257,6 +258,24 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         // Removed UI-Router reference - replaced with NavigationService
         this.stateInfoService = tipSharedService.stateInfoService;
         this.domain.updateRiSetup = this.updateRiSetup.bind(this);
+    }
+
+    private setupDataSourceTracking(): void {
+        effect(() => {
+            const customData = this.domain.customElementData();
+            this.criticalView.update(elements => elements.map(el => ({
+                ...el,
+                dataSource: el.isCustomElement ? customData : el.dataSource
+            })));
+            this.revisionView.update(elements => elements.map(el => ({
+                ...el,
+                dataSource: el.isCustomElement ? customData : el.dataSource
+            })));
+            this.RIDrawerView.update(elements => elements.map(el => ({
+                ...el,
+                dataSource: el.isCustomElement ? customData : el.dataSource
+            })));
+        }, { allowSignalWrites: true });
     }
 
     ngOnInit(): void {
