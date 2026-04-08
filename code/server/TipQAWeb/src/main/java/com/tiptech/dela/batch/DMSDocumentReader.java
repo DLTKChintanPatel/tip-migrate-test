@@ -297,21 +297,20 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 }
 
             } else if ("newOnly".equals(indexingOptionValue)) {
-                // Option 3: Index Only New Documents (recent documents only)
+                // Option 3: Index Only New Documents — always use start of today at job execution time.
+                // The user expects documents moved to REL status today to be picked up automatically,
+                // without managing dates manually. INDEX_START_DATE from G_SETUP is intentionally ignored
+                // for this mode to prevent stale dates causing documents to be skipped.
                 logger.info("Indexing Option 3: Index Only New Documents");
                 this.indexingOption = "newOnly";
-                try {
-                    SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
-                    sdf.setLenient(false);
-                    this.indexStartDate = sdf.parse(indexStartDateStr);
-                    logger.info("  Parsed start date: {}", this.indexStartDate);
-                } catch (ParseException e) {
-                    logger.error("Failed to parse INDEX_START_DATE '{}': {}", indexStartDateStr, e.getMessage());
-                    logger.warn("Falling back to Option 1 (Index All Documents)");
-                    this.indexingOption = null;
-                    this.indexStartDate = null;
-                }
-                // For newOnly, we'll use the last batch run timestamp from checkpoint
+                java.util.Calendar cal = java.util.Calendar.getInstance();
+                cal.set(java.util.Calendar.HOUR_OF_DAY, 0);
+                cal.set(java.util.Calendar.MINUTE, 0);
+                cal.set(java.util.Calendar.SECOND, 0);
+                cal.set(java.util.Calendar.MILLISECOND, 0);
+                this.indexStartDate = cal.getTime();
+                logger.info("  newOnly mode: using today's date (start of day): {}",
+                    new SimpleDateFormat("MM/dd/yyyy").format(this.indexStartDate));
 
             } else {
                 // Unknown INDEXING_OPTION value - default to Index All for safety

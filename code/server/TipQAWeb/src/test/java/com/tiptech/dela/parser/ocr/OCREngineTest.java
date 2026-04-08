@@ -10,6 +10,7 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.lang.reflect.Method;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -221,6 +222,114 @@ class OCREngineTest {
                 }, "Should handle " + format + " format");
             }
         }
+    }
+
+    // ── preprocessForOCR tests ───────────────────────────────────────────────
+    // preprocessForOCR is private; accessed via reflection so no production
+    // code changes are needed to enable these tests.
+
+    @Test
+    @DisplayName("preprocessForOCR — small image (< 1800px) is scaled up to ≥ 1800px width")
+    void testPreprocessSmallImageScaledUp() throws Exception {
+        engine = new OCREngine(config);
+        // 400x100 is well below the 1800px threshold
+        BufferedImage small = new BufferedImage(400, 100, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = small.createGraphics();
+        g.setColor(Color.WHITE);
+        g.fillRect(0, 0, 400, 100);
+        g.dispose();
+
+        BufferedImage result = invokePreprocess(engine, small, "small.png");
+
+        assertNotNull(result, "Preprocessed image should not be null");
+        assertTrue(result.getWidth() >= 1800,
+                "Small image should be scaled up to at least 1800px width; got " + result.getWidth());
+    }
+
+    @Test
+    @DisplayName("preprocessForOCR — large image (≥ 1800px) is NOT scaled up")
+    void testPreprocessLargeImageNotScaled() throws Exception {
+        engine = new OCREngine(config);
+        // 2400x600 is already above the 1800px threshold
+        BufferedImage large = new BufferedImage(2400, 600, BufferedImage.TYPE_INT_RGB);
+
+        BufferedImage result = invokePreprocess(engine, large, "large.png");
+
+        assertNotNull(result, "Preprocessed image should not be null");
+        assertEquals(2400, result.getWidth(), "Large image width should remain unchanged");
+    }
+
+    @Test
+    @DisplayName("preprocessForOCR — exact threshold boundary (1800px wide) is NOT scaled")
+    void testPreprocessExactThresholdImageNotScaled() throws Exception {
+        engine = new OCREngine(config);
+        // Exactly 1800px — condition is strict '<', so no scaling should occur
+        BufferedImage atThreshold = new BufferedImage(1800, 300, BufferedImage.TYPE_INT_RGB);
+
+        BufferedImage result = invokePreprocess(engine, atThreshold, "threshold.png");
+
+        assertNotNull(result, "Preprocessed image should not be null");
+        assertEquals(1800, result.getWidth(), "Image at exactly 1800px should not be scaled");
+    }
+
+    @Test
+    @DisplayName("preprocessForOCR — output is always grayscale (TYPE_BYTE_GRAY)")
+    void testPreprocessOutputIsGrayscale() throws Exception {
+        engine = new OCREngine(config);
+        // Colored image (RGB blue/red) — must be converted to grayscale
+        BufferedImage colorImage = new BufferedImage(400, 100, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = colorImage.createGraphics();
+        g.setColor(Color.BLUE);
+        g.fillRect(0, 0, 400, 100);
+        g.setColor(Color.RED);
+        g.setFont(new Font("Arial", Font.BOLD, 30));
+        g.drawString("TEXT", 10, 60);
+        g.dispose();
+
+        BufferedImage result = invokePreprocess(engine, colorImage, "colored.png");
+
+        assertNotNull(result, "Preprocessed image should not be null");
+        assertEquals(BufferedImage.TYPE_BYTE_GRAY, result.getType(),
+                "Preprocessed image should be grayscale (TYPE_BYTE_GRAY) regardless of input color space");
+    }
+
+    @Test
+    @DisplayName("preprocessForOCR — aspect ratio is preserved when scaling")
+    void testPreprocessAspectRatioPreserved() throws Exception {
+        engine = new OCREngine(config);
+        // 600x200 → scale = 1800/600 = 3.0 → expected 1800x600
+        BufferedImage img = new BufferedImage(600, 200, BufferedImage.TYPE_INT_RGB);
+
+        BufferedImage result = invokePreprocess(engine, img, "aspect.png");
+
+        int expectedHeight = (int)(200 * (1800.0 / 600));
+        assertEquals(1800, result.getWidth(), "Width should be scaled to 1800");
+        assertEquals(expectedHeight, result.getHeight(), "Height should maintain aspect ratio");
+    }
+
+    @Test
+    @DisplayName("preprocessForOCR — grayscale input still produces grayscale output without NPE")
+    void testPreprocessGrayscaleInputHandled() throws Exception {
+        engine = new OCREngine(config);
+        // Input is already TYPE_BYTE_GRAY — preprocessing should not throw
+        BufferedImage grayInput = new BufferedImage(400, 100, BufferedImage.TYPE_BYTE_GRAY);
+
+        BufferedImage result = invokePreprocess(engine, grayInput, "gray_input.png");
+
+        assertNotNull(result, "Should return a non-null result for grayscale input");
+        assertEquals(BufferedImage.TYPE_BYTE_GRAY, result.getType(),
+                "Result should remain grayscale");
+    }
+
+    /**
+     * Invokes the private preprocessForOCR method via reflection.
+     * Avoids changing production visibility just for tests.
+     */
+    private BufferedImage invokePreprocess(OCREngine ocrEngine, BufferedImage image, String fileName)
+            throws Exception {
+        Method method = OCREngine.class.getDeclaredMethod("preprocessForOCR", BufferedImage.class, String.class);
+        method.setAccessible(true);
+        return (BufferedImage) method.invoke(ocrEngine, image, fileName);
     }
 
     // Helper methods
