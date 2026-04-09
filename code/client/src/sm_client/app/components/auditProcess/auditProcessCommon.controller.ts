@@ -43,8 +43,8 @@ export class AuditProcessCommonController extends BaseComponentController {
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     amTypeDomain: AmTypeDomain;
-    zoomMemoForm: TipZoomMemoFormComponent;
-    zoomElement: TipQaUiElement;
+    zoomMemoForm = signal<TipZoomMemoFormComponent>(null);
+    zoomElement = signal<TipQaUiElement>(null);
     recordLockIsProcessing: boolean;
     
     constructor(public name: string, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
@@ -719,8 +719,8 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
-        this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomElement.set(element);
+        this.zoomMemoForm().openZoomMemoForm(element);
     }
 
     updateAmType(self: any) {
