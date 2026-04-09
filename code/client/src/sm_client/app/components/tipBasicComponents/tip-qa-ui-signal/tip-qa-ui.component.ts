@@ -179,23 +179,28 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
                 container.setAttribute('spellcheck', 'false');
             }
 
-            // Use debounced change detection to reduce excessive calls
+            // Write model synchronously; debounce only the change notification.
+            // Root cause of cursor-reset-on-Enter: DevExtreme's own text-change handler calls
+            // markForCheck() on its CDR, which causes Angular to re-evaluate [value] immediately.
+            // If the model write is inside the 50ms debounce, [value] reads the STALE model value
+            // → DevExtreme sees a different value → resets Quill content and cursor to position 0.
+            // Fix: write el.dataSource[bindValue] synchronously so [value] always returns the
+            // current editor content. Only delay the ngChangeEvent notification.
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    // Debounce the change event to reduce excessive calls
+                    const el = this.element();
+                    const currentValue = instance.option('value');
+                    // Synchronous write — keeps [value] binding in sync with editor content
+                    // so DevExtreme's equality check passes and cursor is preserved.
+                    if (el && el.dataSource && el.bindValue) {
+                        el.dataSource[el.bindValue] = currentValue;
+                    }
+                    // Debounce only the notification to avoid firing ngChangeEvent on every keystroke
                     clearTimeout(this.changeTimeout);
                     this.changeTimeout = setTimeout(() => {
-                        const el = this.element();
-                        const currentValue = instance.option('value');
-                        // Write typed value directly to el.dataSource[bindValue].
-                        // Template (valueChange)/(onValueChanged) handlers have been removed because
-                        // they fire for BOTH user typing AND programmatic [value] binding changes
-                        // (e.g., after bindDataToScreen), causing spurious dataSource overwrites.
-                        if (el && el.dataSource && el.bindValue) {
-                            el.dataSource[el.bindValue] = currentValue;
-                        }
-                        el.ngChangeEvent && el.ngChangeEvent(new Event("text-change"), el);
-                    }, 50); // Small delay to batch rapid typing
+                        const currentEl = this.element();
+                        currentEl.ngChangeEvent && currentEl.ngChangeEvent(new Event("text-change"), currentEl);
+                    }, 50);
                 }
             });
 
