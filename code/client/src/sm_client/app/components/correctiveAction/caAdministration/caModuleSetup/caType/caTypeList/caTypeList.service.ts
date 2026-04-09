@@ -53,7 +53,7 @@ export class CaTypeListService {
         {
 				"id":	'caTypeListGrid5',
             "alignment": 'center',
-            "dataField": 'revDateText',
+            "dataField": 'revDate',
             "dataType":  'string',
             "caption":   lang.DATE_REVISED
         },
