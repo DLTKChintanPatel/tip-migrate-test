@@ -22,6 +22,7 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_cli
 import { CorrectiveActionFindFormComponent, CorrectiveActionFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
 import lodash from "lodash";
+import CustomStore from 'devextreme/data/custom_store';
 import { NcSQMListDTO } from "src/sm_client/app/common/dataservice/dto/ncSQMListDTO.model";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -317,6 +318,23 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     ncLineItemCauseCodesList: GCauseCodesExtended[];
     forceNavigate = signal<boolean>(false);
 
+    processCodeStore = new CustomStore({
+        key: 'processCode',
+        load: (loadOptions) => {
+            const searchValue = loadOptions.searchValue as string || '';
+            return firstValueFrom(this.ncDiscrepancyService.findProcessCodeList({
+                processCode: searchValue ? `%${searchValue}%` : null,
+                businessUnit: this.ncData?.businessUnit,
+                screen: 'NC_CREATE_PRE_DISP',
+                queryLbu: false
+            })).then(resp => resp?.processCodeList || []);
+        },
+        byKey: (key) => {
+            if (!key) return Promise.resolve(null);
+            const cached = this.ncData?.processCodes?.find((c: any) => c.processCode === key);
+            return Promise.resolve(cached || { processCode: key, processDesc: '' });
+        }
+    });
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncDiscrepancyService: NcDiscrepancyService, router: Router) {
         super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService, router);
@@ -921,7 +939,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "descriptionPropertyName": "processDesc",
                 "ngChangeEvent":           this.processCodeChanged.bind(this),
                 "drawRedBorder":           false,
-                "helpdoc_key":             "PROCESS_CODE"
+                "helpdoc_key":             "PROCESS_CODE",
+                "customStore":             this.processCodeStore,
+                "displayExpr":             (item: any) => item ? (item.processCode ? (item.processDesc ? `${item.processCode} - ${item.processDesc}` : item.processCode) : '') : ''
             },
             {
                 "id":                    "canumber",
@@ -1373,16 +1393,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.prepateDefectCodes();
             }
             this.ncLineItem.ncProcessCodes = [];
-            if (this.ncData.processCodes) {
-                this.ncLineItem.ncProcessCodes = lodash.cloneDeep(this.ncData.processCodes);
-                this.ncLineItem.ncProcessCodes.sort((a, b) => (a.processCode > b.processCode) ? 1 : -1);
-                this.ncLineItem.ncProcessCodes.unshift({"processCode": ""});
-            }
-            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncProcessCodes', 'processCode', ['processCode']);
-            let selectedProcessCode: GProcessCodesExtended = this.ncLineItem.ncProcessCodes.find(x => x.processCode == this.ncLineItem.processCode);
-            if (selectedProcessCode && isNullOrUndefined(selectedProcessCode.processDesc)) {
-                selectedProcessCode.processDesc = this.ncData.allNcProcessCodes?.find(x => x.processCode == this.ncLineItem.processCode)?.processDesc;
-            }
 
             this.ncLineItem.ncCauseCodes = [];
             if (this.ncData.ncCauseCodes) {

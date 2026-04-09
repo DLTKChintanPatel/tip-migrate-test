@@ -46,6 +46,8 @@ export type TipQaUiElement = {
     isDataModified?: boolean;
     dataCaptureLevel?: string;
     customGrid?: any;
+    customStore?: any;
+    displayExpr?: ((item: any) => string) | string;
     recordAssetGroupsGrid?: any;
     id?: TipQaUiElementId;
     elementId?: number | string;

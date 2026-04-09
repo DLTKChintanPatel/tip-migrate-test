@@ -78,11 +78,15 @@ public class DMSSyncStatusManager {
     /**
      * Returns the SQL expression for elapsed seconds since START_TIME, appropriate for the detected database.
      * SQL Server: DATEDIFF(SECOND, START_TIME, GETDATE())
-     * Oracle:     ROUND((SYSTIMESTAMP - START_TIME) * 86400, 0)
+     * Oracle:     ROUND((CAST(SYSTIMESTAMP AS DATE) - CAST(START_TIME AS DATE)) * 86400)
+     *
+     * NOTE: SYSTIMESTAMP - START_TIME (TIMESTAMP - TIMESTAMP) returns INTERVAL DAY TO SECOND in Oracle.
+     * ROUND() does not accept INTERVAL, causing ORA-01722. Casting both sides to DATE first gives
+     * a plain NUMBER (fractional days), which can then be multiplied by 86400 and rounded safely.
      */
     private String elapsedSeconds() {
         return isOracle
-            ? "ROUND((SYSTIMESTAMP - START_TIME) * 86400, 0)"
+            ? "ROUND((CAST(SYSTIMESTAMP AS DATE) - CAST(START_TIME AS DATE)) * 86400)"
             : "DATEDIFF(SECOND, START_TIME, GETDATE())";
     }
 

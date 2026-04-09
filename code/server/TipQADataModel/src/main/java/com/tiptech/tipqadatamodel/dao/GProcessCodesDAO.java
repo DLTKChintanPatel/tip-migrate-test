@@ -265,7 +265,7 @@ public class GProcessCodesDAO extends BaseDAO {
             else if("NC_IDENTIFICATION".equals(screenOrModule)){
                 conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNcIdent", "T"));
             }
-            else if("NC_CREATE_PRE_DISP".equals("screenOrModule")){
+            else if("NC_CREATE_PRE_DISP".equals(screenOrModule)){
                 conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNcCreate", "T"));
             }
         }
@@ -513,7 +513,7 @@ public class GProcessCodesDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        if (!StringHelper.isNullorEmpty(rStatus)) {
+        if (!StringHelper.isNullorEmpty(appliesTo)) {
             conditions.add(new QueryCondition(ConditionType.EQ, appliesTo, "T"));
         }
         if (!StringHelper.isNullorEmpty(rStatus)) {

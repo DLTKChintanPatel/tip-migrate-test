@@ -30,6 +30,7 @@ import { SimpleCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { NclineListDTO } from "src/sm_client/app/common/dataservice/dto/nclineListDTO.model";
 import { NcTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model";
+import { GetProcessCodesRequestDTO } from "src/sm_client/app/common/dataservice/dto/getProcessCodesRequestDTO.model";
 import { UpdateTraceableQtyRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateTraceableQtyRequestDTO.model";
 import { NcTraceableHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTraceableHistoryRequestDTO.model";
 import { NcProcessToNextStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusResponseDTO.model";
@@ -446,5 +447,9 @@ export class NcDiscrepancyService {
             }
         ];
         return columns;
+    }
+
+    findProcessCodeList(params: GetProcessCodesRequestDTO) {
+        return this.angularDataService.findProcessCodeList(params);
     }
 }

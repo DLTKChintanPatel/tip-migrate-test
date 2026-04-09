@@ -723,14 +723,34 @@
 	<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 	<div class="row no-gutters">
 		<div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-			<select id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]"
-				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" class="form-control"
-				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
-				[disabled]="element.isReadOnly" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)">
-				<option *ngFor="let temp of getDropDownList(); trackBy: trackById" [value]="temp[element.codePropertyName]" [hidden]="temp.isItemDeleted">
-					{{((temp[element.codePropertyName] ? temp[element.codePropertyName] + ' - ' : '') + (temp[element.descriptionPropertyName] ? temp[element.descriptionPropertyName] : ''))}}
-				</option>
-			</select>
+			<ng-container *ngIf="element.customStore; else staticDropdown">
+				<dx-select-box
+					[id]="element.id"
+					[dataSource]="element.customStore"
+					[value]="element.dataSource[element.bindValue]"
+					(valueChange)="element.dataSource[element.bindValue] = $event; element.ngChangeEvent && element.ngChangeEvent($event, element)"
+					[displayExpr]="element.displayExpr"
+					[valueExpr]="element.codePropertyName"
+					[searchEnabled]="true"
+					[searchMode]="'contains'"
+					[minSearchLength]="0"
+					[showClearButton]="true"
+					[readOnly]="element.isReadOnly"
+					[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
+					(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
+					placeholder=""
+				></dx-select-box>
+			</ng-container>
+			<ng-template #staticDropdown>
+				<select id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]"
+					(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" class="form-control"
+					[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
+					[disabled]="element.isReadOnly" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)">
+					<option *ngFor="let temp of getDropDownList(); trackBy: trackById" [value]="temp[element.codePropertyName]" [hidden]="temp.isItemDeleted">
+						{{((temp[element.codePropertyName] ? temp[element.codePropertyName] + ' - ' : '') + (temp[element.descriptionPropertyName] ? temp[element.descriptionPropertyName] : ''))}}
+					</option>
+				</select>
+			</ng-template>
 		</div>
 	</div>
 </div>

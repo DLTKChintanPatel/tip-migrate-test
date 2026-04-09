@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges, OnInit, OnDestroy, DoCheck, input } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxSelectBoxModule } from 'devextreme-angular/ui/select-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from './tip-qa-ui.types';
@@ -55,6 +56,7 @@ interface TipQaUiState {
         CommonModule,
         TipDateFieldModule,
         DxHtmlEditorModule,
+        DxSelectBoxModule,
         GridComponent,
         FormsModule,
         TipAttachmentBarComponent,
