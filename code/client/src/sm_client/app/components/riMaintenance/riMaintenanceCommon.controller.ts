@@ -16,6 +16,8 @@ import { RiClauseDTO } from 'src/sm_client/app/common/dataservice/dto/riClauseDT
 import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
 import { getCustomerName } from '../../utils/customerUtils';
 import { isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { firstValueFrom } from '../../utils/observableUtils';
+import { map } from 'rxjs/operators';
 export class RiMaintenanceCommonController extends BaseComponentController {
     domain: RiMaintenanceDomain;
     saveFunction:Function;
@@ -187,7 +189,28 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     deleteRecord () {
         this.tipSharedService.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.doDeleteOrReactivateRecord(false);
+                const spcCheckParams = {
+                    businessUnit: this.userData.businessUnit,
+                    modLinkSn: this.domain.currentSelectedRI.risn,
+                    modLinkFrom: 'RI'
+                };
+                firstValueFrom(this.angularDataService.checkSpcSessionLink(spcCheckParams).pipe(map(r => r.body))).then(spcCheck => {
+                    if (!spcCheck.hasSpcSession || spcCheck.spcParam === 'N') {
+                        this.doDeleteOrReactivateRecord(false, false);
+                    } else if (spcCheck.spcParam === 'M') {
+                        const msg = this.lang().SPC_SESSION_EXISTS_RI_DELETE_CONFIRM || 'An SPC session exists for this RI record. Do you want to delete the SPC session as well?';
+                        this.tipSharedService.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(spcResult => {
+                            this.doDeleteOrReactivateRecord(false, spcResult == this.enums.MESSAGE_DIALOG_BOX.YES);
+                        });
+                    } else if (spcCheck.spcParam === 'P') {
+                        const msg = this.lang().SPC_SESSION_EXISTS_RI_DELETE_PREVENT || 'An SPC session exists for this RI record. Click OK to delete the RI record and the SPC session, or Cancel to abort.';
+                        this.tipSharedService.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(spcResult => {
+                            if (spcResult == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                this.doDeleteOrReactivateRecord(false, true);
+                            }
+                        });
+                    }
+                });
             }
         });
     }
@@ -328,12 +351,13 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         });
     }
 
-    doDeleteOrReactivateRecord (reactivate) {
+    doDeleteOrReactivateRecord (reactivate, deleteSpcSession?: boolean) {
         if (!this.domain.recordIsEdited && !this.domain.subrecordIsEdited) {
             let params = {
-                "risn":         this.domain.currentSelectedRI.risn,
-                "rStatus":      reactivate ? "A" : "I",
-                "businessUnit": this.userData.businessUnit
+                "risn":             this.domain.currentSelectedRI.risn,
+                "rStatus":          reactivate ? "A" : "I",
+                "businessUnit":     this.userData.businessUnit,
+                "deleteSpcSession": !!deleteSpcSession
             };
             this.riMaintenanceService.deleteOrReactivateRiRecord(params).subscribe(data => {
                 if (data.message) {
@@ -1197,10 +1221,41 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     reverseInspection(reversalComment?: string) {
+        const currentStatus = this.domain.currentSelectedRI && this.domain.currentSelectedRI.inspStatus;
+        if (currentStatus === 'S') {
+            const spcCheckParams = {
+                businessUnit: this.userData.businessUnit,
+                modLinkSn: this.domain.currentSelectedRI.risn,
+                modLinkFrom: 'RI'
+            };
+            firstValueFrom(this.angularDataService.checkSpcSessionLink(spcCheckParams).pipe(map(r => r.body))).then(spcCheck => {
+                if (!spcCheck.hasSpcSession || spcCheck.spcParam === 'N') {
+                    this.doReverseInspection(reversalComment, false);
+                } else if (spcCheck.spcParam === 'M') {
+                    const msg = this.lang().SPC_SESSION_EXISTS_RI_REVERSE_CONFIRM || 'An SPC session exists for this RI record. Do you want to delete the SPC session as well?';
+                    this.tipSharedService.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(spcResult => {
+                        this.doReverseInspection(reversalComment, spcResult == this.enums.MESSAGE_DIALOG_BOX.YES);
+                    });
+                } else if (spcCheck.spcParam === 'P') {
+                    const msg = this.lang().SPC_SESSION_EXISTS_RI_REVERSE_PREVENT || 'An SPC session exists for this RI record. Click OK to reverse the RI record and delete the SPC session, or Cancel to abort.';
+                    this.tipSharedService.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(spcResult => {
+                        if (spcResult == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                            this.doReverseInspection(reversalComment, true);
+                        }
+                    });
+                }
+            });
+        } else {
+            this.doReverseInspection(reversalComment, false);
+        }
+    }
+
+    doReverseInspection(reversalComment?: string, deleteSpcSession?: boolean) {
         let params = {
-            "risn":         this.domain.currentSelectedRI.risn,
-            "businessUnit": this.userData.businessUnit,
-            "reversalComment": reversalComment
+            "risn":             this.domain.currentSelectedRI.risn,
+            "businessUnit":     this.userData.businessUnit,
+            "reversalComment":  reversalComment,
+            "deleteSpcSession": !!deleteSpcSession
         };
         this.riMaintenanceService.riReverseRiRecord(params).subscribe(data => {
             if (data.message) {

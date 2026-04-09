@@ -1378,6 +1378,66 @@ public class SpcDAO extends BaseDAO {
         }
     }
 
+    public SpcSession getSessionByModLink(String businessUnit, Long modLinkSn, String modLinkFrom) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SpcSession> criteria = builder.createQuery(SpcSession.class);
+        Root<SpcSession> root = criteria.from(SpcSession.class);
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("modLinkSn"), modLinkSn));
+        predicates.add(builder.equal(root.get("modLinkFrom"), modLinkFrom));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<SpcSession> sessions = session.createQuery(criteria).setMaxResults(1).getResultList();
+        return (!isNull(sessions) && !sessions.isEmpty()) ? sessions.get(0) : null;
+    }
+
+    public List<SpcSession> listSessionsAfter(List<String> businessUnits, long minSessionSn, String partNumber, String partRevision, String operationCode, int count) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SpcSession> criteria = builder.createQuery(SpcSession.class);
+        Root<SpcSession> root = criteria.from(SpcSession.class);
+        List<Predicate> predicates = new ArrayList<>(5);
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.greaterThan(root.get("sessionSn"), minSessionSn));
+        if (!isNullorEmpty(partNumber)) {
+            predicates.add(builder.equal(root.get("partNumber"), partNumber));
+        }
+        if (!isNullorEmpty(partRevision)) {
+            predicates.add(builder.equal(root.get("partRevision"), partRevision));
+        }
+        if (!isNullorEmpty(operationCode)) {
+            predicates.add(builder.equal(root.get("operationCode"), operationCode));
+        }
+        criteria.orderBy(builder.asc(root.get("sessionSn")));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).setMaxResults(count).getResultList();
+    }
+
+    public List<SpcSession> listSessionsUpTo(List<String> businessUnits, long maxSessionSn, String partNumber, String partRevision, String operationCode, int count) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SpcSession> criteria = builder.createQuery(SpcSession.class);
+        Root<SpcSession> root = criteria.from(SpcSession.class);
+        List<Predicate> predicates = new ArrayList<>(5);
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.lessThanOrEqualTo(root.get("sessionSn"), maxSessionSn));
+        if (!isNullorEmpty(partNumber)) {
+            predicates.add(builder.equal(root.get("partNumber"), partNumber));
+        }
+        if (!isNullorEmpty(partRevision)) {
+            predicates.add(builder.equal(root.get("partRevision"), partRevision));
+        }
+        if (!isNullorEmpty(operationCode)) {
+            predicates.add(builder.equal(root.get("operationCode"), operationCode));
+        }
+        criteria.orderBy(builder.desc(root.get("sessionSn")));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<SpcSession> results = session.createQuery(criteria).setMaxResults(count).getResultList();
+        Collections.reverse(results);
+        return results;
+    }
+
     public void deleteSpcSessionList(String businessUnit, Long modLinkSn, String modLinkFrom) {
 
          List<QueryCondition> conditions = new ArrayList<>();

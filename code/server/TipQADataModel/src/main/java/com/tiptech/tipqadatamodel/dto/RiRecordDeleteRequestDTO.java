@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 public class RiRecordDeleteRequestDTO extends BaseRequestDTO {
     private long risn;
+    private boolean deleteSpcSession;
 
     public long getRisn() {
         return risn;
@@ -10,5 +11,13 @@ public class RiRecordDeleteRequestDTO extends BaseRequestDTO {
 
     public void setRisn(long risn) {
         this.risn = risn;
+    }
+
+    public boolean isDeleteSpcSession() {
+        return deleteSpcSession;
+    }
+
+    public void setDeleteSpcSession(boolean deleteSpcSession) {
+        this.deleteSpcSession = deleteSpcSession;
     }
 }

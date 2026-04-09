@@ -170,7 +170,8 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
                     if (data.spcSetup != null) {
                         this.domain.currentSelectedRecord = lodash.cloneDeep(data.spcSetup);
                         this.domain.originalGridData.unshift(data.spcSetup);
-                        this.domain.currentRecordIndex = -1;
+                        this.domain.currentGridResults.unshift(data.spcSetup);
+                        this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedOriginalRecord = this.domain.currentSelectedRecord;
                         this.domain.recordEdited = false;
                         this.domain.refreshDataSource.update(v => v + 1);

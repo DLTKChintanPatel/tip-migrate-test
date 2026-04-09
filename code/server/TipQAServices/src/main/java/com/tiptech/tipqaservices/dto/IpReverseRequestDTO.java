@@ -48,6 +48,14 @@ public class IpReverseRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
-    
+
+    private boolean deleteSpcSession;
+
+    public boolean isDeleteSpcSession() {
+        return deleteSpcSession;
+    }
+
+    public void setDeleteSpcSession(boolean deleteSpcSession) {
+        this.deleteSpcSession = deleteSpcSession;
+    }
 }

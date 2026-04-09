@@ -11,6 +11,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class IpRecordDeleteRequestDTO extends BaseRequestDTO{
     private long ipsn;
+    private boolean deleteSpcSession;
 
     public long getIpsn() {
         return ipsn;
@@ -19,5 +20,12 @@ public class IpRecordDeleteRequestDTO extends BaseRequestDTO{
     public void setIpsn(long ipsn) {
         this.ipsn = ipsn;
     }
-    
+
+    public boolean isDeleteSpcSession() {
+        return deleteSpcSession;
+    }
+
+    public void setDeleteSpcSession(boolean deleteSpcSession) {
+        this.deleteSpcSession = deleteSpcSession;
+    }
 }

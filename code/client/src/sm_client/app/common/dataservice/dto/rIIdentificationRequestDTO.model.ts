@@ -4,4 +4,5 @@ export interface RIIdentificationRequestDTO extends RequestDTO {
     risn?: number;
     reversalComment?: string;
     revertInitiatedStatus?: boolean;  // Flag to indicate this is reverting an initiated record
+    deleteSpcSession?: boolean;
 }

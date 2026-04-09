@@ -28,6 +28,8 @@ import com.tiptech.tipqaservices.dto.SpcNumResultsRegisterRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcNumResultsRegisterResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPointListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcSessionLinkCheckRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcSessionLinkCheckResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionUpdateRequestDTO;
@@ -385,6 +387,19 @@ public class SpcController {
             response = new SpcNumResultsRegisterResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/spc/checkSpcSessionLink", method = RequestMethod.PUT)
+    public SpcSessionLinkCheckResponseDTO checkSpcSessionLink(@RequestBody SpcSessionLinkCheckRequestDTO request) {
+        SpcSessionLinkCheckResponseDTO response = new SpcSessionLinkCheckResponseDTO();
+        try {
+            response = spcService.checkSpcSessionLink(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setHasSpcSession(false);
+            response.setSpcParam("N");
         }
         return response;
     }

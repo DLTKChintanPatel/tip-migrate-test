@@ -41,6 +41,16 @@ public class RIIdentificationRequestDTO extends RequestDTO {
         this.risn = risn;
     }
 
+    private boolean deleteSpcSession;
+
+    public boolean isDeleteSpcSession() {
+        return deleteSpcSession;
+    }
+
+    public void setDeleteSpcSession(boolean deleteSpcSession) {
+        this.deleteSpcSession = deleteSpcSession;
+    }
+
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;

@@ -4,4 +4,5 @@ export interface IpReverseRequestDTO {
     ipsn?: number;
     businessUnit?: string;
     reversalComment?: string;
+    deleteSpcSession?: boolean;
 }

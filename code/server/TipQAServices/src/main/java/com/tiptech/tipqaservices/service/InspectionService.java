@@ -88,6 +88,7 @@ import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
+import com.tiptech.tipqadatamodel.domain.SpcSession;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
@@ -2793,8 +2794,12 @@ public class InspectionService {
             record.setDateModified(dateUtils.getCurrentUTCDate());
             record.setRevision(record.getRevision() + 1);
             inspectionDAO.saveIpRecord(record);
-            if(("I").equals(record.getRStatus())) {
-                spcDAO.deleteSpcSessionList(record.getBusinessUnit(), record.getIpsn(),"IP");
+            if(("I").equals(record.getRStatus()) && req.isDeleteSpcSession()) {
+                SpcSession spcSession = spcDAO.getSessionByModLink(record.getBusinessUnit(), record.getIpsn(), "IP");
+                spcDAO.deleteSpcSessionList(record.getBusinessUnit(), record.getIpsn(), "IP");
+                if (!isNull(spcSession)) {
+                    spcService.recalculateSpcSessionsAfterDelete(record.getBusinessUnit(), spcSession);
+                }
             }
         } else {
             response.setMessage("RECORD_NOT_FOUND");
@@ -5657,6 +5662,11 @@ public class InspectionService {
             ipRecord.setDateModified(dateUtils.getCurrentUTCDate());
             ipRecord.setWhoModified(userInfo.getLoginId());
 
+            SpcSession spcSessionToRecalculate = null;
+            if (request.isDeleteSpcSession()) {
+                spcSessionToRecalculate = spcDAO.getSessionByModLink(request.getBusinessUnit(), request.getIpsn(), "IP");
+            }
+
             Session session = sessionFactory.openSession();
             Transaction tx = session.beginTransaction();
             tx.setTimeout(10000);
@@ -5670,13 +5680,19 @@ public class InspectionService {
                 if(ipRecord.getSerializedFrmHst().equals("F")){
                     transactionDAO.deleteIpTraceableElements(session, request.getBusinessUnit(), request.getIpsn());
                 }
-                inspectionDAO.deleteSpcSession(session, request.getBusinessUnit(), request.getIpsn());
+                if (request.isDeleteSpcSession()) {
+                    inspectionDAO.deleteSpcSessionAndResults(session, request.getBusinessUnit(), request.getIpsn());
+                }
                 tx.commit();
                 session.close();
             } catch (Exception e) {
                 tx.rollback();
                 session.close();
                 throw e;
+            }
+
+            if (!isNull(spcSessionToRecalculate)) {
+                spcService.recalculateSpcSessionsAfterDelete(request.getBusinessUnit(), spcSessionToRecalculate);
             }
 
             inspectionDAO.deleteIpRecordAuditTrail(request.getBusinessUnit(), request.getIpsn());

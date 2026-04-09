@@ -122,6 +122,7 @@ import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
+import com.tiptech.tipqadatamodel.domain.SpcSession;
 import com.tiptech.tipqadatamodel.domain.SrPnCert;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
@@ -4766,6 +4767,13 @@ public class ReceivingInspectionService {
         if(!isNull(record)) {
             record.setRStatus(req.getrStatus());
             receivingDAO.saveRiRecord(session, record);
+            if ("I".equals(record.getRStatus()) && req.isDeleteSpcSession()) {
+                SpcSession spcSession = spcDAO.getSessionByModLink(req.getBusinessUnit(), req.getRisn(), "RI");
+                spcDAO.deleteSpcSessionList(req.getBusinessUnit(), req.getRisn(), "RI");
+                if (!isNull(spcSession)) {
+                    spcService.recalculateSpcSessionsAfterDelete(req.getBusinessUnit(), spcSession);
+                }
+            }
         } else {
             response.setMessage("RECORD_NOT_FOUND");
         }
@@ -7326,6 +7334,10 @@ public class ReceivingInspectionService {
             }
         } else if("S".equals(riRecord.getInspStatus())) {
             logger.debug("Moving from started to waiting.");
+            SpcSession spcSessionToRecalculate = null;
+            if (req.isDeleteSpcSession()) {
+                spcSessionToRecalculate = spcDAO.getSessionByModLink(req.getBusinessUnit(), req.getRisn(), "RI");
+            }
             int cnt = 0;
             // delete riNumResult records
             cnt = riResultDAO.deleteHardNumResults(session, riRecord.getRisn(), riRecord.getBusinessUnit());
@@ -7455,7 +7467,13 @@ public class ReceivingInspectionService {
                 long mtsn = memoService.saveMemo("RI", req.getBusinessUnit(), req.getReversalComment(), riRecord.getEditReversalMtsn());
                 riRecord.setEditReversalMtsn(mtsn);
             }
+            if (req.isDeleteSpcSession()) {
+                spcDAO.deleteSpcSessionList(req.getBusinessUnit(), req.getRisn(), "RI");
+            }
             receivingDAO.saveRiRecord(session, riRecord);
+            if (!isNull(spcSessionToRecalculate)) {
+                spcService.recalculateSpcSessionsAfterDelete(req.getBusinessUnit(), spcSessionToRecalculate);
+            }
 
         } else {
             logger.debug("Nothing to do, we're waiting already");

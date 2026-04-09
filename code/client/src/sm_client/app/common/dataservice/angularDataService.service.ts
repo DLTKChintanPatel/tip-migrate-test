@@ -1863,6 +1863,8 @@ import { NonconformanceListRequestDTO } from "./dto/nonconformanceListRequestDTO
 import { NonconformanceListResponseDTO } from "./dto/nonconformanceListResponseDTO.model";
 import { SpcSetupListRequestDTO } from "./dto/spcSetupListRequestDTO.model";
 import { SpcSetupListResponseDTO } from "./dto/spcSetupListResponseDTO.model";
+import { SpcSessionLinkCheckRequestDTO } from "./dto/spcSessionLinkCheckRequestDTO.model";
+import { SpcSessionLinkCheckResponseDTO } from "./dto/spcSessionLinkCheckResponseDTO.model";
 import { SpcNumResultsRegisterResponseDTO } from "./dto/spcNumResultsRegisterResponseDTO.model";
 import { SpcNumResultRegisterResponseDTO } from "./dto/spcNumResultRegisterResponseDTO.model";
 import { IPInspectionTraceHistListResponseDTO } from "./dto/iPInspectionTraceHistListResponseDTO.model";
@@ -8342,6 +8344,10 @@ export class AngularDataService {
 
     listSpcSetups(params: SpcSetupListRequestDTO) {
         return this.doPut<SpcSetupListResponseDTO>('spc/listSpcSetups', params);
+    }
+
+    checkSpcSessionLink(params: SpcSessionLinkCheckRequestDTO) {
+        return this.doPut<SpcSessionLinkCheckResponseDTO>('spc/checkSpcSessionLink', params);
     }
 
     saveOrUpdateInventory(params: TCMInventorySaveOrUpdateRequestDTO) {

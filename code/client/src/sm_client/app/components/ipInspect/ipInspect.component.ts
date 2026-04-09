@@ -1511,31 +1511,61 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     statusChange(ipStatusChange, reversalComment?: string) {
         if (this.domain.inspectDetails()?.ipRec && this.domain.inspectDetails().ipRec.ipRecordPk) {
-            let params: IpReverseRequestDTO= {
-                "ipRecordNewStatus": ipStatusChange,
-                "ipsn":              this.domain.inspectDetails().ipRec.ipsn,
-                "businessUnit":      this.domain.inspectDetails().ipRec.businessUnit,
-                "reversalComment":   reversalComment
-            };
-        
-            this.ipInspectService.reverseInspectionRecord(params).subscribe(data =>{
-                if (data.message) {
-                    this.domain.ipInspectMessage = data.message;
-                    this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(()=> {
-                    this.warningClickOk();
-                });
-                } else {
-                    if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution.sfeipinspect")) {
-                        this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
-                        this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectident'], {});
-                    } else if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("/app/ipinspect")) {
-                        this.domain.ipSelectRow.update(row => ({...row, inspStatus: ipStatusChange}));
-                        this.navigate(['/app/ipinspect/ipinspectident'], {});
+            if (ipStatusChange === 'W') {
+                const spcCheckParams = {
+                    businessUnit: this.domain.inspectDetails().ipRec.businessUnit,
+                    modLinkSn: this.domain.inspectDetails().ipRec.ipsn,
+                    modLinkFrom: 'IP'
+                };
+                firstValueFrom(this.angularDataService.checkSpcSessionLink(spcCheckParams).pipe(map(r => r.body))).then(spcCheck => {
+                    if (!spcCheck.hasSpcSession || spcCheck.spcParam === 'N') {
+                        this.doStatusChange(ipStatusChange, reversalComment, false);
+                    } else if (spcCheck.spcParam === 'M') {
+                        const msg = this.lang().SPC_SESSION_EXISTS_IP_REVERSE_CONFIRM || 'An SPC session exists for this IP record. Do you want to delete the SPC session as well?';
+                        this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(spcResult => {
+                            this.doStatusChange(ipStatusChange, reversalComment, spcResult == this.enums.MESSAGE_DIALOG_BOX.YES);
+                        });
+                    } else if (spcCheck.spcParam === 'P') {
+                        const msg = this.lang().SPC_SESSION_EXISTS_IP_REVERSE_PREVENT || 'An SPC session exists for this IP record. Click OK to reverse the IP record and delete the SPC session, or Cancel to abort.';
+                        this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(spcResult => {
+                            if (spcResult == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                this.doStatusChange(ipStatusChange, reversalComment, true);
+                            }
+                        });
                     }
-                }
-            });
+                });
+            } else {
+                this.doStatusChange(ipStatusChange, reversalComment, false);
+            }
         }
+    }
+
+    doStatusChange(ipStatusChange, reversalComment?: string, deleteSpcSession?: boolean) {
+        let params: IpReverseRequestDTO= {
+            "ipRecordNewStatus": ipStatusChange,
+            "ipsn":              this.domain.inspectDetails().ipRec.ipsn,
+            "businessUnit":      this.domain.inspectDetails().ipRec.businessUnit,
+            "reversalComment":   reversalComment,
+            "deleteSpcSession":  deleteSpcSession
+        };
+
+        this.ipInspectService.reverseInspectionRecord(params).subscribe(data =>{
+            if (data.message) {
+                this.domain.ipInspectMessage = data.message;
+                this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            .then(()=> {
+                this.warningClickOk();
+            });
+            } else {
+                if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution.sfeipinspect")) {
+                    this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
+                    this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectident'], {});
+                } else if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("/app/ipinspect")) {
+                    this.domain.ipSelectRow.update(row => ({...row, inspStatus: ipStatusChange}));
+                    this.navigate(['/app/ipinspect/ipinspectident'], {});
+                }
+            }
+        });
     }
 
     //Serial Number generation
@@ -1997,16 +2027,38 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     deleteRecord () {
         this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.doDeleteRecord();
+                const spcCheckParams = {
+                    businessUnit: this.userData.businessUnit,
+                    modLinkSn: this.domain.ipSelectRow().ipsn,
+                    modLinkFrom: 'IP'
+                };
+                firstValueFrom(this.angularDataService.checkSpcSessionLink(spcCheckParams).pipe(map(r => r.body))).then(spcCheck => {
+                    if (!spcCheck.hasSpcSession || spcCheck.spcParam === 'N') {
+                        this.doDeleteRecord(false);
+                    } else if (spcCheck.spcParam === 'M') {
+                        const msg = this.lang().SPC_SESSION_EXISTS_IP_DELETE_CONFIRM || 'An SPC session exists for this IP record. Do you want to delete the SPC session as well?';
+                        this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(spcResult => {
+                            this.doDeleteRecord(spcResult == this.enums.MESSAGE_DIALOG_BOX.YES);
+                        });
+                    } else if (spcCheck.spcParam === 'P') {
+                        const msg = this.lang().SPC_SESSION_EXISTS_IP_DELETE_PREVENT || 'An SPC session exists for this IP record. Click OK to delete the IP record and the SPC session, or Cancel to abort.';
+                        this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(spcResult => {
+                            if (spcResult == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                this.doDeleteRecord(true);
+                            }
+                        });
+                    }
+                });
             }
         });
     }
 
-    doDeleteRecord () {
+    doDeleteRecord (deleteSpcSession: boolean) {
         // if (!this.domain.recordIsEdited && !this.domain.subrecordIsEdited) {
         let params = {
-            "ipsn":         this.domain.ipSelectRow().ipsn,
-            "businessUnit": this.userData.businessUnit
+            "ipsn":             this.domain.ipSelectRow().ipsn,
+            "businessUnit":     this.userData.businessUnit,
+            "deleteSpcSession": deleteSpcSession
         };
         this.ipInspectService.deleteIpRecord(params).subscribe(data => {
             if (data.message) {

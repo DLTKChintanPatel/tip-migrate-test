@@ -787,6 +787,18 @@ public class InspectionDAO extends BaseDAO {
         query.executeUpdate();
     }
 
+    public void deleteSpcSessionAndResults(Session session, String businessUnit, long ipsn) throws Exception {
+        String subSelect = "(SELECT SESSION_SN FROM SPC_SESSION WHERE BUSINESS_UNIT = :businessUnit AND MOD_LINK_SN = :ipsn AND MOD_LINK_FROM = 'IP')";
+        session.createNativeQuery("DELETE FROM SPC_WECO_RESULT WHERE BUSINESS_UNIT = :businessUnit AND SESSION_SN IN " + subSelect)
+                .setParameter("businessUnit", businessUnit).setParameter("ipsn", ipsn).executeUpdate();
+        session.createNativeQuery("DELETE FROM SPC_RESULT WHERE BUSINESS_UNIT = :businessUnit AND SESSION_SN IN " + subSelect)
+                .setParameter("businessUnit", businessUnit).setParameter("ipsn", ipsn).executeUpdate();
+        session.createNativeQuery("DELETE FROM SPC_NUM_RESULT WHERE BUSINESS_UNIT = :businessUnit AND SESSION_SN IN " + subSelect)
+                .setParameter("businessUnit", businessUnit).setParameter("ipsn", ipsn).executeUpdate();
+        session.createNativeQuery("DELETE FROM SPC_SESSION WHERE BUSINESS_UNIT = :businessUnit AND MOD_LINK_SN = :ipsn AND MOD_LINK_FROM = 'IP'")
+                .setParameter("businessUnit", businessUnit).setParameter("ipsn", ipsn).executeUpdate();
+    }
+
     public List<IpResult> getFaiIncompleteResultList ( String businessUnit, long ipsn) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();

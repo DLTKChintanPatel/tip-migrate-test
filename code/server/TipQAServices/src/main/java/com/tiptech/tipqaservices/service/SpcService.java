@@ -49,6 +49,8 @@ import com.tiptech.tipqaservices.dto.SpcNumResultsRegisterRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcNumResultsRegisterResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPointListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcSessionLinkCheckRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcSessionLinkCheckResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionUpdateRequestDTO;
@@ -1514,5 +1516,133 @@ public class SpcService {
         SpcPwAdminResponseDTO response = new SpcPwAdminResponseDTO();
         response.setSpcPwadmin(spcPwadmin);
         return response;
+    }
+
+    public SpcSessionLinkCheckResponseDTO checkSpcSessionLink(SpcSessionLinkCheckRequestDTO request) {
+        SpcSessionLinkCheckResponseDTO response = new SpcSessionLinkCheckResponseDTO();
+        SpcSession session = spcDAO.getSessionByModLink(request.getBusinessUnit(), request.getModLinkSn(), request.getModLinkFrom());
+        response.setHasSpcSession(!isNull(session));
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        List<SpcSetupDTO> setups = spcSetupDAO.getSpcSetup(businessUnits);
+        if (!setups.isEmpty()) {
+            SpcSetupDTO setup = setups.get(0);
+            response.setSpcParam("IP".equals(request.getModLinkFrom()) ? setup.getRemoveRsltForFromip() : setup.getRemoveRsltForFromri());
+        } else {
+            response.setSpcParam("N");
+        }
+        return response;
+    }
+
+    public void recalculateSpcSessionsAfterDelete(String businessUnit, SpcSession deletedSession) {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(businessUnit);
+        List<SpcSession> sessionsToRecalculate = spcDAO.listSessionsAfter(businessUnits,
+                deletedSession.getSessionSn(), deletedSession.getPartNumber(),
+                deletedSession.getPartRevision(), deletedSession.getOperationCode(), 25);
+        if (sessionsToRecalculate.isEmpty()) return;
+        List<SpcSetupDTO> setups = spcSetupDAO.getSpcSetup(businessUnits);
+        if (setups.isEmpty()) return;
+        SpcSetupDTO setup = setups.get(0);
+        for (SpcSession session : sessionsToRecalculate) {
+            List<SpcResult> sessionResults = spcDAO.listResults(businessUnit, session.getSessionSn(), null, null);
+            for (SpcResult existingResult : sessionResults) {
+                long critSn = existingResult.getCritSn();
+                SpcCriteria criterion = spcDAO.getCriteria(businessUnit, critSn);
+                if (isNull(criterion)) {
+                    SpcCommCrit commonCriterion = spcDAO.getComCriteria(businessUnit, critSn);
+                    if (!isNull(commonCriterion)) {
+                        criterion = new SpcCriteria();
+                        copyProperties(commonCriterion, criterion);
+                    }
+                }
+                if (isNull(criterion) || criterion.getSpecMax() == null || criterion.getSpecMin() == null
+                        || criterion.getSpecMin().compareTo(criterion.getSpecMax()) > 0) continue;
+                List<SpcSession> allSessions = spcDAO.listSessionsUpTo(businessUnits, session.getSessionSn(),
+                        session.getPartNumber(), session.getPartRevision(), session.getOperationCode(), 25);
+                List<List<SpcNumResult>> numResultSubgroups = new ArrayList<>();
+                for (SpcSession aSession : allSessions) {
+                    if ("T".equals(setup.getSkipObviousOut()) && !isNull(setup.getMaxMinFactor())
+                            && session.getSessionSn() == aSession.getSessionSn() && !isNull(criterion.getTarget())) {
+                        List<SpcNumResult> numResults = spcDAO.listNumResults(businessUnit, aSession.getSessionSn(), critSn, null);
+                        List<SpcNumResult> filteredNumResults = new ArrayList<>();
+                        for (SpcNumResult numResult : numResults) {
+                            if (!isNull(numResult.getMeasure())) {
+                                BigDecimal minMax = criterion.getSpecMax().subtract(criterion.getSpecMin())
+                                        .multiply(new BigDecimal(setup.getMaxMinFactor()));
+                                if (numResult.getMeasure().compareTo(minMax.add(criterion.getTarget())) <= 0
+                                        && numResult.getMeasure().compareTo(criterion.getTarget().subtract(minMax)) >= 0) {
+                                    filteredNumResults.add(numResult);
+                                }
+                            }
+                        }
+                        if (!filteredNumResults.isEmpty()) numResultSubgroups.add(filteredNumResults);
+                    } else {
+                        numResultSubgroups.add(spcDAO.listNumResults(businessUnit, aSession.getSessionSn(), critSn, null));
+                    }
+                }
+                long pointCount = nestedCount(numResultSubgroups);
+                List<BigDecimal> pointMeasures = new ArrayList<>((int) pointCount);
+                for (List<SpcNumResult> subgroup : numResultSubgroups) {
+                    for (SpcNumResult nr : subgroup) pointMeasures.add(nr.getMeasure());
+                }
+                List<List<BigDecimal>> subgroups = new ArrayList<>(numResultSubgroups.size());
+                for (List<SpcNumResult> subgroup : numResultSubgroups) {
+                    if (!subgroup.isEmpty()) {
+                        List<BigDecimal> sg = new ArrayList<>(subgroup.size());
+                        for (SpcNumResult nr : subgroup) {
+                            if (!isNull(nr.getMeasure())) sg.add(nr.getMeasure());
+                        }
+                        subgroups.add(sg);
+                    }
+                }
+                if (subgroups.isEmpty()) continue;
+                List<BigDecimal> subgroupsXbar  = calculateSubgroupsXbar(subgroups);
+                List<BigDecimal> subgroupsMin   = calculateSubgroupsMin(subgroups);
+                List<BigDecimal> subgroupsMax   = calculateSubgroupsMax(subgroups);
+                List<BigDecimal> subgroupsRange = calculateSubgroupsRange(subgroupsMin, subgroupsMax);
+                BigDecimal xbarBar = subgroupsXbar.isEmpty() ? BigDecimal.ZERO : calculateAverage(subgroupsXbar);
+                BigDecimal Rbar    = subgroupsRange.isEmpty() ? BigDecimal.ZERO : calculateAverage(subgroupsRange);
+                BigDecimal xbarSigma = pointMeasures.isEmpty() ? BigDecimal.ZERO : calculateStdDeviation(pointMeasures, xbarBar);
+                BigDecimal three = new BigDecimal("3");
+                BigDecimal xbarSigmaTimes3 = xbarSigma.multiply(three);
+                BigDecimal rangeSigma = subgroupsRange.isEmpty() ? BigDecimal.ZERO : calculateStdDeviation(subgroupsRange, Rbar);
+                BigDecimal rangeSigmaTimes3 = rangeSigma.multiply(three);
+                BigDecimal xucl = xbarBar.add(xbarSigmaTimes3);
+                BigDecimal xlcl = xbarBar.subtract(xbarSigmaTimes3);
+                BigDecimal rucl = Rbar.add(rangeSigmaTimes3);
+                BigDecimal rlcl = Rbar.subtract(xbarSigmaTimes3).max(BigDecimal.ZERO);
+                BigDecimal Cp;
+                if (xbarSigma.compareTo(new BigDecimal("0.000001")) > 0 || xbarSigma.compareTo(new BigDecimal("-0.000001")) < 0) {
+                    Cp = criterion.getSpecMax().subtract(criterion.getSpecMin()).divide(xbarSigma.multiply(new BigDecimal("6")), mathContext);
+                } else if (criterion.getSpecMax().subtract(criterion.getSpecMin()).compareTo(BigDecimal.ZERO) >= 0) {
+                    Cp = new BigDecimal("9999999.999999");
+                } else {
+                    Cp = new BigDecimal("-9999999.999999");
+                }
+                BigDecimal Cpk;
+                if (xbarSigmaTimes3.compareTo(new BigDecimal("0.000001")) > 0 || xbarSigmaTimes3.compareTo(new BigDecimal("-0.000001")) < 0) {
+                    Cpk = xbarBar.subtract(criterion.getSpecMin()).divide(xbarSigmaTimes3, mathContext)
+                            .min(criterion.getSpecMax().subtract(xbarBar).divide(xbarSigmaTimes3, mathContext));
+                } else if (xbarBar.subtract(criterion.getSpecMin()).min(criterion.getSpecMax().subtract(xbarBar)).compareTo(BigDecimal.ZERO) >= 0) {
+                    Cpk = new BigDecimal("9999999.999999");
+                } else {
+                    Cpk = new BigDecimal("-9999999.999999");
+                }
+                existingResult.setXbar(subgroupsXbar.get(subgroupsXbar.size() - 1).setScale(6, RoundingMode.HALF_EVEN));
+                existingResult.setRange(subgroupsRange.get(subgroupsRange.size() - 1).setScale(6, RoundingMode.HALF_EVEN));
+                existingResult.setXucl(xucl.setScale(6, RoundingMode.HALF_EVEN));
+                existingResult.setXlcl(xlcl.setScale(6, RoundingMode.HALF_EVEN));
+                existingResult.setRucl(rucl.setScale(6, RoundingMode.HALF_EVEN));
+                existingResult.setRlcl(rlcl.setScale(6, RoundingMode.HALF_EVEN));
+                existingResult.setMinMeasure(calculateMin(subgroupsMin).setScale(6, RoundingMode.HALF_EVEN));
+                existingResult.setMaxMeasure(calculateMax(subgroupsMax).setScale(6, RoundingMode.HALF_EVEN));
+                existingResult.setCpClCalc(Cp.setScale(6, RoundingMode.HALF_EVEN));
+                existingResult.setCpkClCalc(Cpk.setScale(6, RoundingMode.HALF_EVEN));
+                existingResult.setXbarBar(xbarBar.setScale(6, RoundingMode.HALF_EVEN));
+                existingResult.setRBar(Rbar.setScale(6, RoundingMode.HALF_EVEN));
+                spcDAO.updateSaveResult(existingResult);
+            }
+        }
     }
 }
