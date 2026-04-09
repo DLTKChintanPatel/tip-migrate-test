@@ -964,6 +964,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             params.amRecord.auditRemarksText = this.uiDataSource().auditorsRemarks;
             params.amRecord.isAuditRemarkTextRevised = "T";
         }
+        params.amRecord.auditPerformedBy = this.uiDataSource().auditPerformedBy;
         this.updateAmRecordOnSave(params.amRecord);
         return firstValueFrom(this.auditResultService.createOrUpdateAudit(params)).then(data => {
             if (data.message) {
@@ -1710,8 +1711,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         amRecord.lastEscLoginid = null;
         amRecord.nextEscDate = null;
         amRecord.inspBy = this.userData.loginId;
-        amRecord.auditPerformedBy = this.uiDataSource().auditPerformedBy || this.userData.loginId;
-        amRecord.inspBy = this.userData.loginId;
+        amRecord.auditPerformedBy = this.uiDataSource().auditPerformedBy || amRecord.auditPerformedBy;
     }
 
     updateAmRecordOnSave (amRecord: AmRecordAndDescriptionDTOModified) {
