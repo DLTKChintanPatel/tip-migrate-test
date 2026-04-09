@@ -2145,6 +2145,7 @@ export class IpInspectCommonController extends BaseComponentController {
         if (from != "faiCheckAdjust") {
             this.faiCheckAdjust();
         }
+        this.refreshDataSource.update(v => v + 1);
     }
     createUiFields () {
         const fields = this.ipInspectService.getCreateUiFields(this);

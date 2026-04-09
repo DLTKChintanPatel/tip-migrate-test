@@ -439,6 +439,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
                     this.enableDisableShowHideFields();
                     this.assignViewDataSources( this.criticalView(), this.adminDrawerView() );
+                    this.refreshDataSource.update(v => v + 1);
                     if (!this.canEditIpUiConfig()) {
                         this.criticalView.update(view => {
                             uiLayoutUtils.disableValidationIcons(view);
@@ -1275,8 +1276,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     enableDisableShowHideFields() {
 
         // set default readonly and change...
-        Object.keys( this.lookUpUIElementById ).forEach( ( key ) => {
-            let item = this.lookUpUIElementById.get(key);
+        this.lookUpUIElementById.forEach( ( item, key ) => {
             item.isReadOnly = false;
             item.ngChangeEvent = this.valChanged.bind(this);
         } );
