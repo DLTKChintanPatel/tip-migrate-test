@@ -66,6 +66,7 @@ export class GridComponent implements OnInit, OnChanges {
 	// handleGridRowSelection, causing updateHeaderRowSelection to be called twice
 	isProgrammaticSelectionInProgress: boolean = false;
 	isListGrid: boolean;
+	isColumnFixApplied: boolean = false;
 	readonly messageDialogBoxService = inject(MessageDialogBoxService);
 
 	constructor() {}
@@ -394,6 +395,19 @@ export class GridComponent implements OnInit, OnChanges {
 
 		const dataGrid = e.component;
 		this.updateGridCurrentStateMetaData(dataGrid);
+
+		// Bug 2623616: Fix grid column headers not displaying on first load
+		// Recalculate column widths based on content by toggling columnAutoWidth
+		if (!this.isColumnFixApplied) {
+			this.isColumnFixApplied = true;
+			setTimeout(() => {
+				dataGrid.beginUpdate();
+				dataGrid.option('columnAutoWidth', false);
+				dataGrid.option('columnAutoWidth', true);
+				dataGrid.endUpdate();
+				dataGrid.updateDimensions();
+			}, 100);
+		}
 
 		if (this.currentGridState.isGridRowDeletionPerformed) {
 			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex
