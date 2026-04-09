@@ -18,13 +18,13 @@
             </span>
         </div>
         <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().SEQUENCE}}">{{lang().SEQUENCE}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.sequenceNumber}}">{{domain.sequenceNumber}}</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.sequenceNumber()}}">{{domain.sequenceNumber()}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
         <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().AUDIT_STATUS}}">{{lang().AUDIT_STATUS}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 1em; display: inline-block;" attr.title="{{lang()[domain.auditStatus]}}">{{domain.auditStatus}}</div>
+        <div class="blue-text" style="max-width: 1em; display: inline-block;" attr.title="{{lang()[domain.auditStatus()]}}">{{domain.auditStatus()}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
         <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().ASSIGNED_TO}}">{{lang().ASSIGNED_TO}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.assignedTo}}">{{domain.assignedTo}} <i class="glyphicon glyphicon-info-sign" (click)="drilldownAssignedTo()"></i></div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.assignedTo()}}">{{domain.assignedTo()}} <i class="glyphicon glyphicon-info-sign" (click)="drilldownAssignedTo()"></i></div>
         <div class="hidden-xs" style="display: inline-block;">
             <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
         </div>
@@ -64,7 +64,7 @@
         <!-- </div> -->
     </div>
     <div class="pull-right">
-        <button id='auditProcessButton2' class="btn btn-primary btn-md" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn() == 0 && !domain.lockedByOther()" [disabled]="!domain.lockedByOther()"><i class="fa fa-lock fa-lg"></i></button>
+        <button id='auditProcessButton2' class="btn btn-primary btn-md" attr.title="{{domain.recordLockStatusMessage()}}" [hidden]="domain.lockedSn() == 0 && !domain.lockedByOther()" [disabled]="!domain.lockedByOther()"><i class="fa fa-lock fa-lg"></i></button>
         <button id='auditProcessButton3' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn() != 0 || domain.lockedByOther()"><i class="fa fa-unlock fa-lg"></i></button>
 
 		@if (!isHidden()) {
@@ -80,20 +80,20 @@
         <button id='auditProcessButton9' class="btn" attr.title="{{lang().DELETE}}" [disabled]="canDeleteAudit()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
         <button id='auditProcessButton10' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!canSaveOrCancelAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
         <button id='auditProcessButton11' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!canSaveOrCancelAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-        <button id='auditProcessButton12' class="btn" attr.title="{{lang().AUDIT_TRAIL}}" [disabled]="!domain.sequenceNumber" [hidden]="domain.getQuery().rStatus == 'I' || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
+        <button id='auditProcessButton12' class="btn" attr.title="{{lang().AUDIT_TRAIL}}" [disabled]="!domain.sequenceNumber()" [hidden]="domain.getQuery().rStatus == 'I' || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
         <button id='auditProcessButton13' class="btn btn-primary btn-md" attr.title="{{lang().REACTIVATE}}" type="button" name="button" [hidden]="!viewReactivateButton()"  (click)="reactivateWarning()">{{lang().REACTIVATE}}</button>
         <button id='auditProcessButton14' class="btn" attr.title="{{lang().DOWNLOAD_REPORT}}" [disabled]="!canPrintOrPreviewReport()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
 </h4>
 <div style="clear:both;">
     <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
-        <p>{{lang().SEQUENCE}}: <span class="blue-text">{{domain.sequenceNumber}}</span></p>
-        <p>{{lang().REVISION}}: <span class="blue-text">{{domain.revision}}</span></p>
-        <p>{{lang().AUDIT_STATUS}}: <span class="blue-text">{{domain.auditStatus}}</span></p>
-        <p>{{lang().ASSIGNED_TO}}: <span class="blue-text">{{domain.assignedTo}}</span><i class="glyphicon glyphicon-info-sign" (click)="drilldownAssignedTo()"></i></p>
-        <p>{{lang().AUDIT_TYPE}}: <span class="blue-text">{{domain.auditType}}</span></p>
-        <p>{{lang().DATE_AUDIT_DUE}}: <span class="blue-text">{{domain.dateAuditDue}}</span></p>
-        <p>{{lang().BUSINESS_UNIT}}: <span class="blue-text">{{domain.businessUnit}}</span></p>
+        <p>{{lang().SEQUENCE}}: <span class="blue-text">{{domain.sequenceNumber()}}</span></p>
+        <p>{{lang().REVISION}}: <span class="blue-text">{{domain.revision()}}</span></p>
+        <p>{{lang().AUDIT_STATUS}}: <span class="blue-text">{{domain.auditStatus()}}</span></p>
+        <p>{{lang().ASSIGNED_TO}}: <span class="blue-text">{{domain.assignedTo()}}</span><i class="glyphicon glyphicon-info-sign" (click)="drilldownAssignedTo()"></i></p>
+        <p>{{lang().AUDIT_TYPE}}: <span class="blue-text">{{domain.auditType()}}</span></p>
+        <p>{{lang().DATE_AUDIT_DUE}}: <span class="blue-text">{{domain.dateAuditDue()}}</span></p>
+        <p>{{lang().BUSINESS_UNIT}}: <span class="blue-text">{{domain.businessUnit()}}</span></p>
     </div>
 </div>
 <div class="audit-process-wrapper">
