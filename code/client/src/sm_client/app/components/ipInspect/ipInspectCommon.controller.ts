@@ -1490,7 +1490,7 @@ export class IpInspectCommonController extends BaseComponentController {
         }
         this.ipInspectGridConfig.set(this.getIpGridConfig( this.getIPInspectGridColumns( this.lang() ) ));
         this.ncGridConfig.set(this.getNcGridConfig( this.getNCGridColumns( this.lang() ) ));
-        this.loadNcIpHistoryData(this.showLimitedRecord, self);
+        this.loadNcIpHistoryData(this.showLimitedRecord(), self);
     }
     loadNcIpHistoryData(showLimitedRecord, self) {
         let promises = [];
@@ -2419,7 +2419,7 @@ export class IpInspectCommonController extends BaseComponentController {
             } else {
                 this.partNumberModified = false;
                 this.domain.part = data.itemMaster;
-                if (this.newRec) {
+                if (this.newRec()) {
                     this.setItemMasterRelatedFieldsInCreateIpModal(this.domain.part);
                     // Flow over custom element data from item master using existing method
                     if (data.flowableCustomElements && data.flowableCustomElements.length > 0) {

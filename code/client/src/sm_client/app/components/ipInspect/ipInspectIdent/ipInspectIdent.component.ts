@@ -439,7 +439,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
                     this.enableDisableShowHideFields();
                     this.assignViewDataSources( this.criticalView(), this.adminDrawerView() );
-                    if (!this.canEditIpUiConfig) {
+                    if (!this.canEditIpUiConfig()) {
                         this.criticalView.update(view => {
                             uiLayoutUtils.disableValidationIcons(view);
                             return [...view];

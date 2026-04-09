@@ -416,7 +416,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             }
         ];
         this.customDataCalcGridContainer = "ipInspectCustomDataCalcGridContainer";
-        let objectURL = 'data:image/png;base64,' + this.inspectionImage;
+        let objectURL = 'data:image/png;base64,' + this.inspectionImage();
         this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
         this.contractInstructions();
         this.loadFindings();
@@ -584,7 +584,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.ipInspectInspectiongridCanEdit,
+            "allowUpdating": this.ipInspectInspectiongridCanEdit(),
         };
         gridConfig.scrolling = {
             "mode": 'standard'
