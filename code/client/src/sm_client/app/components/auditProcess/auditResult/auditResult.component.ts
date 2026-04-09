@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, effect, signal } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, signal, viewChild, viewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -203,33 +203,26 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     pfCodeToStatus: Map<string, string>;
     standartTextAppliesTo: string;
 
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    @ViewChild('auditCriteriaGrid') auditCriteriaGridComponent: GridComponent;
-    @ViewChild('auditToCaListGrid') auditToCaListGridComponent: GridComponent;
-    @ViewChild('generatingCaSelectListGrid') generatingCaSelectListGridComponent: GridComponent;
-    @ViewChild('caTypeListGrid') caTypeListGridComponent: GridComponent;
+    adminUiDrawer = viewChild(TipAdminUiDrawerComponent);
+    zoomMemoFormRef = viewChild(TipZoomMemoFormComponent);
+    auditCriteriaGridComponent = viewChild<GridComponent>('auditCriteriaGrid');
+    auditToCaListGridComponent = viewChild<GridComponent>('auditToCaListGrid');
+    generatingCaSelectListGridComponent = viewChild<GridComponent>('generatingCaSelectListGrid');
+    caTypeListGridComponent = viewChild<GridComponent>('caTypeListGrid');
 
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element);
-    }
+    dataSegmentFindFormRef = viewChild(DataSegmentFindFormComponent);
 
     standardTextFindForm = new LazyLoadedChildHelper<StandardTextFindFormComponent>();
-    @ViewChild(StandardTextFindFormComponent) set standardTextFindFormInit(element: StandardTextFindFormComponent) {
-        this.standardTextFindForm.componentSetter(element);
-    }
+    standardTextFindFormRef = viewChild(StandardTextFindFormComponent);
 
     commonCriteriaFindForm = new LazyLoadedChildHelper<CommonCriteriaFindFormComponent>();
-    @ViewChild(CommonCriteriaFindFormComponent) set commonCriteriaFindFormInit(element: CommonCriteriaFindFormComponent) {
-        this.commonCriteriaFindForm.componentSetter(element);
-    }
+    commonCriteriaFindFormRef = viewChild(CommonCriteriaFindFormComponent);
 
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
-        this.reassigneeFindForm.componentSetter(element);
-    }
-    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
+    reassigneeFindFormRef = viewChild(ReassigneeFindFormComponent);
+
+    elementComponentList = viewChildren(TipQaUiSignalComponent);
 
     constructor(private auditResultService: AuditResultService, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public amTypeDomain: AmTypeDomain, public tipSharedSevice: TipSharedService, public notificationService: NotificationService, protected router: Router) {
         super('auditResult', auditProcessService, domain, tipSharedSevice, notificationService, router);
@@ -242,6 +235,12 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.caTypeListGridGenericName = 'caTypeListGridGenericName';
         this.gridInstance = null;
         this.gridConfig = null;
+
+        effect(() => { const c = this.zoomMemoFormRef(); if (c) this.zoomMemoForm.set(c); });
+        effect(() => { const c = this.dataSegmentFindFormRef(); if (c) this.dataSegmentFindForm.componentSetter(c); });
+        effect(() => { const c = this.standardTextFindFormRef(); if (c) this.standardTextFindForm.componentSetter(c); });
+        effect(() => { const c = this.commonCriteriaFindFormRef(); if (c) this.commonCriteriaFindForm.componentSetter(c); });
+        effect(() => { const c = this.reassigneeFindFormRef(); if (c) this.reassigneeFindForm.componentSetter(c); });
 
         // Effect to propagate uiDataSource changes to element data sources (OnPush CD)
         effect(() => {
@@ -350,9 +349,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
     
     ngAfterViewInit(): void {
-        this.auditCriteriaGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.auditResultGenericName, this.auditCriteriaGridComponent.getGridInstance());
-        this.auditToCaListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.auditToCaListGridContainer, this.auditToCaListGeneraicName, this.auditToCaListGridComponent.getGridInstance());
-        this.caTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caTypeListGridContainer, this.caTypeListGridGenericName, this.caTypeListGridComponent.getGridInstance());
+        this.auditCriteriaGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.auditResultGenericName, this.auditCriteriaGridComponent().getGridInstance());
+        this.auditToCaListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.auditToCaListGridContainer, this.auditToCaListGeneraicName, this.auditToCaListGridComponent().getGridInstance());
+        this.caTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caTypeListGridContainer, this.caTypeListGridGenericName, this.caTypeListGridComponent().getGridInstance());
         this.getAttachmentSettingsOfResultTab();
         
         if (isObjectNullOrEmpty(this.lang())) {
@@ -376,7 +375,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         }
         if (this.isFromAmUIConfig) {
             this.setLanguageFromUiConfiguration();
-            this.adminUiDrawer?.handleAdminUIPaneOpenClose("parentId", false);
+            this.adminUiDrawer()?.handleAdminUIPaneOpenClose("parentId", false);
         }
 
     }
@@ -530,7 +529,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             let dataGrid = e.component;
             if (!this.objectIsEmpty(this.selRowData) && this.selRowData.amResult) {
                 if (e.selectedRowsData.length > 0 && e.selectedRowsData[0] && e.selectedRowsData[0].amResult.amResultPk != this.selRowData.amResult.amResultPk) {
-                    let dataGrid = this.auditCriteriaGridComponent.getGridInstance();
+                    let dataGrid = this.auditCriteriaGridComponent().getGridInstance();
                     let deferred = dataGrid.saveEditData();
                     deferred.then(() => {
                         self1.saveCriteriaRow(self1.selRowData.amResult, self1.selRowData.amResult, self1.selRowKey).then(() => {
@@ -935,13 +934,13 @@ export class AuditResultComponent extends AuditProcessCommonController implement
      }
 
     passFailWarnNo() {
-        let gridInstance = this.auditCriteriaGridComponent.getGridInstance();
+        let gridInstance = this.auditCriteriaGridComponent().getGridInstance();
         gridInstance.selectRowsByIndexes([ gridInstance.getRowIndexByKey(this.updatedRow) ]);
     }
 
     passFailWarnYes() {
         this.doSave(this.rowDataToSave, this.updatedRow);
-        let gridInstance = this.auditCriteriaGridComponent.getGridInstance();
+        let gridInstance = this.auditCriteriaGridComponent().getGridInstance();
         this.changeRow(gridInstance.getSelectedRowKeys()[0]);
     }
 
@@ -1088,7 +1087,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     });
                 }
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
             });
         });
     }
@@ -1129,11 +1128,11 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     saveAudit(cleanup?: boolean) {
         let self2 = this;
-        let deferred = this.auditCriteriaGridComponent.getGridInstance().saveEditData();
+        let deferred = this.auditCriteriaGridComponent().getGridInstance().saveEditData();
         let resolveFunc;
         let deferred1 = new Promise<void>(resolve => resolveFunc = resolve);
         deferred.then(() => {
-            let dataGrid = this.auditCriteriaGridComponent.getGridInstance();
+            let dataGrid = this.auditCriteriaGridComponent().getGridInstance();
             let selRowData = dataGrid.getSelectedRowsData();
             let selRowKey = dataGrid.getSelectedRowKeys()[0];
             let cont = false;
@@ -2302,7 +2301,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = this.generatingCaSelectListGridComponent.getGridInstance();
+            let dataGrid = this.generatingCaSelectListGridComponent().getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -2336,7 +2335,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     generatingCaSelectOKClick() {
-        let dataGrid = this.generatingCaSelectListGridComponent.getGridInstance();
+        let dataGrid = this.generatingCaSelectListGridComponent().getGridInstance();
         let selectedCriterias = dataGrid.getSelectedRowsData();
         if (selectedCriterias?.length > 0) {
             hideModal('#generateCaSelect');
@@ -2375,7 +2374,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = this.caTypeListGridComponent.getGridInstance();
+            let dataGrid = this.caTypeListGridComponent().getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -2531,7 +2530,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.loadCustomElementsforCA().then(() => {
             this.loadCustomElementsDataforCA().then(() => {
                 this.saveCustomElementsAttachment().then(async () => {
-                    let dataGridCaType = this.caTypeListGridComponent.getGridInstance();
+                    let dataGridCaType = this.caTypeListGridComponent().getGridInstance();
                     let selectedRowCaType = dataGridCaType.getSelectedRowsData();
                     if (selectedRowCaType && selectedRowCaType.length > 0) {
                         hideModal("#CaTypeSelect");
@@ -2598,7 +2597,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                             "caProject":        this.auditCriteriaAndDetails.auditRecord.project,
                             "caProgramcode":    this.auditCriteriaAndDetails.auditRecord.programCode
                         };
-                        let dataGrid = this.generatingCaSelectListGridComponent.getGridInstance();
+                        let dataGrid = this.generatingCaSelectListGridComponent().getGridInstance();
                         let selectedCriterias = dataGrid.getSelectedRowsData();
                         let amResultList = [];
                         if (selectedCriterias) {
@@ -2692,7 +2691,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     async generateCalineDList() {
-        let dataGrid = this.generatingCaSelectListGridComponent.getGridInstance();
+        let dataGrid = this.generatingCaSelectListGridComponent().getGridInstance();
         let selectedCriterias = dataGrid.getSelectedRowsData();
 
         let caLineDList = [];
@@ -2872,7 +2871,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     inputChanged() {
-        let dataGrid = this.auditCriteriaGridComponent.getGridInstance();
+        let dataGrid = this.auditCriteriaGridComponent().getGridInstance();
         let selRowData = dataGrid.getSelectedRowsData();
         if (selRowData && selRowData[0]) {
             this.dataChanged = true;
@@ -2886,7 +2885,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     drilldownRevisedBy(index: number) {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            let dataGrid = this.auditCriteriaGridComponent.getGridInstance();
+            let dataGrid = this.auditCriteriaGridComponent().getGridInstance();
             let key = dataGrid.getKeyByRowIndex(index);
             if (key) {
                 dataGrid.byKey(key).then(data => {
@@ -3052,7 +3051,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         if (data.message) {
                             this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else if (data.success) {
-                            let dataGrid = this.auditCriteriaGridComponent.getGridInstance();
+                            let dataGrid = this.auditCriteriaGridComponent().getGridInstance();
                             if (!this.objectIsEmpty(this.selRowData)) {
                                 let index = dataGrid.getRowIndexByKey(this.selRowData);
                                 if (index > -1) {
@@ -3219,7 +3218,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.auditResultService.addAuditResult( params ).subscribe( data => {
             // TODO: Fix hlog usage - $log.info("addAuditResult: ", data);
             let dto = data;
-            let dataGrid = this.auditCriteriaGridComponent.getGridInstance();
+            let dataGrid = this.auditCriteriaGridComponent().getGridInstance();
             let selRowData = dataGrid.getSelectedRowsData();
             if (selRowData && selRowData[0]) {
                 let index = dataGrid.getRowIndexByKey(selRowData[0]);
@@ -3300,7 +3299,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     updateDmWhereUsedListForAmRecord(): void {
-        let dmAttachmentBarComponent = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "auditorsRemarks");
+        let dmAttachmentBarComponent = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "auditorsRemarks");
         if (dmAttachmentBarComponent) {
             const currentSettings = dmAttachmentBarComponent.settings();
             this.auditorsRemarksAttachSettings = {
@@ -3325,7 +3324,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     updateDmWhereUsedListForCriteria(prevResultAttachmentGrp: number): void {
-        let dmAttachmentBarComponent = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "resultText");
+        let dmAttachmentBarComponent = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "resultText");
         if (dmAttachmentBarComponent) {
             const currentSettings = dmAttachmentBarComponent.settings();
             this.resultAttachSettings = {
@@ -3353,7 +3352,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     onScoreValueChanged(event: any): void {
-        let dataGrid = this.auditCriteriaGridComponent.getGridInstance();
+        let dataGrid = this.auditCriteriaGridComponent().getGridInstance();
         let selRowData = dataGrid.getSelectedRowsData();
         let row = null;
         if (selRowData && selRowData[0]) {
