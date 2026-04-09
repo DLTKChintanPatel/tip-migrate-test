@@ -3162,6 +3162,7 @@ public class ComplaintHandlingService {
 
     private ChIdentification processChToWE(ChIdentification chRecord, ChType chTypeObj, ChProcessToNextStatusRequestDTO req,
                                            List<ChProductComplaintDTO> chProductComplaintList) throws Exception {
+        deleteOrphanedEvaluationRecords(chRecord.getChsn(), chRecord.getBusinessUnit());
         insertIntoChEvaluationFromChProductComplaint(chRecord, chProductComplaintList);
         chRecord.setChStatus("WE");
         chRecord.setLastEscLoginid(null);
@@ -3182,6 +3183,7 @@ public class ComplaintHandlingService {
     private ChIdentification processChToWCA(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj,
                                             ChProcessToNextStatusRequestDTO req, List<ChProductComplaintDTO> chProductComplaintList) throws Exception {
         if(hasRequiredNc(chRecord, chTypeObj)){
+            deleteOrphanedCcaRecords(chRecord.getChsn(), chRecord.getBusinessUnit());
             insertIntoChCcaFromChProductComplaint(chRecord, chProductComplaintList);
             chRecord.setChStatus("WCA");
             chRecord.setLastEscLoginid(null);
@@ -3381,6 +3383,7 @@ public class ComplaintHandlingService {
                                             ChProcessToNextStatusRequestDTO req, List<ChProductComplaintDTO> chProductComplaintList) throws Exception {
         if(hasRequiredNc(chRecord, chTypeObj)){
 //          if(chRecord.getNcStatus().equals("NEW") || chRecord.getNcStatus().equals("SPR") || chRecord.getNcStatus().equals("WPD") || chRecord.getNcStatus().equals("WCA")){
+            deleteOrphanedClosureRecords(chRecord.getChsn(), chRecord.getBusinessUnit());
             insertIntoChClosureFromChProductComplaint(chRecord, chProductComplaintList);
 //          }
         }else{
@@ -3587,7 +3590,85 @@ public class ComplaintHandlingService {
             }
         }
     }
-       
+
+    private void deleteOrphanedEvaluationRecords(long chsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        // Get all CH_PRODUCT records (which now excludes deleted ones due to our earlier fix)
+        List<ChProduct> chProducts = complaintHandlingDAO.getChProducts(chsn, businessUnit);
+        Set<String> existingLetters = chProducts.stream()
+                .map(ChProduct::getChLetter)
+                .collect(Collectors.toSet());
+
+        // Get all CH_EVALUATION records (excluding deleted ones)
+        List<ChEvaluation> chEvaluations = complaintHandlingDAO.getChEvaluations(chsn, businessUnit);
+
+        // Delete CH_EVALUATION records that don't have a corresponding CH_PRODUCT
+        for (ChEvaluation evaluation : chEvaluations) {
+            if (!existingLetters.contains(evaluation.getChLetter())) {
+                logger.info("[CH Process] Deleting orphaned CH_EVALUATION for CHSN: {}, Letter: {}",
+                    chsn, evaluation.getChLetter());
+                complaintHandlingDAO.deleteObject(evaluation, session);
+
+                // Also delete corresponding ChEvaluationStd record
+                ChEvaluationStd evaluationStd = complaintHandlingDAO.getChEvaluationStd(
+                    session, chsn, evaluation.getChLetter(), businessUnit);
+                if (evaluationStd != null) {
+                    complaintHandlingDAO.deleteObject(evaluationStd, session);
+                }
+
+                // Also delete corresponding ChSerialEvaluation records for this letter
+                List<ChSerialEvaluation> serialEvaluations = complaintHandlingDAO.getChSerialEvaluation(
+                    chsn, evaluation.getChLetter(), businessUnit);
+                if (serialEvaluations != null && !serialEvaluations.isEmpty()) {
+                    for (ChSerialEvaluation serialEval : serialEvaluations) {
+                        logger.info("[CH Process] Deleting orphaned CH_SERIAL_EVALUATION for CHSN: {}, Letter: {}, SN: {}",
+                            chsn, serialEval.getChLetter(), serialEval.getSn());
+                        complaintHandlingDAO.deleteChSerialEvalution(serialEval, session);
+                    }
+                }
+            }
+        }
+    }
+
+    private void deleteOrphanedCcaRecords(long chsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        List<ChProduct> chProducts = complaintHandlingDAO.getChProducts(chsn, businessUnit);
+        Set<String> existingLetters = chProducts.stream()
+                .map(ChProduct::getChLetter)
+                .collect(Collectors.toSet());
+
+        List<ChCca> chCcas = complaintHandlingDAO.getChCauseCorrectiveActions(chsn, businessUnit);
+
+        for (ChCca cca : chCcas) {
+            if (!existingLetters.contains(cca.getChLetter())) {
+                logger.info("[CH Process] Deleting orphaned CH_CCA for CHSN: {}, Letter: {}",
+                    chsn, cca.getChLetter());
+                complaintHandlingDAO.deleteObject(cca, session);
+            }
+        }
+    }
+
+    private void deleteOrphanedClosureRecords(long chsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        List<ChProduct> chProducts = complaintHandlingDAO.getChProducts(chsn, businessUnit);
+        Set<String> existingLetters = chProducts.stream()
+                .map(ChProduct::getChLetter)
+                .collect(Collectors.toSet());
+
+        List<ChClosure> chClosures = complaintHandlingDAO.getChClosures(chsn, businessUnit);
+
+        for (ChClosure closure : chClosures) {
+            if (!existingLetters.contains(closure.getChLetter())) {
+                logger.info("[CH Process] Deleting orphaned CH_CLOSURE for CHSN: {}, Letter: {}",
+                    chsn, closure.getChLetter());
+                complaintHandlingDAO.deleteObject(closure, session);
+            }
+        }
+    }
+
     private void insertIntoChCcaFromChProductComplaint(ChIdentification chRecord, List<ChProductComplaintDTO> chProductComplaints) throws SQLException, IllegalAccessException, InvocationTargetException{
         List<ChEvaluation> chEvaluations = complaintHandlingDAO.getChEvaluations(chRecord.getChsn(), chRecord.getBusinessUnit());
         //Insert data in intermidiate tab
