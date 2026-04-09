@@ -195,7 +195,7 @@
                 <div class="tipitem margin-betn-divs">
                     @for (element of createView(); track element) {
                         <div class="form-group col-xs-12 col-sm-12 col-md-6 col-lg-4">
-                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                         </div>
                     }
                     <div style="clear: both;"></div>

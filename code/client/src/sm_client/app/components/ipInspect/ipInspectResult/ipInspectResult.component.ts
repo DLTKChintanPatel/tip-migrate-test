@@ -815,6 +815,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if (!this.canEditIP()) {
             this.setScreenViewOnly();
         }
+        this.refreshDataSource.update(v => v + 1);
     }
     assignViewDataSources ( traceableRecord ) {
         this.combinedArrayofAllSection = [];
@@ -833,7 +834,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         }
 
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( this.combinedArrayofAllSection );
-        uiLayoutUtils.setScreenViewOnly( this.combinedArrayofAllSection );
     }
 
     assignViewList () {
