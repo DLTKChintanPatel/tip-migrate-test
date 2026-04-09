@@ -78,24 +78,24 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     setHeaderInfo(rowData: AuditListResultDTO) {
         if (rowData) {
-            this.domain.sequenceNumber = rowData.amsn;
-            this.domain.revision = rowData.revision;
-            this.domain.auditType = rowData.auditType;
-            this.domain.auditStatus = rowData.auditStatus;
-            this.domain.businessUnit = rowData.businessUnit;
-            this.domain.assignedTo = rowData.assignedTo;
-            this.domain.dateAuditDue = dateToFrmtDate(rowData.scheduledDate);
+            this.domain.sequenceNumber.set(rowData.amsn);
+            this.domain.revision.set(rowData.revision);
+            this.domain.auditType.set(rowData.auditType);
+            this.domain.auditStatus.set(rowData.auditStatus);
+            this.domain.businessUnit.set(rowData.businessUnit);
+            this.domain.assignedTo.set(rowData.assignedTo);
+            this.domain.dateAuditDue.set(dateToFrmtDate(rowData.scheduledDate));
         }
     }
 
     clearHeaderInfo() {
-        this.domain.sequenceNumber = null;
-        this.domain.revision = null;
-        this.domain.auditType = "";
-        this.domain.auditStatus = "";
-        this.domain.businessUnit = "";
-        this.domain.assignedTo = "";
-        this.domain.dateAuditDue = "";
+        this.domain.sequenceNumber.set(null);
+        this.domain.revision.set(null);
+        this.domain.auditType.set("");
+        this.domain.auditStatus.set("");
+        this.domain.businessUnit.set("");
+        this.domain.assignedTo.set("");
+        this.domain.dateAuditDue.set("");
     }
 
     navigateToIdentification(params) {
@@ -132,7 +132,7 @@ export class AuditProcessCommonController extends BaseComponentController {
             return firstValueFrom(this.auditProcessService.lockRecord(params)).then( result => {
                 if ( result && result.lockStatus) {
                     if (result.lockStatus.lockedBy == this.userData.loginId) {
-                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.lockStatus);
+                        this.domain.recordLockStatusMessage.set(this.generateRecordLockInfoMessage(result.lockStatus));
                         if (result.lockStatus.lockedInOtherSession === 'T') {
                             return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -194,11 +194,11 @@ export class AuditProcessCommonController extends BaseComponentController {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setScreenViewOnly(true);
             let message = this.generateRecordLockInfoMessage(data);
-            this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
+            this.domain.recordLockStatusMessage.set(lodash.cloneDeep(message));
             this.domain.lockedByOther.set(true);
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
-            this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage.set(this.generateRecordLockInfoMessage(data));
             this.handleRecordLockForSameUserOnNotificationArrived(data, "AM", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.tipSharedService.messageDialogBoxService,
@@ -628,7 +628,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     checkRecordLockStatus(lockSn: number) {
         let previouslock = lodash.cloneDeep(this.domain.lockedByOther());
         this.domain.lockedByOther.set(false);
-        this.domain.recordLockStatusMessage = "";
+        this.domain.recordLockStatusMessage.set("");
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
@@ -638,10 +638,10 @@ export class AuditProcessCommonController extends BaseComponentController {
         return firstValueFrom(this.auditProcessService.recordLockStatus(params)).then(data => {
             if (data) {
                 if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+                    this.domain.recordLockStatusMessage.set(this.generateRecordLockInfoMessage(data));
                     this.updateLockStatus(0, true);
                 } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+                    this.domain.recordLockStatusMessage.set(this.generateRecordLockInfoMessage(data));
                     if (data.lockedInOtherSession === 'T') {
                         return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

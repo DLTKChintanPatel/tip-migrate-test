@@ -2982,6 +2982,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         if (this.uiDataSource().amsn && this.domain.lockedSn() != this.uiDataSource().amsn) {
             super.lockAuditRecord(this.uiDataSource().amsn);
         }
+        this.refreshDataSource.update(v => v + 1);
     }
 
     //Audit Objective/ memo Text

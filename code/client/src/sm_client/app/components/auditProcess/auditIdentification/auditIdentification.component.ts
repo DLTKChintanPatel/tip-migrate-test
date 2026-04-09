@@ -1569,6 +1569,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 super.lockAuditRecord(this.auditIdentificationData.amRecord.amsn);
             }
         }
+        this.refreshDataSource.update(v => v + 1);
     }
 
     changeState() {
