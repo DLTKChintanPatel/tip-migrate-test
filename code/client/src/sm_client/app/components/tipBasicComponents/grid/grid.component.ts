@@ -66,12 +66,15 @@ export class GridComponent implements OnInit, OnChanges {
 	// handleGridRowSelection, causing updateHeaderRowSelection to be called twice
 	isProgrammaticSelectionInProgress: boolean = false;
 	isListGrid: boolean;
-	isColumnFixApplied: boolean = false;
+	isColumnWidthFixApplied: boolean = false;
 	readonly messageDialogBoxService = inject(MessageDialogBoxService);
 
 	constructor() {}
 
 	ngOnInit(): void {
+		// Bug 2623616: Reset flag on component initialization
+		this.isColumnWidthFixApplied = false;
+
 		if (!this.gridConfig) {
 			this.gridConfig = GridComponent.getGridDefaultConfig<any>('gridContainer');
 			this.setLoadIndicatorAfterPause();
@@ -396,19 +399,6 @@ export class GridComponent implements OnInit, OnChanges {
 		const dataGrid = e.component;
 		this.updateGridCurrentStateMetaData(dataGrid);
 
-		// Bug 2623616: Fix grid column headers not displaying on first load
-		// Recalculate column widths based on content by toggling columnAutoWidth
-		if (!this.isColumnFixApplied) {
-			this.isColumnFixApplied = true;
-			setTimeout(() => {
-				dataGrid.beginUpdate();
-				dataGrid.option('columnAutoWidth', false);
-				dataGrid.option('columnAutoWidth', true);
-				dataGrid.endUpdate();
-				dataGrid.updateDimensions();
-			}, 100);
-		}
-
 		if (this.currentGridState.isGridRowDeletionPerformed) {
 			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex
 				&& this.currentGridState.pageData.get(this.currentGridState.selectedHeaderRow.pageIndex)?.length) {
@@ -489,6 +479,34 @@ export class GridComponent implements OnInit, OnChanges {
 				setTimeout(() => {
 					this.selectGridPageRows(currentPageSelectedRows, true, false, false);
 				}, 20);
+			}
+		}
+
+		// Bug 2623616: Fix grid column headers by clearing widths and forcing recalculation
+		if (!this.isColumnWidthFixApplied) {
+			const gridElement = dataGrid.element();
+			const containerWidth = gridElement ? gridElement.offsetWidth : 0;
+
+			if (containerWidth > 0) {
+				setTimeout(() => {
+					// Clear cached widths and force recalculation
+					dataGrid.beginUpdate();
+					const currentAutoWidth = dataGrid.option('columnAutoWidth');
+					dataGrid.option('columnAutoWidth', false);
+					dataGrid.option('columnAutoWidth', currentAutoWidth);
+					dataGrid.endUpdate();
+					dataGrid.repaint();
+
+					setTimeout(() => {
+						const visibleColumns = dataGrid.getVisibleColumns();
+						const allColumnsHaveWidth = visibleColumns.every((col: any) => {
+							return col.visibleWidth && col.visibleWidth > 30;
+						});
+						if (allColumnsHaveWidth) {
+							this.isColumnWidthFixApplied = true;
+						}
+					}, 200);
+				}, 800);
 			}
 		}
 	}
