@@ -183,9 +183,6 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
         this.popupCodeSetupData = null;
         this.workShiftList = null;
         this.processEnabled.set(false);
-        this.lockedByOther.set(false);
-        this.lockedSn.set(0);
-        this.recordLockStatusMessage.set('');
     }
 
     clearMemoText () {

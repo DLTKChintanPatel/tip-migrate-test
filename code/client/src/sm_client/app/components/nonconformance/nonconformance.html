@@ -222,12 +222,7 @@
                 </a>
             </li>
         </ul>
-        <div style="position: relative;">
-            <router-outlet></router-outlet>
-            @if (domain.lockedByOther()) {
-                <div class="record-locked-overlay"></div>
-            }
-        </div>
+        <router-outlet></router-outlet>
     </div>
 
     <div class="modal" id="NcHeaderDetail" tabindex="-1" role="dialog" data-backdrop="static">
