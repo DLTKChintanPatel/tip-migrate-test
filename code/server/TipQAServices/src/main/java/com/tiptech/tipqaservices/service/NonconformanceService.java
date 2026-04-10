@@ -8803,11 +8803,13 @@ public class NonconformanceService {
             if(!isNull(tempLine.getPhysicalQty()) && tempLine.getPhysicalQty().compareTo(BigDecimal.ZERO) > 0) {
                 NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit(), buList);
                 if(lineD != null && ncrQty != null && ncrQty.compareTo(BigDecimal.ZERO) > 0){
+                    BigDecimal lineQty = closureLetterSerialsMap.getOrDefault(tempLineKey, List.of())
+                        .stream().map(SerialDTO::getQuantity).reduce(BigDecimal.ZERO, BigDecimal::add);
                     switch( lineD.getMrpDisCode() ) {
                         case "A": //Accept
                             if(!serialList.isEmpty()) {
-                                ipResponse.getIpRec().setQtyAccepted(ipResponse.getIpRec().getQtyAccepted() != null ? ipResponse.getIpRec().getQtyAccepted().add(new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size())) : new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size()));
-                                ncrQty = ncrQty.subtract(new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size()));
+                                ipResponse.getIpRec().setQtyAccepted(ipResponse.getIpRec().getQtyAccepted() != null ? ipResponse.getIpRec().getQtyAccepted().add(lineQty) : lineQty);
+                                ncrQty = ncrQty.subtract(lineQty);
                             } else {
                                 ipResponse.getIpRec().setQtyAccepted(ipResponse.getIpRec().getQtyAccepted() != null ? ipResponse.getIpRec().getQtyAccepted().add(tempLine.getPhysicalQty()) : tempLine.getPhysicalQty());
                             ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
@@ -8823,8 +8825,8 @@ public class NonconformanceService {
                             break;
                         case "S": //Scrap
                             if(!serialList.isEmpty()) {
-                                ipResponse.getIpRec().setQtyScrap(ipResponse.getIpRec().getQtyScrap() != null ? ipResponse.getIpRec().getQtyScrap().add(new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size())) : new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size()));
-                                ncrQty = ncrQty.subtract(new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size()));
+                                ipResponse.getIpRec().setQtyScrap(ipResponse.getIpRec().getQtyScrap() != null ? ipResponse.getIpRec().getQtyScrap().add(lineQty) : lineQty);
+                                ncrQty = ncrQty.subtract(lineQty);
                             } else {
                                 ipResponse.getIpRec().setQtyScrap(ipResponse.getIpRec().getQtyScrap() != null ? ipResponse.getIpRec().getQtyScrap().add(tempLine.getPhysicalQty()) : tempLine.getPhysicalQty());
                             ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
