@@ -2696,6 +2696,14 @@ export class NonconformanceCommonController extends BaseComponentController {
         // Check if data already loaded
         const ncData = this.domain.getNcData();
 
+        // If navigated into a child NC from a parent, trust the currently loaded data.
+        // selectedListRow still points to the parent NC (from the query builder selection),
+        // so the ncsn comparison below would incorrectly trigger a parent NC reload
+        // whenever the user switches tabs on the child NC.
+        if (this.domain.parentncsn != null) {
+            return Promise.resolve();
+        }
+
         // BUG FIX: Check if we have the CORRECT record loaded, not just ANY record
         // This fixes the issue where selecting a different record in the list and then
         // navigating to a detail tab would show the previous record's data
