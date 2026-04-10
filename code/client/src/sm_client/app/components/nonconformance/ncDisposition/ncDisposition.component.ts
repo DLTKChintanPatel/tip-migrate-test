@@ -2852,6 +2852,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                     if (this.userData.restrictSupplier) {
                                         this.getDefaultContacts();
                                     }
+                                    this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                                     this.changeState();
                                 }
                             });
@@ -3046,7 +3047,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     setNcLIneItem(ncLineItem: NcLineItem): Promise<void> {
         this.ncLineItem = ncLineItem;
         this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
-        return this.getChildNc();
+        return this.getChildNc().then(() => {
+            this.updateChildNcFieldsVisibility();
+        });
     }
 
     clickPrevious(): void {
@@ -5157,6 +5160,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             super.unlockNc(this.ncRecord.ncsn, true);
                             this.domain.stateToReturn = null;
                             this.domain.previousState = null;
+                            this.domain.parentncsn = null;
                             this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                         }
                     }

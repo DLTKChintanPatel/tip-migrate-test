@@ -42,13 +42,13 @@ const AP = new WeakMap();
     providedIn: 'root'
 })
 export class AuditProcessDomain extends PaginatedGridDomain<AuditListResultDTO, AuditProcessDomainEventType> implements DomainInterface {
-    sequenceNumber: number;
-    revision: number;
-    auditStatus: string;
-    assignedTo: string;
-    auditType: string;
-    dateAuditDue: string;
-    businessUnit: string;
+    sequenceNumber = signal<number>(null);
+    revision = signal<number>(null);
+    auditStatus = signal<string>('');
+    assignedTo = signal<string>('');
+    auditType = signal<string>('');
+    dateAuditDue = signal<string>('');
+    businessUnit = signal<string>('');
     isBuIndependent: boolean;
     fracasIdentifierList: string[];
     defaultContacts: SupplierContactDTO[];
@@ -67,7 +67,7 @@ export class AuditProcessDomain extends PaginatedGridDomain<AuditListResultDTO, 
     allAttachmentBarSettings: any[];
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     supplierRestrictionObj: SupplierRestrictionObj;
-    recordLockStatusMessage: string;
+    recordLockStatusMessage = signal<string>('');
     amRecord: AmRecordAndDescriptionDTOModified;
     stateToReturn: string;
     lastQuery: QueryBuilderQueryType;
@@ -106,11 +106,11 @@ export class AuditProcessDomain extends PaginatedGridDomain<AuditListResultDTO, 
     }
     
     onBusinessUnitUpdated(userData: any) {
-        this.businessUnit = userData.businessUnit;
+        this.businessUnit.set(userData.businessUnit);
     }
 
     shouldClear(userData: any): boolean {
-        return !this.isBuIndependent && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+        return !this.isBuIndependent && (!userData || !this.businessUnit() || this.businessUnit() !== userData.businessUnit);
     }
 
     clear() {
