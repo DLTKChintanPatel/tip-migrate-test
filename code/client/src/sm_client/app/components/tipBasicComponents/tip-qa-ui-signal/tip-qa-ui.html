@@ -705,7 +705,7 @@ element().isVisible) {
 			<dx-html-editor id='tip-qa-uiHTMLEditor1' name="{{element().bindValue}}" class="form-control"
 				[ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
 				(click)="element().ngClickEvent && element().ngClickEvent($event, element())"
-				[readOnly]="element().isReadOnly" [value]="element().dataSource?.[element().bindValue]"
+				[readOnly]="element().isReadOnly"
 				height="83px" valueType="html"
 				(onFocusIn)="helpModalListener(element().displayLabelID, element().helpdoc_key, element().helpdoc_key)"
 				(onFocusOut)="element().ngBlurEvent && element().ngBlurEvent($event, element())"
@@ -1233,7 +1233,7 @@ element().isVisible) {
 				(onFocusIn)="helpModalListener(element().displayLabelID, element().helpdoc_key, element().helpdoc_key)"
 				(onFocusOut)="element().ngBlurEvent && element().ngBlurEvent($event, element())"
 				(onContentReady)="htmlEditorOnContentReady($event)" name="{{element().bindValue}}"
-				[readOnly]="element().isReadOnly" [value]="element().dataSource?.[element().bindValue]"
+				[readOnly]="element().isReadOnly"
 				[stylingMode]="(element().isReadOnly && element().stylingMode) ? element().stylingMode : 'outlined'"></dx-html-editor>
 		</div>
 	</div>
@@ -1284,7 +1284,7 @@ element().isVisible) {
 				(onFocusIn)="helpModalListener(element().displayLabelID, element().helpdoc_key, element().helpdoc_key)"
 				(onFocusOut)="element().ngBlurEvent && element().ngBlurEvent($event, element())"
 				(onContentReady)="htmlEditorOnContentReady($event)" name="{{element().bindValue}}"
-				[readOnly]="element().isReadOnly" [value]="element().dataSource?.[element().bindValue]"></dx-html-editor>
+				[readOnly]="element().isReadOnly"></dx-html-editor>
 		</div>
 	</div>
 	<div class="row">
@@ -2680,8 +2680,7 @@ element().isVisible) {
 			valueType="html" (click)="element().ngClickEvent && element().ngClickEvent($event, element())"
 			(onFocusIn)="helpModalListener(element().displayLabelID, element().helpdoc_key, element().helpdoc_key)"
 			(onFocusOut)="element().ngBlurEvent && element().ngBlurEvent($event, element())"
-			(onContentReady)="htmlEditorOnContentReady($event)" [readOnly]="element().isReadOnly"
-			[value]="element().dataSource?.[element().bindValue]"></dx-html-editor>
+			(onContentReady)="htmlEditorOnContentReady($event)" [readOnly]="element().isReadOnly"></dx-html-editor>
 	</span>
 </span>
 }
@@ -2720,7 +2719,7 @@ element().isVisible) {
 			(onFocusIn)="helpModalListener(element().displayLabelID, element().helpdoc_key, element().helpdoc_key)"
 			(onFocusOut)="element().ngBlurEvent && element().ngBlurEvent($event, element())"
 			(onContentReady)="htmlEditorOnContentReady($event)" name="{{element().bindValue}}"
-			[readOnly]="element().isReadOnly" [value]="element().dataSource?.[element().bindValue]"></dx-html-editor>
+			[readOnly]="element().isReadOnly"></dx-html-editor>
 	</span>
 	<span style="height:24px;">
 		<tip-attachment-bar class="dropdown" [lang]="lang()" [settings]="element().attachmentSettings"

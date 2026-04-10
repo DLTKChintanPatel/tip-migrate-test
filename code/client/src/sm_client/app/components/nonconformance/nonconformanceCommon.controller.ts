@@ -1283,6 +1283,15 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
         elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        // Sync to lookUpUIElementById in case mergeUiLayout (Case 3) created a shallow-cloned
+        // element for a different section — the clone shares attachmentSaveEvent (pointing back
+        // to this elementToView) but is a different object in the map.
+        if (this.lookUpUIElementById) {
+            const lookUpEl = this.lookUpUIElementById.get(elementToView.id);
+            if (lookUpEl && lookUpEl !== elementToView && lookUpEl.attachmentSettings) {
+                lookUpEl.attachmentSettings.attachmentGrp = attachmentGrp;
+            }
+        }
         this.dataModified();
     }
 
@@ -1447,11 +1456,11 @@ export class NonconformanceCommonController extends BaseComponentController {
                                                 value.attachmentSettings.attachmentGrp = data;
                                             });
                                         } else {
-                                            value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                            value.attachmentSettings = { ...value.attachmentSettings, attachmentGrp: dataFromDb[i].attachmentGrp };
                                         }
                                     }
                                 } else if(value.attachmentSettings) {
-                                    value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    value.attachmentSettings = { ...value.attachmentSettings, attachmentGrp: dataFromDb[i].attachmentGrp };
                                 }
                                 break;
                             case 'number':
