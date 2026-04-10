@@ -6,7 +6,7 @@
                 <div class="tipitem margin-betn-divs" style="border:0px">
                     @for (element of traceableView1(); track $index) {
                         <div class="{'form-group  col-xs-12 }">
-                            <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
+                            <tip-qa-ui [element]="element" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                         </div>
                     }
                 </div>
@@ -44,7 +44,7 @@
             <div class="tipitem margin-betn-divs" style="border:0px">
                 @for (element of traceableView2(); track $index) {
                     <div class="{'form-group  col-xs-12 }">
-                        <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
+                        <tip-qa-ui [element]="element" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                     </div>
                 }
             </div>
@@ -107,7 +107,7 @@
                     <button id='ipInspectResultButton15' type="button" class="btn btn-primary" attr.title="{{lang().MODIFY_KEY_DATA}}"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{lang().MODIFY_KEY_DATA}}</div></button>
                 </div> -->
                 <div class="col-md-3" style="padding-top:10px">
-                    <button id='ipInspectResultButton16' type="button" class="btn btn-primary" attr.title="{{lang().ACCEPT}}" [disabled]="!canEditIP() || !nonOpenAllowed() || !canEditIP() || (domain?.inspectDetails()?.ipRec?.inspStatus == 'C' && (domain.inspectDetails()?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails()?.ipPwadmin?.editClosedInsp == 'F'))" (click)="actionOnTraceable('A','qtyAccepted')"><div class="fixed-length" style="width: 60px; font-size:12px">{{lang().ACCEPT}}</div></button>
+                    <button id='ipInspectResultButton16' type="button" class="btn btn-primary" attr.title="{{lang().ACCEPT}}" [disabled]="!canEditIP() || !nonOpenAllowed() || (domain?.inspectDetails()?.ipRec?.inspStatus == 'C' && (domain.inspectDetails()?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails()?.ipPwadmin?.editClosedInsp == 'F'))" (click)="actionOnTraceable('A','qtyAccepted')"><div class="fixed-length" style="width: 60px; font-size:12px">{{lang().ACCEPT}}</div></button>
                 </div>
                 <div class="col-md-3" style="padding-top:10px">
                     <button id='ipInspectResultButton17' type="button" class="btn btn-primary" attr.title="{{lang().NCR}}" [disabled]="!canEditIP() || !nonOpenAllowed() || (domain?.inspectDetails()?.ipRec?.inspStatus == 'C' && (domain.inspectDetails()?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails()?.ipPwadmin?.editClosedInsp == 'F'))" (click)="actionOnTraceable('N','qtyMrb')"><div class="fixed-length" style="width: 50px; font-size:12px">{{lang().NCR}}</div></button>
@@ -140,7 +140,7 @@
             <div class="tipitem margin-betn-divs" style="border:0px; clear: both;">
                 @for (element of nonTraceableView1(); track $index) {
                     <div class="{'form-group  col-xs-12 col-sm-6 col-md-4}">
-                        <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
+                        <tip-qa-ui [element]="element" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                     </div>
                 }
             </div>
@@ -148,7 +148,7 @@
             <div class="tipitem margin-betn-divs" style="border:0px; clear: both;">
                 @for (element of nonTraceableView2(); track $index) {
                     <div class="{'form-group col-xs-12 col-sm-4 col-md-4}">
-                        <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
+                        <tip-qa-ui [element]="element" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                     </div>
                 }
             </div>
@@ -225,7 +225,7 @@
                 <div class="tipitem margin-betn-divs" style="border:0px;">
                     @for (element of nonTraceableView3(); track $index) {
                         <div class="{'form-group  col-xs-12}">
-                            <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
+                            <tip-qa-ui [element]="element" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                         </div>
                     }
                 </div>
@@ -558,7 +558,7 @@
                     <div class="tipitem margin-betn-divs">
                         @for (element of tccTopView(); track $index) {
                             <div class="{'form-group  col-xs-12 col-sm-6}">
-                                <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
+                                <tip-qa-ui [element]="element" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                         }
                         <div style="clear: both;"></div>
@@ -569,7 +569,7 @@
                     <div class="tipitem margin-betn-divs">
                         @for (element of tccMiddleView(); track $index) {
                             <div class="{'form-group  col-xs-12 col-sm-6}">
-                                <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
+                                <tip-qa-ui [element]="element" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                         }
                         <div style="clear: both;"></div>
@@ -579,7 +579,7 @@
                     <div class="tipitem margin-betn-divs">
                         @for (element of tccBottomView(); track $index) {
                             <div class="{'form-group  col-xs-12 col-sm-6}">
-                                <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
+                                <tip-qa-ui [element]="element" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                         }
                         <div style="clear: both;"></div>
