@@ -59,7 +59,6 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
     tipSharedService: TipSharedService;
     private changeTimeout: any;
     private htmlEditorInstance: dxHtmlEditor | null = null;
-    private isUserEditing = false; // true while user is actively typing (between text-change and debounce commit)
 
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
         this.tipSharedService = tipSharedService;
@@ -70,20 +69,6 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
             this.refreshDataSource?.(); // Track optional refreshDataSource signal
 
             this.cdr.markForCheck(); // Ensure change detection runs
-
-            // When element changes (e.g., different record loaded), push the new value
-            // directly into the stored DevExtreme instance so the editor reflects the
-            // new record without relying on the [value] template binding (which was
-            // removed because it resets the Quill cursor on every CD cycle).
-            // Guard: skip while user is actively typing — dataSource hasn't been updated
-            // by the debounce yet, so its value is stale and would overwrite what the user typed.
-            if (this.htmlEditorInstance && !this.isUserEditing && el?.dataSource && el?.bindValue) {
-                const newValue = el.dataSource[el.bindValue] || '';
-                const currentValue = this.htmlEditorInstance.option('value');
-                if (newValue !== currentValue) {
-                    this.htmlEditorInstance.option('value', newValue);
-                }
-            }
         });
     }
 
@@ -174,15 +159,6 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
         let instance = e.component;
         // Always store the DevExtreme instance — independent of Quill initialization state.
         this.htmlEditorInstance = instance;
-
-        // Set initial value directly — [value] binding removed from template because
-        // Angular CD calling the DevExtreme @Input setter triggers setHTML() on every
-        // cycle, resetting the Quill cursor to position 0 while the user types.
-        const el = this.element();
-        if (el?.dataSource && el?.bindValue) {
-            instance.option('value', el.dataSource[el.bindValue] || '');
-        }
-
         let quillInstane = instance.getQuillInstance();
         // Performance optimizations for faster typing
         if (quillInstane) {
@@ -203,28 +179,28 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
                 container.setAttribute('spellcheck', 'false');
             }
 
-            // Use debounced change detection to reduce excessive calls
+            // Write model synchronously; debounce only the change notification.
+            // Root cause of cursor-reset-on-Enter: DevExtreme's own text-change handler calls
+            // markForCheck() on its CDR, which causes Angular to re-evaluate [value] immediately.
+            // If the model write is inside the 50ms debounce, [value] reads the STALE model value
+            // → DevExtreme sees a different value → resets Quill content and cursor to position 0.
+            // Fix: write el.dataSource[bindValue] synchronously so [value] always returns the
+            // current editor content. Only delay the ngChangeEvent notification.
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    // Mark editing in-progress so the effect doesn't overwrite the editor
-                    // with stale dataSource value while the debounce hasn't committed yet.
-                    this.isUserEditing = true;
+                    const el = this.element();
+                    const currentValue = instance.option('value');
+                    // Synchronous write — keeps [value] binding in sync with editor content
+                    // so DevExtreme's equality check passes and cursor is preserved.
+                    if (el && el.dataSource && el.bindValue) {
+                        el.dataSource[el.bindValue] = currentValue;
+                    }
+                    // Debounce only the notification to avoid firing ngChangeEvent on every keystroke
                     clearTimeout(this.changeTimeout);
                     this.changeTimeout = setTimeout(() => {
-                        const el = this.element();
-                        const currentValue = instance.option('value');
-                        // Write typed value directly to el.dataSource[bindValue].
-                        // Template (valueChange)/(onValueChanged) handlers have been removed because
-                        // they fire for BOTH user typing AND programmatic [value] binding changes
-                        // (e.g., after bindDataToScreen), causing spurious dataSource overwrites.
-                        if (el && el.dataSource && el.bindValue) {
-                            el.dataSource[el.bindValue] = currentValue;
-                        }
-                        el.ngChangeEvent && el.ngChangeEvent(new Event("text-change"), el);
-                        // Clear flag after commit — effect may now safely update the editor
-                        // for external record changes (newValue !== currentValue guard still applies).
-                        this.isUserEditing = false;
-                    }, 50); // Small delay to batch rapid typing
+                        const currentEl = this.element();
+                        currentEl.ngChangeEvent && currentEl.ngChangeEvent(new Event("text-change"), currentEl);
+                    }, 50);
                 }
             });
 

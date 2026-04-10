@@ -27,14 +27,15 @@
                     </tip-grid>
                 </div>
             </div>
+            @if (domain.isFromUIConfiguration() && userData.isWebAdmin) {
             <tip-admin-ui-drawer
                 connectWith="#parentId .tipitem"
                 [elementsArray]="adminDrawerView()"
                 [isVisible]="true"
                 [lang]="lang()"
-                *ngIf="domain.isFromUIConfiguration() && userData.isWebAdmin"
                 [sortableOptions]="sortableObptions">
             </tip-admin-ui-drawer>
+            }
 
             <div class="">
                 <div class="row">
@@ -46,15 +47,18 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tip-ui-sortable
-                            connectWith="#parentId .tipitem" 
+                            connectWith="#parentId .tipitem"
                             className="row tipitem margin-betn-divs"
-                            [(list)]="criteriaSectionElements"
+                            [list]="criteriaSectionElements()"
+                            (listChange)="criteriaSectionElements.set($event)"
                             [options]="sortableObptions2">
-                            <div *ngFor="let element of criteriaSectionElements()"
+                            @for (element of criteriaSectionElements(); track element.id) {
+                            <div
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
+                            }
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
 
@@ -76,11 +80,13 @@
                             [list]="resultSectionElements()"
                             (listChange)="resultSectionElements.set($event)"
                             [options]="sortableObptions3">
-                            <div *ngFor="let element of resultSectionElements()"
+                            @for (element of resultSectionElements(); track element.id) {
+                            <div
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
+                            }
                             <div class="col-xs-12">
                                 <button id='popUpDetailsBtn' class="btn btn-md btn-sm btn-primary pull-right" type="button" name="button" (click)="openPopup(domain.getAmType()?.typeCostPopup)"
                                 [ngClass]="{'required-button': domain.getAmType()?.popupComplete == 'T' && domain.amRecord.auditStatus == 'S'}"
@@ -93,7 +99,8 @@
                     </div>
                     <div class="col-md-6 col-sm-6">
                         <!--Directive for sourtable goes here-->
-                        <div class="panel-group" id="accordion" *ngIf="domain.getAmType().showAuditScoring == 'O'">
+                        @if (domain.getAmType().showAuditScoring == 'O') {
+                        <div class="panel-group" id="accordion">
                             <div class="row" >
                                 <div class="col-sm-12 ">
                                     <div class="panel panel-default panel-border" id="panel1">
@@ -110,7 +117,7 @@
                                                                 [lang]="lang()" parentSelector=".col-sm-12" 
                                                                 class="tipui-label">
                                                             </tip-qa-ui-label>
-                                                            <input id='auditResult1' type="text" [(ngModel)]="uiDataSource.totalPossible" [readonly]="true" class="form-control" name="none" autocomplete="off"
+                                                            <input id='auditResult1' type="text" [ngModel]="uiDataSource().totalPossible" [readonly]="true" class="form-control" name="none" autocomplete="off"
                                                             (focus)="helpModalListener(lang().TOTAL_POSSIBLE_SCORE, 'Total_Possible_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:0')" />
                                                         </div>
                                                     </div>
@@ -120,7 +127,7 @@
                                                                 [lang]="lang()" parentSelector=".col-sm-12" 
                                                                 class="tipui-label">
                                                             </tip-qa-ui-label>
-                                                            <input id='auditResult2' type="text" [(ngModel)]="uiDataSource.totalScore" [readonly]="true" class="form-control" name="none" autocomplete="off"
+                                                            <input id='auditResult2' type="text" [ngModel]="uiDataSource().totalScore" [readonly]="true" class="form-control" name="none" autocomplete="off"
                                                             (focus)="helpModalListener(lang().TOTAL_SCORE, 'Total_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:1')" />
                                                         </div>
                                                     </div>
@@ -130,7 +137,7 @@
                                                                 [lang]="lang()" parentSelector=".col-sm-12"
                                                                 class="tipui-label">
                                                             </tip-qa-ui-label>
-                                                            <input id='auditResult3' type="text" [(ngModel)]="uiDataSource.totalPosWeighted" [readonly]="true" class="form-control" name="none" autocomplete="off"
+                                                            <input id='auditResult3' type="text" [ngModel]="uiDataSource().totalPosWeighted" [readonly]="true" class="form-control" name="none" autocomplete="off"
                                                             (focus)="helpModalListener(lang().TOTAL_POSSIBLE_WEIGHTED_SCORE, 'Total_Possible_Weighted_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:2')" />
                                                         </div>
                                                     </div>
@@ -140,7 +147,7 @@
                                                                 [lang]="lang()" parentSelector=".col-sm-12"
                                                                 class="tipui-label">
                                                             </tip-qa-ui-label>
-                                                            <input id='auditResult4' type="text" [(ngModel)]="uiDataSource.totalWeighted" [readonly]="true" class="form-control" name="none" autocomplete="off"
+                                                            <input id='auditResult4' type="text" [ngModel]="uiDataSource().totalWeighted" [readonly]="true" class="form-control" name="none" autocomplete="off"
                                                             (focus)="helpModalListener(lang().TOTAL_WEIGHTED_SCORE, 'Total_Weighted_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:3')" />
                                                         </div>
                                                     </div>
@@ -150,7 +157,7 @@
                                                                 [lang]="lang()" parentSelector=".col-sm-12"
                                                                 class="tipui-label">
                                                             </tip-qa-ui-label>
-                                                            <input id='auditResult5' type="text" [(ngModel)]="uiDataSource.qtyPassedPercent" [readonly]="true" class="form-control" name="none" autocomplete="off"
+                                                            <input id='auditResult5' type="text" [ngModel]="uiDataSource().qtyPassedPercent" [readonly]="true" class="form-control" name="none" autocomplete="off"
                                                             (focus)="helpModalListener(lang().PERCENT_QUANTITY_PASSED, 'Percent_Quality_Passed', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:4')" />
                                                         </div>
                                                     </div>
@@ -160,7 +167,7 @@
                                                                 [lang]="lang()" parentSelector=".col-sm-12" 
                                                                 class="tipui-label">
                                                             </tip-qa-ui-label>
-                                                            <input id='auditResult6' type="text" [(ngModel)]="uiDataSource.pcntMaxWeighted" [readonly]="true" class="form-control" name="none" autocomplete="off"
+                                                            <input id='auditResult6' type="text" [ngModel]="uiDataSource().pcntMaxWeighted" [readonly]="true" class="form-control" name="none" autocomplete="off"
                                                             (focus)="helpModalListener(lang().PERCENT_OF_WEIGHTED_SCORE, 'Percent_Of_Weighted_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:5')"/>
                                                         </div>
                                                     </div>
@@ -170,7 +177,7 @@
                                                                 [lang]="lang()" parentSelector=".col-sm-12" 
                                                                 class="tipui-label">
                                                             </tip-qa-ui-label>
-                                                            <input id='auditResult7' type="text" [(ngModel)]="uiDataSource.totalPassed" [readonly]="true" class="form-control" name="none" autocomplete="off"
+                                                            <input id='auditResult7' type="text" [ngModel]="uiDataSource().totalPassed" [readonly]="true" class="form-control" name="none" autocomplete="off"
                                                             (focus)="helpModalListener(lang().TOTAL_PASSED, 'Total_Passed', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:6')" />
                                                         </div>
                                                     </div>
@@ -180,7 +187,7 @@
                                                                 [lang]="lang()" parentSelector=".col-sm-12" 
                                                                 class="tipui-label">
                                                             </tip-qa-ui-label>
-                                                            <input id='auditResult8' type="text" [(ngModel)]="uiDataSource.totalFailed" [readonly]="true" class="form-control" name="none" autocomplete="off"
+                                                            <input id='auditResult8' type="text" [ngModel]="uiDataSource().totalFailed" [readonly]="true" class="form-control" name="none" autocomplete="off"
                                                             (focus)="helpModalListener(lang().TOTAL_FAILED, 'Total_Failed', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:7')" />
                                                         </div>
                                                     </div>
@@ -190,12 +197,18 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-sm-8 " *ngIf="isAuditApprReq == 'T'" >
+                        }
+                        @if (isAuditApprReq == 'T') {
+                        <div class="col-sm-8 " >
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border" [attr.title]="lang().REVIEW_APPROVAL">{{lang().REVIEW_APPROVAL}}</legend>
                                 <div class="row">
-                                    <button id='auditResultButton4' class="btn btn-primary btn-md" type="button"*ngIf="params.auditApproved != 'T'" [disabled]="!canMarkApproved()" (click)="markApproved()">{{lang().MARK_AS_APPROVED}}</button>
-                                    <button id='auditResultButton5' class="btn btn-primary btn-md" type="button"*ngIf="params.auditApproved == 'T'" [disabled]="!canMarkUnapproved()" (click)="markUnapproved()">{{lang().MARK_AS_UNAPPROVED}}</button>
+                                    @if (params.auditApproved != 'T') {
+                                    <button id='auditResultButton4' class="btn btn-primary btn-md" type="button" [disabled]="!canMarkApproved()" (click)="markApproved()">{{lang().MARK_AS_APPROVED}}</button>
+                                    }
+                                    @if (params.auditApproved == 'T') {
+                                    <button id='auditResultButton5' class="btn btn-primary btn-md" type="button" [disabled]="!canMarkUnapproved()" (click)="markUnapproved()">{{lang().MARK_AS_UNAPPROVED}}</button>
+                                    }
                                 </div>
                                 <div class="row">
                                     <tip-qa-ui-label [element]="auditApprovedLabelElement" 
@@ -231,6 +244,7 @@
                                 </div>
                             </fieldset>
                         </div>
+                        }
                     </div>
                 </div>
                 <div [hidden]="domain.isFromUIConfiguration()" class="row" style="margin-bottom: 72px">
@@ -246,7 +260,8 @@
                     </div>
                 </div>
             </div>            
-            <div class="margin-betn-divs" *ngIf="domain.isFromUIConfiguration()">
+            @if (domain.isFromUIConfiguration()) {
+            <div class="margin-betn-divs">
                 <i class="fa fa-lock"></i>&nbsp;<label>{{lang().V_TYPE_LOCKED}}</label><br/>
                 <i class="fa fa-eye"></i>&nbsp;<label>{{lang().V_TYPE_LOOKUP}}</label><br/>
                 <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{lang().V_TYPE_ALLOW_NULL}}</label><br/>
@@ -255,6 +270,7 @@
                 &nbsp;&nbsp;&nbsp;<label>{{lang().V_TYPE_OFF}}</label><br/>
                 &nbsp;&nbsp;&nbsp;<label>{{lang().V_TYPE_DISABLED}}</label><br/>
             </div>
+            }
         </div>
     </div>
 </div>
@@ -438,8 +454,10 @@
 <ng-template #revisedByViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" 
+        @if (options.value) {
+        <i class="glyphicon glyphicon-info-sign show-pointer"
             (click)="drilldownRevisedBy(options.value, lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        }
     </div>
 </ng-template>
 
@@ -453,8 +471,10 @@
 <ng-template #caNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!isNullOrEmpty(options.value)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+        @if (!isNullOrEmpty(options.value)) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="goToCA(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -472,17 +492,21 @@
 
 <tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
 
-<tip-data-segment-find-form [lang]='lang()' *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+@if (dataSegmentFindForm.componentLoaded) {
+<tip-data-segment-find-form [lang]='lang()' (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+}
 
-<tip-standard-text-find-form 
-    *ngIf="standardTextFindForm.componentLoaded"
-    [lang]="lang()" [businessUnit]="userData.businessUnit" 
+@if (standardTextFindForm.componentLoaded) {
+<tip-standard-text-find-form
+    [lang]="lang()" [businessUnit]="userData.businessUnit"
     [module]="'AM'" (onOkClicked)="standardTextFindFormGridClickOK($event)">
 </tip-standard-text-find-form>
+}
 
 <tip-common-criteria-find-form [lang]="lang()" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
 
-<tip-reassignee-find-form *ngIf="reassigneeFindForm.componentLoaded" [lang]="lang()"
+@if (reassigneeFindForm.componentLoaded) {
+<tip-reassignee-find-form [lang]="lang()"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"
     [approvalOnly]="reassignFindFormSettings.approvalOnly"
     [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
@@ -491,3 +515,4 @@
     (onReassign)="reassignAm($event)"
     [parentScope]="this">
 </tip-reassignee-find-form>
+}
