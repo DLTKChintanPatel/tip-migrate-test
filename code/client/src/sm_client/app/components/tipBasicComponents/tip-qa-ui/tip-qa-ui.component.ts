@@ -229,13 +229,122 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
                 }
             });
 
+            // Bug CP8: Office table addMatcher — paste-only guard.
+            // The matcher zeroes out Office table element deltas to prevent
+            // TableBody2.optimize crashing during DX's paste handling.
+            // CRITICAL: _inOfficePaste flag ensures this ONLY fires during paste,
+            // not during option('value', savedHtml) / data loading — otherwise
+            // previously-saved tables with class="MsoTableGrid" or class="xl65"
+            // load blank in production.
+            if (quillInstane.clipboard && !quillInstane.clipboard._tipOfficeMatcherInstalled) {
+                quillInstane.clipboard._tipOfficeMatcherInstalled = true;
+
+                // COLGROUP/COL: always zero out — safe to do even during data loading because
+                // COLGROUP carries only column-width hints, not cell data.  Without this,
+                // option('value', savedHtml) on old DB rows with <colgroup> crashes
+                // TableBody2.optimize ("Cannot read properties of undefined ('tableheight')").
+                ['COLGROUP', 'COL'].forEach(tag => {
+                    quillInstane.clipboard.addMatcher(tag, (_node: Element, delta: any) => {
+                        delta.ops = [];
+                        return delta;
+                    });
+                });
+
+                // TABLE/TR/TD with Mso/xl class names: zero out ONLY during paste so the
+                // delta is empty and the setTimeout DOM-injection fallback takes over.
+                // During data loading (_inOfficePaste=false) these pass through so existing
+                // saved tables with MsoTableGrid/xl65 class names are still visible in PRD.
+                const officeTableTags = ['TABLE', 'TBODY', 'THEAD', 'TFOOT', 'TR', 'TD', 'TH'];
+                officeTableTags.forEach(tag => {
+                    quillInstane.clipboard.addMatcher(tag, (node: Element, delta: any) => {
+                        if (!quillInstane.clipboard._inOfficePaste) return delta;
+                        const style = node.getAttribute('style') || '';
+                        const cls = node.getAttribute('class') || '';
+                        if (style.includes('mso-') || cls.includes('Mso') || /\bxl\d/.test(cls)) {
+                            delta.ops = [];
+                            return delta;
+                        }
+                        return delta;
+                    });
+                });
+            }
+
+            // Bug #2599197: Component-aware paste fallback (see signal version for full comment).
+            // Sets _tipPasteFallbackInstalled to prevent setupEmptyTableCleanup installing its own.
+            if (quillInstane.root && !quillInstane.root._tipPasteFallbackInstalled) {
+                quillInstane.root._tipPasteFallbackInstalled = true;
+                let _capturedPasteHtml = '';
+                let _tableCountBeforePaste = 0;
+                quillInstane.root.addEventListener('paste', (e: ClipboardEvent) => {
+                    _capturedPasteHtml = e.clipboardData?.getData('text/html') || '';
+                    _tableCountBeforePaste = quillInstane.root.querySelectorAll('table').length;
+                    // Set paste flag so addMatcher knows it's active during a paste
+                    // (not during option('value') data-loading calls).
+                    if (_capturedPasteHtml.includes('mso-') ||
+                        _capturedPasteHtml.includes('MsoTable') ||
+                        /\bxl\d+/.test(_capturedPasteHtml)) {
+                        quillInstane.clipboard._inOfficePaste = true;
+                    }
+                }, true);
+                quillInstane.root.addEventListener('paste', () => {
+                    const pasteHtml = _capturedPasteHtml;
+                    const tableCountBefore = _tableCountBeforePaste;
+                    if (!pasteHtml.includes('<table')) {
+                        quillInstane.clipboard._inOfficePaste = false; // no table — clear flag
+                        return;
+                    }
+                    setTimeout(() => {
+                        // Clear paste flag — addMatcher must not fire during subsequent
+                        // option('value', ...) / data-loading clipboard.convert calls.
+                        quillInstane.clipboard._inOfficePaste = false;
+                        try {
+                            if (quillInstane.root.querySelectorAll('table').length > tableCountBefore) return;
+                            const tempDiv = document.createElement('div');
+                            tempDiv.innerHTML = pasteHtml;
+                            // Remove COLGROUP/COL: devextreme-quill's TableBodyBlot expects only
+                            // RowBlots as children; COLGROUP lands as an undefined entry and causes
+                            // TableBody2.optimize to crash ("Cannot read properties of undefined
+                            // (reading 'tableheight')") — but since addMatcher already zeroed the
+                            // delta, DX's paste produced nothing and we only reach this fallback.
+                            // The DOM injection below also benefits from the clean structure.
+                            Array.from(tempDiv.querySelectorAll('colgroup, col')).forEach(
+                                (el: Element) => el.parentNode?.removeChild(el));
+                            Array.from(tempDiv.querySelectorAll('style, script')).forEach(
+                                (el: Element) => el.parentNode?.removeChild(el));
+                            const tables = Array.from(tempDiv.querySelectorAll('table'));
+                            if (!tables.length) return;
+                            tables.forEach((t: Element) => quillInstane.root.appendChild(t));
+                            const newHtml = quillInstane.root.innerHTML;
+                            (instance as any)._isEditorUpdating = true;
+                            instance.option('value', newHtml);
+                            (instance as any)._isEditorUpdating = false;
+                            if (this.element?.dataSource && this.element.bindValue) {
+                                this.element.dataSource[this.element.bindValue] = newHtml;
+                            }
+                        } catch (_err) {
+                            quillInstane.clipboard._inOfficePaste = false;
+                        }
+                    }, 0);
+                });
+            }
+
             // Bug #2599197: Store DevExtreme instance so setupEmptyTableCleanup can clear via option() API
             quillInstane._dxInstance = instance;
             removeFontOnPasteFromHtml(quillInstane);
 
             // OnPush blocks [(value)] updates set programmatically — push directly into the DevExtreme instance.
             if (this.element.zoomMemoEvent) {
-                this.element.onZoomClose = (newValue: string) => instance.option('value', newValue);
+                this.element.onZoomClose = (newValue: string) => {
+                    // Use the standard option('value') path for all content including tables.
+                    // COLGROUP/COL is zeroed by addMatcher above, so clipboard.convert on
+                    // the zoom form's output (clean table HTML, no COLGROUP) is safe.
+                    // root.innerHTML would trigger a second Quill MO pass that scrambles
+                    // devextreme-quill's data-row/data-cell table blot attributes.
+                    instance.option('value', newValue);
+                };
+                // Capture raw DOM HTML at click time so the zoom form can show tables that are
+                // invisible to getSemanticHTML() (Excel/Office tables not yet in Quill's blot tree).
+                this.element.getCurrentHtml = () => quillInstane.root?.innerHTML ?? '';
             }
         }
     }

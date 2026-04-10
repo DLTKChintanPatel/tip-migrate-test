@@ -179,10 +179,155 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
                 container.setAttribute('spellcheck', 'false');
             }
 
+            // Bug #2599197: Zero out COLGROUP/COL elements in clipboard.convert.
+            // COLGROUP is not a row, but devextreme-quill's clipboard converter places it
+            // as a child of TableBodyBlot.  TableBody2.optimize then iterates children
+            // expecting RowBlots and reads .tableheight on the COLGROUP entry → undefined
+            // → "Cannot read properties of undefined (reading 'tableheight')" crash.
+            // Zeroing only COLGROUP/COL (not TABLE/TR/TD) is safe for data loading because
+            // existing saved data may have COLGROUP from old pastes — TABLE/TR/TD content
+            // passes through unchanged, so rows and cell values are still visible.
+            // This applies both to paste (dangerouslyPasteHTML) and to option('value',html)
+            // data loading, which is exactly what we want.
+            if (quillInstane.clipboard && !quillInstane.clipboard._tipColgroupMatcherInstalled) {
+                quillInstane.clipboard._tipColgroupMatcherInstalled = true;
+                ['COLGROUP', 'COL'].forEach(tag => {
+                    quillInstane.clipboard.addMatcher(tag, (_node: Element, delta: any) => {
+                        delta.ops = [];
+                        return delta;
+                    });
+                });
+            }
+
+            // Bug #2599197: Intercept Office/Excel table paste before DX processes it.
+            // Must be installed BEFORE removeFontOnPasteFromHtml so that setting
+            // _tipPasteFallbackInstalled=true prevents setupEmptyTableCleanup from
+            // installing its own paste handler (which lacks element/dataSource access).
+            //
+            // WHY capture phase + stopImmediatePropagation:
+            //   DX's paste handler calls clipboard.convert(rawExcelHtml) which trips
+            //   devextreme-quill's TableBody2.optimize.  Stopping the event in capture
+            //   phase prevents DX from ever seeing it.
+            //
+            // WHY no addMatcher for Mso TABLE/TR/TD:
+            //   Those matchers fire for option('value',savedHtml) data loading too —
+            //   zeroing them blanks previously-saved tables in PRD.  The capture interceptor
+            //   below handles all Office pastes before DX reaches clipboard.convert.
+            //   The capture interceptor below makes addMatcher unnecessary for paste — DX
+            //   never calls clipboard.convert for Office pastes because we stop the event.
+            //
+            // WHY check raw pasteHtml string (not browser-normalised DOM):
+            //   After tempDiv.innerHTML = pasteHtml the browser strips mso-* CSS properties
+            //   AND does NOT add class attributes.  Excel puts Office markers two ways:
+            //     (a) mso-* inline styles on any element   → check raw string before parse
+            //     (b) class="MsoTableGrid" on <table>      → survives normalisation (class kept)
+            //     (c) class="xl65" on <td>, NOT on <table> → survives normalisation
+            //   Checking only the <table> element's class/style after normalisation misses
+            //   case (a) entirely and case (c) when the <table> element itself has no class.
+            if (quillInstane.root && !quillInstane.root._tipPasteFallbackInstalled) {
+                quillInstane.root._tipPasteFallbackInstalled = true;
+                quillInstane.root.addEventListener('paste', (e: ClipboardEvent) => {
+                    const pasteHtml = e.clipboardData?.getData('text/html') || '';
+                    if (!pasteHtml.includes('<table')) return;
+                    // Check RAW clipboard text for Office/Excel markers BEFORE browser
+                    // normalisation strips mso-* CSS.  This catches:
+                    //   mso-*  → inline style on any element (stripped after innerHTML parse)
+                    //   MsoTable → class="MsoTableGrid" etc. (e.g. Word/Excel tables)
+                    //   xl\d+  → class="xl65" etc. on <td> cells (Excel cell format classes)
+                    const isOfficeHtml = pasteHtml.includes('mso-') ||
+                                         pasteHtml.includes('MsoTable') ||
+                                         /\bxl\d+/.test(pasteHtml);
+                    if (!isOfficeHtml) return; // standard table — let DX handle normally
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = pasteHtml; // browser strips mso-* CSS properties here
+                    // Strip non-content elements (<style>, <script>).
+                    Array.from(tempDiv.querySelectorAll('style, script')).forEach(
+                        (el: Element) => el.parentNode?.removeChild(el));
+                    // Strip Office class names (class attributes survive browser normalisation).
+                    Array.from(tempDiv.querySelectorAll('[class]')).forEach((el: Element) => {
+                        const cls = el.getAttribute('class') || '';
+                        if (cls.includes('Mso') || /\bxl\d/.test(cls)) {
+                            el.removeAttribute('class');
+                        }
+                    });
+                    // Remove COLGROUP/COL elements.
+                    // devextreme-quill's clipboard converter processes COLGROUP as a table child
+                    // but the TableBodyBlot expects only RowBlots as children.  The COLGROUP blot
+                    // lands as an undefined entry → TableBody2.optimize reads .tableheight on it
+                    // → "Cannot read properties of undefined (reading 'tableheight')" crash.
+                    Array.from(tempDiv.querySelectorAll('colgroup, col')).forEach(
+                        (el: Element) => el.parentNode?.removeChild(el));
+                    // Browser-normalized HTML: mso-* CSS stripped, Office classes removed,
+                    // COLGROUP removed → clean standard table HTML that devextreme-quill can blot.
+                    const cleanHtml = tempDiv.innerHTML;
+                    const selection = quillInstane.getSelection(true);
+                    const insertIndex = selection ? selection.index : quillInstane.getLength();
+
+                    // First try dangerouslyPasteHTML — it properly integrates with Quill blots.
+                    // For many clean tables this works. For Excel table structures that trip
+                    // devextreme-quill's TableBody2.optimize (crash: "Cannot read properties of
+                    // undefined (reading 'tableheight')"), the exception is caught here and we
+                    // fall back to raw DOM injection.
+                    let pasteSucceeded = false;
+                    try {
+                        quillInstane.clipboard.dangerouslyPasteHTML(insertIndex, cleanHtml, 'user');
+                        // Verify a table blot was actually created; if convert returned empty
+                        // delta the call succeeded but inserted nothing.
+                        pasteSucceeded = !!quillInstane.root.querySelector('table');
+                    } catch (_err) { /* dangerouslyPasteHTML crashed — fall through to raw DOM */ }
+
+                    if (!pasteSucceeded) {
+                        // Raw DOM fallback for tables that devextreme-quill can't blot-convert.
+                        //
+                        // WHY pre-sync dataSource: root.innerHTML assignment triggers Quill's
+                        // MutationObserver → _textChangeHandler → getSemanticHTML()="" →
+                        // option('value','') via _isEditorUpdating (DOM untouched). Without the
+                        // sync, Angular CD later evaluates [value]=el.dataSource[el.bindValue]=
+                        // OLD value ≠ '' → pushes old value → _updateHtmlContent(old) →
+                        // clipboard.convert crash / loop. By setting dataSource=cleanHtml first,
+                        // Angular sees the correct value and skips _updateHtmlContent.
+                        //
+                        // setupEmptyTableCleanup's text-change microtask then restores
+                        // option('value')=root.innerHTML=cleanHtml so DX and Angular agree.
+                        const compEl = this.element();
+                        if (compEl && compEl.dataSource && compEl.bindValue) {
+                            compEl.dataSource[compEl.bindValue] = cleanHtml;
+                        }
+                        quillInstane.root.innerHTML = cleanHtml;
+                    }
+                }, true); // capture=true: fires before DX's bubbling handler
+            }
+
+            // Bug #2599197: Register empty-table cleanup BEFORE our text-change handler.
+            // setupEmptyTableCleanup queues a microtask that restores option('value') to
+            // root.innerHTML for raw-DOM Excel/Office tables (where _textChangeHandler sees
+            // getSemanticHTML()="" and sets option('value','')). By registering it first, its
+            // microtask is queued before ours in the text-change dispatch, so when our microtask
+            // reads option('value') it already has the correct value.  Without this ordering,
+            // Angular CD fires with a stale dataSource value → pushes it back via [value] →
+            // _updateHtmlContent → clipboard.convert fails for complex tables → table destroyed.
+            quillInstane._dxInstance = instance;
+            removeFontOnPasteFromHtml(quillInstane);
+
             // Use debounced change detection to reduce excessive calls
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    // Debounce the change event to reduce excessive calls
+                    // Immediately sync dataSource in a microtask so Angular CD sees the current
+                    // value (not the stale pre-paste value) when it re-evaluates [value].
+                    // This microtask is queued AFTER setupEmptyTableCleanup's microtask (above)
+                    // because that handler is registered first — so option('value') is already
+                    // correct for raw-DOM tables by the time we read it here.
+                    queueMicrotask(() => {
+                        const el = this.element();
+                        const currentValue = instance.option('value') || quillInstane.root?.innerHTML || '';
+                        if (el && el.dataSource && el.bindValue) {
+                            el.dataSource[el.bindValue] = currentValue;
+                        }
+                    });
+
+                    // Debounce ngChangeEvent to avoid excessive callbacks during rapid typing
                     clearTimeout(this.changeTimeout);
                     this.changeTimeout = setTimeout(() => {
                         const el = this.element();
@@ -199,22 +344,32 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
                 }
             });
 
-            // Bug #2599197: Store DevExtreme instance so setupEmptyTableCleanup can clear via option() API
-            quillInstane._dxInstance = instance;
-            removeFontOnPasteFromHtml(quillInstane);
-
             // OnPush blocks [(value)] updates set programmatically — push directly into the DevExtreme instance.
             const el = this.element();
             if (el.zoomMemoEvent) {
                 el.onZoomClose = (newValue: string) => {
-                    instance.option('value', newValue);
-                    // Directly update el.dataSource[bindValue] — template (onValueChanged) no longer handles this.
+                    // Update dataSource first so Angular CD sees the correct value immediately
+                    // and doesn't re-push a stale [value] binding after option() runs.
                     const currentEl = this.element();
                     if (currentEl && currentEl.dataSource && currentEl.bindValue) {
                         currentEl.dataSource[currentEl.bindValue] = newValue;
                     }
+                    // Use the standard option('value') path for all content including tables.
+                    // The paste handler now strips COLGROUP/COL (the TableBody2.optimize crash
+                    // cause), and the COLGROUP addMatcher above handles any residual COLGROUP
+                    // in old saved data.  clipboard.convert on clean table HTML is safe.
+                    //
+                    // WHY not _isEditorUpdating + root.innerHTML:
+                    //   root.innerHTML triggers Quill's MutationObserver → scroll.update() →
+                    //   devextreme-quill re-processes the table blot HTML a SECOND time.  Each
+                    //   pass can change data-row/data-cell attributes, scrambling the cell layout.
+                    //   option('value') goes through clipboard.convert once, deterministically.
+                    instance.option('value', newValue);
                     currentEl.ngChangeEvent && currentEl.ngChangeEvent(new Event('zoom-close'), currentEl);
                 };
+                // Capture raw DOM HTML at click time so the zoom form can show tables that are
+                // invisible to getSemanticHTML() (Excel/Office tables not yet in Quill's blot tree).
+                el.getCurrentHtml = () => quillInstane.root?.innerHTML ?? '';
             }
         }
     }

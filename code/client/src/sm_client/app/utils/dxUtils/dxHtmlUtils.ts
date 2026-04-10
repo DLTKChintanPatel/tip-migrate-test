@@ -151,6 +151,21 @@ export function removeEmptyTablesFromHtml(html: string): string {
     tempDiv.innerHTML = html;
     const tables = Array.from(tempDiv.querySelectorAll('table')) as HTMLElement[];
     tables.forEach((table: HTMLElement) => {
+        // Remove individual rows whose every cell is empty
+        const rows = Array.from(table.querySelectorAll('tr')) as HTMLElement[];
+        rows.forEach((row: HTMLElement) => {
+            const cells = Array.from(row.querySelectorAll('td, th')) as HTMLElement[];
+            if (cells.length === 0) return;
+            const allEmpty = cells.every((cell: HTMLElement) => {
+                const text = (cell.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
+                return !text && !cell.querySelector('img, video, iframe, embed, object');
+            });
+            if (allEmpty) {
+                row.parentNode?.removeChild(row);
+            }
+        });
+
+        // Remove whole table if now entirely empty
         const text = (table.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
         const hasMedia = table.querySelector('img, video, iframe, embed, object') !== null;
         if (!text && !hasMedia) {
@@ -183,42 +198,94 @@ export function setupEmptyTableCleanup(quillInstance: any) {
             try {
                 const root = quillInstance.root;
                 const dxInstance = quillInstance._dxInstance;
-                if (!root || !dxInstance) return;
+                if (!root || !dxInstance || !root.querySelector('table')) return;
 
-                const tables = Array.from(root.querySelectorAll('table')) as HTMLElement[];
-                if (tables.length === 0) return;
-
-                let removedAny = false;
-                tables.forEach((table: HTMLElement) => {
-                    const text = (table.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
-                    const hasMedia = table.querySelector('img, video, iframe, embed, object') !== null;
-                    if (!text && !hasMedia) {
-                        // Remove directly from the live DOM first. The table is raw HTML
-                        // that Quill does not track in its blot tree, so removeChild sticks.
-                        table.parentNode?.removeChild(table);
-                        removedAny = true;
+                // Check first — avoid calling removeEmptyTablesFromHtml when there's nothing to clean
+                let hasEmptyContent = false;
+                for (const table of Array.from(root.querySelectorAll('table')) as HTMLElement[]) {
+                    for (const row of Array.from(table.querySelectorAll('tr')) as HTMLElement[]) {
+                        const cells = Array.from(row.querySelectorAll('td, th')) as HTMLElement[];
+                        if (cells.length === 0) continue;
+                        if (cells.every((cell: HTMLElement) => {
+                            const txt = (cell.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
+                            return !txt && !cell.querySelector('img, video, iframe, embed, object');
+                        })) { hasEmptyContent = true; break; }
                     }
+                    if (hasEmptyContent) break;
+                    const txt = (table.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
+                    if (!txt && !table.querySelector('img, video, iframe, embed, object')) {
+                        hasEmptyContent = true; break;
+                    }
+                }
+                if (!hasEmptyContent) return;
+
+                // Directly remove empty rows/tables from the live DOM.
+                //
+                // Safe because _textChangeHandler (DevExtreme) ALWAYS sets
+                // _isEditorUpdating = true before calling option("value", convertedValue).
+                // _processHtmlContentUpdating sees _isEditorUpdating=true → skips
+                // _updateHtmlContent → DOM is NOT cleared by the cascade.
+                // The queueMicrotask below then restores option('value') to root.innerHTML
+                // so the DX value and Angular binding stay in sync.
+                const tables = Array.from(root.querySelectorAll('table')) as HTMLElement[];
+                tables.forEach((table: HTMLElement) => {
+                    const rows = Array.from(table.querySelectorAll('tr')) as HTMLElement[];
+                    rows.forEach((row: HTMLElement) => {
+                        const cells = Array.from(row.querySelectorAll('td, th')) as HTMLElement[];
+                        if (cells.length === 0) return;
+                        const allEmpty = cells.every((cell: HTMLElement) => {
+                            const txt = (cell.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
+                            return !txt && !cell.querySelector('img, video, iframe, embed, object');
+                        });
+                        if (allEmpty) { row.parentNode?.removeChild(row); }
+                    });
+                    const txt = (table.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
+                    const hasMedia = table.querySelector('img, video, iframe, embed, object') !== null;
+                    if (!txt && !hasMedia) { table.parentNode?.removeChild(table); }
                 });
 
-                if (!removedAny) return;
-
-                // Immediately sync Quill's blot tree with the cleaned DOM by calling
-                // option() BEFORE Quill's own MutationObserver fires (it runs as a
-                // microtask after our synchronous code). option() → setContents()
-                // updates the blot tree synchronously, so when MutationObserver
-                // reconciles it sees no conflict and does not restore the removed table.
-                const newValue = root.innerHTML.trim();
-                dxInstance.option('value', newValue || '');
-
             } catch (error) {
-                $log.error('Bug #2599197: Error removing empty table:', error);
+                $log.error('Bug #2599197: Error removing empty rows/tables:', error);
             }
         }, 0);
     };
 
-    quillInstance.on('text-change', (delta: any, oldDelta: any, source: string) => {
-        if (source !== 'user') return;
-        removeEmptyTables();
+    quillInstance.on('text-change', (_delta: any, _oldDelta: any, _source: string) => {
+        // Only run empty-table cleanup when the user actually deleted content.
+        // Paste fires with source='user' (devextreme-quill clipboard.js uses Quill.sources.USER)
+        // but produces only insert ops — running cleanup after paste removes intentionally-empty
+        // cells in the pasted table.  Check for a delete op to distinguish deletion from paste.
+        if (_source === 'user' && _delta?.ops?.some((op: any) => op.delete !== undefined)) {
+            removeEmptyTables();
+        }
+
+        // Microtask correction for raw-DOM Excel/Office tables.
+        //
+        // When tables live outside Quill's blot tree, _textChangeHandler calls
+        // _deltaConverter.toHtml() → returns "" → sets option('value', "") via
+        // _isEditorUpdating=true (DOM not cleared because _processHtmlContentUpdating
+        // skips _updateHtmlContent when _isEditorUpdating is set).
+        //
+        // However option('value') is now "" while DOM still has the table.  The
+        // Angular [value] binding (one-way on inline editors) won't re-push "" unless
+        // it detects a change, and for [(value)] on the zoom form the DX wrapper
+        // compares the new value with the stored option value — if they match after
+        // our correction below, no re-apply occurs and the DOM stays intact.
+        //
+        // Fix: after _textChangeHandler runs (synchronous in this dispatch), queue a
+        // microtask to restore option('value') to root.innerHTML via _isEditorUpdating
+        // so valueChanged fires with the actual content → Angular binding stays aligned.
+        const dxInst = quillInstance._dxInstance;
+        const root = quillInstance.root;
+        if (dxInst && root) {
+            queueMicrotask(() => {
+                if (!dxInst.option('value') && root.querySelector('table')) {
+                    (dxInst as any)._isEditorUpdating = true;
+                    dxInst.option('value', root.innerHTML);
+                    (dxInst as any)._isEditorUpdating = false;
+                }
+            });
+        }
     });
 
     if (quillInstance.root && !quillInstance.root._tipKeydownInstalled) {
@@ -226,6 +293,57 @@ export function setupEmptyTableCleanup(quillInstance: any) {
         quillInstance.root.addEventListener('keydown', (e: KeyboardEvent) => {
             if (e.key === 'Backspace' || e.key === 'Delete') {
                 removeEmptyTables();
+            }
+        });
+    }
+
+    // NOTE: The component-aware paste fallback (which also updates el.dataSource[bindValue]
+    // to prevent Angular CD from pushing back a stale value) is installed in
+    // htmlEditorOnContentReady of tip-qa-ui.component.ts and tip-qa-ui-signal/tip-qa-ui.component.ts.
+    // Those handlers set _tipPasteFallbackInstalled=true BEFORE calling removeFontOnPasteFromHtml,
+    // so this block is intentionally skipped for component-managed editors.
+    // For non-component editors (e.g. the zoom-memo form set up via setHtmlConfigToComponent),
+    // a paste fallback is not needed because the zoom form uses [(value)] two-way binding
+    // which keeps DX and Angular in sync regardless of the DOM injection path.
+
+    // Bug #2599197: Backup sync on blur to persist pasted tables that were never edited.
+    // If the user pastes an Excel/Office table and immediately saves (without typing),
+    // _textChangeHandler skips the null→"" update (_isNullValueConverted) so the signal stays
+    // null.  Blur fires when focus leaves the editor (e.g. tab out or click save) and syncs
+    // the raw DOM HTML into the DX value so saving captures the actual content.
+    // NOTE: The expand/zoom case is now handled by getCurrentHtml snapshot in openZoomMemoForm
+    // — the blur handler is NOT called for expand because the button is a <span>, not focusable.
+    //
+    // WHY 'blur' instead of Quill's 'selection-change':
+    //   When the cursor is inside a raw-DOM table cell, Quill's internal selection is null.
+    //   Clicking expand does NOT change it → 'selection-change' never fires.
+    //   The native 'blur' event fires whenever browser focus leaves the editor div. ✓
+    //
+    // WHY _isEditorUpdating: option('value', html) normally runs clipboard.convert(html) →
+    //   setContents(delta). For Excel HTML this may produce empty Delta → table destroyed.
+    //   With _isEditorUpdating, _processHtmlContentUpdating skips _updateHtmlContent
+    //   (DOM untouched) but still fires valueChanged with rootHtml → signal updated ✓.
+    if (quillInstance.root && !quillInstance.root._tipBlurSyncInstalled) {
+        quillInstance.root._tipBlurSyncInstalled = true;
+        quillInstance.root.addEventListener('blur', () => {
+            const root = quillInstance.root;
+            const dxInstance = quillInstance._dxInstance;
+            if (!root || !dxInstance) return;
+            if (!root.querySelector('table')) return;
+            const rootHtml = root.innerHTML;
+            if (rootHtml !== dxInstance.option('value')) {
+                // Set _isEditorUpdating = true to bypass _updateHtmlContent.
+                // Normally option('value', html) calls clipboard.convert(html) →
+                // quill.setContents(delta). For raw-DOM Excel tables (no blot registration),
+                // that conversion produces an empty Delta which destroys the table from the
+                // DOM and then _textChangeHandler reads getSemanticHTML() = "" → signal = "".
+                // By setting _isEditorUpdating first, _processHtmlContentUpdating skips
+                // _updateHtmlContent entirely (DOM not touched, table preserved) but still
+                // calls super._optionChanged → valueChanged fires with rootHtml → signal
+                // updated correctly before zoom's setTimeout(0) reads it.
+                (dxInstance as any)._isEditorUpdating = true;
+                dxInstance.option('value', rootHtml);
+                (dxInstance as any)._isEditorUpdating = false;
             }
         });
     }

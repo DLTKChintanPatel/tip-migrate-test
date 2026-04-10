@@ -209,6 +209,7 @@ export type TipQaUiElement = {
     clearEvent?: TipQaUiEvent;
     zoomMemoEvent?: TipQaUiEvent;
     onZoomClose?: (newValue: string) => void;
+    getCurrentHtml?: () => string;  // Returns inline editor's raw DOM HTML at call time (captures raw-DOM tables invisible to getSemanticHTML)
     allOpenEvent?: TipQaUiEvent;
     ngFocusEvent?: TipQaUiEvent;
     startStampClickEvent?: TipQaUiEvent;

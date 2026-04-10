@@ -540,12 +540,12 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             "rStatus":      "A",
             "businessUnit": this.userData.businessUnit
         };
-        if (this.domain.fracasIdentifierList && this.domain.fracasIdentifierList.length <= 0) {
+        if (this.domain.fracasIdentifierList && this.domain.fracasIdentifierList().length <= 0) {
             return firstValueFrom(this.dmParentDocumentService.getFracasIdentifierList(params)).then(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    this.domain.fracasIdentifierList = data.fracasIdentifierStringList;
+                    this.domain.fracasIdentifierList.set(data.fracasIdentifierStringList);
                 }
             });
         }

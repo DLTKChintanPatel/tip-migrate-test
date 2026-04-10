@@ -79,29 +79,56 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
         }
     }
 
-    setElement ( element, header ) {
+    setElement ( element, header, snapshotHtml?: string ) {
         this.zoomElement = element;
         this.setEditorConfig();
         this.header = header;
         const dataSourceValue = this.getDataSourceValue(this.zoomElement.dataSource);
         const rawValue = dataSourceValue[this.zoomElement.bindValue];
-        this.zoomMemoTextValue = this.isSignal(rawValue) ? rawValue() : rawValue;
+        const signalValue = this.isSignal(rawValue) ? rawValue() : rawValue;
+        // Prefer the DOM snapshot captured at click time: it includes raw-DOM Excel/Office
+        // tables that getSemanticHTML() can't see, so the signal value may be "" or null
+        // even when the editor visually shows a table.  Fall back to signal when no snapshot.
+        this.zoomMemoTextValue = (snapshotHtml != null) ? snapshotHtml : (signalValue ?? '');
         this.zoomElement.isSummaryElement = element?.isSummaryElement;
         // TODO: Fix hlog usage - $log.info( this.zoomElement.dataSource[this.zoomElement.bindValue] );
 
-        // ChangeDetectionStrategy.OnPush means Angular won't re-evaluate [(value)] unless
-        // the component is marked dirty by an event. Directly push the value into the
-        // DevExtreme instance so the editor renders the correct content immediately.
+        // Push the value into the DevExtreme instance immediately so the editor renders
+        // the correct content without waiting for Angular's OnPush change detection.
         if (this.zoomMemoHtmlEditorComponent?.instance) {
-            // MS Office tables are pasted as raw HTML outside Quill's blot tree.
-            // option('value', ...) only updates Quill blots and does NOT clear raw DOM nodes.
-            // Clear any raw tables from a previous session before re-rendering from the data source.
             const quillInstance = this.zoomMemoHtmlEditorComponent.instance.getQuillInstance();
-            if (quillInstance?.root) {
-                Array.from(quillInstance.root.querySelectorAll('table'))
-                    .forEach((t: any) => t.parentNode?.removeChild(t));
+            const hasTable = quillInstance?.root && this.zoomMemoTextValue?.includes('<table');
+
+            if (hasTable) {
+                // Strip COLGROUP/COL before loading: they crash devextreme-quill's
+                // TableBody2.optimize ("Cannot read properties of undefined (reading
+                // 'tableheight')") by landing as undefined row entries in TableBodyBlot.
+                // COLGROUP only carries column-width hints; stripping it loses no cell data.
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = this.zoomMemoTextValue;
+                Array.from(tempDiv.querySelectorAll('colgroup, col')).forEach(
+                    (el: Element) => el.parentNode?.removeChild(el));
+                const cleanedValue = tempDiv.innerHTML;
+
+                // Use the standard option('value') path — clipboard.convert on clean HTML
+                // (no COLGROUP, no mso-* styles) is safe and creates proper Quill blots.
+                //
+                // WHY not _isEditorUpdating + root.innerHTML:
+                //   root.innerHTML triggers Quill's MO → scroll.update() → devextreme-quill
+                //   re-processes table blot HTML, which can change data-row/data-cell
+                //   attributes on each pass.  When onZoomClose then sets the main editor
+                //   via option('value'), the scrambled attributes cause a different cell
+                //   layout — the "table scrambles after expanding once" bug.
+                //   option('value') → clipboard.convert runs exactly once, deterministically.
+                this.zoomMemoHtmlEditorComponent.instance.option('value', cleanedValue);
+            } else {
+                // No tables: clear any raw tables from a previous session, then load normally.
+                if (quillInstance?.root) {
+                    Array.from(quillInstance.root.querySelectorAll('table'))
+                        .forEach((t: any) => t.parentNode?.removeChild(t));
+                }
+                this.zoomMemoHtmlEditorComponent.instance.option('value', this.zoomMemoTextValue);
             }
-            this.zoomMemoHtmlEditorComponent.instance.option('value', this.zoomMemoTextValue);
         }
     }
 
@@ -136,7 +163,15 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
         // from the current instance value so the data source and inline editor get clean HTML.
         if (!this.zoomElement?.isSummaryElement && this.zoomMemoHtmlEditorComponent?.instance) {
             const raw = this.zoomMemoHtmlEditorComponent.instance.option('value');
-            this.zoomMemoTextValue = removeEmptyTablesFromHtml(raw);
+            // Safety fallback: if option('value') is blank but the zoom editor DOM still has
+            // table content (e.g. clipboard.convert failed to parse complex Excel HTML into blots),
+            // read directly from the Quill root DOM so no data is lost on close.
+            const quillInstance = this.zoomMemoHtmlEditorComponent.instance.getQuillInstance();
+            if (!raw && quillInstance?.root?.querySelector('table')) {
+                this.zoomMemoTextValue = removeEmptyTablesFromHtml(quillInstance.root.innerHTML);
+            } else {
+                this.zoomMemoTextValue = removeEmptyTablesFromHtml(raw);
+            }
         }
         const dataSourceValue = this.getDataSourceValue(this.zoomElement.dataSource);
         const existingValue = dataSourceValue[this.zoomElement.bindValue];
@@ -170,11 +205,19 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
         // TODO: Fix hlog usage - $log.info( "openTipZoomMemoForm" );
         this.textChanged = false;
 
-        // Defer until after any pending paste microtasks (e.g. Quill's Promise-based
-        // clipboard processing) and Angular bindings have updated the dataSource value.
-        // Without this, pasting from Excel and immediately expanding the field reads
-        // the stale pre-paste value from the dataSource.
+        // Defer modal open so that any pending removeEmptyTables timeout (scheduled during
+        // the text-change that preceded this click) runs first — that timeout was queued
+        // earlier, so its setTimeout(0) fires before ours.  After it completes, Quill's MO
+        // and our queueMicrotask correction have also run, leaving root.innerHTML in the
+        // correct cleaned state.  We then read the DOM snapshot HERE (inside our timeout)
+        // so we always capture the post-cleanup HTML, not the pre-cleanup one.
+        //
+        // The snapshot captures raw-DOM Excel/Office tables that live outside Quill's blot
+        // tree: getSemanticHTML() returns "" for those, so signal/dataSource may be null/""
+        // even while the editor visually shows a table.  Reading root.innerHTML gives the
+        // true current content.
         setTimeout(() => {
+            const snapshotHtml = zoomElement.getCurrentHtml?.() ?? null;
             showModal(this.zoomMemoComponent.nativeElement);
 
             // TFS-2528907: Remove tabindex=-1 from modals to allow nested DevExtreme dialog inputs to receive focus
@@ -182,7 +225,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
                 this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
             }, 100);
 
-            this.setElement( zoomElement, header );
+            this.setElement( zoomElement, header, snapshotHtml );
         }, 0);
     }
 }
