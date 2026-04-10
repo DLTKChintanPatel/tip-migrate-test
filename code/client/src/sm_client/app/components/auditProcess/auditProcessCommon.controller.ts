@@ -46,7 +46,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     zoomMemoForm = signal<TipZoomMemoFormComponent>(null);
     zoomElement = signal<TipQaUiElement>(null);
     recordLockIsProcessing: boolean;
-    
+
     constructor(public name: string, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         if (this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType) {
@@ -344,7 +344,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         }
-        
+
         if (this.name == "auditIdentification") {
             elementToView.isFlowOverIconVisible = true;
         }
@@ -376,7 +376,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
         }
-        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+        if (elementToView.elementType === 'attachmentbarWithTextarea' || elementToView.elementType === 'attachmentbarWithTextareaAndButton') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldsReadOnly);
             elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
@@ -390,7 +390,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
         this.dataModified();
     }
-    
+
     getAttachmentSettings(isFieldsReadOnly: boolean) {
         let attachmentSetting = {
             "isViewOnly":          isFieldsReadOnly,
@@ -453,10 +453,21 @@ export class AuditProcessCommonController extends BaseComponentController {
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
+                            case 'attachmentbarWithTextareaAndButton':
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
                                         this.customElementData.update(customData => ({...customData, [dataFromDb[i].elementId]: data.text}));
                                         value.memoTextOriginal = lodash.cloneDeep(this.customElementData()[dataFromDb[i].elementId]);
+                                        // Also mutate the element's dataSource directly so the template picks up the
+                                        // loaded text — the signal update above creates a new object (spread) which
+                                        // the stale dataSource reference does not point to.
+                                        if (value.dataSource) {
+                                            value.dataSource[dataFromDb[i].elementId] = data.text;
+                                        }
+                                        // Fire a second refresh AFTER the mutation so tip-qa-ui re-renders with
+                                        // the correct value (the first refreshDataSource.update at the end of the
+                                        // subscribe callback fires before this async .then() resolves).
+                                        this.refreshDataSource.update(v => v + 1);
                                     });
                                 } else {
                                     this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: ""}));
@@ -595,7 +606,11 @@ export class AuditProcessCommonController extends BaseComponentController {
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            data.memoText = currentData[key];
+                        case 'attachmentbarWithTextareaAndButton':
+                            // Read from element.dataSource[key] (the object [(value)] mutates in-place when the user
+                            // types) rather than currentData[key] (the signal value, which stays null from
+                            // prepareElementToDisplay and is not updated by the HTML editor two-way binding).
+                            data.memoText = this.lookUpUIElementById.get(data.elementId)?.dataSource?.[key] ?? currentData[key];
                             if (data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
@@ -760,7 +775,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                     moduleSn : amRecord.amsn,
                     record : amRecord,
                     isRequired : isRequired,
-                    additionalParams: additionalParams ? additionalParams : {}	
+                    additionalParams: additionalParams ? additionalParams : {}
                 };
                 element.openTipPopup(params);
                 resolve('');
