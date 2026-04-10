@@ -35,7 +35,7 @@ public class MessageJobLookupService implements Runnable {
 
 
     @Override
-    @Scheduled(cron = "10 * * * * *")
+    @Scheduled(fixedDelay = 1000)
     public void run() {
         logger.log(Level.DEBUG, "MessageJobLookupService heartbeat");
         List<MessageJob> jobs;
