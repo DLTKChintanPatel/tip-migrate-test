@@ -232,6 +232,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -515,6 +516,8 @@ public class WorkOrderService {
             response.setStepsThatAreChangedInApprovedChangeEvent(getStepsThatWereChangedInApprovedChangeEvent(resultList, gWorkOrder));
         }
 
+        ConcurrentHashMap<String, int[]> reworkCountsPerStep = new ConcurrentHashMap<>();
+
         resultList.parallelStream().forEach(item -> {
 
             List<Nonconform> ncList = nonconformanceListDAO.getNonconformList(item.getBusinessUnit(), item.getWorkOrder(), item.getOperationCode(), item.getStepOrder(), item.getStepOrderSub());
@@ -643,6 +646,11 @@ public class WorkOrderService {
             item.setNcFlagCount(Long.valueOf(holdCnt + operationCnt));
             item.setNcClosedFlagCount(Long.valueOf(holdCloseCnt + closeCnt));
 
+            if (reworkCnt > 0 || reworkCloseCnt > 0) {
+                String stepKey = item.getStepOrder() + ":" + item.getStepOrderSub();
+                reworkCountsPerStep.put(stepKey, new int[]{reworkCnt, reworkCloseCnt});
+            }
+
             // Would like to move logic into main query but some records do not have G_OPERATION_HIST_PK
             if (!isNullorEmpty(item.getOperationCode())) {
                 GOperation operationCode = null;
@@ -675,6 +683,19 @@ public class WorkOrderService {
                 }
             }
         });
+
+        if (!reworkCountsPerStep.isEmpty()) {
+            for (int i = 1; i < resultList.size(); i++) {
+                WorkOrderOperationsResponseDTO step = resultList.get(i);
+                String stepKey = step.getStepOrder() + ":" + step.getStepOrderSub();
+                int[] counts = reworkCountsPerStep.get(stepKey);
+                if (counts != null) {
+                    WorkOrderOperationsResponseDTO previousStep = resultList.get(i - 1);
+                    previousStep.setNcFlagCount(previousStep.getNcFlagCount() + counts[0]);
+                    previousStep.setNcClosedFlagCount(previousStep.getNcClosedFlagCount() + counts[1]);
+                }
+            }
+        }
 
         response.setSfeToolUsage(sfeToolUsageDAO.getSFEToolUsagePerWo(request.getWorkOrder(), request.getBusinessUnit()));
         response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolListPerWo(request.getWorkOrder(), businessUnitList));
@@ -1539,6 +1560,7 @@ public class WorkOrderService {
         ret.setBusinessUnit(req.getBusinessUnit());
         ret.setAttachmentGrp(workOrder.getAttachmentGrp());
         response = getWorkOrderNotes(ret);
+        response.setWorkOrderRevision(workOrder.getWorkOrderRevision());
 
         return response;
     }
