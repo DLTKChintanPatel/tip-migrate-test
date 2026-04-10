@@ -1212,7 +1212,11 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_PROJECT.PROJECT_DESC, \n" );
         sb.append( "SN_TRANS_CURR.NEXT_WORK_CENTER, \n" );
         sb.append( "G_WORK_ORDERS.G_WORK_ORDERS_PK, \n" );
-        sb.append( "SN_TRANS_CURR.SN_TRANS_CURR_PK AS dynamicKey \n");
+        sb.append( "SN_TRANS_CURR.SN_TRANS_CURR_PK AS dynamicKey, \n");
+        sb.append( "G_WORK_ORDERS.PLAN_APPROVAL_STATUS, \n" );
+        sb.append( "G_WORK_ORDERS.HOLD_STEP_ORDER, \n" );
+        sb.append( "G_WORK_ORDERS.HOLD_STEP_ORDER_SUB, \n" );
+        sb.append( "G_WORK_ORDERS.CHANGE_EVENT_NUM \n" );
         sb.append( "FROM SN_TRANS_CURR \n" );
         sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
         sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
@@ -1308,6 +1312,10 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setNextWorkCenter(rr.nextString());
             rr.next(); // Skip G_WORK_ORDERS.G_WORK_ORDERS_PK
             dto.setDynamicKey(rr.nextValueAsString());
+            dto.setPlanApprovalStatus(rr.nextString());
+            dto.setHoldStepOrder(rr.nextLongOrNull());
+            dto.setHoldStepOrderSub(rr.nextLongOrNull());
+            dto.setChangeEventNum(rr.nextLongOrNull());
             totalCount = rr.nextLong();
             response.add(dto);
         }

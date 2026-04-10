@@ -646,7 +646,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     woIsViewOnly(): boolean {
-        return this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED'
+        return this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != null && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED'
             && isNullOrEmpty(this.domain.selectedWorkOrderData.holdStepOrder) && isNullOrEmpty(this.domain.selectedWorkOrderData.holdStepOrderSub)
             && this.domain.selectedWorkOrderData.manufacturingPlanRequired == "T";
     }
@@ -767,7 +767,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "partNumber":             selectedWorkOrderData.partNumber,
             "planNumber":             selectedWorkOrderData.planNumber,
             "planRevision":           selectedWorkOrderData.planRevision,
-            "checkChangeEventNumber": selectedWorkOrderData.planApprovalStatus != "APPROVED",
+            "checkChangeEventNumber": selectedWorkOrderData.planApprovalStatus != null && selectedWorkOrderData.planApprovalStatus != "APPROVED",
             "changeEventNumber":      ((selectedWorkOrderData.changeEventNum && selectedWorkOrderData.changeEventNum > 0) ? (selectedWorkOrderData.changeEventNum - 1) : 0)
         };
     }
@@ -925,7 +925,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         e.rowElement.classList.add('tip-light-red-background');
                     }
                 }
-                if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED'
+                if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != null && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED'
                 && this.domain.selectedWorkOrderData.holdStepOrder == e.data.stepOrder && this.domain.selectedWorkOrderData.holdStepOrderSub == e.data.stepOrderSub) {
                     e.rowElement.classList.add('tip-yellow-background');
                 }
@@ -1012,7 +1012,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         });
         for (let step of filteredOriginalList) {
             let isSelected = selectedRows.map(row => row.stepSn).includes(step.stepSn);
-            let readonlyOpStep = this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' &&
+            let readonlyOpStep = this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != null && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' &&
                 (this.domain.selectedWorkOrderData.holdStepOrder < step.stepOrder ||
                 (this.domain.selectedWorkOrderData.holdStepOrder == step.stepOrder && this.domain.selectedWorkOrderData.holdStepOrderSub <= step.stepOrderSub));
             if (isSelected && readonlyOpStep) {
@@ -1045,7 +1045,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
         let selectedRow = selectedRowList[0];
 
-        this.domain.readonlyOpSteps.set(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && (this.domain.selectedWorkOrderData.holdStepOrder < selectedRow.stepOrder
+        this.domain.readonlyOpSteps.set(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != null && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && (this.domain.selectedWorkOrderData.holdStepOrder < selectedRow.stepOrder
             || (this.domain.selectedWorkOrderData.holdStepOrder == selectedRow.stepOrder && this.domain.selectedWorkOrderData.holdStepOrderSub <= selectedRow.stepOrderSub)));
 
         this.domain.readonlyGroupOpStep.set(this.domain.stepsToDisable && this.domain.stepsToDisable.includes(selectedRow.stepSn));
@@ -1810,7 +1810,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (objectIsEmpty(workOrderData)) {
             workOrderData = lodash.get(this, "domain.selectedWorkOrderData", null);
         }
-        return workOrderData && workOrderData.planApprovalStatus != "APPROVED";
+        return workOrderData && workOrderData.planApprovalStatus != null && workOrderData.planApprovalStatus != "APPROVED";
     }
 
     getChangeEventNumberForFetchingSpecInst(workOrderData?: ShopFloorWorkOrderItem): number {
