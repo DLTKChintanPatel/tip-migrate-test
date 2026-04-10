@@ -3064,7 +3064,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     // Only color the operation status cell for newly added steps with NCs
                     $(e.rowElement).find('[aria-describedby*="operationStatus"]').addClass('tip-light-red-background');
                 }
-                if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED'
+                if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != null && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED'
                     && this.domain.selectedWorkOrderData.holdStepOrder == e.data.stepOrder && this.domain.selectedWorkOrderData.holdStepOrderSub == e.data.stepOrderSub) {
                     $(e.rowElement).addClass('tip-yellow-background');
                 }
@@ -12832,7 +12832,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     isRedShadeWorkOrderHeader(): boolean {
-        return !isNullOrEmptyZeroAsNotNull(this.woNumber()) && !this.domain.woIsActive;
+        return !isNullOrEmptyZeroAsNotNull(this.woNumber()) &&
+               this.domain.selectedWorkOrderData &&
+               this.domain.selectedWorkOrderData.planApprovalStatus != null &&
+               this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED';
     }
 
     isRecordTracibilityTransactMaterialButtonDisabled(): boolean {
