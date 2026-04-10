@@ -170,7 +170,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='caIdentificationButton13' type="button" class="btn btn-primary" attr.title="{{lang().OK }}" [disabled]="!extendedCommentsOk()" (click)="extendedCommentsOkClick()">
+                <button id='caIdentificationButton13' type="button" class="btn btn-primary" attr.title="{{lang().OK }}" [disabled]="isStatusViewOnly || !extendedCommentsOk()" (click)="extendedCommentsOkClick()">
                     <div class="fixed-length" style="width: 30px;">{{ lang().OK }}</div>
                 </button>
             </div>
@@ -258,8 +258,8 @@
                         <button id='caIdentificationButton19' class="btn" title="Back" [disabled]="disablePrevAssociatedPN()" (click)="goBackAssociatedPN()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                         <button id='caIdentificationButton20' class="btn" title="Forward" [disabled]="disableNextAssociatedPN()" (click)="goNextAssociatedPN()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                         <button id='caIdentificationButton21' class="btn" title="End" [disabled]="disableNextAssociatedPN()" (click)="goLastAssociatedPN()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button id='caIdentificationButton22' class="btn" title="New" [disabled]="(!domain.userHasEditAccess) || !domain.relatedCaTypeAllowsEdit || addingAssociatedPN || (caRecord()?.caStatus !== 'NEW' && !((caRecord()?.caStatus == 'WA' || caRecord()?.caStatus == 'WCL' || caRecord()?.caStatus == 'CLS') && caType && caType?.editAssocPartsWoReverse == 'T'))" (click)="addNewAssociatedPN()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button id='caIdentificationButton23' class="btn" title="Delete" [disabled]="(!domain.userHasEditAccess)  || !domain.relatedCaTypeAllowsEdit || disableDeleteAssociatedPN() || (caRecord()?.caStatus !== 'NEW' && !((caRecord()?.caStatus == 'WA' || caRecord()?.caStatus == 'WCL' || caRecord()?.caStatus == 'CLS') && caType && caType?.editAssocPartsWoReverse == 'T'))" (click)="deleteAssociatedPN()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button id='caIdentificationButton22' class="btn" title="New" [disabled]="isStatusViewOnly || (!domain.userHasEditAccess) || !domain.relatedCaTypeAllowsEdit || addingAssociatedPN || (caRecord()?.caStatus !== 'NEW' && !((caRecord()?.caStatus == 'WA' || caRecord()?.caStatus == 'WCL' || caRecord()?.caStatus == 'CLS') && caType && caType?.editAssocPartsWoReverse == 'T'))" (click)="addNewAssociatedPN()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='caIdentificationButton23' class="btn" title="Delete" [disabled]="isStatusViewOnly || (!domain.userHasEditAccess) || !domain.relatedCaTypeAllowsEdit || disableDeleteAssociatedPN() || (caRecord()?.caStatus !== 'NEW' && !((caRecord()?.caStatus == 'WA' || caRecord()?.caStatus == 'WCL' || caRecord()?.caStatus == 'CLS') && caType && caType?.editAssocPartsWoReverse == 'T'))" (click)="deleteAssociatedPN()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                         <button id='caIdentificationButton24' class="btn" title="Save" [disabled]="!addingAssociatedPN" (click)="saveAssociatedPN()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                         <button id='caIdentificationButton25' class="btn" title="Cancel" [disabled]="!addingAssociatedPN" (click)="cancelAssociatedPN()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
                     </div>

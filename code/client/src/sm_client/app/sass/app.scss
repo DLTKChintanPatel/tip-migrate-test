@@ -5634,3 +5634,17 @@ ngx-dropzone-label {
 .mt-30-px {
   margin-top: 30px;
 }
+
+/* Generic record-locked overlay: covers all tab content when a record is locked by another user.
+   z-index 900 is above regular page content but below all modal backdrops (Bootstrap 1040,
+   modal2 1060, modal3 1080) so lock notifications and the type-select modal still appear on top. */
+.record-locked-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  cursor: not-allowed;
+  background: transparent;
+}

@@ -187,7 +187,12 @@
                 </a>
             </li>
         </ul>
-        <router-outlet></router-outlet>
+        <div style="position: relative;">
+            <router-outlet></router-outlet>
+            @if (domain.lockedByOther()) {
+                <div class="record-locked-overlay"></div>
+            }
+        </div>
     </div>
     <!-- typeSelect -->
     <div class="modal" id="CaTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">

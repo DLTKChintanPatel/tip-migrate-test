@@ -109,7 +109,10 @@
                 </a>
             </li>
         </ul>
-        <router-outlet></router-outlet>
+        <div style="position: relative;">
+            <router-outlet></router-outlet>
+            <div class="record-locked-overlay" *ngIf="isCurrentRecordLockedByOther()"></div>
+        </div>
     </div>
 
 </div>
