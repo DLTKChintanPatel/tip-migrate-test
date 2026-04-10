@@ -1960,7 +1960,8 @@ public class DelaSQLiteRepository {
             List<Object> params = new ArrayList<>();
             for (int i = 0; i < keywords.size(); i++) {
                 if (i > 0) sql.append(" OR ");
-                sql.append("LOWER(c.chunk_text) LIKE ?");
+                sql.append("LOWER(c.chunk_text) LIKE ? OR LOWER(d.document_title) LIKE ?");
+                params.add("%" + keywords.get(i).toLowerCase() + "%");
                 params.add("%" + keywords.get(i).toLowerCase() + "%");
             }
             sql.append(")");
