@@ -21,3 +21,17 @@ body {
 	font-family: 'Roboto', sans-serif;
 }
 */
+
+/* Generic record-locked overlay: covers all tab content when a record is locked by another user.
+   z-index 900 is above regular page content but below all modal backdrops (Bootstrap 1040,
+   modal2 1060, modal3 1080) so lock notifications and type-select modals appear on top. */
+.record-locked-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    cursor: not-allowed;
+    background: transparent;
+}

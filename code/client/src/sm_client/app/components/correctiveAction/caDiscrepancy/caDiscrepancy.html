@@ -33,7 +33,7 @@
                             id='caDiscrepancyButton8' class="btn btn-primary btn-md has-feedback" type="button" name="button"
                             (click)="showDisPopUp()"
                             [ngClass]="{'required-field': caData()?.caTypes?.typeDisPopup != null && caData()?.caTypes?.typeDisPopup > 0 && caData()?.caTypes?.frcCmpltDisPop == 'T'}"
-                            [disabled]="!(caData()?.caTypes?.typeDisPopup != null && caData()?.caTypes?.typeDisPopup > 0) || caLineItem()?.caLetter == null"
+                            [disabled]="isStatusViewOnly || !(caData()?.caTypes?.typeDisPopup != null && caData()?.caTypes?.typeDisPopup > 0) || caLineItem()?.caLetter == null"
                         >{{lang().POP_UP}}</button>
                         }
                         @if (!isStatusViewOnly && caRecord()?.caStatus == 'NEW') {

@@ -1441,6 +1441,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 if (result.isLocked && result.lockedBy != this.userData.loginId) {
                     this.domain.recordLockStatusMessage.set(generateRecordLockInfoMessage(this.lang(), result));
                     this.updateLockStatus(0, true);
+                    this.setScreenViewOnly(true);
                 } else if (result.isLocked && result.lockedBy == this.userData.loginId) {
                     this.domain.recordLockStatusMessage.set(generateRecordLockInfoMessage(this.lang(), result));
                     if (result.lockedInOtherSession === 'T') {
@@ -1451,6 +1452,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                                 });
                             } else {
                                 this.updateLockStatus(0, true);
+                                this.setScreenViewOnly(true);
                             }
                             return result;
                         });

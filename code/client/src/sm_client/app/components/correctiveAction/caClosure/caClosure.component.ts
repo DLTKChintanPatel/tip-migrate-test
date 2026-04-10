@@ -885,7 +885,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	setScreenViewOnly() {
 		this.setIsStatusViewOnly(true);
 		this.closureAttachSettings.isViewOnly = true;
-		//this.effectivenessAttachSettings.isViewOnly = true;
+		this.effectivenessAttachSettings.isViewOnly = true;
 		// setTimeout(() =>{
 		//     $('#closureComment').attr('contenteditable', false);
 		//     $('#effectivenessText').attr('contenteditable', false);
@@ -1063,6 +1063,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	}
 
 	setIsStatusViewOnly(disabled?: boolean) {
+		if (!disabled && this.domain.lockedByOther()) { disabled = true; }
 		if (disabled || !this.domain.relatedCaTypeAllowsEdit) {
 			this.isCaViewOnly.set(disabled);
 		}
