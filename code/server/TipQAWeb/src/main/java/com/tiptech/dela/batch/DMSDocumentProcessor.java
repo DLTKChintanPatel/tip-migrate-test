@@ -143,8 +143,13 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
             // Ensure error is logged before skip listener (multi-threading safety)
             errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(), "EXECUTION_FAILED", errorMsg);
 
-            // Re-throw to trigger Spring Batch skip mechanism
-            throw (Exception) cause;
+            // Re-throw to trigger Spring Batch skip mechanism.
+            // cause may be an Error (e.g. NoClassDefFoundError) which cannot be cast to Exception.
+            if (cause instanceof Exception) {
+                throw (Exception) cause;
+            } else {
+                throw new RuntimeException("JVM error during document processing: " + errorMsg, cause);
+            }
         } catch (InterruptedException e) {
             future.cancel(true);
             String errorMsg = "Processing interrupted: " + e.getMessage();
