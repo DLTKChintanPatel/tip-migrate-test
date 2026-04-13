@@ -852,7 +852,11 @@ public class GtProcessDAO extends BaseDAO {
         
         // Add criteria from qOptions
         for(String crit : qOptions.getCriteria()) {
-            sql.append(crit);
+            if (!StringHelper.isNullorEmpty(inspStatus) && !"W".equals(inspStatus)) {
+                sql.append(crit.replace("GT_MASTER.CAL_DUE_DATE", "GT_CAL_RECORD.CAL_DUE_DATE"));
+            } else {
+                sql.append(crit);
+            }
             sql.append(" ");
         }
         
