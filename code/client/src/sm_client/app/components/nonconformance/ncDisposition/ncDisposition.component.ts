@@ -3729,6 +3729,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (!this.canEditWithoutReverse() && !this.canEditThisStatus()) {
             return;
         }
+        // No disposition letter added yet — keep data segments read-only until user adds one
+        if (isNullOrEmpty(this.ncData.nclinesD)) {
+            return;
+        }
         const allowedStatuses = ['WD'];
         const allViews = [
             this.generalView(),
