@@ -2057,6 +2057,9 @@ public class NonconformanceService {
                     serialCreates.put(createDTO.getSerialNumber() + "^" + createDTO.getNcLetter(), createDTO); //add to map so we don't accidentally delete below
                 }
             }
+            if (ncline.getSerials().isEmpty()) {
+                saveNcSerialCreateForNonSerialized(ncsn, ncline.getNcLetter(), elements);
+            }
         }
 
         //serial_create deletes
@@ -2077,6 +2080,39 @@ public class NonconformanceService {
         }
     }
 
+    private void saveNcSerialCreateForNonSerialized(long ncsn, String ncLetter, List<TraceableElementDTO> elements) throws InvocationTargetException, IllegalAccessException {
+        for (TraceableElementDTO element : elements) {
+            if (isNullorEmpty(element.getSerialNumber())) {
+                boolean isNew = false;
+                NcSerialCreate record = nonconformanceDAO.getNcSerialCreate(ncsn, ncLetter, element.getTransactSn(), element.getBusinessUnit());
+                if (isNull(record)) {
+                    record = new NcSerialCreate();
+                    isNew = true;
+                }
+                record.setBusinessUnit(element.getBusinessUnit());
+                record.setNcsn(ncsn);
+                record.setNcTransactSn(element.getTransactSn());
+                record.setQuantity(element.getQuantity());
+                record.setNcLetter(ncLetter);
+                if (isNew) {
+                    nonconformanceDAO.saveNcSerialCreate(record);
+                } else {
+                    nonconformanceDAO.updateNcSerialCreate(record);
+                }
+                NcSerialDisp dispRecord = nonconformanceDAO.getNcSerialDisp(ncsn, ncLetter, element.getTransactSn(), element.getBusinessUnit());
+                if (isNull(dispRecord)) {
+                    dispRecord = new NcSerialDisp();
+                    dispRecord.setBusinessUnit(element.getBusinessUnit());
+                    dispRecord.setNcsn(ncsn);
+                    dispRecord.setNcTransactSn(element.getTransactSn());
+                    dispRecord.setQuantity(element.getQuantity());
+                    dispRecord.setNcLetter(ncLetter);
+                    dispRecord.setLineNumber(1);
+                    nonconformanceDAO.saveNcSerialDisp(dispRecord);
+                }
+            }
+        }
+    }
 
     private List<NcLineDTO> saveNcLines(List<NcLineDTO> dtos, long aNcsn, String loginId, String businessUnit) throws Exception {
         return saveNcLines(dtos, aNcsn, loginId, businessUnit, null);
@@ -8816,7 +8852,7 @@ public class NonconformanceService {
                 if(lineD != null && ncrQty != null && ncrQty.compareTo(BigDecimal.ZERO) > 0){
                     switch( lineD.getMrpDisCode() ) {
                         case "A": //Accept
-                            if(closureLetterSerialsMap.containsKey(tempLineKey)) {
+                            if(!serialList.isEmpty() && closureLetterSerialsMap.containsKey(tempLineKey)) {
                                 ipResponse.getIpRec().setQtyAccepted(ipResponse.getIpRec().getQtyAccepted() != null ? ipResponse.getIpRec().getQtyAccepted().add(new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size())) : new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size()));
                                 ncrQty = ncrQty.subtract(new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size()));
                             } else {
@@ -8833,7 +8869,7 @@ public class NonconformanceService {
                         case "R": //RTV
                             break;
                         case "S": //Scrap
-                            if(closureLetterSerialsMap.containsKey(tempLineKey)) {
+                            if(!serialList.isEmpty() && closureLetterSerialsMap.containsKey(tempLineKey)) {
                                 ipResponse.getIpRec().setQtyScrap(ipResponse.getIpRec().getQtyScrap() != null ? ipResponse.getIpRec().getQtyScrap().add(new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size())) : new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size()));
                                 ncrQty = ncrQty.subtract(new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size()));
                             } else {
