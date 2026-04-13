@@ -8852,7 +8852,7 @@ public class NonconformanceService {
                 if(lineD != null && ncrQty != null && ncrQty.compareTo(BigDecimal.ZERO) > 0){
                     switch( lineD.getMrpDisCode() ) {
                         case "A": //Accept
-                            if(!serialList.isEmpty() && closureLetterSerialsMap.containsKey(tempLineKey)) {
+                            if(!serialList.isEmpty()) {
                                 ipResponse.getIpRec().setQtyAccepted(ipResponse.getIpRec().getQtyAccepted() != null ? ipResponse.getIpRec().getQtyAccepted().add(new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size())) : new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size()));
                                 ncrQty = ncrQty.subtract(new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size()));
                             } else {
@@ -8869,7 +8869,7 @@ public class NonconformanceService {
                         case "R": //RTV
                             break;
                         case "S": //Scrap
-                            if(!serialList.isEmpty() && closureLetterSerialsMap.containsKey(tempLineKey)) {
+                            if(!serialList.isEmpty()) {
                                 ipResponse.getIpRec().setQtyScrap(ipResponse.getIpRec().getQtyScrap() != null ? ipResponse.getIpRec().getQtyScrap().add(new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size())) : new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size()));
                                 ncrQty = ncrQty.subtract(new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size()));
                             } else {
