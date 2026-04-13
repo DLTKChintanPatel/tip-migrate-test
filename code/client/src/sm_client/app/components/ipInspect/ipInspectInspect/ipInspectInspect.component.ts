@@ -1651,13 +1651,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             "critSN":          this.domain.selectedCriteria.critSN,
             "critCode":        this.domain.selectedCriteria.critCode,
             "critRev":         this.domain.selectedCriteria.critRev,
-            "businessUnit":    this.userData.businessUnit,
+            "businessUnit":    this.domain.selectedCriteria().originatingBusinessUnit,
             "reqCritApproval": this.domain.ipSetup.reqCritApproval,
             "memoRequestDTO":  {
                 "moduleType":   "IP",
                 "rStatus":      "A",
                 "mtsn":         this.domain.selectedCriteria.critType == 'X' ? this.domain.selectedCriteria.blankInstructionsMTSN : this.domain.selectedCriteria.instructionsMTSN,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.domain.selectedCriteria().originatingBusinessUnit
             }
         };
         
@@ -1670,12 +1670,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 this.processInstructions(this.domain.selectedCriteria);
                 this.tryAutoExpandInstructions();
             }
-        }); 
-        if (this.domain.selectedCriteria && !this.domain.selectedCriteria.isTextRevised) {
-            this.getMemoText(this.domain.selectedCriteria.resultMtsn).then(data => {
-                    if (this.domain.selectedCriteria) {
-                        this.domain.selectedCriteria.result = data;
-                        this.processResultsRemarks(this.domain.selectedCriteria);
+        });
+        if (this.domain.selectedCriteria() && !this.domain.selectedCriteria().isTextRevised &&
+            (!this.domain.selectedCriteria().result || this.domain.selectedCriteria().result.trim() === '')) {
+            this.getMemoText(this.domain.selectedCriteria().resultMtsn, this.domain.selectedCriteria().originatingBusinessUnit).then(data => {
+                    if (this.domain.selectedCriteria()) {
+                        this.domain.selectedCriteria().result = data;
+                        this.processResultsRemarks(this.domain.selectedCriteria());
                     }
                 }).catch(err => {
                     this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1683,7 +1684,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         }
     }
 
-    getMemoText(mtsn) {
+    getMemoText(mtsn, businessUnit = this.userData.businessUnit) {
 
         if (!mtsn || mtsn == 0) {
             return new Promise<any>((resolve) => {
@@ -1695,7 +1696,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 "moduleType":   "IP",
                 "rStatus":      "A",
                 "mtsn":         mtsn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": businessUnit
             };
             this.ipInspectInspectService.getIpMemoText(riMemoTextRequestDTO).subscribe(data => {
                 if (data.message) {
