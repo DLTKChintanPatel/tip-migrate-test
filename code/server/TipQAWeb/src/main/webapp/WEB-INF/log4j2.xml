@@ -3,7 +3,7 @@
 <Configuration status="ALL" name="TipQA" packages="" monitorInterval="120" shutdownHook="disable">
     <Appenders>
         <Console name="Console" direct="true" target="SYSTEM_OUT">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="10 MB"/>
@@ -12,7 +12,7 @@
         </Console>
         <RollingFile name="RollingFile" fileName="${sys:catalina.home}/TipQA/logs/app.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/app-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -21,7 +21,7 @@
         </RollingFile>
         <RollingFile name="HibernateRollingFile" fileName="${sys:catalina.home}/TipQA/logs/dberrors.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/app-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -30,7 +30,7 @@
         </RollingFile>
         <RollingFile name="AuditRollingFile" fileName="${sys:catalina.home}/TipQA/logs/audit.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/app-audit-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -52,7 +52,7 @@
         <!-- Log file for Dela AI Assistant (Performance & Debug) -->
         <RollingFile name="DelaRollingFile" fileName="${sys:catalina.home}/TipQA/logs/DelaAI.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/DelaAI-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p %c{1}:%L - %m%n"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p %c{1} - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
                 <SizeBasedTriggeringPolicy size="50 MB"/>
@@ -63,7 +63,7 @@
         <!-- Log file for AC module-->
         <RollingFile name="AcRollingFile" fileName="${sys:catalina.home}/TipQA/logs/AcModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/AcModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -74,7 +74,7 @@
         <!-- Log file for APQ module-->
         <RollingFile name="ApqRollingFile" fileName="${sys:catalina.home}/TipQA/logs/ApqModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/ApqModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -85,7 +85,7 @@
         <!-- Log file for Am module-->
         <RollingFile name="AmRollingFile" fileName="${sys:catalina.home}/TipQA/logs/AmModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/AmModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -96,7 +96,7 @@
         <!-- Log file for CM module-->
         <RollingFile name="CmRollingFile" fileName="${sys:catalina.home}/TipQA/logs/CmModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/CmModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -107,7 +107,7 @@
         <!-- Log file for CA module-->
         <RollingFile name="CaRollingFile" fileName="${sys:catalina.home}/TipQA/logs/CaModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/CaModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -118,7 +118,7 @@
         <!-- Log file for CH module-->
         <RollingFile name="ChRollingFile" fileName="${sys:catalina.home}/TipQA/logs/ChModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/ChModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -129,7 +129,7 @@
         <!-- Log file for DM module-->
         <RollingFile name="DmRollingFile" fileName="${sys:catalina.home}/TipQA/logs/DmModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/DmModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -140,7 +140,7 @@
         <!-- Log file for FME module-->
         <RollingFile name="FmeRollingFile" fileName="${sys:catalina.home}/TipQA/logs/FmeModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/FmeModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -151,7 +151,7 @@
         <!-- Log file for GT module-->
         <RollingFile name="GtRollingFile" fileName="${sys:catalina.home}/TipQA/logs/GtModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/GtModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -162,7 +162,7 @@
         <!-- Log file for InboundInterface Module-->
         <RollingFile name="InboundInterfaceRollingFile" fileName="${sys:catalina.home}/TipQA/logs/InboundInterfaceModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/InboundInterfaceModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -173,7 +173,7 @@
         <!-- Log file for IP module-->
         <RollingFile name="IpRollingFile" fileName="${sys:catalina.home}/TipQA/logs/IpModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/IpModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -184,7 +184,7 @@
         <!-- Log file for Master Data-->
         <RollingFile name="MdRollingFile" fileName="${sys:catalina.home}/TipQA/logs/MdModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/MdModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -195,7 +195,7 @@
         <!-- Log file for NC module-->
         <RollingFile name="NcRollingFile" fileName="${sys:catalina.home}/TipQA/logs/NcModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/NcModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -206,7 +206,7 @@
         <!-- Log file for OutboundInterface Module-->
         <RollingFile name="OutboundInterfaceRollingFile" fileName="${sys:catalina.home}/TipQA/logs/OutboundInterfaceModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/OutboundInterfaceModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -217,7 +217,7 @@
         <!-- Log file for RI module-->
         <RollingFile name="RiRollingFile" fileName="${sys:catalina.home}/TipQA/logs/RiModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/RiModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -228,7 +228,7 @@
         <!-- Log file for RSK module-->
         <RollingFile name="RskRollingFile" fileName="${sys:catalina.home}/TipQA/logs/RskModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/RskModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -239,7 +239,7 @@
         <!-- Log file for SFE module-->
         <RollingFile name="SfeRollingFile" fileName="${sys:catalina.home}/TipQA/logs/SfeModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/SfeModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -250,7 +250,7 @@
         <!-- Log file for SM module-->
         <RollingFile name="SmRollingFile" fileName="${sys:catalina.home}/TipQA/logs/SmModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/SmModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -261,7 +261,7 @@
         <!-- Log file for SN module-->
         <RollingFile name="SnRollingFile" fileName="${sys:catalina.home}/TipQA/logs/SnModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/SnModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -272,7 +272,7 @@
         <!-- Log file for SPC module-->
         <RollingFile name="SpcRollingFile" fileName="${sys:catalina.home}/TipQA/logs/SpcModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/SpcModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -283,7 +283,7 @@
         <!-- Log file for TCM module-->
         <RollingFile name="TcmRollingFile" fileName="${sys:catalina.home}/TipQA/logs/TcmModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/TcmModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -294,7 +294,7 @@
         <!-- Log file for TM module-->
         <RollingFile name="TmRollingFile" fileName="${sys:catalina.home}/TipQA/logs/TmModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/TmModule-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -304,7 +304,7 @@
 
         <RollingFile name="TransactionManagerFile" fileName="${sys:catalina.home}/TipQA/logs/trans.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/app-trans-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -314,7 +314,7 @@
 
         <RollingFile name="EmailSendingRollingFile" fileName="${sys:catalina.home}/TipQA/logs/emailSending.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/app-trans-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
@@ -327,7 +327,7 @@
         <!-- This prevents these logs from going to Tomcat's stdout/stderr files, reducing file growth -->
         <RollingFile name="SystemOutRollingFile" fileName="${sys:catalina.home}/TipQA/logs/system-out.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/system-out-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
                 <SizeBasedTriggeringPolicy size="100 MB"/>
