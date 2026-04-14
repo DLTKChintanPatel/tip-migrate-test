@@ -427,6 +427,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	}
 
 	setIsStatusViewOnly(disabled?: boolean, canEditThisStatus: boolean = false) {
+		if (!disabled && this.domain.lockedByOther()) { disabled = true; }
 		disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
 		if (!canEditThisStatus) {
 			this.isStatusViewOnly = disabled;
@@ -2202,9 +2203,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 	setScreenViewOnly(canEditThisStatus?: boolean) {
 		this.setIsStatusViewOnly(true, canEditThisStatus);
-		//this.causeAttachSettings.isViewOnly = true;
-		//this.correctiveActionAttachSettings.isViewOnly = true;
-		//this.preventiveActionAttachSettings.isViewOnly = true;
+		this.causeAttachSettings.isViewOnly = true;
+		this.correctiveActionAttachSettings.isViewOnly = true;
+		this.preventiveActionAttachSettings.isViewOnly = true;
+		this.containmentAttachSettings.isViewOnly = true;
 		// setTimeout(() =>{
 		//     $('#causeDescription').attr('contenteditable', false);
 		//     $('#correctiveActionDescription').attr('contenteditable', false);
@@ -3085,7 +3087,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
     shouldDisableTaskPlanningButton() {
-        return isNullOrUndefined(this.caLineItem().detailTaskPlanReq) || this.caLineItem().detailTaskPlanReq == 'F';
+        return this.getIsStatusViewOnly() || isNullOrUndefined(this.caLineItem().detailTaskPlanReq) || this.caLineItem().detailTaskPlanReq == 'F';
     }
 
     shouldHideTaskPlanningButton() {
@@ -3093,7 +3095,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
     shouldDisablePopUpDetailsButton() {
-        return !(this.caData()?.caTypes?.typeCaPopup != null && this.caData()?.caTypes?.typeCaPopup > 0) || this.caLineItem()?.caLetter == null || !this.caRecord;
+        return this.getIsStatusViewOnly() || !(this.caData()?.caTypes?.typeCaPopup != null && this.caData()?.caTypes?.typeCaPopup > 0) || this.caLineItem()?.caLetter == null || !this.caRecord;
     }
 
     shouldHideAddDataSegmentButton() {
