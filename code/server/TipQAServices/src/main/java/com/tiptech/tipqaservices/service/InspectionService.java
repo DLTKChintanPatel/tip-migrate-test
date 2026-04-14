@@ -259,6 +259,8 @@ import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -692,12 +694,24 @@ public class InspectionService {
     public List<SerialDTO> getIpTransectList(String bu, Long ipsn, String workOrder) {
         List<Object[]> ipTransactionListObject = transactionDAO.getTransectionList( bu, ipsn, workOrder );
         List<SerialDTO> serialDTOList = new ArrayList<>();
+        List<Long> ncsnList = new ArrayList<>();
+        List<String> buList = new ArrayList<>();
         for ( Object queryObject[] : ipTransactionListObject ) {
-            Nonconform nonconform = null;
             Long childNcsn = ( queryObject[4] != null ) ? ( (BigDecimal) queryObject[4] ).longValue() : null;
             if ( !isNull( childNcsn ) && childNcsn > 0) {
-                nonconform = nonconformanceDAO.getNonconformance( childNcsn, (String) queryObject[10] );
+                ncsnList.add(childNcsn);
+                buList.add((String) queryObject[10]);
             }
+        }
+        Map<Long, Nonconform> nonconformMap = new HashMap<>();
+        if (!ncsnList.isEmpty()) {
+            for (Nonconform nc : nonconformanceDAO.getNonconformance(ncsnList, buList)) {
+                nonconformMap.put(nc.getNcsn(), nc);
+            }
+        }
+        for ( Object queryObject[] : ipTransactionListObject ) {
+            Long childNcsn = ( queryObject[4] != null ) ? ( (BigDecimal) queryObject[4] ).longValue() : null;
+            Nonconform nonconform = ( !isNull( childNcsn ) && childNcsn > 0) ? nonconformMap.get(childNcsn) : null;
             SerialDTO serialDTO = new SerialDTO(queryObject, nonconform);
             serialDTOList.add( serialDTO );
         }
@@ -1454,20 +1468,32 @@ public class InspectionService {
 
             if (!isCreate) {
                 List<IpTransact> oldSerials = transactionDAO.getTransactionList(ipRecord.getBusinessUnit(), ipRecord.getIpsn());
-                for (int i = 0; i < oldSerials.size(); i++) {
-                    boolean doDelete = true;
-                    for (int j = 0; j < list.size(); j++) {
-                        String oldSerialNum = oldSerials.get(i).getSerialNum();
-                        if ( !isNullorEmpty(oldSerialNum) && oldSerialNum.equals(list.get(j).getSerialNum())) {
-                            doDelete = false;
-                            list.remove(j);
-                            break;
-                        }
-                    }
-                    if (doDelete) {
-                        transactionDAO.deleteObject(oldSerials.get(i));
+                Map<String, List<SerialDTO>> incomingBySerial = new HashMap<>();
+                for (SerialDTO dto : list) {
+                    if (!isNullorEmpty(dto.getSerialNum())) {
+                        incomingBySerial.computeIfAbsent(dto.getSerialNum(), k -> new ArrayList<>()).add(dto);
                     }
                 }
+                for (IpTransact oldSerial : oldSerials) {
+                    String oldSerialNum = oldSerial.getSerialNum();
+                    List<SerialDTO> matches = isNullorEmpty(oldSerialNum) ? null : incomingBySerial.get(oldSerialNum);
+                    if (matches != null && !matches.isEmpty()) {
+                        matches.remove(matches.size() - 1);
+                    } else {
+                        transactionDAO.deleteObject(oldSerial);
+                    }
+                }
+                List<SerialDTO> remaining = new ArrayList<>();
+                for (SerialDTO dto : list) {
+                    if (isNullorEmpty(dto.getSerialNum())) {
+                        remaining.add(dto);
+                    }
+                }
+                for (List<SerialDTO> dtos : incomingBySerial.values()) {
+                    remaining.addAll(dtos);
+                }
+                list.clear();
+                list.addAll(remaining);
             }
 
             for ( int i = 0; i < list.size(); i++ ) {
@@ -4080,7 +4106,13 @@ public class InspectionService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
         //pulling ipRecord to get type. FAI should be pulling from part number and or op code depending on type settings.
         IpRecord ipRecord = inspectionDAO.getIpRecord(req.getBusinessUnit(), req.getIpsn());
+        if (ipRecord == null) {
+            return response;
+        }
         IpType ipType = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit());
+        if (ipType == null) {
+            return response;
+        }
         List<IpFirstReceipt> faiList = inspectionDAO.getIpFaiDetailList( businessUnits, ipType.getFirstArticleKeyRel(), ipRecord.getPartNumber(), ipRecord.getOperationCode());
         response.setFaiDetailList( faiList );
         return response;
@@ -8174,6 +8206,7 @@ public class InspectionService {
         // Use Map to deduplicate attachments - avoid downloading same attachmentGrpViewable multiple times
         Map<Long, CompletableFuture<AttachmentResponseDTO>> attachmentCache = new HashMap<>();
         List<CompletableFuture<Void>> attachmentFutures = new ArrayList<>();
+        ExecutorService attachmentExecutor = Executors.newFixedThreadPool(10);
 
         // Step 1: Queue attachment loading for parallel execution with deduplication
         for (InspectionCriteriaDTO dto : criteriaList) {
@@ -8200,7 +8233,7 @@ public class InspectionService {
                             logger.error("Error loading attachment for group " + attachmentGrp, e);
                             return null;
                         }
-                    });
+                    }, attachmentExecutor);
                     attachmentCache.put(attachmentGrp, cachedFuture);
                 }
 
@@ -8216,8 +8249,12 @@ public class InspectionService {
         }
 
         // Step 2: Wait for all attachments to finish loading in parallel
-        if (!attachmentFutures.isEmpty()) {
-            CompletableFuture.allOf(attachmentFutures.toArray(new CompletableFuture[0])).join();
+        try {
+            if (!attachmentFutures.isEmpty()) {
+                CompletableFuture.allOf(attachmentFutures.toArray(new CompletableFuture[0])).join();
+            }
+        } finally {
+            attachmentExecutor.shutdown();
         }
 
         return criteriaList;

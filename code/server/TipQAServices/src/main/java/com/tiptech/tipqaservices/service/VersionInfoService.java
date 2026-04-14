@@ -17,7 +17,7 @@ public class VersionInfoService {
     @Autowired
     VersionInfo versionInfo;
 
-    private static String cachedVersion = null;
+    private static volatile String cachedVersion = null;
     
     public VersionInfoResponse getVersionInfo(String warPath) throws Exception{
         VersionInfoResponse response = new VersionInfoResponse();
@@ -44,12 +44,16 @@ public class VersionInfoService {
      */
     public static String getApplicationVersion() {
         if (cachedVersion == null) {
-            try {
-                VersionInfo versionInfo = new VersionInfo();
-                Map<String, String> info = versionInfo.getVersionInfo("");
-                cachedVersion = info.get("Build-Number") != null ? info.get("Build-Number") : "1.0";
-            } catch (Exception e) {
-                cachedVersion = "1.0";
+            synchronized (VersionInfoService.class) {
+                if (cachedVersion == null) {
+                    try {
+                        VersionInfo versionInfo = new VersionInfo();
+                        Map<String, String> info = versionInfo.getVersionInfo("");
+                        cachedVersion = info.get("Build-Number") != null ? info.get("Build-Number") : "1.0";
+                    } catch (Exception e) {
+                        cachedVersion = "1.0";
+                    }
+                }
             }
         }
         return cachedVersion;
