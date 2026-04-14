@@ -1087,6 +1087,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
 	setIsStatusViewOnly(disabled?: boolean): void {
+		if (!disabled && this.domain.lockedByOther()) { disabled = true; }
 		disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
 		this.isStatusViewOnly = disabled;
 		if (this.caRecord() && this.caRecord().caStatus != "WFL" || this.domain.getCaPwadmin()?.allowProcWfl !== "T") {
@@ -1633,7 +1634,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	/**Set scrren in view only mode */
 	setScreenViewOnly() {
 		this.setIsStatusViewOnly(true);
-		//this.followupAttachSettings.isViewOnly = true;
+		this.followupAttachSettings.isViewOnly = true;
 		this.standardTextAttachSettings.isViewOnly = true;
 		let combinedArrayOfAllSection = [this.followUpView(), this.reinspectionResultView(), this.effectivityView(), this.d6PermanentCorrectiveView(), this.adminDrawerView(), this.popupView()];
 		uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
@@ -1959,7 +1960,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
     shouldDisableTaskPlanningButton() {
-        return isNullOrUndefined(this.caLineItem().detailTaskPlanReq) || this.caLineItem().detailTaskPlanReq == 'F';
+        return this.getIsStatusViewOnly() || isNullOrUndefined(this.caLineItem().detailTaskPlanReq) || this.caLineItem().detailTaskPlanReq == 'F';
     }
 
     shouldHideTaskPlanningButton() {
@@ -1967,7 +1968,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
     shouldDisablePopUpDetailsButton() {
-        return isNullOrUndefined(this.caRecord()) || !(this.caData()?.caTypes?.typeFlwPopup != null && this.caData()?.caTypes?.typeFlwPopup > 0);
+        return this.getIsStatusViewOnly() || isNullOrUndefined(this.caRecord()) || !(this.caData()?.caTypes?.typeFlwPopup != null && this.caData()?.caTypes?.typeFlwPopup > 0);
     }
 
     shouldHidePopUpDetailsButton() {

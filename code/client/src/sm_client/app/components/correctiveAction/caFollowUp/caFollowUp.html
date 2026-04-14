@@ -23,7 +23,7 @@
                     class="btn btn-primary btn-sm"
                     type="button" name="button"
                     (click)="openTaskPlanning()"
-                    [disabled]="!hasTaskPlans()">{{lang().TASK_PLANNING}}</button>
+                    [disabled]="isStatusViewOnly || !hasTaskPlans()">{{lang().TASK_PLANNING}}</button>
                 }
                 <button id='caFollowUpButton4' 
                     class="btn btn-sm btn-primary" 
