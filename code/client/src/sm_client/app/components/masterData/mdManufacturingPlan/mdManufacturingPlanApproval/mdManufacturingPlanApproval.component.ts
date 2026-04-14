@@ -585,7 +585,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     }
 
     validateApproval(status, index = 0) {
-        if (index == this.selectedRowDataList.length) {
+        if (index == this.selectedRowDataList().length) {
             this.markApprovalAs(status);
             return;
         }
@@ -602,7 +602,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         let params = {
             "loginid":            loginIdToValidate,
             "businessUnit":       this.userData.businessUnit,
-            "responsibleForAppr": this.selectedRowDataList[this.currentSelectedIndex].approvedBy,
+            "responsibleForAppr": this.selectedRowDataList()[this.currentSelectedIndex].approvedBy,
             "moduleName":         'SFE'
         };
         this.mdManufacturingPlanApprovalService.validateApprovedGrp(params)
@@ -977,11 +977,11 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     canApprovePlan() {
         return this.isViewOnly() || this.planApprovalStatus != 'WAITING' 
-            || (this.planApprovalStatus == 'WAITING' && !this.isAllApproved && !this.isAllNotPlanItemSelected);
+            || (this.planApprovalStatus == 'WAITING' && !this.isAllApproved() && !this.isAllNotPlanItemSelected());
     }
 
     getApprovedBy(): String {
-        return this.selectedRowDataList?.[this.currentSelectedIndex]?.approvedBy ?? "";
+        return this.selectedRowDataList()?.[this.currentSelectedIndex]?.approvedBy ?? "";
     }
 
     cleanup(eventType, transitionInfo?) {
