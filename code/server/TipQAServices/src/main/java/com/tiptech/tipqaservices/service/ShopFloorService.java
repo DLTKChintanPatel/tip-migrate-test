@@ -4182,10 +4182,10 @@ public class ShopFloorService {
         //Updating route revision is necessary for the case when the work order or the operation steps get updated elsewhere while current user was working on shop floor
         //in that case, the client side will send out backdated route revision which will cause issue
         long latestAuditTrailRevision = gWorkOrder != null ? gWorkOrder.getAuditTrailRevision().longValue() : request.getAuditTrailRevision();
-        logger.error("TCS-2246: Audit Trail Revision sent from ui: " + request.getAuditTrailRevision() + ", latest audit trail revision from api: " + latestAuditTrailRevision);
-        logger.error("TCS-2246: Order quantity of work order: " + gWorkOrder.getOrderQty() + " completion quantity: " + request.getWorkOrderOperationStep().getMfgQty());
-        logger.error("TCS-2246: Intended operation status after completion: " + request.getWorkOrderOperationStep().getOperationStatus());
-        logger.error("TCS-2246: " + request.toString());
+        logger.trace("TCS-2246: Audit Trail Revision sent from ui: " + request.getAuditTrailRevision() + ", latest audit trail revision from api: " + latestAuditTrailRevision);
+        logger.trace("TCS-2246: Order quantity of work order: " + gWorkOrder.getOrderQty() + " completion quantity: " + request.getWorkOrderOperationStep().getMfgQty());
+        logger.trace("TCS-2246: Intended operation status after completion: " + request.getWorkOrderOperationStep().getOperationStatus());
+        logger.trace("TCS-2246: " + request.toString());
         request.setAuditTrailRevision(latestAuditTrailRevision);
         request.getWorkOrderOperationStep().setAuditTrailRevision(latestAuditTrailRevision);
         List<WorkOrderOperationsResponseDTO> operationStepInfoListForTheWo = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit(), userInfoBuList,
@@ -5222,7 +5222,7 @@ public class ShopFloorService {
                 : shopFloorDAO.getSnIdentHist(specInstReqest, buList);
         transHist = transHist.stream()
                 .sorted((p1, p2)->p1.getSnsn() > p2.getSnsn() ? 1 : -1).collect(Collectors.toList());
-        logger.error("fetched sn trans hist " + transHist.size());
+        logger.trace("fetched sn trans hist " + transHist.size());
         List<SnSpecInstructions> instructions = new ArrayList<>();
         WorkOrderOperationsResponseDTO currentStep = request.getCurrentWoOperationStep();
         specInstReqest = new SFEInstructionDataRequestDTO();

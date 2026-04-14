@@ -664,9 +664,9 @@ public class DeviceApprovalDAO extends BaseDAO{
 
         sb.append("ORDER BY ri.DATE_INSP desc");
 
-        logger.error("DEBUG SNUpper Level is : " + snUpperLevel.toString());
-        logger.error("DEBUG SN SETUP is : " + snSetup.toString());
-        logger.error("DEBUG:The device approval query for receivers is : " + sb.toString());
+        logger.trace("DEBUG SNUpper Level is : " + snUpperLevel.toString());
+        logger.trace("DEBUG SN SETUP is : " + snSetup.toString());
+        logger.trace("DEBUG:The device approval query for receivers is : " + sb.toString());
 
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
@@ -763,9 +763,9 @@ public class DeviceApprovalDAO extends BaseDAO{
         if (!isNullorEmpty(snUpperLevel.getUlPartNumber())) {
             sb.append("and (ip.PART_NUMBER = :PART_NUMBER) ");
         }
-        logger.error("DEBUG SNUpper Level is : " + snUpperLevel.toString());
-        logger.error("DEBUG SN SETUP is : " + snSetup.toString());
-        logger.error("DEBUG:The device approval query for IP is : " + sb.toString());
+        logger.trace("DEBUG SNUpper Level is : " + snUpperLevel.toString());
+        logger.trace("DEBUG SN SETUP is : " + snSetup.toString());
+        logger.trace("DEBUG:The device approval query for IP is : " + sb.toString());
 
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
