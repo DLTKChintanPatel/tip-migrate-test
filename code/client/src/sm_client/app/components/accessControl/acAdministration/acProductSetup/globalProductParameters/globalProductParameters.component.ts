@@ -70,6 +70,20 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
     }
 
     saveData() : void {
+        // PREVENT-UM-0001: Warn if either PIN auth checkbox is checked but Minimum Pin Length is not set
+        if ((this.domain.currentSelectedRecord.usePwTimeout === 'T' || this.domain.currentSelectedRecord.enablePinAuthOts === 'T') &&
+            !this.domain.currentSelectedRecord.pinMinLength) {
+            this.showWarningMessage(this.lang().PLEASE_ENTER_MINIMUM_PIN_LENGTH).then(() => {
+                this.navigate(['/app/accesscontrol/globalproductparameters/globalproductparameterspasswordauthentication/userauthentication'])
+                    .then(() => {
+                        setTimeout(() => {
+                            $('#gppPinMinLength').focus();
+                        }, 0);
+                    });
+            });
+            return;
+        }
+
         // If the Dela Setup tab is active it registers a validation callback.
         // Call it before saving; if it returns false the popup is already shown in the child.
         if (this.domain.validateDelaSetup && !this.domain.validateDelaSetup()) {

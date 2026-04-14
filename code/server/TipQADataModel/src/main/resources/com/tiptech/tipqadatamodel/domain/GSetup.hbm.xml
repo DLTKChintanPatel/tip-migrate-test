@@ -366,6 +366,21 @@
                 <comment>DELA Enabled: Enable/disable DELA AI Assistant and auto-scheduling (1=enabled, 0=disabled)</comment>
             </column>
         </property>
+        <property name="enablePinAuthOts" type="string">
+            <column length="1" name="ENABLE_PIN_AUTH_OTS"/>
+        </property>
+        <property name="pinMinLength" type="java.lang.Byte">
+            <column name="PIN_MIN_LENGTH" precision="2" scale="0"/>
+        </property>
+        <property name="pinFrcChange" type="java.lang.Short">
+            <column name="PIN_FRC_CHANGE" precision="3" scale="0"/>
+        </property>
+        <property name="pinNumToRemember" type="java.lang.Byte">
+            <column name="PIN_NUM_TO_REMEMBER" precision="2" scale="0"/>
+        </property>
+        <property name="enforcePinComplexity" type="string">
+            <column length="1" name="ENFORCE_PIN_COMPLEXITY"/>
+        </property>
         <property name="dmViewerGridConfig" type="clob">
             <column name="DM_VIEWER_GRID_CONFIG">
                 <comment>Grid configuration will be used for any non-authenticated DM Viewer user</comment>

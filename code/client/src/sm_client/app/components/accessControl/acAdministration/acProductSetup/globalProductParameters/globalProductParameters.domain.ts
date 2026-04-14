@@ -96,9 +96,9 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
                 "title": "COMPANY_SETUP"
             },
             {
-                "name": "passwordRequirements",
-                "url": "/app/accesscontrol/globalproductparameters/globalproductparameterspasswordrequirements",
-                "title": "PASSWORD_REQUIREMENTS"
+                "name": "passwordAuthentication",
+                "url": "/app/accesscontrol/globalproductparameters/globalproductparameterspasswordauthentication",
+                "title": "PASSWORD_AND_AUTHENTICATION"
             },
             {
                 "name": "dmviewerlist",

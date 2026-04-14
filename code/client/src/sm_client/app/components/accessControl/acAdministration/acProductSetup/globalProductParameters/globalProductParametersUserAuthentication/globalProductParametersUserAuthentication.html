@@ -1,0 +1,89 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-sm-10 col-md-10">
+
+            <!-- General Information -->
+            <div class="ua-section">
+                <h4 class="ua-section-title">{{lang().GENERAL_INFORMATION}}</h4>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="ua-checkbox-row">
+                            <input id="gppEnablePinAuth" type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                   [disabled]="domain.viewOnly" (ngModelChange)="onPinAuthChange($event, 'usePwTimeout')"
+                                   [(ngModel)]="domain.currentSelectedRecord.usePwTimeout">
+                            <label for="gppEnablePinAuth" attr.title="{{lang().ENABLE_USER_AUTHENTICATION_USING_PIN}}">
+                                {{lang().ENABLE_USER_AUTHENTICATION_USING_PIN}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="ua-checkbox-row">
+                            <input id="gppEnablePinAuthOts" type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                   [disabled]="domain.viewOnly" (ngModelChange)="onPinAuthChange($event, 'enablePinAuthOts')"
+                                   [(ngModel)]="domain.currentSelectedRecord.enablePinAuthOts">
+                            <label for="gppEnablePinAuthOts" attr.title="{{lang().ENABLE_USER_AUTHENTICATION_USING_PIN_FOR_OVER_THE_SHOULDER_ACTIONS}}">
+                                {{lang().ENABLE_USER_AUTHENTICATION_USING_PIN_FOR_OVER_THE_SHOULDER_ACTIONS}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="ua-field-label" attr.title="{{lang().AUTHENTICATION_REVALIDATION_TIME_SECONDS}}">
+                            {{lang().AUTHENTICATION_REVALIDATION_TIME_SECONDS}}
+                        </label>
+                        <input id="gppPinRevalidationTime" type="text" validate-number class="form-control"
+                               [disabled]="domain.viewOnly || (domain.currentSelectedRecord.usePwTimeout !== 'T' && domain.currentSelectedRecord.enablePinAuthOts !== 'T')" (ngModelChange)="domain.recordIsEdited()"
+                               [(ngModel)]="domain.currentSelectedRecord.dfltPwValidTime">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pin Specifications -->
+            <div class="ua-section">
+                <h4 class="ua-section-title">{{lang().PIN_SPECIFICATIONS}}</h4>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label class="ua-field-label" attr.title="{{lang().MINIMUM_PIN_LENGTH}}">
+                            {{lang().MINIMUM_PIN_LENGTH}}
+                        </label>
+                        <select id="gppPinMinLength" class="form-control"
+                                [disabled]="domain.viewOnly || (domain.currentSelectedRecord.usePwTimeout !== 'T' && domain.currentSelectedRecord.enablePinAuthOts !== 'T')" (ngModelChange)="domain.recordIsEdited()"
+                                [(ngModel)]="domain.currentSelectedRecord.pinMinLength">
+                            <option value=""></option>
+                            <option *ngFor="let x of pinMinLengthOptions" [value]="x">{{x}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="ua-field-label" attr.title="{{lang().FORCE_PIN_CHANGE_EVERY_DAYS}}">
+                            {{lang().FORCE_PIN_CHANGE_EVERY_DAYS}}
+                        </label>
+                        <input id="gppPinFrcChange" type="text" validate-number class="form-control" maxlength="3"
+                               [disabled]="domain.viewOnly || (domain.currentSelectedRecord.usePwTimeout !== 'T' && domain.currentSelectedRecord.enablePinAuthOts !== 'T')" (ngModelChange)="domain.recordIsEdited()"
+                               [(ngModel)]="domain.currentSelectedRecord.pinFrcChange">
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="ua-field-label" attr.title="{{lang().ENFORCE_PIN_HISTORY_NUMBER_OF_PIN_TO_REMEMBER}}">
+                            {{lang().ENFORCE_PIN_HISTORY_NUMBER_OF_PIN_TO_REMEMBER}}
+                        </label>
+                        <input id="gppPinNumToRemember" type="text" validate-number class="form-control"
+                               [disabled]="domain.viewOnly || (domain.currentSelectedRecord.usePwTimeout !== 'T' && domain.currentSelectedRecord.enablePinAuthOts !== 'T')" (ngModelChange)="domain.recordIsEdited()"
+                               [(ngModel)]="domain.currentSelectedRecord.pinNumToRemember">
+                    </div>
+                </div>
+                <div class="row" style="margin-top: 15px;">
+                    <div class="col-sm-4">
+                        <div class="ua-checkbox-row">
+                            <input id="gppEnforcePinComplexity" type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                   [disabled]="domain.viewOnly || (domain.currentSelectedRecord.usePwTimeout !== 'T' && domain.currentSelectedRecord.enablePinAuthOts !== 'T')" (ngModelChange)="domain.recordIsEdited()"
+                                   [(ngModel)]="domain.currentSelectedRecord.enforcePinComplexity">
+                            <label for="gppEnforcePinComplexity" attr.title="{{lang().ENFORCE_PIN_COMPLEXITY}}">
+                                {{lang().ENFORCE_PIN_COMPLEXITY}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

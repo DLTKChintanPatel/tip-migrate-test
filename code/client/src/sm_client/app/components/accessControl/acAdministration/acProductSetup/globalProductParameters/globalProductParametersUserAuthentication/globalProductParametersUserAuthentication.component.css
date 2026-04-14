@@ -1,0 +1,37 @@
+.ua-section {
+    margin-bottom: 30px;
+}
+
+.ua-section-title {
+    margin: 0 0 15px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #337ab7;
+}
+
+.ua-field-label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+}
+
+.ua-checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.ua-checkbox-row label {
+    font-size: 13px;
+    font-weight: normal;
+    color: #333;
+    cursor: pointer;
+    margin-bottom: 0;
+}
+
+input.form-control, select.form-control {
+    max-width: 250px;
+}
+

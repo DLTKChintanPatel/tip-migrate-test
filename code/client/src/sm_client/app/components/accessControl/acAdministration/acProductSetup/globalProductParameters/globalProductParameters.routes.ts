@@ -35,8 +35,23 @@ export const GlobalProductParametersRoute: Routes = [
         loadComponent: () => import('./globalProductParametersHistory/globalProductParametersHistory.component').then(m => m.GlobalProductParametersHistoryComponent)
       },
       {
-        path: 'globalproductparameterspasswordrequirements',
-        loadComponent: () => import('./globalProductParametersPasswordRequirements/globalProductParametersPasswordRequirements.component').then(m => m.GlobalProductParametersPasswordRequirementsComponent)
+        path: 'globalproductparameterspasswordauthentication',
+        loadComponent: () => import('./globalProductParametersPasswordAuthentication/globalProductParametersPasswordAuthentication.component').then(m => m.GlobalProductParametersPasswordAuthenticationComponent),
+        children: [
+          {
+            path: '',
+            redirectTo: 'passwordrequirements',
+            pathMatch: 'full'
+          },
+          {
+            path: 'passwordrequirements',
+            loadComponent: () => import('./globalProductParametersPasswordRequirements/globalProductParametersPasswordRequirements.component').then(m => m.GlobalProductParametersPasswordRequirementsComponent)
+          },
+          {
+            path: 'userauthentication',
+            loadComponent: () => import('./globalProductParametersUserAuthentication/globalProductParametersUserAuthentication.component').then(m => m.GlobalProductParametersUserAuthenticationComponent)
+          }
+        ]
       }
     ]
   }

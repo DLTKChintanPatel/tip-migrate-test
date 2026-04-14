@@ -102,6 +102,11 @@ public class GSetupDTO extends BaseDTO {
     private String indexingOption;
     private String indexStartDate;
     private String documentTypes;
+    private String enablePinAuthOts;
+    private Byte pinMinLength;
+    private Short pinFrcChange;
+    private Byte pinNumToRemember;
+    private String enforcePinComplexity;
 
     @JsonIgnore
     @Lob
@@ -733,5 +738,45 @@ public class GSetupDTO extends BaseDTO {
 
     public void setDocumentTypes(String documentTypes) {
         this.documentTypes = documentTypes;
+    }
+
+    public String getEnablePinAuthOts() {
+        return enablePinAuthOts;
+    }
+
+    public void setEnablePinAuthOts(String enablePinAuthOts) {
+        this.enablePinAuthOts = enablePinAuthOts;
+    }
+
+    public Byte getPinMinLength() {
+        return pinMinLength;
+    }
+
+    public void setPinMinLength(Byte pinMinLength) {
+        this.pinMinLength = pinMinLength;
+    }
+
+    public Short getPinFrcChange() {
+        return pinFrcChange;
+    }
+
+    public void setPinFrcChange(Short pinFrcChange) {
+        this.pinFrcChange = pinFrcChange;
+    }
+
+    public Byte getPinNumToRemember() {
+        return pinNumToRemember;
+    }
+
+    public void setPinNumToRemember(Byte pinNumToRemember) {
+        this.pinNumToRemember = pinNumToRemember;
+    }
+
+    public String getEnforcePinComplexity() {
+        return enforcePinComplexity;
+    }
+
+    public void setEnforcePinComplexity(String enforcePinComplexity) {
+        this.enforcePinComplexity = enforcePinComplexity;
     }
 }
