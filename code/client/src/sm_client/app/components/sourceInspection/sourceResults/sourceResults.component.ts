@@ -2607,6 +2607,10 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         } else {
             this.recordIsViewOnly = true;
             this.standardTextAttachSettings.isViewOnly = true;
+            if (this.instructionAttachSettings) { this.instructionAttachSettings.isViewOnly = true; }
+            if (this.resultAttachSettings) { this.resultAttachSettings.isViewOnly = true; }
+            if (this.inspectorRemarksAttachSettings) { this.inspectorRemarksAttachSettings.isViewOnly = true; }
+            if (this.ncAttachSettings) { this.ncAttachSettings.isViewOnly = true; }
             this.sourceResultsgridCanEdit = false;
         }
     }

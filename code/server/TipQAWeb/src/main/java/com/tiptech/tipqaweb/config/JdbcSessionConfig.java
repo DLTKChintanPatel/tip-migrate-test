@@ -54,14 +54,6 @@ public class JdbcSessionConfig {
         // ConnectionStats.USED_DATABASE is set at startup by ConnectionStats.initializeOnStartup().
         if (ConnectionStats.USED_DATABASE == ConnectionStats.SUPPORTED_DATABASES.ORACLE) {
             new OracleJdbcIndexedSessionRepositoryCustomizer().customize(repo);
-            // Fix ORA-01461: Oracle JDBC cannot bind BLOB > 4000 bytes in a MERGE...USING(SELECT FROM DUAL).
-            // The OracleJdbcIndexedSessionRepositoryCustomizer sets createSessionAttributeQuery to such a MERGE.
-            // Override with a plain INSERT — Spring Session tracks new vs existing attributes separately,
-            // so this INSERT is only called for genuinely new attributes (no duplicate-key risk).
-            repo.setCreateSessionAttributeQuery(
-                "INSERT INTO SPRING_SESSION_ATTRIBUTES (SESSION_PRIMARY_ID, ATTRIBUTE_NAME, ATTRIBUTE_BYTES) " +
-                "VALUES (?, ?, ?)"
-            );
         } else {
             new SqlServerJdbcIndexedSessionRepositoryCustomizer().customize(repo);
         }

@@ -1329,7 +1329,6 @@ public class InspectionService {
 
         copyProperties( req.getIpRec(), ipRecord, ignoreArray );
 
-
         IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
         IpSetup ipSetup = inspectionDAO.getIpSetup( ipRecord.getBusinessUnit() );
 
@@ -1350,6 +1349,11 @@ public class InspectionService {
             if(!isNull(req.getIsInitiating()) && req.getIsInitiating()){
                 ipRecord.setInspStatus("S");
                 ipRecord.setDateInsp(dateUtils.getCurrentUTCDate());
+                // Reset quantity fields to zero during initiation to prevent stale values
+                ipRecord.setQtyAccepted(BigDecimal.ZERO);
+                ipRecord.setQtyRejected(BigDecimal.ZERO);
+                ipRecord.setQtyMrb(BigDecimal.ZERO);
+                ipRecord.setQtyScrap(BigDecimal.ZERO);
             }
 
             String comment = req.getIpRec().getComments();
@@ -1395,6 +1399,7 @@ public class InspectionService {
             }
 
             inspectionDAO.saveIpRecord( ipRecord );
+
             if (isCreate) {
                 inspectionDAO.saveIpRecordToProc( ipRecord, req.getProcessCodeList() );
             } else {

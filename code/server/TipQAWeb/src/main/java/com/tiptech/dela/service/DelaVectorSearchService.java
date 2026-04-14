@@ -437,7 +437,9 @@ public class DelaVectorSearchService {
             "the", "a", "an", "and", "or", "for", "of", "to", "in", "on", "at",
             "by", "with", "from", "how", "does", "do", "did", "can", "could",
             "please", "give", "show", "find", "list", "any", "some", "all",
-            "this", "that", "which", "who", "when", "where", "have", "has", "had"
+            "this", "that", "which", "who", "when", "where", "have", "has", "had",
+            "you", "your", "i", "we", "our", "they", "their", "he", "she", "its",
+            "get", "not", "but", "its", "just", "very", "need", "want"
         ));
 
         List<String> keywords = new ArrayList<>();

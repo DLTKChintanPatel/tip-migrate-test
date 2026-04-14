@@ -6403,12 +6403,12 @@ public class ManufacturingPlanService {
     }
 
     public List<WoOpStepResultDTO> findOpStepsDifference(List<WoOpStepResultDTO> opStepList1, List<WoOpStepResultDTO> opStepList2) {
-        return opStepList1.stream()
+        return new ArrayList<>(opStepList1.stream()
                 .filter(step1 -> opStepList2.stream().noneMatch(step2 ->
                         step1.getStepOrder() == step2.getStepOrder()
                                 && step1.getStepOrderSub() == step2.getStepOrderSub())
                         && isInspectionOpStep(step1.getLaunchExternalType()))
-                .toList();
+                .toList());
     }
 
     public List<WoOpStepResultDTO> getFollowingInspectionStepsAfterRemoval(List<WoOpStepResultDTO> removedInspectionSteps, List<WoOpStepResultDTO> opStepsOfCurrentWorkOrder) {

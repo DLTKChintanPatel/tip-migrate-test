@@ -1283,6 +1283,15 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
         elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        // Sync to lookUpUIElementById in case mergeUiLayout (Case 3) created a shallow-cloned
+        // element for a different section — the clone shares attachmentSaveEvent (pointing back
+        // to this elementToView) but is a different object in the map.
+        if (this.lookUpUIElementById) {
+            const lookUpEl = this.lookUpUIElementById.get(elementToView.id);
+            if (lookUpEl && lookUpEl !== elementToView && lookUpEl.attachmentSettings) {
+                lookUpEl.attachmentSettings.attachmentGrp = attachmentGrp;
+            }
+        }
         this.dataModified();
     }
 
@@ -1447,11 +1456,11 @@ export class NonconformanceCommonController extends BaseComponentController {
                                                 value.attachmentSettings.attachmentGrp = data;
                                             });
                                         } else {
-                                            value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                            value.attachmentSettings = { ...value.attachmentSettings, attachmentGrp: dataFromDb[i].attachmentGrp };
                                         }
                                     }
                                 } else if(value.attachmentSettings) {
-                                    value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    value.attachmentSettings = { ...value.attachmentSettings, attachmentGrp: dataFromDb[i].attachmentGrp };
                                 }
                                 break;
                             case 'number':
@@ -2107,8 +2116,8 @@ export class NonconformanceCommonController extends BaseComponentController {
             for (var value of this.lookUpUIElementById.values()) {
                 if (value && value.isCustomElement) {
                     value.isReadOnly = isReadOnly;
-                    if (value.elementType == 'attachmentbarWithTextarea') {
-                        value.attachmentSettings.isViewOnly = isReadOnly;
+                    if (value.elementType == 'attachmentbarWithTextarea' && value.attachmentSettings) {
+                        value.attachmentSettings = { ...value.attachmentSettings, isViewOnly: isReadOnly };
                     }
                 }
             }
@@ -2695,6 +2704,14 @@ export class NonconformanceCommonController extends BaseComponentController {
     protected ensureDomainNcDataLoaded(): Promise<void> {
         // Check if data already loaded
         const ncData = this.domain.getNcData();
+
+        // If navigated into a child NC from a parent, trust the currently loaded data.
+        // selectedListRow still points to the parent NC (from the query builder selection),
+        // so the ncsn comparison below would incorrectly trigger a parent NC reload
+        // whenever the user switches tabs on the child NC.
+        if (this.domain.parentncsn != null) {
+            return Promise.resolve();
+        }
 
         // BUG FIX: Check if we have the CORRECT record loaded, not just ANY record
         // This fixes the issue where selecting a different record in the list and then
