@@ -139,6 +139,7 @@ import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RefreshSendAndCompleteResponseAndBUDTO;
 import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
+import com.tiptech.tipqadatamodel.util.AESUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
@@ -591,6 +592,17 @@ public class InterfaceService {
             AgentOptions agentOptions = agentInfoIterator.getAgentOptions();
             if("CRONS".equals(agentInfoIterator.getMrpType()) && "EMAIL".equals(agentInfoIterator.getAgentType())) {
                 agentOptions.tEmailOptions.smtpPwd =  agentOptions.tEmailOptions.decryptPassword(agentOptions.tEmailOptions.smtpPwd);
+                if (agentOptions.tEmailOptions.oauthClientSecret != null && !agentOptions.tEmailOptions.oauthClientSecret.isEmpty()) {
+                    // New records store AES-encrypted (all ASCII). Legacy records stored bit-shift-encrypted
+                    // (contains non-ASCII chars that can be corrupted by DB charset encoding). Detect and migrate.
+                    if (agentOptions.tEmailOptions.oauthClientSecret.chars().anyMatch(c -> c > 127)) {
+                        // Legacy bit-shift format — decrypt to plain then AES-encrypt for transport
+                        AESUtil aesUtil = new AESUtil();
+                        String plainSecret = agentOptions.tEmailOptions.decryptPassword(agentOptions.tEmailOptions.oauthClientSecret);
+                        agentOptions.tEmailOptions.oauthClientSecret = aesUtil.encrypt("passphrase", plainSecret);
+                    }
+                    // else: already AES-encrypted — pass through directly to the frontend
+                }
                 ObjectMapper mapper = new ObjectMapper();
                 AgentTEmailOptions res = mapper.readValue((String)agentInfoIterator.getAgentOptionsString(), AgentTEmailOptions.class);
                 res.tEmailOptions.smtpPwd = "";
@@ -695,9 +707,17 @@ public class InterfaceService {
                 ObjectMapper mapper = new ObjectMapper();
                 AgentTEmailOptions res = mapper.readValue((String)request.getAgentOptions(),  AgentTEmailOptions.class);
                 res.tEmailOptions.smtpPwd = res.tEmailOptions.encryptPassword(res.tEmailOptions.smtpPwd);
-                if (res.tEmailOptions.oauthClientSecret != null && !res.tEmailOptions.oauthClientSecret.isEmpty()) {
-                    res.tEmailOptions.oauthClientSecret = res.tEmailOptions.encryptPassword(res.tEmailOptions.oauthClientSecret);
+                if (res.tEmailOptions.oauthClientSecret == null || res.tEmailOptions.oauthClientSecret.isEmpty()) {
+                    // Secret not sent — preserve existing value from DB
+                    AgentOptions existingOptions = agentStatus.getAgentOptions();
+                    if (existingOptions != null && existingOptions.tEmailOptions != null
+                            && existingOptions.tEmailOptions.oauthClientSecret != null) {
+                        res.tEmailOptions.oauthClientSecret = existingOptions.tEmailOptions.oauthClientSecret;
+                    }
                 }
+                // If non-empty: the frontend sent the AES-encrypted secret — store it directly in DB.
+                // AES output is all-ASCII (hex + base64), so it is immune to DB charset encoding issues
+                // that corrupted the old bit-shift format (which produced non-ASCII characters).
                 String jsonString = mapper.writeValueAsString(res);
                 request.setAgentOptions(jsonString);
             }
@@ -743,6 +763,17 @@ public class InterfaceService {
         if("CRONS".equals(response.getAgentInfo().getMrpType()) && "EMAIL".equals(response.getAgentInfo().getAgentType())) {
             AgentOptions agentOptions = response.getAgentInfo().getAgentOptions();
             agentOptions.tEmailOptions.smtpPwd = agentOptions.tEmailOptions.decryptPassword(agentOptions.tEmailOptions.smtpPwd);
+            if (agentOptions.tEmailOptions.oauthClientSecret != null && !agentOptions.tEmailOptions.oauthClientSecret.isEmpty()) {
+                // New records store AES-encrypted (all ASCII). Legacy records stored bit-shift-encrypted
+                // (contains non-ASCII chars that can be corrupted by DB charset encoding). Detect and migrate.
+                if (agentOptions.tEmailOptions.oauthClientSecret.chars().anyMatch(c -> c > 127)) {
+                    // Legacy bit-shift format — decrypt to plain then AES-encrypt for transport
+                    AESUtil aesUtil = new AESUtil();
+                    String plainSecret = agentOptions.tEmailOptions.decryptPassword(agentOptions.tEmailOptions.oauthClientSecret);
+                    agentOptions.tEmailOptions.oauthClientSecret = aesUtil.encrypt("passphrase", plainSecret);
+                }
+                // else: already AES-encrypted — pass through directly to the frontend
+            }
             ObjectMapper mapper = new ObjectMapper();
             AgentTEmailOptions res = mapper.readValue((String)response.getAgentInfo().getAgentOptionsString(), AgentTEmailOptions.class);
             res.tEmailOptions.smtpPwd = "";
@@ -815,11 +846,17 @@ public class InterfaceService {
          * is an instance method on NotificationService and NOT static.
          */
         boolean isOAuth = request.getOauthClientId() != null
-                && !request.getOauthClientId().isEmpty()
-                && request.getOauthClientSecret() != null
-                && !request.getOauthClientSecret().isEmpty();
+                && !request.getOauthClientId().isEmpty();
 
         if (isOAuth) {
+            // Guard: an empty secret must not silently fall through to the Basic SMTP test.
+            if (request.getOauthClientSecret() == null || request.getOauthClientSecret().isEmpty()) {
+                response.setMessage("OAUTH_REQUIRED_FIELDS_MISSING");
+                return response;
+            }
+            // Frontend sends the secret AES-encrypted — decrypt to plain text before passing on.
+            AESUtil aesUtil = new AESUtil();
+            request.setOauthClientSecret(aesUtil.decrypt("passphrase", request.getOauthClientSecret()));
             response.setMessage(notificationService.testOAuthSmtpConnection(request));
         } else {
             response.setMessage(NotificationService.testSmtpConnection(
