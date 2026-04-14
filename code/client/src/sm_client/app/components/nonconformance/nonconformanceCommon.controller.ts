@@ -2116,8 +2116,8 @@ export class NonconformanceCommonController extends BaseComponentController {
             for (var value of this.lookUpUIElementById.values()) {
                 if (value && value.isCustomElement) {
                     value.isReadOnly = isReadOnly;
-                    if (value.elementType == 'attachmentbarWithTextarea') {
-                        value.attachmentSettings.isViewOnly = isReadOnly;
+                    if (value.elementType == 'attachmentbarWithTextarea' && value.attachmentSettings) {
+                        value.attachmentSettings = { ...value.attachmentSettings, isViewOnly: isReadOnly };
                     }
                 }
             }
