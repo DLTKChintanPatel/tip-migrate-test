@@ -56,4 +56,8 @@ export interface SFETraceableItemDTO {
     routeNumber?: number;
     projectDesc?: string;
     dynamicKey?: string;
+    planApprovalStatus?: string;
+    holdStepOrder?: number;
+    holdStepOrderSub?: number;
+    changeEventNum?: number;
 }

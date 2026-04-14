@@ -115,7 +115,10 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
     readonly selectedCriteria = signal<InspectionSaveCritDTO>(null);
     selectedRowIndex: number;
     readonly ipInspectInspectionGridData = signal<InspectionSaveCritDTO[]>([]);
-    currentGridRecordPk: number; // TFS-2559328: Track which record the grid data belongs to (persists across component destroy/create)
+    // COMMENTED OUT: Cache mechanism removed to fix stale data bug after reverse operation
+    // The cache added complexity without sufficient benefit since parent component already loads fresh data from server
+    // Always using fresh data ensures consistency and prevents stale cache issues
+    // currentGridRecordPk: number; // TFS-2559328: Track which record the grid data belongs to (persists across component destroy/create)
     displayLabelID: {
         "workOrder":         string,
         "ncRecNum":          string,

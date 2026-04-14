@@ -165,6 +165,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
 //        List<ChSerialMaster> serialMaster;
     public List<ChProduct> getChProducts(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getChProducts(session, chsn, businessUnit);
+    }
+
+    public List<ChProduct> getChProducts(Session session, long chsn, String businessUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChProduct> criteria = builder.createQuery(ChProduct.class);
         Root<ChProduct> root = criteria.from(ChProduct.class);
@@ -212,6 +216,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public List<ChEvaluation> getChEvaluations(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getChEvaluations(session, chsn, businessUnit);
+    }
+
+    public List<ChEvaluation> getChEvaluations(Session session, long chsn, String businessUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChEvaluation> criteria = builder.createQuery(ChEvaluation.class);
         Root<ChEvaluation> root = criteria.from(ChEvaluation.class);
@@ -272,6 +280,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public List<ChCca> getChCauseCorrectiveActions(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getChCauseCorrectiveActions(session, chsn, businessUnit);
+    }
+
+    public List<ChCca> getChCauseCorrectiveActions(Session session, long chsn, String businessUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChCca> criteria = builder.createQuery(ChCca.class);
         Root<ChCca> root = criteria.from(ChCca.class);
@@ -296,6 +308,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public List<ChClosure> getChClosures(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getChClosures(session, chsn, businessUnit);
+    }
+
+    public List<ChClosure> getChClosures(Session session, long chsn, String businessUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChClosure> criteria = builder.createQuery(ChClosure.class);
         Root<ChClosure> root = criteria.from(ChClosure.class);
@@ -838,6 +854,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public List<ChSerialEvaluation> getChSerialEvaluation(long chsn, String aLetter, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getChSerialEvaluation(session, chsn, aLetter, businessUnit);
+    }
+
+    public List<ChSerialEvaluation> getChSerialEvaluation(Session session, long chsn, String aLetter, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "chsn", chsn));

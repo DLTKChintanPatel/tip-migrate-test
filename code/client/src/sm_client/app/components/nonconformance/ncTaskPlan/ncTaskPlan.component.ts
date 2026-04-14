@@ -832,6 +832,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.resultReadOnly.set(true);
             this.dispoTaskInsAttachSettings.isViewOnly = true;
             this.resultsAttachSettings.isViewOnly = true;
+            this.ncTaskPlanCodeAttachSettings.isViewOnly = true;
+            this.ncTaskTemplateCodeAttachSettings.isViewOnly = true;
         });
     }
 
