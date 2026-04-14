@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SendNotificationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SendNotificationResponseDTO;
+import com.tiptech.tipqadatamodel.util.AESUtil;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -478,6 +479,10 @@ public class NotificationService {
      * @return "CONNECTION_SUCCESS" or a descriptive error string
      */
     public String testOAuthSmtpConnection(com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO request) {
+        logger.warn("[testOAuthSmtpConnection] ENTER — smtpServer={} port={} smtpUsername={} provider={} clientId={} tenantId={} secretLen={}",
+                request.getSmtpServer(), request.getSmtpPort(), request.getSmtpUsername(),
+                request.getOauthProvider(), request.getOauthClientId(), request.getOauthTenantId(),
+                request.getOauthClientSecret() != null ? request.getOauthClientSecret().length() : 0);
         try {
             // Build a TEmailOptions from the request so OAuthTokenService can use it
             com.tiptech.tipqadatamodel.domain.TEmailOptions emailOptions =
@@ -488,15 +493,31 @@ public class NotificationService {
             emailOptions.oauthProvider    = request.getOauthProvider();
             emailOptions.oauthClientId    = request.getOauthClientId();
             emailOptions.oauthTenantId    = request.getOauthTenantId();
-            // Encrypt the secret here — oAuthTokenService.getMicrosoft365Token()
-            // will call decryptPassword() on it, matching how it is stored in DB
-            emailOptions.oauthClientSecret =
-                    emailOptions.encryptPassword(request.getOauthClientSecret());
+            // AES-encrypt the plain-text secret so fetchMicrosoft365Token can AES-decrypt it,
+            // matching how it is now stored in DB (AES-encrypted, all ASCII — no charset issues).
+            emailOptions.oauthClientSecret = new AESUtil().encrypt("passphrase", request.getOauthClientSecret());
+            logger.warn("[testOAuthSmtpConnection] TEmailOptions built — secret AES-encrypted, encryptedLen={}",
+                    emailOptions.oauthClientSecret != null ? emailOptions.oauthClientSecret.length() : 0);
 
-            // Step 1: acquire token — throws IOException with clear message if it fails
-            String accessToken = oAuthTokenService.getMicrosoft365Token(emailOptions);
+            // Always fetch a fresh token — never use a cached one.
+            //
+            // Why: getMicrosoft365Token() shares a cache with the background cron
+            // email agent. A two-step "evict then get" approach has a race window
+            // where the cron agent can re-populate the cache with valid credentials
+            // between the eviction and the cache lookup. The test would then return
+            // the agent's freshly-cached valid token even when the user provided an
+            // invalid client secret — producing a false "Connection Success".
+            //
+            // fetchTokenForTest() contacts Azure AD directly on every call and never
+            // reads from or writes to the shared cache, eliminating the race entirely.
+            logger.warn("[testOAuthSmtpConnection] STEP 1 — calling fetchTokenForTest (cache bypassed) for clientId={} tenantId={}",
+                    emailOptions.oauthClientId, emailOptions.oauthTenantId);
+            String accessToken = oAuthTokenService.fetchTokenForTest(emailOptions);
+            logger.warn("[testOAuthSmtpConnection] STEP 1 DONE — fresh token acquired (len={})", accessToken.length());
 
             // Step 2: open a real SMTP Transport connection with the token
+            logger.warn("[testOAuthSmtpConnection] STEP 2 — creating OAuth SMTP session and connecting to {}:{}",
+                    request.getSmtpServer(), request.getSmtpPort());
             Session session = createOAuthEmailSession(
                     request.getSmtpServer(),
                     Long.toString(request.getSmtpPort()),
@@ -511,19 +532,21 @@ public class NotificationService {
                     accessToken
             );
             transport.close();
+            logger.warn("[testOAuthSmtpConnection] STEP 2 DONE — SMTP transport connected and closed successfully");
+            logger.warn("[testOAuthSmtpConnection] EXIT — result=CONNECTION_SUCCESS");
             return "CONNECTION_SUCCESS";
 
         } catch (AuthenticationFailedException e) {
-            logger.error("OAuth SMTP authentication failed: {}", e.getMessage());
+            logger.error("[testOAuthSmtpConnection] FAILED — SMTP AuthenticationFailedException: {}", e.getMessage());
             return "OAUTH_AUTHENTICATION_FAILED";
         } catch (java.io.IOException e) {
-            logger.error("OAuth token acquisition failed: {}", e.getMessage());
+            logger.error("[testOAuthSmtpConnection] FAILED — IOException (Azure AD token request): {}", e.getMessage());
             return e.getMessage();
         } catch (MessagingException e) {
-            logger.error("OAuth SMTP connection error: {}", e.getMessage());
+            logger.error("[testOAuthSmtpConnection] FAILED — MessagingException (SMTP connect): {}", e.getMessage());
             return e.getMessage();
         } catch (Exception e) {
-            logger.error("OAuth test connection unexpected error: {}", e.getMessage());
+            logger.error("[testOAuthSmtpConnection] FAILED — Unexpected {}: {}", e.getClass().getSimpleName(), e.getMessage());
             return e.getMessage();
         }
     }
