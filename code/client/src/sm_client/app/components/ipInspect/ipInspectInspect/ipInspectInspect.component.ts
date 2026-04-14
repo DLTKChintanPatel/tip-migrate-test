@@ -1842,7 +1842,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         });
         if (this.domain.selectedCriteria() && !this.domain.selectedCriteria().isTextRevised &&
             (!this.domain.selectedCriteria().result || this.domain.selectedCriteria().result.trim() === '')) {
-            this.getMemoText(this.domain.selectedCriteria().resultMtsn, this.domain.selectedCriteria().originatingBusinessUnit).then(data => {
+            this.getMemoText(this.domain.selectedCriteria().resultMtsn).then(data => {
                     if (this.domain.selectedCriteria()) {
                         this.domain.selectedCriteria().result = data;
                         this.processResultsRemarks(this.domain.selectedCriteria());
@@ -1853,7 +1853,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         }
     }
 
-    getMemoText(mtsn, businessUnit = this.userData.businessUnit) {
+    getMemoText(mtsn) {
 
         if (!mtsn || mtsn == 0) {
             return new Promise<any>((resolve) => {
@@ -1865,7 +1865,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 "moduleType":   "IP",
                 "rStatus":      "A",
                 "mtsn":         mtsn,
-                "businessUnit": businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.ipInspectInspectService.getIpMemoText(riMemoTextRequestDTO).subscribe(data => {
                 if (data.message) {
