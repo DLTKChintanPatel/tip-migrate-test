@@ -1,9 +1,7 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
-    <!-- Hidden element to trigger OnPush change detection via signal -->
-    <span [hidden]="true">{{refreshDataSource()}}</span>
     <div id="SMReportSetupParentId" class="white-bk">
-        <div class="row" [hidden]="!isFromSupplierCategoryUIConfig">
+        <div class="row" [hidden]="!isFromSupplierCategoryUIConfig()">
             <div class="col-sm-12">
                 <div class="pull-right">
                     <button id='smReportSetupButton1' [hidden]="!userData.isWebAdmin || supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
@@ -14,10 +12,10 @@
         </div>
         <tip-admin-ui-drawer 
             connectWith="#SMReportSetupParentId .tipitem"
-            [elementsArray]="adminDrawerView"
+            [elementsArray]="adminDrawerView()"
             [isVisible]="true"
             [lang]="lang()"
-            *ngIf="isFromSupplierCategoryUIConfig && userData.isWebAdmin"
+            *ngIf="isFromSupplierCategoryUIConfig() && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsSMDrawer">
         </tip-admin-ui-drawer>
         <div class="row">
@@ -25,12 +23,12 @@
                 <fieldset class="scheduler-border tipitem">
                     <legend class="scheduler-border" attr.title="{{lang().RATING_LETTER_CONTACT}}">{{lang().RATING_LETTER_CONTACT}}</legend>
                     <tip-ui-sortable
-                        connectWith="#SMReportSetupParentId .tipitem" 
-                        [(list)]="criticalView"
+                        connectWith="#SMReportSetupParentId .tipitem"
+                        [list]="criticalView()" (listChange)="criticalView.set($event)"
                         className="row tipitem"
                         [options]="sortableOptionsCriticalView"
-                        *ngIf="isFromSupplierCategoryUIConfig || (criticalView && criticalView.length > 0)">
-                        <div *ngFor="let element of criticalView"
+                        *ngIf="isFromSupplierCategoryUIConfig() || criticalView().length > 0">
+                        <div *ngFor="let element of criticalView()"
                             class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                             <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -46,11 +44,11 @@
                     <legend class="scheduler-border" attr.title="{{lang().TARGET}}">{{lang().TARGET}}</legend>
                     <tip-ui-sortable
                         connectWith="#SMReportSetupParentId .tipitem"
-                        [(list)]="targetView"
+                        [list]="targetView()" (listChange)="targetView.set($event)"
                         className="row tipitem"
                         [options]="sortableOptionTargetView"
-                        *ngIf="isFromSupplierCategoryUIConfig || (targetView && targetView.length > 0)">
-                        <div *ngFor="let element of targetView"
+                        *ngIf="isFromSupplierCategoryUIConfig() || targetView().length > 0">
+                        <div *ngFor="let element of targetView()"
                             class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                         <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -61,12 +59,12 @@
             </div>
             <div class="col-md-3">
                 <tip-ui-sortable
-                    connectWith="#SMReportSetupParentId .tipitem" 
-                    [(list)]="printView"
+                    connectWith="#SMReportSetupParentId .tipitem"
+                    [list]="printView()" (listChange)="printView.set($event)"
                     [options]="sortableOptionPrintView"
                     className="row tipitem"
-                    *ngIf="isFromSupplierCategoryUIConfig || (printView && printView.length > 0)">
-                    <div *ngFor="let element of printView"
+                    *ngIf="isFromSupplierCategoryUIConfig() || printView().length > 0">
+                    <div *ngFor="let element of printView()"
                         class="tip-ui-sortable-item"
                         [ngClass]="{'form-group col-xs-12 col-sm-12 col-md-12 col-lg-6': element.isVisible}" >
                         <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -78,12 +76,12 @@
                 <fieldset class="scheduler-border tipitem">
                     <legend class="scheduler-border" attr.title="{{lang().DESTINATION}}">{{lang().DESTINATION}}</legend>
                     <tip-ui-sortable
-                        connectWith="#SMReportSetupParentId .tipitem" 
-                        [(list)]="destinationView"
+                        connectWith="#SMReportSetupParentId .tipitem"
+                        [list]="destinationView()" (listChange)="destinationView.set($event)"
                         [options]="sortableOptionDestinationView"
                         className="row tipitem"
-                        *ngIf="isFromSupplierCategoryUIConfig || (destinationView && destinationView.length > 0)">
-                        <div *ngFor="let element of destinationView"
+                        *ngIf="isFromSupplierCategoryUIConfig() || destinationView().length > 0">
+                        <div *ngFor="let element of destinationView()"
                             class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                         <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -98,12 +96,12 @@
                 <fieldset class="scheduler-border tipitem" ui-sortable="sortableOptionsRatingAlertView" ng-model="ratingAlertView">
                     <legend class="scheduler-border" attr.title="{{lang().RATING_ALERT_NOTIFICATION_REPORT}}">{{lang().RATING_ALERT_NOTIFICATION_REPORT}}</legend>
                     <tip-ui-sortable
-                        connectWith="#SMReportSetupParentId .tipitem" 
-                        [(list)]="ratingAlertView"
+                        connectWith="#SMReportSetupParentId .tipitem"
+                        [list]="ratingAlertView()" (listChange)="ratingAlertView.set($event)"
                         [options]="sortableOptionsCriticalView"
                         className="row tipitem"
-                        *ngIf="isFromSupplierCategoryUIConfig || (ratingAlertView && ratingAlertView.length > 0)">
-                        <div *ngFor="let element of ratingAlertView"
+                        *ngIf="isFromSupplierCategoryUIConfig() || ratingAlertView().length > 0">
+                        <div *ngFor="let element of ratingAlertView()"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                         <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>

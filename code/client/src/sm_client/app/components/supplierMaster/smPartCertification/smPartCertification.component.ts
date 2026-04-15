@@ -405,7 +405,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             e.data.siteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
             e.data.skipLotApproved = 'F';
             e.data.certificationFlag = 'F';
-            if (this.hostOrganizationList.length == 1) {
+            if (this.hostOrganizationList().length == 1) {
                 e.data.hostOrganization = this.hostOrganizationList()[0].name;
             }
         };

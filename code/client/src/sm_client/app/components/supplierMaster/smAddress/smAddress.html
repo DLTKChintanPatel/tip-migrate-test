@@ -1,9 +1,7 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
-    <!-- Hidden element to trigger OnPush change detection via signal -->
-    <span [hidden]="true">{{refreshDataSource()}}</span>
     <div id="SMAddressParentId" class="white-bk">
-        @if (!activateBySiteCode && !isFromSupplierCategoryUIConfig) {
+        @if (!activateBySiteCode() && !isFromSupplierCategoryUIConfig()) {
             <div class="row">
                 <span style="display:inline-block">
                     <button id='smAddressButton1' class="btn btn-default" [disabled]="addressEdited || !hasPrevious()" (click)="first()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -15,7 +13,7 @@
                 </span>
             </div>
         }
-        @if (activateBySiteCode && !isFromSupplierCategoryUIConfig) {
+        @if (activateBySiteCode() && !isFromSupplierCategoryUIConfig()) {
             <div class="row">
                 <span style="display:inline-block" class="pull-left">
                     <button id='smAddressButton7' class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
@@ -23,7 +21,7 @@
                 </span>
             </div>
         }
-        <div class="row" [hidden]="!isFromSupplierCategoryUIConfig">
+        <div class="row" [hidden]="!isFromSupplierCategoryUIConfig()">
             <div class="col-sm-12">
                 <div class="pull-right">
                     <button id='smAddressButton9' [hidden]="!userData.isWebAdmin || supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
@@ -33,23 +31,23 @@
             </div>
         </div>
 
-        @if (isFromSupplierCategoryUIConfig && userData.isWebAdmin) {
+        @if (isFromSupplierCategoryUIConfig() && userData.isWebAdmin) {
             <tip-admin-ui-drawer
                 connectWith="#SMAddressParentId .tipitem"
-                [elementsArray]="adminDrawerView"
+                [elementsArray]="adminDrawerView()"
                 [isVisible]="true"
                 [lang]="lang()"
                 [sortableOptions]="sortableOptionsSMDrawer">
             </tip-admin-ui-drawer>
         }
         <div>
-            @if (isFromSupplierCategoryUIConfig || (criticalView && criticalView.length > 0)) {
+            @if (isFromSupplierCategoryUIConfig() || (criticalView().length > 0)) {
                 <tip-ui-sortable
                     connectWith="#SMAddressParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="criticalView"
+                    [list]="criticalView()" (listChange)="criticalView.set($event)"
                     [options]="sortableOptionsCriticalView">
-                    @for (element of criticalView; track element) {
+                    @for (element of criticalView(); track element) {
                         <div class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                             <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>

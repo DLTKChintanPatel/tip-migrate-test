@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChildren, QueryList, ChangeDetectionStrategy, viewChild, viewChildren, effect } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChildren, QueryList, ChangeDetectionStrategy, viewChild, viewChildren, effect, signal } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -69,9 +69,9 @@ import { TipValidationTypeInfoComponent } from "../../tipBasicComponents/tip-val
 })
 export class SmGeneralComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smGeneralData: SupplierListResultDTOExt;
-    criticalView: TipQaUiElement[] = [];
-    standardView: TipQaUiElement[] = [];
-    quantityView: TipQaUiElement[] = [];
+    criticalView = signal<TipQaUiElement[]>([]);
+    standardView = signal<TipQaUiElement[]>([]);
+    quantityView = signal<TipQaUiElement[]>([]);
     sortableOptionsCriticalView: TipUiSortableOptions;
     sortableOptionsQuantityView: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
@@ -135,10 +135,10 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     ngOnInit(): void {
         super.onInit();
         this.stateName = this.navigationService.getCurrentState().name;
-        this.isFromSupplierCategoryUIConfig = false;
+        this.isFromSupplierCategoryUIConfig.set(false);
 
         if (this.stateName.includes('suppliercategoryuiconfig')) {
-            this.isFromSupplierCategoryUIConfig = true;
+            this.isFromSupplierCategoryUIConfig.set(true);
             this.supplierCategoryDomain.isFromSuppplierUiConfig = true;
             this.domain.clear();
             this.smRecord = null;
@@ -161,7 +161,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         }
 
         if (this.domain.supplierSelected && !this.domain.isCreating) {
-            this.isSmGeneralViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || this.isFromSupplierCategoryUIConfig);
+            this.isSmGeneralViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || this.isFromSupplierCategoryUIConfig());
             this.loadGVendor();
         }
 
@@ -250,7 +250,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     ngAfterViewInit(): void {
-        if (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
+        if (this.isFromSupplierCategoryUIConfig() && this.userData.isWebAdmin) {
             this.adminUiDrawer().handleAdminUIPaneOpenClose("SMGeneralParentId", false);
         }
         this.initUISortingOptions();
@@ -275,7 +275,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     /**Set scrren in view only mode */
     setScreenViewOnly(): void {
         this.isSmGeneralViewOnly = true;
-        let combinedArrayOfAllSection: TipQaUiElement[][] = [ this.criticalView, this.quantityView, this.standardView, this.adminDrawerView ];
+        let combinedArrayOfAllSection: TipQaUiElement[][] = [ this.criticalView(), this.quantityView(), this.standardView(), this.adminDrawerView() ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
@@ -318,7 +318,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.sortableOptionsStandardView = this.getSortableOptionsProperties("standardView");
 
         if (this.userData.isWebAdmin == false
-            || this.isFromSupplierCategoryUIConfig == false
+            || this.isFromSupplierCategoryUIConfig() == false
             || (this.supplierCategoryDomain && this.supplierCategoryDomain.isSrSetupReadOnly)) {
             this.sortableOptionsSMDrawer = {
                 "disabled": true};
@@ -358,17 +358,17 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     updateSMGeneral(): void {
-        if(this.isFromSupplierCategoryUIConfig) {
+        if(this.isFromSupplierCategoryUIConfig()) {
             console.log('updateSMGeneral');
             this.updateCustomElementValidations();
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.vendorTypeValidate = this.lookUpUIElementById.get('vtype').validationType;
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.parentVNumberValidate = this.lookUpUIElementById.get('parentSupplierID').validationType;
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.lockParentVNumberFld = this.lookUpUIElementById.get('parentSupplierID').isLocked ? 'T' : 'F';
             this.removeSrCategoryFromAdminDrawerView();
-            let criticalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
-            let quantityView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.quantityView, true);
-            let standardView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
-            let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+            let criticalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
+            let quantityView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.quantityView(), true);
+            let standardView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.standardView(), true);
+            let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
 
             let uiLayout: Record<string, TipQaUiElement[]> = {
                 "criticalView":    criticalView,
@@ -385,17 +385,17 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     removeSrCategoryFromAdminDrawerView(): void {
-        let srCategoryElement: TipQaUiElement = this.adminDrawerView.find(item => item.id === 'srCategory');
-        let index: number = this.adminDrawerView.indexOf(srCategoryElement);
+        let srCategoryElement: TipQaUiElement = this.adminDrawerView().find(item => item.id === 'srCategory');
+        let index: number = this.adminDrawerView().indexOf(srCategoryElement);
         if (!isNullOrEmpty(srCategoryElement) && index > -1) {
-            this.adminDrawerView.splice(index, 1);
-            this.criticalView.push(srCategoryElement);
+            this.adminDrawerView.update(arr => { const copy = [...arr]; copy.splice(index, 1); return copy; });
+            this.criticalView.update(arr => [...arr, srCategoryElement]);
         }
     }
 
     initAttachmentBars(): void {
         this.commentsAttachSettings = {
-            "isViewOnly":          this.isFromSupplierCategoryUIConfig,
+            "isViewOnly":          this.isFromSupplierCategoryUIConfig(),
             "moduleType":          "SR",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -428,13 +428,13 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     defaultUiFields(): void {
-        this.standardView = [
+        this.standardView.set([
 
-        ];
-        this.adminDrawerView = [
+        ]);
+        this.adminDrawerView.set([
 
-        ];
-        this.criticalView = [
+        ]);
+        this.criticalView.set([
             {
                 "id":             "supplier",
                 "elementType":    "input",
@@ -461,9 +461,9 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "bindValue":           "parentSupplierID",
                 "ngChangeEvent":       this.dataModified.bind(this),
                 "ngClickEvent":        this.openSupplierFindFormForParentSupplier.bind(this),
-                "isLockIconVisible":   this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
-                "isLookupIconVisible": this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
-                "isNullIconVisible":   this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
+                "isLockIconVisible":   this.isFromSupplierCategoryUIConfig() && this.userData.isWebAdmin,
+                "isLookupIconVisible": this.isFromSupplierCategoryUIConfig() && this.userData.isWebAdmin,
+                "isNullIconVisible":   this.isFromSupplierCategoryUIConfig() && this.userData.isWebAdmin,
                 "isDrilldown":         true,
                 "drilldownClickEvent": this.supplierDrillDownOpen.bind(this),
                 "helpdoc_key":         "PARENT_SUPPLIER_ID"
@@ -578,9 +578,9 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "bindValue":               "vtype",
                 "dropdownselection":       "smSupplierType",
                 "ngChangeEvent":           this.onSupplierTypeChange.bind(this),
-                "isLookupIconVisible":     (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin),
-                "isNullIconVisible":       (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin),
-                "isValidationIconVisible": (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin),
+                "isLookupIconVisible":     (this.isFromSupplierCategoryUIConfig() && this.userData.isWebAdmin),
+                "isNullIconVisible":       (this.isFromSupplierCategoryUIConfig() && this.userData.isWebAdmin),
+                "isValidationIconVisible": (this.isFromSupplierCategoryUIConfig() && this.userData.isWebAdmin),
                 "helpdoc_key":             "SUPPLIER_TYPE"
             },
         
@@ -625,8 +625,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "bindValue":      "hostLastImportDate",
                 "helpdoc_key":    "DATE_LAST_LOGGED_IN "
             }
-    ];
-        this.quantityView = [
+    ]);
+        this.quantityView.set([
             {
                 "id":             "lastReceipt",
                 "elementType":    "date",
@@ -669,11 +669,11 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "zoomMemoEvent":       this.openZoomMemoForm.bind(this),
                 "helpdoc_key":         "COMMENTS_GLOBAL"
             }
-        ];
-        if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
-            [ ...this.criticalView,
-                ...this.standardView,
-                ...this.quantityView
+        ]);
+        if (this.isFromSupplierCategoryUIConfig() && this.supplierCategoryDomain) {
+            [ ...this.criticalView(),
+                ...this.standardView(),
+                ...this.quantityView()
     ]
                 .forEach(element => {
                     if (element) {
@@ -691,13 +691,13 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "displayLabelID":'CALIBRATION_SUPPLIER',
                 "bindValue": 'calibrationSupplier',
                 "drawRedBorder": false,
-                "isReadOnly": this.isFromSupplierCategoryUIConfig,
+                "isReadOnly": this.isFromSupplierCategoryUIConfig(),
                 "ngChangeEvent": this.changeCalibrationSupplier.bind(this)},
             {
                 "id": "suppressEscalationEmail",
                 "displayLabelID":'SUPPRESS_ESCALATION_EMAIL',
                 "bindValue": 'suppressEscalationEmail',
-                "isReadOnly": this.isFromSupplierCategoryUIConfig,
+                "isReadOnly": this.isFromSupplierCategoryUIConfig(),
                 "drawRedBorder": false,
                 "ngChangeEvent": this.dataModified.bind(this)},
             {
@@ -705,7 +705,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "displayLabelID":'ASSET_MANUFACTURER',
                 "bindValue": 'supplierLimitedToToolManufacturing',
                 "drawRedBorder": false,
-                "isReadOnly": this.isFromSupplierCategoryUIConfig,
+                "isReadOnly": this.isFromSupplierCategoryUIConfig(),
                 "ngChangeEvent": this.dataModified.bind(this)}
     ];
     }
@@ -751,9 +751,9 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         return super.loadUILayout(params).then(result => {
             if (result && lodash.isString(result.layoutObject)) {
                 let newUiLayoutObj: Record<string, TipQaUiElement[]> = JSON.parse(result.layoutObject);
-                this.fieldsToBeWipedOut(this.criticalView, newUiLayoutObj);
-                this.fieldsToBeWipedOut(this.standardView, newUiLayoutObj);
-                this.fieldsToBeWipedOut(this.quantityView, newUiLayoutObj);
+                this.fieldsToBeWipedOut(this.criticalView(), newUiLayoutObj);
+                this.fieldsToBeWipedOut(this.standardView(), newUiLayoutObj);
+                this.fieldsToBeWipedOut(this.quantityView(), newUiLayoutObj);
             }
         });
     }
@@ -905,7 +905,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
 
     stepsToPerformAfterCustomDataHandled(): void {
         this.tempCurrSiteCode = this.domain.getCurrentSiteCode();
-        this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+        this.assingViewDataSources(this.criticalView(), this.quantityView(), this.standardView(), this.adminDrawerView());
         this.getSrSetupRecord(this.smRecord).then(data => {
             this.domain.setSrSetup(data);
             this.loadUILayout();
@@ -939,15 +939,15 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     validateRequiredField(): boolean {
         let isValid: boolean = true;
 
-        this.criticalView.forEach((element) => {
+        this.criticalView().forEach((element) => {
             isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
         });
 
-        this.quantityView.forEach((element) => {
+        this.quantityView().forEach((element) => {
             isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
         });
 
-        this.standardView.forEach((element) => {
+        this.standardView().forEach((element) => {
             isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
         });
 
@@ -1006,7 +1006,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
 
     populateCheckboxGroupViewArray() {
         this.assetManagementArray = this.getAssetManagementArray();
-        if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
+        if (this.isFromSupplierCategoryUIConfig() && this.supplierCategoryDomain) {
             this.assetManagementArray.forEach(element => {
                 if(element) {
                     element.localizationService = this.supplierCategoryDomain.localizationService;
@@ -1019,9 +1019,9 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(): Promise<any> {
        this.populateCheckboxGroupViewArray();
-        let srCategory: string = this.isFromSupplierCategoryUIConfig ?
+        let srCategory: string = this.isFromSupplierCategoryUIConfig() ?
             lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory') : this.domain.srSetup.srCategory;
-        let typeRev: number = this.isFromSupplierCategoryUIConfig ?
+        let typeRev: number = this.isFromSupplierCategoryUIConfig() ?
             lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev') : this.domain.srSetup.srCategoryRev;
         if (this.supplierCategoryDomain && this.supplierCategoryDomain.isCategoryCreating) {
             srCategory = "";
@@ -1042,18 +1042,18 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     let uiLayoutObj: Record<string, TipQaUiElement[]> = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
                         let allSavedElements: Map<string|number, TipQaUiElement> = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements: Map<string|number, TipQaUiElement> = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.adminDrawerView ]);
+                        let allDefaultElements: Map<string|number, TipQaUiElement> = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(), this.quantityView(), this.standardView(), this.adminDrawerView() ]);
                         if (uiLayoutObj.criticalView) {
-                            this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                            this.criticalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.quantityView) {
-                            this.quantityView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.quantityView, this.quantityView, allSavedElements, allDefaultElements);
+                            this.quantityView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.quantityView, this.quantityView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.standardView) {
-                            this.standardView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
+                            this.standardView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.adminDrawerView) {
-                            this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                            this.adminDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements));
                         }
                     }
                 } else {
@@ -1063,8 +1063,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                         // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-                this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-                let combinedArrayOfAllSection: TipQaUiElement[][] = [ this.criticalView, this.quantityView, this.standardView, this.adminDrawerView ];
+                this.assingViewDataSources(this.criticalView(), this.quantityView(), this.standardView(), this.adminDrawerView());
+                let combinedArrayOfAllSection: TipQaUiElement[][] = [ this.criticalView(), this.quantityView(), this.standardView(), this.adminDrawerView() ];
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.enableDisableField();
                 if (this.smRecord) {
@@ -1078,7 +1078,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 $('#comments').attr('contenteditable', !(this.lookUpUIElementById.get("comments").isReadOnly) == true ? "true": "false");
-                if (this.isFromSupplierCategoryUIConfig) {
+                if (this.isFromSupplierCategoryUIConfig()) {
                     this.uiConfigSetup();
                 }
                 this.loadCustomElementsData(this.smRecord, true);
@@ -1133,8 +1133,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.adminDrawerView.length; i++) {
-                let hiddenElement = this.adminDrawerView[i];
+            for (let i = 0; i < this.adminDrawerView().length; i++) {
+                let hiddenElement = this.adminDrawerView()[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
@@ -1147,16 +1147,16 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 this.lookUpUIElementById.delete(element)
                 elmentToMove.isVisible = true;
                 elmentToMove.isValidationIconDisabled = true;
-                this.criticalView = this.criticalView.filter((el) => {
+                this.criticalView.set(this.criticalView().filter((el) => {
                     return el.id != element;
-                });
-                this.standardView = this.standardView.filter((el) => {
+                }));
+                this.standardView.set(this.standardView().filter((el) => {
                     return el.id != element;
-                });
-                this.quantityView = this.quantityView.filter((el) => {
+                }));
+                this.quantityView.set(this.quantityView().filter((el) => {
                     return el.id != element;
-                });
-                this.adminDrawerView.push(elmentToMove);
+                }));
+                this.adminDrawerView.update(arr => [...arr, elmentToMove]);
                 this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
         }
@@ -1176,10 +1176,10 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         let srCategory: string = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
         let typeRev: number = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
 
-        let criticalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
-        let quantityView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.quantityView, true);
-        let standardView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
-        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let criticalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
+        let quantityView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.quantityView(), true);
+        let standardView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.standardView(), true);
+        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
 
         let uiLayout: Record<string, TipQaUiElement[]> = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "adminDrawerView": adminDrawerView };
         let uiLayoutString: string = JSON.stringify(uiLayout);  // Angular toJson strips out any $$ properties.
@@ -1207,12 +1207,12 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     activateTypeCodeSetup(): void {
-        let combinedArrayOfAllSection: TipQaUiElement[][] = [ this.criticalView, this.quantityView, this.standardView, this.adminDrawerView ];
+        let combinedArrayOfAllSection: TipQaUiElement[][] = [ this.criticalView(), this.quantityView(), this.standardView(), this.adminDrawerView() ];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     assignTypeCodeChangeEvent(): void {
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.quantityView(), this.standardView(), this.adminDrawerView() ];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSMGeneral.bind(this));
     }
 
@@ -1373,7 +1373,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     updateViews(): void {
         this.formatDate();
         this.loadMemoText();
-        this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+        this.assingViewDataSources(this.criticalView(), this.quantityView(), this.standardView(), this.adminDrawerView());
     }
 
     loadMemoText(): void {
@@ -1435,7 +1435,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     loadGVendor(): void {
-        if (this.isFromSupplierCategoryUIConfig) {
+        if (this.isFromSupplierCategoryUIConfig()) {
             return;
         }
         let gVendorRequestDto: GVendorRequestDTO = {

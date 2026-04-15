@@ -20,10 +20,10 @@
         <tip-ui-sortable
             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
             className="row tipitem margin-betn-divs"
-            [(list)]="historyHeader"
+            [list]="historyHeader()" (listChange)="historyHeader.set($event)"
             [options]="sortableOptionsHistoryHeaderView"
-            *ngIf="isFromSupplierCategoryUIConfig || (historyHeader && historyHeader.length > 0)">
-            <div *ngFor="let element of historyHeader"
+            *ngIf="isFromSupplierCategoryUIConfig() || historyHeader().length > 0">
+            <div *ngFor="let element of historyHeader()"
                 class="tip-ui-sortable-item"
                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -51,10 +51,10 @@
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
                                             className="row tipitem margin-betn-divs"
-                                            [(list)]="riDeliveryPieces"
+                                            [list]="riDeliveryPieces()" (listChange)="riDeliveryPieces.set($event)"
                                             [options]="sortableOptionsRiDeliveryPiecesView"
-                                            *ngIf="isFromSupplierCategoryUIConfig || (riDeliveryPieces && riDeliveryPieces.length > 0)">
-                                            <div *ngFor="let element of riDeliveryPieces"
+                                            *ngIf="isFromSupplierCategoryUIConfig() || riDeliveryPieces().length > 0">
+                                            <div *ngFor="let element of riDeliveryPieces()"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -66,10 +66,10 @@
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
                                             className="row tipitem margin-betn-divs"
-                                            [(list)]="riDeliveryLots"
+                                            [list]="riDeliveryLots()" (listChange)="riDeliveryLots.set($event)"
                                             [options]="sortableOptionsRiDeliveryLotsView"
-                                            *ngIf="isFromSupplierCategoryUIConfig || (riDeliveryLots && riDeliveryLots.length > 0)">
-                                            <div *ngFor="let element of riDeliveryLots"
+                                            *ngIf="isFromSupplierCategoryUIConfig() || riDeliveryLots().length > 0">
+                                            <div *ngFor="let element of riDeliveryLots()"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -84,10 +84,10 @@
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
                                             className="row tipitem margin-betn-divs"
-                                            [(list)]="riQualityPieces"
+                                            [list]="riQualityPieces()" (listChange)="riQualityPieces.set($event)"
                                             [options]="sortableOptionsRiQualityPiecesView"
-                                            *ngIf="isFromSupplierCategoryUIConfig || (riQualityPieces && riQualityPieces.length > 0)">
-                                            <div *ngFor="let element of riQualityPieces"
+                                            *ngIf="isFromSupplierCategoryUIConfig() || riQualityPieces().length > 0">
+                                            <div *ngFor="let element of riQualityPieces()"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -102,10 +102,10 @@
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
                                             className="row tipitem margin-betn-divs"
-                                            [(list)]="riQualityLots"
+                                            [list]="riQualityLots()" (listChange)="riQualityLots.set($event)"
                                             [options]="sortableOptionsRiQualityLotsView"
-                                            *ngIf="isFromSupplierCategoryUIConfig || (riQualityLots && riQualityLots.length > 0)">
-                                            <div *ngFor="let element of riQualityLots"
+                                            *ngIf="isFromSupplierCategoryUIConfig() || riQualityLots().length > 0">
+                                            <div *ngFor="let element of riQualityLots()"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -139,10 +139,10 @@
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
                                             className="row tipitem margin-betn-divs"
-                                            [(list)]="ncRating"
+                                            [list]="ncRating()" (listChange)="ncRating.set($event)"
                                             [options]="sortableOptionsNcRatingView"
-                                            *ngIf="isFromSupplierCategoryUIConfig || (ncRating && ncRating.length > 0)">
-                                            <div *ngFor="let element of ncRating"
+                                            *ngIf="isFromSupplierCategoryUIConfig() || ncRating().length > 0">
+                                            <div *ngFor="let element of ncRating()"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -158,10 +158,10 @@
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
                                             className="row tipitem margin-betn-divs"
-                                            [(list)]="caRating"
+                                            [list]="caRating()" (listChange)="caRating.set($event)"
                                             [options]="sortableOptionsCaRatingView"
-                                            *ngIf="isFromSupplierCategoryUIConfig || (caRating && caRating.length > 0)">
-                                            <div *ngFor="let element of caRating"
+                                            *ngIf="isFromSupplierCategoryUIConfig() || caRating().length > 0">
+                                            <div *ngFor="let element of caRating()"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -196,10 +196,10 @@
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
                                             className="row tipitem margin-betn-divs"
-                                            [(list)]="poRatingQty"
+                                            [list]="poRatingQty()" (listChange)="poRatingQty.set($event)"
                                             [options]="sortableOptionsPoQuantityView"
-                                            *ngIf="isFromSupplierCategoryUIConfig || (poRatingQty && poRatingQty.length > 0)">
-                                            <div *ngFor="let element of poRatingQty"
+                                            *ngIf="isFromSupplierCategoryUIConfig() || poRatingQty().length > 0">
+                                            <div *ngFor="let element of poRatingQty()"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -211,10 +211,10 @@
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
                                             className="row tipitem margin-betn-divs"
-                                            [(list)]="poRatingPct"
+                                            [list]="poRatingPct()" (listChange)="poRatingPct.set($event)"
                                             [options]="sortableOptionsPoPercentageView"
-                                            *ngIf="isFromSupplierCategoryUIConfig || (poRatingPct && poRatingPct.length > 0)">
-                                            <div *ngFor="let element of poRatingPct"
+                                            *ngIf="isFromSupplierCategoryUIConfig() || poRatingPct().length > 0">
+                                            <div *ngFor="let element of poRatingPct()"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -249,10 +249,10 @@
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
                                             className="row tipitem margin-betn-divs"
-                                            [(list)]="individualView"
+                                            [list]="individualView()" (listChange)="individualView.set($event)"
                                             [options]="sortableOptionsIndividualView"
-                                            *ngIf="isFromSupplierCategoryUIConfig || (individualView && individualView.length > 0)">
-                                            <div *ngFor="let element of individualView"
+                                            *ngIf="isFromSupplierCategoryUIConfig() || individualView().length > 0">
+                                            <div *ngFor="let element of individualView()"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -267,10 +267,10 @@
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
                                             className="row tipitem margin-betn-divs"
-                                            [(list)]="ratingOverall"
+                                            [list]="ratingOverall()" (listChange)="ratingOverall.set($event)"
                                             [options]="sortableOptionsRatingOverallView"
-                                            *ngIf="isFromSupplierCategoryUIConfig || (ratingOverall && ratingOverall.length > 0)">
-                                            <div *ngFor="let element of ratingOverall"
+                                            *ngIf="isFromSupplierCategoryUIConfig() || ratingOverall().length > 0">
+                                            <div *ngFor="let element of ratingOverall()"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -285,10 +285,10 @@
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
                                             className="row tipitem margin-betn-divs"
-                                            [(list)]="ratingDelivery"
+                                            [list]="ratingDelivery()" (listChange)="ratingDelivery.set($event)"
                                             [options]="sortableOptionsRatingDeliveryView"
-                                            *ngIf="isFromSupplierCategoryUIConfig || (ratingDelivery && ratingDelivery.length > 0)">
-                                            <div *ngFor="let element of ratingDelivery"
+                                            *ngIf="isFromSupplierCategoryUIConfig() || ratingDelivery().length > 0">
+                                            <div *ngFor="let element of ratingDelivery()"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -303,10 +303,10 @@
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
                                             className="row tipitem margin-betn-divs"
-                                            [(list)]="ratingQuality"
+                                            [list]="ratingQuality()" (listChange)="ratingQuality.set($event)"
                                             [options]="sortableOptionsRatingQualityView"
-                                            *ngIf="isFromSupplierCategoryUIConfig || (ratingQuality && ratingQuality.length > 0)">
-                                            <div *ngFor="let element of ratingQuality"
+                                            *ngIf="isFromSupplierCategoryUIConfig() || ratingQuality().length > 0">
+                                            <div *ngFor="let element of ratingQuality()"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
