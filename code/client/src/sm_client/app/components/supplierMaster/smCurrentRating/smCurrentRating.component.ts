@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, inject, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, signal, viewChild, viewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, viewChild, viewChildren } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -41,7 +41,6 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
     ]
 })
 export class SmCurrentRatingComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    private readonly cdr = inject(ChangeDetectorRef);
     criticalView: TipQaUiElement[] = [];
     ratingSummary: TipQaUiElement[] = [];
     ratingGoals: TipQaUiElement[] = [];
@@ -633,7 +632,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                 }
                 // this.updateViews();
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
-                this.cdr.markForCheck();
+                this.refreshDataSource.update(v => v + 1);
             });
         });
     }
@@ -728,7 +727,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                     // this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
                     this.loadGVendor();
                 }
-                this.cdr.markForCheck();
+                this.refreshDataSource.update(v => v + 1);
             });
     }
 
@@ -769,7 +768,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                     this.loadUILayout();
                     // this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
                 }
-                this.cdr.markForCheck();
+                this.refreshDataSource.update(v => v + 1);
             });
     }
 

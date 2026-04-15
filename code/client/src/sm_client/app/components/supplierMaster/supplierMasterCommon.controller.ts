@@ -1,4 +1,5 @@
 import * as lodash from 'lodash';
+import { signal } from '@angular/core';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
@@ -39,6 +40,7 @@ export interface SrCategoryList extends SrCategoryDTO {
 }
 
 export class SupplierMasterCommonController extends BaseComponentController {
+    refreshDataSource = signal<number>(0);
     messageDialogBoxService: MessageDialogBoxService;
     currentSupplier: SupplierListResultDTOExt;
     activateBySiteCode: boolean;

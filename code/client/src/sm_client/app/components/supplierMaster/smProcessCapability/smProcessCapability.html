@@ -6,7 +6,7 @@
                 <button id='smProcessCapabilityButton1' class="btn btn-default" [disabled]="isSmProcessViewOnly()" (click)="openProcessCodeSelectGrid()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button id='smProcessCapabilityButton2' class="btn btn-default" [disabled]="isSmProcessViewOnly || domain.dataEdited" (click)="clickDeleteModal()">
+                <button id='smProcessCapabilityButton2' class="btn btn-default" [disabled]="isSmProcessViewOnly() || domain.dataEdited" (click)="clickDeleteModal()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
             </div>

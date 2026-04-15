@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, inject, OnDestroy, OnInit, ViewChildren, QueryList, ChangeDetectionStrategy, signal, viewChild, viewChildren, effect } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChildren, QueryList, ChangeDetectionStrategy, viewChild, viewChildren, effect } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -68,7 +68,6 @@ import { TipValidationTypeInfoComponent } from "../../tipBasicComponents/tip-val
     ]
 })
 export class SmGeneralComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    private readonly cdr = inject(ChangeDetectorRef);
     smGeneralData: SupplierListResultDTOExt;
     criticalView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
@@ -106,8 +105,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     supplierFindFormViewChild = viewChild<SupplierFindFormComponent>(SupplierFindFormComponent);
     dataSegmentFindFormViewChild = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
     elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
-    refreshDataSource = signal<number>(0);
-    
+
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smGeneralService: SmGeneralService, router: Router) {
         super('smGeneral', domain, tipSharedService, notificationService, supplierMasterService, router);
 
@@ -894,7 +892,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                             this.stepsToPerformAfterCustomDataHandled();
                         }
                     }
-                    this.cdr.markForCheck();
+                    this.refreshDataSource.update(v => v + 1);
                 });
             } else {
                 this.warningMessage = this.lang().SUPPLIER_NUMBER + " " + this.smRecord.supplier + " " + this.lang().SUPPLIER_SUBTIER_TYPE_WARNING;
@@ -1454,7 +1452,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 this.orignalSmRecord = lodash.cloneDeep(data);
                 this.assignDataTosmRecord(data);
             }
-            this.cdr.markForCheck();
+            this.refreshDataSource.update(v => v + 1);
         });
         }
 

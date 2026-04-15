@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ChangeDetectionStrategy, signal, viewChild, viewChildren, effect } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ChangeDetectionStrategy, viewChild, viewChildren, effect } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -76,9 +76,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     disableDelete: boolean;
     elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
 
-    // Refresh signal for triggering UI updates after async operations with OnPush
-    // Public so template can read it, causing change detection to run
-    refreshDataSource = signal<number>(0);
+
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smAddressService: SmAddressService, router: Router) {
         super('smAddress', domain, tipSharedService, notificationService, supplierMasterService, router);
