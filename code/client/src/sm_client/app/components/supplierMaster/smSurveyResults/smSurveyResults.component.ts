@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, signal, viewChild, viewChildren, effect } from "@angular/core";
+import { AfterViewInit, ChangeDetectorRef, Component, inject, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, signal, viewChild, viewChildren, effect } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -55,6 +55,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/ap
     ]
 })
 export class SmSurveyResultsComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
+    private readonly cdr = inject(ChangeDetectorRef);
     lookUp: any;
     smRecord: any;
     smSurveyResultsData: any;
@@ -293,6 +294,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                     this.updateViews();
                     this.loadUILayout();
                 }
+                this.cdr.markForCheck();
             });
     }
 
@@ -761,6 +763,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 this.loadCustomElementsData(this.smRecord, false);
                 this.updateViews();
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
+                this.cdr.markForCheck();
             });
         });
     }

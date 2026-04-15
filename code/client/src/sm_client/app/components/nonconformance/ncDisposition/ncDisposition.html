@@ -129,7 +129,7 @@
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
                     }
-                    @if (isFromNcUIConfig() || (childView() && childView().length > 0) && !isNullOrUndefined(ncLineItem?.childNc)) {
+                    @if (isFromNcUIConfig() || (childView() && childView().length > 0)) {
                         <tip-ui-sortable
                             connectWith="#NCDispositionId .tipitem"
                             className="row tipitem margin-betn-divs"

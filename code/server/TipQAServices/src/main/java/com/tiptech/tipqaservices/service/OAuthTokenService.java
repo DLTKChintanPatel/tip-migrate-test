@@ -4,6 +4,7 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import com.tiptech.tipqadatamodel.util.AESUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Service;
@@ -89,24 +90,26 @@ public class OAuthTokenService {
             throws IOException, InterruptedException {
 
         String cacheKey = buildCacheKey(emailOptions);
+        logger.warn("[getMicrosoft365Token] ENTER — cacheKey={}", cacheKey);
         CachedToken cached = tokenCache.get(cacheKey);
 
         if (cached != null && cached.isValid()) {
-            logger.debug("OAuth cache hit for clientId={}", emailOptions.oauthClientId);
+            logger.warn("[getMicrosoft365Token] Cache HIT — returning cached token (expires={})", cached.expiresAt);
             return cached.accessToken;
         }
 
-        logger.info("Fetching new OAuth token from Azure AD for clientId={}",
-                emailOptions.oauthClientId);
+        if (cached != null) {
+            logger.warn("[getMicrosoft365Token] Cache EXPIRED — fetching fresh token for clientId={}", emailOptions.oauthClientId);
+        } else {
+            logger.warn("[getMicrosoft365Token] Cache MISS — no entry for this key, fetching fresh token for clientId={}", emailOptions.oauthClientId);
+        }
 
         String accessToken = fetchMicrosoft365Token(emailOptions);
 
         // Cache for 55 minutes — actual expiry is 60 min but we refresh 5 min early
-        tokenCache.put(cacheKey, new CachedToken(accessToken,
-                Instant.now().plusSeconds(3300)));
-
-        logger.info("OAuth token acquired and cached for clientId={}",
-                emailOptions.oauthClientId);
+        Instant expiresAt = Instant.now().plusSeconds(3300);
+        tokenCache.put(cacheKey, new CachedToken(accessToken, expiresAt));
+        logger.warn("[getMicrosoft365Token] Token cached — cacheKey={} expiresAt={}", cacheKey, expiresAt);
         return accessToken;
     }
 
@@ -141,6 +144,47 @@ public class OAuthTokenService {
         logger.info("OAuth token cache cleared");
     }
 
+    /**
+     * Evicts the cached token for a specific OAuth app + mailbox combination.
+     * Used when OAuth credentials are updated so the next email send fetches
+     * a fresh token with the new credentials.
+     */
+    public void evictToken(TEmailOptions emailOptions) {
+        String cacheKey = buildCacheKey(emailOptions);
+        boolean wasPresent = tokenCache.remove(cacheKey) != null;
+        logger.warn("[evictToken] cacheKey={} wasPresent={}", cacheKey, wasPresent);
+    }
+
+    /**
+     * Fetches a fresh token directly from Azure AD for test-connection use.
+     *
+     * Unlike {@link #getMicrosoft365Token}, this method NEVER reads from or
+     * writes to the token cache. Every call contacts Azure AD directly with
+     * the credentials supplied in {@code emailOptions}.
+     *
+     * Why a separate method:
+     *   getMicrosoft365Token uses a cache shared with the cron email agent.
+     *   A two-step "evict then get" pattern has a race window: the cron agent
+     *   can re-populate the cache with a valid token between the eviction and
+     *   the lookup, causing a test with an invalid secret to succeed because it
+     *   gets the agent's freshly-cached valid token instead of fetching its own.
+     *   By bypassing the cache entirely, each test call validates exactly the
+     *   credentials the caller provides.
+     *
+     * @param emailOptions must have oauthClientId, oauthClientSecret (encrypted),
+     *                     oauthTenantId populated
+     * @throws IOException          if the HTTP call to Azure AD fails
+     * @throws InterruptedException if the HTTP call thread is interrupted
+     */
+    public String fetchTokenForTest(TEmailOptions emailOptions)
+            throws IOException, InterruptedException {
+        logger.warn("[fetchTokenForTest] ENTER — bypassing cache, contacting Azure AD directly for clientId={} tenantId={}",
+                emailOptions.oauthClientId, emailOptions.oauthTenantId);
+        String accessToken = fetchMicrosoft365Token(emailOptions);
+        logger.warn("[fetchTokenForTest] EXIT — fresh token acquired (len={})", accessToken.length());
+        return accessToken;
+    }
+
     // -------------------------------------------------------------------------
     // Private helpers
     // -------------------------------------------------------------------------
@@ -160,39 +204,43 @@ public class OAuthTokenService {
             throws IOException, InterruptedException {
 
         String tokenUrl = String.format(MICROSOFT_TOKEN_URL, emailOptions.oauthTenantId);
+        logger.warn("[fetchMicrosoft365Token] ENTER — tokenUrl={} clientId={} tenantId={} smtpUser={}",
+                tokenUrl, emailOptions.oauthClientId, emailOptions.oauthTenantId, emailOptions.smtpUserName);
 
-        // Decrypt the client secret — it is stored bit-shift encrypted in the DB
-        // (same scheme used for the SMTP password)
-        String clientSecret = emailOptions.decryptPassword(emailOptions.oauthClientSecret);
+        // Decrypt the client secret. New records are AES-encrypted (all ASCII);
+        // legacy records (saved before this fix) are bit-shift-encrypted (contains non-ASCII chars).
+        String clientSecret;
+        if (emailOptions.oauthClientSecret.chars().anyMatch(c -> c > 127)) {
+            // Legacy bit-shift format — decrypt with the old cipher
+            clientSecret = emailOptions.decryptPassword(emailOptions.oauthClientSecret);
+        } else {
+            // New AES format — decrypt with AES (same key used for transport and DB storage)
+            clientSecret = new AESUtil().decrypt("passphrase", emailOptions.oauthClientSecret);
+        }
+        logger.warn("[fetchMicrosoft365Token] Client secret decrypted — encryptedLen={} decryptedLen={} decryptedAllPrintable={}",
+                emailOptions.oauthClientSecret != null ? emailOptions.oauthClientSecret.length() : 0,
+                clientSecret != null ? clientSecret.length() : 0,
+                clientSecret != null && clientSecret.chars().allMatch(c -> c >= 32 && c <= 126));
 
         String requestBody = "grant_type=" + encode("client_credentials")
                 + "&client_id="     + encode(emailOptions.oauthClientId)
                 + "&client_secret=" + encode(clientSecret)
                 + "&scope="         + encode(MICROSOFT_SMTP_SCOPE);
+        logger.warn("[fetchMicrosoft365Token] Sending POST to Azure AD — scope={}", MICROSOFT_SMTP_SCOPE);
 
-        /*
-         * JDK HttpClient usage:
-         *   HttpRequest.newBuilder()  — builder pattern to construct the request
-         *   .uri()                    — the token endpoint URL
-         *   .header()                 — Content-Type must be form-urlencoded for OAuth
-         *   .POST(BodyPublishers)     — POST with the encoded body string
-         *   .build()                  — immutable HttpRequest
-         *
-         * httpClient.send() is synchronous — blocks until response arrives.
-         * HttpResponse.BodyHandlers.ofString() reads the response body as a String.
-         */
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(tokenUrl))
                 .header("Content-Type", "application/x-www-form-urlencoded")
                 .POST(HttpRequest.BodyPublishers.ofString(requestBody))
                 .build();
 
+        logger.warn("[fetchMicrosoft365Token] HTTP request built — awaiting Azure AD response");
         HttpResponse<String> response =
                 httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+        logger.warn("[fetchMicrosoft365Token] Azure AD responded — HTTP {}", response.statusCode());
 
         if (response.statusCode() != 200) {
-            logger.error("Azure AD token request failed. HTTP {}: {}",
-                    response.statusCode(), response.body());
+            logger.error("[fetchMicrosoft365Token] FAILED — HTTP {}: {}", response.statusCode(), response.body());
             throw new IOException(
                     "OAuth token request failed with HTTP " + response.statusCode()
                     + ". Verify Client ID, Client Secret, and Tenant ID are correct.");
@@ -201,7 +249,7 @@ public class OAuthTokenService {
         JsonNode json = objectMapper.readTree(response.body());
 
         if (!json.has("access_token")) {
-            logger.error("Azure AD response missing access_token field: {}", response.body());
+            logger.error("[fetchMicrosoft365Token] FAILED — Response missing access_token: {}", response.body());
             throw new IOException(
                     "OAuth token response did not contain an access_token. Response: "
                     + response.body());
@@ -209,7 +257,7 @@ public class OAuthTokenService {
 
         String accessToken = json.get("access_token").asText();
         long expiresIn = json.has("expires_in") ? json.get("expires_in").asLong() : 3600;
-        logger.info("Azure AD token request successful. HTTP 200. Token expires in {} seconds. clientId={}",
+        logger.warn("[fetchMicrosoft365Token] SUCCESS — token received, expiresIn={}s clientId={}",
                 expiresIn, emailOptions.oauthClientId);
         return accessToken;
     }

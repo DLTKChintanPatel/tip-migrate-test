@@ -4,6 +4,9 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.convert.support.GenericConversionService;
+import org.springframework.core.serializer.support.DeserializingConverter;
+import org.springframework.core.serializer.support.SerializingConverter;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.scheduling.annotation.EnableScheduling;
@@ -51,17 +54,30 @@ public class JdbcSessionConfig {
         // ConnectionStats.USED_DATABASE is set at startup by ConnectionStats.initializeOnStartup().
         if (ConnectionStats.USED_DATABASE == ConnectionStats.SUPPORTED_DATABASES.ORACLE) {
             new OracleJdbcIndexedSessionRepositoryCustomizer().customize(repo);
-            // Fix ORA-01461: Oracle JDBC cannot bind BLOB > 4000 bytes in a MERGE...USING(SELECT FROM DUAL).
-            // The OracleJdbcIndexedSessionRepositoryCustomizer sets createSessionAttributeQuery to such a MERGE.
-            // Override with a plain INSERT — Spring Session tracks new vs existing attributes separately,
-            // so this INSERT is only called for genuinely new attributes (no duplicate-key risk).
-            repo.setCreateSessionAttributeQuery(
-                "INSERT INTO SPRING_SESSION_ATTRIBUTES (SESSION_PRIMARY_ID, ATTRIBUTE_NAME, ATTRIBUTE_BYTES) " +
-                "VALUES (?, ?, ?)"
-            );
         } else {
             new SqlServerJdbcIndexedSessionRepositoryCustomizer().customize(repo);
         }
+
+        // Replace the default ConversionService with a fault-tolerant version.
+        // Spring Session 3.3.x default: addConverter(Object->byte[], SerializingConverter)
+        //                               addConverter(byte[]->Object, DeserializingConverter)
+        // The write converter (Object->byte[]) is unchanged.
+        // The read converter (byte[]->Object) now catches deserialization failures caused by
+        // class-structure changes between deployments (InvalidClassException / serialVersionUID
+        // mismatch). Returning null causes Spring Session to treat the attribute as absent —
+        // the session is rebuilt on the next request exactly like a normal session expiry.
+        // Users log in fresh with no error. Valid in-flight sessions are completely unaffected.
+        DeserializingConverter deserializer = new DeserializingConverter();
+        GenericConversionService cs = new GenericConversionService();
+        cs.addConverter(Object.class, byte[].class, new SerializingConverter());
+        cs.addConverter(byte[].class, Object.class, source -> {
+            try {
+                return deserializer.convert(source);
+            } catch (Exception e) {
+                return null;
+            }
+        });
+        repo.setConversionService(cs);
 
         return repo;
     }

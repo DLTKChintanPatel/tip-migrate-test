@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, effect, untracked, viewChild, viewChildren, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, effect, untracked, viewChild, viewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -206,9 +206,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     factoryFindFormComponent = viewChild(FactoryFindFormComponent);
     locationFindFormComponent = viewChild(LocationFindFormComponent);
     customerFindFormComponent = viewChild(CustomerFindFormComponent);
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element);
-    }
+    dataSegmentFindFormRef = viewChild(DataSegmentFindFormComponent);
 
     elementComponentList = viewChildren(TipQaUiSignalComponent);
 
@@ -217,6 +215,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
         this.angularDataService = angularDataService;
         this.name = 'auditIdentification';
+
+        effect(() => { const c = this.dataSegmentFindFormRef(); if (c) this.dataSegmentFindForm.componentSetter(c); });
 
         effect(() => {
             const record = this.amRecord();
@@ -246,7 +246,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         // Effect to set base class zoomMemoForm property
         effect(() => {
             const component = this.zoomMemoFormComponent();
-            if (component) this.zoomMemoForm = component;
+            if (component) this.zoomMemoForm.set(component);
         });
     }
 
@@ -804,7 +804,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "APPROVED_BY",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "whoApproved",
                 "isDrilldown":             true,
@@ -823,7 +823,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "ASSIGNED_TO_NAME",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "assignedToName",
                 "isLockIconVisible":       false,
@@ -839,7 +839,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "AUDIT_APPROVED",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "auditApproved",
                 "isLockIconVisible":       false,
@@ -856,7 +856,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "AUDIT_PERFORMED_BY",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "auditPerformedBy",
                 "isDrilldown":             true,
@@ -875,7 +875,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "AUDIT_PERFORMED_BY_NAME",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "auditPerformedByName",
                 "isLockIconVisible":       false,
@@ -891,7 +891,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "COMPLETED_BY_NAME",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "completedByName",
                 "isLockIconVisible":       false,
@@ -907,7 +907,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "COMPLETED_BY",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "inspBy",
                 "isDrilldown":             true,
@@ -926,7 +926,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "CUSTOMER_NAME",
                 "isVisible":               true,
                 "isReadOnly":              this.setFieldReadOnlyStatus() || !!this.userData.restrictCustomer,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "customerName",
                 "ngClickEvent":            this.openCustomerFindForm.bind(this),
@@ -944,7 +944,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "DATE_APPROVED",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "dateApproved",
                 "isLockIconVisible":       false,
@@ -960,7 +960,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "PASS_OR_FAIL",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "passFail",
                 "isLockIconVisible":       false,
@@ -977,7 +977,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "SCHEDULE_COMMENTS",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "scheduleComments",
                 "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
@@ -994,7 +994,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "TYPE_REVISION",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "auditTypeRev",
                 "isLockIconVisible":       false,
@@ -1012,7 +1012,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "bindValue":               "projectDesc",
                 "maxlength":               60,
                 "isLockIconVisible":       false,
@@ -1030,7 +1030,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "AUDIT_SUMMARY",
                 "isVisible":               true,
                 "isReadOnly":              this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "summary",
                 "isRequired":              false,
@@ -1052,7 +1052,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "ngClickEvent":            this.insertMemoText.bind(this),
                 "isVisible":               true,
                 "isReadOnly":              this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "bindValue":               "objCommentText",
                 "ngChangeEvent":           this.updatedObjComment.bind(this),
                 "attachmentSettings":      this.standardAuditObjectiveAttachSettings,
@@ -1071,7 +1071,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "SUPPLIER_NAME", //Supplier Name",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "vname",
                 "isLockIconVisible":       false,
@@ -1087,7 +1087,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "SUPPLIER",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "bindValue":               "supplier",
                 "dropdownselection":       "supplierList",
                 "ngChangeEvent":           this.onSupplierChange.bind(this),
@@ -1108,7 +1108,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "SITE_CODE",
                 "isVisible":               true,
                 "isReadOnly":              this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "bindValue":               "siteCode",
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "dropdownselection":       "siteCodeList",
@@ -1126,7 +1126,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "DATE_AUDIT_DUE",
                 "isVisible":               true,
                 "isReadOnly":              this.setFieldReadOnlyStatus() || !this.domain.getAmPwadmin() || this.domain.getAmPwadmin().alwCreateSchedAudit != 'T',
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "scheduledDate",
                 "isLockIconVisible":       false,
@@ -1143,7 +1143,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "TO_BE_AUDITED",
                 "isVisible":               true,
                 "isReadOnly":              this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "bindValue":               "toBeAudited",
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "ngClickEvent":            this.openToBeAuditedFindForm.bind(this),
@@ -1161,7 +1161,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "DATE_COMPLETED",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "dateCompleted",
                 "isLockIconVisible":       false,
@@ -1177,7 +1177,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "ASSIGNED_TO",
                 "isVisible":               true,
                 "isLookupReadOnly":        this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "bindValue":               "assignedTo",
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "ngClickEvent":            this.openAssignedToFindForm.bind(this),
@@ -1197,7 +1197,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "LOCATION_CODE",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "location",
                 "ngClickEvent":            this.openLocationFindForm.bind(this),
@@ -1216,7 +1216,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "FACTORY_CODE",
                 "isVisible":               true,
                 "isReadOnly":              this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "factoryCode",
                 "ngClickEvent":            this.openFactoryFindForm.bind(this),
@@ -1235,7 +1235,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "PROGRAM_CODE",
                 "isVisible":               true,
                 "isReadOnly":              this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "bindValue":               "programCode",
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "ngClickEvent":            this.openProgramFindForm.bind(this),
@@ -1253,7 +1253,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "DATE_STARTED",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "dateStarted",
                 "isLockIconVisible":       false,
@@ -1269,7 +1269,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "STARTED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "startedBy",
                 "isDrilldown":             true,
@@ -1288,7 +1288,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "PROJECT",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "bindValue":               "project",
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "ngClickEvent":            this.openProjectFindForm.bind(this),
@@ -1307,7 +1307,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "FRACAS_IDENTIFIER",
                 "isVisible":               true,
                 "isReadOnly":              this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "dropdownselection":       "fracasIdentifierList",
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "fracasIdentifier",
@@ -1325,7 +1325,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "REVISION",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "revision",
                 "isLockIconVisible":       false,
@@ -1342,7 +1342,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "REVISED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "whoModified",
                 "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
@@ -1360,7 +1360,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "DATE_REVISED",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "dateModified",
                 "isLockIconVisible":       false,
@@ -1376,7 +1376,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "CUSTOMER",
                 "isVisible":               true,
                 "isReadOnly":              this.setFieldReadOnlyStatus() || !!this.userData.restrictCustomer,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "customerNumber",
                 "ngClickEvent":            this.openCustomerFindForm.bind(this),
@@ -1395,7 +1395,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "AUDIT_STATUS",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "auditStatus",
                 "isLockIconVisible":       false,
@@ -1412,7 +1412,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "AUDIT_TYPE",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "auditType",
                 "isLockIconVisible":       false,
@@ -1429,7 +1429,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "BUSINESS_UNIT",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "businessUnit",
                 "isLockIconVisible":       false,
@@ -1446,7 +1446,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "displayLabelID":          "SEQUENCE_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
+                "dataSource":              this.amRecord(),
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "amsn",
                 "isLockIconVisible":       false,
@@ -1569,6 +1569,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 super.lockAuditRecord(this.auditIdentificationData.amRecord.amsn);
             }
         }
+        this.refreshDataSource.update(v => v + 1);
     }
 
     changeState() {

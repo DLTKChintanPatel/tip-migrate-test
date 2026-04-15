@@ -5,26 +5,29 @@
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{headerTitle}}</h5>
             </div>
-            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;" *ngIf="parentInfo && dataSource">
-                <div class="row" style="margin-bottom: 15px;">
-                    <div class="col-md-6">
-                        <ng-content select="[headerFields]"></ng-content>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="pull-right">
-                            <button id='tip-process-subscription.componentButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                            <button id='tip-process-subscription.componentButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                            <button id='tip-process-subscription.componentButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                            <button id='tip-process-subscription.componentButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button id='tip-process-subscription.componentButton5' class="btn" title="New" [disabled]="!canCreateSubscription()" (click)="createSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button id='tip-process-subscription.componentButton6' class="btn" title="Delete" [disabled]="!canDeleteSubscription()" (click)="deleteSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                            <button id='tip-process-subscription.componentButton7' class="btn" title="Save" [disabled]="!canSaveSubscription()" (click)="saveSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button id='tip-process-subscription.componentButton8' class="btn" title="Cancel" [disabled]="!canCancelSubscription()" (click)="cancelSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div *ngIf="parentInfo && dataSource">
+                    <div class="row" style="margin-bottom: 15px;">
+                        <div class="col-md-6">
+                            <ng-content select="[headerFields]"></ng-content>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pull-right">
+                                <button id='tip-process-subscription.componentButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                                <button id='tip-process-subscription.componentButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                                <button id='tip-process-subscription.componentButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                                <button id='tip-process-subscription.componentButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                                <button id='tip-process-subscription.componentButton5' class="btn" title="New" [disabled]="!canCreateSubscription()" (click)="createSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                <button id='tip-process-subscription.componentButton6' class="btn" title="Delete" [disabled]="!canDeleteSubscription()" (click)="deleteSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                <button id='tip-process-subscription.componentButton7' class="btn" title="Save" [disabled]="!canSaveSubscription()" (click)="saveSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                <button id='tip-process-subscription.componentButton8' class="btn" title="Cancel" [disabled]="!canCancelSubscription()" (click)="cancelSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <tip-grid 
+                <!-- tip-grid rendered whenever dataSource is available so processSubscriptionGrid ViewChild is always set -->
+                <div class="row" *ngIf="dataSource">
+                    <tip-grid
                         [gridContainer]="gridContainer"
                         [gridConfig]="processSubscriptionGridConfig"
                         [results]="processSubscriptionGridData"

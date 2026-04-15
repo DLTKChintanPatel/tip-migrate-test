@@ -4,11 +4,11 @@ We hope you find this information helpful and welcome any suggestions or request
 
 Planned Releases: 
 - **10.19.8.4** - Feb 18, 2026 (Estimated completion date)
-- **10.19.9** - Feb 20, 2026 (Estimated completion date)
-- **10.19.10** - Mar 13, 2026 (Estimated completion date)
+- **10.19.9** - Feb 20, 2026
+- **10.19.10** - Mar 13, 2026 
 Code Freeze Feb 27
-- **10.19.11** - Apr 10, 2026 (Estimated completion date)
-- ##**10.20 - June 22, 2036**
+- **10.19.11** - Apr 10, 2026
+- ##**10.20 - June 22, 2026**
 
 
 

@@ -499,6 +499,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	setIsStatusViewOnly(disabled, allowProcess: boolean = false): void {
+		if (!disabled && this.domain.lockedByOther()) { disabled = true; }
 		disabled = disabled || !this.domain.relatedCaTypeAllowsEdit();
 		this.isStatusViewOnly = disabled;
 		disabled = !allowProcess && disabled;
@@ -1561,11 +1562,11 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	setScreenViewOnly(allowProcess?: boolean) {
 		this.setIsStatusViewOnly(true, allowProcess);
-		//this.discrepancyAttachSettings.isViewOnly = true;
-		// this.eraAttachSettings.isViewOnly = true;
-		// this.containmentAttachSettings.isViewOnly = true;
-		// this.riskAssessmentAttachSettings.isViewOnly = true;
-		 this.standardTextAttachSettings.isViewOnly = true;
+		this.discrepancyAttachSettings.isViewOnly = true;
+		this.eraAttachSettings.isViewOnly = true;
+		this.containmentAttachSettings.isViewOnly = true;
+		this.riskAssessmentAttachSettings.isViewOnly = true;
+		this.standardTextAttachSettings.isViewOnly = true;
 		// setTimeout(() =>{
 		//     $('#descriptionText').attr('contenteditable', false);
 		//     $('#eraText').attr('contenteditable', false);

@@ -186,7 +186,7 @@ export class NavigationService {
     navigate(url: any[], queryParams?: any, inherit: boolean = false): Promise<boolean> {
         const targetUrl = Array.isArray(url) ? url.join('/') : url;
         const stateData = this.getStateData(targetUrl, queryParams, inherit);
-        return this.router.navigate(url, { state: stateData });
+        return this.router.navigate(url.map(s => typeof s === 'string' && !s.startsWith('/') && s.includes('.') ? this.getRouteForState(s) : s), { state: stateData });
     }
 
     /**
