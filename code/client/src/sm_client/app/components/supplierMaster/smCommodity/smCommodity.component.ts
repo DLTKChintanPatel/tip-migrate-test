@@ -272,9 +272,11 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             e.data.siteCode = this.domain.currentSiteCode;
         };
         gridConfig.onRowInserting = (e: RowInsertingEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
-            let defer: any = $.Deferred();
-            this.validateNewCommodity(e.data, defer);
-            e.cancel = defer.promise();
+            if (!this.validateNewCommodity(e.data)) {
+                e.cancel = true;
+                e.component.cancelEditData();
+                this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            }
         };
         gridConfig.onRowInserted = (e: RowInsertedEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
             this.domain.dataEdited = true;
@@ -329,7 +331,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         }
     }
 
-    validateNewCommodity(rowData: SrCommodityStatusResponseDTO, defer: any) {
+    validateNewCommodity(rowData: SrCommodityStatusResponseDTO): boolean {
         this.warningMessage = '';
         if (!rowData.commRefNum) {
             this.warningMessage = this.getVariMessage('ENTER_COMM_CODE');
@@ -337,11 +339,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         if (!rowData.supplierStatus) {
             this.warningMessage = this.getVariMessage('ENTER_SUPPLIER_STATUS');
         }
-        if (this.warningMessage) {
-            defer.reject(this.warningMessage);
-        } else {
-            defer.resolve();
-        }
+        return !this.warningMessage;
     }
 
     clickAdd(): void {
