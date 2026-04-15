@@ -52,9 +52,7 @@ public class JdbcSessionConfig {
 
         // Choose the SQL dialect that matches the connected database.
         // ConnectionStats.USED_DATABASE is set at startup by ConnectionStats.initializeOnStartup().
-        if (ConnectionStats.USED_DATABASE == ConnectionStats.SUPPORTED_DATABASES.ORACLE) {
-            new OracleJdbcIndexedSessionRepositoryCustomizer().customize(repo);
-        } else {
+        if (ConnectionStats.USED_DATABASE == ConnectionStats.SUPPORTED_DATABASES.MSSQL) {
             new SqlServerJdbcIndexedSessionRepositoryCustomizer().customize(repo);
         }
 
