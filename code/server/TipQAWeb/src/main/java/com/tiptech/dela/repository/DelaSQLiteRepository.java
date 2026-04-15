@@ -305,6 +305,12 @@ public class DelaSQLiteRepository {
             } catch (Exception e) {
                 logger.debug("program_code column already exists in dela_documents (migration skipped)");
             }
+            try {
+                jdbcTemplate.execute("ALTER TABLE dela_document_chunks ADD COLUMN business_unit TEXT");
+                logger.info("✓ Migration: added business_unit column to dela_document_chunks");
+            } catch (Exception e) {
+                logger.debug("business_unit column already exists in dela_document_chunks (migration skipped)");
+            }
 
             // Create FTS5 full-text search table
             jdbcTemplate.execute(
@@ -612,13 +618,13 @@ public class DelaSQLiteRepository {
      * Save document chunk
      */
     public void saveDocumentChunk(String chunkId, String dmsn, int chunkIndex,
-                                  String chunkText, int tokenCount, String vectorId) {
+                                  String chunkText, int tokenCount, String vectorId, String businessUnit) {
         try {
             String sql = "INSERT OR REPLACE INTO dela_document_chunks " +
-                "(chunk_id, dmsn, chunk_index, chunk_text, chunk_tokens, vector_id) " +
-                "VALUES (?, ?, ?, ?, ?, ?)";
+                    "(chunk_id, dmsn, chunk_index, chunk_text, chunk_tokens, vector_id, business_unit) " +
+                    "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
-            jdbcTemplate.update(sql, chunkId, dmsn, chunkIndex, chunkText, tokenCount, vectorId);
+            jdbcTemplate.update(sql, chunkId, dmsn, chunkIndex, chunkText, tokenCount, vectorId, businessUnit);
 
         } catch (Exception e) {
             logger.error("Failed to save document chunk: {}", chunkId, e);
@@ -1684,7 +1690,7 @@ public class DelaSQLiteRepository {
                .append("  vectorlite_search(e.embedding_vector, ?, ?) as distance ")
                .append("FROM dela_embeddings e ")
                .append("INNER JOIN dela_document_chunks c ON c.embedding_rowid = e.rowid ")
-               .append("INNER JOIN dela_documents d ON d.dmsn = c.dmsn ")
+               .append("INNER JOIN dela_documents d ON d.dmsn = c.dmsn AND (c.business_unit IS NULL OR d.business_unit = c.business_unit) ")
                .append("WHERE vectorlite_search(e.embedding_vector, ?, ?) IS NOT NULL ");
 
             if (businessUnit != null && !businessUnit.trim().isEmpty()) {
@@ -1852,7 +1858,7 @@ public class DelaSQLiteRepository {
                .append("  d.superseded, ")     // JMW-0005: superseded flag
                .append("  d.program_code ")    // JMW-0004: program code access control
                .append("FROM dela_document_chunks c ")
-               .append("INNER JOIN dela_documents d ON d.dmsn = c.dmsn ")
+               .append("INNER JOIN dela_documents d ON d.dmsn = c.dmsn AND (c.business_unit IS NULL OR d.business_unit = c.business_unit) ")
                .append("WHERE c.vector_id IN (");
 
             // Add placeholders for rowids
@@ -1954,7 +1960,7 @@ public class DelaSQLiteRepository {
                .append("  d.file_type, d.dm_status, d.dept_number, d.project_code, ")
                .append("  d.part_numbers, d.dm_type_code, d.superseded, d.program_code ")
                .append("FROM dela_document_chunks c ")
-               .append("INNER JOIN dela_documents d ON d.dmsn = c.dmsn ")
+               .append("INNER JOIN dela_documents d ON d.dmsn = c.dmsn AND (c.business_unit IS NULL OR d.business_unit = c.business_unit) ")
                .append("WHERE (");
 
             List<Object> params = new ArrayList<>();
