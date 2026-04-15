@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ChangeDetectionStrategy, signal, viewChild, viewChildren, effect } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ChangeDetectionStrategy, viewChild, viewChildren, effect } from "@angular/core";
 import * as lodash from 'lodash';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -87,8 +87,6 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
     adminUiDrawer = viewChild.required<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
 
-    // Refresh signal for triggering UI updates after async operations with OnPush
-    refreshDataSource = signal<number>(0);
 
     performClickOk: (warningMess?: string) => void;
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smReportSetupService: SmReportSetupService, router: Router) {
