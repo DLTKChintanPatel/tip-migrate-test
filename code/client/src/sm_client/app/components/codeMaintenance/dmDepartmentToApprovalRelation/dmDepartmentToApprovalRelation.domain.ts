@@ -35,7 +35,7 @@ export class DmDepartmentToApprovalRelationDomain extends EventQueueService<DmDe
     currentRelationGridResults: GDepartmentToAprovalRelationsDetailsDTO[];
     currentSelectedRelationIndex: number;
     relationGridSettings: any;
-    originalRelationData: any[];
+    originalRelationData: any;
 
     constructor () {
         super();
@@ -69,6 +69,7 @@ export class DmDepartmentToApprovalRelationDomain extends EventQueueService<DmDe
         this.originalRelationGridData = [];
         this.currentSelectedRelation = {};
         this.currentRelationGridResults = [];
+        this.originalRelationData = {};
     }
 
     getOriginalGridData() {
