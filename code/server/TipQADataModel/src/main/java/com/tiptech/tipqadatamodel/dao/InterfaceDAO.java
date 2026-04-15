@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dto.DxDataGridCustomSourceSortDTO;
 import com.tiptech.tipqadatamodel.dto.FilterOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.util.AESUtil;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -129,6 +130,7 @@ public class InterfaceDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         Object queryResult = query.uniqueResult();
         InterfaceProfileToBuDTO response = new InterfaceProfileToBuDTO((Object[]) queryResult);
+        decryptProfilePassword(response);
         return response;
     }
 
@@ -169,6 +171,7 @@ public class InterfaceDAO extends BaseDAO {
 
             if (!Objects.isNull(queryResult)) {
                 response = new InterfaceProfileToBuDTO((Object[]) queryResult);
+                decryptProfilePassword(response);
             }
         }
         return response;
@@ -211,6 +214,7 @@ public class InterfaceDAO extends BaseDAO {
 
             if (!Objects.isNull(queryResult)) {
                 response = new InterfaceProfileToBuDTO((Object[]) queryResult);
+                decryptProfilePassword(response);
             }
         }
         return response;
@@ -248,12 +252,13 @@ public class InterfaceDAO extends BaseDAO {
         List<Object[]> profiles = query.list();
         for (Object[] queryResult : profiles) {
             InterfaceProfileToBuDTO dto = new InterfaceProfileToBuDTO(queryResult);
+            decryptProfilePassword(dto);
             response.add(dto);
-        }    
+        }
 
         return response;
     }
-    
+
     //hibernate doesn't load composite key elements in interfaceProfileBuRoot and throw
     //error that [profileName] doesn't exist, so using the method w/ native query instead above
 //    public List<InterfaceProfileToBuDTO> getInterfaceProfiles(String businessUnit) {
@@ -324,12 +329,13 @@ public class InterfaceDAO extends BaseDAO {
         List<Object[]> profiles = query.list();
         for (Object[] queryResult : profiles) {
             InterfaceProfileToBuDTO dto = new InterfaceProfileToBuDTO(queryResult);
+            decryptProfilePassword(dto);
             response.add(dto);
         }
 
         return response;
     }
-    
+
     public List<InterfaceProfileToBuDTO> getInterfaceProfilesForList(List<String> mrpTypes) throws SQLException {
         List<InterfaceProfileToBuDTO> response = new ArrayList();
 
@@ -358,6 +364,7 @@ public class InterfaceDAO extends BaseDAO {
         List<Object[]> profiles = query.list();
         for (Object[] queryResult : profiles) {
             InterfaceProfileToBuDTO dto = new InterfaceProfileToBuDTO(queryResult);
+            decryptProfilePassword(dto);
             response.add(dto);
         }
 
@@ -377,6 +384,19 @@ public class InterfaceDAO extends BaseDAO {
         return response;
     }
 
+    private static final String SCHEMA_PWD_STORAGE_KEY = "TIP_SCHEMA_PWD_STORAGE";
+
+    private void decryptProfilePassword(InterfaceProfileToBuDTO dto) {
+        if (dto != null && dto.getSchemaPassword() != null && !dto.getSchemaPassword().isEmpty()) {
+            String decrypted = new AESUtil().decrypt(SCHEMA_PWD_STORAGE_KEY, dto.getSchemaPassword());
+            // If decryption returns null the row contains a legacy plaintext value — leave as-is.
+            // It will be encrypted the next time the user saves the profile.
+            if (decrypted != null) {
+                dto.setSchemaPassword(decrypted);
+            }
+        }
+    }
+
     public Boolean saveInterfaceProfile(InterfaceProfileRequestDTO request, String revisedBy) throws Exception {
         
         Boolean response = false;
@@ -385,6 +405,12 @@ public class InterfaceDAO extends BaseDAO {
         interfaceProfile.setRevisedBy(revisedBy);
         interfaceProfile.setDateRevised(dateUtils.getCurrentUTCDate());
         interfaceProfile.setErpProperties(StringHelper.stringToClob(request.getErpPropertiesString()));
+        if (interfaceProfile.getSchemaPassword() != null && !interfaceProfile.getSchemaPassword().isEmpty()) {
+            String encryptedPassword = new AESUtil().encrypt(SCHEMA_PWD_STORAGE_KEY, interfaceProfile.getSchemaPassword());
+            if (encryptedPassword != null) {
+                interfaceProfile.setSchemaPassword(encryptedPassword);
+            }
+        }
         
         GInterfaceProfileBu interfaceProfileBu = new GInterfaceProfileBu();
         interfaceProfileBu.setProfileName(interfaceProfile.getProfileName());

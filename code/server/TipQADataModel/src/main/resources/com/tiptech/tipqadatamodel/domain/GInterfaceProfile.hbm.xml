@@ -38,7 +38,7 @@
             <column length="128" name="SCHEMA_NAME"/>
         </property>
         <property name="schemaPassword" type="string">
-            <column length="128" name="SCHEMA_PASSWORD">
+            <column length="300" name="SCHEMA_PASSWORD">
                 <comment>A user-defined password string of alpha numeric characters that begins with an alpha character and contains 3 to 8 characters. The hashed value is stored 
                     in ERP system for the corresponding schema name.</comment>
             </column>

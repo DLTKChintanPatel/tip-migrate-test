@@ -532,9 +532,15 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     testDbConnection() {
 
         const params: DbConnectionRequestDTO = {
-            "dbConnUrl":      this.queryData.dbConnUrl,
-            "schemaName":     this.queryData.schemaName,
-            "schemaPassword": this.queryData.schemaPassword,
+            "dbConnUrl":      (this.queryData.dbConnUrl && this.queryData.dbConnUrl !== "N/A")
+                                ? this.encryptDecryptService.encrypt("passphrase", this.queryData.dbConnUrl)
+                                : this.queryData.dbConnUrl,
+            "schemaName":     this.queryData.schemaName
+                                ? this.encryptDecryptService.encrypt("passphrase", this.queryData.schemaName)
+                                : this.queryData.schemaName,
+            "schemaPassword": this.queryData.schemaPassword
+                                ? this.encryptDecryptService.encrypt("passphrase", this.queryData.schemaPassword)
+                                : this.queryData.schemaPassword,
             "dbType":         this.queryData.interfaceDbType
         };
 

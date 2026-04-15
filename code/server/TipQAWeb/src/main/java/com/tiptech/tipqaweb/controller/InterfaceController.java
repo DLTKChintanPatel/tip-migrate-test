@@ -247,8 +247,19 @@ public class InterfaceController {
     public @ResponseBody
     BaseDTO testDbConnection(@RequestBody DbConnectionRequestDTO request) {
         BaseDTO response = null;
+        AESUtil aesUtil = new AESUtil();
         try {
             if (request != null && request.validate()) {
+                if (request.getSchemaName() != null && !request.getSchemaName().isEmpty()) {
+                    request.setSchemaName(aesUtil.decrypt("passphrase", request.getSchemaName()));
+                }
+                if (request.getSchemaPassword() != null && !request.getSchemaPassword().isEmpty()) {
+                    request.setSchemaPassword(aesUtil.decrypt("passphrase", request.getSchemaPassword()));
+                }
+                if (request.getDbConnUrl() != null && !request.getDbConnUrl().isEmpty()
+                        && !request.getDbConnUrl().equalsIgnoreCase("N/A")) {
+                    request.setDbConnUrl(aesUtil.decrypt("passphrase", request.getDbConnUrl()));
+                }
                 response = interfaceService.testDbConnection(request);
             }
         } catch (Exception e) {
