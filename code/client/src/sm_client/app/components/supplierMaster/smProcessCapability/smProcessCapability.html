@@ -28,7 +28,7 @@
             <div class="row">
                 <div class="col-sm-12">
                     <dx-html-editor id='smProcessCapabilityHTMLEditor1' #commentsEditor
-                        [(value)]="commentsText" 
+                        [value]="commentsText()" (valueChange)="commentsText.set($event)"
                         [readOnly]="isSmProcessViewOnly()">
                     </dx-html-editor>
                     <tip-attachment-bar #commentAttachment

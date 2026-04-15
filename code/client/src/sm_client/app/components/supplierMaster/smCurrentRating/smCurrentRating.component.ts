@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, viewChild, viewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, viewChild, viewChildren, signal } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -41,9 +41,9 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
     ]
 })
 export class SmCurrentRatingComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    criticalView: TipQaUiElement[] = [];
-    ratingSummary: TipQaUiElement[] = [];
-    ratingGoals: TipQaUiElement[] = [];
+    criticalView = signal<TipQaUiElement[]>([]);
+    ratingSummary = signal<TipQaUiElement[]>([]);
+    ratingGoals = signal<TipQaUiElement[]>([]);
     lookUp: any;
     orignalSmRecord: GVendorResultDTO & SupplierListResultDTOExt;
     userCanEdit: boolean;
@@ -74,9 +74,9 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     ngOnInit(): void {
         super.onInit();
         this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
-        this.isFromSupplierCategoryUIConfig = false;
+        this.isFromSupplierCategoryUIConfig.set(false);
         if (this.stateName.includes('suppliercategoryuiconfig')) {
-            this.isFromSupplierCategoryUIConfig = true;
+            this.isFromSupplierCategoryUIConfig.set(true);
             this.supplierCategoryDomain.isFromSuppplierUiConfig = true;
             this.domain.clear();
             this.smRecord = null;
@@ -142,7 +142,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     }
 
     ngAfterViewInit(): void {
-        if ( this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
+        if ( this.isFromSupplierCategoryUIConfig() && this.userData.isWebAdmin) {
             this.adminUiDrawer().handleAdminUIPaneOpenClose("SMGeneralParentId", false);
         }
     }
@@ -158,10 +158,10 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
         console.log('updateSMCurrentRating');
         this.updateCustomElementValidations();
         // this.removeSrCategoryFromAdminDrawerView();
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
-        let ratingSummary = uiLayoutUtils.getViewWithoutDataSources(this.ratingSummary, true);
-        let ratingGoals = uiLayoutUtils.getViewWithoutDataSources(this.ratingGoals, true);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
+        let ratingSummary = uiLayoutUtils.getViewWithoutDataSources(this.ratingSummary(), true);
+        let ratingGoals = uiLayoutUtils.getViewWithoutDataSources(this.ratingGoals(), true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
 
         let uiLayout = {
             "criticalView":    criticalView,
@@ -206,7 +206,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
             },
             "update": () => {
                 if (this.receiving) {
-                    this[viewName].map((i) => {
+                    this[viewName]().map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
@@ -232,7 +232,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
         this.sortableOptionsRatingSummaryView = this.getSortableOptionsProperties("ratingSummary");
         this.sortableOptionsRatingGoalsView = this.getSortableOptionsProperties("ratingGoals");
         if (this.userData.isWebAdmin == false
-            || this.isFromSupplierCategoryUIConfig == false
+            || this.isFromSupplierCategoryUIConfig() == false
             || (this.supplierCategoryDomain && this.supplierCategoryDomain.isSrSetupReadOnly)) {
             this.sortableOptionsSMDrawer = {
                 "disabled": true};
@@ -254,10 +254,10 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     }
 
     defaultUiFields(): void {
-        this.adminDrawerView = [
+        this.adminDrawerView.set([
 
-        ];
-        this.criticalView = [
+        ]);
+        this.criticalView.set([
             {
                 "id":                "businessUnit",
                 "elementType":       "input",
@@ -349,9 +349,9 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                 "ngChangeEvent": this.dataModified.bind(this),
                 "helpdoc_key":       "NC_ACTIVITY"
             }
-        ];
+        ]);
 
-        this.ratingSummary = [
+        this.ratingSummary.set([
             {
 
                 "id":                "overall1Month",
@@ -509,8 +509,8 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                 "ngChangeEvent": this.dataModified.bind(this),
                 "helpdoc_key":       "QUALITY_12_MONTH"
             }
-        ];
-        this.ratingGoals = [
+        ]);
+        this.ratingGoals.set([
             {
                 "id":                "VNumberGoal",
                 "elementType":       "number",
@@ -541,11 +541,11 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                 "ngChangeEvent": this.dataModified.bind(this),
                 "helpdoc_key":       "PERCENTAGE_IMPROVEMENT"
             }
-    ];
-        if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
-            [ ...this.criticalView,
-                ...this.ratingSummary,
-                ...this.ratingGoals
+    ]);
+        if (this.isFromSupplierCategoryUIConfig() && this.supplierCategoryDomain) {
+            [ ...this.criticalView(),
+                ...this.ratingSummary(),
+                ...this.ratingGoals()
     ]
                 .forEach(element => {
                     if (element) {
@@ -561,9 +561,9 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     }
 
     loadUILayout(): Promise<any> {
-        let srCategory = this.isFromSupplierCategoryUIConfig ?
+        let srCategory = this.isFromSupplierCategoryUIConfig() ?
             lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory') : this.domain.srSetup.srCategory;
-        let typeRev = this.isFromSupplierCategoryUIConfig ?
+        let typeRev = this.isFromSupplierCategoryUIConfig() ?
             lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev') : this.domain.srSetup.srCategoryRev;
         if (this.supplierCategoryDomain && this.supplierCategoryDomain.isCategoryCreating) {
             srCategory = "";
@@ -584,18 +584,18 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.ratingSummary, uiLayoutObj.ratingGoals, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.ratingSummary, this.ratingGoals, this.adminDrawerView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(), this.ratingSummary(), this.ratingGoals(), this.adminDrawerView() ]);
                         if (uiLayoutObj.criticalView) {
-                            this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                            this.criticalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.ratingSummary) {
-                            this.ratingSummary = uiLayoutUtils.mergeUiLayout(uiLayoutObj.ratingSummary, this.ratingSummary, allSavedElements, allDefaultElements);
+                            this.ratingSummary.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.ratingSummary, this.ratingSummary(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.adminDrawerView) {
-                            this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                            this.adminDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.ratingGoals) {
-                            this.ratingGoals = uiLayoutUtils.mergeUiLayout(uiLayoutObj.ratingGoals, this.ratingGoals, allSavedElements, allDefaultElements);
+                            this.ratingGoals.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.ratingGoals, this.ratingGoals(), allSavedElements, allDefaultElements));
                         }
                     }
                 } else {
@@ -605,8 +605,8 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                         // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-                this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
-                let combinedArrayOfAllSection = [ this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals ];
+                this.assignViewDataSources(this.criticalView(), this.ratingSummary(), this.adminDrawerView(), this.ratingGoals());
+                let combinedArrayOfAllSection = [ this.criticalView(), this.ratingSummary(), this.adminDrawerView(), this.ratingGoals() ];
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.enableDisableField();
                 if (this.smRecord) {
@@ -619,7 +619,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                 if ( this.smCurrentRatingViewOnly ) {
                     this.setScreenViewOnly();
                 }
-                if (this.isFromSupplierCategoryUIConfig) {
+                if (this.isFromSupplierCategoryUIConfig()) {
                     this.setScreenViewOnly();
                     this.uiConfigSetup();
                 } else {
@@ -632,16 +632,15 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                 }
                 // this.updateViews();
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
-                this.refreshDataSource.update(v => v + 1);
             });
         });
     }
 
     getAllAttachmentBarSettings () {
         let attachmentSettingsArray = [];
-        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.ratingSummary.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.ratingGoals.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.criticalView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.ratingSummary().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.ratingGoals().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -659,10 +658,10 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
         let srCategory = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
         let typeRev = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
 
-        let criticalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
-        let ratingSummary: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.ratingSummary, true);
-        let ratingGoals: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.ratingGoals, true);
-        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let criticalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
+        let ratingSummary: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.ratingSummary(), true);
+        let ratingGoals: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.ratingGoals(), true);
+        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
 
         let uiLayout = { "criticalView": criticalView, "ratingSummary": ratingSummary, "ratingGoals": ratingGoals, "adminDrawerView": adminDrawerView };
         let uiLayoutString: string = JSON.stringify(uiLayout);  //Angular toJson strips out any $$ properties.
@@ -694,7 +693,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     loadSMCurrentRatingData(): void {
         this.currentRating = {};
         this.loadUILayout();
-        if (!this.isFromSupplierCategoryUIConfig && this.suppliermasterSelectedRow) {
+        if (!this.isFromSupplierCategoryUIConfig() && this.suppliermasterSelectedRow) {
             this.loadCurrentRatings();
         }
     }
@@ -749,7 +748,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     /**Set screen in view only mode */
     setScreenViewOnly(): void {
         this.smCurrentRatingViewOnly = true;
-        let combinedArrayOfAllSection = [ this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.ratingSummary(), this.adminDrawerView(), this.ratingGoals() ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
@@ -854,12 +853,12 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     }
 
     activateTypeCodeSetup(): void {
-        let combinedArrayOfAllSection = [ this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.ratingSummary(), this.adminDrawerView(), this.ratingGoals() ];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     assignTypeCodeChangeEvent(): void {
-        let combinedArrayOfAllSection = [ this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.ratingSummary(), this.adminDrawerView(), this.ratingGoals() ];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSMCurrentRating.bind(this));
     }
 
@@ -923,15 +922,15 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     validateRequiredField(): boolean {
         let isValid: boolean = true;
 
-        this.criticalView.forEach((element) => {
+        this.criticalView().forEach((element) => {
             isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
         });
 
-        this.ratingGoals.forEach((element) => {
+        this.ratingGoals().forEach((element) => {
             isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
         });
 
-        this.ratingSummary.forEach((element) => {
+        this.ratingSummary().forEach((element) => {
             isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
         });
 
