@@ -1591,6 +1591,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         if (supplierRowData[0] && supplierRowData[0].siteCode) {
             this.smRecord.parentSupplierID = supplierRowData[0].supplierNumber;
             this.dataModified();
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 

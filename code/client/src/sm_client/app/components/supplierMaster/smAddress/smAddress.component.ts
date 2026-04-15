@@ -1471,6 +1471,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         if (selectedRowsData && selectedRowsData.length > 0) {
             this.smRecord[this.loginIdFindFromData] = selectedRowsData[0].loginId;
             this.dataModified();
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 

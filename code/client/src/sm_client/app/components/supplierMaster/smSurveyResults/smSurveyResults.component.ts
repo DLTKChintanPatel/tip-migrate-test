@@ -933,7 +933,9 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
      surveyApprovalFindFormGridClickOK(selectedRow): void {
          if (selectedRow != null) {
             this.smRecord.appClass = selectedRow[0].appClass;
-            this.dataModified();         }
+            this.dataModified();
+            this.refreshDataSource.update(v => v + 1);
+         }
      }
 
     validateApprovalClass(): Promise<any> {
@@ -994,6 +996,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             if (selectedRowsData && selectedRowsData.length > 0) {
                 this.smRecord.surveyBy = selectedRowsData[0].loginId;
                 this.dataModified();
+                this.refreshDataSource.update(v => v + 1);
             }
     }
 
