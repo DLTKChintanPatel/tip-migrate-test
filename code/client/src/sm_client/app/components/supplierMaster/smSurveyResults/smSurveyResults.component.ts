@@ -30,7 +30,7 @@ import { SurveyApprovalFindFormComponent } from "src/sm_client/app/components/co
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
@@ -45,7 +45,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/ap
         FormsModule,
         TipAdminUiDrawerComponent,
         TipInfoDrilldownComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
         LoginIdFindFormComponent,
@@ -85,7 +85,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     stateName: string;
     userCanEdit: boolean;
     internalUser: boolean;
-    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
+    elementComponentList = viewChildren<TipQaUiSignalComponent>(TipQaUiSignalComponent);
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smSurveyResultsService: SmSurveyResultsService, router: Router) {
         super('smSurveyResults', domain, tipSharedService, notificationService, supplierMasterService, router);

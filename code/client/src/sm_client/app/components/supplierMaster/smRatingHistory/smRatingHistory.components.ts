@@ -17,7 +17,7 @@ import { DataSegmentFindFormComponent } from "src/sm_client/app/components/commo
 import { SupplierRatingDTO } from "src/sm_client/app/common/dataservice/dto/supplierRatingDTO.model";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiSignalComponent } from "../../tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 
@@ -30,7 +30,7 @@ import { FormsModule } from "@angular/forms";
         FormsModule,
         GridComponent,
         TipUiSortableComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         DataSegmentFindFormComponent
     ]
 })
