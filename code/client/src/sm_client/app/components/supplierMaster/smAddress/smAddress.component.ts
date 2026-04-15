@@ -25,7 +25,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
 import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -47,7 +47,7 @@ import { SrCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
         DataSegmentFindFormComponent,
         LoginIdFindFormComponent,
         TipInfoDrilldownComponent,
-        TipQaUiComponent
+        TipQaUiSignalComponent
     ]
 })
 export class SmAddressComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -74,7 +74,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     infoDrillDownViewChild = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
     dataSegmentFindFormViewChild = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
     disableDelete: boolean;
-    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
+    elementComponentList = viewChildren<TipQaUiSignalComponent>(TipQaUiSignalComponent);
 
 
 

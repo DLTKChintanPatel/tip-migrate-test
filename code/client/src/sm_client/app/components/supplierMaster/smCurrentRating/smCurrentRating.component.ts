@@ -23,7 +23,7 @@ import { DataSegmentFindFormComponent } from "src/sm_client/app/components/commo
 import { GVendorResultDTO } from "src/sm_client/app/common/dataservice/dto/gVendorResultDTO.model";
 import { SmCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/smCreateOrUpdateRequestDTO.model";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
@@ -37,7 +37,7 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
         TipUiSortableComponent,
         TipAdminUiDrawerComponent,
         DataSegmentFindFormComponent,
-        TipQaUiComponent
+        TipQaUiSignalComponent
     ]
 })
 export class SmCurrentRatingComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -64,7 +64,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
         this.dataSegmentFindForm.componentSetter(element);
     }
     adminUiDrawer = viewChild.required<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
-    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
+    elementComponentList = viewChildren<TipQaUiSignalComponent>(TipQaUiSignalComponent);
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smCurrentRatingService: SmCurrentRatingService, router: Router) {
         super('smCurrentRating', domain, tipSharedService, notificationService, supplierMasterService, router);

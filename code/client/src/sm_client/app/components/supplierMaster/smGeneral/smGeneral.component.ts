@@ -44,7 +44,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
 import { SrQicRanks } from "src/sm_client/app/common/dataservice/domain/srQicRanks.model";
 import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
-import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { TipValidationTypeInfoComponent } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 
@@ -63,7 +63,7 @@ import { TipValidationTypeInfoComponent } from "../../tipBasicComponents/tip-val
         SupplierFindFormComponent,
         DataSegmentFindFormComponent,
         TipInfoDrilldownComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipValidationTypeInfoComponent
     ]
 })
@@ -104,7 +104,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     supplierFindFormViewChild = viewChild<SupplierFindFormComponent>(SupplierFindFormComponent);
     dataSegmentFindFormViewChild = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
-    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
+    elementComponentList = viewChildren<TipQaUiSignalComponent>(TipQaUiSignalComponent);
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smGeneralService: SmGeneralService, router: Router) {
         super('smGeneral', domain, tipSharedService, notificationService, supplierMasterService, router);
