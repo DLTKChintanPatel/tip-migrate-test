@@ -586,13 +586,16 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 <isTrue>
                     <value>${previousInstallDetected}</value>
                 </isTrue>
+                <fileExists>
+                    <path>${pre_installdir}\TipQAWeb\WEB-INF\classes\dela.properties</path>
+                </fileExists>
             </ruleList>
         </propertiesFileGet>
         <showQuestion>
             <default>yes</default>
             <text>Do you want to install the DELA AI Assistant feature?
 
-DELA enables AI-powered document search and chat. It requires Python 3.8+ on this server.
+DELA enables AI-powered document search and chat. It requires Python 3.10 or higher on this server.
 
 Select Yes to include DELA, or No to skip it.</text>
             <title>DELA AI Chat Assistant</title>
@@ -605,12 +608,12 @@ Select Yes to include DELA, or No to skip it.</text>
         </showQuestion>
         <showText>
             <height>500</height>
-            <text>DELA AI Assistant requires Python 3.8 or higher.
+            <text>DELA AI Assistant requires Python 3.10 or higher.
 
 If Python is already installed: required the below packages to install for Dela.
 
 If Python is not yet installed on this server:
-  1. Download Python 3.8+ from python.org
+  1. Download Python 3.10+ from python.org
   2. Select "Add Python to PATH" and "Install for all users"
   3. After installing Python, run: pip install numpy vectorlite-py</text>
             <title>Python Required for DELA</title>
