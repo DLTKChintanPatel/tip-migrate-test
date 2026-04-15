@@ -189,7 +189,8 @@ public class DelaDocumentIndexingService {
                         i,
                         chunks.get(i),
                         chunks.get(i).length(),
-                        String.valueOf(embeddingRowId)
+                        String.valueOf(embeddingRowId),
+                        metadata != null ? (String) metadata.get("businessUnit") : null
                     );
 
                     indexedChunks++;
