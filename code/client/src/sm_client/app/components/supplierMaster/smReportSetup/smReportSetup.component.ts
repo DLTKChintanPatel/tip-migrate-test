@@ -1022,8 +1022,9 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
 
     loginIdFindFormGridClickOK(selectedRowsData: LoginIdFindFormEvent): void {
         if (selectedRowsData && selectedRowsData.length > 0) {
-            this.smRecord.ratingAlertUser = selectedRowsData[0].loginId;            
+            this.smRecord.ratingAlertUser = selectedRowsData[0].loginId;
             this.dataModified();
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 
