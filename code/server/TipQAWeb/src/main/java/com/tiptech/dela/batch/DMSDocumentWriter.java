@@ -130,7 +130,8 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
                         i,
                         doc.getChunks().get(i),
                         doc.getChunks().get(i).length(),
-                        String.valueOf(embeddingRowIds.get(i))
+                        String.valueOf(embeddingRowIds.get(i)),
+                        doc.getBusinessUnit()
                     );
 
                     logger.debug("    └─ Saved chunk {} (chunk_id: {})", i, chunkId);
