@@ -84,6 +84,7 @@ public class QueryService {
 
     final static Logger logger = LogManager.getLogger(QueryService.class);
     private static final String HOST_LAST_IMPORT_DATE = "HOST_LAST_IMPORT_DATE";
+    private static final String SURVEY_LAST = "SURVEY_LAST";
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -1769,7 +1770,7 @@ public class QueryService {
         }
 
         String[] colValues = colName.split("[.]");
-        if (colValues.length == 2 && HOST_LAST_IMPORT_DATE.equals(colValues[1])) {
+        if (colValues.length == 2 && (HOST_LAST_IMPORT_DATE.equals(colValues[1]) || SURVEY_LAST.equals(colValues[1]))) {
             if (!isNull(temp) && !temp.isEmpty()) {
                 String keyName = temp.startsWith(":") ? temp.substring(1) : temp;
                 dto.addSkipUtcConversionKey(keyName);
