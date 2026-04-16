@@ -154,7 +154,6 @@ public final class HostConnectionUtils {
         prop.setProperty("hibernate.hikari.minimumIdle", "1");
         prop.setProperty("hibernate.hikari.maximumPoolSize", "40");
         prop.setProperty("hibernate.hikari.leakDetectionThreshold", "300000");
-        prop.setProperty("hibernate.hikari.keepaliveTime", "120000");
 
 //        if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
 //            prop.setProperty("hibernate.c3p0.preferredTestQuery", "SELECT 1 FROM DUAL");
