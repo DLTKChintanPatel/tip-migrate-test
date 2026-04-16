@@ -629,6 +629,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             if ( this.domain.externalDomain ) {
                 this.domain.externalDomain.tab = 'TC';
             }
+            this.applyMenuItemAccess();
 
             if ( this.domain.externalDomain.currentOperationInfo.operation && this.domain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'F' || ( (this.domain.externalDomain.currentOperationInfo.operation) && ( this.domain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'T' ) && ( this.domain.snPwadmin.allowLimitOpcodeConfigs == 'T' ) ) ) {
             } else {
@@ -1219,7 +1220,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
         }
 
-        if ( !self.massDataEntry ) {
+        if ( !self.massDataEntry() ) {
             let dataGrid = this.tcLowerLevelGrid()?.getGridInstance();
             if ( dataGrid && comboFilter ) {
                 dataGrid.filter( comboFilter );
