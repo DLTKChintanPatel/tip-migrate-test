@@ -46,6 +46,7 @@
             <tip-admin-ui-drawer
                 connectWith="#NCIdentificationParentId .tipitem"
                 [elementsArray]="NCDrawerView()"
+                (elementsArrayChange)="NCDrawerView.set($event.slice())"
                 [isVisible]="true"
                 [lang]="lang()"
                 [sortableOptions]="sortableOptionsNCDrawer">
@@ -56,7 +57,7 @@
                 <tip-ui-sortable
                     connectWith="#NCIdentificationParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [list]="criticalView()"
+                    [list]="criticalView()" (listChange)="criticalView.set($event)"
                     [options]="sortableOptionsCriticalView">
                     @for (element of criticalView(); track element.id) {
                         <div class="tip-ui-sortable-item"
@@ -71,7 +72,7 @@
                 <tip-ui-sortable
                     connectWith="#NCIdentificationParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [list]="quantityView()"
+                    [list]="quantityView()" (listChange)="quantityView.set($event)"
                     [options]="sortableOptionsQuantityView">
                     @for (element of quantityView(); track element.id) {
                         <div class="tip-ui-sortable-item"
@@ -86,7 +87,7 @@
                 <tip-ui-sortable
                     connectWith="#NCIdentificationParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [list]="partView()"
+                    [list]="partView()" (listChange)="partView.set($event)"
                     [options]="sortableOptionsPartView">
                     @for (element of partView(); track element.id) {
                         <div class="tip-ui-sortable-item"
@@ -101,7 +102,7 @@
                 <tip-ui-sortable
                     connectWith="#NCIdentificationParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [list]="standardView()"
+                    [list]="standardView()" (listChange)="standardView.set($event)"
                     [options]="sortableOptionsStandardView">
                     @for (element of standardView(); track element.id) {
                         <div class="tip-ui-sortable-item"
@@ -116,7 +117,7 @@
                 <tip-ui-sortable
                     connectWith="#NCIdentificationParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [list]="popupView()"
+                    [list]="popupView()" (listChange)="popupView.set($event)"
                     [options]="sortableOptionsPopupView">
                     @for (element of popupView(); track element.id) {
                         <div class="tip-ui-sortable-item  {{element.width}}"
@@ -840,7 +841,7 @@
                         <input id='ncIdentification23' type="number" validate-number class="form-control" [ngModel]="ncQtyToAddOrRemove()" (ngModelChange)="ncQtyToAddOrRemove.set($event)" min="1" max="{{woQtyMax()}}" />
                     </div>
                 </div>
-                <div class="row margin-betn-divs" *ngIf="isAssocWoDeleting">
+                <div class="row margin-betn-divs" *ngIf="isAssocWoDeleting()">
                     <div class="col-sm-12">
                         <small class="text-muted">{{lang().WO_NC_QTY_REMOVE_FOOTNOTE}}</small>
                     </div>
