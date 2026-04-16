@@ -2940,6 +2940,7 @@ export class AngularDataService {
     mruMapLoaded: boolean = false;
     mruMap: Map<string, string[]> = new Map();
     selectedWorkOrderData: ShopFloorWorkOrderItem;
+    private preventionMessageForLessSerialCallback: (...args: any[]) => string;
     ncData: NonconformanceDTO;
     currentOperationInfo: ShopFloorOperationInfo;
     originalOperationGridData: ShopFloorWorkOrderStep[];
@@ -10507,6 +10508,14 @@ export class AngularDataService {
 
     getSelectedWorkOrderData(): ShopFloorWorkOrderItem {
         return this.selectedWorkOrderData;
+    }
+
+    setPreventionMessageForLessSerialCallback(fn: (...args: any[]) => string): void {
+        this.preventionMessageForLessSerialCallback = fn;
+    }
+
+    getPreventionMessageForLessSerialCallback(): (...args: any[]) => string {
+        return this.preventionMessageForLessSerialCallback;
     }
 
     setNcData(result: NonconformanceDTO): void {

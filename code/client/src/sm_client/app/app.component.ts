@@ -6882,7 +6882,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.domain.sfeOperationQuickGridData = this.angularDataService.getSfeOperationQuickGridData();
         //The clock controller expects the following varaibles to be available as domain varaible instead of a property of work order data
         this.domain.selectedWoHasLessSerialThanOrderQty = this.domain.selectedWorkOrderData ? this.domain.selectedWorkOrderData.selectedWoHasLessSerialThanOrderQty : null;
-        this.domain.getPreventionMessageForLessSerialOnAWorkOrder = this.domain.selectedWorkOrderData ? this.domain.selectedWorkOrderData.getPreventionMessageForLessSerialOnAWorkOrder : null;
+        this.domain.getPreventionMessageForLessSerialOnAWorkOrder = this.angularDataService.getPreventionMessageForLessSerialCallback() ?? null;
     }
 
     getPwadmin() {
