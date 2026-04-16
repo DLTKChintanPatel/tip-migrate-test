@@ -1828,13 +1828,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             "critSN":          this.domain.selectedCriteria().critSN,
             "critCode":        this.domain.selectedCriteria().critCode,
             "critRev":         this.domain.selectedCriteria().critRev,
-            "businessUnit":    this.userData.businessUnit,
+            "businessUnit":    this.domain.selectedCriteria().originatingBusinessUnit,
             "reqCritApproval": this.domain.ipSetup().reqCritApproval,
             "memoRequestDTO":  {
                 "moduleType":   "IP",
                 "rStatus":      "A",
                 "mtsn":         this.domain.selectedCriteria().critType == 'X' ? this.domain.selectedCriteria().blankInstructionsMTSN : this.domain.selectedCriteria().instructionsMTSN,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.domain.selectedCriteria().originatingBusinessUnit
             }
         };
 
