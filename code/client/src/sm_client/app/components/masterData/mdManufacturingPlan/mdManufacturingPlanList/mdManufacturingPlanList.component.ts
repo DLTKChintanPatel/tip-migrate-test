@@ -12,7 +12,7 @@ import lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
 import { QueryParamsType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
@@ -232,9 +232,6 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         gridConfig.columns = this.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -282,17 +279,34 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
             }
         };
 
+        let rowClickTimer: ReturnType<typeof setTimeout> | null = null;
+        let rowClickRowIndex: number | null = null;
+
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.domain.setDisableUpdatedPlanStatus(false);
-                if (gridDoubleClick(e)) {
+                const clickedData = e.data;
+                const clickedRowIndex = e.rowIndex;
+                if (rowClickTimer !== null && rowClickRowIndex === clickedRowIndex) {
+                    clearTimeout(rowClickTimer);
+                    rowClickTimer = null;
+                    rowClickRowIndex = null;
+                    this.domain.setDisableUpdatedPlanStatus(false);
                     //this.clearDomainFlags();
                     this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview'], {});
                 } else {
-                    self.domain.currentSelectedRecordOriginalData = e.data;
-                    self.domain.currentSelectedRecord = lodash.cloneDeep(self.domain.currentSelectedRecordOriginalData);
-                    self.domain.currentRecordIndex.set(self.domain.manufacturingPlanListGridDataResult.indexOf(e.data));
-                    this.mdManufacturingPlanComponent.getManufacturingPlanRouteCodeData();
+                    if (rowClickTimer !== null) {
+                        clearTimeout(rowClickTimer);
+                    }
+                    rowClickRowIndex = clickedRowIndex;
+                    rowClickTimer = setTimeout(() => {
+                        rowClickTimer = null;
+                        rowClickRowIndex = null;
+                        this.domain.setDisableUpdatedPlanStatus(false);
+                        self.domain.currentSelectedRecordOriginalData = clickedData;
+                        self.domain.currentSelectedRecord = lodash.cloneDeep(clickedData);
+                        self.domain.currentRecordIndex.set(self.domain.manufacturingPlanListGridDataResult.indexOf(clickedData));
+                        this.mdManufacturingPlanComponent.getManufacturingPlanRouteCodeData();
+                    }, 350);
                 }
             }
         };
