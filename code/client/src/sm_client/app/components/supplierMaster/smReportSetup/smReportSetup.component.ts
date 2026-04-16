@@ -656,7 +656,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         var self = this;
         if (this.validateRequiredField()) {
             ///this.smRecord.alertUseRate = this.lookupCodes.alertUseRate;
-            if (this.smRecord.vqualEmail && !/^[^\s@]+(@[^\s@]+\.[^\s@]{2}[\s]{1,2}[^\s@]+)*@[^\s@]+\.[^\s@]{2}$/.test(this.smRecord.vqualEmail)) {
+            if (this.smRecord.vqualEmail && !/^[^\s@]+(@[^\s@]+\.[^\s@]{2,}[\s]{1,2}[^\s@]+)*@[^\s@]+\.[^\s@]{2,}$/.test(this.smRecord.vqualEmail)) {
                 self.warningMessage = self.getVariMessage(this.lang().PLEASE_ENTER_A_VALID_EMAIL);
                 this.showWarningMessage(self.warningMessage);
                 return;
