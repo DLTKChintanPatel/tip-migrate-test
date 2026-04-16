@@ -7413,19 +7413,26 @@ public class InterfaceToTipQaDataService {
                 }
 
                 if ("F".equals(stgReceiver.getInspRequired())) {
-                    BigDecimal qtyAccepted = isNull(riRecord.getLotQty()) ? null : riRecord.getLotQty().subtract(
-                            isNull(riRecord.getQtyRejected()) ? BigDecimal.ZERO : riRecord.getQtyRejected()).subtract(
-                            isNull(riRecord.getQtyDestroyed()) ? BigDecimal.ZERO : riRecord.getQtyDestroyed()).subtract(
-                            isNull(riRecord.getQtyMrb()) ? BigDecimal.ZERO : riRecord.getQtyMrb()).subtract(
-                            isNull(riRecord.getQtyScrap()) ? BigDecimal.ZERO : riRecord.getQtyScrap());
-                    riRecord.setQtyAccepted(qtyAccepted);
-                    riRecord.setQtyOpen(BigDecimal.ZERO);
-                    riRecord.setInspStatus("C");
-                    riRecord.setInspBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                    riRecord.setDateInsp(dateUtils.getDateTime());
-                    riRecord.setAutoReceivedMethod(EnumTypes.AUTO_RECEIVED_METHOD_TYPE.NO_INSPECT.name());
-                    if (isNull(riRecord.getDateCompleted())) {
-                        riRecord.setDateCompleted(dateUtils.getDateTime());
+                    // If skip lot is globally active, defer the NO_INSPECT close to the background
+                    // automation agent, which will route the receiver through skip lot logic and
+                    // advance the RI Master qualify/skip counters appropriately.
+                    RiSetup riSetupForSkip = riSetupDAO.getSiConfig(businessUnit);
+                    boolean deferToSkipLotAutomation = riSetupForSkip != null && "T".equals(riSetupForSkip.getSkipactive());
+                    if (!deferToSkipLotAutomation) {
+                        BigDecimal qtyAccepted = isNull(riRecord.getLotQty()) ? null : riRecord.getLotQty().subtract(
+                                isNull(riRecord.getQtyRejected()) ? BigDecimal.ZERO : riRecord.getQtyRejected()).subtract(
+                                isNull(riRecord.getQtyDestroyed()) ? BigDecimal.ZERO : riRecord.getQtyDestroyed()).subtract(
+                                isNull(riRecord.getQtyMrb()) ? BigDecimal.ZERO : riRecord.getQtyMrb()).subtract(
+                                isNull(riRecord.getQtyScrap()) ? BigDecimal.ZERO : riRecord.getQtyScrap());
+                        riRecord.setQtyAccepted(qtyAccepted);
+                        riRecord.setQtyOpen(BigDecimal.ZERO);
+                        riRecord.setInspStatus("C");
+                        riRecord.setInspBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        riRecord.setDateInsp(dateUtils.getDateTime());
+                        riRecord.setAutoReceivedMethod(EnumTypes.AUTO_RECEIVED_METHOD_TYPE.NO_INSPECT.name());
+                        if (isNull(riRecord.getDateCompleted())) {
+                            riRecord.setDateCompleted(dateUtils.getDateTime());
+                        }
                     }
                 }
                 riRecord.setInspOrigin(isNullorEmpty(stgReceiver.getInspOrigin()) ? "R" : stgReceiver.getInspOrigin());
