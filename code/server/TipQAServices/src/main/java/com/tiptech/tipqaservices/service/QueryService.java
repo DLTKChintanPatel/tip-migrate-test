@@ -1726,6 +1726,12 @@ public class QueryService {
                         if(values.size() > 1) {
                             temp2 = values.get(1).toString();
                         }
+                        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                            temp = "'" + temp + "'";
+                            if (!temp2.isEmpty()) {
+                                temp2 = "'" + temp2 + "'";
+                            }
+                        }
                         break;
                     case "date":
                         List<String> dateres = processDate(dates, op, values, today, "QB", varCnt);
