@@ -2350,7 +2350,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 resolve(this.llBomListGrid().getGridInstance().getSelectedRowKeys());
             };
             this.llBomModalOkEnabled.set(false);
-            if (!this.llBomListGridConfig) {
+            if (!this.llBomListGridConfig()) {
                 this.llBomListGridConfig.set(this.getLlBomGridConfig());
             }
             this.llBomListGridData.set(lodash.cloneDeep(llBoms));
