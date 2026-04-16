@@ -6079,9 +6079,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (!groupManagementInfo) {
             let alreadySetWorkOrderData = this.angularDataService.getSelectedWorkOrderData();
             alreadySetWorkOrderData.selectedWoHasLessSerialThanOrderQty = selectedWoHasLessSerialThanOrderQty;
-            alreadySetWorkOrderData.getPreventionMessageForLessSerialOnAWorkOrder = () => {
-                return this.domain.getPreventionMessageForLessSerialOnAWorkOrder();
-            };
             this.angularDataService.setSelectedWorkOrderData(alreadySetWorkOrderData);
         }
     }
