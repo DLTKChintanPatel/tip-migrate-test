@@ -786,6 +786,13 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" FROM G_SERIAL_ASSIGN \n");
         sb.append(" GROUP BY WORK_ORDER, BUSINESS_UNIT \n");
         sb.append(")\n");
+        // Detect if the saved query includes a GROUP_NUMBER filter requiring SFE_WORK_ORDER_GROUPS.
+        // Pre-aggregate to WO level to avoid row duplication in baseSfeWoRouteCte.
+        boolean hasGroupNumberFilter = qOptions != null && qOptions.getJoins() != null &&
+            qOptions.getJoins().stream().anyMatch(j -> j.contains("SFE_WORK_ORDER_GROUPS"));
+        if (hasGroupNumberFilter) {
+            sb.append(buildWoGroupInfoCte());
+        }
         sb.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
         sb.append(baseCteName).append(" AS (\n");
         sb.append("SELECT \n");
@@ -856,7 +863,7 @@ public class ShopFloorDAO extends BaseDAO {
 
         workOrderDao.addWoOpStepItemsSubQueriesJoin(sb);
 
-        addSfeWorkOrderQueryJoins(sb, qOptions, req, false);
+        addSfeWorkOrderQueryJoins(sb, qOptions, req, hasGroupNumberFilter);
 
         addSfeWorkOrderQueryConditions(sb, qOptions, customer, loginId, businessUnit, req);
 
