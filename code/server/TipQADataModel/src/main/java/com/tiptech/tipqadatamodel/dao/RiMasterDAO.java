@@ -49,6 +49,7 @@ public class RiMasterDAO extends BaseDAO {
         CriteriaQuery<RiMaster> criteria = builder.createQuery(RiMaster.class);
         Root<RiMaster> root = criteria.from(RiMaster.class);
         List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
         if(!isNull(req.getBusinessUnit())) {
             predicates.add(builder.equal(root.get("businessUnit"), req.getBusinessUnit()));
         }

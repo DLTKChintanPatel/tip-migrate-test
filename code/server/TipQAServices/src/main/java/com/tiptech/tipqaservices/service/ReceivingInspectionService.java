@@ -4654,19 +4654,27 @@ public class ReceivingInspectionService {
             }
             //TWJ-5875 auto complete on save if no inspection is required.
             if ("F".equals(riRecord.getInspRequired()) && "W".equals(riRecord.getInspStatus())) {
-                BigDecimal qtyAccepted = isNull(riRecord.getLotQty()) ? null : riRecord.getLotQty().subtract(
-                        isNull(riRecord.getQtyRejected()) ? BigDecimal.ZERO : riRecord.getQtyRejected()).subtract(
-                        isNull(riRecord.getQtyDestroyed()) ? BigDecimal.ZERO : riRecord.getQtyDestroyed()).subtract(
-                        isNull(riRecord.getQtyMrb()) ? BigDecimal.ZERO : riRecord.getQtyMrb()).subtract(
-                        isNull(riRecord.getQtyScrap()) ? BigDecimal.ZERO : riRecord.getQtyScrap());
-                riRecord.setQtyAccepted(qtyAccepted);
-                riRecord.setQtyOpen(BigDecimal.ZERO);
-                riRecord.setInspStatus("C");
-                riRecord.setInspBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                riRecord.setDateInsp(dateUtils.getDateTime());
-                riRecord.setAutoReceivedMethod(EnumTypes.AUTO_RECEIVED_METHOD_TYPE.NO_INSPECT.name());
-                if (isNull(riRecord.getDateCompleted())) {
-                    riRecord.setDateCompleted(dateUtils.getDateTime());
+                // For receiving records ('R') when skip lot is globally enabled, defer the NO_INSPECT
+                // close to the automation (reprocessForAutomation / background agent). The automation
+                // has complete receiver data and a clean session, so it can reliably determine whether
+                // a skip lot RI Master applies before deciding to close via NO_INSPECT.
+                boolean deferToAutomation = "R".equals(riRecord.getInspOrigin())
+                        && riSetup != null && "T".equals(riSetup.getSkipactive());
+                if (!deferToAutomation) {
+                    BigDecimal qtyAccepted = isNull(riRecord.getLotQty()) ? null : riRecord.getLotQty().subtract(
+                            isNull(riRecord.getQtyRejected()) ? BigDecimal.ZERO : riRecord.getQtyRejected()).subtract(
+                            isNull(riRecord.getQtyDestroyed()) ? BigDecimal.ZERO : riRecord.getQtyDestroyed()).subtract(
+                            isNull(riRecord.getQtyMrb()) ? BigDecimal.ZERO : riRecord.getQtyMrb()).subtract(
+                            isNull(riRecord.getQtyScrap()) ? BigDecimal.ZERO : riRecord.getQtyScrap());
+                    riRecord.setQtyAccepted(qtyAccepted);
+                    riRecord.setQtyOpen(BigDecimal.ZERO);
+                    riRecord.setInspStatus("C");
+                    riRecord.setInspBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    riRecord.setDateInsp(dateUtils.getDateTime());
+                    riRecord.setAutoReceivedMethod(EnumTypes.AUTO_RECEIVED_METHOD_TYPE.NO_INSPECT.name());
+                    if (isNull(riRecord.getDateCompleted())) {
+                        riRecord.setDateCompleted(dateUtils.getDateTime());
+                    }
                 }
             }
 
@@ -10190,10 +10198,36 @@ public class ReceivingInspectionService {
                     riMasterDAO.saveRiMaster(riMaster, isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
                 }
             } else {
+                // In qualify phase: leave open for manual inspection.
+                // qualLotsCompl increments via the normal inspection-completion path when the inspector closes it.
                 notAutomatedReceivers.put(riRecord.getReceiverNum(), "SKIP_LOT_NOT_ELIGIBLE");
             }
         } else {
-            notAutomatedReceivers.put(receiverNumber, "SKIP_LOT_NOT_ELIGIBLE");
+            // No active skip lot RI Master for this receiver.
+            // If inspection is not required, close via NO_INSPECT now (deferred from save path).
+            if ("F".equals(riRecord.getInspRequired()) && "W".equals(riRecord.getInspStatus())) {
+                Session session = sessionFactory.getCurrentSession();
+                riRecord = receivingDAO.getRiRecord(riRecord.getBusinessUnit(), riRecord.getRisn(), null);
+                BigDecimal qtyAccepted = isNull(riRecord.getLotQty()) ? null : riRecord.getLotQty().subtract(
+                        isNull(riRecord.getQtyRejected()) ? BigDecimal.ZERO : riRecord.getQtyRejected()).subtract(
+                        isNull(riRecord.getQtyDestroyed()) ? BigDecimal.ZERO : riRecord.getQtyDestroyed()).subtract(
+                        isNull(riRecord.getQtyMrb()) ? BigDecimal.ZERO : riRecord.getQtyMrb()).subtract(
+                        isNull(riRecord.getQtyScrap()) ? BigDecimal.ZERO : riRecord.getQtyScrap());
+                riRecord.setQtyAccepted(qtyAccepted);
+                riRecord.setQtyOpen(BigDecimal.ZERO);
+                riRecord.setInspStatus("C");
+                riRecord.setInspBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                riRecord.setDateInsp(dateUtils.getDateTime());
+                riRecord.setAutoReceivedMethod(EnumTypes.AUTO_RECEIVED_METHOD_TYPE.NO_INSPECT.name());
+                riRecord.setAutoReceiver("F");
+                if (isNull(riRecord.getDateCompleted())) {
+                    riRecord.setDateCompleted(dateUtils.getDateTime());
+                }
+                receivingDAO.saveRiRecord(session, riRecord);
+                notAutomatedReceivers.put(receiverNumber, "SKIP_LOT_NOT_ELIGIBLE");
+            } else {
+                notAutomatedReceivers.put(receiverNumber, "SKIP_LOT_NOT_ELIGIBLE");
+            }
         }
     }
 
@@ -10221,6 +10255,13 @@ public class ReceivingInspectionService {
         boolean receiverAutomated = false;
         RiSetup riSetup = riSetupDAO.getSiConfig(gBusinessUnit.getBusinessUnit());
         if(!isAllRequiredParameterExist(riRecord, gBusinessUnit, riSetup, automationLogs)) {
+            // For inspRequired='F' receivers when skip lot is active, route to skip lot automation
+            // so they advance the qualify/skip counters rather than being silently skipped.
+            // skipactive='T' (from RI Setup) is the correct guard — no need to also check
+            // autoProcessRiSkipClose, which is a general BU background-agent flag.
+            if (riSetup != null && "F".equals(riRecord.getInspRequired()) && "T".equals(riSetup.getSkipactive())) {
+                return automateReceiverForSkipLot(riRecord.getReceiverNum(), gBusinessUnit, riSetup, automationLogs, isFromInterface);
+            }
             return false;
         }
 
