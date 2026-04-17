@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, viewChild, AfterViewInit, ChangeDetectionStrategy, signal, ChangeDetectorRef } from '@angular/core';
+import { Component, OnDestroy, OnInit, Inject, viewChild, ChangeDetectionStrategy, signal, ChangeDetectorRef, effect } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AllocationStatusListService } from './allocationStatusList.service';
@@ -26,7 +26,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceListComponent],
     changeDetection: ChangeDetectionStrategy.OnPush
   })
-export class AllocationStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+export class AllocationStatusList extends BaseComponentController implements OnInit, OnDestroy {
     allocationStatusListService: AllocationStatusListService;
     domain: AllocationStatusDomain;
     angularDataService: AngularDataService;
@@ -45,8 +45,17 @@ export class AllocationStatusList extends BaseComponentController implements OnI
 
         this.domain = allocationStatusDomain;
         this.angularDataService = angularDataService;
+
+        effect(() => {
+            const listComp = this.codeMaintenanceListComponent();
+            if (listComp) {
+                this.queryData().then(() => {
+                    this.prepareGridInfo();
+                });
+            }
+        });
     }
-    
+
     ngOnInit(): void {
         super.onInit();
         this.gridInfoSignal.update(info => ({
@@ -59,12 +68,6 @@ export class AllocationStatusList extends BaseComponentController implements OnI
         });
     }
     
-    ngAfterViewInit() {
-        this.queryData().then(()=>{
-            this.prepareGridInfo();
-        });
-    }
-
     prepareGridInfo(): void {
         const listComp = this.codeMaintenanceListComponent();
         if (listComp) {

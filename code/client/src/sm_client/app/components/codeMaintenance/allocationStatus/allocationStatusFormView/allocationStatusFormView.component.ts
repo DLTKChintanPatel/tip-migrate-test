@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal, computed, Signal } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal, computed, Signal, effect } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AllocationStatusFormViewService } from './allocationStatusFormView.service';
@@ -48,11 +48,12 @@ export class AllocationStatusFormView extends BaseComponentController implements
     readOnlySignal = signal<boolean>(false);
     reasonCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.REASON_CODE_GRID_CONTAINER;
 	reasonCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.REASON_CODE_GRID_GENERIC_NAME;
-    reasonCodeGridConfig: TipGridConfig<any>;
+    reasonCodeGridConfig = signal<TipGridConfig<any>>(null);
     reasonCodeGridHelper: GridHelper;
-    reasonCodeGridData: TCMAllocationStatusReasonCode[] = [];
+    reasonCodeGridData = signal<TCMAllocationStatusReasonCode[]>([]);
 	reasonCodeGridDataOrig: TCMAllocationStatusReasonCode[];
-	reasonCodeModified: boolean = false;
+	reasonCodeModified = signal<boolean>(false);
+    refreshDataSource = signal<number>(0);
 	selectedReasonCodeRecord: TCMAllocationStatusReasonCode;
     selectedDataIndex: number;
 
@@ -68,6 +69,20 @@ export class AllocationStatusFormView extends BaseComponentController implements
         this.domain = allocationStatusDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
+
+        effect(() => {
+            const reasonCodeGridComponent = this.reasonCodeGrid();
+            if (reasonCodeGridComponent) {
+                this.reasonCodeGridHelper = new GridHelper(
+                    this.tipSharedService.angularDataService,
+                    this.reasonCodeGridContainer,
+                    this.reasonCodeGridGenericName,
+                    reasonCodeGridComponent.getGridInstance()
+                );
+                this.reasonCodeGridConfig.set(this.getReasonCodeGridConfig());
+                this.loadReasonCodeData();
+            }
+        }, { allowSignalWrites: true });
     }
 
     ngOnInit(): void {
@@ -76,7 +91,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
             this.loadReasonCodeData();
         });
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            if (this.reasonCodeModified) {
+            if (this.reasonCodeModified()) {
                 this.cancelReasonCodeChanges();
             } else {
                 this.loadReasonCodeData();
@@ -91,19 +106,12 @@ export class AllocationStatusFormView extends BaseComponentController implements
         super.onDestroy();
     }
 
-    ngAfterViewInit(): void {
-        const reasonCodeGridComponent = this.reasonCodeGrid();
-        if (reasonCodeGridComponent) {
-            this.reasonCodeGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.reasonCodeGridContainer, this.reasonCodeGridGenericName, reasonCodeGridComponent.getGridInstance());
-            this.reasonCodeGridConfig = this.getReasonCodeGridConfig();
-            this.loadReasonCodeData();
-        }
-    }
-
     loadReasonCodeData() {
-        this.reasonCodeGridData = ((this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.reasonCodeList) ?  
-            lodash.cloneDeep(this.domain.currentSelectedRecord.reasonCodeList) : []);
-        this.reasonCodeGridDataOrig = lodash.cloneDeep(this.reasonCodeGridData);
+        this.reasonCodeGridData.set(
+            (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.reasonCodeList) ?
+            lodash.cloneDeep(this.domain.currentSelectedRecord.reasonCodeList) : []
+        );
+        this.reasonCodeGridDataOrig = lodash.cloneDeep(this.reasonCodeGridData());
     }
 
     validationCheck() {
@@ -116,7 +124,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
             let warningMessage = this.lang().PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
-        } else if (record.transactionType == 'N' && record.suppressHostDeAllocation == true && this.reasonCodeGridData.length == 0) {
+        } else if (record.transactionType == 'N' && record.suppressHostDeAllocation == true && this.reasonCodeGridData().length == 0) {
             let warningMessage = this.lang().AT_LEAST_ONE_REASON_CODE_REQUIRED;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
@@ -136,7 +144,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
         if (this.validationCheck()) {
             return;
         }
-        if (this.reasonCodeModified) {
+        if (this.reasonCodeModified()) {
             this.saveReasonCode().then(() => {
                 this.saveData();
             });
@@ -233,13 +241,11 @@ export class AllocationStatusFormView extends BaseComponentController implements
     }
 
     onRecordPropertyChange(property: string, value: any) {
-        this.recordSignal.update(r => {
-            r[property] = value;
-            return r;
-        });
+        this.recordSignal.update(r => ({ ...r, [property]: value }));
         const formViewComp = this.codeMaintenanceFormViewComponent();
         if (formViewComp) {
             formViewComp.valueChanged();
+            this.refreshDataSource.update(val => val + 1);
         }
     }
 
@@ -247,7 +253,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
         const record = this.recordSignal();
         return !(this.readOnlySignal() || record.active == 'I' ||
         (record.businessUnit && record.businessUnit != this.userData.businessUnit) ||
-        record.transactionType == 'P' || this.reasonCodeModified)  && record.suppressHostDeAllocation == true;
+        record.transactionType == 'P' || this.reasonCodeModified())  && record.suppressHostDeAllocation == true;
     }
 
     createReasonCode() {
@@ -258,19 +264,20 @@ export class AllocationStatusFormView extends BaseComponentController implements
                 "reasonCode":         "",
                 "businessUnit":       this.userData.businessUnit
             };
-            this.reasonCodeGridData.push(reasonCodeRecord);
-            this.reasonCodeModified = true;
+            this.reasonCodeGridData.update(arr => [...arr, reasonCodeRecord]);
+            this.reasonCodeModified.set(true);
             this.selectedReasonCodeRecord = reasonCodeRecord;
             const formViewComp = this.codeMaintenanceFormViewComponent();
             if (formViewComp) {
                 formViewComp.valueChanged();
+                this.refreshDataSource.update(val => val + 1);
             }
             const reasonCodeGridComponent = this.reasonCodeGrid();
             if (reasonCodeGridComponent) {
                 let dataGrid = reasonCodeGridComponent.getGridInstance();
                 dataGrid.refresh();
                 setTimeout(() => {
-                    dataGrid.selectRowsByIndexes([this.reasonCodeGridData.length - 1]);
+                    dataGrid.selectRowsByIndexes([this.reasonCodeGridData().length - 1]);
                 }, 0);
             }
         }
@@ -280,14 +287,14 @@ export class AllocationStatusFormView extends BaseComponentController implements
         const record = this.recordSignal();
         return !(this.readOnlySignal() || record.active == 'I' ||
         (record.businessUnit && record.businessUnit != this.userData.businessUnit) ||
-        record.transactionType == 'P' || this.reasonCodeModified) && record.suppressHostDeAllocation == true;
+        record.transactionType == 'P' || this.reasonCodeModified()) && record.suppressHostDeAllocation == true;
     }
 
     setSelectedDataIndex(record: TCMAllocationStatusReasonCode) {
         if (!record) {
             return;
         }
-        this.selectedDataIndex = this.reasonCodeGridData.findIndex(data => data.tcmAllocStatReasonCodePk == record.tcmAllocStatReasonCodePk);
+        this.selectedDataIndex = this.reasonCodeGridData().findIndex(data => data.tcmAllocStatReasonCodePk == record.tcmAllocStatReasonCodePk);
     }
 
     triggerReasonCodeDeletion() {
@@ -314,16 +321,16 @@ export class AllocationStatusFormView extends BaseComponentController implements
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.reasonCodeGridData = data.allocationStatusReasonCodeList;
+                    this.reasonCodeGridData.set(data.allocationStatusReasonCodeList);
                     this.selectReasonCodeRecordAfterDelete();
-                    this.reasonCodeModified = false;
+                    this.reasonCodeModified.set(false);
                 }
             });
         }
     }
 
     selectReasonCodeRecordAfterDelete() {
-        if (this.selectedDataIndex == this.reasonCodeGridData.length) {
+        if (this.selectedDataIndex == this.reasonCodeGridData().length) {
             this.selectedDataIndex--;
         }
         const reasonCodeGridComponent = this.reasonCodeGrid();
@@ -334,7 +341,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
                     dataGrid.selectRowsByIndexes([this.selectedDataIndex]);
                     dataGrid.refresh();
                 }, 100);
-                this.selectedReasonCodeRecord = this.reasonCodeGridData[ this.selectedDataIndex ];
+                this.selectedReasonCodeRecord = this.reasonCodeGridData()[this.selectedDataIndex];
             } else {
                 this.selectedReasonCodeRecord = {};
                 setTimeout(()=>{
@@ -349,7 +356,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
         const record = this.recordSignal();
         return !(this.readOnlySignal() || record.active == 'I' ||
         (record.businessUnit && record.businessUnit != this.userData.businessUnit) ||
-        record.transactionType == 'P') && this.reasonCodeModified;
+        record.transactionType == 'P') && this.reasonCodeModified();
     }
 
     saveReasonCode() {
@@ -358,9 +365,9 @@ export class AllocationStatusFormView extends BaseComponentController implements
             if (record.allocStatus && this.selectedReasonCodeRecord.reasonCode && this.selectedReasonCodeRecord.reasonCode.trim().length > 0) {
                 var exists = false;
                 var existsCount = 0;
-                for (var i = 0; i < this.reasonCodeGridData.length; i++) {
+                for (var i = 0; i < this.reasonCodeGridData().length; i++) {
                     exists = false;
-                    if (this.reasonCodeGridData[i].reasonCode && (this.reasonCodeGridData[i].reasonCode.toUpperCase() == this.selectedReasonCodeRecord.reasonCode.toUpperCase())) {
+                    if (this.reasonCodeGridData()[i].reasonCode && (this.reasonCodeGridData()[i].reasonCode.toUpperCase() == this.selectedReasonCodeRecord.reasonCode.toUpperCase())) {
                         existsCount++;
                         if (existsCount > 1) {
                             exists = true;
@@ -387,9 +394,9 @@ export class AllocationStatusFormView extends BaseComponentController implements
                             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                             return Promise.reject();
                         } else {
-                            this.reasonCodeGridData = data.allocationStatusReasonCodeList;
-                            this.reasonCodeGridDataOrig = lodash.cloneDeep(this.reasonCodeGridData);
-                            this.reasonCodeModified = false;
+                            this.reasonCodeGridData.set(data.allocationStatusReasonCodeList);
+                            this.reasonCodeGridDataOrig = lodash.cloneDeep(this.reasonCodeGridData());
+                            this.reasonCodeModified.set(false);
                             return Promise.resolve();
                         }
                     });
@@ -409,13 +416,13 @@ export class AllocationStatusFormView extends BaseComponentController implements
     canCancelReasonCode() {
         const record = this.recordSignal();
         return !(this.readOnlySignal() || record.active == 'I' ||
-        (record.businessUnit && record.businessUnit != this.userData.businessUnit)) && this.reasonCodeModified;
+        (record.businessUnit && record.businessUnit != this.userData.businessUnit)) && this.reasonCodeModified();
     }
 
     cancelReasonCodeChanges() {
         if (this.canCancelReasonCode()) {
-            this.reasonCodeGridData = lodash.cloneDeep(this.reasonCodeGridDataOrig);
-            this.reasonCodeModified = false;
+            this.reasonCodeGridData.set(lodash.cloneDeep(this.reasonCodeGridDataOrig));
+            this.reasonCodeModified.set(false);
             this.selectedReasonCodeRecord = {};
             const reasonCodeGridComponent = this.reasonCodeGrid();
             if (reasonCodeGridComponent) {
@@ -464,8 +471,8 @@ export class AllocationStatusFormView extends BaseComponentController implements
         };   
         
         gridConfig.onEditingStart = (e) => {
-            let index = this.reasonCodeGridData.indexOf(e.data);
-            if (this.reasonCodeModified == true && index != this.reasonCodeGridData.indexOf(this.selectedReasonCodeRecord)) {
+            let index = this.reasonCodeGridData().indexOf(e.data);
+            if (this.reasonCodeModified() == true && index != this.reasonCodeGridData().indexOf(this.selectedReasonCodeRecord)) {
                 e.cancel = true;
             }
         };
@@ -481,11 +488,11 @@ export class AllocationStatusFormView extends BaseComponentController implements
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            if (!this.reasonCodeModified) {
+            if (!this.reasonCodeModified()) {
                 let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
                 this.selectedReasonCodeRecord = key;
             } else {
-                e.component.selectRowsByIndexes([this.reasonCodeGridData.indexOf(this.selectedReasonCodeRecord)]);
+                e.component.selectRowsByIndexes([this.reasonCodeGridData().indexOf(this.selectedReasonCodeRecord)]);
             }
         };
 
@@ -501,7 +508,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
     }
 
     onReasonCodeValueChanged(data) {
-        this.reasonCodeModified = true;
+        this.reasonCodeModified.set(true);
         this.selectedReasonCodeRecord.reasonCode = data.value;
     }
 
@@ -509,14 +516,12 @@ export class AllocationStatusFormView extends BaseComponentController implements
         const formViewComp = this.codeMaintenanceFormViewComponent();
         if (formViewComp) {
             formViewComp.valueChanged();
+            this.refreshDataSource.update(val => val + 1);
         }
         const record = this.recordSignal();
         if (record.transactionType == 'P') {
-            this.recordSignal.update(r => {
-                r.suppressHostDeAllocation = false;
-                return r;
-            });
-            if (this.reasonCodeModified) {
+            this.recordSignal.update(r => ({ ...r, suppressHostDeAllocation: false }));
+            if (this.reasonCodeModified()) {
                 this.cancelReasonCodeChanges();
             }
         }
@@ -528,24 +533,28 @@ export class AllocationStatusFormView extends BaseComponentController implements
             const formViewComp = this.codeMaintenanceFormViewComponent();
             if (formViewComp) {
                 formViewComp.valueChanged();
+                this.refreshDataSource.update(val => val + 1);
             }
             this.updateGridEditing();
         } else {
-            if (this.reasonCodeModified) {
+            if (this.reasonCodeModified()) {
                 this.cancelReasonCodeChanges();
             }
         }
     }
 
     updateGridEditing() {
-        if (this.reasonCodeGridConfig && this.reasonCodeGridConfig.editing) {
-            this.reasonCodeGridConfig.editing.allowUpdating = this.canEditReasonCodeGrid();
+        if (this.reasonCodeGridConfig() && this.reasonCodeGridConfig()?.editing) {
+            this.reasonCodeGridConfig.update(cfg => ({
+                ...cfg,
+                editing: { ...cfg.editing, allowUpdating: this.canEditReasonCodeGrid() }
+            }));
         }
     }
 
     initializeReasonCodeData() {
-        this.reasonCodeGridData = [];
-        this.reasonCodeModified = false;
+        this.reasonCodeGridData.set([]);
+        this.reasonCodeModified.set(false);
         this.selectedReasonCodeRecord = {};
     }
 }
