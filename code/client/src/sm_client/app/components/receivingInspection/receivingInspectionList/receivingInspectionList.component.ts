@@ -298,7 +298,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     loadRIListGrid(params?: QueryBuilderQueryType): void {
-        if (!listNullOrEmpty(this.dataGrid()?.getGridInstance()?.getCombinedFilter())) {
+        if (!this.domain.gridStateInfo.listQueryInitiated && !listNullOrEmpty(this.dataGrid()?.getGridInstance()?.getCombinedFilter())) {
             let loadoption = {filter: this.dataGrid().getGridInstance().getCombinedFilter()};
             params.loadOptions = this.dataGrid().extractValidLoadOptionsAsPlainObject(loadoption);
         }
