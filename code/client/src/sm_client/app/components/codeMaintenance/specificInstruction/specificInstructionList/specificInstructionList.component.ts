@@ -200,6 +200,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         gridConfig.export = {
             "enabled": true
         };
+        gridConfig.keyExpr = 'snSpecInstructionsPk';
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
@@ -226,14 +227,13 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 let keys = dataGrid.getSelectedRowKeys();
                 if ( (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {})) ||
                         (this.domain.specificInstructionListRefresh() && this.domain.showCurrentOperationSelected())) && !this.isAllInstructionMismatchedWithOperationStep()) {
-                    e.component.selectRowsByIndexes([0]);
-                    let specificInstructionRowData = e.component.getSelectedRowsData()[0];
-                    if (specificInstructionRowData) {
-                        this.domain.currentSelectedSpecificInstructionRecord.set(specificInstructionRowData);
-                        this.domain.currentRecordIndex.set(0);
-                    }
-                } else if ( lastSelectedRow ) {
-                    // e.component.selectRows(this.domain.currentSelectedSpecificInstructionRecord(), false);
+                    e.component.selectRowsByIndexes([0]).then(rows => {
+                        if (rows[0]) {
+                            this.domain.currentSelectedSpecificInstructionRecord.set(rows[0]);
+                            this.domain.currentRecordIndex.set(0);
+                        }
+                    });
+                } else if (lastSelectedRow && keys.length === 0) {
                     this.changeSelectedRow();
                 }
                 this.domain.specificInstructionListRefresh.set(false);
@@ -249,21 +249,23 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                         .then(function (items) {
                             $log.info('My filtered datasource', items);
                             self_.domain.currentSpecificInstructionGridResults.set(items);
-                            if (!self_.domain.firstLoad() && !self_.isAllInstructionMismatchedWithOperationStep()) {
-                                const currentRecordIndex = items.findIndex(row => row.snSpecInstructionsPk == self_.domain.currentSelectedSpecificInstructionRecord().snSpecInstructionsPk);
+                            if (!self_.isAllInstructionMismatchedWithOperationStep()) {
+                                const currentRecordIndex = items.findIndex(row => row.snSpecInstructionsPk == self_.domain.currentSelectedSpecificInstructionRecord()?.snSpecInstructionsPk);
                                 if (currentRecordIndex == -1) {
                                     self_.domain.currentRecordIndex.set(0);
                                 } else {
                                     self_.domain.currentRecordIndex.set(currentRecordIndex);
                                 }
                                 self_.domain.currentSelectedSpecificInstructionRecord.set(self_.domain.currentSpecificInstructionGridResults()[self_.domain.currentRecordIndex()]);
-                                e.component.selectRows(self_.domain.currentSelectedSpecificInstructionRecord(), false);
-                            } else {
-                                self_.domain.firstLoad.set(false);
+                                e.component.selectRows([self_.domain.currentSelectedSpecificInstructionRecord()?.snSpecInstructionsPk], false);
                             }
                         });
                 }
             }
+
+                if (this.domain.firstLoad()) {
+                    this.domain.firstLoad.set(false);
+                }
 
                 $log.info("Here is the currentSpecificInstructionGridResults", this.domain.currentSpecificInstructionGridResults());
                 console.log("Here is the currentSpecificInstructionGridResults", this.domain.currentSpecificInstructionGridResults());
@@ -277,7 +279,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 if (currentRecordIndex != -1) {
                     this.domain.currentRecordIndex.set(currentRecordIndex);
                     this.domain.currentSelectedSpecificInstructionRecord.set(this.domain.currentSpecificInstructionGridResults()[this.domain.currentRecordIndex()]);
-                    e.component.selectRows(this.domain.currentSelectedSpecificInstructionRecord(), false);
+                    e.component.selectRows([this.domain.currentSelectedSpecificInstructionRecord()?.snSpecInstructionsPk], false);
                 } else {
                     this.deselectAllRows();
                     this.domain.currentSelectedSpecificInstructionRecord.set({});
@@ -341,26 +343,9 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
     changeSelectedRow() {
         let dataGrid = this.specificInstructionListGridComponent()!.getGridInstance();
-        const recordIndex = (this.specificInstructionGridData() || []).findIndex(row =>
-            row.snSpecInstructionsPk === this.domain.currentSelectedSpecificInstructionRecord()?.snSpecInstructionsPk
-        );
-
-        if (recordIndex >= 0) {
-            dataGrid.selectRowsByIndexes([recordIndex]).then(() => {
-                setTimeout(() => {
-                    GridHelper.scrollToSelectedListRowAndPage(dataGrid, recordIndex, this.specificInstructionGridData()[recordIndex]);
-                }, 300);
-            });
-        }
+        let pk = this.domain.currentSelectedSpecificInstructionRecord()?.snSpecInstructionsPk;
+        dataGrid.selectRows([pk], false).then(() => dataGrid.navigateToRow(pk));
     }
-
-    // scrollToSelectedListRow ( dataGrid, rowIndex ) {
-    //     let pgSize = dataGrid.pageSize();
-    //     let pageIndex = Math.floor( rowIndex / pgSize );
-    //     if ( pageIndex !== dataGrid.pageIndex() ) {
-    //         dataGrid.pageIndex( pageIndex );
-    //     }
-    // }
 
     deselectAllRows() {
         let dataGrid = this.specificInstructionListGridComponent()!.getGridInstance();
