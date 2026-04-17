@@ -107,11 +107,10 @@ export class AllocationStatusFormView extends BaseComponentController implements
     }
 
     loadReasonCodeData() {
-        this.reasonCodeGridData.set(
-            (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.reasonCodeList) ?
-            lodash.cloneDeep(this.domain.currentSelectedRecord.reasonCodeList) : []
-        );
-        this.reasonCodeGridDataOrig = lodash.cloneDeep(this.reasonCodeGridData());
+        const reasonCodeList = (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.reasonCodeList) ?
+        lodash.cloneDeep(this.domain.currentSelectedRecord.reasonCodeList) : [];
+        this.reasonCodeGridData.set(reasonCodeList);
+        this.reasonCodeGridDataOrig = lodash.cloneDeep(reasonCodeList);
     }
 
     validationCheck() {
