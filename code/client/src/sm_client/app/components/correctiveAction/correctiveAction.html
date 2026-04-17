@@ -347,7 +347,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='correctiveAction1' type="radio" (change)="caReportOptionChanged()" [ngModel]="processReport().reportOption"  value="selectedCurCa"
+                                        <input id='correctiveAction1' type="radio" (change)="caReportOptionChanged('selectedCurCa')" [ngModel]="processReport().reportOption"  value="selectedCurCa"
                                             (focus)="helpModalListener(lang().PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:0')" />
                                         {{lang().PRINT_CURRENT_RECORD}}
                                     </label>
@@ -356,7 +356,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='correctiveAction2' type="radio" (change)="caReportOptionChanged()" [ngModel]="processReport().reportOption"  value="selectedCa"
+                                        <input id='correctiveAction2' type="radio" (change)="caReportOptionChanged('selectedCa')" [ngModel]="processReport().reportOption"  value="selectedCa"
                                             (focus)="helpModalListener(lang().PRINT_SELECTED_CORRECTIVE_ACTIONS, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:3')" />
                                         {{lang().PRINT_SELECTED_CORRECTIVE_ACTIONS}}
                                     </label>
@@ -365,7 +365,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='correctiveAction3' type="radio" (change)="caReportOptionChanged()" [ngModel]="processReport().reportOption"  value="allCaInCq"
+                                        <input id='correctiveAction3' type="radio" (change)="caReportOptionChanged('allCaInCq')" [ngModel]="processReport().reportOption"  value="allCaInCq"
                                             (focus)="helpModalListener(lang().PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:2')" />
                                         {{lang().PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}
                                     </label>
@@ -374,7 +374,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='correctiveAction4' type="radio" (change)="caReportOptionChanged()" [ngModel]="processReport().reportOption"  value="listOfAllCa"
+                                        <input id='correctiveAction4' type="radio" (change)="caReportOptionChanged('listOfAllCa')" [ngModel]="processReport().reportOption"  value="listOfAllCa"
                                             (focus)="helpModalListener(lang().PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:1')" />
                                         {{lang().PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}
                                     </label>
