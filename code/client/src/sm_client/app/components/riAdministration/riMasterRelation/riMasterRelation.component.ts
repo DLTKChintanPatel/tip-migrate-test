@@ -211,8 +211,8 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
             this.domain.record.partRevision = null;
             return;
         }
-        if (this.domain.riSetup.ignorePartRev == "T" 
-            || this.navigationService.getCurrentState()?.includes("rimasterrelationsampling")) {
+        if (this.domain.riSetup.ignorePartRev == "T"
+            || this.navigationService.getCurrentState()?.url?.includes("rimasterrelationsampling")) {
             this.domain.record.partRevision = this.domain.riSetup.substPartRev;
             return;
         }
