@@ -7358,7 +7358,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (!listNullOrEmpty(this.associatedReceiversGridData())) {
                 this.lookUpUIElementById.get("ncRecNum").isReadOnly = true;
             } else {
-                if (!this.isStatusViewOnly) {
+                if (!this.isStatusViewOnly()) {
                     this.lookUpUIElementById.get("ncRecNum").isReadOnly = false;
                 }
             }

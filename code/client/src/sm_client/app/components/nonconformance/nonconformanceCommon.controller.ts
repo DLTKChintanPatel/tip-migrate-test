@@ -1220,7 +1220,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             }
         }
         // Enable "Edit without Reversing" icon for data segments in UI Config mode (all tabs)
-        if (this.isFromNcUIConfig) {
+        if (this.isFromNcUIConfig()) {
             elementToView.isEditWithoutReversingIconVisible = true;
         }
         elementToView.mruCapable = element.mruCapable === "T" ? true : false;

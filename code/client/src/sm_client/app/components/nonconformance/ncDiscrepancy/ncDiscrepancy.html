@@ -54,6 +54,7 @@
             <tip-admin-ui-drawer
                 connectWith="#NCDiscrepancyParentId .tipitem"
                 [elementsArray]="NCDrawerView()"
+                (elementsArrayChange)="NCDrawerView.set($event.slice())"
                 [isVisible]="true"
                 [lang]="lang()"
                 [sortableOptions]="sortableOptionsNCDrawer">
@@ -631,7 +632,7 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <dx-check-box (onValueChanged)="toggleFilterByDisp()" id="clearPhysLocation" [(value)]="ncTraceableHistoryFilterDisp"
+                            <dx-check-box (onValueChanged)="toggleFilterByDisp()" id="clearPhysLocation" [value]="ncTraceableHistoryFilterDisp()" (valueChange)="ncTraceableHistoryFilterDisp.set($event)"
                             (focus)="helpModalListener(lang().FILTER_BY_DISPOSITION_CODE_HISTORY, 'Filter', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:10')">
                             </dx-check-box>
                             <label class="wrap-lablel" attr.title="{{lang().FILTER_BY_DISPOSITION_CODE_HISTORY}}">{{lang().FILTER_BY_DISPOSITION_CODE_HISTORY}}</label>
