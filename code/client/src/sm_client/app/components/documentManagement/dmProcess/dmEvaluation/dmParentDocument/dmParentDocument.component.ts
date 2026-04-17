@@ -1909,7 +1909,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         const dmData = this.domain.dmData();
         const pwAdmin = this.domain.pwAdmin();
         return (
-            !this.screenIsViewOnly &&
+            !this.screenIsViewOnly() &&
                 dmData && dmData.dmRecord && dmData.dmRecord.dateCheckedout && dmData.dmRecord.checkedoutBy == this.userData.loginId &&
                 pwAdmin && pwAdmin.allowChkinChkout == 'T'
                 && !this.domain.screenViewOnly());
@@ -1919,7 +1919,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         const dmData = this.domain.dmData();
         const pwAdmin = this.domain.pwAdmin();
         return (
-            !this.screenIsViewOnly &&
+            !this.screenIsViewOnly() &&
             dmData && dmData.dmRecord && !dmData.dmRecord.dateCheckedout && dmData.dmRecord.dmsn &&
             pwAdmin && pwAdmin.allowChkinChkout == 'T' &&
             !this.domain.screenViewOnly());
@@ -1929,7 +1929,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         const dmData = this.domain.dmData();
         const pwAdmin = this.domain.pwAdmin();
         return (
-            !this.screenIsViewOnly &&
+            !this.screenIsViewOnly() &&
                 dmData && dmData.dmRecord && dmData.dmRecord.dateCheckedout &&
                 pwAdmin && pwAdmin.allowUndochkout == 'T' &&
                 !this.domain.screenViewOnly());
