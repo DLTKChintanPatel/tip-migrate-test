@@ -48,6 +48,7 @@
             <tip-admin-ui-drawer
                 connectWith="#NCDispositionId .tipitem"
                 [elementsArray]="NCDrawerView()"
+                (elementsArrayChange)="NCDrawerView.set($event.slice())"
                 [isVisible]="true"
                 [lang]="lang()"
                 [sortableOptions]="sortableOptionsNCDrawer">
@@ -58,7 +59,7 @@
                 <tip-ui-sortable
                     connectWith="#NCDispositionId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [list]="generalView()"
+                    [list]="generalView()" (listChange)="generalView.set($event)"
                     [options]="sortableOptionsGeneralView">
                     @for (element of generalView(); track element.id) {
                         <div class="tip-ui-sortable-item  {{element.width}}"
@@ -82,7 +83,7 @@
                                 <tip-ui-sortable
                                     connectWith="#NCDispositionId .tipitem"
                                     className="row tipitem margin-betn-divs"
-                                    [list]="subAssyView()"
+                                    [list]="subAssyView()" (listChange)="subAssyView.set($event)"
                                     [options]="sortableOptionsSubAssyView">
                                     @for (element of subAssyView(); track element.id) {
                                         <div class="tip-ui-sortable-item {{element.width}}"
@@ -114,7 +115,7 @@
                         <tip-ui-sortable
                             connectWith="#NCDispositionId .tipitem"
                             className="row tipitem margin-betn-divs"
-                            [list]="standardView()"
+                            [list]="standardView()" (listChange)="standardView.set($event)"
                             [options]="sortableOptionsStandardView">
                             @for (element of standardView(); track element.id) {
                                 <div class="tip-ui-sortable-item"
@@ -133,7 +134,7 @@
                         <tip-ui-sortable
                             connectWith="#NCDispositionId .tipitem"
                             className="row tipitem margin-betn-divs"
-                            [list]="childView()"
+                            [list]="childView()" (listChange)="childView.set($event)"
                             [options]="sortableOptionsChildView">
                             @for (element of childView(); track element.id) {
                                 <div class="tip-ui-sortable-item"
@@ -223,7 +224,7 @@
                         <dx-html-editor id='ncDispositionHTMLEditor1' #ncDescriptionComments
                             [value]="ncDescription()"
                             (onValueChanged)="ncDescription.set($event.value)"
-                            [readOnly]="ncDescriptionMemoIsReadOnly"
+                            [readOnly]="ncDescriptionMemoIsReadOnly()"
                         ></dx-html-editor>
                     </div>
                 </div>
@@ -246,7 +247,7 @@
                         <dx-html-editor id='ncDispositionHTMLEditor2' #actionNeededComments
                             [value]="actionNeededMemo()"
                             (onValueChanged)="actionNeededMemo.set($event.value)"
-                            [readOnly]="actionNeededMemoIsReadOnly"
+                            [readOnly]="actionNeededMemoIsReadOnly()"
                         ></dx-html-editor>
                     </div>
                 </div>
@@ -269,7 +270,7 @@
                         <dx-html-editor id='ncDispositionHTMLEditor3' #actionTakenComments
                             [value]="actionTakenMemo()"
                             (onValueChanged)="actionTakenMemo.set($event.value)"
-                            [readOnly]="actionTakenMemoIsReadOnly"
+                            [readOnly]="actionTakenMemoIsReadOnly()"
                         ></dx-html-editor>
                     </div>
                 </div>

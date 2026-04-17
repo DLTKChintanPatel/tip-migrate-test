@@ -35,6 +35,7 @@
             <tip-admin-ui-drawer
                 connectWith="#NCClosureId .tipitem"
                 [elementsArray]="NCDrawerView()"
+                (elementsArrayChange)="NCDrawerView.set($event.slice())"
                 [isVisible]="true"
                 [lang]="lang()"
                 [sortableOptions]="sortableOptionsNCDrawer">
