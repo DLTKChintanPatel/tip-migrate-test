@@ -126,7 +126,7 @@
                             </li>
 
                             <li>
-                                <a   data-toggle="modal" (click)="cleanData()">{{lang()?.CHANGE_PASSWORD}}</a>
+                                <a data-toggle="modal" (click)="cleanData()">{{isPinEnabled ? lang()?.PASSWORD_AND_PIN : lang()?.PASSWORD}}</a>
                             </li>
                             <li>
                                 <a   (click)="enableLanguage()">{{lang()?.ENABLE_LANGUAGE}} </a>
@@ -745,7 +745,7 @@
 <!--Change BU, New default BU Success, BU change faile Modal -->
 <business-unit *ngIf="userData && lang()"[scope]="context"></business-unit>
 <!-- Change password, Password Change Success, pw change failed Modal -->
-<password-mgmt *ngIf="userData && lang()" [scope]="context"></password-mgmt>
+<ng-template #changePasswordModal><password-mgmt [scope]="context"></password-mgmt></ng-template>
 <!-- Session timeout / logout message and redirect to home.html -->
 <!-- <session-timeout-and-logout *ngIf="userData && lang()" [scope]="context"></session-timeout-and-logout> -->
 <!--About Modal-->

@@ -11,6 +11,7 @@ import { PersonnelIdFindFormRequestDTO } from "src/sm_client/app/common/dataserv
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { SaveLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLoginIdRequestDTO.model";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
+import { OtherUserChangePinRequestDTO } from "src/sm_client/app/common/dataservice/dto/otherUserChangePinRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'
@@ -75,6 +76,14 @@ export class LoginIdService {
 
     supervisorAuthenticate(params: SupervisorAuthenticateRequestDTO) {
         return this.angularDataService.supervisorAuthenticate(params);
+    }
+
+    changeOtherUserPin(params: OtherUserChangePinRequestDTO) {
+        return this.angularDataService.changeOtherUserPin(params);
+    }
+
+    checkPinHistory(params: OtherUserChangePinRequestDTO) {
+        return this.angularDataService.checkPinHistory(params);
     }
 
     activateOrDeleteLoginId(params: DeleteLoginIdRequestDTO) {

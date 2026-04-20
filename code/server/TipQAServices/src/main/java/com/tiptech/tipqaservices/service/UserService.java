@@ -57,6 +57,7 @@ import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
 import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
+import com.tiptech.tipqaservices.dto.OtherUserChangePinRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
@@ -1031,6 +1032,103 @@ public class UserService {
         }
 
         return userChangePasswordResponseDTO;
+    }
+
+    public UserChangePasswordResponseDTO checkPinHistory(OtherUserChangePinRequestDTO request) throws SQLException {
+        UserChangePasswordResponseDTO response = new UserChangePasswordResponseDTO();
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        if (gSetup.getPinNumToRemember() != null && gSetup.getPinNumToRemember() > 0) {
+            final List<AcIdsPwAndSaltDTO> oldPinList = userDAO.getOldPins(request.getLoginIdToChangePin(), gSetup.getPinNumToRemember());
+            for (AcIdsPwAndSaltDTO old : oldPinList) {
+                String newPinOldSaltHash = getHash(old.getPasswdSalt(), request.getNewPin());
+                if (newPinOldSaltHash.equals(old.getPasswd())) {
+                    response.setMessage("PIN_ONE_OF_THE_OLD_PIN");
+                    response.setIsSuccess(false);
+                    return response;
+                }
+            }
+        }
+        response.setMessage("SUCCESS");
+        response.setIsSuccess(true);
+        return response;
+    }
+
+    public UserChangePasswordResponseDTO authenticatePin(OtherUserChangePinRequestDTO request) throws SQLException {
+        UserChangePasswordResponseDTO response = new UserChangePasswordResponseDTO();
+        AcIds acIds = businessUnitDAO.getAcIds(request.getLoginIdToChangePin());
+        if (acIds == null || acIds.getPin() == null || acIds.getPinSalt() == null) {
+            response.setMessage("INVALID_LOGINID_OR_PIN_NOT_SET");
+            response.setIsSuccess(false);
+            return response;
+        }
+        final String hashedPin = getHash(acIds.getPinSalt(), request.getPassword());
+        if (hashedPin.equals(acIds.getPin())) {
+            response.setIsSuccess(true);
+            response.setMessage("SUCCESS");
+        } else {
+            response.setMessage("INVALID_PIN");
+            response.setIsSuccess(false);
+        }
+        return response;
+    }
+
+    public UserChangePasswordResponseDTO changePin(OtherUserChangePinRequestDTO request) throws SQLException {
+        UserChangePasswordResponseDTO response = new UserChangePasswordResponseDTO();
+        AcIds acIds = businessUnitDAO.getAcIds(request.getLoginIdToChangePin());
+        if (acIds == null || acIds.getPin() == null || acIds.getPinSalt() == null) {
+            response.setMessage("INVALID_LOGINID_OR_PIN_NOT_SET");
+            response.setIsSuccess(false);
+            return response;
+        }
+        final String hashedOldPin = getHash(acIds.getPinSalt(), request.getPassword());
+        if (!hashedOldPin.equals(acIds.getPin())) {
+            response.setMessage("INVALID_PIN");
+            response.setIsSuccess(false);
+            return response;
+        }
+        final String pinSalt = userDAO.getPasswordSalt();
+        final String hashedNewPin = getHash(pinSalt, request.getNewPin());
+        final Boolean result = userDAO.UpdatePin(request.getLoginIdToChangePin(), hashedNewPin, pinSalt, request.getLoginIdToChangePin(), request.getChgPinNextLogin());
+        if (result) {
+            response.setIsSuccess(true);
+            response.setMessage("SUCCESS");
+        } else {
+            response.setMessage("PIN_UPDATE_FAILED");
+            response.setIsSuccess(false);
+        }
+        return response;
+    }
+
+    public UserChangePasswordResponseDTO changeOtherUserPin(OtherUserChangePinRequestDTO request) throws SQLException {
+        UserChangePasswordResponseDTO response = new UserChangePasswordResponseDTO();
+        String errorMessage = null;
+        AcIds acIds = businessUnitDAO.getAcIds(userInfo.getLoginId());
+
+        if (request.getPassword() == null || request.getNewPin() == null || request.getConfirmPin() == null) {
+            errorMessage = "ALL_FIELDS_ARE_REQUIRED";
+        } else if (!validate(userInfo.getLoginId(), request.getPassword(), acIds)) {
+            errorMessage = "INVALID_LOGINID_PASSWORD";
+        } else if (!request.getNewPin().equals(request.getConfirmPin())) {
+            errorMessage = "PIN_DOES_NOT_MATCH";
+        }
+
+        if (StringHelper.isNullorEmpty(errorMessage)) {
+            final String pinSalt = userDAO.getPasswordSalt();
+            final String hashedPin = getHash(pinSalt, request.getNewPin());
+            final Boolean result = userDAO.UpdatePin(request.getLoginIdToChangePin(), hashedPin, pinSalt, userInfo.getLoginId(), request.getChgPinNextLogin());
+            if (result) {
+                response.setIsSuccess(true);
+                response.setMessage("SUCCESS");
+            } else {
+                response.setMessage("PIN_UPDATE_FAILED");
+                response.setIsSuccess(false);
+            }
+        } else {
+            response.setMessage(errorMessage);
+            response.setIsSuccess(false);
+        }
+
+        return response;
     }
 
     public UserChangePasswordResponseDTO changepassword(UserChangePasswordRequestDTO userLoginRequestDTO, boolean isPortal, boolean changingOtherPassword, String chgPwNextLogin) throws SQLException {

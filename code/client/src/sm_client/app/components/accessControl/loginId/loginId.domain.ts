@@ -25,7 +25,8 @@ export type loginIdEvent = "LOGIN_ID_SAVE_CHANGES" |
                       "CANCEL_EDIT_MODE" |
                       "RECORD_CHANGED_OR_SAVED_OR_CANCELED" |
                       "RELOAD_LOGIN_ID_LIST" |
-                      "MODIFY_PASSWORD" ;
+                      "MODIFY_PASSWORD" |
+                      "RESET_PIN" ;
 
 type HeaderDataType = {
     loginid?: string,

@@ -1,10 +1,12 @@
 import * as lodash from 'lodash';
+import { signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
 import { PersonnelIdResponseDTO } from "src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { BsModalRef } from 'ngx-bootstrap/modal';
+import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -16,6 +18,7 @@ import { DeleteLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { PersonnelIdFindFormRequestDTO } from "src/sm_client/app/common/dataservice/dto/personnelIdFindFormRequestDTO.model";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
+import { OtherUserChangePinRequestDTO } from "src/sm_client/app/common/dataservice/dto/otherUserChangePinRequestDTO.model";
 import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.model";
 import { LoadResultObject } from "devextreme/common/data";
 
@@ -24,9 +27,23 @@ export class LoginIdCommonController extends BaseComponentController {
     hasSavedAttachmentBars: boolean;
     createPersonnelRecord: boolean;
     isPersonnelIdRecordModified: boolean;
-    currentLoggedInUserAuthenticated: boolean;
+    passwordTabAuthenticated = signal(false);
+    pinTabAuthenticated = signal(false);
+    passwordTabAuthError = signal(false);
+    pinTabAuthError = signal(false);
     modifyPassword: modifyPasswordType = {};
+    resetPin: resetPinType = {};
+    pinModalRef: BsModalRef;
+    showPinPassword = signal(false);
+    showNewPin = signal(false);
+    showReEnterPin = signal(false);
+    pinMismatchError = signal(false);
+    activeTab: 'password' | 'pin' = 'password';
     error: string;
+
+    get enablePinAuth(): boolean { return this.userData?.setupObj?.usePwTimeout === 'T'; }
+    get enablePinAuthOverShoulder(): boolean { return this.userData?.setupObj?.enablePinAuthOts === 'T'; }
+    get isPinEnabled(): boolean { return this.enablePinAuth && this.enablePinAuthOverShoulder; }
     personnelIdRecord: PersonnelIdResponseDTOMod;
     modifyPassModalPassFieldChanged: boolean;
 
@@ -917,9 +934,9 @@ export class LoginIdCommonController extends BaseComponentController {
 
     modifyPasswordOpen() {
         if (window.localStorage.getItem('ssoapproverlogin')  !=  "true") {
-            this.currentLoggedInUserAuthenticated = false;
+            this.passwordTabAuthenticated.set(false);
         } else {
-            this.currentLoggedInUserAuthenticated = true;
+            this.passwordTabAuthenticated.set(true);
         }
         const detail = this.domain.currentSelectedLoginIdDetail();
         this.modifyPassword = {
@@ -936,8 +953,22 @@ export class LoginIdCommonController extends BaseComponentController {
         } else {
             this.modifyPassword.ssoUser = false;
         }
-
-        showModal("#modifyPassword")
+        this.passwordTabAuthError.set(false);
+        // Also initialize resetPin so PIN tab is ready if user switches to it
+        this.resetPin = {
+            password: "",
+            loginIdToChangePin: detail.loginid,
+            newPin: "",
+            reEnterPin: "",
+            chgPinNextLogin: false
+        };
+        this.pinTabAuthError.set(false);
+        this.pinMismatchError.set(false);
+        this.showPinPassword.set(false);
+        this.showNewPin.set(false);
+        this.showReEnterPin.set(false);
+        this.activeTab = 'password';
+        // showModal("#passwordAndPin"); // replaced by ngx-bootstrap BsModalService in loginId.component.ts
     }
 
     changePassword() {
@@ -952,7 +983,8 @@ export class LoginIdCommonController extends BaseComponentController {
                 window.localStorage.setItem('confirmpassword', this.modifyPassword.confirmpassword);
                 window.localStorage.setItem('chgPwNextLogin', this.modifyPassword.chgPwNextLogin);
                 window.localStorage.setItem('loginIdToChangePassword', this.modifyPassword.loginIdToChangePassword);
-                hideModal("#modifyPassword");
+                // hideModal("#passwordAndPin");
+                this.pinModalRef?.hide();
                 window.open("../saml/login", '_blank');
                 //User should be the same and we now allow user to stayed logged in with multiple sessions
                 //showModal("#newuserDetectMessage");
@@ -962,7 +994,8 @@ export class LoginIdCommonController extends BaseComponentController {
                     let message = result.message;
                     console.log(message);
                     if (message == "SUCCESS") {
-                        hideModal("#modifyPassword");
+                        // hideModal("#passwordAndPin");
+                        this.pinModalRef?.hide();
                         showModal("#successUpdate");
                         this.domain.dispatchEvent('LOGIN_ID_RECORD_CHANGED');
                     } else {
@@ -977,15 +1010,191 @@ export class LoginIdCommonController extends BaseComponentController {
             if (window.localStorage.getItem('ssoapproverlogin')  !==  "true") {
                 if (this.isNullOrEmpty(this.modifyPassword.newpassword) || this.isNullOrEmpty(this.modifyPassword.confirmpassword) || this.modifyPassword.newpassword != this.modifyPassword.confirmpassword) {
                     this.error = this.lang().PASSWORDS_DO_NOT_MATCH;
-                    hideModal("#modifyPassword")
+                    // hideModal("#passwordAndPin")
+                    this.pinModalRef?.hide();
                     showModal("#pwChangeFailed")
                 } else if (this.isNullOrEmpty(this.modifyPassword.password)) {
                     this.error = this.lang().PLEASE_ENTER_VALID_LOGINID_PASS_COMBINATION;
-                    hideModal("#modifyPassword")
+                    // hideModal("#passwordAndPin")
+                    this.pinModalRef?.hide();
                     showModal("#pwChangeFailed")
                 }
             }
         }
+    }
+
+    resetPinOpen() {
+        if (window.localStorage.getItem('ssoapproverlogin') !== "true") {
+            this.pinTabAuthenticated.set(false);
+        } else {
+            this.pinTabAuthenticated.set(true);
+        }
+        const detail = this.domain.currentSelectedLoginIdDetail();
+        this.resetPin = {
+            password: "",
+            loginIdToChangePin: detail.loginid,
+            newPin: "",
+            reEnterPin: "",
+            chgPinNextLogin: false
+        };
+        this.pinTabAuthError.set(false);
+        this.pinMismatchError.set(false);
+        this.showPinPassword.set(false);
+        this.showNewPin.set(false);
+        this.showReEnterPin.set(false);
+        // Also initialize modifyPassword so Password tab is ready if user switches to it
+        this.modifyPassword = {
+            "loginId": this.userData.loginId,
+            "password": "",
+            "newpassword": "",
+            "confirmpassword": "",
+            "chgPwNextLogin": false,
+            "loginIdToChangePassword": detail.loginid
+        };
+        if (window.localStorage.getItem('ssoapproverlogin') === "true") {
+            this.modifyPassword.password = "**SSO Enabled**";
+            this.modifyPassword.ssoUser = true;
+        } else {
+            this.modifyPassword.ssoUser = false;
+        }
+        this.passwordTabAuthenticated.set(false);
+        this.passwordTabAuthError.set(false);
+        this.activeTab = 'pin';
+        // showModal("#passwordAndPin"); // replaced by ngx-bootstrap BsModalService in loginId.component.ts
+    }
+
+    togglePinPasswordVisibility() {
+        this.showPinPassword.update(v => !v);
+    }
+
+    toggleNewPinVisibility() {
+        this.showNewPin.update(v => !v);
+    }
+
+    toggleReEnterPinVisibility() {
+        this.showReEnterPin.update(v => !v);
+    }
+
+    checkReEnterPinMatch() {
+        const newPin = this.resetPin.newPin || '';
+        const reEnterPin = this.resetPin.reEnterPin || '';
+        if (!this.isNullOrEmpty(newPin) && !this.isNullOrEmpty(reEnterPin) && newPin !== reEnterPin) {
+            this.tipSharedService.messageDialogBoxService.show(this.lang().PIN_MISMATCH, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                setTimeout(() => document.getElementById('reEnterPin')?.focus({ preventScroll: true }), 400);
+            });
+        } else {
+            this.pinMismatchError.set(false);
+        }
+    }
+
+    submitPasswordAndPin() {
+        if (this.activeTab === 'password') {
+            this.changePassword();
+        } else {
+            this.submitResetPin();
+        }
+    }
+
+    get minPinLength(): number { return this.userData?.setupObj?.pinMinLength ?? 4; }
+    readonly maxPinLength = 40;
+    get enforcePinComplexity(): boolean { return this.userData?.setupObj?.enforcePinComplexity === 'T'; }
+    get pinHistoryCount(): number { return this.userData?.setupObj?.pinNumToRemember ?? 0; }
+
+    get pinLengthTooltipMessage(): string {
+        return `${this.minPinLength}-${this.maxPinLength} characters`;
+    }
+
+    get pinHistoryTooltipMessage(): string {
+        const template = this.lang().NEW_PIN_RULE_NO_REUSE || 'Do not reuse your last {0} PINs';
+        return template.replace('{0}', String(this.pinHistoryCount));
+    }
+
+
+    isPinComplexityValid(pin: string): boolean {
+        const codes = pin.split('').map(c => c.charCodeAt(0));
+        const allSame = codes.every(c => c === codes[0]);
+        const isAscending = codes.every((c, i) => i === 0 || c === codes[i - 1] + 1);
+        const isDescending = codes.every((c, i) => i === 0 || c === codes[i - 1] - 1);
+        const hasUppercase = /[A-Z]/.test(pin);
+        const hasLowercase = /[a-z]/.test(pin);
+        const hasDigit = /[0-9]/.test(pin);
+        return !allSame && !isAscending && !isDescending && hasUppercase && hasLowercase && hasDigit;
+    }
+
+    submitResetPin() {
+        const newPin = this.resetPin.newPin || '';
+        const reEnterPin = this.resetPin.reEnterPin || '';
+        if (!this.isNullOrEmpty(newPin) && (newPin.length < this.minPinLength || newPin.length > this.maxPinLength)) {
+            this.tipSharedService.messageDialogBoxService.show(this.lang().PIN_LENGTH_INVALID, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                setTimeout(() => document.getElementById('reEnterPin')?.focus({ preventScroll: true }), 400);
+            });
+        } else if (!this.isNullOrEmpty(newPin) && this.enforcePinComplexity && !this.isPinComplexityValid(newPin)) {
+            this.tipSharedService.messageDialogBoxService.show(this.lang().PIN_COMPLEXITY_INVALID, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                setTimeout(() => document.getElementById('reEnterPin')?.focus({ preventScroll: true }), 400);
+            });
+        } else if (!this.isNullOrEmpty(this.resetPin.password) && !this.isNullOrEmpty(newPin) && !this.isNullOrEmpty(reEnterPin)) {
+            this.loginIdService.checkPinHistory({ loginIdToChangePin: this.resetPin.loginIdToChangePin, newPin }).subscribe(historyResult => {
+                if (historyResult && historyResult.message === 'PIN_ONE_OF_THE_OLD_PIN') {
+                    const message = (this.lang().PIN_HISTORY_INVALID || '').replace('{0}', String(this.pinHistoryCount));
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        setTimeout(() => document.getElementById('newPin')?.focus({ preventScroll: true }), 400);
+                    });
+                } else {
+                    const pinRequest: OtherUserChangePinRequestDTO = {
+                        loginId: this.userData.loginId,
+                        password: this.resetPin.password,
+                        newPin: newPin,
+                        confirmPin: reEnterPin,
+                        loginIdToChangePin: this.resetPin.loginIdToChangePin,
+                        chgPinNextLogin: this.resetPin.chgPinNextLogin === true ? 'T' : 'F'
+                    };
+                    this.loginIdService.changeOtherUserPin(pinRequest).subscribe(result => {
+                        if (result && result.message === 'SUCCESS') {
+                            this.domain.currentSelectedLoginIdDetail.update(detail => ({
+                                ...detail,
+                                pin: newPin,
+                                chgPinNextLogin: this.resetPin.chgPinNextLogin === true ? 'T' : 'F'
+                            }));
+                            this.domain.dispatchEvent('LOGIN_ID_RECORD_CHANGED');
+                            // hideModal("#passwordAndPin");
+                            this.pinModalRef?.hide();
+                            showModal("#successUpdate");
+                        } else {
+                            if (result && result.message) {
+                                this.error = this.lang()[result.message] || result.message;
+                            }
+                            // hideModal("#passwordAndPin");
+                            this.pinModalRef?.hide();
+                            showModal("#pwChangeFailed");
+                        }
+                    });
+                }
+            });
+        } else {
+            if (this.isNullOrEmpty(this.resetPin.password)) {
+                this.tipSharedService.messageDialogBoxService.show(
+                    this.lang().PLEASE_ENTER_VALID_LOGINID_PASS_COMBINATION,
+                    this.enums.MESSAGE_DIALOG_BOX.OK
+                ).then(() => {
+                    setTimeout(() => document.getElementById('pinPassword')?.focus({ preventScroll: true }), 400);
+                });
+            } else if (this.isNullOrEmpty(newPin)) {
+                this.tipSharedService.messageDialogBoxService.show(
+                    this.lang().PLEASE_ENTER_NEW_PIN_AND_REENTER_PIN,
+                    this.enums.MESSAGE_DIALOG_BOX.OK
+                ).then(() => {
+                    setTimeout(() => document.getElementById('newPin')?.focus({ preventScroll: true }), 400);
+                });
+            } else if (this.isNullOrEmpty(reEnterPin)) {
+                this.pinMismatchError.set(true);
+                setTimeout(() => document.getElementById('reEnterPin')?.focus({ preventScroll: true }), 100);
+            }
+        }
+    }
+
+    closePasswordAndPinModal() {
+        // hideModal("#passwordAndPin");
+        this.pinModalRef?.hide();
     }
 
     performQuery(params?: LoginIdQueryRequestDTO, isPivotGridQuery = false): Promise<LoadResultObject> {
@@ -1109,19 +1318,36 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     authenticateCurrentlyLoggedInUser() {
-        if (this.modifyPassModalPassFieldChanged) {
+        const password = this.activeTab === 'pin' ? this.resetPin.password : this.modifyPassword.password;
+        if (!this.modifyPassModalPassFieldChanged && this.isNullOrEmpty(password)) {
+            return;
+        }
+        if (this.modifyPassModalPassFieldChanged || !this.isNullOrEmpty(password)) {
             this.modifyPassModalPassFieldChanged = false;
+            const password = this.activeTab === 'pin' ? this.resetPin.password : this.modifyPassword.password;
+            const focusId = this.activeTab === 'pin' ? 'pinPassword' : 'passWord';
             let params: SupervisorAuthenticateRequestDTO = {
                 "loginId":  this.userData.loginId,
-                "password": this.modifyPassword.password
+                "password": password
             };
             this.loginIdService.supervisorAuthenticate(params).subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.currentLoggedInUserAuthenticated = false;
-                    this.doFocus("passWord")
+                    if (this.activeTab === 'pin') {
+                        this.pinTabAuthError.set(true);
+                        this.pinTabAuthenticated.set(false);
+                    } else {
+                        this.passwordTabAuthError.set(true);
+                        this.passwordTabAuthenticated.set(false);
+                    }
+                    this.doFocus(focusId);
                 } else {
-                    this.currentLoggedInUserAuthenticated = true;
+                    if (this.activeTab === 'pin') {
+                        this.pinTabAuthError.set(false);
+                        this.pinTabAuthenticated.set(true);
+                    } else {
+                        this.passwordTabAuthError.set(false);
+                        this.passwordTabAuthenticated.set(true);
+                    }
                 }
             });
         }
@@ -1206,6 +1432,14 @@ export class LoginIdCommonController extends BaseComponentController {
             }
         }
     }
+}
+
+type resetPinType = {
+    password?: string,
+    loginIdToChangePin?: string,
+    newPin?: string,
+    reEnterPin?: string,
+    chgPinNextLogin?: string | boolean,
 }
 
 type modifyPasswordType = {

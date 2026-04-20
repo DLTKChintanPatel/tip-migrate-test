@@ -1,0 +1,80 @@
+input::-ms-reveal {
+    display: none;
+}
+
+
+/* input::-webkit-credentials-auto-fill-button {
+    visibility: hidden;
+} */
+
+.pin-eye-btn {
+    position: absolute;
+    right: 4px;
+    top: 0;
+    bottom: 0;
+    background: none;
+    border: none;
+    padding: 0 8px;
+    cursor: pointer;
+    color: #307ABB;
+    z-index: 5;
+    font-size: 18px;
+}
+
+.eye-slash-override {
+    position: relative;
+    display: inline-block;
+}
+
+.eye-slash-override::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -2px;
+    right: -2px;
+    height: 2px;
+    background: currentColor;
+    transform: translateY(-50%) rotate(-45deg);
+    border-radius: 1px;
+}
+
+.pin-info-tooltip-wrapper {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.pin-info-tooltip-wrapper .pin-tooltip-text {
+    visibility: hidden;
+    opacity: 0;
+    background-color: #2d3748;
+    color: #fff;
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.5;
+    padding: 8px 12px;
+    border-radius: 6px;
+    width: 290px;
+    position: absolute;
+    left: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1050;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.pin-info-tooltip-wrapper:hover .pin-tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+.pin-tooltip-text ul {
+    margin: 0;
+    padding-left: 16px;
+    list-style-type: disc;
+}
+
+.pin-tooltip-text li {
+    margin-bottom: 2px;
+}

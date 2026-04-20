@@ -2,7 +2,8 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { OnDestroy, OnInit, ViewChild, HostListener, Component, AfterContentInit, ChangeDetectorRef, ElementRef, AfterContentChecked } from '@angular/core';
+import { OnDestroy, OnInit, ViewChild, HostListener, Component, AfterContentInit, ChangeDetectorRef, ElementRef, AfterContentChecked, TemplateRef } from '@angular/core';
+import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { TipSharedService } from './sharedTools/tipSharedService.service';
 import { AngularDataService } from './common/dataservice/angularDataService.service';
 import BaseComponentController from './components/baseComponent.controller';
@@ -167,6 +168,19 @@ export default class AppComponent extends BaseComponentController implements OnI
     newpassword: string;
     confirmpassword: string;
     error: string;
+    headerModalActiveTab: 'password' | 'pin' = 'password';
+    oldPin: string;
+    newPin: string;
+    reEnterPin: string;
+    chgPinNextLogin: boolean = false;
+    showHdrOldPin: boolean = false;
+    showHdrNewPin: boolean = false;
+    showHdrReEnterPin: boolean = false;
+    headerPinAuthenticated: boolean = false;
+    headerPinAuthError: boolean = false;
+    hdrOldPinFieldChanged: boolean = false;
+    hdrPinMismatchError: boolean = false;
+    hdrSuccessTabType: 'pin' | 'password' = 'password';
     selectedSerialNumbers: any;
     serialNumberList: any;
     numberOfPagesSN: number;
@@ -228,6 +242,8 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
     @ViewChild('buHomeScreenEditor') buHomeScreenEditorComponent: DxHtmlEditorComponent;
     @ViewChild('businessUnitInfoModal', { static: false }) businessUnitInfoModal: ElementRef;
+    @ViewChild('changePasswordModal') changePasswordModal: TemplateRef<any>;
+    changePasswordModalRef: BsModalRef;
     @HostListener('document:keydown', ['$event'])
     handleKeyboardEvent(event: KeyboardEvent) {
         let isEscape = false;
@@ -274,7 +290,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     };
 
-    constructor(public olddataService: AngularDataService, public appDomain: AppDomain, public navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer, private changeDetector: ChangeDetectorRef, router: Router, public notificationService: NotificationService){
+    constructor(public olddataService: AngularDataService, public appDomain: AppDomain, public navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer, private changeDetector: ChangeDetectorRef, router: Router, public notificationService: NotificationService, private modalService: BsModalService){
         super("app", olddataService, navigationService, appDomain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService?.messageDialogBoxService;
         this.angularDataService = angularDataService;
@@ -770,7 +786,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     successOK () {
         hideModal('#successUpdate');
-        hideModal('#changePassword');
+        this.changePasswordModalRef?.hide();
     }
 
     successOKDefaultBU () {
@@ -791,36 +807,112 @@ export default class AppComponent extends BaseComponentController implements OnI
         hideModal('#warnEmptySerials');
     }
 
+    get enablePinAuth(): boolean { return this.userData?.setupObj?.usePwTimeout === 'T'; }
+    get enablePinAuthOverShoulder(): boolean { return this.userData?.setupObj?.enablePinAuthOts === 'T'; }
+    get minPinLength(): number { return this.userData?.setupObj?.pinMinLength ?? 4; }
+    readonly maxPinLength = 40;
+    get enforcePinComplexity(): boolean { return this.userData?.setupObj?.enforcePinComplexity === 'T'; }
+    get pinHistoryCount(): number { return this.userData?.setupObj?.pinNumToRemember ?? 0; }
+
+    get isPinEnabled(): boolean {
+        return this.enablePinAuth && this.enablePinAuthOverShoulder;
+    }
+
+    getHdrPinLengthMsg(): string {
+        return `${this.minPinLength}-${this.maxPinLength} characters`;
+    }
+
+    getHdrPinHistoryMsg(): string {
+        const template = this.lang()?.NEW_PIN_RULE_NO_REUSE;
+        return template.replace('{0}', String(this.pinHistoryCount));
+    }
+
     cleanData () {
         hideModal('#successUpdate');
-        hideModal('#changePassword');
+        this.changePasswordModalRef?.hide();
         this.loginId = this.userData.loginId;
-        showModal('#changePassword');
+        this.password = "";
+        this.newpassword = "";
+        this.confirmpassword = "";
+        this.oldPin = "";
+        this.newPin = "";
+        this.reEnterPin = "";
+        this.chgPinNextLogin = false;
+        this.showHdrOldPin = false;
+        this.showHdrNewPin = false;
+        this.showHdrReEnterPin = false;
+        this.headerPinAuthenticated = false;
+        this.headerPinAuthError = false;
+        this.hdrOldPinFieldChanged = false;
+        this.hdrPinMismatchError = false;
+        this.error = "";
+        this.headerModalActiveTab = 'password';
+        this.changePasswordModalRef = this.modalService.show(this.changePasswordModal, { animated: false, ignoreBackdropClick: true, keyboard: false, class: 'modal-dialog hdr-password-dialog' });
     };
     cancelPSW () {
         this.loginId = "";
         this.password = "";
         this.newpassword = "";
         this.confirmpassword = "";
+        this.oldPin = "";
+        this.newPin = "";
+        this.reEnterPin = "";
+        this.chgPinNextLogin = false;
+        this.showHdrOldPin = false;
+        this.showHdrNewPin = false;
+        this.showHdrReEnterPin = false;
+        this.headerPinAuthenticated = false;
+        this.headerPinAuthError = false;
+        this.hdrOldPinFieldChanged = false;
+        this.hdrPinMismatchError = false;
         this.error = "";
-        hideModal('#changePassword');
+        this.headerModalActiveTab = 'password';
+        this.changePasswordModalRef?.hide();
+    }
+
+    selectHdrPinTab() {
+        this.headerModalActiveTab = 'pin';
+        setTimeout(() => document.getElementById('hdrOldPin')?.focus(), 100);
+    }
+
+    authenticateHdrOldPin() {
+        if (!this.hdrOldPinFieldChanged && !this.oldPin) return;
+        if (this.hdrOldPinFieldChanged || this.oldPin) {
+            this.hdrOldPinFieldChanged = false;
+            const params = { loginIdToChangePin: this.userData.loginId, password: this.oldPin };
+            this.angularDataService.authenticatePin(params).subscribe(data => {
+                if (!data || !data.isSuccess) {
+                    this.headerPinAuthenticated = false;
+                    this.headerPinAuthError = true;
+                    setTimeout(() => document.getElementById('hdrOldPin')?.focus({ preventScroll: true }), 100);
+                } else {
+                    this.headerPinAuthError = false;
+                    this.headerPinAuthenticated = true;
+                    setTimeout(() => document.getElementById('hdrNewPin')?.focus({ preventScroll: true }), 100);
+                }
+            });
+        }
     }
 
     changePSW () {
-        console.log("changePSW");
+        if (this.headerModalActiveTab === 'pin') {
+            this.changeHdrPin();
+            return;
+        }
+
         let userInfo = {
             "password":        this.password,
             "newpassword":     this.newpassword,
             "confirmpassword": this.confirmpassword
         };
-        console.log(userInfo);
 
         this.angularDataService.changePassword(userInfo).subscribe(result => {
             let message = result.message;
             console.log(message);
             if (message == "SUCCESS") {
                 this.frcPasswordChange = false;
-                hideModal('#changePassword');
+                this.hdrSuccessTabType = 'password';
+                this.changePasswordModalRef?.hide();
                 showModal('#successUpdate');
                 this.loginId = "";
                 this.password = "";
@@ -831,10 +923,90 @@ export default class AppComponent extends BaseComponentController implements OnI
                 if (message) {
                     this.error = messageMap[message];
                 }
-                hideModal('#changePassword');
+                this.changePasswordModalRef?.hide();
                 showModal('#pwChangeFailed');
             }
         });
+    }
+
+    isPinComplexityValidHdr(pin: string): boolean {
+        const codes = pin.split('').map(c => c.charCodeAt(0));
+        const allSame = codes.every(c => c === codes[0]);
+        const isAscending = codes.every((c, i) => i === 0 || c === codes[i - 1] + 1);
+        const isDescending = codes.every((c, i) => i === 0 || c === codes[i - 1] - 1);
+        const hasUppercase = /[A-Z]/.test(pin);
+        const hasLowercase = /[a-z]/.test(pin);
+        const hasDigit = /[0-9]/.test(pin);
+        return !allSame && !isAscending && !isDescending && hasUppercase && hasLowercase && hasDigit;
+    }
+
+    checkHdrPinMatch() {
+        if (!this.reEnterPin || !this.newPin) return;
+        if (this.reEnterPin !== this.newPin) {
+            this.tipSharedService.messageDialogBoxService.show(this.lang().PIN_MISMATCH, MESSAGE_DIALOG_BOX.OK).then(() => {
+                setTimeout(() => document.getElementById('hdrReEnterPin')?.focus({ preventScroll: true }), 400);
+            });
+        }
+    }
+
+    changeHdrPin() {
+        const newPin = this.newPin || '';
+        const reEnterPin = this.reEnterPin || '';
+        if (!isNullOrEmptyString(newPin) && (newPin.length < this.minPinLength || newPin.length > this.maxPinLength)) {
+            this.tipSharedService.messageDialogBoxService.show(this.lang().PIN_LENGTH_INVALID, MESSAGE_DIALOG_BOX.OK).then(() => {
+                setTimeout(() => document.getElementById('hdrNewPin')?.focus({ preventScroll: true }), 400);
+            });
+        } else if (!isNullOrEmptyString(newPin) && this.enforcePinComplexity && !this.isPinComplexityValidHdr(newPin)) {
+            this.tipSharedService.messageDialogBoxService.show(this.lang().PIN_COMPLEXITY_INVALID, MESSAGE_DIALOG_BOX.OK).then(() => {
+                setTimeout(() => document.getElementById('hdrNewPin')?.focus({ preventScroll: true }), 400);
+            });
+        } else if (!isNullOrEmptyString(newPin) && !isNullOrEmptyString(reEnterPin) && newPin !== reEnterPin) {
+            this.tipSharedService.messageDialogBoxService.show(this.lang().PIN_MISMATCH, MESSAGE_DIALOG_BOX.OK).then(() => {
+                setTimeout(() => document.getElementById('hdrReEnterPin')?.focus({ preventScroll: true }), 400);
+            });
+        } else if (!isNullOrEmptyString(this.oldPin) && !isNullOrEmptyString(newPin) && !isNullOrEmptyString(reEnterPin)) {
+            this.angularDataService.checkPinHistory({ loginIdToChangePin: this.userData.loginId, newPin }).subscribe(historyResult => {
+                if (historyResult && historyResult.message === 'PIN_ONE_OF_THE_OLD_PIN') {
+                    const message = (this.lang().PIN_HISTORY_INVALID || '').replace('{0}', String(this.pinHistoryCount));
+                    this.tipSharedService.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK).then(() => {
+                        setTimeout(() => document.getElementById('hdrNewPin')?.focus({ preventScroll: true }), 400);
+                    });
+                } else {
+                    const pinRequest = { loginIdToChangePin: this.userData.loginId, password: this.oldPin, newPin, chgPinNextLogin: this.chgPinNextLogin ? 'T' : 'F' };
+                    this.angularDataService.changePin(pinRequest).subscribe(result => {
+                        if (result && result.isSuccess) {
+                            this.hdrSuccessTabType = 'pin';
+                            this.changePasswordModalRef?.hide();
+                            showModal('#successUpdate');
+                            this.cancelPSW();
+                        } else {
+                            this.error = result?.message ? (this.lang()[result.message] || result.message) : '';
+                            this.changePasswordModalRef?.hide();
+                            showModal('#pwChangeFailed');
+                        }
+                    });
+                }
+            });
+        } else {
+            if (isNullOrEmptyString(this.oldPin)) {
+                this.tipSharedService.messageDialogBoxService.show(
+                    this.lang().PLEASE_ENTER_OLD_PIN,
+                    MESSAGE_DIALOG_BOX.OK
+                ).then(() => {
+                    setTimeout(() => document.getElementById('hdrOldPin')?.focus({ preventScroll: true }), 400);
+                });
+            } else if (isNullOrEmptyString(newPin)) {
+                this.tipSharedService.messageDialogBoxService.show(
+                    this.lang().PLEASE_ENTER_NEW_PIN_AND_REENTER_PIN,
+                    MESSAGE_DIALOG_BOX.OK
+                ).then(() => {
+                    setTimeout(() => document.getElementById('hdrNewPin')?.focus({ preventScroll: true }), 400);
+                });
+            } else if (isNullOrEmptyString(reEnterPin)) {
+                this.hdrPinMismatchError = true;
+                setTimeout(() => document.getElementById('hdrReEnterPin')?.focus({ preventScroll: true }), 100);
+            }
+        }
     }
 
     openSelectSerials ()  {
@@ -865,7 +1037,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
         console.log("serialNumbers :" + this.selectedSerialNumbers);
         hideModal("#successUpdatePWD");
-        hideModal("#changePassword");
+        this.changePasswordModalRef?.hide();
 
         if (this.hasOnlyOneSerials == false && this.selectedSerialNumbers && lodash.isArray(this.selectedSerialNumbers) && this.selectedSerialNumbers.length == 1) {
             // this.onclickAllSerialNumbersSN();
