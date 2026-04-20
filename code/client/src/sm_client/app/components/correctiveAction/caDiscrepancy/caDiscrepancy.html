@@ -135,13 +135,14 @@
         </tip-ui-sortable>
         }
 
-        @if (popupView && popupView.length > 0) {
+        @if (popupView() && popupView().length > 0) {
         <tip-ui-sortable
         connectWith="#CADiscrepancyParentId .tipitem"
         className="row tipitem margin-betn-divs"
-        [(list)]="popupView"
+        [list]="popupView()"
+        (listChange)="popupView.set($event)"
         [options]="sortableOptionsPopupView">
-        @for (element of popupView; track element.id) {
+        @for (element of popupView(); track element.id) {
         <div
             class="tip-ui-sortable-item {{element.width}}"
             [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-3 col-md-3': element.isVisible && element.width == null}" >

@@ -110,7 +110,7 @@
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="correctiveActionDescView"
+            [list]="correctiveActionDescView()"
             [options]="sortableOptionsCorrectiveActionDescView">
         @for (element of correctiveActionDescView(); track element.id) {
         <div
@@ -127,7 +127,7 @@
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="preventiveActionDescView"
+            [list]="preventiveActionDescView()"
             [options]="sortableOptionsPreventiveActionDescView">
         @for (element of preventiveActionDescView(); track element.id) {
         <div
@@ -144,7 +144,7 @@
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="firstPassYieldView"
+            [list]="firstPassYieldView()"
             [options]="sortableOptionsFirstPassYieldView">
         @for (element of firstPassYieldView(); track element.id) {
         <div
@@ -161,7 +161,7 @@
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="containmentActionView"
+            [list]="containmentActionView()"
             [options]="sortableOptionsContainmentActionView">
             <b>
             @if (caType?.typeStyle === 'T') {
@@ -183,7 +183,7 @@
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="rootCauseView"
+            [list]="rootCauseView()"
             [options]="sortableOptionsRootCauseView">
             <b>
             @if (caData()?.caTypes?.typeStyle === 'T') {
@@ -205,7 +205,7 @@
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="humanFactorView"
+            [list]="humanFactorView()"
             [options]="sortableOptionsHumanFactorView">
             <b>
             @if (caData()?.caTypes?.activateHumanFactor === 'T') {
@@ -227,7 +227,7 @@
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="permanentView"
+            [list]="permanentView()"
             [options]="sortableOptionsPermanentView">
             <b>
             @if (caData()?.caTypes?.typeStyle === 'T') {
@@ -245,13 +245,14 @@
         </tip-ui-sortable>
         }
 
-        @if (popupView && popupView.length > 0) {
+        @if (popupView() && popupView().length > 0) {
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="popupView"
+            [list]="popupView()"
+            (listChange)="popupView.set($event)"
             [options]="sortableOptionsPopupView">
-        @for (element of popupView; track element.id) {
+        @for (element of popupView(); track element.id) {
         <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
