@@ -1365,6 +1365,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
             } else {
                 this.caData.set({ ...this.caData(), caResults: data?.caRecord });
                 this.caRecord.set(data?.caRecord);
+                this.domain.setCaRecord(data?.caRecord);
                 this.setScreenViewOnly();
                 this.caDataWasSaved();
                 this.domain.setHeaderInfo( this.caData().caResults);
