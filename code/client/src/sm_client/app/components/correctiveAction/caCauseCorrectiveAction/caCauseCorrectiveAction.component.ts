@@ -324,7 +324,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
-		this.isFromCaUIConfig = false;
+		this.isFromCaUIConfig.set(false);
 		this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
 		if (this.userData.restrictSupplier) {
 			this.getDefaultContacts();
@@ -332,7 +332,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.setIsStatusViewOnly(false);
 
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
-			this.isFromCaUIConfig = true;
+			this.isFromCaUIConfig.set(true);
 			this.domain.clearDomainData();
 			this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
 			this.caType = this.domain.getCaType();
@@ -414,7 +414,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			"dataSource": this,
 			"bindValue": "standardTextModalValue"
 		};
-		if (this.isFromCaUIConfig && this.userData.isWebAdmin) {
+		if (this.isFromCaUIConfig() && this.userData.isWebAdmin) {
 			this.adminUiDrawer()?.handleAdminUIPaneOpenClose("CACauseParentId", false);
 		}
 		this.setEditorConfigStandardText();
@@ -447,7 +447,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	}
 
 	initAttachmentBars(): void {
-		let isViewOnly = this.isFromCaUIConfig || this.isViewOnlyUIConfig();
+		let isViewOnly = this.isFromCaUIConfig() || this.isViewOnlyUIConfig();
 		this.causeAttachSettings = {
 			"isViewOnly": isViewOnly,
 			"moduleType": "CA",
@@ -554,7 +554,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		};*/
 
 		//Disable drag and drop when accessType is 'N' or 'V'
-		if (!this.userData.isWebAdmin || !this.isFromCaUIConfig || this.isViewOnlyUIConfig()) {
+		if (!this.userData.isWebAdmin || !this.isFromCaUIConfig() || this.isViewOnlyUIConfig()) {
 			this.sortableOptionsAdminDrawer = {
 				"disabled": true
 			};
@@ -706,10 +706,11 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 this.assingViewDataSources(this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.containmentActionView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView());
                 let combinedArrayOfAllSection = [this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.containmentActionView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView()];
 				this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection));
-				if (this.isFromCaUIConfig) {
+				if (this.isFromCaUIConfig()) {
 					// this.setScreenViewOnly();
 					this.setIsStatusViewOnly(true);
 					this.uiConfigSetup(); //Only for CaType maintenance
+					this.refreshDataSource.update(v => v + 1);
 				} else if (this.caRecord()) {
                     let screenIsViewOnly = false;
 					if (!this.caRecord().caStatus.match(/^(WCA)$/)) {
@@ -849,7 +850,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 	applyMenuItemAccess() {
 		this.domain.userHasEditAccess.set(false);
-		if (this.isFromCaUIConfig == false) {
+		if (this.isFromCaUIConfig() == false) {
 			if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsCauseCorrect336)) {
 				if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAtsCauseCorrect336)) {
 					this.setIsStatusViewOnly(false);
@@ -867,9 +868,12 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 	enableDisableFields() {
 		if (this.caType) {
-			this.caType.typeStyle === 'T' ? this.lookUpUIElementById().get("causeDescription").displayLabelID = "D4_ROOT_CAUSE_ANALYSIS" : this.lookUpUIElementById().get("causeDescription").displayLabelID = "ROOT_CAUSE_ANALYSIS";
-			this.caType.typeStyle === 'T' ? this.lookUpUIElementById().get("correctiveActionDescription").displayLabelID = "D5_CORRECTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById().get("correctiveActionDescription").displayLabelID = "CORRECTIVE_ACTION_DESCRIPTION";
-			this.caType.typeStyle === 'T' ? this.lookUpUIElementById().get("preventiveActionDescription").displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById().get("preventiveActionDescription").displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";
+			const causeEl = this.lookUpUIElementById().get("causeDescription");
+			if (causeEl) causeEl.displayLabelID = this.caType.typeStyle === 'T' ? "D4_ROOT_CAUSE_ANALYSIS" : "ROOT_CAUSE_ANALYSIS";
+			const correctiveEl = this.lookUpUIElementById().get("correctiveActionDescription");
+			if (correctiveEl) correctiveEl.displayLabelID = this.caType.typeStyle === 'T' ? "D5_CORRECTIVE_ACTION_DESCRIPTION" : "CORRECTIVE_ACTION_DESCRIPTION";
+			const preventiveEl = this.lookUpUIElementById().get("preventiveActionDescription");
+			if (preventiveEl) preventiveEl.displayLabelID = this.caType.typeStyle === 'T' ? "D7_PREVENTIVE_ACTION_DESCRIPTION" : "PREVENTIVE_ACTION_DESCRIPTION";
 
 			this.setElementState("detailTaskPlanReq", (this.caPwadmin?.allowEditTaskPlanReq == 'T' && this.caType?.allowTypeEditTaskPlanReq == 'T') ? 'F' : 'T', this.caType?.disableTaskPlan == "T" ? "D" : "O", "F");
 			this.setElementState("causeCode", "F", "O", this.caType.fillCcWca == "T" ? "T" : "F", this.caType.editCauseOnCauseTab);
@@ -889,7 +893,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				this.setElementState("containmentText", "F", "O", this.caType.mustEnterContainmentText);
 			}
 		}
-		if (this.isFromCaUIConfig) {
+		if (this.isFromCaUIConfig()) {
 			this.lookUpUIElementById().get("rcaDefined").isReadOnly = true;
 			this.lookUpUIElementById().get("humanFactorContribution").isReadOnly = true;
 			this.lookUpUIElementById().get("pcaDefined").isReadOnly = true;
@@ -914,7 +918,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	 * Note: Cause/Corrective Action tab logic applies per CA Letter (Line)
 	 */
 	applyDataSegmentEditLogic(): void {
-		if (this.isFromCaUIConfig) {
+		if (this.isFromCaUIConfig()) {
 			return;
 		}
 		if (this.domain.getIsCaCreating() && (!this.caRecord()?.casn || this.caRecord().casn === 0)) {
@@ -1326,7 +1330,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "attachmentSaveEvent":     this.saveCauseAttachments.bind(this),
                 "ngChangeEvent":           this.updateCauseDescription.bind(this),
                 "zoomMemoEvent":       	   this.openZoomMemoFormCaCo.bind(this),
-                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig() || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1351,7 +1355,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "attachmentSaveEvent": 	   this.saveCorrectiveActionAttachments.bind(this),
                 "ngChangeEvent":       	   this.updateCorrectiveActionDescription.bind(this),
                 "zoomMemoEvent":       	   this.openZoomMemoFormCaCo.bind(this),
-                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig() || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1376,7 +1380,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "attachmentSaveEvent": 	   this.savePreventiveActionAttachments.bind(this),
                 "ngChangeEvent":       	   this.updatePreventiveActionDescription.bind(this),
                 "zoomMemoEvent":           this.openZoomMemoFormCaCo.bind(this),
-                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig() || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1400,7 +1404,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				"attachmentSaveEvent": this.saveContainmentAttachments.bind(this),
 				"ngChangeEvent": this.updateContainmentText.bind(this),
 				"zoomMemoEvent": this.openZoomMemoFormCaCo.bind(this),
-				"disableResize": this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+				"disableResize": this.isFromCaUIConfig() || this.isViewOnlyUIConfig(),
 				"isLockIconVisible": false,
 				"isRequiredIconVisible": false,
 				"isLookupIconVisible": false,
@@ -1626,7 +1630,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             }
     ]);
 
-        if (this.isFromCaUIConfig && this.caTypeDomain) {
+        if (this.isFromCaUIConfig() && this.caTypeDomain) {
             [ ...this.generalView(),
                 ...this.subTierSupplierView(),
                 ...this.firstPassYieldView(),
@@ -2470,14 +2474,16 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 this.correctiveActionAttachSettings.attachmentGrp = null;
                 updates.attachGrpCa = null;
                 this.correctiveActionAttachSettings.isViewOnly = true;
-                this.lookUpUIElementById().get("correctiveActionDescription").isReadOnly = true;
+                const correctiveEl = this.lookUpUIElementById().get("correctiveActionDescription");
+                if (correctiveEl) correctiveEl.isReadOnly = true;
             }
 
             if(!this.preventiveActionAttachSettings?.attachmentGrp) {
                 this.preventiveActionAttachSettings.attachmentGrp = null;
                 updates.attachGrpPa = null;
                 this.preventiveActionAttachSettings.isViewOnly = true;
-                this.lookUpUIElementById().get("preventiveActionDescription").isReadOnly = true;
+                const preventiveEl = this.lookUpUIElementById().get("preventiveActionDescription");
+                if (preventiveEl) preventiveEl.isReadOnly = true;
             }
 
             this.caLineItem.update(current => ({ ...current, ...updates }));
@@ -2984,8 +2990,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			case "stateChange":
 				if (event) {
 					//Warn user if leaving without saving
-					if ((!this.isFromCaUIConfig && this.caRecord() && this.caRecord().casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving()) ||
-						(this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving())) {
+					if ((!this.isFromCaUIConfig() && this.caRecord() && this.caRecord().casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving()) ||
+						(this.isFromCaUIConfig() && this.caTypeDomain.recordEdited && !this.continueWithoutSaving())) {
 						this.goingToStateWithoutSaving = event.goingToState;
 						this.tipSharedService.messageDialogBoxService.show(this.lang().WARN_ON_NAVIGATION || 'WARN_ON_NAVIGATION', this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                 .then(response => {
@@ -2994,7 +3000,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                                     }
                                 });
                         return false;
-					} else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving()) {
+					} else if (this.isFromCaUIConfig() && this.caTypeDomain.recordEdited && this.continueWithoutSaving()) {
 						this.caTypeDomain.currentSelectedRecord = lodash.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeDomain.currentSelectedRecordOriginalData);
 						this.caTypeDomain.clearFlags();
 					}
@@ -3098,7 +3104,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
     shouldHideAddDataSegmentButton() {
-        return !this.isFromCaUIConfig || !this.userData.isWebAdmin || !this.caTypeDomain || this.caTypeDomain.isScreenReadOnly;
+        return !this.isFromCaUIConfig() || !this.userData.isWebAdmin || !this.caTypeDomain || this.caTypeDomain.isScreenReadOnly;
     }
     
 	updateAttachmentSettingsInViewArrays(): void {

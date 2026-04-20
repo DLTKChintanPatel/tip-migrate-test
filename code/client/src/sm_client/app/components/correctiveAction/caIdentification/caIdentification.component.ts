@@ -255,7 +255,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caIdentificationService: CaIdentificationService, public nonconformancedomain: NonconformanceDomain, public complainthandlingdomain: ComplaintHandlingDomain, public changeManagementDomain: ChangeManagementDomain, router: Router, public route: ActivatedRoute, private cdr: ChangeDetectorRef) {
         super('caIdentification', domain, tipSharedService, notificationService, correctiveActionService, router);
 
-		this.isFromCaUIConfig = false;
+		this.isFromCaUIConfig.set(false);
 		this.caTypeDomain = caTypeDomain;
 		this.complainthandlingdomain = complainthandlingdomain;
 		this.nonconformancedomain = nonconformancedomain;
@@ -354,7 +354,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.domain.setProcessEnabled(false); // cannot process from the Identifcation tab, discrepancy validations don't run if we do
 
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
-			this.isFromCaUIConfig = true;
+			this.isFromCaUIConfig.set(true);
 			this.domain.clearDomainData();
 			this.casn = null;
 			this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
@@ -438,7 +438,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		}
 		this.associatedNcLetterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.associatedNcLetterListGridContainer, this.associatedNcLetterListConfigGenericName, this.associatedNcLetterListGrid().getGridInstance());
 		this.activate();
-		if (this.isFromCaUIConfig && this.userData.isWebAdmin) {
+		if (this.isFromCaUIConfig() && this.userData.isWebAdmin) {
 			let displayAdminPane = false;
 			this.adminUiDrawer().handleAdminUIPaneOpenClose("CAIdentificationParentId", displayAdminPane);
 		}
@@ -607,9 +607,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.sortableOptionsQuantityView = this.getSortableOptionsProperties(this.quantityView(), this.updateCaType.bind(this));
 		this.sortableOptionsStandardView = this.getSortableOptionsProperties(this.standardView(), this.updateCaType.bind(this));
 		this.sortableOptionsPartView = this.getSortableOptionsProperties(this.partView(), this.updateCaType.bind(this));
-		this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView, this.updateCaType.bind(this));
+		this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView(), this.updateCaType.bind(this));
 
-		if (!this.userData.isWebAdmin || !this.isFromCaUIConfig || this.userData.menuAccessMap.CAfrmCaType416.accessType != "E") {
+		if (!this.userData.isWebAdmin || !this.isFromCaUIConfig() || this.userData.menuAccessMap.CAfrmCaType416.accessType != "E") {
 			this.sortableOptionsAdminDrawer = {
 				"disabled": true};
 			this.sortableOptionsCriticalView = {
@@ -692,7 +692,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	/** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
 	loadUILayoutIdentification(): void {
 		this.defaultUiFields();
-		let loadCustomElementPromise = this.loadCustomElements(this.getIsStatusViewOnly() || this.isFromCaUIConfig);
+		let loadCustomElementPromise = this.loadCustomElements(this.getIsStatusViewOnly() || this.isFromCaUIConfig());
 		Promise.all([loadCustomElementPromise]).then(() => {
 			let caType = (this.caRecord() && this.caRecord().caType) ? this.caRecord().caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
 			let caTypeRev = (this.caRecord() && this.caRecord().typeRev) ? this.caRecord().typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
@@ -710,7 +710,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					if (uiLayoutObj) {
 						$log.info("Loading custom layout from server");
 						let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView]);
-						let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView]);
+						let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView()]);
 						if (uiLayoutObj.criticalView) {
 							this.criticalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements));
 						}
@@ -727,7 +727,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 							this.adminDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements));
 						}
 						if (uiLayoutObj.popupView) {
-							this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
+							this.popupView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView(), allSavedElements, allDefaultElements));
 						}
 					}
 				} else {
@@ -739,13 +739,14 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 				this.applyMenuItemAccess();
 				this.assignViewDataSources();
-				let combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView];
+				let combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView()];
 				this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection));
 				this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
-				if (this.isFromCaUIConfig) {
+				if (this.isFromCaUIConfig()) {
 					// this.setScreenViewOnly();
 					this.setIsStatusViewOnly(true);
 					this.uiConfigSetup(); //Only for CaType maintenance
+					this.refreshDataSource.update(v => v + 1);
 				} else if (this.caRecord()) {
 					if (this.caRecord().caStatus && !this.caRecord().caStatus.match(/^(NEW|NA)$/)) {
 						this.setScreenViewOnly();
@@ -774,7 +775,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				}
 				this.enableDisableFields();
 				this.applyDataSegmentEditLogic();
-				if (!this.isFromCaUIConfig) {
+				if (!this.isFromCaUIConfig()) {
 					this.lookUpUIElementById().get('owner').isReadOnly = this.isFieldReadOnly('editOwnerWoReverse');
 				}
 				if (this.isViewOnlyUIConfig()) {
@@ -829,7 +830,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		uiLayoutUtils.disableValidationIcons(this.quantityView());
 		uiLayoutUtils.disableValidationIcons(this.partView());
 		uiLayoutUtils.disableValidationIcons(this.standardView());
-		uiLayoutUtils.disableValidationIcons(this.popupView);
+		uiLayoutUtils.disableValidationIcons(this.popupView());
 	}
 
 	updateViews() {
@@ -944,7 +945,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	 * - Module-level permissions
 	 */
 	applyDataSegmentEditLogic(): void {
-		if (this.isFromCaUIConfig) {
+		if (this.isFromCaUIConfig()) {
 			return;
 		}
 		if (this.domain.getIsCaCreating() && (!this.caRecord()?.casn || this.caRecord().casn === 0)) {
@@ -960,7 +961,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.standardView(),
 			this.partView(),
 			this.adminDrawerView(),
-			this.popupView
+			this.popupView()
 		];
 		allViews.forEach(view => {
 			if (Array.isArray(view)) {
@@ -977,7 +978,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	showCaLinkedDocuments(): void {
-		if (!this.isFromCaUIConfig && this.caRecord) {
+		if (!this.isFromCaUIConfig() && this.caRecord) {
 			if (!this.caLinkedDocumentGridConfig) {
 				this.caLinkedDocumentGridConfig = this.getCaLinkedDocumentGridConfig();
 			}
@@ -1131,9 +1132,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				this.partView.set(this.partView().filter((el) => {
 					return el.id != element;
 				}));
-				this.popupView = this.popupView.filter((el) => {
+				this.popupView.set(this.popupView().filter((el) => {
 					return el.id != element;
-				});
+				}));
 				this.adminDrawerView.update(view => [...view, elmentToMove]);
 				this.lookUpUIElementById().set(elmentToMove.id, elmentToMove);
 			}
@@ -1143,7 +1144,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	/**Set screen in view only mode */
 	setScreenViewOnly(): void {
 		this.setIsStatusViewOnly(true);
-		let combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView];
+		let combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView()];
 		uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
 		if (this.caData().message) {
 			this.tipSharedService.messageDialogBoxService.show(this.caData().message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1156,7 +1157,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.quantityView());
 		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView());
 		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView());
-		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.popupView);
+		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.popupView());
 	}
 
 	insertAssociateDocRec(module?: string, moduleLinkSn?: any, modLinkNum?: any, businessUnit?: string): void {
@@ -1173,7 +1174,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	applyMenuItemAccess(): void {
 		this.domain.userHasEditAccess.set(false);
-		if (this.isFromCaUIConfig == false) {
+		if (this.isFromCaUIConfig() == false) {
 			if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsDiscrepancy336) || this.caRecord().caStatus != "NEW") {
 				if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
 					this.setIsStatusViewOnly(false);
@@ -1200,13 +1201,13 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	/**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
 	activateTypeCodeSetup(): void {
-		let combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView];
+		let combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView()];
 		uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
 	}
 
 	/**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
 	assignTypeCodeChangeEvent(): void {
-		let combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView];
+		let combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView()];
 		uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType.bind(this));
 	}
 
@@ -1251,7 +1252,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		if (this.userData.isWebAdmin && this.caTypeDomain && !this.caTypeDomain.isScreenReadOnly) {
 			// Rebuild lookup map so updateCaType reads the latest element state from view signals,
 			// not stale references caused by the effect spreading new objects on caRecord changes.
-			const combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView];
+			const combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView()];
 			this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection));
 			this.updateCustomElementsValidations();
 			this.caType.contractValidate = this.lookUpUIElementById().get("caContract")?.validationType;
@@ -1535,7 +1536,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				this.isElementValid(element);
 			});
 
-			this.popupView.forEach((element) => {
+			this.popupView().forEach((element) => {
 				this.isElementValid(element);
 			});
 
@@ -1937,7 +1938,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "helpdoc_key":             "CUSTOMER_NAME"
             }
     ]);
-        this.popupView = [];
+        this.popupView.set([]);
         this.criticalView.set([
             {
                 "id":                      "caSummary",
@@ -3064,7 +3065,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             }
         ]);
 
-        if (this.isFromCaUIConfig && this.caTypeDomain) {
+        if (this.isFromCaUIConfig() && this.caTypeDomain) {
             [ ...this.criticalView(),
                 ...this.quantityView(),
                 ...this.partView(),
@@ -3895,7 +3896,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.quantityView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
 		this.standardView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
 		this.partView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-		this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+		this.popupView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
 		return attachmentSettingsArray.filter(settings => settings);
 	}
 
@@ -4379,7 +4380,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView(), true);
 		let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView(), true);
 		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
-		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
+		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView(), true);
 
 		let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": adminDrawerView, "popupView": popupView };
 		let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $ properties.
@@ -4808,7 +4809,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
 	canCreateCaLinkedDocument(): boolean {
-        if (this.isFromCaUIConfig || !this.caRecord) {
+        if (this.isFromCaUIConfig() || !this.caRecord) {
             return false;
         } else {
             return !this.caLinkedDocumentModified() &&
@@ -4820,7 +4821,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
     canDeleteCaLinkedDocument(): boolean {
-        if (!this.isFromCaUIConfig &&
+        if (!this.isFromCaUIConfig() &&
             !this.caLinkedDocumentModified() &&
             this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
             this.caRecord &&
@@ -4896,7 +4897,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
     canSaveCaLinkedDocument (): boolean {
-        if (this.isFromCaUIConfig || !this.caRecord) {
+        if (this.isFromCaUIConfig() || !this.caRecord) {
             return false;
         } else {
             return (this.caRecord() && (this.caRecord().caStatus == 'NEW' || this.caRecord().caStatus == 'NA' || (this.canEditWithoutReverse() && this.caType?.editAssocDocsWoReverse === "T")) &&
@@ -4908,7 +4909,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
     canCancelCaLinkedDocument (): boolean {
-        if (this.isFromCaUIConfig || !this.caRecord) {
+        if (this.isFromCaUIConfig() || !this.caRecord) {
             return false;
         } else {
             return this.caLinkedDocumentModified();
@@ -5486,8 +5487,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             case "stateChange":
                 if (transitionInfo) {
                     //Need to show warning when user wants to navigate to different screen without creating a CA
-                    if ((!this.isFromCaUIConfig && (this.domain.getIsCaCreating() || this.domain.getIsCaUpdating()) && !this.continueWithoutSaving()) ||
-                        (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving())) {
+                    if ((!this.isFromCaUIConfig() && (this.domain.getIsCaCreating() || this.domain.getIsCaUpdating()) && !this.continueWithoutSaving()) ||
+                        (this.isFromCaUIConfig() && this.caTypeDomain.recordEdited && !this.continueWithoutSaving())) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
 						this.tipSharedService.messageDialogBoxService.show(this.lang().WARN_ON_NAVIGATION || 'WARN_ON_NAVIGATION', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -5496,7 +5497,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 						});
 						return false;
 						break;
-                    } else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving()) {
+                    } else if (this.isFromCaUIConfig() && this.caTypeDomain.recordEdited && this.continueWithoutSaving()) {
                         this.caTypeDomain.currentSelectedRecord = lodash.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeDomain.currentSelectedRecordOriginalData);
                         this.caTypeDomain.clearFlags();
                     }
@@ -5542,7 +5543,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	updateIdentificationUiView() {
         setTimeout(() => {
 			this.assignViewDataSources();
-			let combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView];
+			let combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView()];
             uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
 			this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
 		}, 500);

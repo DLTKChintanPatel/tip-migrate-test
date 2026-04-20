@@ -267,7 +267,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		// Initialize base class properties specific to this component
 		this.caTypeListGridContainer = "caTypeListGridContainer";
 		this.caTypeListConfigGenericName = 'catypelist';
-		this.isFromCaUIConfig = false;
+		this.isFromCaUIConfig.set(false);
 		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.setIsStatusViewOnly(false);
@@ -280,7 +280,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.caType = this.caData().caTypes ? this.caData().caTypes : this.domain.getCaType();
 
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
-			this.isFromCaUIConfig = true;
+			this.isFromCaUIConfig.set(true);
 			this.domain.clearDomainData();
 
 			this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
@@ -353,7 +353,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			"dataSource": this,
 			"bindValue": "standardTextModalValue"
 		};
-		if (this.isFromCaUIConfig && this.userData.isWebAdmin) {
+		if (this.isFromCaUIConfig() && this.userData.isWebAdmin) {
 			this.adminUiDrawer()?.handleAdminUIPaneOpenClose("CADiscrepancyParentId", false);
 		}
 
@@ -400,7 +400,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			"disabled": true
 		};
 		//Disable drag and drop when accessType is 'N' or 'V'
-		if (!this.userData.isWebAdmin || !this.isFromCaUIConfig || this.isViewOnlyUIConfig()) {
+		if (!this.userData.isWebAdmin || !this.isFromCaUIConfig() || this.isViewOnlyUIConfig()) {
 			this.sortableOptionsAdminDrawer = {
 				"disabled": true
 			};
@@ -414,7 +414,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	initAttachmentBars(): void {
-		let isViewOnly = this.isFromCaUIConfig || this.isViewOnlyUIConfig();
+		let isViewOnly = this.isFromCaUIConfig() || this.isViewOnlyUIConfig();
 		this.discrepancyAttachSettings = {
 			"isViewOnly": isViewOnly,
 			"moduleType": "CA",
@@ -616,7 +616,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView());
 				let combinedArrayOfAllSection = [this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView()];
 				this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection));
-				if (this.isFromCaUIConfig) {
+				if (this.isFromCaUIConfig()) {
 					// this.setScreenViewOnly();
 					this.setIsStatusViewOnly(true);
 					this.uiConfigSetup(); //Only for CaType maintenance
@@ -945,7 +945,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"attachmentSaveEvent": this.saveDiscrepancyAttachments.bind(this),
 				"ngChangeEvent": this.updateDiscrepancyText.bind(this),
 				"zoomMemoEvent": this.openZoomMemoForm.bind(this),
-				"disableResize": this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+				"disableResize": this.isFromCaUIConfig() || this.isViewOnlyUIConfig(),
 				"isLockIconVisible": false,
 				"isRequiredIconVisible": false,
 				"isLookupIconVisible": false,
@@ -969,7 +969,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"attachmentSaveEvent": this.saveEraAttachments.bind(this),
 				"ngChangeEvent": this.updateEraText.bind(this),
 				"zoomMemoEvent": this.openZoomMemoFormCaDiscripancy.bind(this),
-				"disableResize": this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+				"disableResize": this.isFromCaUIConfig() || this.isViewOnlyUIConfig(),
 				"isLockIconVisible": false,
 				"isRequiredIconVisible": false,
 				"isLookupIconVisible": false,
@@ -1040,7 +1040,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"attachmentSaveEvent": this.saveContainmentAttachments.bind(this),
 				"ngChangeEvent": this.updateContainmentText.bind(this),
 				"zoomMemoEvent": this.openZoomMemoFormCaDiscripancy.bind(this),
-				"disableResize": this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+				"disableResize": this.isFromCaUIConfig() || this.isViewOnlyUIConfig(),
 				"isLockIconVisible": false,
 				"isRequiredIconVisible": false,
 				"isLookupIconVisible": false,
@@ -1133,7 +1133,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"attachmentSaveEvent": this.saveRiskAssessmentAttachments.bind(this),
 				"ngChangeEvent": this.updateRiskAssessmentText.bind(this),
 				"zoomMemoEvent": this.openZoomMemoFormCaDiscripancy.bind(this),
-				"disableResize": this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+				"disableResize": this.isFromCaUIConfig() || this.isViewOnlyUIConfig(),
 				"isLockIconVisible": false,
 				"isRequiredIconVisible": false,
 				"isLookupIconVisible": false,
@@ -1215,7 +1215,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			}
     ]);
 
-		if (this.isFromCaUIConfig && this.caTypeDomain) {
+		if (this.isFromCaUIConfig() && this.caTypeDomain) {
 			[...this.generalView(),
 			...this.responseActionView(),
 			...this.containmentActionView(),
@@ -1453,7 +1453,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			// 	$('#containmentText').attr('contenteditable', !this.lookUpUIElementById["containmentText"].isReadOnly);
 			// });
 		}
-		if (this.isFromCaUIConfig) {
+		if (this.isFromCaUIConfig()) {
 			// if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaType416)) {
 			//     if (!super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAfrmCaType416)) {
 			this.lookUpUIElementById().get("eraImplemented").isReadOnly = true;
@@ -1489,7 +1489,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	 * Note: Discrepancy tab logic applies per CA Letter (Line)
 	 */
 	applyDataSegmentEditLogic(): void {
-		if (this.isFromCaUIConfig) {
+		if (this.isFromCaUIConfig()) {
 			return;
 		}
 		if (this.domain.getIsCaCreating() && (!this.caRecord()?.casn || this.caRecord().casn === 0)) {
@@ -1550,7 +1550,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	applyMenuItemAccess() {
 		this.domain.userHasEditAccess.set(false);
-		if (this.isFromCaUIConfig == false) {
+		if (this.isFromCaUIConfig() == false) {
 			if (this.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
 				if (this.getUserHasEditAccess(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
 					if (this.hasEditAccessForContainmentOnly()) {
@@ -3240,8 +3240,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			case "stateChange":
 				if (event) {
 					//Need to show warning when user wants to navigate to different screen without creating a CA
-					if ((!this.isFromCaUIConfig && this.caRecord && this.caRecord().casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving()) ||
-						(this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving())) {
+					if ((!this.isFromCaUIConfig() && this.caRecord && this.caRecord().casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving()) ||
+						(this.isFromCaUIConfig() && this.caTypeDomain.recordEdited && !this.continueWithoutSaving())) {
 						this.goingToStateWithoutSaving = event.goingToState;
 						this.tipSharedService.messageDialogBoxService.show(this.lang().WARN_ON_NAVIGATION || 'WARN_ON_NAVIGATION', this.enums.MESSAGE_DIALOG_BOX.YESNO)
 						.then(response => {
@@ -3250,7 +3250,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 							}
 						});
 						return false;
-					} else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving()) {
+					} else if (this.isFromCaUIConfig() && this.caTypeDomain.recordEdited && this.continueWithoutSaving()) {
 						this.caTypeDomain.currentSelectedRecord = lodash.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeDomain.currentSelectedRecordOriginalData);
 						this.caTypeDomain.clearFlags();
 					}
