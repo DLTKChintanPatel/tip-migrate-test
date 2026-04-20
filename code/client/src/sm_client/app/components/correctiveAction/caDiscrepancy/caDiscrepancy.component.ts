@@ -203,6 +203,15 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				})
 			);
 
+			this.popupView.update(elements =>
+				elements.map(el => {
+					if (el.isCustomElement) return el;
+					// Only create new object if dataSource actually changed
+					if (el.dataSource === record) return el;
+					return {...el, dataSource: record};
+				})
+			);
+
 			// Sync caLineItem changes back to caDiscrepancyData.calineD array
 			// Use untracked() to prevent infinite loop (though caDiscrepancyData is not a signal)
 			if (record && record.caLetter && this.caDiscrepancyData?.calineD) {
@@ -486,12 +495,12 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		if (this.caTypeDomain && !this.caTypeDomain.isScreenReadOnly) {
 			this.updateCustomElementsValidations();
 			const currentCaType = this.caType;
-			currentCaType.categoryValidate = this.lookUpUIElementById().get("caCategory").validationType;
-			currentCaType.defLocValidate = this.lookUpUIElementById().get("defectLocation").validationType;
-			currentCaType.lockCategoryFld = this.lookUpUIElementById().get("caCategory").isLocked ? "T" : "F";
-			currentCaType.lockDefLocFld = this.lookUpUIElementById().get("defectLocation").isLocked ? "T" : "F";
-			currentCaType.lockProcessFld = this.lookUpUIElementById().get("processCode").isLocked ? "T" : "F";
-			currentCaType.processValidate = this.lookUpUIElementById().get("processCode").validationType;
+			currentCaType.categoryValidate = this.lookUpUIElementById().get("caCategory")?.validationType;
+			currentCaType.defLocValidate = this.lookUpUIElementById().get("defectLocation")?.validationType;
+			currentCaType.lockCategoryFld = this.lookUpUIElementById().get("caCategory")?.isLocked ? "T" : "F";
+			currentCaType.lockDefLocFld = this.lookUpUIElementById().get("defectLocation")?.isLocked ? "T" : "F";
+			currentCaType.lockProcessFld = this.lookUpUIElementById().get("processCode")?.isLocked ? "T" : "F";
+			currentCaType.processValidate = this.lookUpUIElementById().get("processCode")?.validationType;
 			this.caType = currentCaType;
 			this.caTypeDomain.recordEdited = true;
 			this.caTypeDomain.saveDataDisable = false;
@@ -656,6 +665,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					uiLayoutUtils.disableValidationIcons(this.riskAssessmentView());
 					uiLayoutUtils.disableValidationIcons(this.popupView());
 				}
+				this.refreshDataSource.update(v => v + 1);
 				if (this.caRecord() && this.caRecord().casn > 0) {
 					//Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
 					this.checkRecordLockStatus(this.caRecord().casn).then(data => {
@@ -3233,8 +3243,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					if ((!this.isFromCaUIConfig && this.caRecord && this.caRecord().casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving()) ||
 						(this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving())) {
 						this.goingToStateWithoutSaving = event.goingToState;
-						this.warningMessage = this.lang().WARN_ON_NAVIGATION;
-						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+						this.tipSharedService.messageDialogBoxService.show(this.lang().WARN_ON_NAVIGATION || 'WARN_ON_NAVIGATION', this.enums.MESSAGE_DIALOG_BOX.YESNO)
 						.then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 								this.contWithoutSave();

@@ -1254,54 +1254,60 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			const combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView];
 			this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection));
 			this.updateCustomElementsValidations();
-			this.caType.contractValidate = this.lookUpUIElementById().get("caContract").validationType;
-			this.caType.customerNumberValidate = this.lookUpUIElementById().get("customerNumber").validationType;
-			this.caType.factryCdValidate = this.lookUpUIElementById().get("caFactoryCode").validationType;
-			this.caType.locationValidate = this.lookUpUIElementById().get("caLocation").validationType;
-			this.caType.lockBuyerFld = this.lookUpUIElementById().get("caBuyer").isLocked ? "T" : "F";
-			this.caType.lockContractFld = this.lookUpUIElementById().get("caContract").isLocked ? "T" : "F";
-			this.caType.lockCustomerNumber = this.lookUpUIElementById().get("customerNumber").isLocked ? "T" : "F";
-			this.caType.lockLocationFld = this.lookUpUIElementById().get("caLocation").isLocked ? "T" : "F";
-			this.caType.lockPlannerFld = this.lookUpUIElementById().get("planner").isLocked ? "T" : "F";
-			this.caType.lockPnFld = this.lookUpUIElementById().get("caPn").isLocked ? "T" : "F";
-			this.caType.lockPoFld = this.lookUpUIElementById().get("caPo").isLocked ? "T" : "F";
-			this.caType.lockPoLineFld = this.lookUpUIElementById().get("caLn").isLocked ? "T" : "F";
-			this.caType.lockProgramFld = this.lookUpUIElementById().get("caProgramcode").isLocked ? "T" : "F";
-			this.caType.lockProjectFld = this.lookUpUIElementById().get("caProject").isLocked ? "T" : "F";
-			this.caType.lockSiteCode = this.lookUpUIElementById().get("siteCode").isLocked ? "T" : "F";
-			this.caType.lockSupplierFld = this.lookUpUIElementById().get("caSupplier").isLocked ? "T" : "F";
-			this.caType.lockWorkCntrFld = this.lookUpUIElementById().get("workCenter").isLocked ? "T" : "F";
-			this.caType.lockWorkSupervisorFld = this.lookUpUIElementById().get("workSupervisor").isLocked ? "T" : "F";
-			this.caType.lockPriorityFld = this.lookUpUIElementById().get("caPriority").isLocked ? "T" : "F";
-			this.caType.forceCaSummary = this.lookUpUIElementById().get("caSummary").forceRequired ? "T" : "F";
-			this.caType.pnValidate = this.lookUpUIElementById().get("caPn").validationType;
-			this.caType.programValidate = this.lookUpUIElementById().get("caProgramcode").validationType;
-			this.caType.projectValidate = this.lookUpUIElementById().get("caProject").validationType;
-			this.caType.snValidate = this.lookUpUIElementById().get("caSupplier").validationType;
-			this.caType.validateFracasIdentifier = this.lookUpUIElementById().get("fracasIdentifier").validationType;
-			this.caType.wcValidate = this.lookUpUIElementById().get("workCenter").validationType;
-			this.caType.workSupervisorValidate = this.lookUpUIElementById().get("workSupervisor").validationType;
-			this.caType.dateSubmitToCustValidate = this.lookUpUIElementById().get("dateSubmitToCust").validationType;
-			this.caType.forceCaDateIdentified = this.lookUpUIElementById().get("dateIdentified").forceRequired ? "T" : "F";
-			this.caType.forceCaDateReq = this.lookUpUIElementById().get("caDateReq").forceRequired ? "T" : "F";
-			this.caType.forceLotQty = this.lookUpUIElementById().get("caLotQty").forceRequired ? "T" : "F";
-			this.caType.forceInspectQty = this.lookUpUIElementById().get("caQtyInsp").forceRequired ? "T" : "F";
-			this.caType.forceNcQty = this.lookUpUIElementById().get("caQtyNc").forceRequired ? "T" : "F";
-			this.caType.poNumberValidate = this.lookUpUIElementById().get("caPo").validationType;
-			this.caType.ownerValidate = this.lookUpUIElementById().get("owner").validationType;
+			this.caType.contractValidate = this.lookUpUIElementById().get("caContract")?.validationType;
+			this.caType.customerNumberValidate = this.lookUpUIElementById().get("customerNumber")?.validationType;
+			this.caType.factryCdValidate = this.lookUpUIElementById().get("caFactoryCode")?.validationType;
+			this.caType.locationValidate = this.lookUpUIElementById().get("caLocation")?.validationType;
+			this.caType.lockBuyerFld = this.lookUpUIElementById().get("caBuyer")?.isLocked ? "T" : "F";
+			this.caType.lockContractFld = this.lookUpUIElementById().get("caContract")?.isLocked ? "T" : "F";
+			this.caType.lockCustomerNumber = this.lookUpUIElementById().get("customerNumber")?.isLocked ? "T" : "F";
+			this.caType.lockLocationFld = this.lookUpUIElementById().get("caLocation")?.isLocked ? "T" : "F";
+			this.caType.lockPlannerFld = this.lookUpUIElementById().get("planner")?.isLocked ? "T" : "F";
+			this.caType.lockPnFld = this.lookUpUIElementById().get("caPn")?.isLocked ? "T" : "F";
+			this.caType.lockPoFld = this.lookUpUIElementById().get("caPo")?.isLocked ? "T" : "F";
+			this.caType.lockPoLineFld = this.lookUpUIElementById().get("caLn")?.isLocked ? "T" : "F";
+			this.caType.lockProgramFld = this.lookUpUIElementById().get("caProgramcode")?.isLocked ? "T" : "F";
+			this.caType.lockProjectFld = this.lookUpUIElementById().get("caProject")?.isLocked ? "T" : "F";
+			this.caType.lockSiteCode = this.lookUpUIElementById().get("siteCode")?.isLocked ? "T" : "F";
+			this.caType.lockSupplierFld = this.lookUpUIElementById().get("caSupplier")?.isLocked ? "T" : "F";
+			this.caType.lockWorkCntrFld = this.lookUpUIElementById().get("workCenter")?.isLocked ? "T" : "F";
+			this.caType.lockWorkSupervisorFld = this.lookUpUIElementById().get("workSupervisor")?.isLocked ? "T" : "F";
+			this.caType.lockPriorityFld = this.lookUpUIElementById().get("caPriority")?.isLocked ? "T" : "F";
+			this.caType.forceCaSummary = this.lookUpUIElementById().get("caSummary")?.forceRequired ? "T" : "F";
+			this.caType.pnValidate = this.lookUpUIElementById().get("caPn")?.validationType;
+			this.caType.programValidate = this.lookUpUIElementById().get("caProgramcode")?.validationType;
+			this.caType.projectValidate = this.lookUpUIElementById().get("caProject")?.validationType;
+			this.caType.snValidate = this.lookUpUIElementById().get("caSupplier")?.validationType;
+			this.caType.validateFracasIdentifier = this.lookUpUIElementById().get("fracasIdentifier")?.validationType;
+			this.caType.wcValidate = this.lookUpUIElementById().get("workCenter")?.validationType;
+			this.caType.workSupervisorValidate = this.lookUpUIElementById().get("workSupervisor")?.validationType;
+			this.caType.dateSubmitToCustValidate = this.lookUpUIElementById().get("dateSubmitToCust")?.validationType;
+			this.caType.forceCaDateIdentified = this.lookUpUIElementById().get("dateIdentified")?.forceRequired ? "T" : "F";
+			this.caType.forceCaDateReq = this.lookUpUIElementById().get("caDateReq")?.forceRequired ? "T" : "F";
+			this.caType.forceLotQty = this.lookUpUIElementById().get("caLotQty")?.forceRequired ? "T" : "F";
+			this.caType.forceInspectQty = this.lookUpUIElementById().get("caQtyInsp")?.forceRequired ? "T" : "F";
+			this.caType.forceNcQty = this.lookUpUIElementById().get("caQtyNc")?.forceRequired ? "T" : "F";
+			this.caType.poNumberValidate = this.lookUpUIElementById().get("caPo")?.validationType;
+			this.caType.ownerValidate = this.lookUpUIElementById().get("owner")?.validationType;
 			this.caTypeDomain.recordEdited = true;
 			this.caTypeDomain.saveDataDisable = false;
 			if (this.caType.poNumberValidate === 'V') {
-				this.lookUpUIElementById().get("caPo").isRequired = true;
-				this.lookUpUIElementById().get("caLn").isRequired = true;
-				this.lookUpUIElementById().get("releaseNum").isRequired = true;
+				const caPoEl = this.lookUpUIElementById().get("caPo");
+				const caLnEl = this.lookUpUIElementById().get("caLn");
+				const releaseEl = this.lookUpUIElementById().get("releaseNum");
+				if (caPoEl) caPoEl.isRequired = true;
+				if (caLnEl) caLnEl.isRequired = true;
+				if (releaseEl) releaseEl.isRequired = true;
 			} else {
-				this.lookUpUIElementById().get("caPo").isRequired = false;
-				this.lookUpUIElementById().get("caLn").isRequired = false;
-				this.lookUpUIElementById().get("releaseNum").isRequired = false;
+				const caPoEl = this.lookUpUIElementById().get("caPo");
+				const caLnEl = this.lookUpUIElementById().get("caLn");
+				const releaseEl = this.lookUpUIElementById().get("releaseNum");
+				if (caPoEl) caPoEl.isRequired = false;
+				if (caLnEl) caLnEl.isRequired = false;
+				if (releaseEl) releaseEl.isRequired = false;
 			}
-			this.caType.customerNameValidate = this.lookUpUIElementById().get("customerName").validationType;
-			this.caType.lockCustomerName = this.lookUpUIElementById().get("customerName").isLocked ? "T" : "F";
+			this.caType.customerNameValidate = this.lookUpUIElementById().get("customerName")?.validationType;
+			this.caType.lockCustomerName = this.lookUpUIElementById().get("customerName")?.isLocked ? "T" : "F";
 		}
 	}
 
@@ -5483,8 +5489,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     if ((!this.isFromCaUIConfig && (this.domain.getIsCaCreating() || this.domain.getIsCaUpdating()) && !this.continueWithoutSaving()) ||
                         (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving())) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                        this.warningMessage = this.lang().WARN_ON_NAVIGATION;
-						this.tipSharedService.messageDialogBoxService.show(this.lang().WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+						this.tipSharedService.messageDialogBoxService.show(this.lang().WARN_ON_NAVIGATION || 'WARN_ON_NAVIGATION', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 								this.changeState();
 							}

@@ -41,7 +41,7 @@
         <tip-ui-sortable
             connectWith="#CAClosureParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="generalView"
+            [list]="generalView()"
             [options]="sortableOptionsGeneralView">
             @for (element of generalView(); track element.id) {
             <div
@@ -57,7 +57,7 @@
         <tip-ui-sortable
         connectWith="#CAClosureParentId .tipitem"
         className="row tipitem margin-betn-divs"
-        [(list)]="d7EffectivenessView"
+        [list]="d7EffectivenessView()"
         [options]="sortableOptionsD7EffectivenessView">
         <b>
         @if (caType?.typeStyle === 'T') {
@@ -78,7 +78,7 @@
         <tip-ui-sortable
             connectWith="#CAClosureParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="teamRecognitionView"
+            [list]="teamRecognitionView()"
             [options]="sortableOptionsTeamRecognitionView">
             <b>{{lang().D8_TEAM_RECOGNITION}}</b><br/><br/>
             @for (element of teamRecognitionView(); track element.id) {
