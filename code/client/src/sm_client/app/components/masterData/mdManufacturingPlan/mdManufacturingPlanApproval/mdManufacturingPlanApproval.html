@@ -44,16 +44,16 @@
         </dx-check-box>
         <!-- <label>{{lang().AUTHORITY_TO_APPROVE}}</label> -->
         <button id='mdManufacturingPlanApprovalButton3' class="btn btn-primary" type="button" name="button"
-            [disabled]=" sfeSetup?.alwAddRequirement != 'T' || isViewOnly() || planApprovalStatus != 'WAITING'"
+            [disabled]=" sfeSetup?.alwAddRequirement != 'T' || isViewOnly() || planApprovalStatus != 'WAITING' || isSelectedRowPlanHeader()"
             (click)="addRequirement()">{{lang().ADD_REQUIREMENT}}</button>
         <button id='mdManufacturingPlanApprovalButton4' class="btn btn-primary" type="button" name="button"
-            [disabled]=" sfeSetup?.allowApprovalOverride != 'T' || isViewOnly() || planApprovalStatus != 'WAITING' || (planApprovalStatus == 'WAITING' && !isAllApproved() && !isAllNotPlanItemSelected())"
+            [disabled]=" sfeSetup?.allowApprovalOverride != 'T' || isViewOnly() || planApprovalStatus != 'WAITING' || isSelectedRowPlanHeader() || (planApprovalStatus == 'WAITING' && !isAllApproved() && !isAllNotPlanItemSelected())"
             (click)="markApprovalAs('N/A')">{{lang().MARK_NOT_APPLICABLE}}</button>
         <button id='mdManufacturingPlanApprovalButton5' class="btn btn-primary" type="button" name="button"
-            [disabled]="canApprovePlan()"
+            [disabled]="canApprovePlan() || isSelectedRowPlanHeader()"
             (click)="validateApproval('ACC')">{{lang().MARK_AS_APPROVED}}</button>
         <button id='mdManufacturingPlanApprovalButton6' class="btn btn-primary" type="button" name="button"
-            [disabled]=" isViewOnly() || planApprovalStatus != 'WAITING'"
+            [disabled]=" isViewOnly() || planApprovalStatus != 'WAITING' || isSelectedRowPlanHeader()"
             (click)="markApprovalAs('REJ')">{{lang().MARK_AS_REJECT}}</button>
         <button id='mdManufacturingPlanApprovalButton7' class="btn btn-primary" type="button" name="button"
             [disabled]=" isViewOnly() || planApprovalStatus != 'WAITING'"
