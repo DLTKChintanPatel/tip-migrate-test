@@ -2683,7 +2683,11 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     hideModal('#findAssigneeModel');
                     this.caData.update(current => ({ ...current, caResults: data.caRecord }));
                     this.domain.setHeaderInfo( this.caData().caResults);
-                    this.navigate(['/app/correctiveaction/caapprovals'], params);
+                    this.setCurrentRecord( this.caData().caResults, true).then(response => {
+                        if(response) {
+                            this.navigate(['/app/correctiveaction/caapprovals'], params);
+                        }
+                    });
                 }
             } );
         }
