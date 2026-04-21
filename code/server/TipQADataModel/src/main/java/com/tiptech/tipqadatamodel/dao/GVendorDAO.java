@@ -257,13 +257,13 @@ public class GVendorDAO extends BaseDAO{
                     "  sites.V_NUMBER = :primarySupplier and \n" +
                     "  sites.G_VENDOR_SITES_PK = sub.G_VENDOR_SITES_PK and\n" +
                     "  sub.G_VENDOR_PK = gv.G_VENDOR_PK\n");
-        if (siteCode != null) {
+        if (siteCode != null && !siteCode.isEmpty()) {
             sb.append(" and sites.SITE_CODE = :siteCode \n");
         }
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("primarySupplier", primarySupplier);
-        if (siteCode != null) {
+        if (siteCode != null && !siteCode.isEmpty()) {
             query.setParameter("siteCode", siteCode);
         }
         query.setParameter("businessUnit", businessUnit);
