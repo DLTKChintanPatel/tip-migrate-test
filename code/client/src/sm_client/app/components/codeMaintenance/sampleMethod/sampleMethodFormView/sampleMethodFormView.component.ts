@@ -13,13 +13,15 @@ import { GSamplePlansDTO } from 'src/sm_client/app/common/dataservice/dto/gSampl
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 @Component({
     selector: 'sample-method-form-view',
     templateUrl: './sampleMethodFormView.html',
     standalone: true,
     imports: [
         GenericCodeMaintenanceFormViewComponent,
-        FormsModule
+        FormsModule,
+        TipTrueFalseValueDirective
     ]
 })
 export class SampleMethodFormView extends BaseComponentController implements OnInit, OnDestroy {

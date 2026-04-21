@@ -303,6 +303,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.data.supplierRevision != this.currentSelectedUpperRow.supplierRevision) {
                 this.currentSelectedUpperRow = e.data;
+                this.clearMemoAndAttachment();
                 this.loadDataForLowerGrid(this.currentActiveTab.name);
             }
         };
@@ -385,7 +386,10 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     loadAttachment(): void {
-        this.attachmentSettings.attachmentGrp = this.currentSelectedLowerRow.attachmentGrpForHistory;
+        this.attachmentSettings = {
+            ...this.attachmentSettings,
+            attachmentGrp: this.currentSelectedLowerRow.attachmentGrpForHistory
+        };
     }
 
     async getPnCertParams(): Promise<boolean> {

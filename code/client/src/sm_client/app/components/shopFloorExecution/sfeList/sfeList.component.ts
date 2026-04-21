@@ -365,7 +365,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     navigateToInstructionTab(rowData: ShopFloorWorkOrderItem): void {
         let params: any = {
-            "rowData":   rowData,
             "fromState": this.fromState
         };
         const hasOriginalOperationSteps = this.domain.getQueryType() === 'SFE_WO_ROUTE'

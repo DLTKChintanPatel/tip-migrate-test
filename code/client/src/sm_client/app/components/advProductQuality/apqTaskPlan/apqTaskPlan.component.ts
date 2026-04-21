@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild, effect } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, signal, viewChild, effect } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -159,7 +159,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     taskPlanCommonComponent = new LazyLoadedChildHelper<TipTaskPlanCommonComponent>();
     taskPlanCommonComponentView = viewChild(TipTaskPlanCommonComponent);
     
-    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, private apqTaskPlanService: ApqTaskPlanService, router: Router) {
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, private apqTaskPlanService: ApqTaskPlanService, router: Router, private cdr: ChangeDetectorRef) {
         super( 'apqTaskPlan', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
 
         this.apqTaskPlanGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_PLAN_GRID_CONTAINER;
@@ -388,9 +388,17 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             );
             //On grid data update this event is getting fired with null selected data
             if ( e.selectedRowsData.length > 0 ) {
-                let currentRow = e.component.getRowIndexByKey( e.selectedRowsData[0] );
+                let selectedRow = e.selectedRowsData[0];
+                let currentRow = this.apqTaskPlanGridData.findIndex(row =>
+                    row.tpsn === selectedRow.tpsn &&
+                    row.apqsn === selectedRow.apqsn &&
+                    row.businessUnit === selectedRow.businessUnit
+                );
+                if (currentRow === -1) {
+                    currentRow = e.component.getRowIndexByKey(selectedRow);
+                }
                 // TODO: Fix hlog usage - $log.info("Selection Changed: ", currentRow, this.selectedApqTaskPlanRowIndex);
-                if (this.selectedApqTaskPlanRowIndex !== currentRow && currentRow != -1) {
+                if (currentRow != -1 && this.selectedApqTaskPlanRowIndex !== currentRow) {
                     this.selectedApqTaskPlanRowIndex = currentRow;
                     if (this.isModified && !this.isGridRowForceSelected) {
                         e.component.saveEditData().then( () => {
@@ -406,6 +414,9 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                         this.isGridRowForceSelected = false;
                         this.updateViews();
                     }
+                } else if (currentRow != -1) {
+                    this.isGridRowForceSelected = false;
+                    this.updateViews();
                 }
             }
         };
@@ -1404,19 +1415,16 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         let row = this.getSelectedRow();
         this.isHeaderTask = (row && row.isHeader == 'T');
         this.currentSelectedTask = row;
-        if (row) {
-            let index = this.apqTaskPlanGridData.findIndex(element => element.taskCode === row.taskCode);
-            if (index >= 0) {
-                this.updateMemoText(row);
-                this.taskDescriptionAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
-                this.taskResultsAttachSettings.attachmentGrp = row.attachGrpResult;
-                return;
-            }
+        if (row && this.selectedApqTaskPlanRowIndex >= 0 && this.selectedApqTaskPlanRowIndex < this.apqTaskPlanGridData.length) {
+            this.updateMemoText(this.apqTaskPlanGridData[this.selectedApqTaskPlanRowIndex]);
+            this.taskDescriptionAttachSettings.attachmentGrp = this.apqTaskPlanGridData[this.selectedApqTaskPlanRowIndex].attachGrpTaskPlan;
+            this.taskResultsAttachSettings.attachmentGrp = this.apqTaskPlanGridData[this.selectedApqTaskPlanRowIndex].attachGrpResult;
+        } else {
+            this.zoomDataSource.taskDescText = '';
+            this.zoomResultDataSource.taskResultsText = '';
+            this.taskDescriptionAttachSettings.attachmentGrp = 0;
+            this.taskResultsAttachSettings.attachmentGrp = 0;
         }
-        this.zoomDataSource.taskDescText = '';
-        this.zoomResultDataSource.taskResultsText = '';
-        this.taskDescriptionAttachSettings.attachmentGrp = 0;
-        this.taskResultsAttachSettings.attachmentGrp = 0;
     }
 
     updateMemoText (row: ApqTaskPlanDTO) {
@@ -1433,6 +1441,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 this.apqTaskPlanService.getMemoText(taskDescReqDto)
                     .subscribe(data => {
                         this.zoomDataSource.taskDescText = data.text;
+                        this.cdr.detectChanges();
                     });
             }
 
@@ -1446,13 +1455,13 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 this.apqTaskPlanService.getMemoText(resultTextReqDto)
                     .subscribe(data => {
                         this.zoomResultDataSource.taskResultsText = data.text;
-
+                        this.cdr.detectChanges();
                     });
             }
 
+            row.isTaskPlanTextRevised = 'F';
+            row.isResultTextRevised = 'F';
         }
-        row.isTaskPlanTextRevised = 'F';
-        row.isResultTextRevised = 'F';
     }
 
     openDmTaskCodeFindForm(rowIndex) {

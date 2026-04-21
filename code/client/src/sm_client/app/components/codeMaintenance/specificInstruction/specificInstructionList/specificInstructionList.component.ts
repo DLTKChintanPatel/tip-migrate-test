@@ -334,6 +334,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         };
 
         gridConfig.stateStoring = this.specificInstructionGridHelper()!.initGridStateStoring();
+        gridConfig.stateStoring.savingTimeout = 500;
         gridConfig.toolbar = this.specificInstructionGridHelper()!.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
