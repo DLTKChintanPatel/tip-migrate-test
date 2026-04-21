@@ -914,7 +914,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 		if (taskPlan.nextEscDate) {
 			try {
-				taskPlan.nextEscDate = new Date(taskPlan.nextEscDate).toISOString();
+				taskPlan.nextEscDate = dateToFrmtDate(new Date(taskPlan.nextEscDate));
 			} catch (e) {
 				console.error('Error converting nextEscDate:', taskPlan.nextEscDate, e);
 			}
