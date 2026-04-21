@@ -308,6 +308,16 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                             dataGrid.option('selection.mode', this.isViewOnly() ? 'none' : 'multiple');
                         }
                         this.isAllApproved.set(this.doOtherApprovalsHasStatus());
+
+                        // Auto-select all filtered rows when Authority to Approve is on
+                        if (this.authorizedOnly() === true && gridData.length > 0) {
+                            setTimeout(() => {
+                                let grid = this.gaApprovalsGridComponent()?.getGridInstance();
+                                if (grid) {
+                                    grid.selectAll();
+                                }
+                            });
+                        }
                     }
                 });
         }
@@ -346,6 +356,12 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             "mode": this.isViewOnly() ? 'none' : 'multiple'
         };
         
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType === 'data') {
+                e.component.selectRows(e.key, false);
+            }
+        };
+
         gridConfig.onSelectionChanged = (e) => {
             // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.setSelectedRowDataList(e.selectedRowsData);
@@ -402,8 +418,8 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         const visibleRows = e.component.getVisibleRows();
         const targetIndex = this.gaApprovalsGridData().indexOf(visibleRows[e.toIndex].data);
         const draggingIndex = this.gaApprovalsGridData().indexOf(e.itemData);
-        const draggingRowKey = this.gaApprovalsGridData[draggingIndex];
-        const targetRowKey = this.gaApprovalsGridData[targetIndex];
+        const draggingRowKey = this.gaApprovalsGridData()[draggingIndex];
+        const targetRowKey = this.gaApprovalsGridData()[targetIndex];
         let draggingSequence = draggingRowKey.asmntOrder;
         let targetSequence = targetRowKey.asmntOrder;
         let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
@@ -413,8 +429,8 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                 row.asmntOrder += draggingDirection;
             }
         });
-        this.gaApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
-        this.gaApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
+        this.gaApprovalsGridData()[targetIndex].asmntOrder += draggingDirection;
+        this.gaApprovalsGridData()[draggingIndex].asmntOrder = moveTo.asmntOrder;
         this.gaApprovalsGridData().splice(draggingIndex, 1);
         this.gaApprovalsGridData().splice(targetIndex, 0, draggingRowKey);
         this.gaApprovalsGridComponent()?.getGridInstance().refresh();
@@ -539,6 +555,11 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         });
     }
 
+    isSelectedRowPlanHeader(): boolean {
+        const selectedList = this.selectedRowDataList();
+        return selectedList.length > 0 && selectedList.some(row => row.planItem === 'PLAN HEADER');
+    }
+
     addRequirement() {
         if (this.checkForOutdatedPlanAndlockRecord()) {
             this.viewOnly.set(true);
@@ -550,22 +571,34 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     }
 
     createCAApprovalGroup(newWhoResp) {
-        let newApproval = {
-            "planItem":     this.planItem,
-            "itemValue":    this.itemValue,
-            "specInstSn":   this.specInstSn,
-            "planNumber":   this.planNumber,
-            "planRevision": this.planRevision,
-            "businessUnit": this.businessUnit,
-            "revision":     "" + this.revision,
-            "approvedBy":   newWhoResp,
-        };
+        const gridData = this.gaApprovalsGridData();
+        const seen = new Set<string>();
+        const approvalList = [];
+
+        for (const row of gridData) {
+            if (row.planItem === 'PLAN HEADER') continue;
+            const key = `${row.planItem}|${row.itemValue}|${row.specInstSn}`;
+            if (seen.has(key)) continue;
+            seen.add(key);
+
+            approvalList.push({
+                "planItem":     row.planItem,
+                "itemValue":    row.itemValue,
+                "specInstSn":   row.specInstSn,
+                "planNumber":   this.planNumber,
+                "planRevision": this.planRevision,
+                "businessUnit": this.businessUnit,
+                "revision":     row.revision || ("" + this.revision),
+                "approvedBy":   newWhoResp,
+            });
+        }
+
         let params = {
             "planNumber":         this.planNumber,
             "planRevision":       this.planRevision,
             "businessUnit":       this.businessUnit,
             "planApprovalStatus": "NULL",
-            "approvalList":       [ newApproval ]
+            "approvalList":       approvalList
         };
        // angular.element('#findAssigneeModel').modal('hide');
         hideModal("#findAssigneeModel");
