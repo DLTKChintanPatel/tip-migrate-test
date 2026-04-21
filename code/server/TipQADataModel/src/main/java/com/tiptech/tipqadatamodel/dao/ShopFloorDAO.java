@@ -786,6 +786,13 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" FROM G_SERIAL_ASSIGN \n");
         sb.append(" GROUP BY WORK_ORDER, BUSINESS_UNIT \n");
         sb.append(")\n");
+        // Detect if the saved query includes a GROUP_NUMBER filter requiring SFE_WORK_ORDER_GROUPS.
+        // Pre-aggregate to WO level to avoid row duplication in baseSfeWoRouteCte.
+        boolean hasGroupNumberFilter = qOptions != null && qOptions.getJoins() != null &&
+            qOptions.getJoins().stream().anyMatch(j -> j.contains("SFE_WORK_ORDER_GROUPS"));
+        if (hasGroupNumberFilter) {
+            sb.append(buildWoGroupInfoCte());
+        }
         sb.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
         sb.append(baseCteName).append(" AS (\n");
         sb.append("SELECT \n");
@@ -856,7 +863,7 @@ public class ShopFloorDAO extends BaseDAO {
 
         workOrderDao.addWoOpStepItemsSubQueriesJoin(sb);
 
-        addSfeWorkOrderQueryJoins(sb, qOptions, req, false);
+        addSfeWorkOrderQueryJoins(sb, qOptions, req, hasGroupNumberFilter);
 
         addSfeWorkOrderQueryConditions(sb, qOptions, customer, loginId, businessUnit, req);
 
@@ -1209,7 +1216,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.PLAN_REVISION, \n" );
         sb.append( "G_WORK_ORDERS.BUSINESS_UNIT, \n" );
         sb.append( "G_WORK_ORDERS.ROUTE_NUMBER, \n" );
-        sb.append( "G_PROJECT.PROJECT_DESC, \n" );
+        sb.append( "GP1.PROJECT_DESC, \n" );
         sb.append( "SN_TRANS_CURR.NEXT_WORK_CENTER, \n" );
         sb.append( "G_WORK_ORDERS.G_WORK_ORDERS_PK, \n" );
         sb.append( "SN_TRANS_CURR.SN_TRANS_CURR_PK AS dynamicKey, \n");
@@ -1219,7 +1226,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.CHANGE_EVENT_NUM \n" );
         sb.append( "FROM SN_TRANS_CURR \n" );
         sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
-        sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
+        sb.append(" LEFT JOIN G_PROJECT GP1 ON GP1.PROJECT = G_WORK_ORDERS.PROJECT AND GP1.BUSINESS_UNIT IN (:buList) \n");
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = SN_TRANS_CURR.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT = SFE_PRIORITY.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = SN_TRANS_CURR.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
