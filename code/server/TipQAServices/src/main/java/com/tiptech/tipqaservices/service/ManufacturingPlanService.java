@@ -4290,6 +4290,7 @@ public class ManufacturingPlanService {
             
              response.setgPlanApprResponse(responsePlanAppr);
             // Removed the approval-group loop that created additional PLAN HEADER rows per approval group.
+            tx.commit();
         } catch (Exception e) {
             if(tx != null) {
                 tx.rollback();
