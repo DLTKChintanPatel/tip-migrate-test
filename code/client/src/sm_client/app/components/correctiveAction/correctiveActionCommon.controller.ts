@@ -1164,7 +1164,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     // check the view-only user in caType screen
 	isViewOnlyUIConfig(): boolean {
-		return this.isFromCaUIConfig && this.caTypeDomain && ((this.caTypeDomain.isScreenReadOnly ? true : false) || !this.userData.isWebAdmin);
+		return this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly;
 	}
 
     getSortableOptionsProperties(view: TipQaUiElement[], updateTypeFunc: Function): TipUiSortableOptions {
