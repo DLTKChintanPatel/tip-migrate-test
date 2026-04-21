@@ -2080,7 +2080,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     showTaskPlanning(): void {
         this.saveData(true);
-        this.navigate(['/app/documentmanagement/dmprocess/dmtaskplan']);
+        this.navigate(['/app/documentmanagement/dmprocess/dmtaskplan'], { recordIsViewOnly: this.screenIsViewOnly() });
     }
 
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {
