@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningApprovalTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
@@ -288,7 +289,10 @@ public class ManufacturingPlanService {
     
     @Autowired
     private UserDAO userDAO;
-    
+
+    @Autowired
+    private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
+
     @Autowired
     private SessionFactory sessionFactory;
     
@@ -2803,6 +2807,11 @@ public class ManufacturingPlanService {
                 } );
             }
         }
+        // Also include direct Login ID to Approval Group relations (G_APPR_GROUPS_TO_LOGIN_REL)
+        List<String> directApprovalGroups = gApprGroupsToLoginRelDAO.getApprovalGroupsForApprovals(loginId, businessUnit);
+        if (directApprovalGroups != null) {
+            allowedApprovalGroupsSet.addAll(directApprovalGroups);
+        }
         List<String> response = new ArrayList<>();
         allowedApprovalGroupsSet.forEach(row -> {
             response.add(row);
@@ -3075,6 +3084,34 @@ public class ManufacturingPlanService {
                 }
             }
             response.setApprovalList(items); // So that client can know the plan item is approved or not along with the revision
+
+            // Check if ALL approval rows for this plan have status — if so, transition plan to APPROVED
+            if(!items.isEmpty()) {
+                GPlanAppr firstItem = items.get(0);
+                List<GPlanAppr> allRows = manufacturingPlanDAO.getGPlanApprovalList(null,
+                        firstItem.getPlanNumber(), firstItem.getPlanRevision(),
+                        businessUnitList, false, null, null);
+                List<GPlanAppr> allRowsWithStatus = manufacturingPlanDAO.getGPlanApprovalList(null,
+                        firstItem.getPlanNumber(), firstItem.getPlanRevision(),
+                        businessUnitList, true, null, null);
+                if(allRows != null && allRowsWithStatus != null
+                        && !allRows.isEmpty() && allRows.size() == allRowsWithStatus.size()) {
+                    GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(
+                            firstItem.getPlanNumber(), firstItem.getPlanRevision(), businessUnitList, null);
+                    if(plan != null && !"APPROVED".equals(plan.getPlanApprovalStatus())) {
+                        plan.setPlanApprovalStatus("APPROVED");
+                        plan.setPriorPlanOnHold("F");
+                        plan.setWhoModified(userInfo.getLoginId());
+                        plan.setDateModified(dateUtils.getCurrentUTCDate());
+                        plan.setAuditRevision(plan.getAuditRevision() + 1);
+                        manufacturingPlanDAO.saveOrUpdateManufacturingPlan(plan, null);
+                        // Apply routing to work orders
+                        mergeAllWoOrdersForMFG(applyPlanRoutingToWorkOrders(firstItem.getPlanNumber(), firstItem.getPlanRevision(), businessUnitList), response.getWorkOrderList());
+                        response.setPlanApprovalStatus("APPROVED");
+                    }
+                }
+            }
+
             if(items.stream().anyMatch(x -> "APPROVED".equals(x.getPlanApprovalStatus()))) {
                 response.setPlanApprovalStatus("APPROVED");
                 setFirstApprovedSpecificInstruction(response, items);
@@ -4252,21 +4289,6 @@ public class ManufacturingPlanService {
             }
             
              response.setgPlanApprResponse(responsePlanAppr);
-            for(GPlanApprTypeApprGrp object: objectList){
-                GPlanAppr obj = new GPlanAppr();
-                //obj.setTransactionCompleted(dateUtils.getCurrentUTCDate());
-                obj.setPlanItem(request.planItem);
-                obj.setPlanNumber(request.planNumber);
-                obj.setPlanRevision(request.planRevision);
-                obj.setBusinessUnit(request.businessUnit);
-                obj.setItemValue(request.itemValue);
-                obj.setAsmntOrder(object.getAsmntOrder());
-                obj.setApprovedBy(object.getApprovalGroup());
-                obj.setSpecInstSn(request.getSpecInstSn());
-                obj.setRevision(revision);
-                session.saveOrUpdate(obj);
-               
-            }
             tx.commit();
         } catch (Exception e) {
             if(tx != null) {
