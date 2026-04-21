@@ -267,10 +267,15 @@ public class ObsoleteCleanupTasklet implements Tasklet {
                                 logger.warn("  DMSN={} BU={} not matched in TIP DB (DMSN exists under BUs: {}) — skipping conservatively",
                                     dmsn, bu, tipBuStatuses.keySet());
                             }
+                        } else if ("VD".equals(currentStatus)) {
+                            // TC-0031: Voided documents must be purged from DELA index.
+                            // Unlike OBS, VD docs are invalid/withdrawn — no user should ever see them.
+                            // This is a safety net for VD docs that pre-date the voidDocument() hook.
+                            logger.debug("  DMSN={} BU={} — status=VD in TIP DB, marking for purge", dmsn, bu);
+                            obsolete.computeIfAbsent(dmsn, k -> new LinkedHashSet<>()).add(bu);
                         }
-                        // JMW-0005: OBS/VD docs are intentionally kept in the DELA index.
-                        // DelaPermissionFilterService Rule 3 controls visibility at query time
-                        // based on DmType.alwViewObsDoc / alwViewSupersededDoc per DM Type.
+                        // OBS: intentionally kept per JMW-0005 — DelaPermissionFilterService Rule 3
+                        // controls visibility based on DmType.alwViewObsDoc at query time.
                         // REL/WE/WA/WR → still active, leave in dela
                     }
                 }
