@@ -3,16 +3,16 @@
     <div id="CACauseParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-4">
-                <button id='caCauseCorrectiveActionButton1' class="btn btn-default" (click)="clickFirst()" [disabled]="!allowFirst() || isFromCaUIConfig" attr.title="{{lang().FIRST_LETTER}}">
+                <button id='caCauseCorrectiveActionButton1' class="btn btn-default" (click)="clickFirst()" [disabled]="!allowFirst() || isFromCaUIConfig()" attr.title="{{lang().FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button id='caCauseCorrectiveActionButton2' class="btn btn-default" (click)="clickPrevious()" [disabled]="!allowPrevious() || isFromCaUIConfig" attr.title="{{lang().PREVIOUS_LETTER}}">
+                <button id='caCauseCorrectiveActionButton2' class="btn btn-default" (click)="clickPrevious()" [disabled]="!allowPrevious() || isFromCaUIConfig()" attr.title="{{lang().PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button id='caCauseCorrectiveActionButton3' class="btn btn-default" (click)="clickNext()" [disabled]="!allowNext() || isFromCaUIConfig" attr.title="{{lang().NEXT_LETTER}}">
+                <button id='caCauseCorrectiveActionButton3' class="btn btn-default" (click)="clickNext()" [disabled]="!allowNext() || isFromCaUIConfig()" attr.title="{{lang().NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button id='caCauseCorrectiveActionButton4' class="btn btn-default" (click)="clickLast()" [disabled]="!allowLast() || isFromCaUIConfig" attr.title="{{lang().LAST_LETTER}}">
+                <button id='caCauseCorrectiveActionButton4' class="btn btn-default" (click)="clickLast()" [disabled]="!allowLast() || isFromCaUIConfig()" attr.title="{{lang().LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
                 <button id='caCauseCorrectiveActionButton5' class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly" attr.title="{{lang().CANCEL}}">
@@ -21,7 +21,7 @@
             </div>
             <div class="col-sm-8">
                 <div class="pull-right">
-                    @if (!isFromCaUIConfig) {
+                    @if (!isFromCaUIConfig()) {
                     <button id='caCauseCorrectiveActionButton6' class="btn btn-primary btn-md has-feedback" type="button" name="button"
                         (click)="showCAPopUp()"
                         [ngClass]="{'required-field': caData()?.caTypes?.typeCaPopup != null && caData()?.caTypes?.typeCaPopup > 0 && caData()?.caTypes?.frcCmpltCaPop == 'T' && caRecord()?.caStatus == 'WCA'}"
@@ -45,7 +45,7 @@
             </div>
         </div>
 
-        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        @if (isFromCaUIConfig() && userData.isWebAdmin) {
         <tip-admin-ui-drawer
             connectWith="#CACauseParentId .tipitem"
             [elementsArray]="adminDrawerView()"
@@ -55,7 +55,7 @@
         </tip-admin-ui-drawer>
         }
 
-        @if (isFromCaUIConfig || (generalView() && generalView().length > 0)) {
+        @if (isFromCaUIConfig() || (generalView() && generalView().length > 0)) {
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
@@ -72,7 +72,7 @@
         </tip-ui-sortable>
         }
 
-        @if (isFromCaUIConfig || (subTierSupplierView() && subTierSupplierView().length > 0)) {
+        @if (isFromCaUIConfig() || (subTierSupplierView() && subTierSupplierView().length > 0)) {
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
@@ -89,7 +89,7 @@
         </tip-ui-sortable>
         }
 
-        @if (isFromCaUIConfig || (causeDescriptionView() && causeDescriptionView().length > 0)) {
+        @if (isFromCaUIConfig() || (causeDescriptionView() && causeDescriptionView().length > 0)) {
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
@@ -106,11 +106,11 @@
         </tip-ui-sortable>
         }
 
-        @if (isFromCaUIConfig || (correctiveActionDescView() && correctiveActionDescView().length > 0)) {
+        @if (isFromCaUIConfig() || (correctiveActionDescView() && correctiveActionDescView().length > 0)) {
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="correctiveActionDescView"
+            [list]="correctiveActionDescView()"
             [options]="sortableOptionsCorrectiveActionDescView">
         @for (element of correctiveActionDescView(); track element.id) {
         <div
@@ -123,11 +123,11 @@
         </tip-ui-sortable>
         }
 
-        @if (isFromCaUIConfig || (preventiveActionDescView() && preventiveActionDescView().length > 0)) {
+        @if (isFromCaUIConfig() || (preventiveActionDescView() && preventiveActionDescView().length > 0)) {
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="preventiveActionDescView"
+            [list]="preventiveActionDescView()"
             [options]="sortableOptionsPreventiveActionDescView">
         @for (element of preventiveActionDescView(); track element.id) {
         <div
@@ -140,11 +140,11 @@
         </tip-ui-sortable>
         }
 
-        @if (caData()?.caPwadmin?.allowFirstPassYield === 'T' && (isFromCaUIConfig || (firstPassYieldView() && firstPassYieldView().length > 0))) {
+        @if (caData()?.caPwadmin?.allowFirstPassYield === 'T' && (isFromCaUIConfig() || (firstPassYieldView() && firstPassYieldView().length > 0))) {
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="firstPassYieldView"
+            [list]="firstPassYieldView()"
             [options]="sortableOptionsFirstPassYieldView">
         @for (element of firstPassYieldView(); track element.id) {
         <div
@@ -157,11 +157,11 @@
         </tip-ui-sortable>
         }
 
-        @if (caType?.containment == 'T' && caType?.caTypeExt?.tabOptForContainmentAction == 'C' && (isFromCaUIConfig || ( containmentActionView() && containmentActionView().length > 0))) {
+        @if (caType?.containment == 'T' && caType?.caTypeExt?.tabOptForContainmentAction == 'C' && (isFromCaUIConfig() || ( containmentActionView() && containmentActionView().length > 0))) {
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="containmentActionView"
+            [list]="containmentActionView()"
             [options]="sortableOptionsContainmentActionView">
             <b>
             @if (caType?.typeStyle === 'T') {
@@ -179,11 +179,11 @@
         </tip-ui-sortable>
         }
 
-        @if (caData()?.caTypes?.typeStyle === 'T' && (isFromCaUIConfig || (rootCauseView() && rootCauseView().length > 0))) {
+        @if (caData()?.caTypes?.typeStyle === 'T' && (isFromCaUIConfig() || (rootCauseView() && rootCauseView().length > 0))) {
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="rootCauseView"
+            [list]="rootCauseView()"
             [options]="sortableOptionsRootCauseView">
             <b>
             @if (caData()?.caTypes?.typeStyle === 'T') {
@@ -201,11 +201,11 @@
         </tip-ui-sortable>
         }
 
-        @if (caData()?.caTypes?.activateHumanFactor === 'T' && (isFromCaUIConfig || (humanFactorView() && humanFactorView().length > 0))) {
+        @if (caData()?.caTypes?.activateHumanFactor === 'T' && (isFromCaUIConfig() || (humanFactorView() && humanFactorView().length > 0))) {
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="humanFactorView"
+            [list]="humanFactorView()"
             [options]="sortableOptionsHumanFactorView">
             <b>
             @if (caData()?.caTypes?.activateHumanFactor === 'T') {
@@ -223,11 +223,11 @@
         </tip-ui-sortable>
         }
 
-        @if (caData()?.caTypes?.typeStyle === 'T' && (isFromCaUIConfig || (permanentView() && permanentView().length > 0))) {
+        @if (caData()?.caTypes?.typeStyle === 'T' && (isFromCaUIConfig() || (permanentView() && permanentView().length > 0))) {
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="permanentView"
+            [list]="permanentView()"
             [options]="sortableOptionsPermanentView">
             <b>
             @if (caData()?.caTypes?.typeStyle === 'T') {
@@ -245,13 +245,14 @@
         </tip-ui-sortable>
         }
 
-        @if (popupView && popupView.length > 0) {
+        @if (popupView() && popupView().length > 0) {
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="popupView"
+            [list]="popupView()"
+            (listChange)="popupView.set($event)"
             [options]="sortableOptionsPopupView">
-        @for (element of popupView; track element.id) {
+        @for (element of popupView(); track element.id) {
         <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
@@ -261,7 +262,7 @@
         <div style="clear: both;"></div>
         </tip-ui-sortable>
         }
-        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        @if (isFromCaUIConfig() && userData.isWebAdmin) {
         <tip-validation-type-info [lang]="lang()"></tip-validation-type-info>
         }
     </div>
