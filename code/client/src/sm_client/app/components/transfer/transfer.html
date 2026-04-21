@@ -95,6 +95,175 @@
     </div>
 </div>
 
+<!-- Create PIN Modal -->
+<div class="modal" id="createPin" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog" role="document" style="margin-top:140px; width:430px;">
+        <div class="modal-content" style="background:#fff; border-radius: 12px; border: unset; overflow:hidden;">
+
+            <!-- Blue accent bar — Figma top stripe -->
+            <div style="height:4px; background:#1a6fba; width:100%;"></div>
+
+            <!-- Header: custom div — bypasses modal-header theme cascade -->
+            <div style="background:#fff; padding:16px 20px 14px;
+                        display:flex; align-items:center; justify-content:space-between;">
+                <h4 style="margin:0; font-weight:600; font-size:18px; color:#333;"
+                    attr.title="{{lang().PLEASE_CREATE_A_PIN}}">{{lang().PLEASE_CREATE_A_PIN}}</h4>
+                <button type="button"
+                        style="background:none; border:none; padding:0; font-size:22px; line-height:1;
+                               color:#888; cursor:pointer; font-weight:bold;"
+                        (click)="cancelCreatePin()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            
+            <div class="modal-body" style="padding:20px 20px 10px; background:#fff;">
+
+                <!-- Logged in User ID -->
+                <div style="margin-bottom:14px;">
+                    <label for="pinLoginId" style="font-weight:normal; margin-bottom:5px; display:block; color:#333;">
+                        {{lang().LOGGED_IN_USER_ID}}
+                    </label>
+                    <input type="text" id="pinLoginId" class="form-control" [(ngModel)]="loginId"
+                           readonly name="pinLoginId" autocomplete="off"/>
+                </div>
+
+                <!-- Create Pin with info icon tooltip -->
+                <div style="margin-bottom:14px;">
+                    <div style="margin-bottom:5px; display:flex; align-items:center; gap:5px;">
+                        <label for="newPin" style="font-weight:normal; margin:0; color:#333;">{{lang().CREATE_PIN_LABEL}}</label>
+                        <span style="position:relative; display:inline-block; line-height:1;">
+                            <i class="glyphicon glyphicon-info-sign"
+                               style="color:#337ab7; font-size:14px; cursor:pointer;"
+                               (mouseenter)="showPinTooltip=true"
+                               (mouseleave)="showPinTooltip=false"></i>
+                            <div *ngIf="showPinTooltip"
+                                 style="position:absolute; left:20px; top:-6px; z-index:9999;
+                                        background:#2d3748; color:#fff; border-radius:4px;
+                                        padding:10px 14px; min-width:295px; font-size:12px;
+                                        font-weight:normal; line-height:1.7; white-space:normal;
+                                        box-shadow:0 2px 8px rgba(0,0,0,0.35);">
+                                <ul style="margin:0; padding-left:16px;">
+                                    <li>{{pinCharRangeLabel}}</li>
+                                    <li *ngIf="enforcePinComplexity === 'T'">{{lang().PIN_COMPLEXITY_MIX}}</li>
+                                    <li *ngIf="enforcePinComplexity === 'T'">{{lang().PIN_COMPLEXITY_NO_REPEAT}}</li>
+                                    <li *ngIf="enforcePinComplexity === 'T'">{{lang().PIN_COMPLEXITY_NO_SEQUENTIAL}}</li>
+                                    <li *ngIf="pinNumToRemember">{{pinNoReuseLabel}}</li>
+                                </ul>
+                            </div>
+                        </span>
+                    </div>
+                    <div class="input-group">
+                        <input [type]="showPin ? 'text' : 'password'" id="newPin" class="form-control"
+                               [ngClass]="{'required-field': pinCriteriaError}"
+                               [(ngModel)]="pin" autocomplete="new-password" style="border-right: unset;"/>
+                        <span class="input-group-addon"
+                              [ngClass]="{'required-field': pinCriteriaError}"
+                              style="cursor:pointer; background:#fff; padding:5px 10px; line-height:1; vertical-align:middle; border-left:none;"
+                              (click)="showPin = !showPin">
+                            <!-- Eye open: password is hidden, click to reveal -->
+                            <svg *ngIf="!showPin" xmlns="http://www.w3.org/2000/svg"
+                                 width="18" height="18" viewBox="0 0 24 24"
+                                 fill="none" stroke="#337ab7" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round"
+                                 style="display:block;">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            <!-- Eye slash: password is visible, click to hide -->
+                            <svg *ngIf="showPin" xmlns="http://www.w3.org/2000/svg"
+                                 width="18" height="18" viewBox="0 0 24 24"
+                                 fill="none" stroke="#337ab7" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round"
+                                 style="display:block;">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                                <line x1="1" y1="1" x2="23" y2="23"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <span *ngIf="pinCriteriaError" class="text-danger"
+                          style="font-size:12px; display:block; margin-top:4px;">{{pinCriteriaError}}</span>
+                </div>
+
+                <!-- Re-enter PIN -->
+                <div style="margin-bottom:18px;">
+                    <label for="confirmPin" style="font-weight:normal; margin-bottom:5px; display:block; color:#333;">
+                        {{lang().RE_ENTER_PIN}}
+                    </label>
+                    <div class="input-group">
+                        <input [type]="showConfirmPin ? 'text' : 'password'" id="confirmPin" class="form-control"
+                               [ngClass]="{'required-field': pinMatchError}"
+                               [(ngModel)]="confirmPin" autocomplete="new-password"
+                               style="border-right:unset;"
+                               (blur)="onConfirmPinBlur()"
+                               (input)="pinMatchError=''" />
+                        <span class="input-group-addon"
+                              [ngClass]="{'required-field': pinMatchError}"
+                              style="cursor:pointer; background:#fff; padding:5px 10px; line-height:1; vertical-align:middle; border-left:none;"
+                              (click)="showConfirmPin = !showConfirmPin">
+                            <svg *ngIf="!showConfirmPin" xmlns="http://www.w3.org/2000/svg"
+                                 width="18" height="18" viewBox="0 0 24 24"
+                                 fill="none" stroke="#337ab7" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round"
+                                 style="display:block;">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            <svg *ngIf="showConfirmPin" xmlns="http://www.w3.org/2000/svg"
+                                 width="18" height="18" viewBox="0 0 24 24"
+                                 fill="none" stroke="#337ab7" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round"
+                                 style="display:block;">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                                <line x1="1" y1="1" x2="23" y2="23"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <span *ngIf="pinMatchError" class="text-danger"
+                          style="font-size:12px; display:block; margin-top:4px;">{{pinMatchError}}</span>
+                </div>
+
+                <!-- Buttons — left-aligned per Figma -->
+                <div style="margin-bottom:14px;">
+                    <button class="btn btn-primary" type="button" (click)="submitCreatePin()"
+                            attr.title="{{lang().SUBMIT}}" style="margin-right:8px; min-width:70px;">
+                        {{lang().SUBMIT}}
+                    </button>
+                    <button class="btn btn-default" type="button" (click)="cancelCreatePin()"
+                            attr.title="{{lang().CANCEL}}" style="min-width:70px;">
+                        {{lang().CANCEL}}
+                    </button>
+                </div>
+
+                <!-- Need help footer -->
+                <div style="text-align:center; font-size:12px; color:#666; padding-bottom:6px;">
+                    {{lang().NEED_HELP_CONTACT_ADMIN}}
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create PIN Success -->
+<div class="modal" id="successCreatePin" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="margin-top:200px; width:360px;" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="border-bottom:none; padding-bottom:0;">
+                <button type="button" class="close" (click)="doneCreatePin()" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body text-center" style="padding:10px 30px 30px;">
+                <div style="font-size:17px; font-weight:600; margin-bottom:20px; color:#333;">
+                    {{lang().YOUR_PIN_HAS_BEEN_CREATED}}
+                </div>
+                <div style="width:72px; height:72px; border-radius:50%; background-color:#28a745;
+                            display:inline-flex; align-items:center; justify-content:center; margin-bottom:24px;">
+                    <i class="glyphicon glyphicon-ok" style="color:white; font-size:36px;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
 
 <div class="modal" id="markAsApproval" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

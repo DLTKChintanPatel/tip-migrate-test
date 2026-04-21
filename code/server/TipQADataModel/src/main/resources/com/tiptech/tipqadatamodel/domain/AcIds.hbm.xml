@@ -230,6 +230,18 @@
         <comment>Receive SFE Email: In order to allow user receive message from SFE module</comment>
       </column>
     </property>
+    <property name="pin" type="string">
+      <column length="64" name="PIN"/>
+    </property>
+    <property name="pinSalt" type="string">
+      <column length="64" name="PIN_SALT"/>
+    </property>
+    <property name="pinChgDate" type="timestamp">
+      <column length="7" name="PIN_CHG_DATE"/>
+    </property>
+    <property name="chgPinNextLogin" type="string">
+      <column length="1" name="CHG_PIN_NEXT_LOGIN"/>
+    </property>
   </class>
 
   <database-object>

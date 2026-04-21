@@ -195,6 +195,32 @@ public class UserDAO extends BaseDAO {
         }
         return result;
     }
+    public Boolean updatePin(String loginid, String pin, String pinSalt, String whoModified) throws SQLException {
+        Date chgDate = dateUtils.getCurrentUTCDate();
+        boolean result = false;
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+        AcIds acIds = querySingle(AcIds.class, conditions);
+        acIds.setPin(pin);
+        acIds.setPinSalt(pinSalt);
+        acIds.setPinChgDate(chgDate);
+        acIds.setChgPinNextLogin("F");
+        acIds.setWhoModified(whoModified);
+        acIds.setDateModified(chgDate);
+        acIds.setRevision(acIds.getRevision() + 1);
+        try {
+            session.update(acIds);
+            AcIdsAudit acIdsAudit = new AcIdsAudit();
+            PropertyHelper.copyProperties(acIds, acIdsAudit, PropertyHelper.getNullPropertyNames(acIds));
+            acIdsAudit.setPinChged("T");
+            session.save(acIdsAudit);
+            result = true;
+        } finally {
+        }
+        return result;
+    }
+
     //BADRI - Hibernate update all records in the table
 
     public String getPasswordSalt() {

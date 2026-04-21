@@ -67,7 +67,11 @@ public class UserLoginResponseDTO extends BaseDTO {
 
 
     private String passPhrase;
-    
+    private String requirePinCreation;
+    private Integer pinMinLength;
+    private String enforcePinComplexity;
+    private Integer pinNumToRemember;
+
     public UserLoginResponseDTO() {
         isAuthenticated = false;
         overageDelayInSeconds = 0;
@@ -483,5 +487,37 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setPassPhrase(String passPhrase) {
         this.passPhrase = passPhrase;
+    }
+
+    public String getRequirePinCreation() {
+        return requirePinCreation;
+    }
+
+    public void setRequirePinCreation(String requirePinCreation) {
+        this.requirePinCreation = requirePinCreation;
+    }
+
+    public Integer getPinMinLength() {
+        return pinMinLength;
+    }
+
+    public void setPinMinLength(Integer pinMinLength) {
+        this.pinMinLength = pinMinLength;
+    }
+
+    public String getEnforcePinComplexity() {
+        return enforcePinComplexity;
+    }
+
+    public void setEnforcePinComplexity(String enforcePinComplexity) {
+        this.enforcePinComplexity = enforcePinComplexity;
+    }
+
+    public Integer getPinNumToRemember() {
+        return pinNumToRemember;
+    }
+
+    public void setPinNumToRemember(Integer pinNumToRemember) {
+        this.pinNumToRemember = pinNumToRemember;
     }
 }

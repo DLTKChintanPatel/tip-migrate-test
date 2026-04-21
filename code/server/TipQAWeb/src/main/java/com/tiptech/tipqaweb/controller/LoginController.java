@@ -18,6 +18,7 @@ import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.SQMDashboardPrefsRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.TransactionLogDTO;
+import com.tiptech.tipqaservices.dto.CreatePinRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
@@ -650,6 +651,21 @@ public class LoginController {
         return response;
     }
     
+    @RequestMapping(value = "/createPin", method = RequestMethod.PUT)
+    public UserChangePasswordResponseDTO createPin(@RequestBody CreatePinRequestDTO createPinRequestDTO) {
+        UserChangePasswordResponseDTO response = null;
+        try {
+            if (createPinRequestDTO != null) {
+                response = userService.createPin(createPinRequestDTO);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UserChangePasswordResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/changeOtherUserPassword", method = RequestMethod.PUT)
     public UserChangePasswordResponseDTO changeOtherUserPassword(@RequestBody OtherUserChangePasswordRequestDTO request) {
         UserChangePasswordResponseDTO response = null;

@@ -58,6 +58,7 @@ import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
 import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
+import com.tiptech.tipqaservices.dto.CreatePinRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
@@ -416,6 +417,21 @@ public class UserService {
             Date target = dateUtils.addDay(chgDate, gSetup.getFrcPasswordChg().intValue());
             if(target.before(today)) {
                 userLoginResponseDTO.setForcePasswordChange("T");
+            }
+        }
+
+        // Check if PIN creation is required
+        if (!"T".equals(userLoginResponseDTO.getForcePasswordChange())
+                && "T".equals(gSetup.getUsePwTimeout())
+                && (acIds.getPin() == null || acIds.getPin().isEmpty())) {
+            userLoginResponseDTO.setRequirePinCreation("T");
+            if (gSetup.getPinMinLength() != null) {
+                userLoginResponseDTO.setPinMinLength(gSetup.getPinMinLength().intValue());
+            }
+            userLoginResponseDTO.setEnforcePinComplexity(
+                    gSetup.getEnforcePinComplexity() != null ? gSetup.getEnforcePinComplexity().trim() : null);
+            if (gSetup.getPinNumToRemember() != null && gSetup.getPinNumToRemember() > 0) {
+                userLoginResponseDTO.setPinNumToRemember(gSetup.getPinNumToRemember().intValue());
             }
         }
 
@@ -1142,6 +1158,36 @@ public class UserService {
         }
         return userChangePasswordResponseDTO;
 
+    }
+
+    public UserChangePasswordResponseDTO createPin(CreatePinRequestDTO request) throws SQLException {
+        UserChangePasswordResponseDTO response = new UserChangePasswordResponseDTO();
+        final String loginId = userInfo.getLoginId();
+        final String pin = request.getPin();
+        final String confirmPin = request.getConfirmPin();
+
+        String errorMessage = null;
+        if (!pin.equals(confirmPin)) {
+            errorMessage = "YOUR_PIN_DOES_NOT_MATCH";
+        } else {
+            GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+            if (gSetup.getPinMinLength() != null && pin.length() < gSetup.getPinMinLength()) {
+                errorMessage = "YOUR_PIN_DOES_NOT_MEET_CRITERIA";
+            }
+        }
+
+        if (errorMessage == null) {
+            final String pinSalt = userDAO.getPasswordSalt();
+            final String hashedPin = getHash(pinSalt, pin);
+            final Boolean result = userDAO.updatePin(loginId, hashedPin, pinSalt, loginId);
+            if (result) {
+                response.setIsSuccess(true);
+                response.setMessage("SUCCESS");
+            }
+        } else {
+            response.setMessage(errorMessage);
+        }
+        return response;
     }
 
     public ChangeBUResponseDTO getBU(ChangeBURequestDTO changeBURequestDTO) {
