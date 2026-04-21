@@ -306,7 +306,7 @@
                                     class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
                             <dx-html-editor id='ncDiscrepancyHTMLEditor1' #standardDispComments
-                                [(value)]="standardDispoModalValue"
+                                [value]="standardDispoModalValue"
                                 [readOnly]="true"
                             ></dx-html-editor>
                             <!-- <textarea class="form-control form-control-static" resize="none" rows="4" readonly [(ngModel)]="standardDispoModalValue"></textarea> -->
@@ -408,21 +408,21 @@
                         <label>{{lang().NCSN}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='ncDiscrepancy1' type="text" [(ngModel)]="popup75ObjHeader.ncsn" class="form-control" readonly
+                        <input id='ncDiscrepancy1' type="text" [ngModel]="popup75ObjHeader.ncsn" class="form-control" readonly
                         (focus)="helpModalListener(lang().NCSN, 'NCSN', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:0')" >
                     </div>
                     <div class="col-sm-2">
                         <label>{{lang().REVISED_BY}}</label>                    
                     </div>
                     <div class="col-sm-2">
-                        <input id='ncDiscrepancy2' type="text" [(ngModel)]="popup75ObjHeader.whoModified" class="form-control" readonly
+                        <input id='ncDiscrepancy2' type="text" [ngModel]="popup75ObjHeader.whoModified" class="form-control" readonly
                         (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:1')" >
                     </div>
                     <div class="col-sm-2">
                         <label>{{lang().DATE_REVISED}}</label>                    
                     </div>
                     <div class="col-sm-2">
-                        <input id='ncDiscrepancy3' type="text" [(ngModel)]="popup75ObjHeader.dateModified" class="form-control" readonly
+                        <input id='ncDiscrepancy3' type="text" [ngModel]="popup75ObjHeader.dateModified" class="form-control" readonly
                         (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:2')" >
                     </div>
                 </div>
@@ -435,7 +435,7 @@
                                     <label>{{lang().NONCONFORMANCE_NUMBER}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input id='ncDiscrepancy4' type="text" [(ngModel)]="popup75Obj.ncNumber" class="form-control" readonly
+                                    <input id='ncDiscrepancy4' type="text" [ngModel]="popup75Obj.ncNumber" class="form-control" readonly
                                     (focus)="helpModalListener(lang().NONCONFORMANCE_NUMBER, 'NC_Number', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:3')" >
                                 </div>
                             </div>
@@ -444,7 +444,7 @@
                                     <label>{{lang().ASSEMBLY_PART_NUMBER}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDiscrepancy5' type="text" [(ngModel)]="popup75Obj.assemblyPartNum" class="form-control" readonly
+                                    <input id='ncDiscrepancy5' type="text" [ngModel]="popup75Obj.assemblyPartNum" class="form-control" readonly
                                     (focus)="helpModalListener(lang().ASSEMBLY_PART_NUMBER, 'ASSEMBLY_PART_NUMBER', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:4')" >
                                 </div>
                             </div>
@@ -453,7 +453,7 @@
                                     <label>{{lang().ASSEMBLY_PART_NUMBER_DESCRIPTION}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDiscrepancy6' type="text" [(ngModel)]="popup75Obj.assemblyPartDesc" class="form-control" readonly
+                                    <input id='ncDiscrepancy6' type="text" [ngModel]="popup75Obj.assemblyPartDesc" class="form-control" readonly
                                     (focus)="helpModalListener(lang().ASSEMBLY_PART_NUMBER_DESCRIPTION, 'Description', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:5')" >
                                 </div>
                             </div>
@@ -462,7 +462,7 @@
                                     <label>{{lang().PART_CRITICALITY_CODE}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDiscrepancy7' type="text" [(ngModel)]="popup75Obj.partCriticalityCode" class="form-control" readonly
+                                    <input id='ncDiscrepancy7' type="text" [ngModel]="popup75Obj.partCriticalityCode" class="form-control" readonly
                                     (focus)="helpModalListener(lang().PART_CRITICALITY_CODE, 'Part_Criticality', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:6')" >
                                 </div>
                             </div>
@@ -471,7 +471,7 @@
                                     <label>{{lang().PART_CRITICALITY_DESCRIPTION}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDiscrepancy8' type="text" [(ngModel)]="popup75Obj.partCriticalityDesc" class="form-control" readonly
+                                    <input id='ncDiscrepancy8' type="text" [ngModel]="popup75Obj.partCriticalityDesc" class="form-control" readonly
                                     (focus)="helpModalListener(lang().PART_CRITICALITY_DESCRIPTION, 'Description', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:7')" >
                                 </div>
                             </div>
@@ -480,7 +480,7 @@
                                     <label>{{lang().ASSEMBLY_WORK_ORDER}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDiscrepancy9' type="text" [(ngModel)]="popup75Obj.assemblyWorkOrder" class="form-control" readonly
+                                    <input id='ncDiscrepancy9' type="text" [ngModel]="popup75Obj.assemblyWorkOrder" class="form-control" readonly
                                     (focus)="helpModalListener(lang().ASSEMBLY_WORK_ORDER, 'ASSEMBLY_WORK_ORDER', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:8')" >
                                 </div>
                             </div>
@@ -682,7 +682,7 @@
                             </div>
                             <div class="col-sm-12">
                                 <dx-html-editor id='ncDiscrepancyHTMLEditor4' #templateSelectComments
-                                    [(value)]="ncTaskTemplateCodeText"
+                                    [value]="ncTaskTemplateCodeText()"
                                     [readOnly]="true"
                                 ></dx-html-editor>
                                 <tip-attachment-bar #ncTaskTemplateCodeAttach

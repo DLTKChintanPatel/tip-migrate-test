@@ -1,5 +1,5 @@
 
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, viewChild, viewChildren, effect, signal, WritableSignal} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, viewChildren, effect, signal, WritableSignal} from "@angular/core";
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
@@ -103,7 +103,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     stateParams: any;
     ncLineItemCauseCodesList = signal<GCauseCodesExtended[]>([]);
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncCaCoService: NcCauseCorrectiveActionService, router: Router, private cdr: ChangeDetectorRef) {
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncCaCoService: NcCauseCorrectiveActionService, router: Router) {
         super('ncCauseCorrectiveAction', domain, tipSharedService, notificationService, nonconformanceService, router);
 
         // Setup effects for lazy-loaded components
@@ -1333,8 +1333,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 }
                 this.domain.allAttachmentBarComponents.set(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList()));
-                // Trigger change detection for OnPush strategy after async data load
-                this.cdr.markForCheck();
+                this.refreshDataSource.update(v => v + 1);
             });
         });
     }
