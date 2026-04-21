@@ -77,9 +77,8 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
 
     changeSelectedRow(row?: ExtendedGMotd) {
         if(row) {
-			this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(row);
             this.domain.selectedRow = row;
-		}
+        }
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.selectedRow], false);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.selectedRow);

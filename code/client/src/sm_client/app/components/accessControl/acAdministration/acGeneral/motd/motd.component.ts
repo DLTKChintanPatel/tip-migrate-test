@@ -122,6 +122,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
         this.domain.selectedRow.gMotdExt = this.getDefaultValuesForExtension(this.domain.selectedRow);
         this.domain.hideCheckAllBtn = false;
         this.recordIsEdited();
+        this.domain.dispatchEvent('MOTD_RECORD_CHANGED');
         this.navigate(['/app/motd/motddetail']);
     }
 
@@ -173,6 +174,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
         } else {
             this.domain.selectedRow = this.domain.currentMotdGridResults[this.domain.currentRecordIndex];
         }
+        this.domain.dispatchEvent('MOTD_RECORD_CHANGED');
         this.navigate([this.tipSharedService.stateInfoService.getCurrentState()]);
     }
 
