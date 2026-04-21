@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, viewChild, viewChildren, effect, signal, computed} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, viewChildren, effect, signal, computed} from "@angular/core";
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -307,7 +307,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     taskPlanTemplates = signal<NcTaskPlanTemplateResponseDTO[]>([]);
     taskPlanTemplateLower = signal<NcTaskPlanTemplateLower[]>([]);
     taskPlanTemplateLowerGridConfig = signal<TipGridConfig<NcTaskPlanTemplateLower>>(null);
-    ncTaskTemplateCodeText: string;
+    ncTaskTemplateCodeText = signal<string>('');
     ncTaskPlanGridData: NcTaskPlanExtended[];
     thisContext: NcDiscrepancyComponent;
     isCreateApprovalGroup = signal<boolean>(false);
@@ -5546,10 +5546,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.ncDiscrepancyService.getMemoText(ncTaskTemplateCodeTextReqDto)
                     .subscribe(data => {
                         rowData.ncTaskCodeText = data.text;
-                        this.ncTaskTemplateCodeText = data.text;
+                        this.ncTaskTemplateCodeText.set(data.text);
                     });
             } else {
-                this.ncTaskTemplateCodeText = '';
+                this.ncTaskTemplateCodeText.set('');
                 rowData.ncTaskCodeText = '';
             }
         });
