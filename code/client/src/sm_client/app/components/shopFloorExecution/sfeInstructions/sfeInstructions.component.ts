@@ -40,7 +40,6 @@ import { createRecordLockSubscriptionTopic } from "src/sm_client/app/utils/recor
 import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model";
 import { SfeBatchRecordsDTO } from "src/sm_client/app/common/dataservice/dto/sfeBatchRecordsDTO.model";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipZoomZoomImageComponent } from "src/sm_client/app/components/common/tipZoomZoomImage/tipZoomZoomImage.component";
 import {  SpecInstComponent } from "../../tipCommonComponents/specInstComponent/specInstComponent.component";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
@@ -91,7 +90,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     fillElementsCounter: number;
     stepQty = signal<number>(0);
 
-    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
     instructionAttachmentComponent = viewChild<TipAttachmentBarComponent>('instructionAttachment');
     instructionImageComponent = viewChild<TipZoomZoomImageComponent>(TipZoomZoomImageComponent);
     dataSegmentSupOverrideDataGrid = viewChild<GridComponent>('dataSegmentSupOverrideGrid');
@@ -1816,7 +1814,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     machineDataPromptClickOk(element): void {
         hideModal("#sfeInstructionMachineModal");
         if (element.elementType == 'customDataCalculation') {
-            this.customDataCalcGridData.get(element.id)[element.selectedRowIndex].measure = this.machineVariableActual;
+            this.customDataCalcGridData.get(element.id)[element.selectedRowIndex].measure = this.machineVariableActual();
             element.dataGrid.getGridInstance().saveEditData().then(() => {
                 this.evaluateFormula(element.id);
             });
