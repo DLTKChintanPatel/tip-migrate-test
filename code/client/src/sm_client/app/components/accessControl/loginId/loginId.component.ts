@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, TemplateRef, ViewChild, effect, viewChild } from "@angular/core";
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, TemplateRef, effect, viewChild } from "@angular/core";
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { RouterModule } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -31,7 +31,7 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
 
     personnelIdFindForm = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
     personnelIdFindFormViewChild = viewChild(PersonnelIdFindFormComponent);
-    @ViewChild('passwordAndPinModal') passwordAndPinModal: TemplateRef<any>;
+    passwordAndPinModal = viewChild.required<TemplateRef<any>>('passwordAndPinModal');
 
     constructor(public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService, router: Router, private modalService: BsModalService) {
         super("loginId", loginIdService, domain, tipSharedService, router);
@@ -50,7 +50,7 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
         super.onInit();
         this.subscribeToEventQueueService(this.domain, 'MODIFY_PASSWORD', () => {
             this.modifyPasswordOpen();
-            this.pinModalRef = this.modalService.show(this.passwordAndPinModal, {
+            this.pinModalRef = this.modalService.show(this.passwordAndPinModal(), {
                 animated: false,
                 ignoreBackdropClick: true,
                 keyboard: false,
@@ -59,7 +59,7 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
         });
         this.subscribeToEventQueueService(this.domain, 'RESET_PIN', () => {
             this.resetPinOpen();
-            this.pinModalRef = this.modalService.show(this.passwordAndPinModal, {
+            this.pinModalRef = this.modalService.show(this.passwordAndPinModal(), {
                 animated: false,
                 ignoreBackdropClick: true,
                 keyboard: false,
