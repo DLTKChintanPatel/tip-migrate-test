@@ -545,11 +545,11 @@
                             <div class="fixed-length" style="width: 60px;">{{lang().CANCEL}}</div>
                         </button>
                         <button type="button" class="btn input-sm" [ngClass]="{true: 'btn-primary', false: 'btn-default'}" (click)="componentRefDesModalSubmit()"
-                            [hidden]="fromGridRefDes == 'true'" [disabled]="!tiRefDesRowSelected">
+                            [hidden]="fromGridRefDes == 'true'" [disabled]="!tiRefDesRowSelected()">
                             <div class="fixed-length" style="width: 70px;">{{lang().SUBMIT}}</div>
                         </button>
                         <button type="button" class="btn input-sm" [ngClass]="{true: 'btn-primary', false: 'btn-default'}" (click)="gridRefDesModalSubmit()"
-                            [hidden]="fromGridRefDes == 'false'" [disabled]="!tiRefDesRowSelected">
+                            [hidden]="fromGridRefDes == 'false'" [disabled]="!tiRefDesRowSelected()">
                             <div class="fixed-length" style="width: 70px;">{{lang().SUBMIT}}</div>
                         </button>
                     </div>
@@ -608,11 +608,11 @@
                             <div class="fixed-length" style="width: 60px;">{{lang().CANCEL}}</div>
                         </button>
                         <button type="button" class="btn input-sm" [hidden]="fromGridPartRev == 'true'" [ngClass]="{true: 'btn-primary', false: 'btn-default'}"
-                            (click)="componentPartRevModalSubmit()" [disabled]="!tiPartRevSelected">
+                            (click)="componentPartRevModalSubmit()" [disabled]="!tiPartRevSelected()">
                             <div class="fixed-length" style="width: 70px;">{{lang().SUBMIT}}</div>
                         </button>
                         <button type="button" class="btn input-sm" [hidden]="fromGridPartRev == 'false'" [ngClass]="{true: 'btn-primary', false: 'btn-default'}"
-                            (click)="gridPartRevModalSubmit()" [disabled]="!tiPartRevSelected">
+                            (click)="gridPartRevModalSubmit()" [disabled]="!tiPartRevSelected()">
                             <div class="fixed-length" style="width: 70px;">{{lang().SUBMIT}}</div>
                         </button>
                     </div>
