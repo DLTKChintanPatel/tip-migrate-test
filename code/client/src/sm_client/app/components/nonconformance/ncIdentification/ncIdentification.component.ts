@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, Input, viewChild, viewChildren, effect, signal, WritableSignal, computed, Injector} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, viewChildren, input, effect, signal, WritableSignal, computed, Injector} from "@angular/core";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
@@ -189,7 +189,7 @@ type physAccountabilityDataType = {
     ]})
 export class NcIdentificationComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     // Angular 20 Route Parameter Input Binding - automatically injected from route
-    @Input() ncNumber?: string;
+    ncNumber = input<string>();
 
     zoomMemoForm = viewChild.required<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
     elementComponentList = viewChildren<TipQaUiSignalComponent>(TipQaUiSignalComponent);
@@ -507,7 +507,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     originalReleaseNumber: number;
     allowItemMastertoFlowdata: boolean = true;
 
-    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncIdentificationService: NcIdentificationService, router: Router, private cdr: ChangeDetectorRef) {
+    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncIdentificationService: NcIdentificationService, router: Router) {
         super('ncIdentification', domain, tipSharedService, notificationService, nonconformanceService, router);
 
         // Setup effects for lazy-loaded components
@@ -3257,7 +3257,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncRecord.ncQtyNc = parseInt(this.ncRecord.ncRecNum);
             }
             this.setPartExtendedCost();
+            this.refreshDataSource.update(v => v + 1);
         }, 0);
+        this.refreshDataSource.update(v => v + 1);
     }
 
     receiverModified(): void {
@@ -3438,6 +3440,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
 
         this.setPartExtendedCost();
+        this.refreshDataSource.update(v => v + 1);
     }
 
     nullIfNotPos(num: number): number {

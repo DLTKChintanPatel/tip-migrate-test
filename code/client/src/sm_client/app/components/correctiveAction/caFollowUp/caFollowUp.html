@@ -33,7 +33,7 @@
             </div>
         </div>
 
-        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        @if (isFromCaUIConfig() && userData.isWebAdmin) {
         <tip-admin-ui-drawer
             connectWith="#CAFollowUpParentId .tipitem"
             [elementsArray]="adminDrawerView()"
@@ -43,7 +43,7 @@
         </tip-admin-ui-drawer>
         }
 
-        @if (followUpView() && (isFromCaUIConfig || ( followUpView().length > 0))) {
+        @if (followUpView() && (isFromCaUIConfig() || ( followUpView().length > 0))) {
         <tip-ui-sortable
             connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
@@ -65,7 +65,7 @@
         </tip-ui-sortable>
         }
 
-        @if (reinspectionResultView() && (isFromCaUIConfig || ( reinspectionResultView().length > 0))) {
+        @if (reinspectionResultView() && (isFromCaUIConfig() || ( reinspectionResultView().length > 0))) {
         <tip-ui-sortable
             connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
@@ -83,7 +83,7 @@
         </tip-ui-sortable>
         }
 
-        @if (effectivityView() && (isFromCaUIConfig || ( effectivityView().length > 0))) {
+        @if (effectivityView() && (isFromCaUIConfig() || ( effectivityView().length > 0))) {
         <tip-ui-sortable
             connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
@@ -101,7 +101,7 @@
         </tip-ui-sortable>
         }
 
-        @if (caType?.typeStyle === 'T' && caType?.effectiveness === 'T' && d6PermanentCorrectiveView() && (isFromCaUIConfig || ( d6PermanentCorrectiveView().length > 0))) {
+        @if (caType?.typeStyle === 'T' && caType?.effectiveness === 'T' && d6PermanentCorrectiveView() && (isFromCaUIConfig() || ( d6PermanentCorrectiveView().length > 0))) {
         <tip-ui-sortable
             connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
@@ -141,7 +141,7 @@
         </tip-ui-sortable>
         }
 
-        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        @if (isFromCaUIConfig() && userData.isWebAdmin) {
         <tip-validation-type-info [lang]="lang()"></tip-validation-type-info>
         }
     </div>

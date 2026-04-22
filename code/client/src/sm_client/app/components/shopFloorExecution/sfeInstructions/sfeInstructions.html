@@ -192,7 +192,7 @@
                 @if (currentMachineElement.elementType == 'customDataCalculation') {
                     <div>
                         <label class="wrap-lablel">{{ lang().VARIABLE_ACTUAL }}</label>
-                        <input id='sfeInstructions6' id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
+                        <input id='sfeInstructions6' id ="machineVariableActual" type="number" [ngModel]="machineVariableActual()" class="form-control" readonly/>
                     </div>
                 }
                 @if (currentMachineElement.elementType == 'customDataCalculation') {

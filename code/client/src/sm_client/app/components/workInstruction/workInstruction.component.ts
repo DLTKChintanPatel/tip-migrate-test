@@ -1,6 +1,6 @@
 import { Router } from '@angular/router';
 import $log from 'hlog';
-import { AfterViewInit, Component, OnDestroy, OnInit, signal, computed, viewChild, ChangeDetectionStrategy, ChangeDetectorRef, NgZone } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, signal, computed, viewChild, ChangeDetectionStrategy } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { NavigationService } from '../../services/navigation.service';
 import {WorkInstructionCommonController} from "./workInstructionCommon.controller"
@@ -223,7 +223,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                !this.domain.wiLockState.lockedByOther;
     });
 
-    constructor(public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router, private cdr: ChangeDetectorRef, private ngZone: NgZone) {
+    constructor(public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
         super( 'workInstruction', domain, tipSharedService, workInstructionService, notificationService, router );
     }
 
@@ -1157,7 +1157,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             return wi;
         });
         if (field === 'changeCommentsText') {
-            this.cdr.markForCheck();
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 
@@ -1190,7 +1190,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 wi.selectedWo.changeCommentsText = "";
                 return wi;
             });
-            this.cdr.markForCheck();
+            this.refreshDataSource.update(v => v + 1);
             return;
         }
         let changeCommentsMemoReqDto: any = {
@@ -1217,7 +1217,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     });
                     console.log('[WI ChangeComments] No text in response - cleared changeCommentsText');
                 }
-                this.cdr.markForCheck();
+                this.refreshDataSource.update(v => v + 1);
             });
     }
 
@@ -1314,9 +1314,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             (value) => { this.isChangeCommentsEdited.set(value); },
             () => this.isChangeCommentsDisabled()
         );
-        this.ngZone.run(() => {
-            this.cdr.markForCheck();
-        });
+        this.refreshDataSource.update(v => v + 1);
     }
 
     saveChangeCommentsAttachments(attachmentGrp: number): void {

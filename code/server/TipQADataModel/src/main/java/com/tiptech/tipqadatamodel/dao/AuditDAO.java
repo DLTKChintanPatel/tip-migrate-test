@@ -1399,7 +1399,7 @@ public class AuditDAO extends BaseDAO{
                 "                        WHEN EXISTS (\n" +
                 "                            SELECT 1 \n" +
                 "                            FROM SecurityGroupInfo ").append(lockString).append(" \n" +
-                "                            WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 'T'\n" +
+                "                            WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 1\n" +
                 "                        ) THEN 0 -- Not restricted if allowed\n" +
                 "                        ELSE 1 -- Restricted if not allowed\n" +
                 "                    END\n" +

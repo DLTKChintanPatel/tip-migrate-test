@@ -7,9 +7,9 @@
                     <h4>{{ lang().TRACEABLE_ELEMENT_TRANSACTIONS}}</h4>
                 </div>
                 <div class="col-md-4">
-                    <tip-code-maintenance-header-button-row headerButtonRow [lang]="lang()" [domain]="domain" 
-                        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()" [showDeleteButton]="!domain.isShopFloorTransaction"
-                        [showNewButton]="!domain.isShopFloorTransaction" [showSaveCancelButton]="!domain.isShopFloorTransaction" [showReactivateButton]="!domain.isShopFloorTransaction">
+                    <tip-code-maintenance-header-button-row headerButtonRow [lang]="lang()" [domain]="domain"
+                        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()" [showDeleteButton]="!domain.isShopFloorTransaction()"
+                        [showNewButton]="!domain.isShopFloorTransaction()" [showSaveCancelButton]="!domain.isShopFloorTransaction()" [showReactivateButton]="!domain.isShopFloorTransaction()">
                     </tip-code-maintenance-header-button-row>
                 </div>
             </div>

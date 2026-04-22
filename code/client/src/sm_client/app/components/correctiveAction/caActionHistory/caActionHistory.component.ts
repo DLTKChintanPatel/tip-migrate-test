@@ -156,7 +156,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 					}
 				}
 			});
-			this.domain.setHeaderInfo(this.caRecordRec);
+			this.domain.setHeaderInfo(this.domain.caData().caResults);
 		}
 	}
 

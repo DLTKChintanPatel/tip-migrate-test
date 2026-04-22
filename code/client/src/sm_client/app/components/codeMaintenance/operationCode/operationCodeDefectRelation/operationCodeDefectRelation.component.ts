@@ -1,7 +1,7 @@
 ﻿// LINT_TAG A69DF2BFB942AEF8B0E8A3B0974E44FE11C46DFFE120B6FC3DDA7C578F75DCBC
 import $log from 'hlog';
 import lodash from 'lodash';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, effect, Inject, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -64,10 +64,9 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         this.screenIsViewOnly() || this.operationCodeDefectRelationListData().length == 0
     );
 
-    // ✅ Component-specific refresh signal (not shared!)
-    private readonly refreshDefectGrid = signal<number>(0);
+    readonly refreshDataSource = signal<number>(0);
 
-    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router, private cdr: ChangeDetectorRef) {
+    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router) {
         super("operationCodeDefectRelation", angularDataService, navigationService, operationcodedomain, tipSharedService, router);
         super.activate();
         this.operationCodeDefectRelationService = operationCodeDefectRelationService;
@@ -116,12 +115,6 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
             this.navigate(["/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist"]);
         });
 
-        // ✅ Watch ONLY this component's signal
-        effect(() => {
-            this.refreshDefectGrid();  // Track THIS component's signal
-            // ✅ Just mark for check - let Angular handle the update naturally
-            this.cdr.markForCheck();
-        });
     }
 
     ngOnInit(): void {
@@ -251,7 +244,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
                     }
                     this.originalDefectRelationData = lodash.cloneDeep( this.operationCodeDefectRelationListData() );
                     // ✅ Trigger refresh for THIS component
-                    this.refreshDefectGrid.update(v => v + 1);
+                    this.refreshDataSource.update(v => v + 1);
                 }
                 if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.goperationPk > 0) {
                     this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain)
@@ -304,7 +297,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
                     this.operationCodeDefectRelationListData.update(list => [...list, element]);
                 }
                 // ✅ Trigger refresh for THIS component
-                this.refreshDefectGrid.update(v => v + 1);
+                this.refreshDataSource.update(v => v + 1);
                 this.dataModified();
             }
         }
@@ -334,7 +327,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
                     }
                     this.originalDefectRelationData = lodash.cloneDeep( this.operationCodeDefectRelationListData() );
                     // ✅ Trigger refresh for THIS component
-                    this.refreshDefectGrid.update(v => v + 1);
+                    this.refreshDataSource.update(v => v + 1);
                     this.isDataModified = false;
                     this.domain.saveDataDisable.set(true);
                     if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {

@@ -1685,6 +1685,20 @@ public class QueryService {
             }
             template = template.replaceAll("col", "UPPER(col)");
             template = "(" + template + ")";
+        } else if (!ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)
+                && op.getValueType() != null && op.getValueType().contains("text")
+                && (template.contains("like") || template.contains("= ''"))) {
+            // SQL Server: wrap the column in CAST(… AS NVARCHAR(512)) for all text-op templates
+            // that do string comparisons against the column.  Covers two failure cases:
+            //   1. LIKE patterns (contains, starts with, ends with, etc.) — SQL Server cannot
+            //      apply LIKE to a numeric column; throws "Error converting data type varchar to numeric".
+            //   2. Blank / not-blank operators (col = '' or col != '') — SQL Server cannot compare
+            //      a numeric column to an empty string literal for the same reason.
+            // Checking template.contains("= ''") catches both (col = '') and (col != '') because
+            // the substring "= ''" appears in both templates.
+            // Casting to NVARCHAR(512) is safe for varchar columns too (widening cast, no data loss).
+            template = template.replaceAll("col", "CAST(col AS NVARCHAR(512))");
+            template = "(" + template + ")";
         }
 
         if ( newSelect == null ) {
@@ -1711,6 +1725,12 @@ public class QueryService {
                         temp = values.get(0).toString();
                         if(values.size() > 1) {
                             temp2 = values.get(1).toString();
+                        }
+                        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                            temp = "'" + temp + "'";
+                            if (!temp2.isEmpty()) {
+                                temp2 = "'" + temp2 + "'";
+                            }
                         }
                         break;
                     case "date":

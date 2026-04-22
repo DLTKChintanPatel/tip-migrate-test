@@ -184,7 +184,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     dmsn: number;
     keywordDmGridConfig = signal<TipGridConfig<DmDocumentToKeyword>>(null);
     createdNcsn: number;
-    ncPwadmin: NcPwadmin;
+    ncPwadmin = signal<NcPwadmin>(null);
     idSwitch: string;
     selectedRelationIndex = signal<number>(null);
     keywordGridEdited = signal<boolean>(false);
@@ -530,7 +530,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    this.ncPwadmin = data.ncPwAdmin;
+                    this.ncPwadmin.set(data.ncPwAdmin);
                 }
             });
     }
@@ -2070,7 +2070,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     allowNc(): boolean {
         const dmData = this.domain.dmData();
         const dmType = dmData.dmType;
-        if (!this.screenIsViewOnly && dmData && dmData.dmRecord && dmData.dmRecord.dmStatus == "WE" && this.ncPwadmin && this.ncPwadmin.allowDocumentCreation === "T" && !this.domain.screenViewOnly()) {
+        if (!this.screenIsViewOnly() && dmData && dmData.dmRecord && dmData.dmRecord.dmStatus == "WE" && this.ncPwadmin() && this.ncPwadmin().allowDocumentCreation === "T" && !this.domain.screenViewOnly()) {
             if (dmType && dmType.usingNcTrace === "T" && this.domain.saveDataDisable() && !dmData.dmRecord.ncsn) {
                 return true;
             }
@@ -2080,7 +2080,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     showTaskPlanning(): void {
         this.saveData(true);
-        this.navigate(['/app/documentmanagement/dmprocess/dmtaskplan']);
+        this.navigate(['/app/documentmanagement/dmprocess/dmtaskplan'], { recordIsViewOnly: this.screenIsViewOnly() });
     }
 
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -2576,7 +2576,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 this.setElementState("dmCategory", "F", dmType.categoryValidate, "F");
             }
             if (dmData.dmRecord) {
-                this.lookUpUIElementById.get("checkedOutLocation").isReadOnly = this.useSecuredFileSystemAccess() && dmData.dmRecord.dateCheckedout && !this.screenIsViewOnly ? false :  true;
+                this.lookUpUIElementById.get("checkedOutLocation").isReadOnly = this.useSecuredFileSystemAccess() && dmData.dmRecord.dateCheckedout && !this.screenIsViewOnly() ? false :  true;
             }
             const programValidate = dmType.dmTypeExt?.programValidate || "F";
             this.setElementState("programCode", "F", programValidate, "F");
