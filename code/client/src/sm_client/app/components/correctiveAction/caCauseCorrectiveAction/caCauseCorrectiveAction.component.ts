@@ -1721,7 +1721,13 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             if (currentLetter) {
                 const updatedItem = updatedCalineCaCo.find(item => item.caLetter === currentLetter);
                 if (updatedItem) {
-                    this.caLineItem.set(updatedItem);
+                    this.caLineItem.update(current => ({
+                        ...updatedItem,
+                        causeCodeList: current.causeCodeList,
+                        correctCodeList: current.correctCodeList,
+                        subtierSupplierList: current.subtierSupplierList,
+                        humanFactorCategoryList: current.humanFactorCategoryList
+                    }));
                 }
             }
         }
