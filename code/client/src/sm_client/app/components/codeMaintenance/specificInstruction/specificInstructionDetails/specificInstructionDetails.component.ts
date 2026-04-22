@@ -980,6 +980,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     saveSpecificInstructionVisibleAttachment ( attachmentGrp ) {
         this.dataModified();
         this.specificInstructionRecord.attachmentGrp = attachmentGrp;
+        if (this.specificInstructionAttachmentSettings) {
+            this.specificInstructionAttachmentSettings = {
+                ...this.specificInstructionAttachmentSettings,
+                attachmentGrp
+            };
+        }
         this.updateRecordChangedField();
     }
 
