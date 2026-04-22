@@ -61,4 +61,9 @@ export interface GSetupDTO extends BaseDTO, BaseInterface {
     isCommentsUpdating?: boolean;
     dbVersionInfo?: string;
     dmViewerGridConfigString?: string;
+    enablePinAuthOts?: string;
+    pinMinLength?: number;
+    pinFrcChange?: number;
+    pinNumToRemember?: number;
+    enforcePinComplexity?: string;
 }

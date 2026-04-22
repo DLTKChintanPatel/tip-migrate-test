@@ -71,6 +71,19 @@ export class TransferComponent extends BaseComponentController implements OnInit
 	chRecord: ChIdentification;
 	nextStatusAssignee: string;
 	frcPasswordChange: boolean;
+    requirePinCreation: any;
+    pinMinLength: number;
+    enforcePinComplexity: string;
+    pinNumToRemember: number;
+    pinCharRangeLabel: string = '';
+    pinNoReuseLabel: string = '';
+    showPin: boolean = false;
+    showConfirmPin: boolean = false;
+    pin: string;
+    confirmPin: string;
+    pinCriteriaError: string;
+    pinMatchError: string;
+    showPinTooltip: boolean = false;
     stateParams: any;
     shouldPreventGeneralWarnOk: boolean = false;
     licenseWarningMessage: String;
@@ -1245,7 +1258,11 @@ export class TransferComponent extends BaseComponentController implements OnInit
 		hideModal('#forcePassword');
 		hideModal('#forceChangeFailed');
 		setTimeout(() => {
-            this.doTransfer();
+            if (this.userData.requirePinCreation === 'T') {
+                this.openCreatePin();
+            } else {
+                this.doTransfer();
+            }
         }, 200);
         //
         // this.doTransfer();
@@ -1368,17 +1385,147 @@ export class TransferComponent extends BaseComponentController implements OnInit
       }
     }
 
+    openCreatePin(): void {
+        this.loginId = this.userData.loginId;
+        this.pin = "";
+        this.confirmPin = "";
+        this.pinCriteriaError = "";
+        this.pinMatchError = "";
+        this.pinMinLength = this.userData.pinMinLength;
+        this.enforcePinComplexity = this.userData.enforcePinComplexity;
+        this.pinNumToRemember = this.userData.pinNumToRemember;
+        this.pinCharRangeLabel = this.getVariMessage('PIN_COMPLEXITY_CHAR_RANGE')
+            .replace('%1%', String(this.pinMinLength));
+        this.pinNoReuseLabel = this.getVariMessage('PIN_COMPLEXITY_NO_REUSE')
+            .replace('%1%', String(this.pinNumToRemember));
+        this.showPin = false;
+        this.showConfirmPin = false;
+        showModal('#createPin');
+        setTimeout(() => {
+            const el = document.getElementById('newPin');
+            if (el) el.focus();
+        }, 300);
+    }
+
+    onConfirmPinBlur(): void {
+        if (this.confirmPin && this.pin !== this.confirmPin) {
+            this.tipSharedService.messageDialogBoxService.show(
+                this.getVariMessage('PIN_MISMATCH_PREVENT'),
+                this.enums.MESSAGE_DIALOG_BOX.OK
+            ).then(() => {
+                // WR-0004.08: return cursor to Re-enter PIN field after Ok
+                setTimeout(() => {
+                    const el = document.getElementById('confirmPin');
+                    if (el) el.focus();
+                }, 100);
+            });
+        }
+    }
+
+    submitCreatePin(): void {
+        // PREVENT-UM-0002: validate PIN length before backend call
+        const pinLength = this.pin ? this.pin.length : 0;
+        if ((this.pinMinLength && pinLength < this.pinMinLength) || pinLength > 40) {
+            this.tipSharedService.messageDialogBoxService.show(
+                this.getVariMessage('PIN_LENGTH_PREVENT'),
+                this.enums.MESSAGE_DIALOG_BOX.OK
+            ).then(() => {
+                setTimeout(() => {
+                    const el = document.getElementById('newPin');
+                    if (el) el.focus();
+                }, 100);
+            });
+            return;
+        }
+        // PREVENT-UM-0005: validate PIN complexity (only when enforcePinComplexity is T)
+        if (this.enforcePinComplexity === 'T' && this.pin && this.pin.length > 0) {
+            const allSame = this.pin.split('').every(c => c === this.pin[0]);
+            const isSequential = this.pin.length > 1 && this.pin.split('').every((c, i) => {
+                if (i === 0) return true;
+                return c.charCodeAt(0) === this.pin.charCodeAt(i - 1) + 1;
+            });
+            if (allSame || isSequential) {
+                this.tipSharedService.messageDialogBoxService.show(
+                    this.getVariMessage('PIN_COMPLEXITY_PREVENT'),
+                    this.enums.MESSAGE_DIALOG_BOX.OK
+                ).then(() => {
+                    setTimeout(() => {
+                        const el = document.getElementById('newPin');
+                        if (el) el.focus();
+                    }, 100);
+                });
+                return;
+            }
+        }
+        let params = {
+            "pin": this.pin,
+            "confirmPin": this.confirmPin
+        };
+        this.angularDataService.createPin(params).subscribe(result => {
+            let message = result.message;
+            if (message === "SUCCESS") {
+                hideModal('#createPin');
+                showModal('#successCreatePin');
+                this.pin = "";
+                this.confirmPin = "";
+                this.pinCriteriaError = "";
+                this.pinMatchError = "";
+            } else {
+                let messageMap = this.lang();
+                this.pinCriteriaError = "";
+                this.pinMatchError = "";
+                if (message === "YOUR_PIN_DOES_NOT_MATCH") {
+                    this.pinMatchError = messageMap[message] || message;
+                } else {
+                    this.pinCriteriaError = messageMap[message] || message;
+                }
+            }
+        });
+    }
+
+    doneCreatePin(): void {
+        hideModal('#successCreatePin');
+        setTimeout(() => {
+            this.doTransfer();
+        }, 200);
+    }
+
+    cancelCreatePin(): void {
+        // SOFT-UM-0005: confirm before logging out
+        this.tipSharedService.messageDialogBoxService.show(
+            this.getVariMessage('PIN_CANCEL_SOFT'),
+            this.enums.MESSAGE_DIALOG_BOX.YESNO
+        ).then(response => {
+            if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
+                // WR-0004.15: Yes → logout
+                hideModal('#createPin');
+                this.tipSharedService.appDomain.dispatchEvent("LOGOUT");
+            } else {
+                // WR-0004.16: No → return cursor to Create PIN field
+                setTimeout(() => {
+                    const el = document.getElementById('newPin');
+                    if (el) el.focus();
+                }, 100);
+            }
+        });
+    }
+
     forceChangePasswordOrDoTransfer(): void {
         this.forcePasswordChange = this.userData.forcePasswordChange;
         if ( this.forcePasswordChange === 'T' ) {
             this.openForcePassword();
         } else {
-            if (isObjectNullOrEmpty(this.lang())) {
-				this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                    this.doTransfer();
-				});
+            this.requirePinCreation = this.userData.requirePinCreation;
+            if (this.requirePinCreation === 'T') {
+                this.openCreatePin();
             } else {
-                this.doTransfer();
+                if (isObjectNullOrEmpty(this.lang())) {
+                    this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                        this.doTransfer();
+                    });
+                } else {
+                    this.doTransfer();
+                }
             }
         }
     }

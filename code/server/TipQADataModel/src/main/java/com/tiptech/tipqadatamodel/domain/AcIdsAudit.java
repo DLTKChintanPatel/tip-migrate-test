@@ -60,6 +60,11 @@ public class AcIdsAudit  extends DomainBase {
     private String receiveCmEmail;
     private String receiveApqEmail;
     private String receiveSfeEmail;
+    private String pin;
+    private String pinSalt;
+    private Date pinChgDate;
+    private String chgPinNextLogin;
+    private String pinChged;
 
     public String getReceiveFmeEmail() {
         return receiveFmeEmail;
@@ -409,5 +414,45 @@ public class AcIdsAudit  extends DomainBase {
 
     public void setReceiveSfeEmail(String receiveSfeEmail) {
         this.receiveSfeEmail = receiveSfeEmail;
+    }
+
+    public String getPin() {
+        return pin;
+    }
+
+    public void setPin(String pin) {
+        this.pin = pin;
+    }
+
+    public String getPinSalt() {
+        return pinSalt;
+    }
+
+    public void setPinSalt(String pinSalt) {
+        this.pinSalt = pinSalt;
+    }
+
+    public Date getPinChgDate() {
+        return pinChgDate;
+    }
+
+    public void setPinChgDate(Date pinChgDate) {
+        this.pinChgDate = pinChgDate;
+    }
+
+    public String getChgPinNextLogin() {
+        return chgPinNextLogin;
+    }
+
+    public void setChgPinNextLogin(String chgPinNextLogin) {
+        this.chgPinNextLogin = chgPinNextLogin;
+    }
+
+    public String getPinChged() {
+        return pinChged;
+    }
+
+    public void setPinChged(String pinChged) {
+        this.pinChged = pinChged;
     }
 }

@@ -781,6 +781,10 @@ public class AccessControlService {
                         acIdsToSave.setPasswdExpireDate(existingAcIds.getPasswdExpireDate());
                         acIdsToSave.setPasswordChgDate(existingAcIds.getPasswordChgDate());
                         acIdsToSave.setPasswordChged(existingAcIds.getPasswordChged());
+                        acIdsToSave.setPin(existingAcIds.getPin());
+                        acIdsToSave.setPinSalt(existingAcIds.getPinSalt());
+                        acIdsToSave.setPinChgDate(existingAcIds.getPinChgDate());
+                        acIdsToSave.setChgPinNextLogin(existingAcIds.getChgPinNextLogin());
                         session.evict(existingAcIds);
                         createNew = false;
                     }

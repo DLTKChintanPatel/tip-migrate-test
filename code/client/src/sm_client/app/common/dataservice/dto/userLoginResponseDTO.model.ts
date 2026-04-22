@@ -63,4 +63,8 @@ export interface UserLoginResponseDTO extends BaseDTO {
     selectedSerialNums?: string[];
     hasLangObj?: boolean;
     sessionId?: string;
+    requirePinCreation?: string;
+    pinMinLength?: number;
+    enforcePinComplexity?: string;
+    pinNumToRemember?: number;
 }
