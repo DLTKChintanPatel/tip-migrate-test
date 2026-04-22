@@ -98,7 +98,7 @@
                             </div>
                             <div>
                                 <label>{{lang().STARTING_SERIAL_NUMBER}}</label>
-                                <input id="sfeTestInspectCreate11" type="text" class="form-control" [(ngModel)]="dataObject.serialNumberList[0]" [disabled]="inspectionViewOnly() || disableStartingSN()" (ngModelChange)="queryParamsChanged()" (blur)="onBlurStartingSerial()" name="none" autocomplete="off">
+                                <input id="sfeTestInspectCreate11" type="text" class="form-control" *ngIf="dataObject.serialNumberList?.length > 0" [(ngModel)]="dataObject.serialNumberList[0]" [disabled]="inspectionViewOnly() || disableStartingSN()" (ngModelChange)="queryParamsChanged()" (blur)="onBlurStartingSerial()" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
@@ -112,7 +112,7 @@
                             </div>
                             <div>
                                 <label>{{lang().ENDING_SN}}</label>
-                                <input id="sfeTestInspectCreate14" type="text" class="form-control" [(ngModel)]="dataObject.serialNumberList[dataObject.serialNumberList.length-1]" [disabled]="inspectionViewOnly()" readonly name="none" autocomplete="off">
+                                <input id="sfeTestInspectCreate14" type="text" class="form-control" *ngIf="dataObject.serialNumberList?.length > 0" [(ngModel)]="dataObject.serialNumberList[dataObject.serialNumberList.length-1]" [disabled]="inspectionViewOnly()" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">

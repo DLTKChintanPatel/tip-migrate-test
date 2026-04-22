@@ -885,7 +885,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         let nonconformanceListDto = {
             "modLinkSn":         null,
             "modLinkFrom":       "SN",
-            "isSerialized":      this.isSerialized,
+            "isSerialized": this.isSerialized(),
             "lotQty":            this.dataObject.inspQty,
             "ncQtyNc":           this.dataObject.inspQty,
             "ncQtyInsp":         this.dataObject.inspQty,
@@ -1411,7 +1411,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             }
             woCloseVerificationMsgPromise.then( () => {
                     this.dataObject.ncsn = null; //Clear out any saved nonconformance.
-                    if (this.needsFailChain) { //TI record needs to generate a Fail Chain (FC)
+                if (this.needsFailChain()) { //TI record needs to generate a Fail Chain (FC)
                         if (this.isMultiple && !this.dataObject.isMultipleDefectFC) { //Multiple Defects and the parent can have multiple child FCs. Here we setup the first FC and the list of defects to generate the rest.
                             this.dataObject.isMultipleDefectFC = true;
                             this.dataObject.multipleDefectFCList = lodash.cloneDeep(this.dataObject.component.filter(item => item.failChainRequired));
@@ -1428,7 +1428,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                             this.dataObject.selectedSerials.push(serial ?? "");
                             this.dataObject.defectFCChildNum++;
                         } else { //TI record is a single defect, thus only one FC child per parent.
-                            this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
+                            this.dataObject.parentSerialNumber = this.dataObject.selectedSerials?.[0]; //Only 1 serial number in a Fail Chain.
                             this.dataObject.parentPartNumber = this.dataObject.partNumber;
                             this.dataObject.partNumber = this.componentDetails.partNumber ? this.componentDetails.partNumber.toUpperCase() : "";
                             this.dataObject.selectedSerials.length = 0;
@@ -1781,7 +1781,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             // check if any are retest, make sure all same
             this.asnList = [];
             this.unList = [];
-            for (let sn of this.domain.assignedSerialNumbers) {
+            for (let sn of (this.domain.assignedSerialNumbers || [])) {
                 let idx = this.gSerialUnassigned.findIndex( item => {
                     return item == sn;
                 });
@@ -1806,7 +1806,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             };
             this.sfeTestInspectCreateService.getOpenNcSnList(params).subscribe(result => {
                 this.openNcSnList = result.openNcList;
-                if (this.openNcSnList && this.openNcSnList.length == 0) {
+                if (!this.openNcSnList || this.openNcSnList.length == 0) {
                     //if no openSn, just complete
                     if (!objectIsEmpty(this.dataObject.serialNumberList)) {
                         this.checkforNotCompeteSnOperations(this.dataObject.serialNumberList);
@@ -1831,13 +1831,13 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     }   // eslint-disable-line
                     //if warn is true allowOpen is false, show "not allowed" modal
                     else if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F") {
-                        this.warningMessage = this.lang().PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", this.openNcSnList.toString());
+                        this.warningMessage = this.lang().PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", (this.openNcSnList || []).toString());
                         this.showOkWarningMessageForTestInspCret(this.warningMessage);
                         reject('Operation not allowed with open NC');
                     }  // eslint-disable-line
                     //if allowOpen is still false show "not allowed" modal
                     else if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F") {
-                        this.warningMessage = this.lang().PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", this.openNcSnList.toString());
+                        this.warningMessage = this.lang().PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", (this.openNcSnList || []).toString());
                         this.showOkWarningMessageForTestInspCret(this.warningMessage);
                         reject('Operation not allowed with open NC');
                     }  // eslint-disable-line
@@ -2493,6 +2493,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     clickSubmitSNBeforeValidation(): Promise<any> {
         return this.checkSerialsForNcHoldStatusWorkflow().then(() => {
             return this.clickSubmitSN();
+        }).catch(err => {
+            return Promise.reject(err);
         });
     }
 
