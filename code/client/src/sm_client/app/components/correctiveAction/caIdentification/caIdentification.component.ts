@@ -469,7 +469,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 						if (data) {
 							// this.domain.setDomainData( data );
 							super.updateDomainData(data);
-							this.caData = data;
+							this.caData.set(data);
 							this.caRecord.set(this.caData().caResults ? this.caData().caResults : this.caRecord());
 							this.loadedPartNumber = this.caRecord().caPn;
 							// super.setHeaderInfo( this.caRecord, this.parentScope );

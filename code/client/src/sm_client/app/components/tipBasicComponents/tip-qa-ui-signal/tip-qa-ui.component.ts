@@ -138,8 +138,11 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
         }
 
         if (this.isString(el.dropdownselection)) {
-            // Access dataSource[dropdownselection] - will be reactive to element() changes
-            const list = el.dataSource?.[el.dropdownselection.toString()];
+            // If dataSource is a signal function, call it to get the live value and track it reactively.
+            // assignUILayoutDataBindSource sets element.dataSource = this["caLineItem"] (the signal fn),
+            // so calling it here makes this computed a reactive dependency of that signal.
+            const dataSource = typeof el.dataSource === 'function' ? el.dataSource() : el.dataSource;
+            const list = dataSource?.[el.dropdownselection.toString()];
             return list || [];
         }
 

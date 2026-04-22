@@ -158,8 +158,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
         effect(() => {
             const record = this.caLineItem();
-            console.log('Effect triggered - caLineItem changed:', record);
-
             // Update dataSource with reference equality check to prevent unnecessary object recreation
             this.subTierSupplierView.update(elements =>
                 elements.map(el => {
@@ -179,7 +177,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     return {...el, dataSource: record};
                 })
             );
-
             this.causeDescriptionView.update(elements =>
                 elements.map(el => {
                     if (el.isCustomElement) return el;
@@ -318,6 +315,21 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				this.zoomMemoForm.set(element);
 			}
 		});
+
+        // Race condition fix: CACO may mount before caIdentification's HTTP response populates
+        // the domain. This effect reacts when domain.caData changes and re-populates cause codes
+        // if our local caData does not yet have them.
+        effect(() => {
+            const domainData = this.domain.caData();
+            if (domainData?.caCauseCodes) {
+                untracked(() => {
+                    if (!this.caData()?.caCauseCodes) {
+                        this.caData.set(domainData);
+                        this.populateCodes();
+                    }
+                });
+            }
+        }, { allowSignalWrites: true });
 	}
 
 	ngOnInit(): void {
@@ -369,7 +381,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_PROCESS", (assignTo) => {
 			if (assignTo?.payload?.assignTo && typeof assignTo.payload.assignTo === 'string') {
-				console.log("child", assignTo.payload);
 				this.saveData(null, true).then(() => {
 					setTimeout(() => {
 						this.process(assignTo.payload.assignTo);
@@ -610,9 +621,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.caData.set(this.domain.getCaData());
         this.caDataCopy.set(lodash.cloneDeep(this.domain.getCaData()));
 		const lineItem = this.getCALine(this.caData().calineCaCo, 'A');
-		console.log('bindDataToScreen - lineItem from array:', lineItem);
 		this.caLineItem.set(lineItem);
-		console.log('bindDataToScreen - caLineItem signal after set:', this.caLineItem());
 		this.firstPassYieldOptions = [{
 			"displayKey": 'U',
 			"displayValue": this.lang().UNDEFINED
@@ -1697,7 +1706,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
 	resetMemoTextFlags(): void  {
-        console.log( "resetMemoTextFlags" );
         if ( this.caData().calineCaCo ) {
             const updatedCalineCaCo = this.caData().calineCaCo.map(item => ({
                 ...item,
@@ -1712,14 +1720,20 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             }));
             this.caData.set({ ...this.caData(), calineCaCo: updatedCalineCaCo });
 
-            // CRITICAL: Also update caLineItem to keep it in sync
-            const currentLetter = this.caLineItem().caLetter;
-            if (currentLetter) {
-                const updatedItem = updatedCalineCaCo.find(item => item.caLetter === currentLetter);
-                if (updatedItem) {
-                    this.caLineItem.set(updatedItem);
-                }
-            }
+            // CRITICAL: Also update caLineItem to keep it in sync.
+            // Use update() not set() to preserve computed fields (causeCodeList, correctCodeList, etc.)
+            // that populateCodes() added but are absent from the raw calineCaCo records.
+            this.caLineItem.update(current => ({
+                ...current,
+                isCauseTextRevised: 'F',
+                isCaTextRevised: 'F',
+                isPreventTextRevised: 'F',
+                isCauseAttachmentRevised: 'F',
+                isCaAttachmentRevised: 'F',
+                isPaAttachmentRevised: 'F',
+                isContainTextRevised: 'F',
+                isContainAttachmentRevised: 'F'
+            }));
         }
     }
 
@@ -2222,7 +2236,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	}
 
 	getIsStatusViewOnly() {
-		return this.isStatusViewOnly || this.objectIsEmpty(this.caRecord);
+		return this.isStatusViewOnly || this.objectIsEmpty(this.caRecord());
 	}
 
 	/**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
@@ -2491,25 +2505,21 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
 	updateCauseDescription (): void {
-        console.log( "updateCauseDescription" );
         this.caLineItem.update(current => ({ ...current, isCauseTextRevised: 'T' }));
         this.dataModified();
     }
 
     updateCorrectiveActionDescription (): void {
-        console.log( "updateCorrectiveActionDescription" );
         this.caLineItem.update(current => ({ ...current, isCaTextRevised: 'T' }));
         this.dataModified();
     }
 
     updatePreventiveActionDescription (): void {
-        console.log( "updatePreventiveActionDescription" );
         this.caLineItem.update(current => ({ ...current, isPreventTextRevised: 'T' }));
         this.dataModified();
     }
 
 	saveCauseAttachments ( attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
-        console.log( "saveCauseAttachments" );
         this.caLineItem.update(current => ({
             ...current,
             attachGrpCause: attachmentGrp,
@@ -2531,7 +2541,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
     saveCorrectiveActionAttachments ( attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
-        console.log( "saveCorrectiveActionAttachments" );
         this.caLineItem.update(current => ({
             ...current,
             attachGrpCa: attachmentGrp,
@@ -2555,7 +2564,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
     savePreventiveActionAttachments ( attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
-        console.log( "savePreventiveActionAttachments" );
         this.caLineItem.update(current => ({
             ...current,
             attachGrpPa: attachmentGrp,
@@ -2893,7 +2901,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         let selectedRows = dataGrid?.getSelectedRowsData();
         this.assignToTemp = selectedRows[0].loginid;
         hideModal('#forceLoginIdModal');
-        console.log("parent", this.assignToTemp);
         this.domain.dispatchEvent( 'CA_RECORD_PROCESS', { "assignTo": this.assignToTemp });
     }
 
@@ -3066,7 +3073,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	}
 
     setResetContainment(): void {
-		console.log("setResetContainment");
 		let today = new Date();
 		this.caLineItem().containImplemented === 'T' ? this.caLineItem().dateContainComplete = dateToFrmtDate(today) : this.caLineItem().dateContainComplete = null;
 		this.caLineItem().containImplemented === 'T' ? this.caLineItem().containPerformedBy = this.userData.loginId : this.caLineItem().containPerformedBy = null;
@@ -3095,7 +3101,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
     shouldDisablePopUpDetailsButton() {
-        return this.getIsStatusViewOnly() || !(this.caData()?.caTypes?.typeCaPopup != null && this.caData()?.caTypes?.typeCaPopup > 0) || this.caLineItem()?.caLetter == null || !this.caRecord;
+        return this.getIsStatusViewOnly() || !(this.caData()?.caTypes?.typeCaPopup != null && this.caData()?.caTypes?.typeCaPopup > 0) || this.caLineItem()?.caLetter == null || !this.caRecord();
     }
 
     shouldHideAddDataSegmentButton() {
