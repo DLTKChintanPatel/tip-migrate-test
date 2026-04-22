@@ -13146,6 +13146,10 @@ export class AngularDataService {
         return this.doPut<UserChangePasswordResponseDTO>('createPin', pinInfo).pipe(map(response => response.body));
     }
 
+    verifyPin(pinInfo: { pin: string }) {
+        return this.doPost<UserChangePasswordResponseDTO>('verifyPin', pinInfo).pipe(map(response => response.body));
+    }
+
     changeOtherPassword(userInfo: OtherUserChangePasswordRequestDTO) {
         return this.doPut<UserChangePasswordResponseDTO>('changeOtherUserPassword', userInfo).pipe(map(response => response.body));
     }

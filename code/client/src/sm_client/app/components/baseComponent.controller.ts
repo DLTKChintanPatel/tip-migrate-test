@@ -88,6 +88,10 @@ class BaseComponentController {
     appDomain: AppDomain;
     recordLockIsProcessing: boolean;
 
+    // WR-2201424-JMW-0007: per-module PIN elapsed time counter
+    private pinElapsedSeconds: number = 0;
+    private pinTimerInterval: any = null;
+
     constructor(public name: string, public angularDataService: AngularDataService, public navigationService: NavigationService, domain: DomainInterface|null, public tipSharedService: TipSharedService, protected router: Router) {
         USER.set(this, this.angularDataService.getUser());
         this.initialize();
@@ -190,6 +194,76 @@ class BaseComponentController {
         const subscription = eventQueueService.on(eventType).subscribe(next, error, complete);
         this.eventQueueServiceSubscriptions.push(subscription);
         return subscription;
+    }
+
+    // -------------------------------------------------------------------------
+    // WR-2201424-JMW-0007: PIN elapsed time counter (per-module, per-instance)
+    // -------------------------------------------------------------------------
+
+    /** WR-0007.01/02: true only when USE_PW_TIMEOUT = 'T' */
+    protected isPinAuthEnabled(): boolean {
+        return this.userData?.setupObj?.usePwTimeout === 'T';
+    }
+
+    /** WR-0007.03: call when entering edit mode — resets elapsed time to 0 and starts timer */
+    protected startPinTimer(): void {
+        if (!this.isPinAuthEnabled()) return;
+        this.pinElapsedSeconds = 0;
+        if (this.pinTimerInterval) clearInterval(this.pinTimerInterval);
+        // WR-0007.04: increment every second while in edit mode
+        this.pinTimerInterval = setInterval(() => {
+            this.pinElapsedSeconds++;
+        }, 1000);
+    }
+
+    /** WR-0007.05: reset elapsed time to 0 on keyboard/mouse activity */
+    protected resetPinTimer(): void {
+        this.pinElapsedSeconds = 0;
+    }
+
+    /** Stop and clear the timer (call on leaving edit mode or after successful save) */
+    protected stopPinTimer(): void {
+        if (this.pinTimerInterval) {
+            clearInterval(this.pinTimerInterval);
+            this.pinTimerInterval = null;
+        }
+        this.pinElapsedSeconds = 0;
+    }
+
+    /**
+     * WR-0007.08/09: Call before every save.
+     * - elapsed <= limit → reset timer, return true (proceed)
+     * - elapsed > limit  → show "Help Us Verify Your Identity", return true if verified, false if cancelled
+     */
+    protected async checkPinBeforeSave(): Promise<boolean> {
+        if (!this.isPinAuthEnabled()) return true;
+        const limit = this.userData?.setupObj?.dfltPwValidTime ?? 0;
+        // WR-0007.08: elapsed < limit → no auth (strict less-than; limit=0 means auth every transaction per WR-0007.07)
+        if (this.pinElapsedSeconds < limit) {
+            this.resetPinTimer();
+            return true;
+        }
+        // WR-0007.09: elapsed >= limit → launch modal
+        const ok = await this.tipSharedService.pinAuthModalService.authenticate(this.userData.loginId);
+        if (ok) this.resetPinTimer();
+        return ok;
+    }
+
+    /**
+     * WR-0007.07: Call before any keyboard/mouse-triggered action.
+     * elapsed < limit → reset + proceed; elapsed >= limit → launch modal.
+     * limit=0 forces auth on every action (0 < 0 is false).
+     */
+    protected async checkPinBeforeAction(): Promise<boolean> {
+        if (!this.isPinAuthEnabled()) return true;
+        const limit = this.userData?.setupObj?.dfltPwValidTime ?? 0;
+        if (this.pinElapsedSeconds < limit) {
+            this.resetPinTimer();
+            return true;
+        }
+        const ok = await this.tipSharedService.pinAuthModalService.authenticate(this.userData.loginId);
+        if (ok) this.resetPinTimer();
+        return ok;
     }
 
     onInit(): void {

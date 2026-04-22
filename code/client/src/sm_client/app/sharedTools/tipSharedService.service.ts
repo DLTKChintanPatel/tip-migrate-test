@@ -6,6 +6,7 @@ import { TipHelpModalService } from '../components/common/modalHelpDocAngular/ti
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import MessageDialogBoxService from '../components/messageDialogBox/messageDialogBox.service';
 import { AppDomain } from '../app.domain';
+import { PinAuthModalService } from '../components/pinAuthModal/pinAuthModal.service';
 
 @Injectable({
   providedIn: 'root'
@@ -32,6 +33,7 @@ export class TipSharedService {
       public stateInfoService: StateInfoService,
       public messageDialogBoxService: MessageDialogBoxService,
       public appDomain: AppDomain,
-      public injector: Injector) {
+      public injector: Injector,
+      public pinAuthModalService: PinAuthModalService) {
     }
 }

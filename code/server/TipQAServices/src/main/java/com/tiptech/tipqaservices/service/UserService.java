@@ -59,6 +59,7 @@ import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
 import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.CreatePinRequestDTO;
+import com.tiptech.tipqaservices.dto.VerifyPinRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
@@ -1186,6 +1187,29 @@ public class UserService {
             }
         } else {
             response.setMessage(errorMessage);
+        }
+        return response;
+    }
+
+    public UserChangePasswordResponseDTO verifyPin(VerifyPinRequestDTO request) throws SQLException {
+        UserChangePasswordResponseDTO response = new UserChangePasswordResponseDTO();
+        final String loginId = userInfo.getLoginId();
+        AcIds acIds = businessUnitDAO.getAcIds(loginId);
+
+        if (acIds == null || acIds.getPin() == null || acIds.getPin().isEmpty()
+                || acIds.getPinSalt() == null || acIds.getPinSalt().isEmpty()) {
+            response.setIsSuccess(false);
+            response.setMessage("INVALID_PIN");
+            return response;
+        }
+
+        final String hashedSubmitted = getHash(acIds.getPinSalt(), request.getPin());
+        if (hashedSubmitted.equalsIgnoreCase(acIds.getPin())) {
+            response.setIsSuccess(true);
+            response.setMessage("SUCCESS");
+        } else {
+            response.setIsSuccess(false);
+            response.setMessage("INVALID_PIN");
         }
         return response;
     }

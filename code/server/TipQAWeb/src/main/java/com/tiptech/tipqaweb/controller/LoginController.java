@@ -19,6 +19,7 @@ import com.tiptech.tipqaservices.dto.SQMDashboardPrefsRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.TransactionLogDTO;
 import com.tiptech.tipqaservices.dto.CreatePinRequestDTO;
+import com.tiptech.tipqaservices.dto.VerifyPinRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
@@ -657,6 +658,21 @@ public class LoginController {
         try {
             if (createPinRequestDTO != null) {
                 response = userService.createPin(createPinRequestDTO);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UserChangePasswordResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/verifyPin", method = RequestMethod.POST)
+    public UserChangePasswordResponseDTO verifyPin(@RequestBody VerifyPinRequestDTO verifyPinRequestDTO) {
+        UserChangePasswordResponseDTO response = null;
+        try {
+            if (verifyPinRequestDTO != null) {
+                response = userService.verifyPin(verifyPinRequestDTO);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
