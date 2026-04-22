@@ -2704,8 +2704,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmLocationToWorkCenter953'),
                                         "name":       lang.LOCATION_TO_WORK_CENTER,
-                                        "url":        "app.locationtoworkCenterrelation.locationtoworkCenterrelationquery",
-                                        "parentName": "app.locationtoworkCenterrelation",
+                                        "url":        "app.locationtoworkcenterrelation.locationtoworkcenterrelationquery",
+                                        "parentName": "app.locationtoworkcenterrelation",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmLocationToWorkCenter953 ? this.userData.menuAccessMap.MDfrmLocationToWorkCenter953.accessType : "N"
                                     },
                                     {
