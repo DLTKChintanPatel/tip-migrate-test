@@ -1,6 +1,6 @@
 // // 'use strict';
 import BaseComponentController from '../../../baseComponent.controller';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild, signal, viewChild, effect } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild, effect } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -47,7 +47,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 })
 export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanApprovalService: MdManufacturingPlanApprovalService;
-    private cdr: ChangeDetectorRef;
+    readonly refreshDataSource = signal<number>(0);
     readonly gaApprovalsGridContainer = signal<string>('mfgPlanApprovalsGridContainer');
     readonly gaListConfigGenericName = signal<string>('mfgPlanApprovalsGridContainerName');
     gaApprovalsgridCanEdit = signal<boolean>(false);
@@ -98,9 +98,8 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     updatecommentsAttachSettings = signal<TipAttachmentSettings | null>(null);
     originalCommentAttachmentGrpAppr: number;
        
-    constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router, cdr: ChangeDetectorRef) {
+    constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
         super("mdManufacturingPlanApprovals", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, router);
-        this.cdr = cdr;
         this.domain = mdManufacturingPlanDomain;
         this.mdManufacturingPlanApprovalService = mdManufacturingPlanApprovalService;
         this.checkDisabled.set(true);
@@ -240,7 +239,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             this.memoText = "";
             this.selectedRowDataList.set([]);
             this.loadCommentMemoText();
-            this.cdr.markForCheck();
+            this.refreshDataSource.update(v => v + 1);
             this.originalCommentAttachmentGrpAppr = this.parentObject.attachGrpAppr;
 
             if (this.domain.currentSelectedRecord.planNumber > 0) {
