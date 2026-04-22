@@ -485,6 +485,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.domain.isNcUpdating.set(true);
             this.lockNcRecord(this.ncRecord.ncsn);
         }
+        this.refreshDataSource.update(v => v + 1);
     }
 
 	drilldownRevisedBy(): void {

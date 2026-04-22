@@ -992,6 +992,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         setTimeout(() => {
             this.navigateBtnClick.set(false);
         }, 200);
+        this.refreshDataSource.update(v => v + 1);
     }
 
     changeDisposition() {

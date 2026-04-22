@@ -505,6 +505,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.domain.isNcUpdating.set(true);
             this.lockNcRecord(ncRecord.ncsn);
         }
+        this.refreshDataSource.update(v => v + 1);
     }
 
     lockNcRecord(ncsn) {
