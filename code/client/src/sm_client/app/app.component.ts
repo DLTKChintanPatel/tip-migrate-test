@@ -2704,8 +2704,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmLocationToWorkCenter953'),
                                         "name":       lang.LOCATION_TO_WORK_CENTER,
-                                        "url":        "app.locationtoworkCenterrelation.locationtoworkCenterrelationquery",
-                                        "parentName": "app.locationtoworkCenterrelation",
+                                        "url":        "app.locationtoworkcenterrelation.locationtoworkcenterrelationquery",
+                                        "parentName": "app.locationtoworkcenterrelation",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmLocationToWorkCenter953 ? this.userData.menuAccessMap.MDfrmLocationToWorkCenter953.accessType : "N"
                                     },
                                     {
@@ -6882,7 +6882,9 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.domain.sfeOperationQuickGridData = this.angularDataService.getSfeOperationQuickGridData();
         //The clock controller expects the following varaibles to be available as domain varaible instead of a property of work order data
         this.domain.selectedWoHasLessSerialThanOrderQty = this.domain.selectedWorkOrderData ? this.domain.selectedWorkOrderData.selectedWoHasLessSerialThanOrderQty : null;
+
         this.domain.getPreventionMessageForLessSerialOnAWorkOrder = this.angularDataService.getPreventionMessageForLessSerialCallback() ?? null;
+
     }
 
     getPwadmin() {

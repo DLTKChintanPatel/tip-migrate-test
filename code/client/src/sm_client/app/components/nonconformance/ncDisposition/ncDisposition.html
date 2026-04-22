@@ -193,7 +193,7 @@
             <div class="col-sm-12">
                 <label for="">{{lang().DISPOSITION}}</label>
                 <select id="dispositionCode" class="form-control input-sm"
-                    [disabled]="isDispositionDropdownDisabled(dispositionCode)" [(ngModel)]="dispositionCode" (ngModelChange)="updateDispositionCodeFromSelect()">
+                    [disabled]="isDispositionDropdownDisabled(dispositionCode())" [ngModel]="dispositionCode()" (ngModelChange)="dispositionCode.set($event); updateDispositionCodeFromSelect()">
                     @for (option of dispositionCodes; track option.disCode) {
                         <option value="{{option.disCode}}">{{option.disCode}}</option>
                     }
@@ -327,7 +327,7 @@
                         <span>{{lang().SELECT_LETTER}}</span>
                     </div>
                     <div class="col-xs-12 col-sm-6 col-md-6">
-                        <select id='ncDispositionDropdown1' [(ngModel)]="selectedLetter" class="form-control">
+                        <select id='ncDispositionDropdown1' [ngModel]="selectedLetter()" (ngModelChange)="selectedLetter.set($event)" class="form-control">
                             @for (letter of letterList; track $index) {
                                 <option [value]="letter">
                                     {{letter}}
@@ -359,7 +359,7 @@
                             <button id='ncDispositionButton21' class="btn btn-sm btn-default" (click)="splitClick()" [disabled]="isSplitDisabled()">{{ lang().SPLIT }}</button>
                         </div>
                         <div class="col-sm-2">
-                            <input id='ncDisposition1' type="text" validate-number class=" input-sm form-control" [disabled]="isSplitDisabled()" [(ngModel)]="splitQty">
+                            <input id='ncDisposition1' type="text" validate-number class=" input-sm form-control" [disabled]="isSplitDisabled()" [ngModel]="splitQty()" (ngModelChange)="splitQty.set($event)">
                         </div>
                     </div>
                 }
@@ -485,7 +485,7 @@
                 <div class="row form-inline">
                     <div class="col-sm-9">
                         <label for="">{{lang().NC_LETTER}}</label>
-                        <input id='ncDisposition2' type="text" class="form-control input-sm" placeholder="" readonly [(ngModel)]="tempHighestLetter" name="none" autocomplete="off"
+                        <input id='ncDisposition2' type="text" class="form-control input-sm" placeholder="" readonly [ngModel]="tempHighestLetter" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().NC_LETTER, 'NC_LETTER', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:0')" >
                     </div>   
                     <div class="col-sm-3"> 
@@ -497,7 +497,7 @@
                 <div class="row form-inline">
                     <div class="col-sm-12">
                         <label for="txtDefectQty">{{lang().DEFECT_QUANTITY}}</label>
-                        <input type="text" validate-number id="txtDefectQty" min="0" [(ngModel)]="defectQty"
+                        <input type="text" validate-number id="txtDefectQty" min="0" [ngModel]="defectQty()" (ngModelChange)="defectQty.set($event)"
                         (focus)="helpModalListener(lang().DEFECT_QUANTITY, 'Defect_Qty', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:1')" >
                     </div>
                 </div>  
@@ -512,7 +512,7 @@
                                     <option value="{{option.defectCode}}" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
                                 }
                             </select>
-                            <input id='ncDisposition3' type="text" class="form-control input-sm" readonly [(ngModel)]="defectCode.defLongDesc" style="width: 340px;" name="none" autocomplete="off"
+                            <input id='ncDisposition3' type="text" class="form-control input-sm" readonly [ngModel]="defectCode.defLongDesc" style="width: 340px;" name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().DEFECT_CODE, 'Defect_Code', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:3')">
                         </div>
                     </div>
@@ -553,14 +553,14 @@
                 <div class="row form-inline">
                     <div class="col-sm-12">
                         <label for="ncLetterSelect">{{lang().SELECT_NC_LETTER}}</label>
-                        <select id="ncLetterSelect" class="form-control input-sm" [(ngModel)]="ncLetter"
-                        (ngModelChange)="updateNcLineFromSelect()"
+                        <select id="ncLetterSelect" class="form-control input-sm" [ngModel]="ncLetter()"
+                        (ngModelChange)="ncLetter.set($event); updateNcLineFromSelect()"
                         (focus)="helpModalListener(lang().SELECT_NC_LETTER, 'SELECT_NC_LETTER', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:4')" >
                             @for (option of ncLetters; track option.ncLetter) {
                                 <option value="{{option.ncLetter}}" title="{{option.ncLetter}}">{{option.ncLetter}}</option>
                             }
                         </select>
-                        <input id='ncDisposition4' type="text" class="form-control input-sm" readonly [(ngModel)]="ncLetterLine" style="width: 340px;" name="none" autocomplete="off"
+                        <input id='ncDisposition4' type="text" class="form-control input-sm" readonly [ngModel]="ncLetterLine" style="width: 340px;" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().SELECT_NC_LETTER, 'SELECT_NC_LETTER', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:5')">
                     </div>
                 </div>  
@@ -568,13 +568,13 @@
                 <div class="row form-inline">
                     <div class="col-sm-12">
                         <label for="taskCodeSelect">{{lang().TASK_CODE}}</label>
-                        <select id="taskCodeSelect" class="form-control input-sm" [(ngModel)]="taskCode"
+                        <select id="taskCodeSelect" class="form-control input-sm" [ngModel]="taskCode()" (ngModelChange)="taskCode.set($event)"
                         (focus)="helpModalListener(lang().TASK_CODE, 'Task_Code', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:6')" > 
                             <option value="A">{{lang().ACTION_ONLY}}</option>
                             <option value="I">{{lang().INSPECTION_ONLY}}</option>
                             <option value="B">{{lang().BOTH}}</option>
                         </select>
-                        <input id='ncDisposition5' type="text" class="form-control input-sm" readonly [(ngModel)]="taskCodeMessage" style="width: 340px;" name="none" autocomplete="off"
+                        <input id='ncDisposition5' type="text" class="form-control input-sm" readonly [ngModel]="taskCodeMessage" style="width: 340px;" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().TASK_CODE, 'Task_Code', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:7')" >
                     </div>
                 </div> 
@@ -887,13 +887,13 @@
                         <label>{{lang().LINE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='ncDisposition6' type="text" [(ngModel)]="ncLineItem.letterAndLine" class="form-control" readonly>
+                        <input id='ncDisposition6' type="text" [ngModel]="ncLineItem.letterAndLine" class="form-control" readonly>
                     </div>
                     <div class="col-sm-2">
                         <label>{{lang().DISPOSITION_CODE}}</label>                    
                     </div>
                     <div class="col-sm-2">
-                        <input id='ncDisposition7' type="text" [(ngModel)]="ncLineItem.disposition" class="form-control" readonly>
+                        <input id='ncDisposition7' type="text" [ngModel]="ncLineItem.disposition" class="form-control" readonly>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -1009,7 +1009,7 @@
                                     <label>{{lang().DISPOSITION_QUANTITY}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDisposition20' type="number" [(ngModel)]="popup67Obj.scrapRejectTotalUnits" readonly class="form-control">
+                                    <input id='ncDisposition20' type="number" [ngModel]="popup67Obj.scrapRejectTotalUnits" readonly class="form-control">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -1017,7 +1017,7 @@
                                     <label>{{lang().TOTAL_COST}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDisposition21' type="number" [(ngModel)]="popup67Obj.scrapRejectTotalCost" readonly class="form-control">
+                                    <input id='ncDisposition21' type="number" [ngModel]="popup67Obj.scrapRejectTotalCost" readonly class="form-control">
                                 </div>
                             </div>
                             <label class="tip-font-bold">{{lang().OTHER_MATERIAL}} $$</label>

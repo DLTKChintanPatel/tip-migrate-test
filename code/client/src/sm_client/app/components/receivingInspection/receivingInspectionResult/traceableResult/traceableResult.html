@@ -108,13 +108,13 @@
             </div>
             <div class="col-md-4">
                 <div class="col-xs-12 col-md-12" style="padding-top:10px">
-                    @if (quantityView && quantityView.length > 0) {
+                    @if (quantityView() && quantityView().length > 0) {
                         <tip-ui-sortable
                             connectWith="#RIInspectResultTraceable .tipitem"
                             className="row tipitem margin-betn-divs"
-                            [list]="quantityView"
+                            [list]="quantityView()" (listChange)="quantityView.set($event)"
                             [options]="sortableOptionsQualityView">
-                            @for (element of quantityView; track element.id) {
+                            @for (element of quantityView(); track element.id) {
                                 <div class="tip-ui-sortable-item"
                                     [ngClass]="{'form-group col-xs-12': element.isVisible}" >
                                     <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>

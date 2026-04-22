@@ -1,6 +1,6 @@
 import * as lodash from 'lodash';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -53,9 +53,9 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
     @ViewChild("motdDetailAttachments") motdDetailAttachments: TipAttachmentBarComponent;
     @ViewChild("motdMemoContainer") motdDetailHtmlEditorComponent: DxHtmlEditorComponent;
     
-    constructor(motdDetailService: MotdDetailService, motdDomain: MotdDomain, tipSharedService: TipSharedService, router: Router) {
+    constructor(motdDetailService: MotdDetailService, motdDomain: MotdDomain, tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef) {
         super("motddetail", motdDomain, tipSharedService, router);
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService; 
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.motdDetailService = motdDetailService;
     }
     
@@ -83,6 +83,14 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         this.populateAppliesToModuleEnabled();
         this.initDefaultGtDataSource();
         this.defaultUiFields();
+        if ((!this.domain.currentMotdGridResults || this.domain.currentMotdGridResults.length === 0) && this.domain.originalGridData?.length > 0) {
+            this.domain.currentMotdGridResults = this.domain.originalGridData.slice();
+        }
+        if (this.domain.currentRecordIndex == null && this.domain.currentMotdGridResults?.length > 0) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.selectedRow = this.domain.selectedRow || this.domain.currentMotdGridResults[0];
+        }
+        this.changeRecordTo(this.domain.selectedRow);
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -269,6 +277,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
             this.initializeAttachmentBar();
             this.prepareCheckUncheckBtn();
             this.getSelectedAssetTypeStockRoomDetails();
+            this.cdr.markForCheck();
         }, 0);
     }
 
