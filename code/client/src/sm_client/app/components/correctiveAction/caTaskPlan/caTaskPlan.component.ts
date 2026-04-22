@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, untracked, viewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -62,7 +62,7 @@ import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
         TipTaskPlanCommonComponent
     ]
 })
-export class CaTaskPlanComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class CaTaskPlanComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy {
 	stateName: string;
 	fromState: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
@@ -97,7 +97,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	taskElement: TipQaUiElement;
 	followElement: TipQaUiElement;
 	currentLetter: string;
-	caTaskPlanGridConfig: TipGridConfig<CaTaskPlanDTO>;
+	caTaskPlanGridConfig = signal<TipGridConfig<CaTaskPlanDTO>>(null);
 	caCodesGridConfig: TipGridConfig<GCaCode>;
 	taskPlanAttachmentBarComponents: TipAttachmentBarComponent[] = [];
 	letterList: { letter: string }[];
@@ -151,6 +151,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	taskPlanComments = viewChild<DxHtmlEditorComponent>('taskPlanComments');
 	followUpComments = viewChild<DxHtmlEditorComponent>('followUpComments');
+
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
 	firstLoad = signal<boolean>(false);
@@ -214,6 +215,16 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				this.taskPlanCommonComponent.componentSetter(element);
 			}
 		});
+
+		effect(() => {
+			const grid = this.caTaskPlanGrid();
+			const lang = this.lang();
+			if (!grid || isObjectNullOrEmpty(lang)) return;
+			untracked(() => {
+				this.caTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caCodesGridContainer, this.caTaskPlanGridGenericName, grid.getGridInstance());
+				this.activate();
+			});
+		});
 	}
 
 	ngOnInit(): void {
@@ -222,7 +233,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
 		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
-		this.isFromCaUIConfig = false;
+		this.isFromCaUIConfig.set(false);
 		this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.recordIsViewOnly.set(this.stateParams.screenReadOnly != null ? this.stateParams.screenReadOnly : true);//fromState Params
 		this.gridCanEdit.set(!this.recordIsViewOnly());
@@ -262,17 +273,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		super.onDestroy();
 	}
 
-	ngAfterViewInit(): void {
-		this.caTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caCodesGridContainer, this.caTaskPlanGridGenericName, this.caTaskPlanGrid()?.getGridInstance());
-		if (isObjectNullOrEmpty(this.lang())) {
-            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.activate();
-            });
-        } else {
-            this.activate();
-        }
 
-	}
 
 	activate() {
 		super.activate();
@@ -303,7 +304,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				});
 			}
 		}
-		this.caTaskPlanGridConfig = this.getTaskPlanGridConfig();
+		this.caTaskPlanGridConfig.set(this.getTaskPlanGridConfig());
 		this.initAttachmentBars();
 		if(this.caRecord().caStatus === "WFL"){
 			this.canAddFollowupComments.set(true);
@@ -672,8 +673,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		if (row) {
 			this.caRowData = row;
 			this.updateMemoText(row);
-			this.capaAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
-			this.followUpAttachSettings.attachmentGrp = row.attachGrpFollowup;
+			this.capaAttachSettings = { ...this.capaAttachSettings, attachmentGrp: row.attachGrpTaskPlan };
+			this.followUpAttachSettings = { ...this.followUpAttachSettings, attachmentGrp: row.attachGrpFollowup };
 			this.selectedRowIndex = this.caTaskPlanGrid()?.getGridInstance().getRowIndexByKey(row);
 		}
 	}
