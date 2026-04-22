@@ -1,6 +1,6 @@
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import $log from 'hlog';
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, QueryList, signal, viewChild, effect, ViewChildren} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, signal, viewChild, effect } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -186,7 +186,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     constructor ( public traceableResultService: TraceableResultService, public receivingInspectionService: ReceivingInspectionService,
         public receivingInspectionDomain: ReceivingInspectionProcessDomain, public riParametersDomain: RiParametersDomain,
-        notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef) {
+        notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router) {
         super(receivingInspectionService, receivingInspectionDomain, riParametersDomain, notificationService, tipSharedService, router);
         this.name = "traceableResultRI";
         this.domain.updateRiSetup = this.updateRITraceResult.bind(this);
@@ -307,7 +307,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.clearQuantities = this.clearTraceableResultQuantities.bind(this);
         this.riFirstArticle = {};
         this.criticalView.set([]);
-        this.quantityView = [];
+        this.quantityView.set([]);
         if (!this.domain.modifiedRiIdentRec) {
             this.domain.modifiedRiIdentRec = {};
         }
@@ -652,12 +652,12 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     getUILayoutViewLocal() {
-        return [ this.RIDrawerView(), this.criticalView(), this.quantityView ];
+        return [ this.RIDrawerView(), this.criticalView(), this.quantityView() ];
     }
 
     defaultUiFieldsLocal() {
         this.RIDrawerView.set([]);
-        this.quantityView = [
+        this.quantityView.set([
             {
                 "id":             "qtyOpen",
                 "elementType":    "number",
@@ -716,7 +716,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 "bindValue":      "qtyStocked",
                 "defaultValue":   0
             }
-        ];
+        ]);
 
         this.criticalView.set([ {
             "id":                "additionalChanges",
@@ -785,14 +785,14 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "ngClickEvent":        this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm.bind(this)},
         ]);
         if (this.isFromRiUIConfig && this.riParametersDomain) {
-            [ ...this.quantityView, ...this.criticalView() ].forEach(element => {
+            [ ...this.quantityView(), ...this.criticalView() ].forEach(element => {
                 if (element) {
                     element.localizationService = this.riParametersDomain.localizationService;
                     element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
                 }
             });
             if (this.riParametersDomain.isScreenReadOnly) {
-                this.disableValidationIcons(this.quantityView);
+                this.disableValidationIcons(this.quantityView());
                 this.disableValidationIcons(this.criticalView());
             }
         }
@@ -1856,7 +1856,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             },
             "update": () => {
                 if (receiving) {
-                    this.quantityView.map( i => {
+                    this.quantityView().map( i => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
