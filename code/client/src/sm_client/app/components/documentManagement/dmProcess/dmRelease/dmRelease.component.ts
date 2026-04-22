@@ -315,7 +315,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 
     openTaskPlanning(): void {
         this.saveData();
-        this.navigate(['/app/documentmanagement/dmprocess/dmtaskplan']);
+        this.navigate(['/app/documentmanagement/dmprocess/dmtaskplan'], { recordIsViewOnly: this.domain.screenViewOnly() });
     }
 
     process(): void {

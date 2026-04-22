@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, viewChild, AfterViewInit, ChangeDetectionStrategy, signal, ChangeDetectorRef } from '@angular/core';
+import { Component, OnDestroy, OnInit, Inject, viewChild, ChangeDetectionStrategy, signal, effect } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { InventoryStatusListService } from './inventoryStatusList.service';
@@ -26,24 +26,33 @@ import { Router } from '@angular/router';
     imports: [GenericCodeMaintenanceListComponent],
     changeDetection: ChangeDetectionStrategy.OnPush
   })
-export class InventoryStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+export class InventoryStatusList extends BaseComponentController implements OnInit, OnDestroy {
     inventoryStatusListService: InventoryStatusListService;
     domain: InventoryStatusDomain;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfoSignal = signal<CodeMaintenanceGridInfo<TempEmptyModel>>({});
+    refreshDataSource = signal<number>(0);
     codeMaintenanceListComponent = viewChild(GenericCodeMaintenanceListComponent);
 
     constructor(inventoryStatusListService: InventoryStatusListService, angularDataService: AngularDataService,
         inventoryStatusDomain: InventoryStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router,
-        private cdr: ChangeDetectorRef) {
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("inventoryStatusList", angularDataService, navigationService, inventoryStatusDomain, tipSharedService, router);
 
         this.inventoryStatusListService = inventoryStatusListService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.domain = inventoryStatusDomain;
         this.angularDataService = angularDataService;
+
+        effect(() => {
+            const listComp = this.codeMaintenanceListComponent();
+            if (listComp) {
+                this.queryData().then(() => {
+                    this.prepareGridInfo();
+                });
+            }
+        });
     }
     
     ngOnInit(): void {
@@ -58,12 +67,6 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
         });
     }
     
-    ngAfterViewInit() {
-        this.queryData().then(()=> {
-            this.prepareGridInfo();
-        });
-    }
-
     prepareGridInfo(): void {
         const listComp = this.codeMaintenanceListComponent();
         if (listComp) {
@@ -71,7 +74,6 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
                 listComp.changeSelectedRow.bind(listComp),
                 this.inventoryStatusListService.getListGridColumns(this.lang()),
                 listComp.navToTab.bind(listComp)));
-            this.cdr.markForCheck();
         }
     }
 
@@ -105,7 +107,7 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = {};
                     }
-                    this.cdr.markForCheck();
+                    this.refreshDataSource.update(val => val + 1);
                     resolve();
                 } );
             });

@@ -841,11 +841,13 @@
                         <input id='ncIdentification23' type="number" validate-number class="form-control" [ngModel]="ncQtyToAddOrRemove()" (ngModelChange)="ncQtyToAddOrRemove.set($event)" min="1" max="{{woQtyMax()}}" />
                     </div>
                 </div>
-                <div class="row margin-betn-divs" *ngIf="isAssocWoDeleting()">
-                    <div class="col-sm-12">
-                        <small class="text-muted">{{lang().WO_NC_QTY_REMOVE_FOOTNOTE}}</small>
+                @if (isAssocWoDeleting()) {
+                    <div class="row margin-betn-divs">
+                        <div class="col-sm-12">
+                            <small class="text-muted">{{lang().WO_NC_QTY_REMOVE_FOOTNOTE}}</small>
+                        </div>
                     </div>
-                </div>
+                }
             </div>
             <div class="modal-footer">
                 <button id='ncIdentificationButton50' type="button" class="btn btn-primary" attr.title="{{lang().CANCEL}}" data-dismiss="modal">
