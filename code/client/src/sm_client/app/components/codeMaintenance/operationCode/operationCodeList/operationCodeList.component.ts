@@ -1,5 +1,5 @@
 'use strict';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, effect, Inject, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -56,10 +56,9 @@ export class OperationCodeListComponent extends BaseComponentController implemen
     gridHelper: GridHelper;
     operationCodeListGrid = viewChild.required<GridComponent>('operationCodeListGrid');
 
-    // ✅ Component-specific refresh signal (not shared!)
-    private readonly refreshListGrid = signal<number>(0);
+    readonly refreshDataSource = signal<number>(0);
 
-    constructor(operationCodeListService : OperationCodeListService, operationCodeQueryService:OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, protected router: Router, private cdr: ChangeDetectorRef) {
+    constructor(operationCodeListService : OperationCodeListService, operationCodeQueryService:OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, protected router: Router) {
         super("operationCodeList", angularDataService, navigationService, operationcodedomain,  tipSharedService, router);
         super.activate();
         this.operationCodeListService = operationCodeListService;
@@ -79,18 +78,12 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.angularDataService = angularDataService;
 
-        // ✅ Watch ONLY this component's signal
-        effect(() => {
-            this.refreshListGrid();  // Track THIS component's signal
-            // ✅ Just mark for check - let Angular handle the update naturally
-            this.cdr.markForCheck();
-        });
     }
 
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
-            this.refreshListGrid.update(v => v + 1);
+            this.refreshDataSource.update(v => v + 1);
             this.changeSelectedRow();
         });
         this.subscribeToEventQueueService(this.domain, 'PLAN_ADDED_TO_OPERATION_CODE', () => {
@@ -134,7 +127,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
                 this.getOperationCodeForPlan();
             } else {
                 // ✅ Trigger refresh for THIS component only
-                this.refreshListGrid.update(v => v + 1);
+                this.refreshDataSource.update(v => v + 1);
             }
         } else {
             // Initialize empty array if operationCodeGridData is null or undefined
@@ -142,7 +135,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
                 this.domain.operationCodeGridData = [];
             }
             // ✅ Trigger refresh for THIS component only
-            this.refreshListGrid.update(v => v + 1);
+            this.refreshDataSource.update(v => v + 1);
         }
 
         this.operationCodeListGridConfig.set(this.listGetGridConfig(this));
@@ -171,7 +164,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
                 this.domain.currentSelectedOperationRecord = {};
 
                 // ✅ Trigger refresh for THIS component
-                this.refreshListGrid.update(v => v + 1);
+                this.refreshDataSource.update(v => v + 1);
             }
         });
     }
