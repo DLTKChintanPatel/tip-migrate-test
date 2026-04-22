@@ -150,7 +150,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 StringBuilder countSqlBuilder = new StringBuilder(
                     "SELECT COUNT(*) FROM DM_DOCUMENT d " +
                     "INNER JOIN DM_TYPE dt ON d.DM_TYPE_CODE = dt.DM_TYPE_CODE AND d.BUSINESS_UNIT = dt.BUSINESS_UNIT " +
-                    "WHERE d.DM_STATUS IN ('REL','OBS','VD') AND d.FILENAME IS NOT NULL AND dt.INCLUDE_IN_DELA = 'Y'");
+                    "WHERE d.DM_STATUS IN ('REL','OBS') AND d.FILENAME IS NOT NULL AND dt.INCLUDE_IN_DELA = 'Y'");
                 List<Object> countParams = new ArrayList<>();
 
                 // Document type filter (populated by loadIndexingConfiguration above)
@@ -491,7 +491,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                     AND d.DMRSN = r.DMRSN
                 LEFT JOIN G_DM_ITEM_MASTER_REL pn ON d.DMSN = pn.DMSN AND d.BUSINESS_UNIT = pn.BUSINESS_UNIT
                 INNER JOIN DM_TYPE dt ON d.DM_TYPE_CODE = dt.DM_TYPE_CODE AND d.BUSINESS_UNIT = dt.BUSINESS_UNIT
-                WHERE d.DM_STATUS IN ('REL','OBS','VD')
+                WHERE d.DM_STATUS IN ('REL','OBS')
                     AND d.FILENAME IS NOT NULL
                     AND dt.INCLUDE_IN_DELA = 'Y'
                     AND d.DMSN > ?
@@ -522,7 +522,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                     AND d.BUSINESS_UNIT = r.BUSINESS_UNIT
                     AND d.DMRSN = r.DMRSN
                 INNER JOIN DM_TYPE dt ON d.DM_TYPE_CODE = dt.DM_TYPE_CODE AND d.BUSINESS_UNIT = dt.BUSINESS_UNIT
-                WHERE d.DM_STATUS IN ('REL','OBS','VD')
+                WHERE d.DM_STATUS IN ('REL','OBS')
                     AND d.FILENAME IS NOT NULL
                     AND dt.INCLUDE_IN_DELA = 'Y'
                     AND d.DMSN > ?
@@ -675,7 +675,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 "    AND d.DMRSN = r.DMRSN\n" +
                 "LEFT JOIN G_DM_ITEM_MASTER_REL pn ON d.DMSN = pn.DMSN AND d.BUSINESS_UNIT = pn.BUSINESS_UNIT\n" +
                 "INNER JOIN DM_TYPE dt ON d.DM_TYPE_CODE = dt.DM_TYPE_CODE AND d.BUSINESS_UNIT = dt.BUSINESS_UNIT\n" +
-                "WHERE d.DM_STATUS IN ('REL','OBS','VD')\n" +
+                "WHERE d.DM_STATUS IN ('REL','OBS')\n" +
                 "    AND d.FILENAME IS NOT NULL\n" +
                 "    AND dt.INCLUDE_IN_DELA = 'Y'\n" +
                 "    AND " + whereClause + "\n" +
@@ -698,7 +698,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 "    AND d.BUSINESS_UNIT = r.BUSINESS_UNIT\n" +
                 "    AND d.DMRSN = r.DMRSN\n" +
                 "INNER JOIN DM_TYPE dt ON d.DM_TYPE_CODE = dt.DM_TYPE_CODE AND d.BUSINESS_UNIT = dt.BUSINESS_UNIT\n" +
-                "WHERE d.DM_STATUS IN ('REL','OBS','VD')\n" +
+                "WHERE d.DM_STATUS IN ('REL','OBS')\n" +
                 "    AND d.FILENAME IS NOT NULL\n" +
                 "    AND dt.INCLUDE_IN_DELA = 'Y'\n" +
                 "    AND " + whereClause + "\n" +
