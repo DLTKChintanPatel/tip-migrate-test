@@ -417,6 +417,23 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
         return approvalGroupList;
     }
 
+    public List<String> getApprovalGroupsForApprovals(String loginId, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("SELECT APPROVAL_GROUP FROM G_APPR_GROUPS_TO_LOGIN_REL").append(getNolockString());
+        sql.append("WHERE LOGINID = :loginId \n");
+        sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND APPLIES_TO_MODULE = 'SFE' \n");
+        sql.append("AND APPLIES_TO_APPROVALS = 'T' \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        query.setParameter("businessUnit", businessUnit);
+
+        return query.list();
+    }
+
     public boolean isLoginIdValidForApprovalGroup(String loginId, String approvalGroup, String businessUnit, String
             appliesToModule) {
         StringBuilder sql = new StringBuilder(300);

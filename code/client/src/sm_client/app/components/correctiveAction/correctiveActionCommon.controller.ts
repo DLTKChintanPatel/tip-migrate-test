@@ -102,7 +102,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     // Signal to trigger UI refresh - toggle boolean to notify tip-qa-ui components to refresh their dataSource
     refreshDataSource = signal<number>(0);
     caPwadmin: CaPwadmin;
-    isFromCaUIConfig: boolean;
+    isFromCaUIConfig = signal<boolean>(false);
     lookUpUIElementById = signal<Map<TipQaUiElementId, TipQaUiElement>>(new Map());
     hasCustomElement = signal<boolean>(false);
     isCustomElementUpdated = signal<boolean>(false);
@@ -111,7 +111,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     zoomMemoForm = signal<TipZoomMemoFormComponent>(null);
     zoomElement: TipQaUiElement;
     customDataDivArray: any[];
-    popupView: any;
+    popupView = signal<TipQaUiElement[]>([]);
     isStatusViewOnly: boolean;
     saveCustomDataFromOtherModule: boolean;
     caTypeDomain: CaTypeDomain;
@@ -339,8 +339,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                                 data.elements[i].isCustomElement = true;
                                 let newElement = this.prepareElementToDisplay(data.elements[i], isFieldsReadOnly);
                             if (newElement.carryForwardData) {
-                                this.popupView = this.popupView ? this.popupView : [];
-                                this.popupView.push(newElement);
+                                this.popupView.update(v => [...(v || []), newElement]);
                             } else {
                                 this.adminDrawerView.update(view => [...view, newElement]);
                             }
@@ -824,7 +823,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     protected isSegmentLabelEditAllowed(): boolean {
-        return this.isFromCaUIConfig;
+        return this.isFromCaUIConfig();
     }
 
     /**
@@ -862,7 +861,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             elementToView.orignalIsLocked = lodash.cloneDeep(elementToView.isLocked);
             elementToView.orignalCanFlowOver = lodash.cloneDeep(elementToView.canFlowOver);
         }
-        if (this.isFromCaUIConfig) {
+        if (this.isFromCaUIConfig()) {
             elementToView.isRequiredIconVisible = true;
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
@@ -876,7 +875,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             elementToView.isLockIconVisible = true;
         }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        let isReadOnly = this.isFromCaUIConfig || this.isStatusViewOnly || super.objectIsEmpty(this.domain.getCaRecord()) || isFieldReadOnly;
+        let isReadOnly = this.isFromCaUIConfig() || this.isStatusViewOnly || super.objectIsEmpty(this.domain.getCaRecord()) || isFieldReadOnly;
         elementToView.isReadOnly = isReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
@@ -1040,7 +1039,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     disableIconsForViewOnlyUsers(allElements: TipQaUiElement[][]) {
-        if (this.isFromCaUIConfig && this.userData.menuAccessMap.CAfrmCaType416.accessType != "E") {
+        if (this.isFromCaUIConfig() && this.userData.menuAccessMap.CAfrmCaType416.accessType != "E") {
             allElements.forEach(elements => {
                 uiLayoutUtils.disableValidationIcons(elements);
             });
@@ -1164,7 +1163,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     // check the view-only user in caType screen
 	isViewOnlyUIConfig(): boolean {
-		return this.isFromCaUIConfig && this.caTypeDomain && ((this.caTypeDomain.isScreenReadOnly ? true : false) || !this.userData.isWebAdmin);
+		return this.isFromCaUIConfig() && this.caTypeDomain && ((this.caTypeDomain.isScreenReadOnly ? true : false) || !this.userData.isWebAdmin);
 	}
 
     getSortableOptionsProperties(view: TipQaUiElement[], updateTypeFunc: Function): TipUiSortableOptions {

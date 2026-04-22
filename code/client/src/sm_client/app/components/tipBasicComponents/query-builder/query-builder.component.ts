@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef, SimpleChanges, OnChanges} from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef, SimpleChanges, OnChanges, signal} from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -203,6 +203,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     rows: QueryBuilderRowType[];
     level: number;
     savedQueries: QueryRecord[];
+    refreshDataSource = signal<number>(0);
     queryDdList: QueryRecord[];
     quickFindDetails: QueryDetailsType;
     supplierField: number;
@@ -1721,6 +1722,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             } else {
                 $log.info('query deleted successfully');
                 this.getUserSavedQueries().then((data) => {
+                    this.refreshDataSource.update(v => v + 1);
                     if (data) {
                         if (this.defaultQuery && this.defaultQuery.details && this.defaultQuery.details.conditions) {
                             this.runQuery(this.defaultQuery, 'QB');
