@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import BaseComponentController from '../../../baseComponent.controller';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild, signal, viewChild, effect } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild, effect } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MdManufacturingPlanListService } from './mdManufacturingPlanList.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
@@ -54,10 +54,9 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
     sortOptions: any = null;
     stateParams: any;
 
-    // ✅ Component-specific refresh signal for OnPush change detection
-    private readonly refreshListGrid = signal<number>(0);
+    readonly refreshDataSource = signal<number>(0);
 
-    constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, protected router: Router, private activatedRoute: ActivatedRoute, navigationService: NavigationService, private cdr: ChangeDetectorRef) {
+    constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, protected router: Router, private activatedRoute: ActivatedRoute, navigationService: NavigationService) {
         super("mdManufacturingPlanList", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, router);
         this.angularDataService = angularDataService;
         this.domain = mdManufacturingPlanDomain;
@@ -112,12 +111,6 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         this.domain.lockedSn = 0;
         this.domain.lockedByOther = false;
 
-        // ✅ Watch refresh signal and trigger change detection
-        effect(() => {
-            this.refreshListGrid();  // Track THIS component's signal
-            this.cdr.markForCheck();  // Trigger OnPush change detection
-        });
-
         // Setup effect for grid initialization
         effect(() => {
             const gridRef = this.mfgPlanListGrid();
@@ -171,7 +164,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
                 this.domain.currentRecordIndex.set(0);
                 this.updateMapsource();
                 // ✅ Trigger change detection for OnPush
-                this.refreshListGrid.update(v => v + 1);
+                this.refreshDataSource.update(v => v + 1);
             }
         });
     }
@@ -206,7 +199,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
                 this.domain.currentRecordIndex.set(0);
                 this.updateMapsource();
                 // ✅ Trigger change detection for OnPush
-                this.refreshListGrid.update(v => v + 1);
+                this.refreshDataSource.update(v => v + 1);
                 if (tempData.length > 0) {
                     this.domain.currentSelectedRecord = lodash.cloneDeep(tempData[0]);
                     this.mdManufacturingPlanComponent.getManufacturingPlanRouteCodeData();
