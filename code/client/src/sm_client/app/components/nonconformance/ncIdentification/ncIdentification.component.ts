@@ -3257,7 +3257,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncRecord.ncQtyNc = parseInt(this.ncRecord.ncRecNum);
             }
             this.setPartExtendedCost();
+            this.refreshDataSource.update(v => v + 1);
         }, 0);
+        this.refreshDataSource.update(v => v + 1);
     }
 
     receiverModified(): void {
@@ -3438,6 +3440,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
 
         this.setPartExtendedCost();
+        this.refreshDataSource.update(v => v + 1);
     }
 
     nullIfNotPos(num: number): number {
