@@ -711,6 +711,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView());
 			// this.updateUiElementDataSource();
 		this.assingViewDataSources(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView());
+			this.refreshDataSource.update(v => v + 1);
 			this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
 			setTimeout(() => {
 			this.loadMemoTextForLetter(this.caLineItem());
