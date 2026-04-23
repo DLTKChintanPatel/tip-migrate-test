@@ -231,16 +231,24 @@
       </column>
     </property>
     <property name="pin" type="string">
-      <column length="64" name="PIN"/>
+      <column length="64" name="PIN">
+        <comment>PIN: Hashed PIN value for FAA PIN authentication.</comment>
+      </column>
     </property>
     <property name="pinSalt" type="string">
-      <column length="64" name="PIN_SALT"/>
+      <column length="64" name="PIN_SALT">
+        <comment>PIN Salt: Salt used for PIN hashing.</comment>
+      </column>
     </property>
     <property name="pinChgDate" type="timestamp">
-      <column length="7" name="PIN_CHG_DATE"/>
+      <column length="7" name="PIN_CHG_DATE">
+        <comment>PIN Change Date: Date/Time the PIN was last changed.</comment>
+      </column>
     </property>
     <property name="chgPinNextLogin" type="string">
-      <column length="1" name="CHG_PIN_NEXT_LOGIN"/>
+      <column length="1" name="CHG_PIN_NEXT_LOGIN" default="'F'">
+        <comment>Force Change PIN Next Login: If set to T, the PIN must be changed before the next login.</comment>
+      </column>
     </property>
   </class>
 

@@ -136,99 +136,234 @@
     </div>
 </div>
 
-<!-- Change password Modal -->
-<div class="modal" id="modifyPassword" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 165px;">
-        <div class="modal-content" style="height:300px;width:500px;">
+<!-- Password and PIN Combined Modal -->
+<!-- <div class="modal" id="passwordAndPin" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document"
+        style="margin-top: 165px; margin-left: auto; margin-right: auto; width:420px;"> -->
+<ng-template #passwordAndPinModal>
+    <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title " attr.title="{{lang().SET_PASSWORD}}">
-                    <div class="fixed-length" style="width: 270px;">{{lang().SET_PASSWORD}}</div>
+                <h5 class="modal-title"
+                    attr.title="{{isPinEnabled ? lang().PASSWORD_AND_PIN : lang().PASSWORD}}">
+                    <div class="fixed-length" style="width: 270px; font-weight: bold;">{{isPinEnabled ? lang().PASSWORD_AND_PIN : lang().PASSWORD}}</div>
                 </h5>
+                <button type="button" class="close" (click)="closePasswordAndPinModal()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
             <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-5" >
-                                <label for="passWord">{{lang().ENTER_YOUR_PASSWORD}}</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <input type="password" id="passWord" [hidden]="modifyPassword.ssoUser" [(ngModel)]="modifyPassword.password"
-                                (focus)="helpModalListener(lang().ENTER_YOUR_PASSWORD, 'ENTER_YOUR_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:2')" (blur)="authenticateCurrentlyLoggedInUser()"
-                                (ngModelChange)="modifyPassModalPasswordFieldChanged()"/>
-                                <input type="text" id="passWord" [hidden]="!modifyPassword.ssoUser" [(ngModel)]="modifyPassword.password"
-                                (focus)="helpModalListener(lang().ENTER_YOUR_PASSWORD, 'ENTER_YOUR_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:2')" readonly/>
-                            </div>
+                <!-- Tabs -->
+                <div style="display:flex; margin-bottom:15px;">
+                    <span style="padding:8px 16px; margin-right:4px;"
+                        [style.border-bottom]="activeTab === 'password' ? '3px solid #2F5D8E' : '3px solid transparent'"
+                        [style.color]="activeTab !== 'password' ? '#bbb' : '#2F5D8E'"
+                        [style.font-weight]="activeTab === 'password' ? 'bold' : 'normal'"
+                        [style.cursor]="activeTab !== 'password' ? 'not-allowed' : 'default'"
+                        [style.pointer-events]="activeTab !== 'password' ? 'none' : 'auto'">
+                        {{lang().PASSWORD}}
+                    </span>
+                    <span style="padding:8px 16px;"
+                        [style.border-bottom]="activeTab === 'pin' ? '3px solid #2F5D8E' : '3px solid transparent'"
+                        [style.color]="(!isPinEnabled || activeTab !== 'pin') ? '#bbb' : '#2F5D8E'"
+                        [style.font-weight]="activeTab === 'pin' ? 'bold' : 'normal'"
+                        [style.cursor]="(!isPinEnabled || activeTab !== 'pin') ? 'not-allowed' : 'default'"
+                        [style.pointer-events]="(!isPinEnabled || activeTab !== 'pin') ? 'none' : 'auto'"
+                        [title]="!isPinEnabled ? (lang().PIN_DISABLED || 'PIN functionality is not enabled') : ''">
+                        {{lang().PIN}}
+                    </span>
+                </div>
+                
+                <!-- Password Tab -->
+                <div *ngIf="activeTab === 'password'">
+                    <div class="form-group">
+                        <label for="passWord">{{lang().ENTER_YOUR_PASSWORD}}</label>
+                        <input type="password" class="form-control" id="passWord" [hidden]="modifyPassword.ssoUser"
+                            [(ngModel)]="modifyPassword.password" [class.has-error]="passwordTabAuthError()"
+                            (focus)="helpModalListener(lang().ENTER_YOUR_PASSWORD, 'ENTER_YOUR_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:2')"
+                            (blur)="authenticateCurrentlyLoggedInUser()" (keydown.enter)="authenticateCurrentlyLoggedInUser()"
+                            (ngModelChange)="modifyPassModalPasswordFieldChanged()" />
+                        <input type="text" class="form-control" id="passWord" [hidden]="!modifyPassword.ssoUser"
+                            [(ngModel)]="modifyPassword.password"
+                            (focus)="helpModalListener(lang().ENTER_YOUR_PASSWORD, 'ENTER_YOUR_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:2')"
+                            readonly />
+                        <small *ngIf="passwordTabAuthError()" style="color:red;">
+                            {{lang().YOUR_PASSWORD_IS_INCORRECT}}
+                        </small>
                         </div>
-                        <div class="row">
-                            <div class="col-sm-5">
-                                <label for="loginId">{{lang().USERNAME}}</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <input type="text" id="loginId" [(ngModel)]="modifyPassword.loginIdToChangePassword" readonly  name="loginId" name="loginId" autocomplete="off"
-                                (focus)="helpModalListener(lang().USERNAME, 'USERNAME', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:3')"/>
-                            </div>
+                        <div class="form-group">
+                            <label for="loginId">{{lang().USERNAME}}</label>
+                            <input type="text" class="form-control" id="loginId" [(ngModel)]="modifyPassword.loginIdToChangePassword" readonly
+                                name="loginId" autocomplete="off"
+                                (focus)="helpModalListener(lang().USERNAME, 'USERNAME', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:3')" />
                         </div>
-                        <div class="row">
-                            <div class="col-sm-5" >
-                                <label for="newPassword">{{lang().NEW_PASSWORD}}</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <input type="password" id="newPassword" [(ngModel)]="modifyPassword.newpassword"
-                                (focus)="helpModalListener(lang().NEW_PASSWORD, 'NEW_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:4')"
-                                [disabled]="!currentLoggedInUserAuthenticated"/>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-5" >
-                                <label for="confirmPassword">{{lang().RE_ENTER_PASSWORD}}</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <input type="password" id="confirmPassword" [(ngModel)]="modifyPassword.confirmpassword"
-                                (focus)="helpModalListener(lang().RE_ENTER_PASSWORD, 'RE_ENTER_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:5')"
-                                [disabled]="!currentLoggedInUserAuthenticated"/>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-10">
-                                <!-- <div dx-check-box="{value: false}" [(ngModel)]="modifyPassword.chgPwNextLogin"></div> -->
-
-                                <dx-check-box
-                                    id="chgPwNextLogin" 
-                                    name="chgPwNextLogin"
-                                    [(value)]="modifyPassword.chgPwNextLogin" 
-                                    class="dx-check-box-font-fix"
-                                    ></dx-check-box>
-                                <label>{{lang().FORCE_CHANGE_NEXT_LOGIN}}</label>
-                            </div>
+                    <div class="form-group">
+                        <label for="newPassword">{{lang().NEW_PASSWORD}}</label>
+                        <input type="password" class="form-control" id="newPassword" [(ngModel)]="modifyPassword.newpassword"
+                            (focus)="helpModalListener(lang().NEW_PASSWORD, 'NEW_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:4')"
+                            [disabled]="!passwordTabAuthenticated()" />
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">{{lang().RE_ENTER_PASSWORD}}</label>
+                        <input type="password" class="form-control" id="confirmPassword" [(ngModel)]="modifyPassword.confirmpassword"
+                            (focus)="helpModalListener(lang().RE_ENTER_PASSWORD, 'RE_ENTER_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:5')"
+                            [disabled]="!passwordTabAuthenticated()" />
+                    </div>
+                    <div class="form-group">
+                        <dx-check-box id="chgPwNextLogin" name="chgPwNextLogin" [(value)]="modifyPassword.chgPwNextLogin"
+                            class="dx-check-box-font-fix"></dx-check-box>
+                        <label>{{lang().FORCE_CHANGE_NEXT_LOGIN}}</label>
+                    </div>
+                    </div>
+<!-- PIN Tab -->
+<div *ngIf="activeTab === 'pin'">
+    <div class="form-group">
+        <label for="pinPassword">{{lang().ENTER_YOUR_PASSWORD}}</label>
+        <div style="position:relative;">
+            <input [type]="showPinPassword() ? 'text' : 'password'" class="form-control" id="pinPassword"
+                [(ngModel)]="resetPin.password" [class.has-error]="pinTabAuthError()"
+                (blur)="authenticateCurrentlyLoggedInUser()" (keydown.enter)="authenticateCurrentlyLoggedInUser()"
+                (ngModelChange)="modifyPassModalPasswordFieldChanged()" autocomplete="off"
+                style="padding-right:32px;" />
+            <button type="button" class="pin-eye-btn" tabindex="-1"
+                (click)="togglePinPasswordVisibility(); $event.stopPropagation()">
+                <svg *ngIf="!showPinPassword()" xmlns="http://www.w3.org/2000/svg"
+                     width="18" height="18" viewBox="0 0 24 24"
+                     fill="none" stroke="#337ab7" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     style="display:block;">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg *ngIf="showPinPassword()" xmlns="http://www.w3.org/2000/svg"
+                     width="18" height="18" viewBox="0 0 24 24"
+                     fill="none" stroke="#337ab7" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     style="display:block;">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+            </button>
+        </div>
+        <small *ngIf="pinTabAuthError()" style="color:red;">
+            {{lang().YOUR_PASSWORD_IS_INCORRECT}}
+        </small>
+        </div>
+                    <div class="form-group">
+                        <label for="pinUserId">{{lang().USER_ID}}</label>
+                        <input type="text" class="form-control" id="pinUserId" [(ngModel)]="resetPin.loginIdToChangePin" readonly
+                            autocomplete="off" />
+                    </div>
+                    <div class="form-group">
+                        <label for="newPin">{{lang().NEW_PIN}}
+                            <span class="pin-info-tooltip-wrapper" style="margin-left:4px;">
+                                <span class="glyphicon glyphicon-info-sign" style="cursor:help;font-size:smaller;color:#307ABB;"></span>
+                                <span class="pin-tooltip-text">
+                                    <ul>
+                                        <li>{{pinLengthTooltipMessage}}</li>
+                                        <li *ngIf="enforcePinComplexity">{{lang().NEW_PIN_RULE_MIX}}</li>
+                                        <li *ngIf="enforcePinComplexity">{{lang().NEW_PIN_RULE_NO_REPEAT}}</li>
+                                        <li *ngIf="enforcePinComplexity">{{lang().NEW_PIN_RULE_NO_SEQUENTIAL}}</li>
+                                        <li *ngIf="pinHistoryCount > 0">{{pinHistoryTooltipMessage}}</li>
+                                    </ul>
+                                </span>
+                            </span>
+                        </label>
+                        <div style="position:relative;">
+                            <input [type]="showNewPin() ? 'text' : 'password'" class="form-control" id="newPin" style="padding-right:32px;"
+                                [(ngModel)]="resetPin.newPin" [disabled]="!pinTabAuthenticated()" autocomplete="off" />
+                            <button type="button" class="pin-eye-btn" tabindex="-1"
+                                (click)="toggleNewPinVisibility(); $event.stopPropagation()">
+                                <svg *ngIf="!showNewPin()" xmlns="http://www.w3.org/2000/svg"
+                                     width="18" height="18" viewBox="0 0 24 24"
+                                     fill="none" stroke="#337ab7" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round"
+                                     style="display:block;">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                <svg *ngIf="showNewPin()" xmlns="http://www.w3.org/2000/svg"
+                                     width="18" height="18" viewBox="0 0 24 24"
+                                     fill="none" stroke="#337ab7" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round"
+                                     style="display:block;">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                                    <line x1="1" y1="1" x2="23" y2="23"/>
+                                </svg>
+                            </button>
                         </div>
                     </div>
-                    <div style="margin-top:10px" align="center">
-                        <button id='loginIdButton10' class="btn btn-primary" type="button" (click)="changePassword()" attr.title="{{lang().SUBMIT}}">
-                            <div class="fixed-length" style="width: 60px;">{{lang().OK}} </div>
-                        </button>
-                        <button id='loginIdButton11' class="btn btn-default" type="button" data-dismiss="modal" attr.title="{{lang().CANCEL}}">
-                            <div class="fixed-length" style="width: 60px;">{{lang().CANCEL}} </div>
-                        </button>
+                    <div class="form-group">
+                        <label for="reEnterPin">{{lang().RE_ENTER_PIN}}</label>
+                        <div style="position:relative;">
+                            <input [type]="showReEnterPin() ? 'text' : 'password'" class="form-control" id="reEnterPin"
+                                style="padding-right:32px;" [(ngModel)]="resetPin.reEnterPin" [disabled]="!pinTabAuthenticated()"
+                                (blur)="checkReEnterPinMatch()" autocomplete="off"
+                                (ngModelChange)="pinMismatchError.set(false)" />
+                            <button type="button" class="pin-eye-btn" tabindex="-1"
+                                (click)="toggleReEnterPinVisibility(); $event.stopPropagation()">
+                                <svg *ngIf="!showReEnterPin()" xmlns="http://www.w3.org/2000/svg"
+                                     width="18" height="18" viewBox="0 0 24 24"
+                                     fill="none" stroke="#337ab7" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round"
+                                     style="display:block;">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                <svg *ngIf="showReEnterPin()" xmlns="http://www.w3.org/2000/svg"
+                                     width="18" height="18" viewBox="0 0 24 24"
+                                     fill="none" stroke="#337ab7" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round"
+                                     style="display:block;">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                                    <line x1="1" y1="1" x2="23" y2="23"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <small *ngIf="pinMismatchError()" style="color:red;">{{lang().PIN_DOES_NOT_MATCH}}</small>
+                        </div>
+                        <div class="form-group">
+                            <dx-check-box
+                            id="chgPinNextLogin"
+                            name="chgPinNextLogin"
+                            [(value)]="resetPin.chgPinNextLogin"
+                            class="dx-check-box-font-fix">
+                        </dx-check-box>
+                        <label>{{lang().FORCE_CHANGE_NEXT_LOGIN}}</label>
                     </div>
+                </div>
+<!-- Footer Buttons -->
+<div style="margin-top:15px;" align="center">
+    <button id='loginIdButton10' class="btn btn-primary" type="button" (click)="submitPasswordAndPin()"
+        attr.title="{{lang().SUBMIT}}">
+        <div class="fixed-length" style="width: 60px;">{{lang().SUBMIT}}</div>
+    </button>
+                    <button id='loginIdButton11' class="btn btn-default" type="button" (click)="closePasswordAndPinModal()"
+                        attr.title="{{lang().CANCEL}}">
+                        <div class="fixed-length" style="width: 60px;">{{lang().CANCEL}}</div>
+                    </button>
                 </div>
             </div>
         </div>
-    </div>
-</div>
+</ng-template>
+<!-- </div>
+</div> -->
 
-<!-- Password Change Success -->
+<!-- Password / PIN Change Success -->
 <div class="modal" id="successUpdate" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" style="margin-top: 165px;" role="document">
+    <div class="modal-dialog" style="margin-top: 165px; width: 400px; margin-left: auto; margin-right: auto;" role="document">
         <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;">
-                {{lang().PW_CHANGE_SUCCESS}}
-                <br />
-            </div>
-            <div class="modal-footer">
-                <button id='loginIdButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}">
-                    <div class="fixed-length" style="width:30px;">{{lang().OK}}</div>
+            <div class="modal-header" style="border-bottom: none; padding-bottom: 0;">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
                 </button>
+            </div>
+            <div class="modal-body" style="text-align: center; padding: 10px 20px 30px;">
+                <p style="font-size: 16px; margin-bottom: 20px;">
+                    {{activeTab === 'pin' ? lang().PIN_CHANGE_SUCCESS : lang().PW_CHANGE_SUCCESS}}
+                </p>
+                <div style="display: inline-flex; align-items: center; justify-content: center; width: 70px; height: 70px; background-color: #28a745; border-radius: 50%;">
+                    <span class="glyphicon glyphicon-ok" style="color: white; font-size: 36px;"></span>
+                </div>
             </div>
         </div>
     </div>
@@ -239,7 +374,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{lang().PW_CHANGE_FAILED}}
+                {{activeTab === 'pin' ? lang().PIN_CHANGE_FAILED : lang().PW_CHANGE_FAILED}}
                 <br /> {{error}}
             </div>
             <div class="modal-footer">

@@ -188,14 +188,15 @@ public class UserDAO extends BaseDAO {
             // Insert Audit trail record
             AcIdsAudit acIdsAudit = new AcIdsAudit();
             PropertyHelper.copyProperties(acIds, acIdsAudit, PropertyHelper.getNullPropertyNames(acIds));
+            acIdsAudit.setPinChged("F");
             session.save(acIdsAudit);
             result = true;
         } finally {
-            
+
         }
         return result;
     }
-    public Boolean updatePin(String loginid, String pin, String pinSalt, String whoModified) throws SQLException {
+    public Boolean UpdatePin(String loginid, String pin, String pinSalt, String whoModified, String chgPinNextLogin) throws SQLException {
         Date chgDate = dateUtils.getCurrentUTCDate();
         boolean result = false;
         Session session = sessionFactory.getCurrentSession();
@@ -206,6 +207,9 @@ public class UserDAO extends BaseDAO {
         acIds.setPinSalt(pinSalt);
         acIds.setPinChgDate(chgDate);
         acIds.setChgPinNextLogin("F");
+        if (!StringHelper.isNullorEmpty(chgPinNextLogin)) {
+            acIds.setChgPinNextLogin(chgPinNextLogin);
+        }
         acIds.setWhoModified(whoModified);
         acIds.setDateModified(chgDate);
         acIds.setRevision(acIds.getRevision() + 1);
@@ -217,6 +221,7 @@ public class UserDAO extends BaseDAO {
             session.save(acIdsAudit);
             result = true;
         } finally {
+
         }
         return result;
     }
@@ -254,6 +259,24 @@ public class UserDAO extends BaseDAO {
         return response;
      }
         
+    public List<AcIdsPwAndSaltDTO> getOldPins(String loginId, int maxNumPins) {
+        List<AcIdsPwAndSaltDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT PIN, PIN_SALT FROM AC_IDS_AUDIT WHERE LOGINID = :loginId AND PIN_CHGED='T' ORDER BY REVISION DESC");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        query.setMaxResults(maxNumPins);
+        List<Object[]> qlist = query.list();
+        for (Object[] item : qlist) {
+            AcIdsPwAndSaltDTO dto = new AcIdsPwAndSaltDTO();
+            dto.setPasswd((String) item[0]);
+            dto.setPasswdSalt((String) item[1]);
+            response.add(dto);
+        }
+        return response;
+    }
+
     public String getDeptForUser(String businessUnit, String loginId){
         if (businessUnit == null || loginId == null){
             return null;//Malformed input.

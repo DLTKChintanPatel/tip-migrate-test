@@ -45,4 +45,6 @@ export interface AcIdsDTO {
     receiveSfeEmail?: string;
     acIdsCommentText?: string;
     acIdsCommentTextUpdated?: boolean;
+    pin?: string;
+    chgPinNextLogin?: string | boolean;
 }

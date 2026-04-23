@@ -2854,6 +2854,7 @@ import { setDefaultBUResponseDTO } from './dto/setDefaultBUResponseDTO.model';
 import { UserChangePasswordRequestDTO } from './dto/userChangePasswordRequestDTO.model';
 import { UserChangePasswordResponseDTO } from './dto/userChangePasswordResponseDTO.model';
 import { OtherUserChangePasswordRequestDTO } from './dto/otherUserChangePasswordRequestDTO.model';
+import { OtherUserChangePinRequestDTO } from './dto/otherUserChangePinRequestDTO.model';
 import { User } from '../user/user';
 import { SetGridLayoutResponseDTO } from './dto/setGridLayoutResponseDTO.model';
 import { DMVoidDocumentRequestDTO } from './dto/dMVoidDocumentRequestDTO.model';
@@ -13157,6 +13158,22 @@ export class AngularDataService {
 
     changeOtherPassword(userInfo: OtherUserChangePasswordRequestDTO) {
         return this.doPut<UserChangePasswordResponseDTO>('changeOtherUserPassword', userInfo).pipe(map(response => response.body));
+    }
+
+    changeOtherUserPin(userInfo: OtherUserChangePinRequestDTO) {
+        return this.doPut<UserChangePasswordResponseDTO>('changeOtherUserPin', userInfo).pipe(map(response => response.body));
+    }
+
+    checkPinHistory(userInfo: OtherUserChangePinRequestDTO) {
+        return this.doPut<UserChangePasswordResponseDTO>('checkPinHistory', userInfo).pipe(map(response => response.body));
+    }
+
+    authenticatePin(userInfo: OtherUserChangePinRequestDTO) {
+        return this.doPut<UserChangePasswordResponseDTO>('authenticatePin', userInfo).pipe(map(response => response.body));
+    }
+
+    changePin(userInfo: OtherUserChangePinRequestDTO) {
+        return this.doPut<UserChangePasswordResponseDTO>('changePin', userInfo).pipe(map(response => response.body));
     }
 
     supervisorAuthenticateForSamlUsers(params: SupervisorAuthenticateRequestDTO) {
