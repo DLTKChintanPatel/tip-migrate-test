@@ -632,6 +632,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                 }
                 // this.updateViews();
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
+                this.refreshDataSource.update(v => v + 1);
             });
         });
     }
