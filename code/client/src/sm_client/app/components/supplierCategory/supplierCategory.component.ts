@@ -1785,13 +1785,15 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 }
                 break;
             default:
-                if(!this.domain.generalUILayoutChanged) {
+                if (this.uiConfigTabActive && !this.domain.saveDataDisable) {
+                    this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
+                } else {
                     this.uiConfigTabActive = false;
                     setTimeout(()=> {
                         this.openTab(event, tabId);
                     }, 300);
+                    this.navigate(['/app/suppliercategory']);
                 }
-                this.navigate(['/app/suppliercategory']);
                 break;
         }
     }
@@ -1838,14 +1840,16 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     }
 
     openHistoryTab(event: Event): void {
-        if(!this.domain.generalUILayoutChanged) {
-            this.uiConfigTabActive = false;
-            let dataGrid: dxDataGrid = this.historyGrid.getGridInstance();
-            setTimeout(()=> {
-                dataGrid.refresh();
-                this.openTab(event, 'history');
-            }, 300);
+        if (this.uiConfigTabActive && !this.domain.saveDataDisable) {
+            this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
+            return;
         }
+        this.uiConfigTabActive = false;
+        let dataGrid: dxDataGrid = this.historyGrid.getGridInstance();
+        setTimeout(()=> {
+            dataGrid.refresh();
+            this.openTab(event, 'history');
+        }, 300);
         this.navigate(['/app/suppliercategory']);
     }
 
