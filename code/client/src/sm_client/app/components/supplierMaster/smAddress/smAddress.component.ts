@@ -1493,6 +1493,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             case "stateChange":
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.isFromSupplierCategoryUIConfig() && !this.supplierCategoryDomain.saveDataDisable) {
+                    this.showWarningMessage("SAVE_DATA_WARNING");
+                    return false;
+                }
                 if (this.domain.dataEdited) {
                     this.showMessageBox("WARN_ON_NAVIGATION", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
