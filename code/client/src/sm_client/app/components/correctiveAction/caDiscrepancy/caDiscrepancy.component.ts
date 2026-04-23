@@ -708,13 +708,25 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			this.eraAttachSettings = { ...this.eraAttachSettings, attachmentGrp: this.caLineItem().eraAttachmentGrp };
 			this.containmentAttachSettings = { ...this.containmentAttachSettings, attachmentGrp: this.caLineItem().containAttachmentGrp };
 			this.riskAssessmentAttachSettings = { ...this.riskAssessmentAttachSettings, attachmentGrp: this.caLineItem().riskAttachmentGrp };
-			const descEl = this.lookUpUIElementById().get("descriptionText");
+			// BUG FIX [2655310]: The caLineItem effect creates spread copies of element objects in the view
+			// signals. lookUpUIElementById still maps to the original elements (built at layout load time).
+			// Updating via lookUpUIElementById would update the originals, not the spread copies that
+			// tip-qa-ui holds. Search the current view signals instead so the correct element is updated.
+			const allCurrentViews = [
+				...this.generalView(),
+				...this.responseActionView(),
+				...this.containmentActionView(),
+				...this.riskAssessmentView(),
+				...this.adminDrawerView(),
+				...this.popupView()
+			];
+			const descEl = allCurrentViews.find(el => el.id === "descriptionText");
 			if (descEl) descEl.attachmentSettings = this.discrepancyAttachSettings;
-			const eraEl = this.lookUpUIElementById().get("eraText");
+			const eraEl = allCurrentViews.find(el => el.id === "eraText");
 			if (eraEl) eraEl.attachmentSettings = this.eraAttachSettings;
-			const containEl = this.lookUpUIElementById().get("containmentText");
+			const containEl = allCurrentViews.find(el => el.id === "containmentText");
 			if (containEl) containEl.attachmentSettings = this.containmentAttachSettings;
-			const riskEl = this.lookUpUIElementById().get("riskAssessmentText");
+			const riskEl = allCurrentViews.find(el => el.id === "riskAssessmentText");
 			if (riskEl) riskEl.attachmentSettings = this.riskAssessmentAttachSettings;
 			// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView());
 			// this.updateUiElementDataSource();
