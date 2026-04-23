@@ -551,6 +551,27 @@ public class DelaSQLiteRepository {
     }
 
     /**
+     * Update dm_status for a specific (DMSN, BUSINESS_UNIT) row in dela_documents.
+     * Called by ObsoleteCleanupTasklet to mark OBS documents as 'V' so that
+     * DelaPermissionFilterService can apply alwViewObsDoc filtering at query time.
+     *
+     * @param dmsn         Document serial number
+     * @param businessUnit Business unit
+     * @param status       New dm_status value (e.g. 'V' for OBS/VD)
+     */
+    public void updateDmStatusForBu(String dmsn, String businessUnit, String status) {
+        try {
+            jdbcTemplate.update(
+                "UPDATE dela_documents SET dm_status = ? WHERE dmsn = ? AND business_unit = ?",
+                status, dmsn, businessUnit);
+            logger.info("Updated dm_status to '{}' for DMSN={} BU={}", status, dmsn, businessUnit);
+        } catch (Exception e) {
+            logger.error("Failed to update dm_status for DMSN={} BU={}", dmsn, businessUnit, e);
+            throw new RuntimeException("Failed to update dm_status", e);
+        }
+    }
+
+    /**
      * Delete document and all related data
      */
     public void deleteDocument(String dmsn) {
