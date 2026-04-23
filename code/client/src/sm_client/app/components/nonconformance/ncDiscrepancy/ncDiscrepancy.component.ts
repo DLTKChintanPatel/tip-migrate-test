@@ -2896,12 +2896,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.enableDisableTaskPlanButton();
         this.populateCodes();
         let defectPromise = this.loadDefectCodes();
-        this.getAllAttachments();
         let memoPromise = this.loadMemosForLine(this.currentLetterScope.currentNumber);
         Promise.all([ defectPromise, memoPromise ]).then(() => {
+            this.getAllAttachments();
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView(), this.childView(), this.popupView());
             this.combinedArrayOfAllSection.set([ this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView(), this.childView(), this.popupView() ]);
             this.updateUiElementDataSource();
+            this.refreshDataSource.update(v => v + 1);
         });
     }
 
@@ -4518,8 +4519,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     openWcaComments(): void {
         this.caCommentsModel.set("");
-        this.causeAttachmentSettings.attachmentGrp = 0;
-        this.caAttachmentSettings.attachmentGrp = 0;
+        this.causeAttachmentSettings = { ...this.causeAttachmentSettings, attachmentGrp: 0 };
+        this.caAttachmentSettings = { ...this.caAttachmentSettings, attachmentGrp: 0 };
         this.prevCauseAttachGrp = 0;
         this.prevCaAttachGrp = 0;
         showModal('#wcaCommentModel');
@@ -4534,8 +4535,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data && data.nclineC) {
-                        this.causeAttachmentSettings.attachmentGrp = data.nclineC.attachGrpCause;
-                        this.caAttachmentSettings.attachmentGrp = data.nclineC.attachGrpCa;
+                        this.causeAttachmentSettings = { ...this.causeAttachmentSettings, attachmentGrp: data.nclineC.attachGrpCause };
+                        this.caAttachmentSettings = { ...this.caAttachmentSettings, attachmentGrp: data.nclineC.attachGrpCa };
                         this.prevCauseAttachGrp = data.nclineC.attachGrpCause;
                         this.prevCaAttachGrp = data.nclineC.attachGrpCa;
                         let params1: MemoRequestDTO = {
@@ -4588,11 +4589,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     saveCauseAttachment(attach: number): void {
-        this.causeAttachmentSettings.attachmentGrp = attach;
+        this.causeAttachmentSettings = { ...this.causeAttachmentSettings, attachmentGrp: attach };
     }
 
     saveCaAttachment(attach: number): void {
-        this.caAttachmentSettings.attachmentGrp = attach;
+        this.caAttachmentSettings = { ...this.caAttachmentSettings, attachmentGrp: attach };
     }
 
     setEditorConfigCa(): void {
@@ -5873,9 +5874,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     getAllAttachments() {
-		this.discrepancyAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-        this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
-	}
+        this.discrepancyAttachSettings = { ...this.discrepancyAttachSettings, attachmentGrp: this.ncLineItem.attachmentGrp };
+        const ncDescEl = this.lookUpUIElementById?.get("ncDesc");
+        if (ncDescEl) ncDescEl.attachmentSettings = this.discrepancyAttachSettings;
+
+        this.investigationAttachSettings = { ...this.investigationAttachSettings, attachmentGrp: this.ncLineItem.attachmentGrpInvestigation };
+        const ncInvestEl = this.lookUpUIElementById?.get("ncInvestigation");
+        if (ncInvestEl) ncInvestEl.attachmentSettings = this.investigationAttachSettings;
+    }
 
     updateDmWhereUsedListForNcDiscrepancy(): void {
         let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
