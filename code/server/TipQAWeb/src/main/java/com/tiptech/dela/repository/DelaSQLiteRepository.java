@@ -332,6 +332,7 @@ public class DelaSQLiteRepository {
                 "  chunk_text TEXT NOT NULL," +
                 "  chunk_tokens INTEGER," +
                 "  vector_id TEXT," +
+                "  business_unit TEXT," +
                 "  created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP," +
                 "  FOREIGN KEY (dmsn) REFERENCES dela_documents(dmsn) ON DELETE CASCADE" +
                 ")"
@@ -632,6 +633,22 @@ public class DelaSQLiteRepository {
         } catch (Exception e) {
             logger.error("Full-text search failed for query: {}", query, e);
             return List.of();
+        }
+    }
+
+    /**
+     * Delete all chunks for a (DMSN, business unit) pair before re-indexing.
+     * Called by DMSDocumentWriter before inserting fresh chunks so that
+     * repeated re-indexing does not accumulate stale chunk rows.
+     */
+    public void deleteChunksForDocument(String dmsn, String businessUnit) {
+        try {
+            jdbcTemplate.update(
+                "DELETE FROM dela_document_chunks WHERE dmsn = ? AND business_unit = ?",
+                dmsn, businessUnit
+            );
+        } catch (Exception e) {
+            logger.warn("Failed to delete existing chunks for DMSN={} BU={}: {}", dmsn, businessUnit, e.getMessage());
         }
     }
 
