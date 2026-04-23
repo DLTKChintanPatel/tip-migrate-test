@@ -1,7 +1,7 @@
 'use strict';
 import * as lodash from 'lodash';
 import { Router } from '@angular/router';
-import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
+import { OnInit, OnDestroy, ViewChild, Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -47,7 +47,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
     siteCodeList: string[];
     businessUnit: string;
 
-    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, letterDistributionFormViewService: LetterDistributionFormViewService, tipSharedService: TipSharedService, router: Router) {
+    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, letterDistributionFormViewService: LetterDistributionFormViewService, tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef) {
         super('letterdistributionformview', letterDistributionDomain, letterDistributionService, tipSharedService, router);
         this.letterDistributionFormViewService = letterDistributionFormViewService;
     }
@@ -66,6 +66,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
         this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.changeRecordTo(this.domain.getCurrentSelectedRecord());
             this.updateSiteCode();
+            this.cdr.detectChanges();
         });
 
         this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
