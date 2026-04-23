@@ -191,6 +191,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
                         this.resetRecordSubscription(this.domain.oldRouteCode.grouteCodePk, data.routeCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
                     }
                     this.domain.routingData.gRouteCode = data.routeCode;
+                    this.mdManufacturingPlanRoutingComponent.routingDataVersion.update(v => v + 1);
                     this.domain.routingData.operationSteps = data.operationSteps;
                     this.domain.clonedRoutingData = lodash.cloneDeep(this.domain.routingData);
                     this.setGRouteCode();
@@ -230,6 +231,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
                     //There are few cases where the application wants to access gRouteCode property from
                     // routinData object but in case of reactivation, routingData object does not have gRouteCode object as property
                     this.domain.routingData.gRouteCode = data.routeCode;
+                    this.mdManufacturingPlanRoutingComponent.routingDataVersion.update(v => v + 1);
                     this.setGRouteCode();
                     if (data.routeCode) {
                         this.mdManufacturingPlanRoutingComponent.populateRouteFieldsOfCurrentSelectedPlan(data.routeCode, data.updatedPlan);
@@ -246,6 +248,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
     }
 
     allowUpdatingRoute() {
+        this.mdManufacturingPlanRoutingComponent.routingDataVersion();
         return !this.domain.findRoutingStart() && !this.domain.routeScreenReadOnly() && !objectIsEmpty(this.domain.routingData.gRouteCode)
         && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW';
     }

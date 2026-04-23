@@ -627,6 +627,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	setIsStatusViewOnly(disabled: boolean) {
+		if (!disabled && this.domain.lockedByOther()) { disabled = true; }
 		this.isStatusViewOnly = disabled || !this.domain.relatedCaTypeAllowsEdit;
 	}
 

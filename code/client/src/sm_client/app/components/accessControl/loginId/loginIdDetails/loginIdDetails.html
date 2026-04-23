@@ -397,21 +397,24 @@
                             </div>
                         </div>
                         <div class="row equal-margin">
-                            <div class="col-sm-7 col-md-7">
-                              
-
+                            <div class="col-sm-6 col-md-6">
                                 <dx-check-box
                                 (onValueChanged)="textBoxValueChange($event)"
-                                id="chgPwNextLoginValue" 
+                                id="chgPwNextLoginValue"
                                 name="chgPwNextLoginValue"
                                 [disabled]="isScreenReadOnly || domain.isScreenReadOnly()"
-                                [(value)]="domain.currentSelectedLoginIdDetail().chgPwNextLoginValue" 
+                                [(value)]="domain.currentSelectedLoginIdDetail().chgPwNextLoginValue"
                                 class="dx-check-box-font-fix"
                                 (focus)="helpModalListener(lang().FORCE_CHANGE_NEXT_LOGIN, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:28')"></dx-check-box>
                                 <label class="wrap-lablel equal-margin" attr.title="{{lang().FORCE_CHANGE_NEXT_LOGIN}}">{{lang().FORCE_CHANGE_NEXT_LOGIN}}</label>
                             </div>
-                            <div class="col-sm-4 col-md-4">
-                                <button id='loginIdDetailsButton9' class="btn" [disabled]="isScreenReadOnly || domain.isScreenReadOnly() || domain.isEditMode()" attr.title="{{lang().MODIFY_PASSWORD}}" (click)="openModifyPassword()">{{lang().MODIFY_PASSWORD}}</button>
+                            <div class="col-sm-5 col-md-5" style="display:flex; gap:5px;">
+                                <button id='loginIdDetailsButton9' class="btn"
+                                    [disabled]="isScreenReadOnly || domain.isScreenReadOnly() || domain.isEditMode()"
+                                    attr.title="{{lang().RESET_PASSWORD}}" (click)="openModifyPassword()">{{lang().RESET_PASSWORD}}</button>
+                                <button id='loginIdDetailsButton10' class="btn"
+                                    [disabled]="isScreenReadOnly || domain.isScreenReadOnly() || domain.isEditMode() || !isPinEnabled"
+                                    attr.title="{{lang().RESET_PIN}}" (click)="openResetPin()">{{lang().RESET_PIN}}</button>
                             </div>
                         </div>
                     </div>

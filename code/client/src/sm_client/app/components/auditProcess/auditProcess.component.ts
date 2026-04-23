@@ -1,6 +1,6 @@
 import { Router, RouterModule } from '@angular/router';
 import * as lodash from 'lodash';
-import { Component, OnDestroy, OnInit, ViewChild, signal } from "@angular/core";
+import { ChangeDetectionStrategy, Component, effect, OnDestroy, OnInit, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuditProcessCommonController } from "./auditProcessCommon.controller";
@@ -52,6 +52,7 @@ type ProcessReportOption = {
     selector: 'audit-process',
     templateUrl: './auditProcess.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterModule,
@@ -71,28 +72,36 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     amTypeListGridData = signal<AmType[]>([]);
     processReport = signal<ProcessReportOption>({});
 
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.domain.infoDrillDown.componentSetter(element);
-    }
-    @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
-    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    @ViewChild(GridComponent) amTypeListGridComponent: GridComponent;
+    infoDrillDownRef = viewChild(TipInfoDrilldownComponent);
+    tipEmailReportComponent = viewChild(TipEmailReportComponent);
+    tipDownloadFileComponent = viewChild(TipDownloadFileComponent);
+    amTypeListGridComponent = viewChild(GridComponent);
 
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
-    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
-        this.auditTrailComponent.componentSetter(element);
-    }
-    @ViewChild(TipPopupComponent) set tipPopupInit(element: TipPopupComponent) {
-        this.domain.tipPopupComponent.componentSetter(element);
-    }
-    
-    @ViewChild(AuditListComponent, { static: false }) auditListComponent: AuditListComponent;
+    auditTrailComponentRef = viewChild(TipAuditTrailComponent);
+
+    tipPopupRef = viewChild(TipPopupComponent);
+
+    auditListComponent = viewChild(AuditListComponent);
     
     private isNavigating: boolean = false;
     
     constructor(public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, protected router: Router) {
         super('auditProcess', auditProcessService, domain, tipSharedService, notificationService, router);
         this.amTypeListGridContainer = 'amTypeListGridContainer';
+
+        effect(() => {
+            const comp = this.infoDrillDownRef();
+            if (comp) this.domain.infoDrillDown.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.auditTrailComponentRef();
+            if (comp) this.auditTrailComponent.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.tipPopupRef();
+            if (comp) this.domain.tipPopupComponent.componentSetter(comp);
+        });
         this.userData = this.angularDataService.getUser().getUserData();
         this.domain.allAttachmentBarSettings = [];
 
@@ -134,7 +143,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     drilldownAssignedTo() {
-        this.viewInfoDrilldown(this.domain.assignedTo, this.lang().ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.domain.assignedTo(), this.lang().ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     canDeleteAudit() {
@@ -350,7 +359,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = this.amTypeListGridComponent.getGridInstance();
+            let dataGrid = this.amTypeListGridComponent().getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -388,7 +397,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (this.domain.getSelectedListRow()) {
             this.unlockAudit();
         }
-        let dataGrid = this.amTypeListGridComponent.getGridInstance();
+        let dataGrid = this.amTypeListGridComponent().getGridInstance();
         let selectedRow = dataGrid.getSelectedRowsData();
 
         let newAuditParams = {
@@ -648,13 +657,13 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     async emailReport() {
         const params = await this.prepParamsForReport();
         const listContainer = (params.reportOption != "listOfAllAm") ? "amsnList" : null;
-        this.tipEmailReportComponent.openEmailReport({emailClass: "AmReportRequestDTO", emailParams: params, listContainer: listContainer});
+        this.tipEmailReportComponent().openEmailReport({emailClass: "AmReportRequestDTO", emailParams: params, listContainer: listContainer});
     }
 
     async downloadProcessReport() {
         const params = await this.prepParamsForReport();
         const listContainer = (params.reportOption != "listOfAllAm") ? "amsnList" : null;
-        this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: params, listContainer: listContainer});
+        this.tipDownloadFileComponent().downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: params, listContainer: listContainer});
     }
 
     printRelAttachDisable() {
@@ -678,15 +687,15 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         const params = await this.prepParamsForReport();
         const listContainer = (params.reportOption != "listOfAllAm") ? "amsnList" : null;
         if (choice == 'download') {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: params, listContainer: listContainer});
+            this.tipDownloadFileComponent().downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: params, listContainer: listContainer});
         } else if (choice == 'email') {
-            this.tipEmailReportComponent.openEmailReport({emailClass: "AmReportRequestDTO", emailParams: params, listContainer: listContainer});
+            this.tipEmailReportComponent().openEmailReport({emailClass: "AmReportRequestDTO", emailParams: params, listContainer: listContainer});
         }
     }
 
     validateRequestData() {
         let isValid = true;
-        if (!this.domain.sequenceNumber) {
+        if (!this.domain.sequenceNumber()) {
             // TODO: Fix hlog usage - $log.info("Select Audit before continue.");
             isValid = false;
         }
@@ -696,9 +705,9 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     async prepParamsForReport() {
         let params: AmReportRequestDTO = {};
         const report = this.processReport();
-        params.amsn = this.domain.sequenceNumber;
+        params.amsn = this.domain.sequenceNumber();
         params.amNumber = "";
-        params.amBusinessUnit = this.domain.businessUnit
+        params.amBusinessUnit = this.domain.businessUnit();
         params.reportBusinessUnit = ((this.domain.amRecord && this.domain.amRecord.businessUnit) ? this.domain.amRecord.businessUnit : this.userData.businessUnit);
         params.amsnList = [];
         params.reportOption = report.reportOption;
@@ -708,7 +717,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             let selectedRows = this.domain.gridStateInfo?.allSelectedRows;
             params.amsnList = selectedRows.map(item => item.rowData.amsn);
         } else if(report.reportOption == "selectedHeaderAm") {
-            params.amsnList = [this.domain.sequenceNumber];
+            params.amsnList = [this.domain.sequenceNumber()];
         } else if(!report || !report.reportOption) {
             params.amsn = this.domain.selectedListRow.amsn;
         } else {
@@ -774,7 +783,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     showAuditTrail() {
         this.auditTrailComponent.loadComponent().then(element => {
-            element.showAuditTrail('AM', this.domain.sequenceNumber, this.userData.businessUnit)
+            element.showAuditTrail('AM', this.domain.sequenceNumber(), this.userData.businessUnit)
         });
     }
 

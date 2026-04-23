@@ -2350,7 +2350,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 resolve(this.llBomListGrid().getGridInstance().getSelectedRowKeys());
             };
             this.llBomModalOkEnabled.set(false);
-            if (!this.llBomListGridConfig) {
+            if (!this.llBomListGridConfig()) {
                 this.llBomListGridConfig.set(this.getLlBomGridConfig());
             }
             this.llBomListGridData.set(lodash.cloneDeep(llBoms));
@@ -2534,6 +2534,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                     this.ncRecord = ncData.ncRecord;
                                     this.updateWithNcRecord(this.ncRecord);
                                     this.domain.setHighestLetter(this.currentLetterScope.letterHighest);
+                                    this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                                     if (this.ncRecord.ncStatus == 'SPR' || this.ncRecord.ncStatus == 'WPD') {
                                         this.clearSelectedLetterAndLine();
                                         let isAutoDisplayPopup75 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncRecord.ncStatus == 'WPD' && this.ncType.typePrePopup == 75) : false;

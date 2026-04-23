@@ -35,6 +35,7 @@ import { AmRecord } from 'src/sm_client/app/common/dataservice/domain/amRecord.m
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
     customElementData = signal<any>({});
+    refreshDataSource = signal<number>(0);
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
     adminDrawerView = signal<TipQaUiElement[]>([]);
@@ -42,10 +43,10 @@ export class AuditProcessCommonController extends BaseComponentController {
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     amTypeDomain: AmTypeDomain;
-    zoomMemoForm: TipZoomMemoFormComponent;
-    zoomElement: TipQaUiElement;
+    zoomMemoForm = signal<TipZoomMemoFormComponent>(null);
+    zoomElement = signal<TipQaUiElement>(null);
     recordLockIsProcessing: boolean;
-    
+
     constructor(public name: string, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         if (this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType) {
@@ -77,24 +78,24 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     setHeaderInfo(rowData: AuditListResultDTO) {
         if (rowData) {
-            this.domain.sequenceNumber = rowData.amsn;
-            this.domain.revision = rowData.revision;
-            this.domain.auditType = rowData.auditType;
-            this.domain.auditStatus = rowData.auditStatus;
-            this.domain.businessUnit = rowData.businessUnit;
-            this.domain.assignedTo = rowData.assignedTo;
-            this.domain.dateAuditDue = dateToFrmtDate(rowData.scheduledDate);
+            this.domain.sequenceNumber.set(rowData.amsn);
+            this.domain.revision.set(rowData.revision);
+            this.domain.auditType.set(rowData.auditType);
+            this.domain.auditStatus.set(rowData.auditStatus);
+            this.domain.businessUnit.set(rowData.businessUnit);
+            this.domain.assignedTo.set(rowData.assignedTo);
+            this.domain.dateAuditDue.set(dateToFrmtDate(rowData.scheduledDate));
         }
     }
 
     clearHeaderInfo() {
-        this.domain.sequenceNumber = null;
-        this.domain.revision = null;
-        this.domain.auditType = "";
-        this.domain.auditStatus = "";
-        this.domain.businessUnit = "";
-        this.domain.assignedTo = "";
-        this.domain.dateAuditDue = "";
+        this.domain.sequenceNumber.set(null);
+        this.domain.revision.set(null);
+        this.domain.auditType.set("");
+        this.domain.auditStatus.set("");
+        this.domain.businessUnit.set("");
+        this.domain.assignedTo.set("");
+        this.domain.dateAuditDue.set("");
     }
 
     navigateToIdentification(params) {
@@ -131,7 +132,7 @@ export class AuditProcessCommonController extends BaseComponentController {
             return firstValueFrom(this.auditProcessService.lockRecord(params)).then( result => {
                 if ( result && result.lockStatus) {
                     if (result.lockStatus.lockedBy == this.userData.loginId) {
-                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.lockStatus);
+                        this.domain.recordLockStatusMessage.set(this.generateRecordLockInfoMessage(result.lockStatus));
                         if (result.lockStatus.lockedInOtherSession === 'T') {
                             return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -193,11 +194,11 @@ export class AuditProcessCommonController extends BaseComponentController {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setScreenViewOnly(true);
             let message = this.generateRecordLockInfoMessage(data);
-            this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
+            this.domain.recordLockStatusMessage.set(lodash.cloneDeep(message));
             this.domain.lockedByOther.set(true);
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
-            this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage.set(this.generateRecordLockInfoMessage(data));
             this.handleRecordLockForSameUserOnNotificationArrived(data, "AM", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.tipSharedService.messageDialogBoxService,
@@ -301,6 +302,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                             }
                             this.prepareElementToDisplay(data.elements[i], this.tipSharedService.stateInfoService.getCurrentState().includes('amtypeuiconfig'), index === -1);
                         }
+                        this.refreshDataSource.update(v => v + 1);
                     }
                 }
             });
@@ -342,7 +344,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         }
-        
+
         if (this.name == "auditIdentification") {
             elementToView.isFlowOverIconVisible = true;
         }
@@ -374,7 +376,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
         }
-        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+        if (elementToView.elementType === 'attachmentbarWithTextarea' || elementToView.elementType === 'attachmentbarWithTextareaAndButton') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldsReadOnly);
             elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
@@ -388,7 +390,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
         this.dataModified();
     }
-    
+
     getAttachmentSettings(isFieldsReadOnly: boolean) {
         let attachmentSetting = {
             "isViewOnly":          isFieldsReadOnly,
@@ -431,6 +433,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                         this.assignCustomDataToElement(data.customElementsData);
                     }
                 }
+                this.refreshDataSource.update(v => v + 1);
             });
         }
     }
@@ -450,10 +453,21 @@ export class AuditProcessCommonController extends BaseComponentController {
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
+                            case 'attachmentbarWithTextareaAndButton':
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
                                         this.customElementData.update(customData => ({...customData, [dataFromDb[i].elementId]: data.text}));
                                         value.memoTextOriginal = lodash.cloneDeep(this.customElementData()[dataFromDb[i].elementId]);
+                                        // Also mutate the element's dataSource directly so the template picks up the
+                                        // loaded text — the signal update above creates a new object (spread) which
+                                        // the stale dataSource reference does not point to.
+                                        if (value.dataSource) {
+                                            value.dataSource[dataFromDb[i].elementId] = data.text;
+                                        }
+                                        // Fire a second refresh AFTER the mutation so tip-qa-ui re-renders with
+                                        // the correct value (the first refreshDataSource.update at the end of the
+                                        // subscribe callback fires before this async .then() resolves).
+                                        this.refreshDataSource.update(v => v + 1);
                                     });
                                 } else {
                                     this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: ""}));
@@ -592,7 +606,11 @@ export class AuditProcessCommonController extends BaseComponentController {
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            data.memoText = currentData[key];
+                        case 'attachmentbarWithTextareaAndButton':
+                            // Read from element.dataSource[key] (the object [(value)] mutates in-place when the user
+                            // types) rather than currentData[key] (the signal value, which stays null from
+                            // prepareElementToDisplay and is not updated by the HTML editor two-way binding).
+                            data.memoText = this.lookUpUIElementById.get(data.elementId)?.dataSource?.[key] ?? currentData[key];
                             if (data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
@@ -625,7 +643,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     checkRecordLockStatus(lockSn: number) {
         let previouslock = lodash.cloneDeep(this.domain.lockedByOther());
         this.domain.lockedByOther.set(false);
-        this.domain.recordLockStatusMessage = "";
+        this.domain.recordLockStatusMessage.set("");
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
@@ -635,10 +653,10 @@ export class AuditProcessCommonController extends BaseComponentController {
         return firstValueFrom(this.auditProcessService.recordLockStatus(params)).then(data => {
             if (data) {
                 if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+                    this.domain.recordLockStatusMessage.set(this.generateRecordLockInfoMessage(data));
                     this.updateLockStatus(0, true);
                 } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+                    this.domain.recordLockStatusMessage.set(this.generateRecordLockInfoMessage(data));
                     if (data.lockedInOtherSession === 'T') {
                         return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -716,8 +734,8 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
-        this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomElement.set(element);
+        this.zoomMemoForm().openZoomMemoForm(element);
     }
 
     updateAmType(self: any) {
@@ -757,7 +775,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                     moduleSn : amRecord.amsn,
                     record : amRecord,
                     isRequired : isRequired,
-                    additionalParams: additionalParams ? additionalParams : {}	
+                    additionalParams: additionalParams ? additionalParams : {}
                 };
                 element.openTipPopup(params);
                 resolve('');

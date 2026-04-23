@@ -382,9 +382,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     readyForApproval(): void {
-        const opListGridData = this.parentVm.domain.workInstructions().opListGridData;
-
-        if (this.shouldValidateOperationSteps && !this.validateOperationStepsList(opListGridData ?? [])) {
+        if (this.shouldValidateOperationSteps && !this.validateOperationStepsList(this.parentVm.domain.workInstructions()?.opListGridData ?? [])) {
             return;
         }
         if (!this.planApprovalType) {

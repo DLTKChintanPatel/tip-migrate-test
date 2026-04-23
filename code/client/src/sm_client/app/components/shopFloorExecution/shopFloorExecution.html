@@ -16,7 +16,7 @@
                     <div>
                         <div class="col-sm-2">
                             <label (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:1')" >{{lang().WORK_ORDER}} :</label>
-                            <span [ngClass]="domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' ? 'sfe-change-event-wo' : ''">{{woNumber()}}</span>
+                            <span>{{woNumber()}}</span>
                         </div>
                     </div>
                 }
@@ -2982,7 +2982,7 @@
                             <label>{{lang().REMAINING_CONTAINER_QTY}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input class="form-control" [disabled]="true" type="number" [value]="tempInventoryItemData.remainingContainerQty" id="remainingContainerQty">
+                            <input class="form-control" [disabled]="true" type="number" [value]="tempInventoryItemData.remainingContainerQty ?? ''" id="remainingContainerQty">
                         </div>
                     </div>
                     <div class="row" style="padding-top: 5px;">

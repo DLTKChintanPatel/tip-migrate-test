@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, signal } from "@angular/core";
 import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -17,7 +17,7 @@ import { DataSegmentFindFormComponent } from "src/sm_client/app/components/commo
 import { SupplierRatingDTO } from "src/sm_client/app/common/dataservice/dto/supplierRatingDTO.model";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiSignalComponent } from "../../tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 
@@ -30,7 +30,7 @@ import { FormsModule } from "@angular/forms";
         FormsModule,
         GridComponent,
         TipUiSortableComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         DataSegmentFindFormComponent
     ]
 })
@@ -44,19 +44,19 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
     smRatingHistoryGridConfig: TipGridConfig<SupplierRatingDTO>;
     @ViewChild('smRatingHistoryGrid') smRatingHistoryGrid: GridComponent;
     smRatingHistoryGridHelper: GridHelper;
-    poRatingPct: TipQaUiElement[] = [];
-    poRatingQty: TipQaUiElement[] = [];
-    caRating: TipQaUiElement[] = [];
-    ncRating: TipQaUiElement[] = [];
-    riQualityPieces: TipQaUiElement[] = [];
-    riDeliveryLots: TipQaUiElement[] = [];
-    riQualityLots: TipQaUiElement[] = [];
-    riDeliveryPieces: TipQaUiElement[] = [];
-    ratingQuality: TipQaUiElement[] = [];
-    ratingDelivery: TipQaUiElement[] = [];
-    ratingOverall: TipQaUiElement[] = [];
-    individualView: TipQaUiElement[] = [];
-    historyHeader: TipQaUiElement[] = [];
+    poRatingPct = signal<TipQaUiElement[]>([]);
+    poRatingQty = signal<TipQaUiElement[]>([]);
+    caRating = signal<TipQaUiElement[]>([]);
+    ncRating = signal<TipQaUiElement[]>([]);
+    riQualityPieces = signal<TipQaUiElement[]>([]);
+    riDeliveryLots = signal<TipQaUiElement[]>([]);
+    riQualityLots = signal<TipQaUiElement[]>([]);
+    riDeliveryPieces = signal<TipQaUiElement[]>([]);
+    ratingQuality = signal<TipQaUiElement[]>([]);
+    ratingDelivery = signal<TipQaUiElement[]>([]);
+    ratingOverall = signal<TipQaUiElement[]>([]);
+    individualView = signal<TipQaUiElement[]>([]);
+    historyHeader = signal<TipQaUiElement[]>([]);
     performClickOk: (warningMess?: string) => void;
     smRatingHistoryGridData: SupplierRatingDTO[];
     showRatingHistoryDetailView: boolean;
@@ -109,6 +109,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         this.isSmRatingViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmRatingViewOnly;
         this.showRatingHistoryDetailView = false;
+        this.smRatingHistoryGridConfig = this.getBaseRatingHistoryGridConfig();
         this.activate();
         this.initUISortingOptions();
         var self = this;
@@ -208,7 +209,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         gridConfig['onSelectionChanged'] = (e) => {
             if (e.currentSelectedRowKeys.length > 0) {
                 this.currentRating = e.currentSelectedRowKeys[0];
-                this.assignViewDataSources(this.historyHeader, this.individualView, this.ratingOverall, this.ratingDelivery, this.ratingQuality, this.riDeliveryPieces, this.riDeliveryLots, this.riQualityPieces, this.riQualityLots, this.ncRating, this.caRating, this.poRatingQty, this.poRatingPct, this.adminDrawerView);
+                this.assignViewDataSources(this.historyHeader(), this.individualView(), this.ratingOverall(), this.ratingDelivery(), this.ratingQuality(), this.riDeliveryPieces(), this.riDeliveryLots(), this.riQualityPieces(), this.riQualityLots(), this.ncRating(), this.caRating(), this.poRatingQty(), this.poRatingPct(), this.adminDrawerView());
             }
         };
 
@@ -216,6 +217,31 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         gridConfig.toolbar = this.smRatingHistoryGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang()));
 
+        return gridConfig;
+    }
+
+    /*
+     * Returns a base grid config (columns + event handlers, no stateStoring/toolbar).
+     * Called in ngOnInit so the grid renders with correct columns on the very first load,
+     * before ngAfterViewInit can create the GridHelper and build the full config.
+     */
+    private getBaseRatingHistoryGridConfig(): TipGridConfig<SupplierRatingDTO> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.smRatingHistoryGridContainer, true);
+        gridConfig['columns'] = this.smRatingHistoryService.getListGridColumns(this.lang());
+        gridConfig['editing'] = {
+            "mode": 'row'
+        };
+        gridConfig['bindingOptions'] = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': false,
+            'editing.allowDeleting': false,
+            'editing.allowAdding':   false,
+        };
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['scrolling'] = {
+            'mode': 'virtual'
+        };
         return gridConfig;
     }
 
@@ -240,7 +266,9 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                     if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                         this.performClickOk = this.navToAddressTab;
                     }
-                    showModal('#warningMess');
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.clickedOk();
+                    });
                 } else {
                     this.smRatingHistoryGridData = data.supplierRatingList;
                     // this.smPwadmin = data.smPwadmin;
@@ -333,20 +361,20 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
 
     loadUILayoutRatingHist(): void {
         this.defaultUiFields();
-        let combinedArrayOfAllSection = [ this.historyHeader, this.individualView, this.ratingOverall, this.ratingDelivery, this.ratingQuality, this.riDeliveryPieces, this.riDeliveryLots, this.riQualityPieces, this.riQualityLots, this.ncRating, this.caRating, this.poRatingQty, this.poRatingPct, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.historyHeader(), this.individualView(), this.ratingOverall(), this.ratingDelivery(), this.ratingQuality(), this.riDeliveryPieces(), this.riDeliveryLots(), this.riQualityPieces(), this.riQualityLots(), this.ncRating(), this.caRating(), this.poRatingQty(), this.poRatingPct(), this.adminDrawerView() ];
         this.lookUp = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
     }
 
     loadSMCurrentRatingData(): void {
         this.loadUILayoutRatingHist();
-        this.assignViewDataSources(this.historyHeader, this.individualView, this.ratingOverall, this.ratingDelivery, this.ratingQuality, this.riDeliveryPieces, this.riDeliveryLots, this.riQualityPieces, this.riQualityLots, this.ncRating, this.caRating, this.poRatingQty, this.poRatingPct, this.adminDrawerView);
+        this.assignViewDataSources(this.historyHeader(), this.individualView(), this.ratingOverall(), this.ratingDelivery(), this.ratingQuality(), this.riDeliveryPieces(), this.riDeliveryLots(), this.riQualityPieces(), this.riQualityLots(), this.ncRating(), this.caRating(), this.poRatingQty(), this.poRatingPct(), this.adminDrawerView());
     }
 
     defaultUiFields(): void {
-        this.adminDrawerView = [
+        this.adminDrawerView.set([
 
-        ];
-        this.historyHeader = [
+        ]);
+        this.historyHeader.set([
             {
                 "id":             "siteCode",
                 "elementType":    "input",
@@ -424,9 +452,9 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                 "dataSource": this.currentRating,
                 "bindValue":      "poActivity",
             }
-        ];
+        ]);
 
-        this.individualView = [
+        this.individualView.set([
             {
                 "id":             "riQuality",
                 "elementType":    "input",
@@ -504,9 +532,9 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                 "dataSource": this.currentRating,
                 "bindValue":      "qmiOverall",
             }
-        ];
+        ]);
 
-        this.ratingOverall = [
+        this.ratingOverall.set([
             {
 
                 "id":             "overall1Month",
@@ -552,9 +580,9 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                 "dataSource": this.currentRating,
                 "bindValue":      "overall12Month",
             }
-        ];
+        ]);
 
-        this.ratingDelivery = [
+        this.ratingDelivery.set([
             {
                 "id":             "delivery1Month",
                 "elementType":    "input",
@@ -599,9 +627,9 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                 "dataSource": this.currentRating,
                 "bindValue":      "delivery12Month",
             }
-        ];
+        ]);
 
-        this.ratingQuality = [
+        this.ratingQuality.set([
             {
                 "id":             "quality1Month",
                 "elementType":    "input",
@@ -646,9 +674,9 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                 "dataSource": this.currentRating,
                 "bindValue":      "quality12Month",
             }
-        ];
+        ]);
 
-        this.riDeliveryPieces = [
+        this.riDeliveryPieces.set([
             {
                 "id":             "piecesTotal",
                 "elementType":    "input",
@@ -726,9 +754,9 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                 "dataSource": this.currentRating,
                 "bindValue":      "riDelivery",
             }
-        ];
+        ]);
 
-        this.riDeliveryLots = [
+        this.riDeliveryLots.set([
             {
                 "id":             "lotTotal",
                 "elementType":    "input",
@@ -795,9 +823,9 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                 "dataSource": this.currentRating,
                 "bindValue":      "lotPercentOnTime",
             }
-        ];
+        ]);
 
-        this.riQualityPieces = [
+        this.riQualityPieces.set([
             {
                 "id":             "piecesAccept",
                 "elementType":    "input",
@@ -831,9 +859,9 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                 "dataSource": this.currentRating,
                 "bindValue":      "piecesPercentAccept",
             }
-        ];
+        ]);
 
-        this.riQualityLots = [
+        this.riQualityLots.set([
             {
                 "id":             "lotAccept",
                 "elementType":    "input",
@@ -889,9 +917,9 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                 "dataSource": this.currentRating,
                 "bindValue":      "dpmo",
             }
-        ];
+        ]);
 
-        this.ncRating = [
+        this.ncRating.set([
             {
                 "id":             "ncOverallLots",
                 "elementType":    "input",
@@ -925,9 +953,9 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                 "dataSource": this.currentRating,
                 "bindValue":      "ncOverallFinal",
             }
-        ];
+        ]);
 
-        this.caRating = [
+        this.caRating.set([
             {
                 "id":             "caTotal",
                 "elementType":    "input",
@@ -972,9 +1000,9 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                 "dataSource": this.currentRating,
                 "bindValue":      "caRate",
             }
-        ];
+        ]);
 
-        this.poRatingQty = [
+        this.poRatingQty.set([
             {
                 "id":             "poQtyOrdered",
                 "elementType":    "input",
@@ -1030,9 +1058,9 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                 "dataSource": this.currentRating,
                 "bindValue":      "poQtyLate",
             }
-        ];
+        ]);
 
-        this.poRatingPct = [
+        this.poRatingPct.set([
             {
                 "id":             "poPercentOutstanding",
                 "elementType":    "input",
@@ -1077,7 +1105,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                 "dataSource": this.currentRating,
                 "bindValue":      "poDelivery",
             }
-        ];
+        ]);
     }
 
     applyMenuItemAccess(): void {

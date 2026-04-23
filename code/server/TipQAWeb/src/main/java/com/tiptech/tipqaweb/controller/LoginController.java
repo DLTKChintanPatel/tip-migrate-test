@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
+import com.tiptech.tipqaservices.dto.OtherUserChangePinRequestDTO;
 import com.tiptech.tipqaservices.dto.SQMDashboardPrefsRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.TransactionLogDTO;
@@ -698,6 +699,63 @@ public class LoginController {
         return response;
     }
     
+    @RequestMapping(value = "/changeOtherUserPin", method = RequestMethod.PUT)
+    public UserChangePasswordResponseDTO changeOtherUserPin(@RequestBody OtherUserChangePinRequestDTO request) {
+        UserChangePasswordResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = userService.changeOtherUserPin(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UserChangePasswordResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/authenticatePin", method = RequestMethod.PUT)
+    public UserChangePasswordResponseDTO authenticatePin(@RequestBody OtherUserChangePinRequestDTO request) {
+        UserChangePasswordResponseDTO response = new UserChangePasswordResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = userService.authenticatePin(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/changePin", method = RequestMethod.PUT)
+    public UserChangePasswordResponseDTO changePin(@RequestBody OtherUserChangePinRequestDTO request) {
+        UserChangePasswordResponseDTO response = new UserChangePasswordResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = userService.changePin(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/checkPinHistory", method = RequestMethod.PUT)
+    public UserChangePasswordResponseDTO checkPinHistory(@RequestBody OtherUserChangePinRequestDTO request) {
+        UserChangePasswordResponseDTO response = new UserChangePasswordResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = userService.checkPinHistory(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/changeBU", method = RequestMethod.PUT)
     public ChangeBUResponseDTO changeBU(@RequestBody ChangeBURequestDTO changeBURequestDTO) {
         ChangeBUResponseDTO response = null;

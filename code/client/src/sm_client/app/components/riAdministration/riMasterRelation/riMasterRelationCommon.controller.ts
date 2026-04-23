@@ -122,8 +122,8 @@ export class RiMasterRelationCommonController extends BaseComponentController {
 
     recordChanged(record: RiMasterQueryResultRecordDTO) {
         this.domain.record = record;
-        this.domain.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || 
-        (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().rstatus != "A");
+        this.domain.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) ||
+        (!this.domain.isNewRecord() && this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().rstatus != "A");
     }
 
     updateRecordInGrid(record: any, filterBy: Function) {

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, viewChild } from "@angular/core";
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, TemplateRef, effect, viewChild } from "@angular/core";
+import { BsModalService } from 'ngx-bootstrap/modal';
 import { RouterModule } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -16,6 +17,7 @@ import { LoginIdCommonController } from "./loginIdCommon.controller";
     changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'login-id',
     templateUrl: './loginId.html',
+    styleUrls: ['./loginId.component.css'],
     standalone: true,
     imports: [
         CommonModule,
@@ -29,8 +31,9 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
 
     personnelIdFindForm = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
     personnelIdFindFormViewChild = viewChild(PersonnelIdFindFormComponent);
+    passwordAndPinModal = viewChild.required<TemplateRef<any>>('passwordAndPinModal');
 
-    constructor(public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService, router: Router) {
+    constructor(public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService, router: Router, private modalService: BsModalService) {
         super("loginId", loginIdService, domain, tipSharedService, router);
         this.domain.setUserData(this.userData);
         super.activate();
@@ -47,6 +50,21 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
         super.onInit();
         this.subscribeToEventQueueService(this.domain, 'MODIFY_PASSWORD', () => {
             this.modifyPasswordOpen();
+            this.pinModalRef = this.modalService.show(this.passwordAndPinModal(), {
+                animated: false,
+                ignoreBackdropClick: true,
+                keyboard: false,
+                class: 'modal-dialog pin-reset-dialog'
+            });
+        });
+        this.subscribeToEventQueueService(this.domain, 'RESET_PIN', () => {
+            this.resetPinOpen();
+            this.pinModalRef = this.modalService.show(this.passwordAndPinModal(), {
+                animated: false,
+                ignoreBackdropClick: true,
+                keyboard: false,
+                class: 'modal-dialog pin-reset-dialog'
+            });
         });
     }
 

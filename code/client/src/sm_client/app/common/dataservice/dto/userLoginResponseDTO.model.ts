@@ -57,6 +57,8 @@ export interface UserLoginResponseDTO extends BaseDTO {
     samlUser?: boolean;
     userParameters?: { [key: string]: string };
     //Extra field added used in UserService
+    pin?: string;
+    chgPinNextLogin?: string;
     subStepOrder?: number;
     serials?: string[];
     workOrderSerials?: string[];

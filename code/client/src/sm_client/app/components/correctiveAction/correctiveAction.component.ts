@@ -821,7 +821,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         }));
     }
 
-    async caReportOptionChanged(): Promise<void> {
+    async caReportOptionChanged(option: string): Promise<void> {
+        this.processReport.update(pr => ({ ...pr, reportOption: option }));
         this.reportTypeList.set([]);
         this.processReport.update(pr => ({ ...pr, reportType: '' }));
         if (this.processReport().reportOption == "selectedCurCa") {

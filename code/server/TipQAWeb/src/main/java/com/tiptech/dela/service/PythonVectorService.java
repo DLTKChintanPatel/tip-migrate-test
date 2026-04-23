@@ -141,7 +141,7 @@ public class PythonVectorService {
         }
 
         // 6) PATH-based detection (works on all platforms when Python is in PATH)
-        for (String candidate : new String[]{"python3", "python"}) {
+        for (String candidate : new String[]{"py", "python3", "python"}) {
             try {
                 ProcessBuilder pb = new ProcessBuilder(candidate, "--version");
                 pb.redirectErrorStream(true);
@@ -934,6 +934,7 @@ public class PythonVectorService {
             logger.debug("Inserting embedding into shard: table={}, rowid={}, dim={}",
                 tableName, rowid, dimension);
 
+            // Pass "--stdin" to avoid Windows 32K command-line length limit for large embedding JSON
             ProcessBuilder pb = new ProcessBuilder(
                 pythonExecutable,
                 vectorServiceScript,
@@ -941,11 +942,11 @@ public class PythonVectorService {
                 databasePath,
                 tableName,
                 String.valueOf(rowid),
-                embeddingJson,
+                "--stdin",
                 String.valueOf(dimension)
             );
 
-            JsonNode result = executePythonCommand(pb);
+            JsonNode result = executePythonCommandWithStdin(pb, embeddingJson);
 
             if (result.has("success") && result.get("success").asBoolean()) {
                 return result.has("rowid") ? result.get("rowid").asLong() : rowid;
@@ -1039,19 +1040,20 @@ public class PythonVectorService {
 
             String embeddingJson = objectMapper.writeValueAsString(queryEmbedding);
 
+            // Pass "--stdin" to avoid Windows 32K command-line length limit for large query embedding JSON
             ProcessBuilder pb = new ProcessBuilder(
                 pythonExecutable,
                 vectorServiceScript,
                 "search_in_shard",
                 databasePath,
                 tableName,
-                embeddingJson,
+                "--stdin",
                 String.valueOf(limit),
                 String.valueOf(similarityThreshold),
                 String.valueOf(dimension)
             );
 
-            JsonNode result = executePythonCommand(pb);
+            JsonNode result = executePythonCommandWithStdin(pb, embeddingJson);
 
             if (result.has("success") && result.get("success").asBoolean() && result.has("results")) {
                 JsonNode resultsNode = result.get("results");

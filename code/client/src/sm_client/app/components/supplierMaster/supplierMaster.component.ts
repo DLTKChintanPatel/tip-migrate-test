@@ -74,7 +74,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     ngOnInit(): void {
         super.onInit();
         this.userData = this.angularDataService.getUser().getUserData();
-        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T';
+        this.activateBySiteCode.set(this.userData.businessUnitObj.activateSupplierBySiteCode == 'T');
         super.activate();
         this.getPwadmin();
     }

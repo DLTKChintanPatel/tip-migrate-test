@@ -636,6 +636,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         gridConfig.onSelectionChanged = ( selectedRows ) => {
             this.canCreateConfig.set(this.canCreateConfiguration( selectedRows.selectedRowsData ));
             this.updateUidEnabled();
+            this.refreshDataSource.update(v => v + 1);
         };
         gridConfig.onRowUpdated = (e) => {
             this.setHasChanged();
@@ -814,6 +815,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if (!this.canEditIP()) {
             this.setScreenViewOnly();
         }
+        this.refreshDataSource.update(v => v + 1);
     }
     assignViewDataSources ( traceableRecord ) {
         this.combinedArrayofAllSection = [];
@@ -832,7 +834,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         }
 
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( this.combinedArrayofAllSection );
-        uiLayoutUtils.setScreenViewOnly( this.combinedArrayofAllSection );
     }
 
     assignViewList () {
@@ -1170,7 +1171,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         });
         this.setupAttachBars( this.inspectorRemarksAttachSettings() );
         this.setupAttachBars( this.traceHistoryAttachSettings() );
-        if(this.traceableRecord) {
+        if(this.traceableRecord()) {
             this.domain.allAttachmentBars = [ this.inspectorRemarksAttach(), this.traceHistoryAttach() ];
         } else {
             this.domain.allAttachmentBars = [ this.inspectorRemarks(), this.traceHistoryAttach() ];
@@ -2070,14 +2071,14 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     faiValidate () {
         if ( this.isSerialized() ||
                 ( this.inspectionData.serialList != null && this.inspectionData.serialList.filter( row => row.serialNum != null).length > 0 ) ) {
-            if ( !this.faiSerialNumber ) {
+            if ( !this.faiSerialNumber() ) {
                 this.warningMessage = this.lang().ENTER_VALID_SERIAL_NUMBER;
                 this.focusId = "faiSerialNumber";
                 showModal(this.ipWarningMessageResult()?.nativeElement);
                 return false;
             }
         }
-        if ( !this.faiPartialReason ) {
+        if ( !this.faiPartialReason() ) {
             this.warningMessage = this.lang().PLEASE_ENTER_A_REASON_FOR_FULL_PARTIAL_FAI_BEFORE_CONTINUING;
             this.focusId = "faiPartialReason";
             showModal(this.ipWarningMessageResult()?.nativeElement);
@@ -3602,7 +3603,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let combinedArrayOfAllSection = [ this.tccTopView(), this.tccMiddleView(), this.tccBottomView() ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
         this.startCreateConfigForNonTraceableIp();
-        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
+        this.assignViewDataSourcesTc( this.tccTopView(), this.tccMiddleView(), this.tccBottomView() );
         showModal(this.sfeSnCreateConfigModal()?.nativeElement);
     }
 
@@ -3620,7 +3621,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.getWorkOrderLotCode();
         this.tccData.ulComments = '';
         this.defaultOperationWarningMessage = this.lang().USE_DEFAULT_OPERATION_CODE_FOR_TC;
-        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
+        this.assignViewDataSourcesTc( this.tccTopView(), this.tccMiddleView(), this.tccBottomView() );
         this.getUserPreference().then( () => {
             if ( this.enableDefaultOperationCodeForNewTC && this.promptWhenSNAssignTCCreateIsInited ) {
                 showModal(this.warningMessYesNoUseDefaultOperation()?.nativeElement);
@@ -3699,7 +3700,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let dataGrid = this.ipInspectResultGrid()?.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         this.initCreateConfig( selectedRows );
-        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
+        this.assignViewDataSourcesTc( this.tccTopView(), this.tccMiddleView(), this.tccBottomView() );
         showModal(this.sfeSnCreateConfigModal()?.nativeElement);
     }
 
@@ -3757,7 +3758,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.tccData.ulComments = '';
         let self = this;
         this.defaultOperationWarningMessage = this.lang().USE_DEFAULT_OPERATION_CODE_FOR_TC;
-        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
+        this.assignViewDataSourcesTc( this.tccTopView(), this.tccMiddleView(), this.tccBottomView() );
         this.getUserPreference().then( () => {
             if ( this.enableDefaultOperationCodeForNewTC && this.promptWhenSNAssignTCCreateIsInited ) {
                 showModal(this.warningMessYesNoUseDefaultOperation()?.nativeElement);
@@ -3883,7 +3884,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         } else {
             this.tccData.operationCode = this.defaultOperationCode;
         }
-        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
+        this.assignViewDataSourcesTc( this.tccTopView(), this.tccMiddleView(), this.tccBottomView() );
         hideModal(this.warningMessYesNoUseDefaultOperation()?.nativeElement);
     }
 
@@ -4116,7 +4117,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         } else if ( this.domain.IPAccess !== 'E' ) {
             returnVal = false;
         } else if ( this.domain.locus() === 'SFE' ) {
-            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly) && !this.domain.ncHoldStatusWorkflow();
+            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && (this.domain.externalDomain.sfeViewOnly() ?? false)) && !this.domain.ncHoldStatusWorkflow();
         } else if (this.domain.ncHoldStatusWorkflow()) {
             returnVal = false;
         }

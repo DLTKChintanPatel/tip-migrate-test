@@ -6,8 +6,11 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * DelaVectorSearchService
@@ -366,6 +369,30 @@ public class DelaVectorSearchService {
                 finalResults = finalResults.subList(0, topK);
             }
 
+            // Step 8: Keyword fallback — if vector search returned nothing, search chunk_text directly.
+            // Handles queries like "tell me about alcazar" where the term appears only as a passing
+            // mention in a list and its chunk embedding is dominated by unrelated semantics.
+            if (finalResults.isEmpty()) {
+                List<String> keywords = extractKeywords(preprocessed);
+                if (!keywords.isEmpty()) {
+                    logger.info("Vector search returned 0 results for '{}' — attempting keyword fallback with: {}",
+                        query, keywords);
+                    List<Map<String, Object>> kwRaw = sqliteRepository.keywordSearchChunks(keywords, topK, businessUnit);
+                    List<SearchResult> kwResults = new ArrayList<>();
+                    for (Map<String, Object> raw : kwRaw) {
+                        kwResults.add(mapRawToSearchResult(raw));
+                    }
+                    // Deduplicate by DMSN — keep first (highest keyword relevance order)
+                    java.util.Map<String, SearchResult> kwMap = new java.util.LinkedHashMap<>();
+                    for (SearchResult r : kwResults) {
+                        if (!kwMap.containsKey(r.getDmsn())) kwMap.put(r.getDmsn(), r);
+                    }
+                    finalResults = new ArrayList<>(kwMap.values());
+                    if (finalResults.size() > topK) finalResults = finalResults.subList(0, topK);
+                    logger.info("Keyword fallback found {} document(s) for keywords: {}", finalResults.size(), keywords);
+                }
+            }
+
             long totalTime = System.currentTimeMillis() - startTime;
             logger.debug("Enhanced search completed in {}ms: {} unique results (from {} + {})",
                 totalTime, finalResults.size(), results1.size(), results2.size());
@@ -396,6 +423,57 @@ public class DelaVectorSearchService {
         String businessUnit
     ) {
         return searchDocumentsEnhanced(userEmail, query, this.topK, businessUnit);
+    }
+
+    /**
+     * Extract significant keywords from a query for keyword fallback search.
+     * Strips common stop words and returns words >= 3 characters.
+     */
+    private List<String> extractKeywords(String query) {
+        if (query == null || query.trim().isEmpty()) return new ArrayList<>();
+
+        Set<String> stopWords = new HashSet<>(Arrays.asList(
+            "tell", "me", "about", "more", "what", "is", "are", "was", "were",
+            "the", "a", "an", "and", "or", "for", "of", "to", "in", "on", "at",
+            "by", "with", "from", "how", "does", "do", "did", "can", "could",
+            "please", "give", "show", "find", "list", "any", "some", "all",
+            "this", "that", "which", "who", "when", "where", "have", "has", "had",
+            "you", "your", "i", "we", "our", "they", "their", "he", "she", "its",
+            "get", "not", "but", "its", "just", "very", "need", "want"
+        ));
+
+        List<String> keywords = new ArrayList<>();
+        for (String word : query.toLowerCase().replaceAll("[^a-z0-9\\s]", " ").split("\\s+")) {
+            if (word.length() >= 3 && !stopWords.contains(word)) {
+                keywords.add(word);
+            }
+        }
+        return keywords;
+    }
+
+    /**
+     * Map a raw result map (from vectorSearchViaPython or keywordSearchChunks) to a SearchResult DTO.
+     */
+    private SearchResult mapRawToSearchResult(Map<String, Object> raw) {
+        SearchResult result = new SearchResult();
+        result.setChunkId((String) raw.get("chunkId"));
+        result.setDmsn((String) raw.get("dmsn"));
+        result.setDocumentTitle((String) raw.get("documentTitle"));
+        result.setFileName((String) raw.get("fileName"));
+        result.setChunkText((String) raw.get("chunkText"));
+        result.setChunkIndex((Integer) raw.get("chunkIndex"));
+        result.setSimilarityScore((Double) raw.get("similarityScore"));
+        result.setDocumentPath((String) raw.get("documentPath"));
+        result.setBusinessUnit((String) raw.get("businessUnit"));
+        result.setFileType((String) raw.get("fileType"));
+        result.setDmStatus((String) raw.get("dmStatus"));
+        result.setDeptNumber((String) raw.get("deptNumber"));
+        result.setProjectCode((String) raw.get("projectCode"));
+        result.setPartNumbers((String) raw.get("partNumbers"));
+        result.setDmTypeCode((String) raw.get("dmTypeCode"));
+        result.setSuperseded((String) raw.get("superseded"));
+        result.setProgramCode((String) raw.get("programCode"));
+        return result;
     }
 
     /**

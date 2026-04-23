@@ -107,25 +107,24 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
     }
 
     getRiSetup(): void {
-        if (!this.domain.riSetup?.risetupSn) {
-            let params: BusinessUnitOnlyRequestDTO = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.riMasterRelationService.getRiSetup( params ).subscribe( data => {
-                if (data.message) {
-                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.riSetup = data.riSetup;
-                }
-            } );
-        }
+        let params: BusinessUnitOnlyRequestDTO = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.riMasterRelationService.getRiSetup( params ).subscribe( data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.riSetup = data.riSetup;
+            }
+        } );
     }
 
     executeNewRecordAction(): void {
-        if (this.navigationService.getCurrentState()?.includes("rimasterrelationskiplot")) {
+        const currentUrl = this.navigationService.getCurrentState()?.url;
+        if (currentUrl?.includes("rimasterrelationskiplot")) {
             this.domain.newRecordNavigationState = "/app/rimasterrelation/rimasterrelationskiplot";
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.skipLotKeyRel);
-        } else if (this.navigationService.getCurrentState()?.includes("rimasterrelationfirstreceipt")) {
+        } else if (currentUrl?.includes("rimasterrelationfirstreceipt")) {
             this.domain.newRecordNavigationState = "/app/rimasterrelation/rimasterrelationfirstreceipt";
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.firstRcptKeyRel);
         } else {
@@ -212,8 +211,8 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
             this.domain.record.partRevision = null;
             return;
         }
-        if (this.domain.riSetup.ignorePartRev == "T" 
-            || this.navigationService.getCurrentState()?.includes("rimasterrelationsampling")) {
+        if (this.domain.riSetup.ignorePartRev == "T"
+            || this.navigationService.getCurrentState()?.url?.includes("rimasterrelationsampling")) {
             this.domain.record.partRevision = this.domain.riSetup.substPartRev;
             return;
         }

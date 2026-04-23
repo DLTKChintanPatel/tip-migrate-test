@@ -252,6 +252,22 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             }
         }, { allowSignalWrites: true });
 
+        effect(() => {
+            const customData = this.domain.customElementData();
+            this.criticalView.update(elements => elements.map(el => ({
+                ...el,
+                dataSource: el.isCustomElement ? customData : el.dataSource
+            })));
+            this.revisionView.update(elements => elements.map(el => ({
+                ...el,
+                dataSource: el.isCustomElement ? customData : el.dataSource
+            })));
+            this.RIDrawerView.update(elements => elements.map(el => ({
+                ...el,
+                dataSource: el.isCustomElement ? customData : el.dataSource
+            })));
+        }, { allowSignalWrites: true });
+
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         // Removed UI-Router reference - replaced with NavigationService

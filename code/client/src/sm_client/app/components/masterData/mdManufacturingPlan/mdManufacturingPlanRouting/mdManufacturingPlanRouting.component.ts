@@ -49,7 +49,8 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
         FormsModule,
         RouteCodeFindFormComponent,
         OperationFindFormComponent,
-        MassUpdateWorkOrderComponent
+        MassUpdateWorkOrderComponent,
+        TipTrueFalseValueDirective
     ],
 })
 export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
@@ -81,6 +82,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     hasEditedSelectedStep = signal<boolean>(false);
     currentSelectedStep: any;
     enableEditOption = signal<boolean>(false);
+    routingDataVersion = signal<number>(0);
     selectRouteStepGridHelper: GridHelper;
     mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
     topicSubscribers: any[] = [];
@@ -302,6 +304,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                         this.domain.mfgPlanReportOpStepGridData = [];
                         this.domain.clonedRoutingData = lodash.cloneDeep(this.domain.routingData);
                         this.domain.dispatchEvent("ROUTING_CHANGED");
+                        this.routingDataVersion.update(v => v + 1);
                     }
                 }
             });
@@ -357,7 +360,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     allowCreate() {
         let result = true;
         if (this.domain.routeRecordEdited() == true
-            || !this.objectIsEmpty(this.domain.routingData.gRouteCode)
+            || (this.domain.routingData.gRouteCode?.grouteCodePk > 0 || this.domain.newRouteRecord())
             || this.domain.routeScreenReadOnly()
             || this.domain.findRoutingStart()
             || this.domain.currentSelectedRecord.planApprovalStatus != 'NEW'
@@ -697,6 +700,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         this.domain.routingData.gRouteCode.partRevision = routeCode.partRevision;
         this.domain.routingData.operationSteps = data.operationSteps;
         this.domain.dispatchEvent("ROUTING_CHANGED");
+        this.routingDataVersion.update(v => v + 1);
     }
 
     // TFS-2506384: Update Routing Revision, Routing Number, and Alternate for ORACLE
@@ -734,6 +738,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                     this.domain.mfgPlanReportOpStepGridData = lodash.cloneDeep(this.domain.routingData.operationSteps);
                     this.domain.clonedRoutingData = lodash.cloneDeep(this.domain.routingData);
                     this.domain.dispatchEvent("ROUTING_CHANGED");
+                    this.routingDataVersion.update(v => v + 1);
                 }
             });
         }
@@ -839,6 +844,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                                     this.manageSubscription(this.mfgRoutingDomain.recordLockModuleCode + data.routeCode.grouteCodePk + this.userData.businessUnit, this, this.mfgRoutingDomain.topicSubscribers, this.notificationService);
                                 }
                                 this.domain.routingData.gRouteCode = data.routeCode;
+                                this.routingDataVersion.update(v => v + 1);
                                 this.domain.clonedRoutingData = lodash.cloneDeep(this.domain.routingData);
                                 this.domain.findRoutingStart.set(false);
                                 if (params.overwritePlanAlternate) {
@@ -875,7 +881,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     canRemoveRouting() {
-        return !this.domain.routeScreenReadOnly() && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && !this.domain.findRoutingStart() && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
+        this.routingDataVersion();
+        return !this.domain.routeScreenReadOnly() && this.domain.routingData.gRouteCode?.grouteCodePk > 0 && !this.domain.findRoutingStart() && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
     removeRoutingClick() {
@@ -912,7 +919,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                     this.unsubscribeRecord(this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService , this.mfgRoutingDomain);
                     this.domain.oldRouteCode = this.domain.routingData.gRouteCode;
                     this.domain.routingData = {
-                        "gRouteCode": data.routeCode || { hostManaged: "F" },
+                        "gRouteCode":  { hostManaged: "F" },
                         "operationSteps": []
                     };
 
@@ -934,6 +941,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                     this.domain.fromRemoveRouting = true;
                     this.domain.clonedRoutingData = {};
                     this.domain.dispatchEvent("ROUTING_CHANGED");
+                    this.routingDataVersion.update(v => v + 1);
                     this.domain.currentScreenName.set(this.name);
                     this.domain.dispatchEvent("MASS_UPDATE_WORK_ORDER");
                 }

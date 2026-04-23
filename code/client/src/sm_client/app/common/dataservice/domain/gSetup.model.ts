@@ -37,6 +37,10 @@ export class GSetup implements BaseInterface{
     passwdDiffAlias?: string;
     passwdNumToRemember?: number[];
     passwdMinAge?: number[];
+    pinMinLength?: number;
+    pinNumToRemember?: number;
+    enforcePinComplexity?: string;
+    enablePinAuthOts?: string;
     passwdInactiveNumDays?: number;
     inactiveUserLogout?: string;
     inactiveUserTime?: number;

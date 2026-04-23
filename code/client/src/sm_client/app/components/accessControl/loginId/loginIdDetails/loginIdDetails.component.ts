@@ -42,7 +42,6 @@ import { Router } from '@angular/router';
     ],
 })
 export class LoginIdDetailsComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
-    
     loginIdCountryCodeListGridContainer: string;
     loginIdCountryCodeListGenericName: string;
     loginIdCountryCodeListGridHelper: GridHelper;
@@ -291,6 +290,10 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
     openModifyPassword() {
         this.domain.dispatchEvent('MODIFY_PASSWORD');
+    }
+
+    openResetPin() {
+        this.domain.dispatchEvent('RESET_PIN');
     }
 
     countryCodeAuditTrail() {
