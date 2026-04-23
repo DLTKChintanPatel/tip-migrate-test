@@ -10,6 +10,7 @@ import { CaTypeService } from '../caType.service';
 import { CaTypeDomain } from '../caType.domain';
 import { CaTypeCodeUsageService } from './codeUsage.service';
 import { ProcessFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from '../../../../../../utils/observableUtils';
 import { StandardTextListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model';
@@ -36,7 +37,8 @@ import { Router } from '@angular/router';
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        ProcessFindFormComponent
+        ProcessFindFormComponent,
+        TipTrueFalseValueDirective
     ],    
 })
 export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, OnDestroy {
