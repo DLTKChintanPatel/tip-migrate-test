@@ -338,7 +338,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             },
             "update": () => {
                 if (this.receiving) {
-                    this[viewName].map((i) => {
+                    this[viewName]().map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
