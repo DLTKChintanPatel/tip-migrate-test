@@ -3395,7 +3395,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     checkNcQuantity(): void {
         // Bug 2522419 Fix: Handle multiple associated work orders
-        if (!listNullOrEmpty(this.associatedWoListGridData())) {
+        // Bug 2656828 Fix: Use length > 1 instead of !listNullOrEmpty because Bug 2494607 now always
+        // injects the primary WO into associatedWoListGridData. A list with only 1 entry means single
+        // WO scenario and must fall through to the else-if branch to preserve user-edited lot qty.
+        if (this.associatedWoListGridData().length > 1) {
             // Calculate total lot qty and NC qty from all associated work orders
             let totalLotQty = 0;
             let totalNcQty = 0;
