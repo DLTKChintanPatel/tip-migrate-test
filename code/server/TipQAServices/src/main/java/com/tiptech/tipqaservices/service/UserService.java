@@ -422,8 +422,35 @@ public class UserService {
             }
         }
 
-        // Check if PIN creation is required
+        // Check if force PIN change is required (CHG_PIN_NEXT_LOGIN='T' or PIN_FRC_CHANGE days exceeded)
         if (!"T".equals(userLoginResponseDTO.getForcePasswordChange())
+                && "T".equals(gSetup.getUsePwTimeout())
+                && acIds.getPin() != null && !acIds.getPin().isEmpty()) {
+            userLoginResponseDTO.setForcePinChange(acIds.getChgPinNextLogin());
+            if (!"T".equals(userLoginResponseDTO.getForcePinChange())
+                    && gSetup.getPinFrcChange() != null && gSetup.getPinFrcChange() > 0) {
+                Date pinChgDate = acIds.getPinChgDate();
+                Date today = dateUtils.getCurrentUTCDate();
+                Date target = dateUtils.addDay(pinChgDate, gSetup.getPinFrcChange().intValue());
+                if (target.before(today)) {
+                    userLoginResponseDTO.setForcePinChange("T");
+                }
+            }
+            if ("T".equals(userLoginResponseDTO.getForcePinChange())) {
+                if (gSetup.getPinMinLength() != null) {
+                    userLoginResponseDTO.setPinMinLength(gSetup.getPinMinLength().intValue());
+                }
+                userLoginResponseDTO.setEnforcePinComplexity(
+                        gSetup.getEnforcePinComplexity() != null ? gSetup.getEnforcePinComplexity().trim() : null);
+                if (gSetup.getPinNumToRemember() != null && gSetup.getPinNumToRemember() > 0) {
+                    userLoginResponseDTO.setPinNumToRemember(gSetup.getPinNumToRemember().intValue());
+                }
+            }
+        }
+
+        // Check if PIN creation is required (user has no PIN yet)
+        if (!"T".equals(userLoginResponseDTO.getForcePasswordChange())
+                && !"T".equals(userLoginResponseDTO.getForcePinChange())
                 && "T".equals(gSetup.getUsePwTimeout())
                 && (acIds.getPin() == null || acIds.getPin().isEmpty())) {
             userLoginResponseDTO.setRequirePinCreation("T");
@@ -1278,7 +1305,7 @@ public class UserService {
         if (errorMessage == null) {
             final String pinSalt = userDAO.getPasswordSalt();
             final String hashedPin = getHash(pinSalt, pin);
-            final Boolean result = userDAO.updatePin(loginId, hashedPin, pinSalt, loginId);
+            final Boolean result = userDAO.UpdatePin(loginId, hashedPin, pinSalt, loginId, null);
             if (result) {
                 response.setIsSuccess(true);
                 response.setMessage("SUCCESS");

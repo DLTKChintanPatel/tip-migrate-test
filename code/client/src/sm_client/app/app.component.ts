@@ -45,6 +45,7 @@ import { NotificationService } from './common/notification/notification.service'
 import { AboutComponent } from './common/html/admin/about.component';
 import { NewUserDetectAndLogoutComponent } from './common/html/admin/newUserDetectAndLogout.component';
 import { PasswordMgmtComponent } from './common/html/admin/passwordMgmt.component';
+import { PwPinContext } from './common/html/admin/pwPinContext.model';
 import { ChangeLanguageComponent } from './common/html/admin/userpref/changeLanguage.component';
 import { EnabledModulesComponent } from './common/html/admin/userpref/enabledModules.component';
 import { EnableLanguageComponent } from './common/html/admin/userpref/enableLanguage.component';
@@ -244,6 +245,10 @@ export default class AppComponent extends BaseComponentController implements OnI
     @ViewChild('businessUnitInfoModal', { static: false }) businessUnitInfoModal: ElementRef;
     @ViewChild('changePasswordModal') changePasswordModal: TemplateRef<any>;
     changePasswordModalRef: BsModalRef;
+    @ViewChild('forcePwPinModal') forcePwPinModal: TemplateRef<any>;
+    forcePwPinModalRef: BsModalRef;
+    forcePwPinContext: PwPinContext;
+    activeModalScope: any = null;
     @HostListener('document:keydown', ['$event'])
     handleKeyboardEvent(event: KeyboardEvent) {
         let isEscape = false;
@@ -299,6 +304,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.domain = appDomain;
         this.context = this;
         context1 = this;
+        this.forcePwPinContext = new PwPinContext(angularDataService, tipSharedService);
     }
 
     ngOnInit(): void{
@@ -399,7 +405,23 @@ export default class AppComponent extends BaseComponentController implements OnI
 
         this.subscribeToEventQueueService(this.domain, "CHANGE_WORKFLOW_FROM_FAVORITE", () => {
             this.navigateToSelectedFavoriteMenuWithReload(this.selectedFavorite);
-        })
+        });
+
+        this.subscribeToEventQueueService(this.domain, "FORCE_PASSWORD_CHANGE_LOGIN", () => {
+            this.openForcePwPinModal('password', true);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "FORCE_PIN_CHANGE_LOGIN", () => {
+            this.openForcePwPinModal('pin', true);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RESET_PASSWORD_FROM_LOGIN", () => {
+            this.openForcePwPinModal('password', false);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RESET_PIN_FROM_LOGIN", () => {
+            this.openForcePwPinModal('pin', false);
+        });
 
         this.modalShowBsHandler();
 
@@ -847,6 +869,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.hdrPinMismatchError = false;
         this.error = "";
         this.headerModalActiveTab = 'password';
+        this.activeModalScope = this;
         this.changePasswordModalRef = this.modalService.show(this.changePasswordModal, { animated: false, ignoreBackdropClick: true, keyboard: false, class: 'modal-dialog hdr-password-dialog' });
     };
     cancelPSW () {
@@ -868,6 +891,28 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.error = "";
         this.headerModalActiveTab = 'password';
         this.changePasswordModalRef?.hide();
+    }
+
+    openForcePwPinModal(tab: 'password' | 'pin', isForce: boolean): void {
+        this.forcePwPinContext.reset(
+            this.userData,
+            tab,
+            isForce,
+            () => this.lang(),
+            isForce ? () => {
+                if (tab === 'pin') {
+                    this.tipSharedService.appDomain.dispatchEvent('FORCE_PIN_CHANGE_DONE');
+                } else {
+                    this.tipSharedService.appDomain.dispatchEvent('FORCE_PASSWORD_CHANGE_DONE');
+                }
+            } : undefined
+        );
+        this.activeModalScope = this.forcePwPinContext;
+        this.forcePwPinModalRef = this.modalService.show(
+            this.forcePwPinModal,
+            { animated: false, ignoreBackdropClick: true, keyboard: false, class: 'modal-dialog hdr-password-dialog' }
+        );
+        this.forcePwPinContext.modalRef = this.forcePwPinModalRef;
     }
 
     selectHdrPinTab() {
@@ -954,11 +999,11 @@ export default class AppComponent extends BaseComponentController implements OnI
         const reEnterPin = this.reEnterPin || '';
         if (!isNullOrEmptyString(newPin) && (newPin.length < this.minPinLength || newPin.length > this.maxPinLength)) {
             this.tipSharedService.messageDialogBoxService.show(this.lang().PIN_LENGTH_INVALID, MESSAGE_DIALOG_BOX.OK).then(() => {
-                setTimeout(() => document.getElementById('hdrNewPin')?.focus({ preventScroll: true }), 400);
+                setTimeout(() => document.getElementById('hdrReEnterPin')?.focus({ preventScroll: true }), 400);
             });
         } else if (!isNullOrEmptyString(newPin) && this.enforcePinComplexity && !this.isPinComplexityValidHdr(newPin)) {
             this.tipSharedService.messageDialogBoxService.show(this.lang().PIN_COMPLEXITY_INVALID, MESSAGE_DIALOG_BOX.OK).then(() => {
-                setTimeout(() => document.getElementById('hdrNewPin')?.focus({ preventScroll: true }), 400);
+                setTimeout(() => document.getElementById('hdrReEnterPin')?.focus({ preventScroll: true }), 400);
             });
         } else if (!isNullOrEmptyString(newPin) && !isNullOrEmptyString(reEnterPin) && newPin !== reEnterPin) {
             this.tipSharedService.messageDialogBoxService.show(this.lang().PIN_MISMATCH, MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -969,7 +1014,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 if (historyResult && historyResult.message === 'PIN_ONE_OF_THE_OLD_PIN') {
                     const message = (this.lang().PIN_HISTORY_INVALID || '').replace('{0}', String(this.pinHistoryCount));
                     this.tipSharedService.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK).then(() => {
-                        setTimeout(() => document.getElementById('hdrNewPin')?.focus({ preventScroll: true }), 400);
+                        setTimeout(() => document.getElementById('hdrReEnterPin')?.focus({ preventScroll: true }), 400);
                     });
                 } else {
                     const pinRequest = { loginIdToChangePin: this.userData.loginId, password: this.oldPin, newPin, chgPinNextLogin: this.chgPinNextLogin ? 'T' : 'F' };
@@ -978,7 +1023,12 @@ export default class AppComponent extends BaseComponentController implements OnI
                             this.hdrSuccessTabType = 'pin';
                             this.changePasswordModalRef?.hide();
                             showModal('#successUpdate');
-                            this.cancelPSW();
+                            this.oldPin = '';
+                            this.newPin = '';
+                            this.reEnterPin = '';
+                            this.headerPinAuthenticated = false;
+                            this.headerPinAuthError = false;
+                            this.hdrPinMismatchError = false;
                         } else {
                             this.error = result?.message ? (this.lang()[result.message] || result.message) : '';
                             this.changePasswordModalRef?.hide();

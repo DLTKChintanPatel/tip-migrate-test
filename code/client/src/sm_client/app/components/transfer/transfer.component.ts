@@ -84,6 +84,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
     pinCriteriaError: string;
     pinMatchError: string;
     showPinTooltip: boolean = false;
+    forcePinChange: any;
     stateParams: any;
     shouldPreventGeneralWarnOk: boolean = false;
     licenseWarningMessage: String;
@@ -185,6 +186,14 @@ export class TransferComponent extends BaseComponentController implements OnInit
 		
 
 		this.currentUserType = this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
+
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'FORCE_PASSWORD_CHANGE_DONE', () => {
+            this.afterForcePwDone();
+        });
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'FORCE_PIN_CHANGE_DONE', () => {
+            this.afterForcePinDone();
+        });
+
         if(!this.shouldPreventGeneralWarnOk) {
             this.forceChangePasswordOrDoTransfer();
         }
@@ -1264,8 +1273,6 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 this.doTransfer();
             }
         }, 200);
-        //
-        // this.doTransfer();
     }
 
 	clearChLocalStorage() {
@@ -1512,21 +1519,49 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
     forceChangePasswordOrDoTransfer(): void {
         this.forcePasswordChange = this.userData.forcePasswordChange;
-        if ( this.forcePasswordChange === 'T' ) {
-            this.openForcePassword();
+        if (this.forcePasswordChange === 'T') {
+            this.tipSharedService.appDomain.dispatchEvent('FORCE_PASSWORD_CHANGE_LOGIN');
+        } else {
+            this.forcePinChange = this.userData.forcePinChange;
+            if (this.forcePinChange === 'T') {
+                this.tipSharedService.appDomain.dispatchEvent('FORCE_PIN_CHANGE_LOGIN');
+            } else {
+                this.requirePinCreation = this.userData.requirePinCreation;
+                if (this.requirePinCreation === 'T') {
+                    this.openCreatePin();
+                } else {
+                    if (isObjectNullOrEmpty(this.lang())) {
+                        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                            this.doTransfer();
+                        });
+                    } else {
+                        this.doTransfer();
+                    }
+                }
+            }
+        }
+    }
+
+    afterForcePwDone(): void {
+        this.forcePinChange = this.userData.forcePinChange;
+        if (this.forcePinChange === 'T') {
+            this.tipSharedService.appDomain.dispatchEvent('FORCE_PIN_CHANGE_LOGIN');
         } else {
             this.requirePinCreation = this.userData.requirePinCreation;
             if (this.requirePinCreation === 'T') {
                 this.openCreatePin();
             } else {
-                if (isObjectNullOrEmpty(this.lang())) {
-                    this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                        this.doTransfer();
-                    });
-                } else {
-                    this.doTransfer();
-                }
+                this.doTransfer();
             }
+        }
+    }
+
+    afterForcePinDone(): void {
+        this.requirePinCreation = this.userData.requirePinCreation;
+        if (this.requirePinCreation === 'T') {
+            this.openCreatePin();
+        } else {
+            this.doTransfer();
         }
     }
 }
