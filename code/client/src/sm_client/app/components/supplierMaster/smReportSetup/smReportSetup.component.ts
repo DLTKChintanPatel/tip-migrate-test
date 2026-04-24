@@ -66,7 +66,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     printView = signal<TipQaUiElement[]>([]);
     destinationView = signal<TipQaUiElement[]>([]);
     ratingAlertView = signal<TipQaUiElement[]>([]);
-    standardView: TipQaUiElement[] = [];
+    standardView = signal<TipQaUiElement[]>([]);
     receiving: boolean;
     updating: boolean;
     sortableOptionsSMDrawer: TipUiSortableOptions;
@@ -310,7 +310,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         let printView = uiLayoutUtils.getViewWithoutDataSources(this.printView(), true);
         let destinationView = uiLayoutUtils.getViewWithoutDataSources(this.destinationView(), true);
         let ratingAlertView = uiLayoutUtils.getViewWithoutDataSources(this.ratingAlertView(), true);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView(), true);
         let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true)
 
         let uiLayout = {
@@ -596,7 +596,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                 "helpdoc_key":       "RATING_ALERT_NOTIFICATION"
             }
         ]);
-        this.standardView = [];
+        this.standardView.set([]);
         if (this.isFromSupplierCategoryUIConfig() && this.supplierCategoryDomain) {
             [ ...this.criticalView(),
                 ...this.targetView(),
@@ -694,7 +694,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     ///**Set scrren in view only mode */
     setScreenViewOnly(): void {
         this.setReportViewOnly = true;
-        let combinedArrayOfAllSection = [ this.criticalView(), this.standardView, this.adminDrawerView(), this.targetView(), this.printView(), this.destinationView(), this.ratingAlertView() ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.standardView(), this.adminDrawerView(), this.targetView(), this.printView(), this.destinationView(), this.ratingAlertView() ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
@@ -705,12 +705,12 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     }
 
     activateTypeCodeSetup(): void {
-        let combinedArrayOfAllSection = [ this.criticalView(), this.standardView, this.adminDrawerView(), this.targetView(), this.printView(), this.destinationView(), this.ratingAlertView() ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.standardView(), this.adminDrawerView(), this.targetView(), this.printView(), this.destinationView(), this.ratingAlertView() ];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     assignTypeCodeChangeEvent(): void {
-        let combinedArrayOfAllSection = [ this.criticalView(), this.standardView, this.adminDrawerView(), this.targetView(), this.printView(), this.destinationView(), this.ratingAlertView() ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.standardView(), this.adminDrawerView(), this.targetView(), this.printView(), this.destinationView(), this.ratingAlertView() ];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSMReportSetup.bind(this));
     }
 
@@ -765,7 +765,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
         });
 
-        this.standardView.forEach((element) => {
+        this.standardView().forEach((element) => {
             isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
         });
 
@@ -833,7 +833,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.targetView, uiLayoutObj.printView, uiLayoutObj.destinationView, uiLayoutObj.ratingAlertView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(), this.targetView(), this.printView(), this.destinationView(), this.ratingAlertView(), this.standardView, this.adminDrawerView() ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(), this.targetView(), this.printView(), this.destinationView(), this.ratingAlertView(), this.standardView(), this.adminDrawerView() ]);
                         if (uiLayoutObj.criticalView) {
                             this.criticalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements));
                         }
@@ -850,7 +850,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                             this.ratingAlertView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.ratingAlertView, this.ratingAlertView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.standardView) {
-                            this.standardView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
+                            this.standardView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.adminDrawerView) {
                             this.adminDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements));
@@ -885,6 +885,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                 }
                 this.updateViews();
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
+                this.refreshDataSource.update(v => v + 1);
             });
         });
     }
@@ -896,7 +897,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         this.printView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.destinationView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.ratingAlertView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -921,7 +922,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         let printView = uiLayoutUtils.getViewWithoutDataSources(this.printView(), true);
         let destinationView = uiLayoutUtils.getViewWithoutDataSources(this.destinationView(), true);
         let ratingAlertView = uiLayoutUtils.getViewWithoutDataSources(this.ratingAlertView(), true);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView(), true);
         let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
 
         let uiLayout = { "criticalView": criticalView, "targetView": targetView, "printView": printView, "destinationView": destinationView, "ratingAlertView": ratingAlertView, "standardView": standardView, "adminDrawerView": adminDrawerView };
@@ -1046,6 +1047,10 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                 break;
             case "stateChange":
                 if (transitionInfo) {
+                    if (this.isFromSupplierCategoryUIConfig() && !this.supplierCategoryDomain.saveDataDisable) {
+                        this.showWarningMessage("SAVE_DATA_WARNING");
+                        return false;
+                    }
                     //Need to show warning when user wants to navigate to different screen without creating a DM
                     if (this.domain.dataEdited) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
