@@ -2085,6 +2085,15 @@ public class CorrectiveActionService extends BaseDAO {
         if (isNullorEmpty(calineCaCoUpdate.getHumanFactorContribution())) {
             calineCaCoUpdate.setHumanFactorContribution("F");
         }
+        if (isNullorEmpty(calineCaCoUpdate.getIsCauseTextRevised())) {
+            calineCaCoUpdate.setIsCauseTextRevised("F");
+        }
+        if (isNullorEmpty(calineCaCoUpdate.getIsCaTextRevised())) {
+            calineCaCoUpdate.setIsCaTextRevised("F");
+        }
+        if (isNullorEmpty(calineCaCoUpdate.getIsPreventTextRevised())) {
+            calineCaCoUpdate.setIsPreventTextRevised("F");
+        }
     }
 
     public CalineClsListDTO saveClosure(CalineClsListDTO req) throws Exception {
