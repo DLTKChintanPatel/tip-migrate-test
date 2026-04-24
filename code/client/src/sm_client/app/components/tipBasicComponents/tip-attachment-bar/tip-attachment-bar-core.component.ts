@@ -1,5 +1,5 @@
 import lodash from 'lodash';
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { AttachmentResponseDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentResponseDTO.model';
@@ -68,7 +68,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
   private lastLoadingRequestId: number = 0;
   private loadedAttachmentCoreSettings: TipAttachmentCoreSetting;
   uniqueId: string;
-  constructor(private tipAttachmentBarService: TipAttachmentBarService, private angularDataService: AngularDataService) {
+  constructor(private tipAttachmentBarService: TipAttachmentBarService, private angularDataService: AngularDataService, private cdr: ChangeDetectorRef) {
     this.uniqueId = "tip-attachment-bar-unique-" + TipAttachmentBarCoreComponent.numberOfAttachmentBar++;
     if (angularDataService.getUser()) {
       this.userData = angularDataService.getUser().getUserData();
@@ -194,6 +194,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
       this.loadedAttachmentCoreSettings.attachmentGrp = 0;
     }
     this.attachments = attachments;
+    this.cdr.markForCheck();
     return attachments;
   }
 
