@@ -149,9 +149,28 @@ export function removeEmptyTablesFromHtml(html: string): string {
     if (!html) return html;
     const tempDiv = document.createElement('div');
     tempDiv.innerHTML = html;
+
+    // Remove empty rows from partially-deleted tables.
+    // Do NOT strip \u00A0 (non-breaking space) here: Excel pastes spacer cells as
+    // &nbsp; and those rows should be preserved.  Only truly empty cells (no text,
+    // no &nbsp;) indicate a user-deleted row that should be cleaned up.
+    // NOTE: \s in V8/Chrome matches \u00A0 so we use an explicit whitespace list instead.
+    const rows = Array.from(tempDiv.querySelectorAll('tr')) as HTMLElement[];
+    rows.forEach((row: HTMLElement) => {
+        const text = (row.textContent || '').replace(/[ \t\n\r\f\v\u200B]+/g, '');
+        const hasMedia = row.querySelector('img, video, iframe, embed, object') !== null;
+        if (!text && !hasMedia) {
+            row.parentNode?.removeChild(row);
+        }
+    });
+
+    // Remove tables that are now entirely empty (after row removal, or already empty).
+    // Same &nbsp; preservation: a table whose only remaining content is &nbsp; cells
+    // (from Excel paste) should not be treated as empty.
+    // NOTE: \s in V8/Chrome matches \u00A0 so we use an explicit whitespace list instead.
     const tables = Array.from(tempDiv.querySelectorAll('table')) as HTMLElement[];
     tables.forEach((table: HTMLElement) => {
-        const text = (table.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
+        const text = (table.textContent || '').replace(/[ \t\n\r\f\v\u200B]+/g, '');
         const hasMedia = table.querySelector('img, video, iframe, embed, object') !== null;
         if (!text && !hasMedia) {
             table.parentNode?.removeChild(table);
@@ -185,16 +204,34 @@ export function setupEmptyTableCleanup(quillInstance: any) {
                 const dxInstance = quillInstance._dxInstance;
                 if (!root || !dxInstance) return;
 
-                const tables = Array.from(root.querySelectorAll('table')) as HTMLElement[];
-                if (tables.length === 0) return;
+                // Operate on a temp copy — avoid removeChild on Quill blot-tree nodes,
+                // which Quill's MutationObserver re-inserts before our option('value') sync.
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = root.innerHTML;
 
                 let removedAny = false;
+
+                // Remove empty rows from partially-deleted tables.
+                // Do NOT strip \u00A0: Excel spacer cells use &nbsp; and must be kept.
+                // NOTE: \s in V8/Chrome matches \u00A0 so we use an explicit whitespace list.
+                const rows = Array.from(tempDiv.querySelectorAll('tr')) as HTMLElement[];
+                rows.forEach((row: HTMLElement) => {
+                    const text = (row.textContent || '').replace(/[ \t\n\r\f\v\u200B]+/g, '');
+                    const hasMedia = row.querySelector('img, video, iframe, embed, object') !== null;
+                    if (!text && !hasMedia) {
+                        row.parentNode?.removeChild(row);
+                        removedAny = true;
+                    }
+                });
+
+                // Remove tables that are now entirely empty (after row removal, or already empty).
+                // Same &nbsp; preservation applied at table level.
+                // NOTE: \s in V8/Chrome matches \u00A0 so we use an explicit whitespace list.
+                const tables = Array.from(tempDiv.querySelectorAll('table')) as HTMLElement[];
                 tables.forEach((table: HTMLElement) => {
-                    const text = (table.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
+                    const text = (table.textContent || '').replace(/[ \t\n\r\f\v\u200B]+/g, '');
                     const hasMedia = table.querySelector('img, video, iframe, embed, object') !== null;
                     if (!text && !hasMedia) {
-                        // Remove directly from the live DOM first. The table is raw HTML
-                        // that Quill does not track in its blot tree, so removeChild sticks.
                         table.parentNode?.removeChild(table);
                         removedAny = true;
                     }
@@ -202,13 +239,48 @@ export function setupEmptyTableCleanup(quillInstance: any) {
 
                 if (!removedAny) return;
 
-                // Immediately sync Quill's blot tree with the cleaned DOM by calling
-                // option() BEFORE Quill's own MutationObserver fires (it runs as a
-                // microtask after our synchronous code). option() → setContents()
-                // updates the blot tree synchronously, so when MutationObserver
-                // reconciles it sees no conflict and does not restore the removed table.
-                const newValue = root.innerHTML.trim();
-                dxInstance.option('value', newValue || '');
+                const cleanedHtml = tempDiv.innerHTML.trim();
+
+                // Bug #2599197 ordering fix: write dataSource (and backing signal) BEFORE
+                // calling option('value').  DevExtreme Angular wraps onValueChanged in
+                // NgZone.run(), so option() synchronously triggers Angular CD.  If
+                // dataSource[bindValue] still holds the dirty pre-cleanup value at that
+                // moment, Angular reads it, pushes it back to DX, and empty rows reappear.
+                // Writing cleanedHtml first ensures any Angular CD triggered by option()
+                // sees the clean value and produces a no-op equality check.
+                if (quillInstance._tipUpdateDataSource) {
+                    quillInstance._tipUpdateDataSource(cleanedHtml || '');
+                }
+
+                // Use option('value') to atomically rebuild the blot tree from cleaned HTML.
+                // Prevents Quill's MutationObserver from re-inserting removed nodes.
+                // dataSource is already aligned above, so Angular CD during option() is safe.
+                dxInstance.option('value', cleanedHtml || '');
+
+                // Get DX's normalised settled value (getSemanticHTML may differ slightly).
+                // Re-align dataSource so [value] binding never diverges from DX's own state.
+                // IMPORTANT: When the table lives as raw DOM (outside Quill's blot tree),
+                // option('value') ALWAYS returns "" even after a successful option('value', html)
+                // call — DX can parse simple HTML into blots but not complex Excel HTML.
+                // In that case "" !== cleanedHtml, so WITHOUT the guard below we would call
+                // _tipUpdateDataSource("") and wipe all data.  The guard detects raw-DOM tables
+                // and uses cleanedHtml as the effective settled value instead.
+                const settledValue = dxInstance.option('value');
+                const settledIsRawDomEmpty = !settledValue && !!quillInstance.root?.querySelector('table');
+                const effectiveSettled = settledIsRawDomEmpty ? (cleanedHtml || '') : settledValue;
+
+                if (effectiveSettled !== (cleanedHtml || '') && quillInstance._tipUpdateDataSource) {
+                    quillInstance._tipUpdateDataSource(effectiveSettled);
+                }
+
+                // Cancel the pending text-change debounce and fire ngChangeEvent immediately
+                // with the settled (clean) value.  Without this, the 50ms debounce fires after
+                // cleanup and triggers parent logic that may reset dataSource[bindValue] to the
+                // pre-cleanup value — next Angular CD then re-pushes stale HTML and empty rows
+                // re-appear.
+                if (quillInstance._tipFireChangeEvent) {
+                    quillInstance._tipFireChangeEvent(effectiveSettled);
+                }
 
             } catch (error) {
                 $log.error('Bug #2599197: Error removing empty table:', error);
@@ -216,9 +288,25 @@ export function setupEmptyTableCleanup(quillInstance: any) {
         }, 0);
     };
 
-    quillInstance.on('text-change', (delta: any, oldDelta: any, source: string) => {
-        if (source !== 'user') return;
-        removeEmptyTables();
+    quillInstance.on('text-change', (_delta: any, _oldDelta: any, _source: string) => {
+        if (_source === 'user') {
+            removeEmptyTables();
+        }
+
+        // Microtask correction for raw-DOM Excel/Office tables.
+        // When tables live outside Quill's blot tree, option('value') returns "".
+        // Restore it from root.innerHTML so Angular bindings stay aligned.
+        const dxInst = quillInstance._dxInstance;
+        const root = quillInstance.root;
+        if (dxInst && root) {
+            queueMicrotask(() => {
+                if (!dxInst.option('value') && root.querySelector('table')) {
+                    (dxInst as any)._isEditorUpdating = true;
+                    dxInst.option('value', root.innerHTML);
+                    (dxInst as any)._isEditorUpdating = false;
+                }
+            });
+        }
     });
 
     if (quillInstance.root && !quillInstance.root._tipKeydownInstalled) {
