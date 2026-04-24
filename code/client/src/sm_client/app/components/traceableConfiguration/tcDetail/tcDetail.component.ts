@@ -3626,7 +3626,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             if (this.modifyTcRecord().ulReceiverNumber) {
                 this.angularDataService.addMRUEntry('receiverNumberMRU', this.modifyTcRecord().ulReceiverNumber);
             }
-            this.clickSave(this.modifyTcRecord).then(() => {
+            this.clickSave(this.modifyTcRecord()).then(() => {
                 if (updateOperation) {
                     let params = {
                         "ulsn":         this.snUpperLevel().ulsn,

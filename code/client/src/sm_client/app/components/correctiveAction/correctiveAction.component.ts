@@ -666,7 +666,12 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
     emailReport() {
         if ( this.isReportRequestValid() ) {
-            if (this.processReport().useEmail) {
+            const reportOption = this.processReport().reportOption;
+            const massEmailSelection = this.caProcessReport()?.massEmailSelection;
+            const shouldGetVendorContact = this.processReport().useEmail ||
+                (!!massEmailSelection &&
+                 (reportOption === 'selectedCa' || reportOption === 'selectedCurCa'));
+            if (shouldGetVendorContact) {
                this.getVendorContactAndSend();
             } else {
                 const reportParams = this.prepParamsForReport();
@@ -734,7 +739,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
    toggleReport(): void {
         this.allCaListForReport.set(null);
-        this.processReport.update(pr => ({ ...pr, reportOption: "selectedCurCa" }));
+        this.processReport.update(pr => ({ ...pr, reportOption: "selectedCurCa", useEmail: false }));
         this.setCaTypeToCaProcessReportType();
         showModal('#processReport');
     }
@@ -799,18 +804,27 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         }
 
         if (this.reportTypeList() != null && this.reportTypeList().length > 0) {
-            this.processReport.update(pr => ({
-                ...pr,
-                reportTypeObj: this.reportTypeList()[0],
-                reportType: this.reportTypeList()[0].caRptType,
-                businessUnit: this.reportTypeList()[0].businessUnit
-            }));
+            const currentTypeStillValid = this.processReport().reportTypeObj &&
+                this.reportTypeList().find(t => t.caRptType === this.processReport().reportTypeObj?.caRptType
+                    && t.businessUnit === this.processReport().reportTypeObj?.businessUnit);
+            if (!currentTypeStillValid) {
+                this.processReport.update(pr => ({
+                    ...pr,
+                    reportTypeObj: this.reportTypeList()[0],
+                    reportType: this.reportTypeList()[0].caRptType,
+                    businessUnit: this.reportTypeList()[0].businessUnit
+                }));
+            }
         }
         this.caProcessReportTypeChanged();
     }
 
+    onReportTypeObjChanged(type: any) {
+        this.processReport.update(pr => ({ ...pr, reportTypeObj: type, reportType: type?.caRptType, businessUnit: type?.businessUnit }));
+        this.caProcessReportTypeChanged();
+    }
+
     caProcessReportTypeChanged() {
-        console.log('CA Process Setup Changed');
         let processReportSetup = this.domain.caProcessTypeList().find(item => (item.caRptType == this.processReport().reportTypeObj.caRptType
             && item.businessUnit == this.processReport().reportTypeObj.businessUnit));
         this.caProcessReport.set(processReportSetup ? processReportSetup : {});
@@ -833,6 +847,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 this.allCaListForReport.set(await this.loadListForReportDownload());
             }
             if (this.processReport().reportOption == "listOfAllCa") {
+                this.processReport.update(pr => ({ ...pr, printRelatedAttachments: false }));
                 this.setCaTypeToCaProcessReportType();
                 this.reportTypeDisable.set(true);
             } else if (this.processReport().reportOption == "allCaInCq") {
@@ -848,13 +863,11 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     printRelAttachDisable() {
-        let result = true;
-        if (this.processReport().reportOption != 'listOfAllCa' && !this.processReport().useEmail) {
-            result = false;
-        } else {
-            this.processReport.update(pr => ({ ...pr, printRelatedAttachments: false }));
-        }
-        return result;
+        return this.processReport().reportOption === 'listOfAllCa' || !!this.processReport().useEmail;
+    }
+
+    useSupplierEmailChanged(value: boolean) {
+        this.processReport.update(pr => ({ ...pr, useEmail: value, printRelatedAttachments: value ? false : pr.printRelatedAttachments }));
     }
 
     useSupEmailDisable() {
@@ -1591,15 +1604,25 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     getVendorContactAndSend() {
-        if (isNullOrEmptyString(this.domain.getAllSelectedListRows()[0].caSupplier)) {
+        const supplier = this.domain.getAllSelectedListRows()[0]?.caSupplier
+            || this.domain.getCaData()?.caResults?.caSupplier;
+        const siteCode = this.domain.getAllSelectedListRows()[0]?.siteCode
+            || this.domain.getCaData()?.caResults?.siteCode;
+
+        if (isNullOrEmptyString(supplier)) {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SELECTED_ROWS_DO_NOT_CONTAIN_SUPPLIER"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
 
+        const massEmailSelection = this.caProcessReport().massEmailSelection;
+        const emailSubject = this.caProcessReport().caHeaderSubject;
+        const bodyHeader   = this.caProcessReport().caHeaderMessage;
+        const emailFrom    = this.caProcessReport().caHeaderFrom;
+
         let params = {
-            "supplier":     this.domain.getAllSelectedListRows()[0].caSupplier,
-            "siteCode":     this.domain.getAllSelectedListRows()[0].siteCode,
-            "contactType":  this.caProcessReport().massEmailSelection,
+            "supplier":     supplier,
+            "siteCode":     siteCode,
+            "contactType":  massEmailSelection,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -1609,10 +1632,10 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let emailData = {
-                        "emailTo":      this.caProcessReport().massEmailSelection == "R" ? data.vQualEmail : data.contact2Email,
-                        "emailSubject": this.caProcessReport().caHeaderSubject,
-                        "bodyHeader":   this.caProcessReport().caHeaderMessage,
-                        "emailFrom":    this.caProcessReport().caHeaderFrom
+                        "emailTo":      massEmailSelection == "R" ? data.vQualEmail : data.contact2Email,
+                        "emailSubject": emailSubject,
+                        "bodyHeader":   bodyHeader,
+                        "emailFrom":    emailFrom
                     };
                     const reportParams = this.prepParamsForReport();
                     const listContainer = (reportParams.reportOption != "listOfAllCa") ? "casnList" : null;

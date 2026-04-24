@@ -1559,7 +1559,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "elementType":             "codeWithDescription",
                 "displayLabelID":          "HUMAN_FACTOR_CATEGORY",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              false,
 				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "dropdownselection":       "humanFactorCategoryList",
@@ -1697,6 +1697,12 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             humanFactorCategoryList
         }));
 
+        // Notify tip-qa-ui components to re-evaluate their dropDownList computed.
+        // Previously the caLineItem effect always recreated element objects (because
+        // assingViewDataSources set el.dataSource to the signal function instead of the value),
+        // which incidentally triggered dropDownList re-evaluation. Now that el.dataSource correctly
+        // matches the signal value, the effect skips object recreation, so we must trigger explicitly.
+        this.refreshDataSource.update(v => v + 1);
         this.cdr.markForCheck();
     }
 
@@ -2656,6 +2662,13 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             this.caLineItem.update(current => ({ ...current, humanFactorCategory: "" }));
         }
         this.enableDisableFields ();
+        // setElementState() mutates objects in lookUpUIElementById, but after any caLineItem effect run
+        // humanFactorView holds newer object references. Spread each element with the updated state so
+        // tip-qa-ui receives a new reference and re-renders with the correct isReadOnly/isVisible values.
+        this.humanFactorView.update(elements => elements.map(el => {
+            const state = this.lookUpUIElementById().get(el.id);
+            return state ? { ...el, isReadOnly: state.isReadOnly, isLocked: state.isLocked, isRequired: state.isRequired, isVisible: state.isVisible } : el;
+        }));
         this.dataModified();
     }
 
