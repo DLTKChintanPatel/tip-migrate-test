@@ -579,8 +579,6 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
                 this.domain.addedAssociationList.push(newRow);
                 this.associationDataChanged();
                 this.selectedAssociation = newRow;
-                grid.refresh();
-                grid.selectRows([this.selectedAssociation], false);
             });
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.lang()[warningMessage], this.enums.MESSAGE_DIALOG_BOX.OK);
