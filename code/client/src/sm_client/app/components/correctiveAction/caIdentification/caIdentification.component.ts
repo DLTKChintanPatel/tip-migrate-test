@@ -885,7 +885,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.setElementState("workOrder", "F", this.caType.woValidate, "F", this.caType.editWorkOrderWoReverse);
 			this.setElementState("workSupervisor", this.caType.lockWorkSupervisorFld, this.caType.workSupervisorValidate, "F");
 			this.setElementState("dateResponseReceived", "F", "F", "F", this.caType.editDateRespRecWoReverse);
-			this.setElementState("caDateReq", "F", "F", this.caType.forceCaDateReq, this.caType.editDateRespDueWoReverse);
+			this.setElementState("caDateReq", this.caPwadmin?.allowDateResponseEdit == 'T' ? 'F' : 'T', "F", this.caType.forceCaDateReq, this.caType.editDateRespDueWoReverse);
 			this.setElementState("caExtension", this.domain.getCaPwadmin()?.allowDateExtendedEdit == 'T' ? 'F' : 'T', "F", "F", this.caType.editDateExtendedWoReverse);
 			this.setElementState("dateIdentified", "F", "F", this.caType.forceCaDateIdentified);
 			let canViewCost = this.userData.showPartCost == "T" ? this.caType.costValidate : "D";
