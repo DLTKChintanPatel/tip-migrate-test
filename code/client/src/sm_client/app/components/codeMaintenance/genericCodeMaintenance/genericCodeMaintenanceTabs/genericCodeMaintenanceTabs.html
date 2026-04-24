@@ -1,6 +1,7 @@
 <!-- --ignore-html-conversion -->
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
+        @let _r = viewRefresh();
         <ul class="nav nav-tabs" role="tablist">
             @for (tabInfo of tabInfoList(); track trackTabBy($index, tabInfo)) {
                 <li role="presentation" routerLinkActive="active">
@@ -12,6 +13,6 @@
                 </li>
             }
         </ul>
-        <router-outlet></router-outlet>
+        <router-outlet (activate)="onOutletActivate()"></router-outlet>
     </div>
 </div>
