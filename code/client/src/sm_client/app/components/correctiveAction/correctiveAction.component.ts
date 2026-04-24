@@ -1525,10 +1525,11 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     onLoginCellValueChanged(options: ColumnEditCellTemplateData, e: ValueChangedEvent) {
+        if (!e.event) return;
         options.setValue(e.value ? e.value.toLowerCase() : '');
         this.caSubscriptionModified.set(true);
         this.caSubscriptionModifiedRow = lodash.cloneDeep(this.caSubscriptionGridData()[this.currentCaSubIndex]);
-        this.caSubscriptionModifiedRow.loginid = e.value ? e.value.toLowerCase() : '';
+        this.caSubscriptionModifiedRow.loginId = e.value ? e.value.toLowerCase() : '';
         this.getLoginIdAdditionalValues(e.value.toLowerCase());
     }
 
@@ -1571,32 +1572,33 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             let dataGrid = this.caSubscriptionGrid().getGridInstance();
             dataGrid.byKey(dataGrid.getKeyByRowIndex(rowIndex)).then(data => {
                 const gridData = this.caSubscriptionGridData();
-                for (let i = 0; i < gridData.length; i++) {
-                    if (gridData[i].caSubscriptionRelationPk === data.caSubscriptionRelationPk) {
-                        if (!this.caSubscriptionModifiedRow) {
-                            this.caSubscriptionModified.set(true);
-                            this.caSubscriptionModifiedRow = gridData[i];
-                            if (!this.caSubscriptionSavedRow) {
-                                this.caSubscriptionSavedRow = lodash.cloneDeep(gridData[i]);
-                            }
+                const i = gridData.indexOf(data);
+                if (i > -1) {
+                    if (!this.caSubscriptionModifiedRow) {
+                        this.caSubscriptionModified.set(true);
+                        this.caSubscriptionModifiedRow = gridData[i];
+                        if (!this.caSubscriptionSavedRow) {
+                            this.caSubscriptionSavedRow = lodash.cloneDeep(gridData[i]);
                         }
-                        this.caSubscriptionGridData.update(dataArray => {
-                            const newData = [...dataArray];
-                            newData[i] = {
-                                ...newData[i],
-                                loginId: rows[0].loginId,
-                                email: rows[0].email,
-                                phone: rows[0].phone,
-                                phoneExtension: rows[0].phoneExtension,
-                                deptNum: rows[0].deptNum,
-                                lastName: rows[0].lastName,
-                                firstName: rows[0].firstName,
-                                personnelTitle: rows[0].personnelTitle,
-                                deptName: rows[0].departmentName
-                            };
-                            return newData;
-                        });
-                        break;
+                    }
+                    this.caSubscriptionGridData.update(dataArray => {
+                        const newData = [...dataArray];
+                        newData[i] = {
+                            ...newData[i],
+                            loginId: rows[0].loginId,
+                            email: rows[0].email,
+                            phone: rows[0].phone,
+                            phoneExtension: rows[0].phoneExtension,
+                            deptNum: rows[0].deptNum,
+                            lastName: rows[0].lastName,
+                            firstName: rows[0].firstName,
+                            personnelTitle: rows[0].personnelTitle,
+                            deptName: rows[0].departmentName
+                        };
+                        return newData;
+                    });
+                    if (this.caSubscriptionModifiedRow) {
+                        this.caSubscriptionModifiedRow.loginId = rows[0].loginId;
                     }
                 }
             });
