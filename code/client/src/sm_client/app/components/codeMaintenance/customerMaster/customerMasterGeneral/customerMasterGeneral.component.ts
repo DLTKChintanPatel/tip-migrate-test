@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, signal, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -39,6 +39,7 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
     generalDataObj: GCustomer;
     accessType: string;
     currentScreenViewOnly: boolean;
+    refreshDataSource = signal<number>(0);
 
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
 
@@ -84,6 +85,7 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
             };
             this.domain.newRecord = true;
             this.setIsCurrentScreenViewOnly();
+            this.refreshDataSource.update(val => val + 1);
         });
         
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
@@ -92,6 +94,7 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
             this.domain.recordEdited = false;
             this.loadCustomerSiteData(false);
             this.setIsCurrentScreenViewOnly();
+            this.refreshDataSource.update(val => val + 1);
         });
     }
 
