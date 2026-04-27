@@ -540,12 +540,12 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             "rStatus":      "A",
             "businessUnit": this.userData.businessUnit
         };
-        if (this.domain.fracasIdentifierList && this.domain.fracasIdentifierList.length <= 0) {
+        if (this.domain.fracasIdentifierList && this.domain.fracasIdentifierList().length <= 0) {
             return firstValueFrom(this.dmParentDocumentService.getFracasIdentifierList(params)).then(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    this.domain.fracasIdentifierList = data.fracasIdentifierStringList;
+                    this.domain.fracasIdentifierList.set(data.fracasIdentifierStringList);
                 }
             });
         }
@@ -1226,14 +1226,18 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         this.recordEdited();
     }
 
-    commentChanged(): void {
-        this.domain.dmData.update(dmData => ({
-            ...dmData,
-            dmRecord: {
-                ...dmData.dmRecord,
-                evalMtsnEdited: true
+    commentChanged(_event?: Event, element?: any): void {
+        this.domain.dmData.update(dmData => {
+            const newRecord: any = { ...dmData.dmRecord, evalMtsnEdited: true };
+            // Guard against stale-reference divergence: if the caller already wrote the new
+            // value to element.dataSource[bindValue] (sync, before this debounce/callback
+            // fires), copy it explicitly so the spread never resurrects an older signal
+            // snapshot that hasn't been updated yet by syncUiElementsWithDomainData.
+            if (element?.bindValue && element?.dataSource) {
+                newRecord[element.bindValue] = element.dataSource[element.bindValue];
             }
-        }));
+            return { ...dmData, dmRecord: newRecord };
+        });
         this.recordEdited();
     }
 
@@ -3664,7 +3668,6 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     }
                 }
                 super.cleanup();
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!transitionInfo.goingToState.includes("/dmprocess") || transitionInfo.goingToState.includes("/dmprocess/dmlist")) {
                     this.unlockDocument();
                 }

@@ -332,6 +332,7 @@ public class DelaSQLiteRepository {
                 "  chunk_text TEXT NOT NULL," +
                 "  chunk_tokens INTEGER," +
                 "  vector_id TEXT," +
+                "  business_unit TEXT," +
                 "  created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP," +
                 "  FOREIGN KEY (dmsn) REFERENCES dela_documents(dmsn) ON DELETE CASCADE" +
                 ")"
@@ -551,6 +552,27 @@ public class DelaSQLiteRepository {
     }
 
     /**
+     * Update dm_status for a specific (DMSN, BUSINESS_UNIT) row in dela_documents.
+     * Called by ObsoleteCleanupTasklet to mark OBS documents as 'V' so that
+     * DelaPermissionFilterService can apply alwViewObsDoc filtering at query time.
+     *
+     * @param dmsn         Document serial number
+     * @param businessUnit Business unit
+     * @param status       New dm_status value (e.g. 'V' for OBS/VD)
+     */
+    public void updateDmStatusForBu(String dmsn, String businessUnit, String status) {
+        try {
+            jdbcTemplate.update(
+                "UPDATE dela_documents SET dm_status = ? WHERE dmsn = ? AND business_unit = ?",
+                status, dmsn, businessUnit);
+            logger.info("Updated dm_status to '{}' for DMSN={} BU={}", status, dmsn, businessUnit);
+        } catch (Exception e) {
+            logger.error("Failed to update dm_status for DMSN={} BU={}", dmsn, businessUnit, e);
+            throw new RuntimeException("Failed to update dm_status", e);
+        }
+    }
+
+    /**
      * Delete document and all related data
      */
     public void deleteDocument(String dmsn) {
@@ -611,6 +633,22 @@ public class DelaSQLiteRepository {
         } catch (Exception e) {
             logger.error("Full-text search failed for query: {}", query, e);
             return List.of();
+        }
+    }
+
+    /**
+     * Delete all chunks for a (DMSN, business unit) pair before re-indexing.
+     * Called by DMSDocumentWriter before inserting fresh chunks so that
+     * repeated re-indexing does not accumulate stale chunk rows.
+     */
+    public void deleteChunksForDocument(String dmsn, String businessUnit) {
+        try {
+            jdbcTemplate.update(
+                "DELETE FROM dela_document_chunks WHERE dmsn = ? AND business_unit = ?",
+                dmsn, businessUnit
+            );
+        } catch (Exception e) {
+            logger.warn("Failed to delete existing chunks for DMSN={} BU={}: {}", dmsn, businessUnit, e.getMessage());
         }
     }
 

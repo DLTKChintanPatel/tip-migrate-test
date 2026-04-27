@@ -1458,14 +1458,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     splitNcPrompt(): void {
+        this.splitBySerial = false;
+        this.splitByLot = false;
+        this.splitByLetter = false;
+
         let ncData = this.domain.getNcData();
         this.lockNc(ncData.ncsn).then( data => {
             if (this.domain.lockedNcsn == ncData.ncsn) {
-                // starting values
-                this.splitBySerial = false;
-                this.splitByLot = false;
-                this.splitByLetter = false;
-
                 showModal("#splitTypeChoice");
             }
         });

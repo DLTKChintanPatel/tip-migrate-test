@@ -46,6 +46,7 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'operation-custom-data-capture',
@@ -62,7 +63,8 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
         AssetFamilyFindFormComponent,
         TipQaUiSignalComponent,
         TipUiSortableComponent,
-        DxTextBoxModule
+        DxTextBoxModule,
+        TipTrueFalseValueDirective
     ]
 })
 export class OperationCustomDataCaptureComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
