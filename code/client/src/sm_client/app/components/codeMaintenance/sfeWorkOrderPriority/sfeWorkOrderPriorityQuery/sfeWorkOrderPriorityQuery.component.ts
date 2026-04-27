@@ -56,9 +56,9 @@ export class SfeWorkOrderPriorityQuery extends BaseComponentController implement
     queryData(){
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            "priority":     this.domain.userData.priority,
+            "priority":     this.domain.queryData.priority,
             "businessUnit": this.userData.businessUnit,
-            "rstatus":      this.domain.userData.active ? "A" : "I"
+            "RStatus":      this.domain.queryData.active ? "A" : "I"
         };
         console.log(params);
         this.sfeWorkOrderPriorityQueryService.getSfeWorkOrderPriorityList(params)
