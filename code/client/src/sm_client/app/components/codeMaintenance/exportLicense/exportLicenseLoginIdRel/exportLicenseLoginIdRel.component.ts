@@ -299,7 +299,9 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
             let alreadyAdded = new Map<string, boolean>();
             for (let i = 0;i < this.loginIdRelationList.length;i++) {
                 if (this.loginIdRelationList[i].acExportLicenseDetailPk == 0 && this.loginIdRelationList[i].loginid && !alreadyAdded.get(this.loginIdRelationList[i].loginid)) {
-                    this.domain.exportLicenseRelations.push(this.loginIdRelationList[i]);
+                    if (!this.domain.exportLicenseRelations.includes(this.loginIdRelationList[i])) {
+                        this.domain.exportLicenseRelations.push(this.loginIdRelationList[i]);
+                    }
                     alreadyAdded.set(this.loginIdRelationList[i].loginid, true);
                 } else if (this.loginIdRelationList[i].acExportLicenseDetailPk > 0) {
                     this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk", this.loginIdRelationList[i].acExportLicenseDetailPk, "L")] = this.loginIdRelationList[i];
