@@ -6001,7 +6001,11 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     getOperationNotesData(groupManagementInfo?: OperationStepBatchDTO): void {
         let operationStepObj = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo : this.domain.currentOperationInfo.woOperationStepRecord;
         if (operationStepObj) {
-            this.domain.operationAttachSettings.attachmentGrp = operationStepObj.stepOrderAttachmentGrp;
+            // Replace the reference so the signal-input on <tip-attachment-bar> picks up the new attachmentGrp.
+            this.domain.operationAttachSettings = {
+                ...this.domain.operationAttachSettings,
+                attachmentGrp: operationStepObj.stepOrderAttachmentGrp
+            };
             this.domain.savedAttachmentGroupForCurrentOpStep = this.domain.operationAttachSettings.attachmentGrp;
             let request = {
                 "stepSn":       operationStepObj.stepSn,
