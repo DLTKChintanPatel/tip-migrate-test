@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import $log from 'hlog';
@@ -148,7 +148,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService,
-        private apqTaskPlanService: ApqTaskPlanService) {
+        private apqTaskPlanService: ApqTaskPlanService,
+        private cdr: ChangeDetectorRef) {
         super( 'apqTaskPlan', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
 
         this.apqTaskPlanGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_PLAN_GRID_CONTAINER;
