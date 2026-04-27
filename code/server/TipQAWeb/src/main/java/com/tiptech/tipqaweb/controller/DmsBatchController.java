@@ -264,7 +264,7 @@ public class DmsBatchController {
             StringBuilder sql = new StringBuilder(
                 "SELECT COUNT(*) FROM DM_DOCUMENT d " +
                 "INNER JOIN DM_TYPE dt ON d.DM_TYPE_CODE = dt.DM_TYPE_CODE AND d.BUSINESS_UNIT = dt.BUSINESS_UNIT " +
-                "WHERE d.DM_STATUS IN ('REL','OBS','VD') AND d.FILENAME IS NOT NULL AND dt.INCLUDE_IN_DELA = 'Y'");
+                "WHERE d.DM_STATUS IN ('REL','OBS') AND d.FILENAME IS NOT NULL AND dt.INCLUDE_IN_DELA = 'Y'");
             List<Object> params = new ArrayList<>();
 
             // Date-scope filter — mirrors DMSDocumentReader logic exactly

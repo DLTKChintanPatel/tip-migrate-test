@@ -1017,51 +1017,49 @@ export default class AppComponent extends BaseComponentController implements OnI
                         this.angularDataService.loginSuccess(this.userData.loginId, this.userData.businessUnit);
                     } else {
                         window.localStorage.removeItem('ssoapproverlogin');
-                        window.localStorage.removeItem('moduleSn');
-                        window.localStorage.removeItem('ncType');
-                        window.localStorage.removeItem('businessUnit');
-                        window.localStorage.removeItem('groupId');
-                        window.localStorage.removeItem('responsibleForAppr');
-                        window.localStorage.removeItem('ncApprPk');
-                        window.localStorage.removeItem('asmntOrder');
-                        window.localStorage.removeItem('revision');
-                        window.localStorage.removeItem('markNoNaAppr');
-                        window.localStorage.removeItem('apprGroup');
-                        window.localStorage.removeItem('dmApprPk');
-                        window.localStorage.removeItem('docRev');
-                        window.localStorage.removeItem('approvedBy');
-                        window.localStorage.removeItem('presp');
-                        window.localStorage.removeItem('asmntOrder');
-                        window.localStorage.removeItem('approvalStatus');
-                        window.localStorage.removeItem('isNew');
-                        window.localStorage.removeItem('groupId');
-                        window.localStorage.removeItem('caType');
-                        window.localStorage.removeItem('caWhoResp');
-                        window.localStorage.removeItem('caApprPk');
-                        window.localStorage.removeItem('isInsert');
-                        window.localStorage.removeItem('chsn');
-                        window.localStorage.removeItem('chType');
-                        window.localStorage.removeItem('chWhoResp');
-                        window.localStorage.removeItem('chApprPk');
-                        window.localStorage.removeItem('password');
-                        window.localStorage.removeItem('newpassword');
-                        window.localStorage.removeItem('confirmpassword');
-                        window.localStorage.removeItem('chgPwNextLogin');
-                        window.localStorage.removeItem('loginIdToChangePassword');
-                        window.localStorage.removeItem('loginIdModify');
-                        window.localStorage.removeItem('ncNumber');
-                        window.localStorage.removeItem('siteCode');
-                        window.localStorage.removeItem('supplierNumber');
-                        window.localStorage.removeItem('securityGroups');
-                        window.localStorage.removeItem('modLinkFrom');
-                        window.localStorage.removeItem('modLinkPk');
-                        window.localStorage.removeItem('supervisorLoginId');
-                        window.localStorage.removeItem('validateSuperviseOverride');
-                        window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
-                        window.localStorage.removeItem('overConsumptionWarningDetail');
-                        window.localStorage.removeItem('whoApproved');
-                        window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
                     }
+                    window.localStorage.removeItem('moduleSn');
+                    window.localStorage.removeItem('ncType');
+                    window.localStorage.removeItem('businessUnit');
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('responsibleForAppr');
+                    window.localStorage.removeItem('ncApprPk');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('revision');
+                    window.localStorage.removeItem('markNoNaAppr');
+                    window.localStorage.removeItem('apprGroup');
+                    window.localStorage.removeItem('dmApprPk');
+                    window.localStorage.removeItem('docRev');
+                    window.localStorage.removeItem('approvedBy');
+                    window.localStorage.removeItem('presp');
+                    window.localStorage.removeItem('approvalStatus');
+                    window.localStorage.removeItem('isNew');
+                    window.localStorage.removeItem('caType');
+                    window.localStorage.removeItem('caWhoResp');
+                    window.localStorage.removeItem('caApprPk');
+                    window.localStorage.removeItem('isInsert');
+                    window.localStorage.removeItem('chsn');
+                    window.localStorage.removeItem('chType');
+                    window.localStorage.removeItem('chWhoResp');
+                    window.localStorage.removeItem('chApprPk');
+                    window.localStorage.removeItem('password');
+                    window.localStorage.removeItem('newpassword');
+                    window.localStorage.removeItem('confirmpassword');
+                    window.localStorage.removeItem('chgPwNextLogin');
+                    window.localStorage.removeItem('loginIdToChangePassword');
+                    window.localStorage.removeItem('loginIdModify');
+                    window.localStorage.removeItem('ncNumber');
+                    window.localStorage.removeItem('siteCode');
+                    window.localStorage.removeItem('supplierNumber');
+                    window.localStorage.removeItem('securityGroups');
+                    window.localStorage.removeItem('modLinkFrom');
+                    window.localStorage.removeItem('modLinkPk');
+                    window.localStorage.removeItem('supervisorLoginId');
+                    window.localStorage.removeItem('validateSuperviseOverride');
+                    window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
+                    window.localStorage.removeItem('overConsumptionWarningDetail');
+                    window.localStorage.removeItem('whoApproved');
+                    window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
                     let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                     let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
                     if (navigateToState && this.checkNavigatePermissionToState(menuAccessMap, menuItem)) {
@@ -2704,8 +2702,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmLocationToWorkCenter953'),
                                         "name":       lang.LOCATION_TO_WORK_CENTER,
-                                        "url":        "app.locationtoworkCenterrelation.locationtoworkCenterrelationquery",
-                                        "parentName": "app.locationtoworkCenterrelation",
+                                        "url":        "app.locationtoworkcenterrelation.locationtoworkcenterrelationquery",
+                                        "parentName": "app.locationtoworkcenterrelation",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmLocationToWorkCenter953 ? this.userData.menuAccessMap.MDfrmLocationToWorkCenter953.accessType : "N"
                                     },
                                     {
@@ -6882,7 +6880,9 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.domain.sfeOperationQuickGridData = this.angularDataService.getSfeOperationQuickGridData();
         //The clock controller expects the following varaibles to be available as domain varaible instead of a property of work order data
         this.domain.selectedWoHasLessSerialThanOrderQty = this.domain.selectedWorkOrderData ? this.domain.selectedWorkOrderData.selectedWoHasLessSerialThanOrderQty : null;
+
         this.domain.getPreventionMessageForLessSerialOnAWorkOrder = this.angularDataService.getPreventionMessageForLessSerialCallback() ?? null;
+
     }
 
     getPwadmin() {

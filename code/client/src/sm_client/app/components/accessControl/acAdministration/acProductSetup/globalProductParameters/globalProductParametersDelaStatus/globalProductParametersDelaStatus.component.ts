@@ -197,7 +197,21 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
                                 ? scopeCount
                                 : (totalInDB > 0 ? totalInDB : (step.readCount || 0));
                             denominator = Math.max(scopeTotal, indexedCount, 1);
-                            displayCurrent = indexedCount;
+                            if (isTerminalStatus && response.status === 'COMPLETED') {
+                                // COMPLETED: indexedCount (COUNT(*) FROM dela_documents) overcounts
+                                // after retries because prior-run rows remain in the table.
+                                // Ground truth: denominator minus still-failing docs.
+                                displayCurrent = Math.max(0, denominator - failedCount);
+                            } else {
+                                // STARTED/STOPPED: during a retry, indexedCount overcounts because
+                                // dela_documents accumulates rows from all runs. Use the smaller of
+                                // the two estimates: raw count vs (denominator - current failures).
+                                // Fresh runs: failedCount=0 so denominator-failedCount=denominator,
+                                //   Math.min picks indexedCount (correct).
+                                // Retry runs: indexedCount is inflated, Math.min picks the lower
+                                //   denominator-failedCount value (correct).
+                                displayCurrent = Math.min(indexedCount, Math.max(0, denominator - failedCount));
+                            }
                         }
 
                         this.statusData.indexingProgress.current = displayCurrent;

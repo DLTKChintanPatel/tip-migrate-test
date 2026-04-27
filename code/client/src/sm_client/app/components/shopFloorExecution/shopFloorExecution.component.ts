@@ -1899,7 +1899,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     validateSupervisor(validateSuperviseOverride: boolean): void {
-        if (this.supervisorLoginId && this.supervisorPassword) {
+        if (this.supervisorLoginId() && this.supervisorPassword()) {
             let params: SupervisorAuthenticateRequestDTO = {
                 "loginId":                   this.supervisorLoginId(),
                 "password":                  this.supervisorPassword(),
@@ -1958,7 +1958,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     performOverride(): void {
         let self = this;
-        if (this.overrideComments && !this.materialExpirSupOverrideFlag) {
+        if (this.overrideComments() && !this.materialExpirSupOverrideFlag) {
             TipAttachmentBarComponent.saveAttachmentBars([ this.skillLevelResultAttachmentComponent() ]).then(() => {
                 let params: SkillLevelOverrideDTO = {
                     "modLinkFrom":           "SN",
@@ -2001,7 +2001,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     }
                 });
             });
-        } else if (this.overrideComments && this.materialExpirSupOverrideFlag === true) {
+        } else if (this.overrideComments() && this.materialExpirSupOverrideFlag === true) {
             TipAttachmentBarComponent.saveAttachmentBars([ this.skillLevelResultAttachmentComponent() ]).then(() => {
                 this.shopFloorExecutionService.getCurrentDBTime().subscribe(data => {
                     if (data.message) {
@@ -8003,13 +8003,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     disableMachineDataPromptOk(deviceId) {
-        return !(deviceId != null && deviceId.length > 0) || (this.currentMachineElement.elementType == 'customDataCalculation' && !this.machineVariableActual);
+        return !(deviceId != null && deviceId.length > 0) || (this.currentMachineElement.elementType == 'customDataCalculation' && !this.machineVariableActual());
     }
 
     machineDataPromptClickOk(element: SfeTipQaUiElement): void {
         hideModal("#sfeMachineModal");
         if (element.elementType == 'customDataCalculation') {
-            this.customDataCalcGridData.get(element.id)[element.selectedRowIndex].measure = this.machineVariableActual;
+            this.customDataCalcGridData.get(element.id)[element.selectedRowIndex].measure = this.machineVariableActual();
             this.domain.customElementGridComponents.get(element.id as number).getGridInstance().saveEditData().then(() => {
                 this.evaluateFormula(element.id as number);
             });

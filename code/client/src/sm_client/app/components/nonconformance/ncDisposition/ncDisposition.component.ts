@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, viewChild, viewChildren, effect, signal, computed} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, viewChildren, effect, signal, computed} from "@angular/core";
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -302,7 +302,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     loginIdGridConfig = signal<TipGridConfig<GApprGroupsToLoginRel>>(null);
     doValidateDispositionCodes = signal<boolean>(false);
     assignToTemp: string;
-    selectedLetter: string;
+    selectedLetter = signal<string>(null);
     isStatusViewOnly = signal<boolean>(false);
     autoAssignSerial = signal<boolean>(false);
     canDelete = signal<boolean>(false);
@@ -312,7 +312,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     dispositionManagerGridConfig = signal<TipGridConfig<ExtendedNcDispositionManager>>(null);
     dispositionManagerAuditGridConfig = signal<TipGridConfig<ExtendedNcDispositionManager>>(null);
     selectedDisposition: ExtendedNcDispositionManager;
-    dispositionCode: string;
+    dispositionCode = signal<string>(null);
     previousNcDescriptionAttachmentGrp: number;
     previousActionNeededAttachmentGrp: number;
     previousActionTakenAttachmentGrp: number;
@@ -320,13 +320,13 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     currentRowIsReadOnly = signal<boolean>(false);
     actionNeededMemoTextAudit = signal<string>('');
     actionTakenMemoTextAudit = signal<string>('');
-    defectQty: number;
+    defectQty = signal<number>(null);
     addLetterNcDescription = signal<string>('');
     letterHighest: string;
     tempHighestLetter: string;
     ncLetters: NcLineDTO[];
-    ncLetter: string;
-    taskCode: string;
+    ncLetter = signal<string>(null);
+    taskCode = signal<string>(null);
     ncLetterLine: number;
     ncDispositionData: NcDispositionManagerSaveRequestDto;
     descriptionMtsn: number;
@@ -344,7 +344,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	standardDispAttachTemplate: number;
     continueWithoutSaving = signal<boolean>(false);
     zoomElement: TipQaUiElement;
-    splitQty: number;
+    splitQty = signal<number>(null);
     ncTraceableHistoryFilterPart = signal<boolean>(false);
     ncTraceableHistoryFilterDisp = signal<boolean>(false);
     ncTraceableHistoryData = signal<NcTraceableHistObj[]>([]);
@@ -712,6 +712,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.initUISortingOptions();
         this.loadNCDispositionData();
         this.addApprovalGrp.set(false);
+        this.refreshDataSource.update(v => v + 1);
     }
 
     handleChildNcCreation(): void {
@@ -992,6 +993,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         setTimeout(() => {
             this.navigateBtnClick.set(false);
         }, 200);
+        this.refreshDataSource.update(v => v + 1);
     }
 
     changeDisposition() {
@@ -2989,7 +2991,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         } else {
             let index = this.ncData.nclinesD.length - 1;
             for (let i = 0; i < this.ncData.nclinesD.length; i++) {
-                if (this.ncData.nclinesD[i].ncLetter == this.selectedLetter) {
+                if (this.ncData.nclinesD[i].ncLetter == this.selectedLetter()) {
                     index = i;
                 }
             }
@@ -3042,6 +3044,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
         this.getAllocatedBasedOnLetter();
         this.updateViews();
+        this.refreshDataSource.update(v => v + 1);
     }
 
     setNcLIneItem(ncLineItem: NcLineItem): Promise<void> {
@@ -3077,7 +3080,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (this.letterList.length > 1) {
             showModal('#letterSelect');
         } else {
-            this.selectedLetter  = this.letterList[0];
+            this.selectedLetter.set(this.letterList[0]);
             if (!listNullOrEmpty(this.ncData.nclinesD)) {
                 this.addedNewLine = false;
                 this.saveData().then(() => {
@@ -3134,7 +3137,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     addLetter(): void {
         this.finishedLoadingDefDispDesc.set(false);
-        let lineNum = this.getNextLineNumber(this.selectedLetter);
+        let lineNum = this.getNextLineNumber(this.selectedLetter());
         if (this.isMultipleWorkOrderAttachedWithNC() && lineNum > 1) {
             if (this.domain.ncType().allowZeroSplit != 'T') {
                 this.warningMessage = this.lang().NC_LETTER_CANNOT_BE_SPLIT_WHEN_MULTIPLE_WORK_ORDER;
@@ -3148,14 +3151,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.isMultiWorkWithZeroSplit.set(false);
             this.setElementState("lineQty", !this.isNcNonTraceable() ? 'T' : 'F', "O", "F");
         }
-        let lineQty = this.getLineQtyForInsertingLine(this.selectedLetter);
+        let lineQty = this.getLineQtyForInsertingLine(this.selectedLetter());
         if (lineQty == 0 && this.domain.ncType().allowZeroSplit != 'T') {
-            this.warningMessage = this.lang().LINE_QTY_MUSTBE_GREATER_THAN_ZERO + ": " + this.selectedLetter + lineNum.toString();
+            this.warningMessage = this.lang().LINE_QTY_MUSTBE_GREATER_THAN_ZERO + ": " + this.selectedLetter() + lineNum.toString();
             this.displayErrorMessage(this.warningMessage);
             return;
         }
-        let causeCodeToFill = this.getCauseCodeForInsertingLine(this.selectedLetter);
-        let ncLineForInsertingLetter = this.getNcLineForInsertingLine(this.selectedLetter);
+        let causeCodeToFill = this.getCauseCodeForInsertingLine(this.selectedLetter());
+        let ncLineForInsertingLetter = this.getNcLineForInsertingLine(this.selectedLetter());
         let disposition = ncLineForInsertingLetter.disposition;
         let dispPn = ncLineForInsertingLetter.dispPn;
         let dispPnSn = ncLineForInsertingLetter.dispPnSn;
@@ -3186,8 +3189,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "lineQty":                    (this.ncRecord.ncSerials != 'T' && this.ncRecord.ncLotControlled != 'T') ? lineQty : 0,
                 "loginid":                    null,
                 "ncsn":                       this.ncRecord.ncsn,
-                "ncLetter":                   this.selectedLetter,
-                "ncDesc":                     this.getNcDescription(this.selectedLetter),
+                "ncLetter":                   this.selectedLetter(),
+                "ncDesc":                     this.getNcDescription(this.selectedLetter()),
                 "ncLetterOrd":                0,
                 "ndate":                      null,
                 "popupComplete":              'F',
@@ -3195,7 +3198,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "revision":                   1,
                 "routeCode":                  null,
                 "subtierSupplier":            null,
-                "letterAndLine":              this.selectedLetter + lineNum.toString(),
+                "letterAndLine":              this.selectedLetter() + lineNum.toString(),
                 "dispDescription":            '',
                 "ncInvestigation":            '',
                 "customerReportable":         this.domain.ncType().dfltCustomerReportableVal};
@@ -3427,6 +3430,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView(), this.childView(), this.popupView());
             this.combinedArrayOfAllSection.set([ this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView(), this.childView(), this.popupView() ]);
             this.updateUiElementDataSource();
+            this.refreshDataSource.update(v => v + 1);
         });
     }
 
@@ -3672,6 +3676,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.domain.allAttachmentBarComponents.set(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList()));
                 this.expendOrHideSubAssyPanel();
+                this.refreshDataSource.update(v => v + 1);
             });
         });
     }
@@ -3960,7 +3965,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             const data = this.selectedDisposition;
             if (data) {
                 if (!(this.domain.isNcUpdating() && deslectedRowCnt == 0)) {
-                    this.previousDisposition = this.dispositionCode;
+                    this.previousDisposition = this.dispositionCode();
                     this.previousActionNeededMemo = this.actionNeededMemo();
                     this.previousActionTakenMemo = this.actionTakenMemo();
                     this.previousOriginalActionNeededMemo = this.originalActionNeededMemo;
@@ -3969,7 +3974,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.previousActionTakenAttachmentGrp = this.actionTakenAttachSettings.attachmentGrp;
                     this.updateMemoFields(data);
                 }
-                this.dispositionCode = data.disposition;
+                this.dispositionCode.set(data.disposition);
 
                 // Find corresponding row in ncData.nclinesD based on selectedDisposition
                 if (this.selectedDisposition && this.ncData.nclinesD) {
@@ -4305,7 +4310,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     addLetterButtonClick(): void {
         this.addLetterNcDescriptionAttachSettings.attachmentGrp = 0;
         this.defectCode = lodash.cloneDeep(this.defectCodes[0]);
-        this.defectQty = 0;
+        this.defectQty.set(0);
         this.addLetterNcDescription.set(null);
         this.letterHighest = this.getHighestNCLineFromDM().ncLetter;
         this.currentLetterScope.currentNumber = this.getNumberFromLetter(this.letterHighest) + 1 ;
@@ -4321,7 +4326,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "businessUnit":        this.userData.businessUnit,
             "defectCode":          this.defectCode.defectCode,
             "loginid":             this.userData.loginId,
-            "defectQty":           this.defectQty,
+            "defectQty":           this.defectQty(),
             "description":         this.addLetterNcDescription(),
             "nclineMtsn":          0,
             "attachmentGrp":       this.addLetterNcDescriptionAttachSettings.attachmentGrp,
@@ -4420,30 +4425,30 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncData.ncline.forEach(c => {
             this.ncLetters.push(c);
         });
-        this.ncLetter = lodash.cloneDeep(this.ncLetters[0]).ncLetter;
+        this.ncLetter.set(lodash.cloneDeep(this.ncLetters[0]).ncLetter);
         this.updateNcLineFromSelect();
-        this.taskCode = "A";
+        this.taskCode.set("A");
     }
 
     addDisposition(): void {
         this.ncDispositionData =
         {
             "ncsn":         this.ncData.ncsn,
-            "ncLetter":     this.ncLetter,
+            "ncLetter":     this.ncLetter(),
             "lineNumber":   this.ncLetterLine,
             "businessUnit": this.userData.businessUnit,
             "disposition":  this.ncData.ncTypeObject.dfltDispMngDispCode,
             "ncTransactSn": this.ncData.serialMaster[0].transactSn,
             "whoModified":  this.userData.loginId,
-            "ncLetterOrd":  this.getLetterOrd(this.ncLetter)
+            "ncLetterOrd":  this.getLetterOrd(this.ncLetter())
         };
 
         this.ncDispositionService.insertDisposition(this.ncDispositionData);
 
         let dispositionSaveRequest: NcDispositionManagerSaveRequestDto = {};
         dispositionSaveRequest.ncsn = this.ncData.ncsn;
-        dispositionSaveRequest.ncLetter = this.ncLetter;
-        dispositionSaveRequest.ncLine = this.ncLetter + this.ncLetterLine;
+        dispositionSaveRequest.ncLetter = this.ncLetter();
+        dispositionSaveRequest.ncLine = this.ncLetter() + this.ncLetterLine;
         dispositionSaveRequest.businessUnit = this.userData.businessUnit;
         dispositionSaveRequest.actionComplete = "F";
         dispositionSaveRequest.inspectionComplete = "F";
@@ -4451,7 +4456,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         dispositionSaveRequest.attachmentGrpActionTaken = 0;
         dispositionSaveRequest.whoModified = this.userData.loginId;
         dispositionSaveRequest.lineNumber = this.ncLetterLine;
-        dispositionSaveRequest.taskCode = this.taskCode;
+        dispositionSaveRequest.taskCode = this.taskCode();
         dispositionSaveRequest.disposition = this.ncData.ncTypeObject.dfltDispMngDispCode;
         if (this.ncLetterLine == 1) {
             dispositionSaveRequest.revision = 1;
@@ -4465,7 +4470,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     updateNcLineFromSelect(): void {
         this.ncLetterLine = 0;
         this.ncDispositionManagerData().forEach(c => {
-            if ((c.ncLetter == this.ncLetter) && (c.lineNumber != null) && (c.lineNumber > this.ncLetterLine)) {
+            if ((c.ncLetter == this.ncLetter()) && (c.lineNumber != null) && (c.lineNumber > this.ncLetterLine)) {
                 this.ncLetterLine = c.lineNumber;
             }
         });
@@ -4529,7 +4534,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     loadNonGridFields(data: ExtendedNcDispositionManager): void {
         if (data && !this.domain.isNcUpdating()) {
-            this.dispositionCode = data.disposition;
+            this.dispositionCode.set(data.disposition);
             this.updateMemoFields(data);
         }
     }
@@ -4635,7 +4640,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     saveDispositionManager(data, cleanup: boolean = false): Promise<ExtendedNcDispositionManager[]> {
         return this.saveNcLine(data, cleanup).then(() => {
-            let dispositionCode = this.usePreviousDispositionRecord() ? this.previousDisposition : this.dispositionCode;
+            let dispositionCode = this.usePreviousDispositionRecord() ? this.previousDisposition : this.dispositionCode();
             let actionNeededMemo = this.usePreviousDispositionRecord() ? this.previousActionNeededMemo : this.actionNeededMemo();
             let actionTakenMemo = this.usePreviousDispositionRecord() ? this.previousActionTakenMemo : this.actionTakenMemo();
             let originalActionNeededMemo = this.usePreviousDispositionRecord() ? this.previousOriginalActionNeededMemo : this.originalActionNeededMemo;
@@ -5234,7 +5239,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     resetSplitFlags(): void {
         this.isSplitDisabled.set(true);
-        this.splitQty = null;
+        this.splitQty.set(null);
     }
 
     isCurrentRowSerialized(rowData): boolean {
@@ -5272,11 +5277,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     validSplitQty(seletctedRow: NcSerialDisposition): boolean {
         let isQtyValid = true;
-        if (this.splitQty == null || this.splitQty <= 0) {
+        if (this.splitQty() == null || this.splitQty() <= 0) {
             let warningMessage = this.lang().SPLIT_QTY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             isQtyValid = false;
-        } else if (this.splitQty >= seletctedRow.quantity) {
+        } else if (this.splitQty() >= seletctedRow.quantity) {
             let warningMessage = this.lang().SPLIT_QTY_MUST_BE_LESS_THAN_THE_QUANTITY_OF_ROW_BEING_SPLIT;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             isQtyValid = false;
@@ -5286,9 +5291,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     performSplit(seletctedRow: NcSerialDisposition): void {
         let copyOfRow = lodash.cloneDeep(seletctedRow);
-        copyOfRow.quantity = this.splitQty;
+        copyOfRow.quantity = this.splitQty();
         copyOfRow.ncTransactSn = 0;
-        seletctedRow.quantity = seletctedRow.quantity - this.splitQty;
+        seletctedRow.quantity = seletctedRow.quantity - this.splitQty();
         this.saveSplitDataToDb(copyOfRow, seletctedRow);
     }
 
@@ -6450,7 +6455,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
      */
     isDispositionDropdownDisabled(dispositionCodeValue?: string): boolean {
         // Use the provided value or fall back to the current dispositionCode
-        const currentDispositionCode = dispositionCodeValue || this.dispositionCode;
+        const currentDispositionCode = dispositionCodeValue || this.dispositionCode();
 
         // Find the matching row in ncDispositionManagerData
         let matchingData: ExtendedNcDispositionManager = null;
