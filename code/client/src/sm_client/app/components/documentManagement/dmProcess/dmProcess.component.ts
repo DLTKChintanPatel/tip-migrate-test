@@ -1,5 +1,5 @@
 ﻿import { Router, RouterModule } from '@angular/router';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, OnDestroy, AfterViewInit, viewChild, effect, signal } from "@angular/core";
+import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, AfterViewInit, viewChild, effect, signal } from "@angular/core";
 import { DxHtmlEditorModule, DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -127,7 +127,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     errorShow: boolean;
     reassignFindFormField: string;
 
-    constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, public dmProcessService: DmProcessService, notificationService: NotificationService, router: Router, private cdr: ChangeDetectorRef) {
+    constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, public dmProcessService: DmProcessService, notificationService: NotificationService, router: Router) {
         super("dmProcess", domain, tipSharedService, dmProcessService, notificationService, router);
         this.domain = domain;
         this.dmProcessService = dmProcessService;
@@ -678,7 +678,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     this.updateMultipleDm();
                     this.createUpdated = false;
                     showModal('#dmCreateMultiple');
-                    this.cdr.markForCheck();
+                    this.refreshDataSource.update(v => !v);
                 }
             }
         });
@@ -1032,7 +1032,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         if (this.loginIdFindFormField == "author") {
             this.createDm.docAuthor = rows[0].loginId;
             this.createMultipleModified();
-            this.cdr.markForCheck();
+            this.refreshDataSource.update(v => !v);
         } else if (this.loginIdFindFormField == "email") {
             this.reassign.emailId = rows[0].loginId;
         } 
@@ -1636,7 +1636,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         if (this.reassignFindFormField == "owner") {
             this.createDm.owner = resp;
             this.createMultipleModified();
-            this.cdr.markForCheck();
+            this.refreshDataSource.update(v => !v);
         } else if (this.reassignFindFormField == "assignee") {
             this.reassign.loginId = resp;
         }
