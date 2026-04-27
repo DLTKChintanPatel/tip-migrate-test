@@ -35,10 +35,11 @@ Begin
 	-- ----------------------------------------------------------------------
 
   -- Update TM_PERSONNEL_CLASS - Convert PERSONNEL_CLASS to uppercase
+  -- Use case-sensitive collation to properly detect lowercase values
   BEGIN TRY
     UPDATE TM_PERSONNEL_CLASS
     SET PERSONNEL_CLASS = UPPER(LTRIM(RTRIM(PERSONNEL_CLASS)))
-    WHERE PERSONNEL_CLASS != UPPER(LTRIM(RTRIM(PERSONNEL_CLASS)));
+    WHERE PERSONNEL_CLASS COLLATE SQL_Latin1_General_CP1_CS_AS != UPPER(LTRIM(RTRIM(PERSONNEL_CLASS)));
 
     SET @class_count = @@ROWCOUNT;
     PRINT 'Updated ' + CAST(@class_count AS varchar(10)) + ' TM_PERSONNEL_CLASS records to uppercase';
@@ -49,10 +50,11 @@ Begin
   END CATCH
 
   -- Update TM_PERSONNEL_TYPE - Convert PERSONNEL_TYPE to uppercase
+  -- Use case-sensitive collation to properly detect lowercase values
   BEGIN TRY
     UPDATE TM_PERSONNEL_TYPE
     SET PERSONNEL_TYPE = UPPER(LTRIM(RTRIM(PERSONNEL_TYPE)))
-    WHERE PERSONNEL_TYPE != UPPER(LTRIM(RTRIM(PERSONNEL_TYPE)));
+    WHERE PERSONNEL_TYPE COLLATE SQL_Latin1_General_CP1_CS_AS != UPPER(LTRIM(RTRIM(PERSONNEL_TYPE)));
 
     SET @type_count = @@ROWCOUNT;
     PRINT 'Updated ' + CAST(@type_count AS varchar(10)) + ' TM_PERSONNEL_TYPE records to uppercase';
