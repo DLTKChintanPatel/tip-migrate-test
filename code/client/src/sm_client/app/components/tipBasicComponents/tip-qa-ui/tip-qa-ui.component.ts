@@ -18,6 +18,7 @@ interface TipQaUiState {
     isRequired: any;
     isVisible: any;
     drawRedBorder: any;
+    attachmentGrp: any;
 }
 
 @Component({
@@ -184,7 +185,8 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
             attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length,
             isRequired: this.element?.isRequired,
             isVisible: this.element?.isVisible,
-            drawRedBorder: this.element?.drawRedBorder
+            drawRedBorder: this.element?.drawRedBorder,
+            attachmentGrp: this.element?.attachmentSettings?.attachmentGrp
         };
     }
 
