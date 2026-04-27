@@ -968,7 +968,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 } );
             }
         } else if (!operationRecord.planNumber && !operationRecord.planRevision) { // checking both null and 0
-            this.findFormLoaded().tipOperationUpdateForm = true;
+            this.findFormLoaded.update(forms => ({...forms, tipOperationUpdateForm: true}));
             let formParams = {
                     "isFromMfgPlan":   this.isFromMfgPlan,
                     "operationRecord": operationRecord

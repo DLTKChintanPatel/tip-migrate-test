@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="CAClosureParentId" class="white-bk">
-    @if (isFromCaUIConfig && userData.isWebAdmin) {
+    @if (isFromCaUIConfig() && userData.isWebAdmin) {
     <tip-admin-ui-drawer
          connectWith="#CAClosureParentId .tipitem"
          [elementsArray]="adminDrawerView()"
@@ -13,35 +13,35 @@
 
         <div class="row">
             <div class="col-sm-4">
-                <button id='caClosureButton1' class="btn btn-default" [disabled]="!allowFirst() || isFromCaUIConfig || hasUnsavedClosureAttachmentChanges()" (click)="clickFirst()" attr.title="{{lang().FIRST_LETTER}}">
+                <button id='caClosureButton1' class="btn btn-default" [disabled]="!allowFirst() || isFromCaUIConfig() || hasUnsavedClosureAttachmentChanges()" (click)="clickFirst()" attr.title="{{lang().FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button id='caClosureButton2' class="btn btn-default" [disabled]="!allowPrevious() || isFromCaUIConfig || hasUnsavedClosureAttachmentChanges()" (click)="clickPrevious()" attr.title="{{lang().PREVIOUS_LETTER}}">
+                <button id='caClosureButton2' class="btn btn-default" [disabled]="!allowPrevious() || isFromCaUIConfig() || hasUnsavedClosureAttachmentChanges()" (click)="clickPrevious()" attr.title="{{lang().PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button id='caClosureButton3' class="btn btn-default" [disabled]="!allowNext() || isFromCaUIConfig || hasUnsavedClosureAttachmentChanges()" (click)="clickNext()" attr.title="{{lang().NEXT_LETTER}}">
+                <button id='caClosureButton3' class="btn btn-default" [disabled]="!allowNext() || isFromCaUIConfig() || hasUnsavedClosureAttachmentChanges()" (click)="clickNext()" attr.title="{{lang().NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button id='caClosureButton4' class="btn btn-default" [disabled]="!allowLast() || isFromCaUIConfig || hasUnsavedClosureAttachmentChanges()" (click)="clickLast()" attr.title="{{lang().LAST_LETTER}}">
+                <button id='caClosureButton4' class="btn btn-default" [disabled]="!allowLast() || isFromCaUIConfig() || hasUnsavedClosureAttachmentChanges()" (click)="clickLast()" attr.title="{{lang().LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='caClosureButton5' class="btn btn-default" [disabled]="isFromCaUIConfig || isCaViewOnly()" (click)="clickCancel()" attr.title="{{lang().CANCEL}}">
+                <button id='caClosureButton5' class="btn btn-default" [disabled]="isFromCaUIConfig() || isCaViewOnly()" (click)="clickCancel()" attr.title="{{lang().CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
         </div>
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button id='caClosureButton6' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig || !userData.isWebAdmin || !caTypeDomain || caTypeDomain.isScreenReadOnly"
+                <button id='caClosureButton6' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig() || !userData.isWebAdmin || !caTypeDomain || caTypeDomain.isScreenReadOnly"
                         (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
 
-        @if (isFromCaUIConfig || (generalView() && generalView().length > 0)) {
+        @if (isFromCaUIConfig() || (generalView() && generalView().length > 0)) {
         <tip-ui-sortable
             connectWith="#CAClosureParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="generalView"
+            [list]="generalView()"
             [options]="sortableOptionsGeneralView">
             @for (element of generalView(); track element.id) {
             <div
@@ -53,11 +53,11 @@
             <div style="clear: both;"></div>
         </tip-ui-sortable>
         }
-        @if (caType?.effectiveness === 'T' && (isFromCaUIConfig || ( d7EffectivenessView() && d7EffectivenessView().length > 0))) {
+        @if (caType?.effectiveness === 'T' && (isFromCaUIConfig() || ( d7EffectivenessView() && d7EffectivenessView().length > 0))) {
         <tip-ui-sortable
         connectWith="#CAClosureParentId .tipitem"
         className="row tipitem margin-betn-divs"
-        [(list)]="d7EffectivenessView"
+        [list]="d7EffectivenessView()"
         [options]="sortableOptionsD7EffectivenessView">
         <b>
         @if (caType?.typeStyle === 'T') {
@@ -74,11 +74,11 @@
         <div style="clear: both;"></div>
         </tip-ui-sortable>
         }
-        @if (caType?.typeStyle === 'T' && (isFromCaUIConfig || ( teamRecognitionView() && teamRecognitionView().length > 0))) {
+        @if (caType?.typeStyle === 'T' && (isFromCaUIConfig() || ( teamRecognitionView() && teamRecognitionView().length > 0))) {
         <tip-ui-sortable
             connectWith="#CAClosureParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="teamRecognitionView"
+            [list]="teamRecognitionView()"
             [options]="sortableOptionsTeamRecognitionView">
             <b>{{lang().D8_TEAM_RECOGNITION}}</b><br/><br/>
             @for (element of teamRecognitionView(); track element.id) {
@@ -92,7 +92,7 @@
         </tip-ui-sortable>
         }
 
-        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        @if (isFromCaUIConfig() && userData.isWebAdmin) {
         <tip-validation-type-info [lang]="lang()"></tip-validation-type-info>
         }
     </div>

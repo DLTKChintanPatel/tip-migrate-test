@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, viewChild, viewChildren, effect, signal, computed} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, viewChildren, effect, signal, computed} from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -485,6 +485,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.domain.isNcUpdating.set(true);
             this.lockNcRecord(this.ncRecord.ncsn);
         }
+        this.refreshDataSource.update(v => v + 1);
     }
 
 	drilldownRevisedBy(): void {
@@ -1094,6 +1095,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             if (this.domain.isNcUpdating()) {
                 this.saveData().then(() => {
                     this.ncLineItem = this.getNCLineCls(index);
+                    this.currentLetterScope.currentNumber = index;
                     this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                     this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
                     this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
@@ -1101,9 +1103,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     this.checkIfTaskPlanExist();
                     this.updateViews();
                     this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
+                    this.refreshDataSource.update(v => v + 1);
                 });
             } else {
                 this.ncLineItem = this.getNCLineCls(index);
+                this.currentLetterScope.currentNumber = index;
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
                 this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
@@ -1111,6 +1115,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 this.checkIfTaskPlanExist();
                 this.updateViews();
                 this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
+                this.refreshDataSource.update(v => v + 1);
             }
         }
     }
@@ -1397,6 +1402,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 // this.updateViews();
                 this.drawAsterisks();
                 this.domain.allAttachmentBarComponents.set(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList()));
+                this.refreshDataSource.update(v => v + 1);
             });
         });
     }

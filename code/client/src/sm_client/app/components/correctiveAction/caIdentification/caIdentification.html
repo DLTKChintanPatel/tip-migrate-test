@@ -7,18 +7,18 @@
                     <button id='caIdentificationButton1' class="btn btn-sm btn-primary" [disabled]=" !caRecord() || caRecord().caStatus !== 'NEW' || caRecord().caRev !== 'A' || !domain.userHasEditAccess  || !domain.relatedCaTypeAllowsEdit" type="button" name="button" (click)="openCaTypeChangeModal()">{{lang().CHANGE_TYPE}}</button>
                 </div>
                 <div class="div-display-inline">
-                    <button id='caIdentificationButton2' class="btn btn-sm btn-primary" [disabled]="!caRecord() || caRecord().caStatus == 'NA' || !domain.userHasEditAccess || isFromCaUIConfig" type="button" (click)="openAssociatedPartNumbersModal()">{{lang().ASSOCATED_PART_NUMBERS}}</button>
+                    <button id='caIdentificationButton2' class="btn btn-sm btn-primary" [disabled]="!caRecord() || caRecord().caStatus == 'NA' || !domain.userHasEditAccess || isFromCaUIConfig()" type="button" (click)="openAssociatedPartNumbersModal()">{{lang().ASSOCATED_PART_NUMBERS}}</button>
                 </div>
                 <div class="div-display-inline">
                     <div class="pull-right">
-                        <button id='caIdentificationButton3' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig || !userData.isWebAdmin || !caTypeDomain || caTypeDomain?.isScreenReadOnly"
+                        <button id='caIdentificationButton3' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig() || !userData.isWebAdmin || !caTypeDomain || caTypeDomain?.isScreenReadOnly"
                                 (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                     </div>
                 </div>
             </div>
         </div>
 
-        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        @if (isFromCaUIConfig() && userData.isWebAdmin) {
         <tip-admin-ui-drawer
             connectWith="#CAIdentificationParentId .tipitem"
             [elementsArray]="adminDrawerView()"
@@ -28,7 +28,7 @@
         </tip-admin-ui-drawer>
         }
         <div>
-            @if (isFromCaUIConfig || (criticalView() && criticalView().length > 0)) {
+            @if (isFromCaUIConfig() || (criticalView() && criticalView().length > 0)) {
             <tip-ui-sortable
                 connectWith="#CAIdentificationParentId .tipitem"
                 className="row tipitem margin-betn-divs"
@@ -45,7 +45,7 @@
             </tip-ui-sortable>
             }
 
-            @if (isFromCaUIConfig || (quantityView() && quantityView().length > 0)) {
+            @if (isFromCaUIConfig() || (quantityView() && quantityView().length > 0)) {
             <tip-ui-sortable
                 connectWith="#CAIdentificationParentId .tipitem"
                 className="row tipitem margin-betn-divs"
@@ -62,7 +62,7 @@
             </tip-ui-sortable>
             }
 
-            @if (isFromCaUIConfig || (partView() && partView().length > 0)) {
+            @if (isFromCaUIConfig() || (partView() && partView().length > 0)) {
             <tip-ui-sortable
                 connectWith="#CAIdentificationParentId .tipitem"
                 className="row tipitem margin-betn-divs"
@@ -79,7 +79,7 @@
             </tip-ui-sortable>
             }
 
-            @if (isFromCaUIConfig || (standardView() && standardView().length > 0)) {
+            @if (isFromCaUIConfig() || (standardView() && standardView().length > 0)) {
             <tip-ui-sortable
                 connectWith="#CAIdentificationParentId .tipitem"
                 className="row tipitem margin-betn-divs"
@@ -96,13 +96,14 @@
             </tip-ui-sortable>
             }
 
-            @if (popupView && popupView.length > 0) {
+            @if (popupView() && popupView().length > 0) {
             <tip-ui-sortable
                 connectWith="#CAIdentificationParentId .tipitem"
                 className="row tipitem margin-betn-divs"
-                [(list)]="popupView"
+                [list]="popupView()"
+                (listChange)="popupView.set($event)"
                 [options]="sortableOptionsPopupView">
-                @for (element of popupView; track element) {
+                @for (element of popupView(); track element) {
                 <div
                     class="tip-ui-sortable-item  {{element.width}}"
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-3 col-md-3': element.isVisible && element.width == null}">
@@ -113,7 +114,7 @@
             </tip-ui-sortable>
             }
 
-            @if (!isFromCaUIConfig) {
+            @if (!isFromCaUIConfig()) {
             <div class="margin-betn-divs row">
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" attr.title="{{lang().ASSOCIATED_DOCUMENTS}}">{{lang().ASSOCIATED_DOCUMENTS}}</legend>
@@ -147,7 +148,7 @@
             </div>
             }
         </div>
-        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        @if (isFromCaUIConfig() && userData.isWebAdmin) {
         <tip-validation-type-info [lang]="lang()"></tip-validation-type-info>
         }
     </div>

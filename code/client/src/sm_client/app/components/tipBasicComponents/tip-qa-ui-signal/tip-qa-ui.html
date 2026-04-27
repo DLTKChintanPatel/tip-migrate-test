@@ -396,6 +396,7 @@
 				class="tipui-label"></tip-qa-ui-label><span [hidden]="!element().isRequired" class="required">*</span>
 			@if (element().typeCodeSetup) {
 			<div style="float: right;"></div>
+			}
 			<validation-setup [element]="element()" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></validation-setup>
 			<input id="{{element().id}}" type="text" readonly maxlength="{{element().maxlength}}" autocomplete="off"
 				name="{{element().id}}" class="form-control {{element().cssClass}}"
@@ -414,7 +415,6 @@
 				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
 				<i class="fa fa-ellipsis-v"></i>
 			</span>
-			}
 			}
 		</div>
 	</div>

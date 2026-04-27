@@ -97,6 +97,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     auditTrailVisibleAttachmentSettings: any = null;
     specificInstructionAuditTrailAttachmentSettings: any = null;
     customDataCalcGridData = signal<any>(null);
+    warningMessage = signal<string>('');
     auditTrailCustomDataCaptureView = signal<SfeTipQaUiElement[]>([]);
     segmentRecord = signal<any>(null);
     currentInstOpPk = signal<any>(null);
@@ -399,7 +400,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         });
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord();
         this.customDataCaptureView = [];
-        if (this.isFromMfgPlan
+        if (this.isFromMfgPlan()
             && !isNullOrEmpty(this.mdManufacturingPlanDomain)
             && !isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null) {
@@ -420,7 +421,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.specificInstructionRecord.routeCode = null;
         this.specificInstructionRecord.routeNumber = null;
         this.domain.isDataModified.set(false);
-        if (this.isFromMfgPlan
+        if (this.isFromMfgPlan()
             && !isNullOrEmpty(this.mdManufacturingPlanDomain)
             && !isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
             if (!isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan()) && this.domain.isSpecficInstructionAddToPlan() == true) {
@@ -605,8 +606,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     checkForEditable () {
         if ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 && !this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 ) {
-            this.warningMessage = this.lang().NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
-            this.navigate(['error'], { "data": this.warningMessage });
+            this.warningMessage.set(this.lang().NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS);
+            this.navigate(['error'], { "data": this.warningMessage() });
         } else {
             this.domain.screenIsViewOnly.set(this.specificInstructionRecord.RStatus == "I"
                 || this.domain.accessType() != 'E'
@@ -683,7 +684,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             };
             this.specificInstructionDetailsService.getSpecificInstructionAuditTrail( params ).subscribe( data =>{
                 if ( data.message ) {
-                    self.warningMessage = data.message;
+                    self.warningMessage.set(data.message);
                     showModal("#specificInstructionAuditTrailWarningModal");
                 } else {
                     self.specificInstructionAuditTrailListGridConfig.set(self.listAuditTrailGetGridConfig( self ));
@@ -801,7 +802,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 $log.info("getAllCustomElements: ", data);
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
+                    this.warningMessage.set(this.lang()[message] ? this.lang()[message] : message);
                     showModal("#operationCustomDataCaptureWarningModal");
                 } else {
                     if (data.elements && data.elements.length > 0) {
@@ -979,6 +980,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     saveSpecificInstructionVisibleAttachment ( attachmentGrp ) {
         this.dataModified();
         this.specificInstructionRecord.attachmentGrp = attachmentGrp;
+        if (this.specificInstructionAttachmentSettings) {
+            this.specificInstructionAttachmentSettings = {
+                ...this.specificInstructionAttachmentSettings,
+                attachmentGrp
+            };
+        }
         this.updateRecordChangedField();
     }
 
@@ -1056,7 +1063,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 }
                 this.specificInstructionDetailsService.saveOrUpdateSpecificInstructionData( params ).subscribe( data =>{
                     if ( data.message == "DUPLICATE_ACTIVE_SPECIFIC_INSTRUCTION" ) {
-                        this.warningMessage = this.getVariMessage(data.message);
+                        this.warningMessage.set(this.getVariMessage(data.message));
                         showModal("#specificInstructionDetailsWarningModal");
                     } else if ( data.message == "NO_DATA_CHANGES" ) {
                         this.domain.isDataModified.set(false);
@@ -1067,7 +1074,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                             this.unlockRecord(this.domain.currentSelectedSpecificInstructionRecord().specInstSn, this.domain)
                         }
                     } else if ( data.message ) {
-                        this.warningMessage = this.getVariMessage(data.message);
+                        this.warningMessage.set(this.getVariMessage(data.message));
                         showModal("#specificInstructionDetailsWarningModal");
                     } else {
                         if (this.isInMfgPlanSpecificInstruction() && (this.domain.isCreatingNewSpecificInstruction() == true || this.domain.isSpecficInstructionAddToPlan() == true)) {
@@ -1115,7 +1122,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 } );
             }
         } else {
-            this.warningMessage = this.lang().ENTER_OPERATION_CODE;
+            this.warningMessage.set(this.lang().ENTER_OPERATION_CODE);
             showModal("#specificInstructionDetailsWarningModal");
         }
     }
@@ -1280,7 +1287,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.specificInstructionDetailsService.updateRecordsToElementsRelation( params ).subscribe( data => {
             let message = data.message;
             if ( message ) {
-                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
+                this.warningMessage.set(this.lang()[message] ? this.lang()[message] : message);
                 showModal("#specificInstructionDetailsWarningModal");
             } else {
                 for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
@@ -1300,7 +1307,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 };
                 this.angularDataService.getOperationCodeByPlanAndOperation(params).pipe(map(response => response.body )).subscribe(data1 => {
                     if (data1.message) {
-                        this.warningMessage = this.getVariMessage(data1.message);
+                        this.warningMessage.set(this.getVariMessage(data1.message));
                         showModal("#specificInstructionDetailsWarningModal");
                     } else {
                         if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
@@ -1331,7 +1338,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         return firstValueFrom(this.angularDataService.saveOperationTimeLapseData(params).pipe(map(response => response.body ))).then(data => {
             // TODO: Fix hlog usage - $log.info('routingList: ', data);
             if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
+                this.warningMessage.set(this.getVariMessage(data.message));
                 showModal("#generalRoutingOpWarningModal");
             } else {
                 return data;
@@ -1470,7 +1477,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     $log.info("getAllCustomElements from Specific Instruction: ", data);
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
+                        this.warningMessage.set(this.lang()[message] ? this.lang()[message] : message);
                         showModal("#operationCustomDataCaptureWarningModal");
                         return; // Exit early on error
                     } else {
@@ -1645,7 +1652,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         if(isObjectNullOrEmpty(this.domain.snSetupObj())) {
              this.specificInstructionDetailsService.getSnSetup().subscribe( data =>{
             if ( data.message ) {
-                this.warningMessage = data.message;
+                this.warningMessage.set(data.message);
                 showModal("#specificInstructionDetailsWarningModal");
             } else {
                 this.domain.snSetupObj.set(data.snSetup);
@@ -1655,10 +1662,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     warningModalClickOk () {
-        if ( this.domain.isCreatingNewSpecificInstruction() && this.lang().ENTER_OPERATION_CODE == this.warningMessage ) {
+        if ( this.domain.isCreatingNewSpecificInstruction() && this.lang().ENTER_OPERATION_CODE == this.warningMessage() ) {
             $( "#operationCodeField" ).focus();
         }
-        if (this.domain.isCreatingNewSpecificInstruction() && this.lang().PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING == this.warningMessage) {
+        if (this.domain.isCreatingNewSpecificInstruction() && this.lang().PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING == this.warningMessage()) {
             $("#specificInstructionRouteCodeTextField").focus();
         }
     }
@@ -1870,7 +1877,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             addSingleCustomElementToEditor(customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "specificInstructions", this.tinyMceEditor()?.editor);
             this.isSpecificInstructionCommentUpdated.set(true);
         } else {
-            this.warningMessage = this.lang().DUPLICATE_CUSTOM_ELEMENT_ADDED;
+            this.warningMessage.set(this.lang().DUPLICATE_CUSTOM_ELEMENT_ADDED);
             showModal("#specificInstructionDetailsWarningModal");
         }
     }
@@ -2083,7 +2090,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             const data = result.body;
             let dataSegmentListGridData: any[] = [];
             if (data.message) {
-                this.warningMessage = data.message;
+                this.warningMessage.set(data.message);
                 showModal("#specificInstructionDetailsWarningModal");
             } else {
                 dataSegmentListGridData = data.elements;
@@ -2111,7 +2118,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             $log.info('routingList: ', data);
             let temp:any[] = [];
             if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
+                this.warningMessage.set(this.getVariMessage(data.message));
                 showModal("#specificInstructionDetailsWarningModal");
             } else {
                 temp = data.routingOpList.map(item => {
@@ -2243,7 +2250,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         //marker
         return firstValueFrom(this.angularDataService.getOperationTimeLapseData(params).pipe(map(response => response.body ))).then(data => {
             if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
+                this.warningMessage.set(this.getVariMessage(data.message));
                 showModal("#generalRoutingOpWarningModal");
             } else {
                 return data.timeLapseEventData;
@@ -2362,8 +2369,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.checkGoingToStateToSaveModifiedData(transitionInfo) && (this.domain.isDataModified() || this.domain.isCreatingNewSpecificInstruction())) {
-                    this.warningMessage = this.lang().SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(this.lang().SAVE_DATA_WARNING);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 if(transitionInfo.goingToState != transitionInfo.leavingState && this.specificInstructionRecord?.specInstSn) {
@@ -2509,7 +2516,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         //marker
         this.angularDataService.validateAssetNumberOrFamily(params).pipe(map(response => response.body )).subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
+                this.warningMessage.set(this.getVariMessage(data.message));
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 const gridData = this.domain.recordAssetGroupsGridData();
                 const updatedGridData = [...gridData];
@@ -2689,8 +2696,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         this.angularDataService.getSpecificInstructionQueryResult(params).pipe(map(response => response.body )).subscribe(data => {
             if (data.message) {
-                this.warningMessage = data.message;
-                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage.set(data.message);
+                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.specificInstructionList) {
                     this.domain.currentSelectedSpecificInstructionRecord.set(data.specificInstructionList[0]);

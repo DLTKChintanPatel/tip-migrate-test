@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, viewChild, effect, signal, computed } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, effect, signal, computed } from "@angular/core";
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -96,12 +96,12 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	thisContext = this;  // ✨ Required for child components that need parent scope reference
     splittedWarningMsgs = signal<string[]>([]);
 	private isProcessing = signal<boolean>(false);
-    apprRejectReasons: any[];
-	apprRejectReason: any;
-	apprRejectComment: string;
+    apprRejectReasons = signal<any[]>([]);
+	apprRejectReason = signal<any>(null);
+	apprRejectComment = signal<string>('');
 	apprRejectReasonConfirmed: boolean;
 	apprRejectCommentConfirmed: boolean;
-	reqApprRejectReason: boolean;
+	reqApprRejectReason = signal<boolean>(false);
 	reqApprRejectComment: boolean;
 
 	// Methods for derived state (use regular methods to correctly track plain class properties)
@@ -328,17 +328,18 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 				if (data.message) {
 					this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
-					this.apprRejectReasons = data.apprRejectList;
-					for (let reason of this.apprRejectReasons) {
+					const list = data.apprRejectList;
+					for (let reason of list) {
 						if (reason.apprRejectDesc) {
 							reason.apprRejectText = `${reason.apprRejectReason} - ${reason.apprRejectDesc}`;
 						} else {
 							reason.apprRejectText = reason.apprRejectReason;
 						}
 					}
-					this.apprRejectReasons.sort((first, second) => {
+					list.sort((first, second) => {
 						return first.apprRejectText.localeCompare(second.apprRejectText);
 					});
+					this.apprRejectReasons.set(list);
 				}
 			});
 	}
@@ -1470,24 +1471,24 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	}
 
 	requestApprReject() {
-		this.apprRejectReason = null;
-		this.apprRejectComment = "";
+		this.apprRejectReason.set(null);
+		this.apprRejectComment.set('');
 		this.apprRejectReasonConfirmed = false;
 		this.apprRejectCommentConfirmed = false;
-		this.reqApprRejectReason = this.ncType.reqApprRejectReason == 'P';
+		this.reqApprRejectReason.set(this.ncType.reqApprRejectReason == 'P');
 		this.reqApprRejectComment = this.ncType.reqApprRejectComment == 'P';
 		showModal('#apprRejectReason');
 	}
 
 	apprReject() {
-		if (this.ncType.reqApprRejectReason == 'P' && !this.apprRejectReason) {
+		if (this.ncType.reqApprRejectReason == 'P' && !this.apprRejectReason()) {
 			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_AN_APPROVAL_REJECTION_REASON_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK);
 			this.apprRejectReasonConfirmed = false;
 			this.apprRejectCommentConfirmed = false;
 			this.unlockRecord();
 			return;
 		}
-		if (this.ncType.reqApprRejectComment == 'P' && !this.stripTagsAndWhitespace(this.apprRejectComment)) {
+		if (this.ncType.reqApprRejectComment == 'P' && !this.stripTagsAndWhitespace(this.apprRejectComment())) {
 			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_AN_APPROVAL_REJECTION_COMMENT_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK);
 			this.apprRejectReasonConfirmed = false;
 			this.apprRejectCommentConfirmed = false;
@@ -1495,7 +1496,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			return;
 		}
 		if (!this.apprRejectReasonConfirmed) {
-			if (this.ncType.reqApprRejectReason == 'M' && !this.apprRejectReason) {
+			if (this.ncType.reqApprRejectReason == 'M' && !this.apprRejectReason()) {
 				this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('YOU_HAVE_NOT_ENTERED_AN_APPROVAL_REJECTION_REASON_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
 					if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
 						this.apprRejectReasonConfirmed = true;
@@ -1511,7 +1512,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			}
 		}
 		if (!this.apprRejectCommentConfirmed) {
-			if (this.ncType.reqApprRejectComment == 'M' && !this.stripTagsAndWhitespace(this.apprRejectComment)) {
+			if (this.ncType.reqApprRejectComment == 'M' && !this.stripTagsAndWhitespace(this.apprRejectComment())) {
 				this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('YOU_HAVE_NOT_ENTERED_AN_APPROVAL_REJECTION_COMMENT_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
 					if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
 						this.apprRejectCommentConfirmed = true;
@@ -1528,14 +1529,14 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		}
 		hideModal('#apprRejectReason');
 		// Append rejection comment to approval comments display and save
-		if (this.apprRejectComment) {
+		if (this.apprRejectComment()) {
 			// Ensure descriptionText is initialized (not undefined)
 			if (!this.ncData.descriptionText) {
-				this.ncData.descriptionText = this.apprRejectComment;
+				this.ncData.descriptionText = this.apprRejectComment();
 			} else if (this.ncData.descriptionText.trim() === '') {
-				this.ncData.descriptionText = this.apprRejectComment;
+				this.ncData.descriptionText = this.apprRejectComment();
 			} else {
-				this.ncData.descriptionText = this.ncData.descriptionText + '<br>' + this.apprRejectComment;
+				this.ncData.descriptionText = this.ncData.descriptionText + '<br>' + this.apprRejectComment();
 			}
 		}
 		let coRecordParams = lodash.cloneDeep(this.ncRecord);
@@ -1569,8 +1570,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			"revision":       this.selectedRowData().revision,
 			"markNoNaAppr":   this.selectedRowData().markNoNaAppr,
 			"apprGroup":      "",
-			"apprRejectReason": this.apprRejectReason,
-			"apprRejectComment": this.apprRejectComment
+			"apprRejectReason": this.apprRejectReason(),
+			"apprRejectComment": this.apprRejectComment()
 		};
 		this.ncApprovalsService.createOrUpdateNcApproval(params)
 			.subscribe(data => {
