@@ -522,7 +522,9 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
             let alreadyAdded = new Map<string, boolean>();
             for (let i = 0;i < this.partNumberRelationList.length;i++) {
                 if (this.partNumberRelationList[i].acExportLicenseDetailPk == 0 && this.partNumberRelationList[i].partNumber && !alreadyAdded.get(this.partNumberRelationList[i].partNumber)) {
-                    this.domain.exportLicenseRelations.push(this.partNumberRelationList[i]);
+                    if (!this.domain.exportLicenseRelations.includes(this.partNumberRelationList[i])) {
+                        this.domain.exportLicenseRelations.push(this.partNumberRelationList[i]);
+                    }
                     alreadyAdded.set(this.partNumberRelationList[i].partNumber, true);
                 } else if (this.partNumberRelationList[i].acExportLicenseDetailPk > 0) {
                     this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk", this.partNumberRelationList[i].acExportLicenseDetailPk, "U")] = this.partNumberRelationList[i];
@@ -535,7 +537,9 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         if (this.domain.exportLicenseRelations) {
             for (let i = 0;i < this.lowerPartNumberRelationList.length;i++) {
                 if (this.lowerPartNumberRelationList[i].acExportLicenseDetailPk == 0 && this.lowerPartNumberRelationList[i].partNumber) {
-                    this.domain.exportLicenseRelations.push(this.lowerPartNumberRelationList[i]);
+                    if (!this.domain.exportLicenseRelations.includes(this.lowerPartNumberRelationList[i])) {
+                        this.domain.exportLicenseRelations.push(this.lowerPartNumberRelationList[i]);
+                    }
                 } else if (this.lowerPartNumberRelationList[i].acExportLicenseDetailPk > 0) {
                     this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk", this.lowerPartNumberRelationList[i].acExportLicenseDetailPk, "P")] = this.lowerPartNumberRelationList[i];
                 }
