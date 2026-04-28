@@ -730,6 +730,10 @@ export class ReassigneeFindFormComponent implements OnInit {
                 this.parentScope.approvalGroupFindFormGridClickOK(multiResults);
                 return;
             }
+            if (this.fromModuleScreen == "DM_RELEASE") {
+                this.parentScope.approvalGroupClickOk(this.newWhoResp);
+                return;
+            }
             this.validateAssignee().then( () => {
                 $("#newAssigneeId").css("border-color", "");
                 this.errorShow = false;

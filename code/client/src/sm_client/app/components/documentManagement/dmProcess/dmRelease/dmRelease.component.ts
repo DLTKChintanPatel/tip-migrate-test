@@ -475,6 +475,8 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         if (newResp) {
             this.notificationEdited.set(true);
             this.gridKey.update(g => { g.approvalGroup = newResp; return g; });
+            let dataGrid = this.dataGrid().getGridInstance();
+            dataGrid.selectRows([this.notificationSelectedData()], false);
         }
     }
 
