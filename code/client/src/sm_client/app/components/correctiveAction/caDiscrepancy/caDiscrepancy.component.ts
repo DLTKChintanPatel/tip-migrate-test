@@ -704,10 +704,30 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			this.forcedProcessCode();
 			this.formatDate();
 			this.populateCodes();
-			this.discrepancyAttachSettings.attachmentGrp = this.caLineItem().attachmentGrp;
-			this.eraAttachSettings.attachmentGrp = this.caLineItem().eraAttachmentGrp;
-			this.containmentAttachSettings.attachmentGrp = this.caLineItem().containAttachmentGrp;
-			this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem().riskAttachmentGrp;
+			this.discrepancyAttachSettings = { ...this.discrepancyAttachSettings, attachmentGrp: this.caLineItem().attachmentGrp };
+			this.eraAttachSettings = { ...this.eraAttachSettings, attachmentGrp: this.caLineItem().eraAttachmentGrp };
+			this.containmentAttachSettings = { ...this.containmentAttachSettings, attachmentGrp: this.caLineItem().containAttachmentGrp };
+			this.riskAssessmentAttachSettings = { ...this.riskAssessmentAttachSettings, attachmentGrp: this.caLineItem().riskAttachmentGrp };
+			// BUG FIX [2655310]: The caLineItem effect creates spread copies of element objects in the view
+			// signals. lookUpUIElementById still maps to the original elements (built at layout load time).
+			// Updating via lookUpUIElementById would update the originals, not the spread copies that
+			// tip-qa-ui holds. Search the current view signals instead so the correct element is updated.
+			const allCurrentViews = [
+				...this.generalView(),
+				...this.responseActionView(),
+				...this.containmentActionView(),
+				...this.riskAssessmentView(),
+				...this.adminDrawerView(),
+				...this.popupView()
+			];
+			const descEl = allCurrentViews.find(el => el.id === "descriptionText");
+			if (descEl) descEl.attachmentSettings = this.discrepancyAttachSettings;
+			const eraEl = allCurrentViews.find(el => el.id === "eraText");
+			if (eraEl) eraEl.attachmentSettings = this.eraAttachSettings;
+			const containEl = allCurrentViews.find(el => el.id === "containmentText");
+			if (containEl) containEl.attachmentSettings = this.containmentAttachSettings;
+			const riskEl = allCurrentViews.find(el => el.id === "riskAssessmentText");
+			if (riskEl) riskEl.attachmentSettings = this.riskAssessmentAttachSettings;
 			// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView());
 			// this.updateUiElementDataSource();
 		this.assingViewDataSources(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView());
@@ -717,6 +737,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			this.loadMemoTextForLetter(this.caLineItem());
 			}, 100);
 			this.userAcceptedAllWarnings.set(false);
+			this.refreshDataSource.update(v => v + 1);
 		});
 	}
 

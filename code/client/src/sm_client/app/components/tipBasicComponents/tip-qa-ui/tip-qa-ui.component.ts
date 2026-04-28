@@ -44,6 +44,7 @@ interface TipQaUiState {
     subElementsLength: number | null;  // BUG FIX: Track subElements population so OnPush re-renders when async getGUiAssetSpecData populates recordAsset groups
     startTimeValue: any;  // BUG FIX: Track bindValue2 (Start Time) so OnPush re-renders after async stamp handler sets the value
     endTimeValue: any;    // BUG FIX: Track bindValue3 (End Time) so OnPush re-renders after async stamp handler sets the value
+    attachmentGrp: number | null;  // BUG FIX [2655310]: Track attachmentGrp so OnPush re-renders when navigating between CA letters
 }
 
 @Component({
@@ -94,7 +95,8 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         subElementValues: null,  // BUG FIX [2620747]: Track recordAsset subElement currentValues
         subElementsLength: null,  // BUG FIX: Track subElements population
         startTimeValue: null,  // BUG FIX: Track start time changes for timeControlled
-        endTimeValue: null     // BUG FIX: Track end time changes for timeControlled
+        endTimeValue: null,    // BUG FIX: Track end time changes for timeControlled
+        attachmentGrp: null    // BUG FIX [2655310]: Track attachmentGrp changes for CA letter navigation
     };
 
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
@@ -355,7 +357,8 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
                 : null,
             subElementsLength: this.element?.subElements?.length ?? null,  // BUG FIX: Capture subElements length for comparison
             startTimeValue: (this.element?.dataSource as any)?.[this.element?.bindValue2] ?? null,  // BUG FIX: Detect async stamp update for Start Time
-            endTimeValue:   (this.element?.dataSource as any)?.[this.element?.bindValue3] ?? null   // BUG FIX: Detect async stamp update for End Time
+            endTimeValue:   (this.element?.dataSource as any)?.[this.element?.bindValue3] ?? null,  // BUG FIX: Detect async stamp update for End Time
+            attachmentGrp:  this.element?.attachmentSettings?.attachmentGrp ?? null  // BUG FIX [2655310]: Detect attachmentGrp change on CA letter navigation
         };
     }
 
