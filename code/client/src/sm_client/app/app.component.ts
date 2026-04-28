@@ -1395,7 +1395,10 @@ export default class AppComponent extends BaseComponentController implements OnI
             return;
         }
         for (let openItem in this.openItemsArray) {
-            if (toState.name.startsWith(this.openItemsArray[openItem].parentName)) {
+            const parentName = this.openItemsArray[openItem].parentName;
+            if (!parentName || !parentName.includes('.')) continue;
+            const normalizedParentName = '/' + parentName.replace(/\./g, '/');
+            if (toState.name === normalizedParentName || toState.name.startsWith(normalizedParentName + '/')) {
                 this.openItemsArray[openItem].url = toState.name;
             }
         }
