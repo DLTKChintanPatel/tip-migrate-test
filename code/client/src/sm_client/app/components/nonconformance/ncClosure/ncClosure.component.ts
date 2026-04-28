@@ -1163,11 +1163,18 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.ncLineItem.lineQty = this.getLineQtyFromNcLineD(this.ncLineItem.letterAndLine);
         this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
         // this.formatDate();
-        this.clsAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-        this.ncDescAttachmentSettings.attachmentGrp = this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter);
         return this.loadMemoTextForLetter().then(() => {
+            this.clsAttachSettings = { ...this.clsAttachSettings, attachmentGrp: this.ncLineItem.attachmentGrp };
+            const clsEl = this.lookUpUIElementById?.get("clsCommentsText");
+            if (clsEl) clsEl.attachmentSettings = this.clsAttachSettings;
+
+            this.ncDescAttachmentSettings = { ...this.ncDescAttachmentSettings, attachmentGrp: this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter) };
+            const ncDescEl = this.lookUpUIElementById?.get("ncDesc");
+            if (ncDescEl) ncDescEl.attachmentSettings = this.ncDescAttachmentSettings;
+
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.standardView(), this.NCDrawerView(), this.popupView());
             this.updateUiElementDataSource();
+            this.refreshDataSource.update(v => v + 1);
         });
     }
 
