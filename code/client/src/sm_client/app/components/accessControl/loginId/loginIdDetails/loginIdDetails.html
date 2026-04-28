@@ -122,7 +122,7 @@
                         <div class="pull-right">
                             <button id='loginIdDetailsButton1' class="btn" attr.title="{{lang().AUDIT_TRAIL}}" (click)="countryCodeAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{lang().AUDIT_TRAIL}}</button>
                             <button id='loginIdDetailsButton2' class="btn" title="New" [disabled]="domain.isScreenReadOnly()" (click)="createNewCountryCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button id='loginIdDetailsButton3' class="btn" title="Delete" (click)="deleteCountryCode()" [disabled]="(domain.isScreenReadOnly() || (domain.loginIdCountryCodeGridData.length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button id='loginIdDetailsButton3' class="btn" title="Delete" (click)="deleteCountryCode()" [disabled]="(domain.isScreenReadOnly() || (domain.loginIdCountryCodeGridData().length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         </div>
                     </div>
                 </div>
@@ -132,7 +132,7 @@
                             <tip-grid #loginIdCountryCodeListGrid
                             [gridContainer]="loginIdCountryCodeListGridContainer"
                             [gridConfig]="loginIdCountryCodeGridConfig()"
-                            [results]="domain.loginIdCountryCodeGridData"
+                            [results]="domain.loginIdCountryCodeGridData()"
                             [stateGenericName]="loginIdCountryCodeListGenericName"
                             [gridHelper]="loginIdCountryCodeListGridHelper"
                             [lang]="lang()"
