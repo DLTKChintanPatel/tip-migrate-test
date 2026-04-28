@@ -5,6 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import BaseComponentController from '../../baseComponent.controller';
 import { TabInfo } from './genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 
 export class GenericCodeMaintenanceCommonController extends BaseComponentController {
     domain: CodeMaintenanceDomainInterface<any, any>;
@@ -41,5 +42,6 @@ export class GenericCodeMaintenanceCommonController extends BaseComponentControl
 
     recordIsEdited() {
         this.domain.setRecordEdited(true);
+        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_EDITED);
     }
 }

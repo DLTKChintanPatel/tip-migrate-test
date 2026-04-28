@@ -21,7 +21,8 @@ export type CodeMaintenanceGridInfo<TRowData> = {
 export type DomainEventTypes = DOMAIN_EVENT_TYPES.CANCEL_CHANGES
                             | DOMAIN_EVENT_TYPES.CREATE_RECORD
                             | DOMAIN_EVENT_TYPES.RECORD_CHANGED
-                            | DOMAIN_EVENT_TYPES.SAVE_CHANGES;
+                            | DOMAIN_EVENT_TYPES.SAVE_CHANGES
+                            | DOMAIN_EVENT_TYPES.RECORD_EDITED;
 
 export type BaseQueryData = {
     active?: boolean;

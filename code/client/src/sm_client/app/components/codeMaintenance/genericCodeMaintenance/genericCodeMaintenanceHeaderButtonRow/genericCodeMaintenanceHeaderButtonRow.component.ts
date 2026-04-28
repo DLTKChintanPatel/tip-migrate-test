@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnInit, Input, input, output} from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, Input, input, output} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -24,7 +24,7 @@ import * as lodash from 'lodash';
     // TODO: enable change detection after migrating all code maintenance components to signals
     // changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
+export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit, OnDestroy {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
     @Input() externalLockedByOther: boolean = false;
     statusFieldName = input<string>("rstatus");
@@ -43,14 +43,26 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
 
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
+    private cdr: ChangeDetectorRef;
 
-    constructor(angularDataService: AngularDataService, navigationService: NavigationService, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, router: Router) {
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, router: Router, cdr: ChangeDetectorRef) {
         super("codeMaintenanceHeaderButtonRow", angularDataService, navigationService, tipSharedService, router);
         this.messageDialogBoxService = messageDialogBoxService;
+        this.cdr = cdr;
     }
 
     ngOnInit(): void {
         super.onInit(this.domain);
+        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_EDITED, () => {
+            this.cdr.markForCheck();
+        });
+        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
+            this.cdr.markForCheck();
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     // TODO: replace with computed signal after all code maintenance components are migrated to signals

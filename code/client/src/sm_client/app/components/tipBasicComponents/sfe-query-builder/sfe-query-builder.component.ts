@@ -139,6 +139,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     savedQueriesTI: QueryRecord[] = [];
     counter: number = 0;
     bindCounter: number = 0;
+    private querySnapshot: QueryRecord | null = null;
     lookUpUIElementById = signal<Map<string | number, TipQaUiElement>>(new Map());
     defaultQueryId: number | null;
     initialSetup: boolean = true;
@@ -696,6 +697,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             return;
         }
 
+        this.querySnapshot = lodash.cloneDeep(this.currentQuery());
+
         this.setCurrentQuery(this.getSavedQueryById(this.currentQueryId()));
         if (objectIsEmpty(this.currentQuery())) {
             // Initialize new query only if currentQuery is completely empty
@@ -724,6 +727,10 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     cancelSaveQuery(): void {
         hideModal(this.saveQueryModal()?.nativeElement);
+        if (this.querySnapshot !== null) {
+            this.setCurrentQuery(this.querySnapshot);
+            this.querySnapshot = null;
+        }
     }
 
     openDeleteQueryModal(): void {
