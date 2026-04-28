@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -34,7 +34,8 @@ export class GlobalProductParametersActivationComponent extends GlobalProductPar
         this.loginIdFindForm.componentSetter(e);
     }
 
-    constructor(globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router) {
+    constructor(globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router,
+                private cdr: ChangeDetectorRef) {
         super("globalProductParametersActivation", globalProductParametersDomain, tipSharedService, router);
         this.domain = globalProductParametersDomain;
     }
@@ -42,7 +43,7 @@ export class GlobalProductParametersActivationComponent extends GlobalProductPar
     ngOnInit(): void {
         super.onInit();
         if ( !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn) {
-            this.getGSetup();
+            this.getGSetup(() => this.cdr.markForCheck());
         }
     }
 
