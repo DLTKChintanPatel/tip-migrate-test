@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import BaseComponentController from '../../../baseComponent.controller';
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild, effect } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MdManufacturingPlanListService } from './mdManufacturingPlanList.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
@@ -36,7 +36,7 @@ import { MfgPlanforDashboardRequestDTO } from 'src/sm_client/app/common/dataserv
         GridComponent
     ]
 })
-export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy  {
+export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: MdManufacturingPlanDomain;
     mdManufacturingPlanListService: MdManufacturingPlanListService;
     angularDataService: AngularDataService;
@@ -46,7 +46,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
     queryArg = signal<any>(null);
     valsrc: any;
     colsrc: any;
-    mfgPlanGridListHelper = signal<GridHelper | null>(null);
+    mfgPlanGridListHelper: GridHelper;
     mfgPlanListGrid = viewChild.required<GridComponent>('mfgPlanListGrid');
     mdManufacturingPlanComponent : MdManufacturingPlanComponent;
     mapSource: DataSource;
@@ -111,20 +111,6 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         this.domain.lockedSn = 0;
         this.domain.lockedByOther = false;
 
-        // Setup effect for grid initialization
-        effect(() => {
-            const gridRef = this.mfgPlanListGrid();
-            if (gridRef) {
-                this.mfgPlanGridListHelper.set(new GridHelper(
-                    this.angularDataService,
-                    this.gridListContainer(),
-                    this.gridListGenericName(),
-                    gridRef.getGridInstance()
-                ));
-                this.gridListConfig.set(this.getListGridConfigs(this));
-                this.updateMapsource();
-            }
-        }, { allowSignalWrites: true });
     }
 
     ngOnDestroy(): void {
@@ -136,7 +122,14 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
     }
 
     ngAfterViewInit(): void {
-        // Grid initialization moved to effect() in constructor
+        this.mfgPlanGridListHelper = new GridHelper(
+            this.angularDataService,
+            this.gridListContainer(),
+            this.gridListGenericName(),
+            this.mfgPlanListGrid()?.getGridInstance()
+        );
+        this.gridListConfig.set(this.getListGridConfigs(this));
+        this.updateMapsource();
     }
 
     barCodeHandleMethod() {
@@ -304,8 +297,8 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
             }
         };
 
-        gridConfig.stateStoring = this.mfgPlanGridListHelper()?.initGridStateStoring();
-        gridConfig.toolbar = this.mfgPlanGridListHelper()?.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.mfgPlanGridListHelper?.initGridStateStoring();
+        gridConfig.toolbar = this.mfgPlanGridListHelper?.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }
