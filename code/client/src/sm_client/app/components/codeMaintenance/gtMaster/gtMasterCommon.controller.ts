@@ -1153,7 +1153,7 @@ export class GtMasterCommonController extends BaseComponentController  {
 
 
     getAssetClassificationList() {
-        if (!this.domain.assetClassificationList()) {
+        if (!this.domain.assetClassificationList().length) {
             let params: GtToolClassRequestDTO = {
                 "status":       "A",
                 "businessUnit": this.userData.businessUnit
@@ -1175,7 +1175,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     getAssetStatusList() {
-        if (!this.domain.assetStatusList()) {
+        if (!this.domain.assetStatusList().length) {
             let params: GetAssetStatusListRequestDTO = {
                 "rStatus":       "A",
                 "businessUnit": this.userData.businessUnit
