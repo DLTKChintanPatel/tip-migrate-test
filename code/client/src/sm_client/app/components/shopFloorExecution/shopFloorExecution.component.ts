@@ -2312,7 +2312,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.isNcWorkFlowResolved = !viewOnly;
         this.recordIsViewOnly.set(viewOnly || this.domain.currentOperationInfo.isOperationReadOnly || this.domain.sfeViewOnly() || this.domain.readonlyOpSteps()
             || this.domain.readonlyGroupOpStep() || !this.doesUserHaveSkill());
-        this.domain.operationAttachSettings.isViewOnly = this.recordIsViewOnly();
+        // only allocate / propagate when the value actually changed
+        if (this.domain.operationAttachSettings.isViewOnly !== this.recordIsViewOnly()) {
+            this.domain.operationAttachSettings = {
+                ...this.domain.operationAttachSettings,
+                isViewOnly: this.recordIsViewOnly()
+            };
+        }
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly();
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(this.domain.selectedGroupManagementWoTabListingRow);
         let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(this.domain.selectedGroupManagementWoTabListingRow);
@@ -11046,7 +11052,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement() ? this.domain.selectedGroupManagementWoTabListingRow : null;
         let isOperationNotesReadOnly = this.domain.currentOperationInfo.isOperationNotesReadOnly || this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)
             || this.domain.readonlyOpSteps() || this.domain.readonlyGroupOpStep() || !this.doesUserHaveSkill() || this.readOnlyShopDataOperationNotes();
-        this.domain.operationAttachSettings.isViewOnly = isOperationNotesReadOnly;
+        // only allocate / propagate when the value actually changed
+        if (this.domain.operationAttachSettings.isViewOnly !== isOperationNotesReadOnly) {
+            this.domain.operationAttachSettings = {
+                ...this.domain.operationAttachSettings,
+                isViewOnly: isOperationNotesReadOnly
+            };
+        }
         return isOperationNotesReadOnly;
     }
     openWoBomModal(): void {
