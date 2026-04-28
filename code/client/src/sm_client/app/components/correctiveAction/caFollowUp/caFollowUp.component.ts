@@ -1016,7 +1016,9 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         $log.info( 'updateViews' );
         this.caRecordOrig = jQuery.extend( true, {}, this.caRecord() );
         this.loadCustomElementsData();
-        this.followupAttachSettings.attachmentGrp = this.caRecord().attachGrpFlw;
+        this.followupAttachSettings = { ...this.followupAttachSettings, attachmentGrp: this.caRecord().attachGrpFlw };
+        const followupEl = this.lookUpUIElementById().get("followupText");
+        if (followupEl) followupEl.attachmentSettings = this.followupAttachSettings;
         this.formatDatesUX( this.caRecord() );
         this.loadMemoText();
         this.resetMemoTextFlags();
