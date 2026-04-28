@@ -138,6 +138,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.changeRecordTo(this.domain.currentSelectedRecord);
+            this.codeMaintenanceFormViewComponent?.changeRecordTo(this.domain.currentSelectedRecord);
             this.setMemoAndAttachment();
         });
 

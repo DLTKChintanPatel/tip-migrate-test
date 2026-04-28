@@ -106,6 +106,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
         this.loadExportLicenseData().then(resolved => {
             if (resolved) {
                 this.refreshExportLicenseCountryCodeRelGrid();
+                this.codeMaintenanceFormViewComponent?.changeRecordTo(this.domain.record);
             }
         });
     }

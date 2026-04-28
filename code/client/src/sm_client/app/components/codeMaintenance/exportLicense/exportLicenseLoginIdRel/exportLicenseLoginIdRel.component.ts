@@ -48,6 +48,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
     disableDeleteButton: boolean;
     selectedRelationIndex: number;
     loginIdGridkey: AcExportLicenseDetailDTO;
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent : LoginIdFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     loginIdRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -107,6 +108,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
         this.loadExportLicenseData().then(resolved => {
             if (resolved) {
                 this.refreshExportLicenseLoginIdRelGrid();
+                this.codeMaintenanceFormViewComponent?.changeRecordTo(this.domain.record);
             }
         });
     }
