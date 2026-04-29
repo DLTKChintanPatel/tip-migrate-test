@@ -12282,6 +12282,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     cancelActionItemChanges(): void {
         this.setActionItemRecord(this.originalActionItem);
+        this.actionItemUpdated.set(false);
+        this.resolutionUpdated.set(false);
         this.recordEditedActionItem.set(false);
         this.unlockActionItem(this.selectedActionItem.actionItemNumber);
     }
@@ -12301,37 +12303,44 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else if (isNullOrEmptyString(this.selectedActionItem.category)) {
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_CATEGORY_CODE"), MESSAGE_DIALOG_BOX.OK);
         } else {
-            // Bug 2505224 Issue #3: Explicitly preserve attachment group IDs
-            let params: ActionItemSaveUpdateRequestDTO = {
-                "actionItem": {
-                    ...this.selectedActionItem,
-                    "actionItemText": this.actionItemText(),
-                    "resolutionText": this.resolutionText(),
-                    // Ensure attachment group IDs are explicitly included
-                    "actionItemAttachmentGrp": this.selectedActionItem.actionItemAttachmentGrp || 0,
-                    "resolutionAttachmentGrp": this.selectedActionItem.resolutionAttachmentGrp || 0
-                },
-                "actionItemUpdated": this.actionItemUpdated(),
-                "resolutionUpdated": this.resolutionUpdated(),
-                "businessUnit":      this.userData.businessUnit
-            };
-            this.shopFloorExecutionService.saveOrUpdateActionItem(params).subscribe(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                } else if (this.selectedActionItem.actionItemNumber == 0) {
-                    this.setActionItemRecord(data.actionItem);
-                    this.actionItemResultList.push(data.actionItem);
-                    this.actionItemRecordsList.push(data.actionItem);
-                    this.domain.workOrderActionItemList.push(data.actionItem);
-                    this.currentActionItemIndex.set(this.actionItemResultList.length - 1);
-                    this.addRedBorderToShopDataButton();
-                    this.updateDmWhereUsedListFromActionItemsTab();
-                } else {
-                    this.updateDmWhereUsedListFromActionItemsTab();
-                    this.updateActionItemLists(data.actionItem);
-                }
-                this.unlockActionItem(this.selectedActionItem.actionItemNumber);
-                this.recordEditedActionItem.set(false);
+            TipAttachmentBarComponent.saveAttachmentBars([
+                this.actionItemAttachmentComponent(),
+                this.resolutionAttachmentComponent()
+            ]).then(() => {
+                // Bug 2505224 Issue #3: Explicitly preserve attachment group IDs
+                let params: ActionItemSaveUpdateRequestDTO = {
+                    "actionItem": {
+                        ...this.selectedActionItem,
+                        "actionItemText": this.actionItemText(),
+                        "resolutionText": this.resolutionText(),
+                        // Ensure attachment group IDs are explicitly included
+                        "actionItemAttachmentGrp": this.selectedActionItem.actionItemAttachmentGrp || 0,
+                        "resolutionAttachmentGrp": this.selectedActionItem.resolutionAttachmentGrp || 0
+                    },
+                    "actionItemUpdated": this.actionItemUpdated(),
+                    "resolutionUpdated": this.resolutionUpdated(),
+                    "businessUnit":      this.userData.businessUnit
+                };
+                this.shopFloorExecutionService.saveOrUpdateActionItem(params).subscribe(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    } else if (this.selectedActionItem.actionItemNumber == 0) {
+                        this.setActionItemRecord(data.actionItem);
+                        this.actionItemResultList.push(data.actionItem);
+                        this.actionItemRecordsList.push(data.actionItem);
+                        this.domain.workOrderActionItemList.push(data.actionItem);
+                        this.currentActionItemIndex.set(this.actionItemResultList.length - 1);
+                        this.addRedBorderToShopDataButton();
+                        this.updateDmWhereUsedListFromActionItemsTab();
+                    } else {
+                        this.updateDmWhereUsedListFromActionItemsTab();
+                        this.updateActionItemLists(data.actionItem);
+                    }
+                    this.unlockActionItem(this.selectedActionItem.actionItemNumber);
+                    this.actionItemUpdated.set(false);
+                    this.resolutionUpdated.set(false);
+                    this.recordEditedActionItem.set(false);
+                });
             });
         }
     }
