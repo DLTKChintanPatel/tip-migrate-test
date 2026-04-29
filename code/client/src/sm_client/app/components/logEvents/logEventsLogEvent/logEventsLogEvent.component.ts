@@ -1,6 +1,6 @@
 
 'use strict';
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -42,7 +42,8 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
     @ViewChild("logEventsDataGrid") dataGrid: GridComponent;
 
     constructor(logEventsLogEventService : LogEventsLogEventService,
-        logEventsDomain : LogEventsDomain, tipSharedService: TipSharedService, protected router: Router) {
+        logEventsDomain : LogEventsDomain, tipSharedService: TipSharedService, protected router: Router,
+        private cdr: ChangeDetectorRef) {
         super("listEventslogEvents", logEventsDomain, tipSharedService, router)
 
         this.logEventsLogEventService = logEventsLogEventService;
@@ -113,13 +114,16 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
                     this.showWarningMessage(data.message);
                 } else {
                     this.domain.originalLogEventGridData = data.logEventList;
+                    this.cdr.markForCheck();
+                    if (this.dataGrid) {
+                        this.dataGrid.getGridInstance().option('dataSource', data.logEventList);
+                    }
                     this.populateGridWithCustomDataSegments(data.logEventWithSegmentsList, data.gUiElementsList);
                     this.setupGrid();
                 }
             });
         } else {
             this.domain.originalLogEventGridData = [];
-            //this.setupGrid();
         }
     }
 
