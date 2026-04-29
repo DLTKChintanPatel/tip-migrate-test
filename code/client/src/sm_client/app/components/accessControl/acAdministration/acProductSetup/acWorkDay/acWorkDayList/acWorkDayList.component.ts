@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit, EventEmitter, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit, EventEmitter, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -46,7 +46,8 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
 
     constructor(acWorkDayListService: AcWorkDayListService, angularDataService: AngularDataService,
         acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router,
+        private cdr: ChangeDetectorRef) {
         super("acWorkDayList", angularDataService, navigationService, acWorkDayDomain, tipSharedService, router);
 
         this.acWorkDayListService = acWorkDayListService;
@@ -93,16 +94,17 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.originalGridData = data.records;
-                // let dataGrid = getGridInstance(this.acwdGridContainer);
-                // dataGrid.refresh();
                 this.domain.currentRecordIndex = 0;
                 if (data.records && data.records.length > 0) {
                     this.domain.currentSelectedRecord = data.records[0];
                 } else {
                     this.domain.currentSelectedRecord = {};
                 }
-                // this.changeSelectedRow(this);
-                // this.gridScrollToRow(dataGrid, this.domain.currentRecordIndex);
+                // New gridInfo reference triggers GenericCodeMaintenanceListComponent's signal input,
+                // causing it to re-evaluate domain.getOriginalGridData() and pass fresh results to the grid.
+                // markForCheck() ensures the CD cycle reaches this component through the OnPush ancestors.
+                this.gridInfo = { ...this.gridInfo };
+                this.cdr.markForCheck();
             }
         });
     }
