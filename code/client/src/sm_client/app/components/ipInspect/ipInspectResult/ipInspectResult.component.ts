@@ -1231,7 +1231,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         newTrans.ipTransactSn = 0;
         delete newTrans.ipTransactPk;
         // mutate serialList in place (preserves shared references), spread outer object to trigger OnPush
-        this.domain.inspectDetails.update( d => { d.serialList.push( newTrans ); return { ...d }; } );
+        this.domain.inspectDetails.update( d => {
+             d.serialList.push( newTrans ); 
+             return { ...d }; 
+            } 
+        );
         // update existing record
         exist.quantity = newQty;
         this.ipInspectResultGridData.set( this.domain.inspectDetails().serialList );
