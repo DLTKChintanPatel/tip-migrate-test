@@ -52,6 +52,7 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
     eventTypeListGridData = signal<SnEvent[]>([]);
     eventTypeOkDisabled = signal<boolean>(true);
     showGrid = signal<boolean>(false);
+    refreshDataSource = signal<number>(0);
     selectedRow = signal<TcEventHistoryDTO>({});
     eventTypeListGrid = viewChild.required<GridComponent>(GridComponent);
     logEventsViewModal = viewChild.required<LogEventsViewEventComponent>(LogEventsViewEventComponent);
@@ -76,7 +77,8 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
         });
 
         this.subscribeToEventQueueService(this.logEventsDomain, 'REQUEST_RELOAD_EVENT_HISTORY', () => {
-            this.logEventsDomain.dispatchEvent('RELOAD_EVENT_HISTORY');
+            this.logEventsDomain.currentSelectedRecord = this.selectedRow() as any;
+            this.refreshDataSource.update(v => v + 1);
         });
 
         this.subscribeToEventQueueService(this.domain, 'OPEN_VIEW_EVENT', (arg) => {
