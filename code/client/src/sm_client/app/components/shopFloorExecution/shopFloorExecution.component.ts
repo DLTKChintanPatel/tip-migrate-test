@@ -12220,8 +12220,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     actionItemEdited(textUpdated?: string): void {
         this.recordEditedActionItem.set(true);
-        if (textUpdated) {
-            this[textUpdated] = true;
+        if (textUpdated === 'actionItemUpdated') {
+            this.actionItemUpdated.set(true);
+        } else if (textUpdated === 'resolutionUpdated') {
+            this.resolutionUpdated.set(true);
         }
         this.lockActionItem(this.selectedActionItem.actionItemNumber);
     }
