@@ -2057,6 +2057,9 @@ public class NonconformanceService {
                     serialCreates.put(createDTO.getSerialNumber() + "^" + createDTO.getNcLetter(), createDTO); //add to map so we don't accidentally delete below
                 }
             }
+             if (ncline.getSerials().isEmpty()) {
+                saveNcSerialCreateForNonSerialized(ncsn, ncline.getNcLetter(), elements);
+            }
         }
 
         //serial_create deletes
@@ -2072,6 +2075,40 @@ public class NonconformanceService {
                 //since the record is not in our serialCreates map from the client, but is in the database, delete it.
                 if (isNull(createDTO)) {
                     nonconformanceDAO.deleteNcSerialCreate(record);
+                }
+            }
+        }
+    }
+
+     private void saveNcSerialCreateForNonSerialized(long ncsn, String ncLetter, List<TraceableElementDTO> elements) throws InvocationTargetException, IllegalAccessException {
+        for (TraceableElementDTO element : elements) {
+            if (isNullorEmpty(element.getSerialNumber())) {
+                boolean isNew = false;
+                NcSerialCreate record = nonconformanceDAO.getNcSerialCreate(ncsn, ncLetter, element.getTransactSn(), element.getBusinessUnit());
+                if (isNull(record)) {
+                    record = new NcSerialCreate();
+                    isNew = true;
+                }
+                record.setBusinessUnit(element.getBusinessUnit());
+                record.setNcsn(ncsn);
+                record.setNcTransactSn(element.getTransactSn());
+                record.setQuantity(element.getQuantity());
+                record.setNcLetter(ncLetter);
+                if (isNew) {
+                    nonconformanceDAO.saveNcSerialCreate(record);
+                } else {
+                    nonconformanceDAO.updateNcSerialCreate(record);
+                }
+                NcSerialDisp dispRecord = nonconformanceDAO.getNcSerialDisp(ncsn, ncLetter, element.getTransactSn(), element.getBusinessUnit());
+                if (isNull(dispRecord)) {
+                    dispRecord = new NcSerialDisp();
+                    dispRecord.setBusinessUnit(element.getBusinessUnit());
+                    dispRecord.setNcsn(ncsn);
+                    dispRecord.setNcTransactSn(element.getTransactSn());
+                    dispRecord.setQuantity(element.getQuantity());
+                    dispRecord.setNcLetter(ncLetter);
+                    dispRecord.setLineNumber(1);
+                    nonconformanceDAO.saveNcSerialDisp(dispRecord);
                 }
             }
         }
