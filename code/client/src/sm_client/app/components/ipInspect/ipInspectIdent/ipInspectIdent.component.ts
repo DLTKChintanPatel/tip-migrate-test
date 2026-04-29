@@ -2156,6 +2156,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     ngAfterViewInit(): void {
         this.activate();
+        this.auditTrailComponent.loadComponent();
     }
 }
 
