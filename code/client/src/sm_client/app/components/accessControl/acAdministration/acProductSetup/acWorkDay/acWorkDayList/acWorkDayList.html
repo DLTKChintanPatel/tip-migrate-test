@@ -14,5 +14,5 @@
         <button id='acWorkDayListButton1' class="btn btn-primary btn-md" type="button" name="query" (click)="runQuery()">{{lang().QUERY}}</button>
     </div>
 </div>  
-<tip-code-maintenance-list [lang]="lang()" [domain]="domain" [gridInfo]="gridInfo">
+<tip-code-maintenance-list [lang]="lang()" [domain]="domain" [gridInfo]="gridInfo" [refreshDataSource]="refreshDataSource()">
 </tip-code-maintenance-list>
