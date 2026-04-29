@@ -157,6 +157,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 			this.dmReleaseGridConfig.set(this.getDmReleaseGridConfig());
 		}
 		this.loadData();
+		this.auditTrailComponent.loadComponent();
 	}
 
     setScreenViewOnly(): void {
