@@ -105,23 +105,24 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
     }
 
     queryData() : void {
-        if (this.domain.userData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
+        if (this.domain.queryData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
-        if (this.domain.userData.workOrder) {
-            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.userData.workOrder);
+        if (this.domain.queryData.workOrder) {
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
         }
-        if (this.domain.userData.segment) {
-            this.angularDataService.addMRUEntry('segmentMRU', this.domain.userData.segment);
+        if (this.domain.queryData.segment) {
+            this.angularDataService.addMRUEntry('segmentMRU', this.domain.queryData.segment);
         }
+        this.domain.userData = {...this.domain.queryData};
         let params : LogEventSummaryListRequestDTO = {
-            "partNumber": this.domain.userData.partNumber,
-            "serialNumber": this.domain.userData.serialNumber,
-            "workOrder": this.domain.userData.workOrder,
-            "eventType": this.domain.userData.eventType,
-            "segment": this.domain.userData.segment,
-            "segmentResult": this.domain.userData.segmentResult,
-            "rStatus": this.domain.userData.active == true ? "A" : "I",
+            "partNumber": this.domain.queryData.partNumber,
+            "serialNumber": this.domain.queryData.serialNumber,
+            "workOrder": this.domain.queryData.workOrder,
+            "eventType": this.domain.queryData.eventType,
+            "segment": this.domain.queryData.segment,
+            "segmentResult": this.domain.queryData.segmentResult,
+            "rStatus": this.domain.queryData.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit
         };
         this.logEventsQueryService.getLogEventSummaryList(params).subscribe(data => {
@@ -152,7 +153,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
 
     partNumberFindFormGridClickOK(selectedRows) : void {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.userData.partNumber = selectedRows[0].partNumber;
+            this.domain.queryData.partNumber = selectedRows[0].partNumber;
         }
     }
 
@@ -166,7 +167,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
 
     selectWorkOrderFind(rowData) : void {
         if (rowData) {
-            this.domain.userData.workOrder = rowData.workOrder;
+            this.domain.queryData.workOrder = rowData.workOrder;
         }
     }
 
@@ -183,7 +184,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
 
     dataSegmentFindFormGridClickOK(selectedRows) : void {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.userData.segment = selectedRows[0].label;
+            this.domain.queryData.segment = selectedRows[0].label;
         }
     }
 }

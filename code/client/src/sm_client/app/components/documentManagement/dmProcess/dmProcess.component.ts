@@ -678,6 +678,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     this.updateMultipleDm();
                     this.createUpdated = false;
                     showModal('#dmCreateMultiple');
+                    this.refreshDataSource.update(v => !v);
                 }
             }
         });
@@ -1031,6 +1032,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         if (this.loginIdFindFormField == "author") {
             this.createDm.docAuthor = rows[0].loginId;
             this.createMultipleModified();
+            this.refreshDataSource.update(v => !v);
         } else if (this.loginIdFindFormField == "email") {
             this.reassign.emailId = rows[0].loginId;
         } 
@@ -1634,6 +1636,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         if (this.reassignFindFormField == "owner") {
             this.createDm.owner = resp;
             this.createMultipleModified();
+            this.refreshDataSource.update(v => !v);
         } else if (this.reassignFindFormField == "assignee") {
             this.reassign.loginId = resp;
         }

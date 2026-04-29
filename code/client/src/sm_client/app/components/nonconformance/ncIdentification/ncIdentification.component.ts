@@ -3377,6 +3377,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncIdentificationService.getGTMasterRecord(params).subscribe(data => {
             if (data) {
                 this.ncRecord.ncToolDesc = data.toolNumDesc;
+                this.refreshDataSource.update(v => v + 1);
             }
         });
     }
@@ -3395,7 +3396,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     checkNcQuantity(): void {
         // Bug 2522419 Fix: Handle multiple associated work orders
-        if (!listNullOrEmpty(this.associatedWoListGridData())) {
+        // Bug 2656828 Fix: Use length > 1 instead of !listNullOrEmpty because Bug 2494607 now always
+        // injects the primary WO into associatedWoListGridData. A list with only 1 entry means single
+        // WO scenario and must fall through to the else-if branch to preserve user-edited lot qty.
+        if (this.associatedWoListGridData().length > 1) {
             // Calculate total lot qty and NC qty from all associated work orders
             let totalLotQty = 0;
             let totalNcQty = 0;
@@ -5117,6 +5121,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.unitOfMeasure = "";
         this.ncRecord.ncDrawNum = "";
         this.updateSupplierAndSiteCodeField();
+        this.refreshDataSource.update(v => v + 1);
     }
 
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
@@ -5203,6 +5208,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.updateSiteCode();
         this.isPoValid.set(true);
         this.loadPartNumberDetails(this.ncRecord.ncPn);
+        this.refreshDataSource.update(v => v + 1);
     }
 
     setTraceabilityDisabled(data: PartNumberResponseDTO): void {
@@ -5943,6 +5949,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.serialPattern.set(rec.patternNumber? rec.patternNumber : "");
         this.setFactoryCode(rec.factoryCode);
         this.dmWhereUsedDataChanged.set(true);
+        this.refreshDataSource.update(v => v + 1);
     }
 
     setFactoryCode(factoryCode): void {
@@ -7877,6 +7884,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     } else {
                         this.ncRecord.workCenterDesc = "";
                     }
+                    this.refreshDataSource.update(v => v + 1);
                 }
             });
         } else {
@@ -8630,6 +8638,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     let exist: boolean = relations.some(rel => rel.factoryCode == this.ncRecord.ncFactoryCode);
                     if (!exist) {
                         this.ncRecord.ncFactoryCode = "";
+                        this.refreshDataSource.update(v => v + 1);
                         this.showMessageBox("FACTORY_INVALID_AGAINST_LOCATION", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 }
@@ -8648,6 +8657,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     let exist: boolean = relations.some(rel => rel.workCenter == this.ncRecord.workCenter);
                     if (!exist) {
                         this.ncRecord.workCenter = "";
+                        this.refreshDataSource.update(v => v + 1);
                         this.showMessageBox("WORK_CENTER_INVAILD_AGAINST_LOCATION", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 }

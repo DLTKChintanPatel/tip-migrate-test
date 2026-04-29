@@ -32,13 +32,13 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid #dmAssociatedPartNumbersGrid 
-                [gridContainer]="gridContainer" 
+            <tip-grid #dmAssociatedPartNumbersGrid
+                [gridContainer]="gridContainer"
                 [gridConfig]="gridConfig"
-                [results]="gridData" 
-                [stateGenericName]="gridContainerGenericName" 
+                [results]="gridData"
+                [stateGenericName]="gridContainerGenericName"
                 [gridHelper]="gridHelper"
-                [lang]="lang()" 
+                [lang]="lang()"
                 [templates]="[
                     {templateName: 'partNumberViewTemplate', template: partNumberViewTemplate},
                     {templateName: 'partNumberEditTemplate', template: partNumberEditTemplate},
@@ -54,7 +54,7 @@
         <div class="modal-content" style="width: 1000px;">
             <div class="modal-header">
                 <h4 class="modal-title" style="font-weight: bold">
-                    @if (isDeletingAssociatedPN) {
+                    @if (isDeletingAssociatedPN()) {
                         {{lang().ASSOCIATED_PART_NUMBER_DELETION_FROM_DM_WARNING}}
                     } @else {
                         {{lang().FIND_SUPPIERS_TO_ASSOCIATE_TO_THE_DM_RECORD}}
@@ -63,7 +63,7 @@
             </div>
             <div class="modal-body">
                 <div class="row">
-                    @if (isDeletingAssociatedPN) {
+                    @if (isDeletingAssociatedPN()) {
                         <div class="col-sm-12">
                             <div class="row">
                                 <div class="col-sm-6">
@@ -87,7 +87,7 @@
                     }
                     <div class="col-sm-12">
                         <label>
-                            @if (isDeletingAssociatedPN) {
+                            @if (isDeletingAssociatedPN()) {
                                 {{lang().SUPPLIER_ASSOCIATION}}
                             } @else {
                                 {{lang().SUPPLIER_LIST}}
@@ -96,15 +96,15 @@
                         <tip-grid
                             #supplierPartNumberGrid
                             [gridContainer]="supplierPartNumberGridContainer"
-                            [gridConfig]="supplierPartNumberGridConfig"
+                            [gridConfig]="supplierPartNumberGridConfig()"
                             [lang]="lang()"
-                            [results]="supplierPartNumberGridData"
+                            [results]="supplierPartNumberGridData()"
                         ></tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='dmAssociatedPartNumbersButton7' type="button" class="btn btn-md btn-primary" data-dismiss="modal" 
+                <button id='dmAssociatedPartNumbersButton7' type="button" class="btn btn-md btn-primary" data-dismiss="modal"
                     (click)="associateSupplierSiteCodeWithDM()">{{lang().OK}}</button>
                 <button id='dmAssociatedPartNumbersButton6' type="button" class="btn btn-md btn-primary" data-dismiss="modal"
                     (click)="supplierPartNumberModalClosed()">{{lang().CANCEL}}</button>
