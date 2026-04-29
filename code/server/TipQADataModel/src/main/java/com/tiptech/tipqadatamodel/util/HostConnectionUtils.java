@@ -147,6 +147,11 @@ public final class HostConnectionUtils {
         } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
             prop.setProperty("hibernate.hikari.connectionTestQuery", "SELECT 1");
         }
+        // Fail fast when the host DB server is unreachable. Without these, HikariCP blocks
+        // for its default 30 s per BU — with 6+ BUs all failing, the dashboard API hangs
+        // long enough for the browser to appear stuck. 5 s per BU × 6 BUs = 30 s max.
+        prop.setProperty("hibernate.hikari.connectionTimeout", "5000");
+        prop.setProperty("hibernate.hikari.initializationFailTimeout", "5000");
 
 //        if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
 //            prop.setProperty("hibernate.c3p0.preferredTestQuery", "SELECT 1 FROM DUAL");

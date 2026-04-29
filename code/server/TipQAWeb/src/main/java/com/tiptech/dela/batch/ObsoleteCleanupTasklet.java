@@ -140,44 +140,65 @@ public class ObsoleteCleanupTasklet implements Tasklet {
         logger.info("Unique DMSNs to cross-check against TIP DB: {}", allDmsns.size());
 
         // ── Step 4: Identify obsolete (DMSN, BU) pairs via batched TIP DB queries ──
-        Map<String, Set<String>> obsoleteDmsnBus = identifyObsolete(dmsnToBuList);
-        int totalObsolete = obsoleteDmsnBus.values().stream().mapToInt(Set::size).sum();
-        logger.info("Obsolete (DMSN, BU) pairs identified for purge: {}", totalObsolete);
+        Map<String, Set<String>> voidDmsnBus = new LinkedHashMap<>();   // VD  → purge from index
+        Map<String, Set<String>> obsDmsnBus  = new LinkedHashMap<>();   // OBS → update dm_status to 'V'
+        identifyObsoleteAndObs(dmsnToBuList, voidDmsnBus, obsDmsnBus);
+        int totalVoid = voidDmsnBus.values().stream().mapToInt(Set::size).sum();
+        int totalObs  = obsDmsnBus.values().stream().mapToInt(Set::size).sum();
+        logger.info("Void (VD) (DMSN, BU) pairs identified for purge: {}", totalVoid);
+        logger.info("OBS (DMSN, BU) pairs identified for dm_status update: {}", totalObs);
 
-        // ── Step 5: Purge obsolete (DMSN, BU) pairs from dela ────────────────
+        // ── Step 5a: Purge VD (DMSN, BU) pairs from dela ────────────────────
         int purged = 0;
         int errors = 0;
 
-        for (Map.Entry<String, Set<String>> entry : obsoleteDmsnBus.entrySet()) {
+        for (Map.Entry<String, Set<String>> entry : voidDmsnBus.entrySet()) {
             String dmsn = entry.getKey();
             for (String bu : entry.getValue()) {
                 try {
-                    // Always remove skip-doc tracking record for this (DMSN, BU)
                     skippedDocRepository.deleteByDmsnAndBu(dmsn, bu);
 
-                    // Only delete from dela_documents if the pair was actually indexed there
-                    // (skipped-only docs never made it into dela_documents)
                     if (indexedPairKeys.contains(dmsn + "|" + bu)) {
                         sqliteRepository.deleteDocumentForBu(dmsn, bu);
                     }
 
-                    logger.info("  ✓ Purged DMSN={} BU={}", dmsn, bu);
+                    logger.info("  ✓ Purged (VD) DMSN={} BU={}", dmsn, bu);
                     purged++;
 
                 } catch (Exception e) {
                     logger.error("  ✗ Failed to purge DMSN={} BU={}: {}", dmsn, bu, e.getMessage());
                     errors++;
-                    // Continue — one failure must not abort the entire cleanup.
+                }
+            }
+        }
+
+        // ── Step 5b: Update dm_status to 'V' for OBS docs still in index ─────
+        // OBS docs are intentionally kept in the index (JMW-0005) but their
+        // SQLite dm_status must be 'V' so DelaPermissionFilterService can apply
+        // alwViewObsDoc filtering at query time.
+        int obsUpdated = 0;
+        for (Map.Entry<String, Set<String>> entry : obsDmsnBus.entrySet()) {
+            String dmsn = entry.getKey();
+            for (String bu : entry.getValue()) {
+                if (indexedPairKeys.contains(dmsn + "|" + bu)) {
+                    try {
+                        sqliteRepository.updateDmStatusForBu(dmsn, bu, "V");
+                        logger.info("  ✓ Updated dm_status→V (OBS) DMSN={} BU={}", dmsn, bu);
+                        obsUpdated++;
+                    } catch (Exception e) {
+                        logger.error("  ✗ Failed to update dm_status for DMSN={} BU={}: {}", dmsn, bu, e.getMessage());
+                        errors++;
+                    }
                 }
             }
         }
 
         logger.info("═══════════════════════════════════════════════════════════════");
         logger.info("  OBSOLETE DOCUMENT CLEANUP — COMPLETE");
-        logger.info("  Checked  : {} unique DMSNs", allDmsns.size());
-        logger.info("  Obsolete : {} (DMSN, BU) pairs", totalObsolete);
-        logger.info("  Purged   : {}", purged);
-        logger.info("  Errors   : {}", errors);
+        logger.info("  Checked   : {} unique DMSNs", allDmsns.size());
+        logger.info("  VD Purged : {}", purged);
+        logger.info("  OBS→V     : {}", obsUpdated);
+        logger.info("  Errors    : {}", errors);
         logger.info("═══════════════════════════════════════════════════════════════");
 
         return RepeatStatus.FINISHED;
@@ -188,20 +209,22 @@ public class ObsoleteCleanupTasklet implements Tasklet {
     // -------------------------------------------------------------------------
 
     /**
-     * Batch-queries TIP DB to find which (DMSN, BU) pairs are now obsolete.
+     * Batch-queries TIP DB to classify indexed (DMSN, BU) pairs into two output maps:
      *
-     * Checks each (DMSN, BU) pair that exists in dela against TIP DB.
-     * A pair is obsolete when its TIP DB DM_STATUS is OBS/VD, or it no longer exists in TIP DB.
-     * Pairs where DM_STATUS is REL/WE/WA/WR are left untouched.
+     *   voidOut — pairs whose TIP DB DM_STATUS is VD (or absent entirely) → must be deleted from dela
+     *   obsOut  — pairs whose TIP DB DM_STATUS is OBS → kept in dela index but dm_status updated to 'V'
+     *             so DelaPermissionFilterService can apply alwViewObsDoc filtering at query time
      *
-     * If a TIP DB batch query fails, that batch is skipped conservatively —
-     * we never delete a document we could not verify.
+     * Pairs with REL/WE/WA/WR status are left completely untouched.
+     * If a TIP DB batch query fails that batch is skipped conservatively.
      *
      * @param dmsnToBuList Map of DMSN → list of BUs currently indexed in dela
-     * @return Map of DMSN → set of obsolete BUs to purge
+     * @param voidOut      Output: DMSN → BUs to purge (VD / absent)
+     * @param obsOut       Output: DMSN → BUs to mark dm_status='V' (OBS)
      */
-    private Map<String, Set<String>> identifyObsolete(Map<String, List<String>> dmsnToBuList) {
-        Map<String, Set<String>> obsolete = new LinkedHashMap<>();
+    private void identifyObsoleteAndObs(Map<String, List<String>> dmsnToBuList,
+                                        Map<String, Set<String>> voidOut,
+                                        Map<String, Set<String>> obsOut) {
 
         List<String> allDmsns = new ArrayList<>(dmsnToBuList.keySet());
         int totalBatches = (int) Math.ceil((double) allDmsns.size() / batchSize);
@@ -211,7 +234,6 @@ public class ObsoleteCleanupTasklet implements Tasklet {
             List<String> batch = allDmsns.subList(i, Math.min(i + batchSize, allDmsns.size()));
             int batchNum = (i / batchSize) + 1;
 
-            // Convert string DMSNs to Long for TIP DB numeric column
             List<Long> dmsnLongs = new ArrayList<>(batch.size());
             for (String dmsn : batch) {
                 try {
@@ -229,7 +251,6 @@ public class ObsoleteCleanupTasklet implements Tasklet {
             String sql = "SELECT DMSN, BUSINESS_UNIT, DM_STATUS FROM DM_DOCUMENT WHERE DMSN IN (" + placeholders + ")";
 
             try {
-                // Build: { dmsn → { bu → DM_STATUS } }
                 Map<String, Map<String, String>> tipStatusesByDmsnBu = new HashMap<>();
                 List<Map<String, Object>> rows = tipJdbcTemplate.queryForList(sql, dmsnLongs.toArray());
                 for (Map<String, Object> row : rows) {
@@ -242,51 +263,41 @@ public class ObsoleteCleanupTasklet implements Tasklet {
                 logger.debug("Batch {}/{}: queried {} DMSNs, TIP returned {} rows",
                     batchNum, totalBatches, batch.size(), rows.size());
 
-                // Check each (DMSN, BU) pair from dela individually
                 for (String dmsn : batch) {
                     List<String> delaBus = dmsnToBuList.getOrDefault(dmsn, Collections.emptyList());
                     Map<String, String> tipBuStatuses = tipStatusesByDmsnBu.getOrDefault(dmsn, Collections.emptyMap());
 
-                    // True only when TIP DB returned zero rows for this DMSN — the document
-                    // was physically deleted from DM_DOCUMENT and is safe to purge from dela.
-                    // If TIP DB has the DMSN under ANY BU, the DMSN still exists; a null lookup
-                    // below just means a BU-code mismatch (e.g. "PRD" vs "CP8"), not deletion.
                     boolean dmsnAbsentFromTip = tipBuStatuses.isEmpty();
 
                     for (String bu : delaBus) {
                         String currentStatus = tipBuStatuses.get(bu);
                         if (currentStatus == null) {
                             if (dmsnAbsentFromTip) {
-                                // DMSN not in TIP DB under any BU — document physically deleted → purge
-                                logger.debug("  DMSN={} BU={} — DMSN absent from TIP DB entirely, marking obsolete", dmsn, bu);
-                                obsolete.computeIfAbsent(dmsn, k -> new LinkedHashSet<>()).add(bu);
+                                logger.debug("  DMSN={} BU={} — absent from TIP DB, marking for purge", dmsn, bu);
+                                voidOut.computeIfAbsent(dmsn, k -> new LinkedHashSet<>()).add(bu);
                             } else {
-                                // DMSN exists in TIP DB but not under this BU — likely a BU-code
-                                // mismatch between the indexing environment and the current DB.
-                                // Skip conservatively to avoid wiping valid indexed content.
-                                logger.warn("  DMSN={} BU={} not matched in TIP DB (DMSN exists under BUs: {}) — skipping conservatively",
+                                logger.warn("  DMSN={} BU={} not matched in TIP DB (exists under BUs: {}) — skipping conservatively",
                                     dmsn, bu, tipBuStatuses.keySet());
                             }
                         } else if ("VD".equals(currentStatus)) {
-                            // TC-0031: Voided documents must be purged from DELA index.
-                            // Unlike OBS, VD docs are invalid/withdrawn — no user should ever see them.
-                            // This is a safety net for VD docs that pre-date the voidDocument() hook.
-                            logger.debug("  DMSN={} BU={} — status=VD in TIP DB, marking for purge", dmsn, bu);
-                            obsolete.computeIfAbsent(dmsn, k -> new LinkedHashSet<>()).add(bu);
+                            // VD: purge from dela entirely — invalid/withdrawn document
+                            logger.debug("  DMSN={} BU={} — status=VD, marking for purge", dmsn, bu);
+                            voidOut.computeIfAbsent(dmsn, k -> new LinkedHashSet<>()).add(bu);
+                        } else if ("OBS".equals(currentStatus)) {
+                            // OBS: keep in index per JMW-0005, but update dm_status to 'V' so the
+                            // permission filter (DelaPermissionFilterService Rule 3) can apply
+                            // alwViewObsDoc filtering at query time.
+                            logger.debug("  DMSN={} BU={} — status=OBS, marking for dm_status update", dmsn, bu);
+                            obsOut.computeIfAbsent(dmsn, k -> new LinkedHashSet<>()).add(bu);
                         }
-                        // OBS: intentionally kept per JMW-0005 — DelaPermissionFilterService Rule 3
-                        // controls visibility based on DmType.alwViewObsDoc at query time.
-                        // REL/WE/WA/WR → still active, leave in dela
+                        // REL/WE/WA/WR → still active, leave untouched
                     }
                 }
 
             } catch (Exception e) {
-                // Do NOT delete documents we cannot verify — skip this batch.
-                logger.error("TIP DB query failed for batch {}/{} — skipping batch to avoid data loss: {}",
+                logger.error("TIP DB query failed for batch {}/{} — skipping to avoid data loss: {}",
                     batchNum, totalBatches, e.getMessage());
             }
         }
-
-        return obsolete;
     }
 }

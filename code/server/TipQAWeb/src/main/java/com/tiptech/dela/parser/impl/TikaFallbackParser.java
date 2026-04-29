@@ -3,11 +3,16 @@ package com.tiptech.dela.parser.impl;
 import com.tiptech.dela.parser.DocumentParser;
 import com.tiptech.dela.parser.ParseException;
 import com.tiptech.dela.parser.ParsedDocument;
+import com.tiptech.dela.parser.ocr.OCREngine;
+import com.tiptech.dela.parser.ocr.OCRException;
 import org.apache.tika.Tika;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
 
 /**
  * Fallback parser using Apache Tika for unsupported formats.
@@ -32,9 +37,16 @@ public class TikaFallbackParser implements DocumentParser {
     private static final int PRIORITY = 10; // Lowest priority - fallback only
 
     private final Tika tika;
+    private final OCREngine ocrEngine; // nullable — injected only when OCR is configured
 
     public TikaFallbackParser() {
         this.tika = new Tika();
+        this.ocrEngine = null;
+    }
+
+    public TikaFallbackParser(OCREngine ocrEngine) {
+        this.tika = new Tika();
+        this.ocrEngine = ocrEngine;
     }
 
     @Override
@@ -64,7 +76,26 @@ public class TikaFallbackParser implements DocumentParser {
                 throw new ParseException("Document contains no extractable text (may be empty or image-only)");
             }
 
-            doc.setRawText(text.trim());
+            String trimmedText = text.trim();
+
+            // For ZIP-based Office formats (.docx, .pptx, .xlsx), always attempt embedded-image OCR.
+            // Tika extracts body text; OCR adds visual content from embedded images (charts, infographics).
+            // OCR text is APPENDED (not replaced) so the chunk contains both text body AND image content.
+            // PowerPoint slides are often entirely image-based; Excel embeds charts as images too.
+            if (isZipBasedOfficeDoc(fileName) && ocrEngine != null && ocrEngine.isAvailable()) {
+                logger.info("Attempting embedded-image OCR for Office doc (Tika extracted {} chars): {}",
+                    trimmedText.length(), fileName);
+                String ocrText = extractEmbeddedImagesOCR(content, fileName);
+                if (ocrText != null && !ocrText.isEmpty()) {
+                    trimmedText = trimmedText + "\n" + ocrText;
+                    logger.info("Appended embedded-image OCR ({} chars) — total {} chars for: {}",
+                        ocrText.length(), trimmedText.length(), fileName);
+                } else {
+                    logger.info("No embedded-image OCR text found in: {}", fileName);
+                }
+            }
+
+            doc.setRawText(trimmedText);
 
             // Try to detect metadata
             String detectedType = tika.detect(content);
@@ -82,6 +113,55 @@ public class TikaFallbackParser implements DocumentParser {
         }
 
         return doc;
+    }
+
+    /**
+     * Unzip the .docx and OCR every image found under word/media/.
+     * Returns combined OCR text, or null if nothing could be extracted.
+     */
+    private String extractEmbeddedImagesOCR(byte[] content, String fileName) {
+        StringBuilder combined = new StringBuilder();
+        try (ZipInputStream zis = new ZipInputStream(new ByteArrayInputStream(content))) {
+            ZipEntry entry;
+            while ((entry = zis.getNextEntry()) != null) {
+                String entryName = entry.getName();
+                if (entryName.startsWith("word/media/")       // .docx
+                        || entryName.startsWith("ppt/media/")  // .pptx
+                        || entryName.startsWith("xl/media/")) { // .xlsx
+                    byte[] imgBytes = readZipEntry(zis);
+                    try {
+                        String ocrText = ocrEngine.extractText(imgBytes, entryName);
+                        if (ocrText != null && !ocrText.trim().isEmpty()
+                                && !ocrText.startsWith("Image File:")) {
+                            combined.append(ocrText.trim()).append("\n");
+                        }
+                    } catch (OCRException e) {
+                        logger.warn("OCR failed for embedded image '{}' in {}: {}", entryName, fileName, e.getMessage());
+                    }
+                }
+                zis.closeEntry();
+            }
+        } catch (Exception e) {
+            logger.warn("Failed to read embedded images from {}: {}", fileName, e.getMessage());
+            return null;
+        }
+        return combined.length() > 0 ? combined.toString().trim() : null;
+    }
+
+    private byte[] readZipEntry(ZipInputStream zis) throws Exception {
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        byte[] chunk = new byte[4096];
+        int read;
+        while ((read = zis.read(chunk)) != -1) {
+            buffer.write(chunk, 0, read);
+        }
+        return buffer.toByteArray();
+    }
+
+    private boolean isZipBasedOfficeDoc(String fileName) {
+        if (fileName == null) return false;
+        String lower = fileName.toLowerCase();
+        return lower.endsWith(".docx") || lower.endsWith(".pptx") || lower.endsWith(".xlsx");
     }
 
     @Override

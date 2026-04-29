@@ -759,12 +759,13 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     updateViews(): void {
         this.ncLineItemOrig = lodash.cloneDeep(this.ncLineItem);
         this.populateCodes();
-        this.getAllAttachments();
         this.resetMemoTextFlags();
         let promise1 = this.loadMemosForLine();
         promise1.then(() => {
+            this.getAllAttachments();
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.NCDrawerView(), this.popupView());
             this.updateUiElementDataSource();
+            this.refreshDataSource.update(v => v + 1);
         });
     }
 
@@ -1826,6 +1827,13 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.causeAttachSettings = {...this.causeAttachSettings, attachmentGrp: this.ncLineItem.attachGrpCause, prevAttachGrp: this.causeAttachSettings.attachmentGrp};
         this.correctiveActionAttachSettings = {...this.correctiveActionAttachSettings, attachmentGrp: this.ncLineItem.attachGrpCa, prevAttachGrp: this.correctiveActionAttachSettings.attachmentGrp};
         this.ncDescAttachmentSettings = {...this.ncDescAttachmentSettings, attachmentGrp: this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter), prevAttachGrp: this.ncDescAttachmentSettings.attachmentGrp};
+
+        const causeEl = this.lookUpUIElementById?.get("causeDescription");
+        if (causeEl) causeEl.attachmentSettings = this.causeAttachSettings;
+        const caEl = this.lookUpUIElementById?.get("correctiveActionDescription");
+        if (caEl) caEl.attachmentSettings = this.correctiveActionAttachSettings;
+        const ncDescEl = this.lookUpUIElementById?.get("ncDesc");
+        if (ncDescEl) ncDescEl.attachmentSettings = this.ncDescAttachmentSettings;
 	}
 
     updateDmWhereUsedList(): void {

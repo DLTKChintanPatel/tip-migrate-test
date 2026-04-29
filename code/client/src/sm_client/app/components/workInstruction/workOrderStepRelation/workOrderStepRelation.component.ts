@@ -987,44 +987,61 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 if (doesNcExist) {
                     this.tipSharedService.messageDialogBoxService.show(this.lang().NC_RECORDS_ASSOCIATED_SO_OPERATION_STEP_CANNOT_BE_DELETED, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.recordEdited.set(true);
-                    const stepToDelete = { ...currentSelectedStep };
-                    stepToDelete.RStatus = 'I';
-                    stepToDelete.planApprovalStatus = "NEW";
-                    this.deletedStepRelationList.update(list => [...list, stepToDelete]);
-                    this.updateSaveStepsList(stepToDelete);
-                    this.clearUpdatedOpStepsList(stepToDelete);
+                    const performDelete = () => {
+                        this.domain.recordEdited.set(true);
+                        const stepToDelete = { ...currentSelectedStep };
+                        stepToDelete.RStatus = 'I';
+                        stepToDelete.planApprovalStatus = "NEW";
+                        this.deletedStepRelationList.update(list => [...list, stepToDelete]);
+                        this.updateSaveStepsList(stepToDelete);
+                        this.clearUpdatedOpStepsList(stepToDelete);
 
-                    const selectedIndex = this.selectedStepIndex();
-                    this.opStepListGridData.update(list => {
-                        const newList = [...list];
-                        newList.splice(selectedIndex, 1);
-                        return newList;
-                    });
+                        const selectedIndex = this.selectedStepIndex();
+                        this.opStepListGridData.update(list => {
+                            const newList = [...list];
+                            newList.splice(selectedIndex, 1);
+                            return newList;
+                        });
 
-                    const opStepList = this.opStepListGridData();
-                    if (opStepList.length > 0) {
-                        if (selectedIndex == 0) {
-                            this.selectedStep.set(opStepList[0]);
-                            this.domain.workInstructions.update(wi => {
-                                wi.selectedOperationStepIndex = 0;
-                                wi.selectedOperationStep = opStepList[0];
-                                return wi;
-                            });
-                        } else {
-                            const newIndex = selectedIndex - 1;
-                            this.selectedStepIndex.set(newIndex);
-                            this.newRec.set(newIndex);
-                            this.selectedStep.set(opStepList[newIndex]);
-                            this.domain.workInstructions.update(wi => {
-                                wi.selectedOperationStepIndex = newIndex;
-                                wi.selectedOperationStep = opStepList[newIndex];
-                                return wi;
-                            });
+                        const opStepList = this.opStepListGridData();
+                        if (opStepList.length > 0) {
+                            if (selectedIndex == 0) {
+                                this.selectedStep.set(opStepList[0]);
+                                this.domain.workInstructions.update(wi => {
+                                    wi.selectedOperationStepIndex = 0;
+                                    wi.selectedOperationStep = opStepList[0];
+                                    return wi;
+                                });
+                            } else {
+                                const newIndex = selectedIndex - 1;
+                                this.selectedStepIndex.set(newIndex);
+                                this.newRec.set(newIndex);
+                                this.selectedStep.set(opStepList[newIndex]);
+                                this.domain.workInstructions.update(wi => {
+                                    wi.selectedOperationStepIndex = newIndex;
+                                    wi.selectedOperationStep = opStepList[newIndex];
+                                    return wi;
+                                });
+                            }
+                            const workOrderStepGrid = this.workOrderStepGridComponent();
+                            let dataGrid = workOrderStepGrid?.getGridInstance();
+                            dataGrid?.selectRows([this.selectedStep()], false);
                         }
-                        const workOrderStepGrid = this.workOrderStepGridComponent();
-                        let dataGrid = workOrderStepGrid?.getGridInstance();
-                        dataGrid?.selectRows([this.selectedStep()], false);
+                    };
+
+                    if (this.domain.wiLockState.pendingSaveCount > 0) {
+                        performDelete();
+                    } else {
+                        const workOrder = this.domain.workInstructions().selectedWo?.workOrder;
+                        this.lockWorkInstruction(workOrder).then(lockStatus => {
+                            if (lockStatus && lockStatus.lockedBy === this.userData.loginId) {
+                                if (!this.domain.wiLockState.isStepOrderDirty) {
+                                    this.domain.wiLockState.pendingSaveCount++;
+                                }
+                                this.domain.wiLockState.isStepOrderDirty = true;
+                                performDelete();
+                            }
+                        });
                     }
                 }
             });

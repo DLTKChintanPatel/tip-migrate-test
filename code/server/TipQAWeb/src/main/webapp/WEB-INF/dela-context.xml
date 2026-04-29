@@ -208,7 +208,10 @@
                 </bean>
 
                 <!-- Tika Fallback Parser (Priority: 10) - handles all other formats -->
-                <bean class="com.tiptech.dela.parser.impl.TikaFallbackParser"/>
+                <!-- ocrEngine injected to enable embedded-image OCR fallback for image-only .docx files -->
+                <bean class="com.tiptech.dela.parser.impl.TikaFallbackParser">
+                    <constructor-arg ref="ocrEngine"/>
+                </bean>
             </list>
         </constructor-arg>
     </bean>

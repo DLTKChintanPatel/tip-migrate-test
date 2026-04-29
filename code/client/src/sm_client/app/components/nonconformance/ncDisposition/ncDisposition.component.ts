@@ -712,6 +712,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.initUISortingOptions();
         this.loadNCDispositionData();
         this.addApprovalGrp.set(false);
+        this.refreshDataSource.update(v => v + 1);
     }
 
     handleChildNcCreation(): void {
@@ -3043,6 +3044,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
         this.getAllocatedBasedOnLetter();
         this.updateViews();
+        this.refreshDataSource.update(v => v + 1);
     }
 
     setNcLIneItem(ncLineItem: NcLineItem): Promise<void> {
@@ -3422,12 +3424,13 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncLineItemOrig = lodash.cloneDeep(this.ncLineItem);
         this.enableDisableTaskPlanButton();
         this.populateCodes();
-        this.getAllAttachments();
         let promise1 = this.loadMemosForLine(this.currentLetterScope.currentNumber);
         promise1.then(() => {
+            this.getAllAttachments();
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView(), this.childView(), this.popupView());
             this.combinedArrayOfAllSection.set([ this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView(), this.childView(), this.popupView() ]);
             this.updateUiElementDataSource();
+            this.refreshDataSource.update(v => v + 1);
         });
     }
 
@@ -3673,6 +3676,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.domain.allAttachmentBarComponents.set(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList()));
                 this.expendOrHideSubAssyPanel();
+                this.refreshDataSource.update(v => v + 1);
             });
         });
     }
@@ -6504,10 +6508,18 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     getAllAttachments() {
-        this.dispositionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-        this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
-        this.ncDescAttachmentSettings.attachmentGrp = this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter);
-	}
+        this.dispositionAttachSettings = { ...this.dispositionAttachSettings, attachmentGrp: this.ncLineItem.attachmentGrp };
+        const dispEl = this.lookUpUIElementById?.get("dispDescription");
+        if (dispEl) dispEl.attachmentSettings = this.dispositionAttachSettings;
+
+        this.investigationAttachSettings = { ...this.investigationAttachSettings, attachmentGrp: this.ncLineItem.attachmentGrpInvestigation };
+        const investEl = this.lookUpUIElementById?.get("ncInvestigation");
+        if (investEl) investEl.attachmentSettings = this.investigationAttachSettings;
+
+        this.ncDescAttachmentSettings = { ...this.ncDescAttachmentSettings, attachmentGrp: this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter) };
+        const ncDescEl = this.lookUpUIElementById?.get("ncDesc");
+        if (ncDescEl) ncDescEl.attachmentSettings = this.ncDescAttachmentSettings;
+    }
 
 	updateDmWhereUsedListForNcDescAttach(): void {
         const ncDescSettings = this.ncDescriptionAttachment().settings();

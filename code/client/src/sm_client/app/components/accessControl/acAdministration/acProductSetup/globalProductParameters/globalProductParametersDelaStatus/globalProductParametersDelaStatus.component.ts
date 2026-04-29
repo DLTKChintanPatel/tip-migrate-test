@@ -149,6 +149,12 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
                             ? response.pendingSkippedCount
                             : (step.skipCount || 0);
 
+                        // Failures from THIS run only — safe to use in denominator calculation.
+                        // failedCount (above) includes stale PENDING rows from old runs which
+                        // would inflate the denominator. currentRunFailedCount is scoped to the
+                        // current job_execution_id by the backend.
+                        const currentRunFailed: number = response.currentRunFailedCount || 0;
+
                         // --- DENOMINATOR ---
                         // scopeFilteredTotal is computed by the backend from G_SETUP:
                         //   "all"              → COUNT(REL docs)
@@ -177,12 +183,16 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
 
                         if (indexingOption === 'newOnly' || indexingOption === 'fromDate') {
                             if (isTerminalStatus) {
-                                // Job finished: show N of N (100%) based on what is actually in SQLite.
-                                // Do NOT include scopeCount in denominator — it is a live DM_DOCUMENT
-                                // query that grows as new docs are released today, causing the denominator
-                                // to silently inflate (e.g. "20 of 25") without any indexing action.
-                                // indexedCount is the ground truth: SELECT COUNT(*) FROM dela_documents.
-                                denominator = Math.max(indexedCount, 1);
+                                // Job finished: denominator = indexed + ALL pending failures.
+                                // Do NOT use scopeCount — it is a live DM_DOCUMENT query that grows
+                                // as new docs are released today, inflating the denominator silently.
+                                // Use failedCount (all PENDING) not currentRunFailed — indexedCount
+                                // is now accurate (NOT EXISTS excludes stale PENDING rows from
+                                // dela_documents), so including all outstanding failures makes the
+                                // numbers consistent: e.g. "146 of 149, 3 failed" instead of the
+                                // contradictory "146 of 146" with "3 failed" banner.
+                                const totalAttempted: number = indexedCount + failedCount;
+                                denominator = Math.max(totalAttempted, 1);
                                 displayCurrent = indexedCount;
                             } else {
                                 // Job running: cap current at scope to prevent >100% when
@@ -197,7 +207,21 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
                                 ? scopeCount
                                 : (totalInDB > 0 ? totalInDB : (step.readCount || 0));
                             denominator = Math.max(scopeTotal, indexedCount, 1);
-                            displayCurrent = indexedCount;
+                            if (isTerminalStatus && response.status === 'COMPLETED') {
+                                // COMPLETED: indexedCount (COUNT(*) FROM dela_documents) overcounts
+                                // after retries because prior-run rows remain in the table.
+                                // Ground truth: denominator minus still-failing docs.
+                                displayCurrent = Math.max(0, denominator - failedCount);
+                            } else {
+                                // STARTED/STOPPED: during a retry, indexedCount overcounts because
+                                // dela_documents accumulates rows from all runs. Use the smaller of
+                                // the two estimates: raw count vs (denominator - current failures).
+                                // Fresh runs: failedCount=0 so denominator-failedCount=denominator,
+                                //   Math.min picks indexedCount (correct).
+                                // Retry runs: indexedCount is inflated, Math.min picks the lower
+                                //   denominator-failedCount value (correct).
+                                displayCurrent = Math.min(indexedCount, Math.max(0, denominator - failedCount));
+                            }
                         }
 
                         this.statusData.indexingProgress.current = displayCurrent;

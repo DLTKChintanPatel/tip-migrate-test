@@ -1082,6 +1082,10 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 break;
             case "stateChange":
                 if (transitionInfo) {
+                    if (this.isFromSupplierCategoryUIConfig() && !this.supplierCategoryDomain.saveDataDisable) {
+                        this.showWarningMessage("SAVE_DATA_WARNING");
+                        return false;
+                    }
                     //Need to show warning when user wants to navigate to different screen without creating a DM
                     if (this.domain.dataEdited) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
