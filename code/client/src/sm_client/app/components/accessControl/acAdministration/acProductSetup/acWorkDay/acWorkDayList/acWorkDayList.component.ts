@@ -1,6 +1,6 @@
 'use strict';
 
-import { ChangeDetectorRef, Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit, EventEmitter, Output } from '@angular/core';
+import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit, EventEmitter, Output, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -42,12 +42,12 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
     dateEnd: string;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
+    refreshDataSource = signal<number>(0);
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(acWorkDayListService: AcWorkDayListService, angularDataService: AngularDataService,
         acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router,
-        private cdr: ChangeDetectorRef) {
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("acWorkDayList", angularDataService, navigationService, acWorkDayDomain, tipSharedService, router);
 
         this.acWorkDayListService = acWorkDayListService;
@@ -100,11 +100,7 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
                 } else {
                     this.domain.currentSelectedRecord = {};
                 }
-                // New gridInfo reference triggers GenericCodeMaintenanceListComponent's signal input,
-                // causing it to re-evaluate domain.getOriginalGridData() and pass fresh results to the grid.
-                // markForCheck() ensures the CD cycle reaches this component through the OnPush ancestors.
-                this.gridInfo = { ...this.gridInfo };
-                this.cdr.markForCheck();
+                this.refreshDataSource.update(v => v + 1);
             }
         });
     }
