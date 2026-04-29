@@ -5193,6 +5193,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
                     } else {
                         showModal("#notWitnessedQuantityPrev");
+                        this.refreshDataSource.update(v => v + 1);
                     }
                     this.resolveSingleStepCompletionPromise(false);
                     rejectFunc();
@@ -5781,6 +5782,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal('#notWitnessedSnPrev');
+                this.refreshDataSource.update(v => v + 1);
             } else {
                 if (objectIsEmpty(groupManagementInfo)) {
                     this.domain.selectedWorkOrderData.workOrderStatus = 'CMP';
@@ -6626,6 +6628,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
                     } else {
                         showModal("#notWitnessedQuantityPrev");
+                        this.refreshDataSource.update(v => v + 1);
                     }
                     this.resolveSingleStepCompletionPromise(false);
                     return Promise.reject();
@@ -8500,6 +8503,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.storeTempSNsForPartialCompleteModal();
             }
             showModal("#serialCompletionModal");
+            this.refreshDataSource.update(v => v + 1);
         });
     }
 

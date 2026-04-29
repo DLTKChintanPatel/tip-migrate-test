@@ -2074,6 +2074,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         this.serialNumbersGridData.set(data.assignedSerialNumberList);
                     }
                     this.serialNumbersGridConfig = this.getSerialNumbersGridConfigs();
+                    this.refreshDataSource.update(v => v + 1);
                 }
             });
         } else {
@@ -2147,6 +2148,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         if (this.domain.showCurrentStepOrderOnlySelected) {
                             this.filterTimeGridData();
                         }
+                        this.refreshDataSource.update(v => v + 1);
 
                         let dataGrid = this.viewTimeDataGrid().getGridInstance();
                         setTimeout(function() {
@@ -2615,6 +2617,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     }
                 }
                 showModal('#materialExpirViewOverrideModal');
+                this.refreshDataSource.update(v => v + 1);
             }
         });
     }
