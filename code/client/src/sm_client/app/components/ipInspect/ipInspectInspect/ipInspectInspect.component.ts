@@ -1651,16 +1651,16 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             "critSN":          this.domain.selectedCriteria.critSN,
             "critCode":        this.domain.selectedCriteria.critCode,
             "critRev":         this.domain.selectedCriteria.critRev,
-            "businessUnit":    this.domain.selectedCriteria().originatingBusinessUnit,
+            "businessUnit":    this.domain.selectedCriteria.originatingBusinessUnit,
             "reqCritApproval": this.domain.ipSetup.reqCritApproval,
             "memoRequestDTO":  {
                 "moduleType":   "IP",
                 "rStatus":      "A",
                 "mtsn":         this.domain.selectedCriteria.critType == 'X' ? this.domain.selectedCriteria.blankInstructionsMTSN : this.domain.selectedCriteria.instructionsMTSN,
-                "businessUnit": this.domain.selectedCriteria().originatingBusinessUnit
+                "businessUnit": this.domain.selectedCriteria.originatingBusinessUnit
             }
         };
-        
+
         this.tipSharedService.angularDataService.getIpInspectionDetailsMemo(params).
         pipe(map(response=>response.body)).subscribe( data => {
             if (data.message) {
@@ -1671,12 +1671,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 this.tryAutoExpandInstructions();
             }
         });
-        if (this.domain.selectedCriteria() && !this.domain.selectedCriteria().isTextRevised &&
-            (!this.domain.selectedCriteria().result || this.domain.selectedCriteria().result.trim() === '')) {
-            this.getMemoText(this.domain.selectedCriteria().resultMtsn).then(data => {
-                    if (this.domain.selectedCriteria()) {
-                        this.domain.selectedCriteria().result = data;
-                        this.processResultsRemarks(this.domain.selectedCriteria());
+        if (this.domain.selectedCriteria && !this.domain.selectedCriteria.isTextRevised &&
+            (!this.domain.selectedCriteria.result || this.domain.selectedCriteria.result.trim() === '')) {
+            this.getMemoText(this.domain.selectedCriteria.resultMtsn).then(data => {
+                    if (this.domain.selectedCriteria) {
+                        this.domain.selectedCriteria.result = data;
+                        this.processResultsRemarks(this.domain.selectedCriteria);
                     }
                 }).catch(err => {
                     this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
