@@ -263,7 +263,7 @@ public class SnEventDAO extends BaseDAO{
         Root<SnEventPartNumberRel> subRoot = subquery.from(SnEventPartNumberRel.class);
         predicates.add(builder.equal(subRoot.get("eventType"), eventType));
         predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
-        predicates.add(builder.lessThanOrEqualTo(root.get("revision"), revision));
+        predicates.add(builder.lessThanOrEqualTo(subRoot.get("revision"), revision));
         subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         predicates = new ArrayList<>();
