@@ -6021,6 +6021,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     } else {
                         this.domain.operationNotes = data;
                         this.domain.setSfeOperationNotesData(data);
+                        if (data.attachmentGrp !== undefined) {
+                            this.domain.operationAttachSettings = {
+                                ...this.domain.operationAttachSettings,
+                                attachmentGrp: data.attachmentGrp
+                            };
+                            this.domain.savedAttachmentGroupForCurrentOpStep = data.attachmentGrp;
+                        }
+                        this.refreshDataSource.update(n => n + 1);
                         this.isOperationNotesEdited.set(false);
                         this.addRedBorderToShopDataButton();
                     }
