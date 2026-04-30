@@ -1622,17 +1622,23 @@ public class CommonCodeMaintService {
             List<SnEventPartNumberRel> partNumberRelList =
                     snEventDAO.getActualEventPartNumberRelList(createLogEvent.getBusinessUnit(), createLogEvent.getEventType(),
                             "A", createLogEvent.getEventRevision());
-            List<CreateLogEventStateDTO> filteredItems = new ArrayList<>();
-            for (CreateLogEventStateDTO item : items) {
-                for (SnEventPartNumberRel partNumberRel : partNumberRelList) {
-                    if (item.getPartNumber().equals(partNumberRel.getPartNumber())
-                            && item.getBusinessUnit().equals(partNumberRel.getOrigBusinessUnit())) {
-                        filteredItems.add(item);
-                        break;
+            if (!partNumberRelList.isEmpty()) {
+                List<CreateLogEventStateDTO> filteredItems = new ArrayList<>();
+                for (CreateLogEventStateDTO item : items) {
+                    for (SnEventPartNumberRel partNumberRel : partNumberRelList) {
+                        if (item.getPartNumber().equals(partNumberRel.getPartNumber())
+                                && item.getBusinessUnit().equals(partNumberRel.getOrigBusinessUnit())) {
+                            filteredItems.add(item);
+                            break;
+                        }
                     }
                 }
+                items = filteredItems;
             }
-            items = filteredItems;
+        }
+        if (items.isEmpty()) {
+            response.setMessage("EVENT_PN_RESTRICTION");
+            return response;
         }
         Map<Pair<String, String>, List<GUiElements>> relatedSegmentMap = new HashMap<>();
         Map<Pair<String, String>, String> intervalControlledMap = new HashMap<>();

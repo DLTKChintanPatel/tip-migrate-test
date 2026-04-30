@@ -1,6 +1,6 @@
 
 'use strict';
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, OnChanges, SimpleChanges, ViewChild, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -33,12 +33,13 @@ import {Column} from "devextreme/ui/data_grid";
     ]
 })
 
-export class LogEventsLogEvent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {
+export class LogEventsLogEvent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit, OnChanges  {
     logEventsLogEventService : LogEventsLogEventService;
     domain : LogEventsDomain;
     gridInfo: CodeMaintenanceGridInfo<SnLogEventDTO> = {};
     logEventsGridSettings: any;
 
+    @Input() refreshDataSource: number;
     @ViewChild("logEventsDataGrid") dataGrid: GridComponent;
 
     constructor(logEventsLogEventService : LogEventsLogEventService,
@@ -61,14 +62,17 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
             }
             this.loadLogEvents();
         });
-        this.subscribeToEventQueueService(this.domain, "RELOAD_EVENT_HISTORY", () => {
-            this.loadLogEvents();
-        });
         this.loadLogEvents ();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    ngOnChanges(changes: SimpleChanges): void {
+        if (changes['refreshDataSource'] && !changes['refreshDataSource'].firstChange) {
+            this.loadLogEvents();
+        }
     }
 
     ngAfterViewInit() {
@@ -119,7 +123,6 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
             });
         } else {
             this.domain.originalLogEventGridData = [];
-            //this.setupGrid();
         }
     }
 
