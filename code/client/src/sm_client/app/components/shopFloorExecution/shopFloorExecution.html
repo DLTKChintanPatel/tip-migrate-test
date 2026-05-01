@@ -522,7 +522,7 @@
                     <div class="row margin-btn-rows">
                         <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
                             <label class="wrap-lablel" style="width:80px;" attr.title="{{lang().OVERRIDE_COMMENTS}}">{{lang().OVERRIDE_COMMENTS}}</label><span class="required">*</span>
-                            <textarea  class="form-control" rows="6" name="none" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess()"  [ngClass]="{'required-field': drawRedBorder()}"></textarea>
+                            <textarea  class="form-control" rows="6" name="none" [ngModel]="overrideComments()" (ngModelChange)="overrideComments.set($event)" [disabled]="!supervisorAuthenticateSuccess()"  [ngClass]="{'required-field': drawRedBorder()}"></textarea>
                             <tip-attachment-bar #dataSegmentResultAttachment
                                 class="dropdown"
                                 [lang]="lang()"
@@ -1501,7 +1501,7 @@
     </div>
 
     <!-- Serial Number Completion Modal -->
-    <div class="modal" id="serialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 2000;">
+    <div class="modal" id="serialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 2000;" [attr.data-refresh]="refreshDataSource()">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-header">
@@ -2874,15 +2874,21 @@
                     </div>
                 </div>
                 <div class="modal-footer" style="display: block;">
-                    <div *ngIf="transactModalHandlingLifeWarning" style="color: red; text-align: left;">
+                    @if (transactModalHandlingLifeWarning) {
+                    <div style="color: red; text-align: left;">
                         {{transactModalHandlingLifeWarning}}
                     </div>
-                    <div *ngIf="transactModalMechanicalLifeWarning" style="color: red; text-align: left;">
+                    }
+                    @if (transactModalMechanicalLifeWarning) {
+                    <div style="color: red; text-align: left;">
                         {{transactModalMechanicalLifeWarning}}
                     </div>
-                    <div *ngIf="transactModalShelfLifeWarning" style="color: red; text-align: left;">
+                    }
+                    @if (transactModalShelfLifeWarning) {
+                    <div style="color: red; text-align: left;">
                         {{transactModalShelfLifeWarning}}
                     </div>
+                    }
                 </div>
             </div>
         </div>
@@ -3720,7 +3726,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title text-left pull-left">{{lang().WORK_ORDER_GROUP_MANAGEMENT}}</h5>
                     <div class="pull-right">
-                        <input id="barCodeInputGroupManagement" type="text" size="1" (keydown)="barCodeInputChanged($event, 'sfeGroupManagement')" name="none" [(ngModel)]="barCodeInput" autofocus />
+                        <input id="barCodeInputGroupManagement" type="text" size="1" (keydown)="barCodeInputChanged($event, 'sfeGroupManagement')" name="none" [ngModel]="barCodeInput()" (ngModelChange)="barCodeInput.set($event)" autofocus />
                         <button id="multiTimeClockOnButton" class="btn btn-md btn-sm"
                         [disabled]="!domain.selectedGroupManagementWoTabListingRow?.startLoginId || !disableSetWorkingQuantity() || domain.serializedGroup()"
                         [hidden]="userData.businessUnitObj.allowClockMultipleOp != 'T' || !inGroupManagementWoTab()"

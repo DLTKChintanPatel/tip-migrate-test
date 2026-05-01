@@ -513,7 +513,15 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             params.showRouteOperations = queryType == 'SFE_TI'
                                         ? false
                                         : (params.showRouteOperations ?? this.domain.current.showRouteOperations);
-            this.domain.current.lastQuery = params;
+
+            // Save lastQuery to the current signal using updateCurrentInfo helper
+            // This ensures the query persists even when setQueryType() reassigns domain.current
+            this.domain.updateCurrentInfo(info => ({
+                ...info,
+                lastQuery: params
+            }));
+
+            // Also save to the alternate query type signal for SFE_WO <-> SFE_WO_ROUTE switching
             if (queryType === 'SFE_WO') {
                 this.domain.infoWORoute.update(info => ({ ...info, lastQuery: params }));
             } else if (queryType === 'SFE_WO_ROUTE') {
@@ -835,11 +843,27 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 // do nothing, dashboard query is handled in ngAfterViewInit
             } else if (!objectIsEmpty(this.domain.current.lastQuery)) {
                 this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = this.domain.gridStateInfo.selectedHeaderRowIndex != null;
+
+                // Restore query builder UI from lastQuery
+                const queryBuilder = this.sfeQueryBuilderComponet();
+                if (queryBuilder && this.domain.current.lastQuery.conditions) {
+                    // Convert lastQuery parameters to QueryRecord format for UI display
+                    const queryRecord: any = {
+                        conditions: this.domain.current.lastQuery.conditions,
+                        showGroupOp: this.domain.current.lastQuery.showGroupOp
+                    };
+                    queryBuilder.setCurrentQuery(queryRecord);
+                    queryBuilder.prepareUIFields();
+                }
+
                 // Execute the last query
                 this.setupCustomStoreForQuery(this.domain.current.lastQuery);
+                // Don't run default popup - we already restored the query UI and executed the query
+                return;
             } else if (this.domain.sfeClockState?.transactType === "I") {
                 // Run query to get cloked operation step and nav to instructions
                 this.gotoClockedInTask();
+                return;
             } else {
                 runDefault = 'T';
                 // override queryType pref if default query

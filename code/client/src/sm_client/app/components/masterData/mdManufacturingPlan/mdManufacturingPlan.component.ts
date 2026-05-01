@@ -766,7 +766,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         mfgPlanReportGridConfig['height'] = 400;
 
         mfgPlanReportGridConfig['onSelectionChanged'] = (e) => {
-            if (this.isWasReport) {
+            if (this.isWasReport()) {
                 this.refreshDataGridAndSelectAll();
             } else {
                 this.domain.selectedRouteOpSteps = e.selectedRowsData;

@@ -400,7 +400,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         });
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord();
         this.customDataCaptureView = [];
-        if (this.isFromMfgPlan
+        if (this.isFromMfgPlan()
             && !isNullOrEmpty(this.mdManufacturingPlanDomain)
             && !isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null) {
@@ -421,7 +421,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.specificInstructionRecord.routeCode = null;
         this.specificInstructionRecord.routeNumber = null;
         this.domain.isDataModified.set(false);
-        if (this.isFromMfgPlan
+        if (this.isFromMfgPlan()
             && !isNullOrEmpty(this.mdManufacturingPlanDomain)
             && !isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
             if (!isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan()) && this.domain.isSpecficInstructionAddToPlan() == true) {
@@ -980,6 +980,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     saveSpecificInstructionVisibleAttachment ( attachmentGrp ) {
         this.dataModified();
         this.specificInstructionRecord.attachmentGrp = attachmentGrp;
+        if (this.specificInstructionAttachmentSettings) {
+            this.specificInstructionAttachmentSettings = {
+                ...this.specificInstructionAttachmentSettings,
+                attachmentGrp
+            };
+        }
         this.updateRecordChangedField();
     }
 

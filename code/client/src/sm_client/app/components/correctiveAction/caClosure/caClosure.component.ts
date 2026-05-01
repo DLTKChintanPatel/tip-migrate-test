@@ -912,8 +912,16 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			attachmentGrp: newEffectivenessAttachmentGrp
 		};
 
-		// Update the reference in the UI element configuration
-		let effectivenessElement = this.lookUpUIElementById().get("effectivenessText");
+		// BUG FIX [2655310]: lookUpUIElementById maps to original elements built at layout load time.
+		// The caLineItem effect creates spread copies in the view signals — tip-qa-ui holds those copies.
+		// Search current view signal arrays so the correct element object is updated.
+		const allCurrentViewsClosure = [
+			...this.generalView(),
+			...this.teamRecognitionView(),
+			...this.adminDrawerView(),
+			...this.d7EffectivenessView()
+		];
+		const effectivenessElement = allCurrentViewsClosure.find(el => el.id === "effectivenessText");
 		if (effectivenessElement) {
 			effectivenessElement.attachmentSettings = this.effectivenessAttachSettings;
 		}
@@ -928,8 +936,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			...this.closureAttachSettings,
 			attachmentGrp: newAttachmentGrp
 		};
-		
-		let closureCommentElement = this.lookUpUIElementById().get("closureComment");
+
+		const closureCommentElement = allCurrentViewsClosure.find(el => el.id === "closureComment");
 		if (closureCommentElement) {
 			closureCommentElement.attachmentSettings = this.closureAttachSettings;
 		}

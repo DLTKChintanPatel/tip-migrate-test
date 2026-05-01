@@ -184,7 +184,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     dmsn: number;
     keywordDmGridConfig = signal<TipGridConfig<DmDocumentToKeyword>>(null);
     createdNcsn: number;
-    ncPwadmin: NcPwadmin;
+    ncPwadmin = signal<NcPwadmin>(null);
     idSwitch: string;
     selectedRelationIndex = signal<number>(null);
     keywordGridEdited = signal<boolean>(false);
@@ -530,7 +530,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    this.ncPwadmin = data.ncPwAdmin;
+                    this.ncPwadmin.set(data.ncPwAdmin);
                 }
             });
     }
@@ -540,12 +540,12 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             "rStatus":      "A",
             "businessUnit": this.userData.businessUnit
         };
-        if (this.domain.fracasIdentifierList && this.domain.fracasIdentifierList.length <= 0) {
+        if (this.domain.fracasIdentifierList && this.domain.fracasIdentifierList().length <= 0) {
             return firstValueFrom(this.dmParentDocumentService.getFracasIdentifierList(params)).then(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    this.domain.fracasIdentifierList = data.fracasIdentifierStringList;
+                    this.domain.fracasIdentifierList.set(data.fracasIdentifierStringList);
                 }
             });
         }
@@ -1226,14 +1226,18 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         this.recordEdited();
     }
 
-    commentChanged(): void {
-        this.domain.dmData.update(dmData => ({
-            ...dmData,
-            dmRecord: {
-                ...dmData.dmRecord,
-                evalMtsnEdited: true
+    commentChanged(_event?: Event, element?: any): void {
+        this.domain.dmData.update(dmData => {
+            const newRecord: any = { ...dmData.dmRecord, evalMtsnEdited: true };
+            // Guard against stale-reference divergence: if the caller already wrote the new
+            // value to element.dataSource[bindValue] (sync, before this debounce/callback
+            // fires), copy it explicitly so the spread never resurrects an older signal
+            // snapshot that hasn't been updated yet by syncUiElementsWithDomainData.
+            if (element?.bindValue && element?.dataSource) {
+                newRecord[element.bindValue] = element.dataSource[element.bindValue];
             }
-        }));
+            return { ...dmData, dmRecord: newRecord };
+        });
         this.recordEdited();
     }
 
@@ -2070,7 +2074,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     allowNc(): boolean {
         const dmData = this.domain.dmData();
         const dmType = dmData.dmType;
-        if (!this.screenIsViewOnly && dmData && dmData.dmRecord && dmData.dmRecord.dmStatus == "WE" && this.ncPwadmin && this.ncPwadmin.allowDocumentCreation === "T" && !this.domain.screenViewOnly()) {
+        if (!this.screenIsViewOnly() && dmData && dmData.dmRecord && dmData.dmRecord.dmStatus == "WE" && this.ncPwadmin() && this.ncPwadmin().allowDocumentCreation === "T" && !this.domain.screenViewOnly()) {
             if (dmType && dmType.usingNcTrace === "T" && this.domain.saveDataDisable() && !dmData.dmRecord.ncsn) {
                 return true;
             }
@@ -2080,7 +2084,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     showTaskPlanning(): void {
         this.saveData(true);
-        this.navigate(['/app/documentmanagement/dmprocess/dmtaskplan']);
+        this.navigate(['/app/documentmanagement/dmprocess/dmtaskplan'], { recordIsViewOnly: this.screenIsViewOnly() });
     }
 
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -2576,7 +2580,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 this.setElementState("dmCategory", "F", dmType.categoryValidate, "F");
             }
             if (dmData.dmRecord) {
-                this.lookUpUIElementById.get("checkedOutLocation").isReadOnly = this.useSecuredFileSystemAccess() && dmData.dmRecord.dateCheckedout && !this.screenIsViewOnly ? false :  true;
+                this.lookUpUIElementById.get("checkedOutLocation").isReadOnly = this.useSecuredFileSystemAccess() && dmData.dmRecord.dateCheckedout && !this.screenIsViewOnly() ? false :  true;
             }
             const programValidate = dmType.dmTypeExt?.programValidate || "F";
             this.setElementState("programCode", "F", programValidate, "F");
@@ -3664,7 +3668,6 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     }
                 }
                 super.cleanup();
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!transitionInfo.goingToState.includes("/dmprocess") || transitionInfo.goingToState.includes("/dmprocess/dmlist")) {
                     this.unlockDocument();
                 }

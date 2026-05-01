@@ -1,5 +1,5 @@
 
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, viewChild, viewChildren, effect, signal, WritableSignal} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, viewChildren, effect, signal, WritableSignal} from "@angular/core";
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
@@ -103,7 +103,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     stateParams: any;
     ncLineItemCauseCodesList = signal<GCauseCodesExtended[]>([]);
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncCaCoService: NcCauseCorrectiveActionService, router: Router, private cdr: ChangeDetectorRef) {
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncCaCoService: NcCauseCorrectiveActionService, router: Router) {
         super('ncCauseCorrectiveAction', domain, tipSharedService, notificationService, nonconformanceService, router);
 
         // Setup effects for lazy-loaded components
@@ -326,6 +326,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.domain.isNcUpdating.set(true);
             this.lockNcRecord(this.ncRecord.ncsn);
         }
+        this.refreshDataSource.update(v => v + 1);
     }
 
     caCodeModified(): void {
@@ -758,12 +759,13 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     updateViews(): void {
         this.ncLineItemOrig = lodash.cloneDeep(this.ncLineItem);
         this.populateCodes();
-        this.getAllAttachments();
         this.resetMemoTextFlags();
         let promise1 = this.loadMemosForLine();
         promise1.then(() => {
+            this.getAllAttachments();
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.NCDrawerView(), this.popupView());
             this.updateUiElementDataSource();
+            this.refreshDataSource.update(v => v + 1);
         });
     }
 
@@ -1333,8 +1335,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 }
                 this.domain.allAttachmentBarComponents.set(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList()));
-                // Trigger change detection for OnPush strategy after async data load
-                this.cdr.markForCheck();
+                this.refreshDataSource.update(v => v + 1);
             });
         });
     }
@@ -1826,6 +1827,13 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.causeAttachSettings = {...this.causeAttachSettings, attachmentGrp: this.ncLineItem.attachGrpCause, prevAttachGrp: this.causeAttachSettings.attachmentGrp};
         this.correctiveActionAttachSettings = {...this.correctiveActionAttachSettings, attachmentGrp: this.ncLineItem.attachGrpCa, prevAttachGrp: this.correctiveActionAttachSettings.attachmentGrp};
         this.ncDescAttachmentSettings = {...this.ncDescAttachmentSettings, attachmentGrp: this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter), prevAttachGrp: this.ncDescAttachmentSettings.attachmentGrp};
+
+        const causeEl = this.lookUpUIElementById?.get("causeDescription");
+        if (causeEl) causeEl.attachmentSettings = this.causeAttachSettings;
+        const caEl = this.lookUpUIElementById?.get("correctiveActionDescription");
+        if (caEl) caEl.attachmentSettings = this.correctiveActionAttachSettings;
+        const ncDescEl = this.lookUpUIElementById?.get("ncDesc");
+        if (ncDescEl) ncDescEl.attachmentSettings = this.ncDescAttachmentSettings;
 	}
 
     updateDmWhereUsedList(): void {

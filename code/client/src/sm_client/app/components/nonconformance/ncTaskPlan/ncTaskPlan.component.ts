@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, viewChild, effect, signal, computed } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, effect, signal, computed } from "@angular/core";
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -105,6 +105,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 	currentRowIsReadOnly = signal<boolean>(false);
 	selectTask = signal<boolean>(false);
 	addDeleteDisable = signal<boolean>(false);
+    ncTaskPlanSelectedRowCount = signal<number>(0);
     saveCancelDisable = signal<boolean>(false);
 	reSeqDisable = signal<boolean>(false);
 	instructionReadOnly = signal<boolean>(true);
@@ -159,6 +160,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     // Computed signals for derived state
     deleteDisable = computed(() => {
+        this.ncTaskPlanSelectedRowCount(); // re-evaluate when grid selection changes
         return TaskPlanUtil.isDeleteDisabledForMultiple(
             this.ncTaskPlanGrid(),
             this.addDeleteDisable(),
@@ -469,6 +471,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         gridConfig.onSelectionChanged = (e) => {
 
             let promise: Promise<void>;
+
+            this.ncTaskPlanSelectedRowCount.set(e.selectedRowsData.length);
 
             this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
                 e,
