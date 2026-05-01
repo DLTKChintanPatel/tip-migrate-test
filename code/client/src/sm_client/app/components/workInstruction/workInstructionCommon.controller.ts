@@ -1,4 +1,5 @@
 import { Router } from '@angular/router';
+import { signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import * as lodash from 'lodash';
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
@@ -14,6 +15,7 @@ import { NotificationService } from "../../common/notification/notification.serv
 
 export class WorkInstructionCommonController extends  BaseComponentController  {
 
+    refreshDataSource = signal<number>(0);
     pnData: GItemMaster;
     pnQueryRouteCode: string;
     private currentSubscribedWorkOrder: string; // Track current WebSocket subscription for cleanup

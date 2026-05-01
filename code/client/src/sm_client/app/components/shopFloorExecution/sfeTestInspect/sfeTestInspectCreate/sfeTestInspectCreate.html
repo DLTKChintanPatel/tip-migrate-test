@@ -98,7 +98,11 @@
                             </div>
                             <div>
                                 <label>{{lang().STARTING_SERIAL_NUMBER}}</label>
-                                <input id="sfeTestInspectCreate11" type="text" class="form-control" [(ngModel)]="dataObject.serialNumberList[0]" [disabled]="inspectionViewOnly() || disableStartingSN()" (ngModelChange)="queryParamsChanged()" (blur)="onBlurStartingSerial()" name="none" autocomplete="off">
+                                @if (dataObject.serialNumberList?.length > 0) {
+                                <input id="sfeTestInspectCreate11" type="text" class="form-control" [(ngModel)]="dataObject.serialNumberList[0]"
+                                    [disabled]="inspectionViewOnly() || disableStartingSN()" (ngModelChange)="queryParamsChanged()"
+                                    (blur)="onBlurStartingSerial()" name="none" autocomplete="off">
+                                }
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
@@ -112,7 +116,11 @@
                             </div>
                             <div>
                                 <label>{{lang().ENDING_SN}}</label>
-                                <input id="sfeTestInspectCreate14" type="text" class="form-control" [(ngModel)]="dataObject.serialNumberList[dataObject.serialNumberList.length-1]" [disabled]="inspectionViewOnly()" readonly name="none" autocomplete="off">
+                                @if (dataObject.serialNumberList?.length > 0) {
+                                <input id="sfeTestInspectCreate14" type="text" class="form-control"
+                                    [(ngModel)]="dataObject.serialNumberList[dataObject.serialNumberList.length-1]" [disabled]="inspectionViewOnly()"
+                                    readonly name="none" autocomplete="off">
+                                }
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
@@ -545,11 +553,11 @@
                             <div class="fixed-length" style="width: 60px;">{{lang().CANCEL}}</div>
                         </button>
                         <button type="button" class="btn input-sm" [ngClass]="{true: 'btn-primary', false: 'btn-default'}" (click)="componentRefDesModalSubmit()"
-                            [hidden]="fromGridRefDes == 'true'" [disabled]="!tiRefDesRowSelected">
+                            [hidden]="fromGridRefDes == 'true'" [disabled]="!tiRefDesRowSelected()">
                             <div class="fixed-length" style="width: 70px;">{{lang().SUBMIT}}</div>
                         </button>
                         <button type="button" class="btn input-sm" [ngClass]="{true: 'btn-primary', false: 'btn-default'}" (click)="gridRefDesModalSubmit()"
-                            [hidden]="fromGridRefDes == 'false'" [disabled]="!tiRefDesRowSelected">
+                            [hidden]="fromGridRefDes == 'false'" [disabled]="!tiRefDesRowSelected()">
                             <div class="fixed-length" style="width: 70px;">{{lang().SUBMIT}}</div>
                         </button>
                     </div>
@@ -608,11 +616,11 @@
                             <div class="fixed-length" style="width: 60px;">{{lang().CANCEL}}</div>
                         </button>
                         <button type="button" class="btn input-sm" [hidden]="fromGridPartRev == 'true'" [ngClass]="{true: 'btn-primary', false: 'btn-default'}"
-                            (click)="componentPartRevModalSubmit()" [disabled]="!tiPartRevSelected">
+                            (click)="componentPartRevModalSubmit()" [disabled]="!tiPartRevSelected()">
                             <div class="fixed-length" style="width: 70px;">{{lang().SUBMIT}}</div>
                         </button>
                         <button type="button" class="btn input-sm" [hidden]="fromGridPartRev == 'false'" [ngClass]="{true: 'btn-primary', false: 'btn-default'}"
-                            (click)="gridPartRevModalSubmit()" [disabled]="!tiPartRevSelected">
+                            (click)="gridPartRevModalSubmit()" [disabled]="!tiPartRevSelected()">
                             <div class="fixed-length" style="width: 70px;">{{lang().SUBMIT}}</div>
                         </button>
                     </div>

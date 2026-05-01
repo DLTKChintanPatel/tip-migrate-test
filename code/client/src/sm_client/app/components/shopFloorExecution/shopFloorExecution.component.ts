@@ -1899,7 +1899,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     validateSupervisor(validateSuperviseOverride: boolean): void {
-        if (this.supervisorLoginId && this.supervisorPassword) {
+        if (this.supervisorLoginId() && this.supervisorPassword()) {
             let params: SupervisorAuthenticateRequestDTO = {
                 "loginId":                   this.supervisorLoginId(),
                 "password":                  this.supervisorPassword(),
@@ -1958,7 +1958,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     performOverride(): void {
         let self = this;
-        if (this.overrideComments && !this.materialExpirSupOverrideFlag) {
+        if (this.overrideComments() && !this.materialExpirSupOverrideFlag) {
             TipAttachmentBarComponent.saveAttachmentBars([ this.skillLevelResultAttachmentComponent() ]).then(() => {
                 let params: SkillLevelOverrideDTO = {
                     "modLinkFrom":           "SN",
@@ -2001,7 +2001,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     }
                 });
             });
-        } else if (this.overrideComments && this.materialExpirSupOverrideFlag === true) {
+        } else if (this.overrideComments() && this.materialExpirSupOverrideFlag === true) {
             TipAttachmentBarComponent.saveAttachmentBars([ this.skillLevelResultAttachmentComponent() ]).then(() => {
                 this.shopFloorExecutionService.getCurrentDBTime().subscribe(data => {
                     if (data.message) {
@@ -2074,6 +2074,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         this.serialNumbersGridData.set(data.assignedSerialNumberList);
                     }
                     this.serialNumbersGridConfig = this.getSerialNumbersGridConfigs();
+                    this.refreshDataSource.update(v => v + 1);
                 }
             });
         } else {
@@ -2147,6 +2148,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         if (this.domain.showCurrentStepOrderOnlySelected) {
                             this.filterTimeGridData();
                         }
+                        this.refreshDataSource.update(v => v + 1);
 
                         let dataGrid = this.viewTimeDataGrid().getGridInstance();
                         setTimeout(function() {
@@ -2312,7 +2314,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.isNcWorkFlowResolved = !viewOnly;
         this.recordIsViewOnly.set(viewOnly || this.domain.currentOperationInfo.isOperationReadOnly || this.domain.sfeViewOnly() || this.domain.readonlyOpSteps()
             || this.domain.readonlyGroupOpStep() || !this.doesUserHaveSkill());
-        this.domain.operationAttachSettings.isViewOnly = this.recordIsViewOnly();
+        // only allocate / propagate when the value actually changed
+        if (this.domain.operationAttachSettings.isViewOnly !== this.recordIsViewOnly()) {
+            this.domain.operationAttachSettings = {
+                ...this.domain.operationAttachSettings,
+                isViewOnly: this.recordIsViewOnly()
+            };
+        }
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly();
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(this.domain.selectedGroupManagementWoTabListingRow);
         let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(this.domain.selectedGroupManagementWoTabListingRow);
@@ -2609,6 +2617,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     }
                 }
                 showModal('#materialExpirViewOverrideModal');
+                this.refreshDataSource.update(v => v + 1);
             }
         });
     }
@@ -8003,13 +8012,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     disableMachineDataPromptOk(deviceId) {
-        return !(deviceId != null && deviceId.length > 0) || (this.currentMachineElement.elementType == 'customDataCalculation' && !this.machineVariableActual);
+        return !(deviceId != null && deviceId.length > 0) || (this.currentMachineElement.elementType == 'customDataCalculation' && !this.machineVariableActual());
     }
 
     machineDataPromptClickOk(element: SfeTipQaUiElement): void {
         hideModal("#sfeMachineModal");
         if (element.elementType == 'customDataCalculation') {
-            this.customDataCalcGridData.get(element.id)[element.selectedRowIndex].measure = this.machineVariableActual;
+            this.customDataCalcGridData.get(element.id)[element.selectedRowIndex].measure = this.machineVariableActual();
             this.domain.customElementGridComponents.get(element.id as number).getGridInstance().saveEditData().then(() => {
                 this.evaluateFormula(element.id as number);
             });
@@ -11046,7 +11055,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement() ? this.domain.selectedGroupManagementWoTabListingRow : null;
         let isOperationNotesReadOnly = this.domain.currentOperationInfo.isOperationNotesReadOnly || this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)
             || this.domain.readonlyOpSteps() || this.domain.readonlyGroupOpStep() || !this.doesUserHaveSkill() || this.readOnlyShopDataOperationNotes();
-        this.domain.operationAttachSettings.isViewOnly = isOperationNotesReadOnly;
+        // only allocate / propagate when the value actually changed
+        if (this.domain.operationAttachSettings.isViewOnly !== isOperationNotesReadOnly) {
+            this.domain.operationAttachSettings = {
+                ...this.domain.operationAttachSettings,
+                isViewOnly: isOperationNotesReadOnly
+            };
+        }
         return isOperationNotesReadOnly;
     }
     openWoBomModal(): void {
@@ -12208,8 +12223,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     actionItemEdited(textUpdated?: string): void {
         this.recordEditedActionItem.set(true);
-        if (textUpdated) {
-            this[textUpdated] = true;
+        if (textUpdated === 'actionItemUpdated') {
+            this.actionItemUpdated.set(true);
+        } else if (textUpdated === 'resolutionUpdated') {
+            this.resolutionUpdated.set(true);
         }
         this.lockActionItem(this.selectedActionItem.actionItemNumber);
     }
@@ -12265,6 +12282,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     cancelActionItemChanges(): void {
         this.setActionItemRecord(this.originalActionItem);
+        this.actionItemUpdated.set(false);
+        this.resolutionUpdated.set(false);
         this.recordEditedActionItem.set(false);
         this.unlockActionItem(this.selectedActionItem.actionItemNumber);
     }
@@ -12284,37 +12303,44 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else if (isNullOrEmptyString(this.selectedActionItem.category)) {
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_CATEGORY_CODE"), MESSAGE_DIALOG_BOX.OK);
         } else {
-            // Bug 2505224 Issue #3: Explicitly preserve attachment group IDs
-            let params: ActionItemSaveUpdateRequestDTO = {
-                "actionItem": {
-                    ...this.selectedActionItem,
-                    "actionItemText": this.actionItemText(),
-                    "resolutionText": this.resolutionText(),
-                    // Ensure attachment group IDs are explicitly included
-                    "actionItemAttachmentGrp": this.selectedActionItem.actionItemAttachmentGrp || 0,
-                    "resolutionAttachmentGrp": this.selectedActionItem.resolutionAttachmentGrp || 0
-                },
-                "actionItemUpdated": this.actionItemUpdated(),
-                "resolutionUpdated": this.resolutionUpdated(),
-                "businessUnit":      this.userData.businessUnit
-            };
-            this.shopFloorExecutionService.saveOrUpdateActionItem(params).subscribe(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                } else if (this.selectedActionItem.actionItemNumber == 0) {
-                    this.setActionItemRecord(data.actionItem);
-                    this.actionItemResultList.push(data.actionItem);
-                    this.actionItemRecordsList.push(data.actionItem);
-                    this.domain.workOrderActionItemList.push(data.actionItem);
-                    this.currentActionItemIndex.set(this.actionItemResultList.length - 1);
-                    this.addRedBorderToShopDataButton();
-                    this.updateDmWhereUsedListFromActionItemsTab();
-                } else {
-                    this.updateDmWhereUsedListFromActionItemsTab();
-                    this.updateActionItemLists(data.actionItem);
-                }
-                this.unlockActionItem(this.selectedActionItem.actionItemNumber);
-                this.recordEditedActionItem.set(false);
+            TipAttachmentBarComponent.saveAttachmentBars([
+                this.actionItemAttachmentComponent(),
+                this.resolutionAttachmentComponent()
+            ]).then(() => {
+                // Bug 2505224 Issue #3: Explicitly preserve attachment group IDs
+                let params: ActionItemSaveUpdateRequestDTO = {
+                    "actionItem": {
+                        ...this.selectedActionItem,
+                        "actionItemText": this.actionItemText(),
+                        "resolutionText": this.resolutionText(),
+                        // Ensure attachment group IDs are explicitly included
+                        "actionItemAttachmentGrp": this.selectedActionItem.actionItemAttachmentGrp || 0,
+                        "resolutionAttachmentGrp": this.selectedActionItem.resolutionAttachmentGrp || 0
+                    },
+                    "actionItemUpdated": this.actionItemUpdated(),
+                    "resolutionUpdated": this.resolutionUpdated(),
+                    "businessUnit":      this.userData.businessUnit
+                };
+                this.shopFloorExecutionService.saveOrUpdateActionItem(params).subscribe(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    } else if (this.selectedActionItem.actionItemNumber == 0) {
+                        this.setActionItemRecord(data.actionItem);
+                        this.actionItemResultList.push(data.actionItem);
+                        this.actionItemRecordsList.push(data.actionItem);
+                        this.domain.workOrderActionItemList.push(data.actionItem);
+                        this.currentActionItemIndex.set(this.actionItemResultList.length - 1);
+                        this.addRedBorderToShopDataButton();
+                        this.updateDmWhereUsedListFromActionItemsTab();
+                    } else {
+                        this.updateDmWhereUsedListFromActionItemsTab();
+                        this.updateActionItemLists(data.actionItem);
+                    }
+                    this.unlockActionItem(this.selectedActionItem.actionItemNumber);
+                    this.actionItemUpdated.set(false);
+                    this.resolutionUpdated.set(false);
+                    this.recordEditedActionItem.set(false);
+                });
             });
         }
     }

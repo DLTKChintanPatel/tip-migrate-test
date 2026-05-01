@@ -41,7 +41,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
     smListGenericName: string;
     smRatingHistoryGridContainer: string;
     smRatingHistGenericName: string;
-    smRatingHistoryGridConfig: TipGridConfig<SupplierRatingDTO>;
+    smRatingHistoryGridConfig = signal<TipGridConfig<SupplierRatingDTO>>(null);
     @ViewChild('smRatingHistoryGrid') smRatingHistoryGrid: GridComponent;
     smRatingHistoryGridHelper: GridHelper;
     poRatingPct = signal<TipQaUiElement[]>([]);
@@ -58,7 +58,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
     individualView = signal<TipQaUiElement[]>([]);
     historyHeader = signal<TipQaUiElement[]>([]);
     performClickOk: (warningMess?: string) => void;
-    smRatingHistoryGridData: SupplierRatingDTO[];
+    smRatingHistoryGridData = signal<SupplierRatingDTO[]>([]);
     showRatingHistoryDetailView: boolean;
     receiving: boolean;
     updating: boolean;
@@ -109,7 +109,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         this.isSmRatingViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmRatingViewOnly;
         this.showRatingHistoryDetailView = false;
-        this.smRatingHistoryGridConfig = this.getBaseRatingHistoryGridConfig();
+        this.smRatingHistoryGridConfig.set(this.getBaseRatingHistoryGridConfig());
         this.activate();
         this.initUISortingOptions();
         var self = this;
@@ -144,7 +144,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
 
     ngAfterViewInit(): void {
         this.smRatingHistoryGridHelper = new GridHelper(this.angularDataService, this.smRatingHistoryGridContainer, this.smRatingHistGenericName, this.smRatingHistoryGrid.getGridInstance());
-        this.smRatingHistoryGridConfig = this.getRatingHistoryGridConfig();
+        this.smRatingHistoryGridConfig.set(this.getRatingHistoryGridConfig());
         this.loadRatingHistoryGrid();
 
     }
@@ -270,7 +270,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                         this.clickedOk();
                     });
                 } else {
-                    this.smRatingHistoryGridData = data.supplierRatingList;
+                    this.smRatingHistoryGridData.set(data.supplierRatingList);
                     // this.smPwadmin = data.smPwadmin;
                     // this.domain.setSmPwadmin(this.smPwadmin);
                     // this.domain.setCAList(this.caListGridData);

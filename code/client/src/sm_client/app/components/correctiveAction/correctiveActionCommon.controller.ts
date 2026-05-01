@@ -533,7 +533,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
                                 this.customElementData[elementIdList[i]] = "";
                                 if (this.lookUpUIElementById().get(key).attachmentSettings) {
-                                    this.lookUpUIElementById().get(key).attachmentSettings.attachmentGrp = null;
+                                    const el = this.lookUpUIElementById().get(key);
+                                    el.attachmentSettings = { ...el.attachmentSettings, attachmentGrp: null };
                                 }
                                 break;
                             case 'number':
@@ -605,7 +606,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                                                 let fromModule = moduleName == "NC" ? "CA" : moduleName;
                                                 this.copyAttachmentFromSourceModuleToDestModule(fromModule, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
                                                     "CA", this.userData.businessUnit).then(data => {
-                                                        value.attachmentSettings.attachmentGrp = data;
+                                                        value.attachmentSettings = { ...value.attachmentSettings, attachmentGrp: data };
                                                 });
                                             } else {
                                                 value.attachmentSettings = { ...value.attachmentSettings, attachmentGrp: dataFromDb[i].attachmentGrp };

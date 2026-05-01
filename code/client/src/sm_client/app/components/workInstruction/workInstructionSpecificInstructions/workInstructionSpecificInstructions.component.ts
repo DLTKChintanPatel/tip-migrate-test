@@ -1,6 +1,6 @@
 import { Router } from '@angular/router';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-import { Component, ElementRef, OnDestroy, OnInit, signal, effect, viewChild, ChangeDetectionStrategy, ChangeDetectorRef } from "@angular/core";
+import { Component, ElementRef, OnDestroy, OnInit, signal, effect, viewChild, ChangeDetectionStrategy } from "@angular/core";
 import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { RouteCodeFindFormComponent  } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
@@ -63,7 +63,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
     routeCodeFindFormRef = viewChild<RouteCodeFindFormComponent>(RouteCodeFindFormComponent);
 
-    constructor(public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, private elementRef: ElementRef, protected router: Router, private cdr: ChangeDetectorRef) {
+    constructor(public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, private elementRef: ElementRef, protected router: Router) {
         super( 'workInstructionSpecificinstructions', domain, tipSharedService, workInstructionService, notificationService, router);
 
         // Effects for lazy-loaded components
@@ -519,7 +519,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                     if (data && data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         if (this.warningMessage && this.warningMessage.trim() && this.warningMessage !== '') {
-                            this.cdr.detectChanges();
+                            this.refreshDataSource.update(v => v + 1);
                             setTimeout(() => {
                                 showModal('#generalWorkSpecInstructionWarningModal');
                             }, 0);

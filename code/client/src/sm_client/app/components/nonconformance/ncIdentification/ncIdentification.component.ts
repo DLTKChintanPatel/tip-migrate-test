@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, Input, viewChild, viewChildren, effect, signal, WritableSignal, computed, Injector} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, viewChildren, input, effect, signal, WritableSignal, computed, Injector} from "@angular/core";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
@@ -189,7 +189,7 @@ type physAccountabilityDataType = {
     ]})
 export class NcIdentificationComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     // Angular 20 Route Parameter Input Binding - automatically injected from route
-    @Input() ncNumber?: string;
+    ncNumber = input<string>();
 
     zoomMemoForm = viewChild.required<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
     elementComponentList = viewChildren<TipQaUiSignalComponent>(TipQaUiSignalComponent);
@@ -507,7 +507,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     originalReleaseNumber: number;
     allowItemMastertoFlowdata: boolean = true;
 
-    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncIdentificationService: NcIdentificationService, router: Router, private cdr: ChangeDetectorRef) {
+    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncIdentificationService: NcIdentificationService, router: Router) {
         super('ncIdentification', domain, tipSharedService, notificationService, nonconformanceService, router);
 
         // Setup effects for lazy-loaded components
@@ -3257,7 +3257,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncRecord.ncQtyNc = parseInt(this.ncRecord.ncRecNum);
             }
             this.setPartExtendedCost();
+            this.refreshDataSource.update(v => v + 1);
         }, 0);
+        this.refreshDataSource.update(v => v + 1);
     }
 
     receiverModified(): void {
@@ -3375,6 +3377,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncIdentificationService.getGTMasterRecord(params).subscribe(data => {
             if (data) {
                 this.ncRecord.ncToolDesc = data.toolNumDesc;
+                this.refreshDataSource.update(v => v + 1);
             }
         });
     }
@@ -3393,7 +3396,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     checkNcQuantity(): void {
         // Bug 2522419 Fix: Handle multiple associated work orders
-        if (!listNullOrEmpty(this.associatedWoListGridData())) {
+        // Bug 2656828 Fix: Use length > 1 instead of !listNullOrEmpty because Bug 2494607 now always
+        // injects the primary WO into associatedWoListGridData. A list with only 1 entry means single
+        // WO scenario and must fall through to the else-if branch to preserve user-edited lot qty.
+        if (this.associatedWoListGridData().length > 1) {
             // Calculate total lot qty and NC qty from all associated work orders
             let totalLotQty = 0;
             let totalNcQty = 0;
@@ -3438,6 +3444,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
 
         this.setPartExtendedCost();
+        this.refreshDataSource.update(v => v + 1);
     }
 
     nullIfNotPos(num: number): number {
@@ -5114,6 +5121,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.unitOfMeasure = "";
         this.ncRecord.ncDrawNum = "";
         this.updateSupplierAndSiteCodeField();
+        this.refreshDataSource.update(v => v + 1);
     }
 
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
@@ -5200,6 +5208,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.updateSiteCode();
         this.isPoValid.set(true);
         this.loadPartNumberDetails(this.ncRecord.ncPn);
+        this.refreshDataSource.update(v => v + 1);
     }
 
     setTraceabilityDisabled(data: PartNumberResponseDTO): void {
@@ -5940,6 +5949,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.serialPattern.set(rec.patternNumber? rec.patternNumber : "");
         this.setFactoryCode(rec.factoryCode);
         this.dmWhereUsedDataChanged.set(true);
+        this.refreshDataSource.update(v => v + 1);
     }
 
     setFactoryCode(factoryCode): void {
@@ -7874,6 +7884,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     } else {
                         this.ncRecord.workCenterDesc = "";
                     }
+                    this.refreshDataSource.update(v => v + 1);
                 }
             });
         } else {
@@ -8627,6 +8638,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     let exist: boolean = relations.some(rel => rel.factoryCode == this.ncRecord.ncFactoryCode);
                     if (!exist) {
                         this.ncRecord.ncFactoryCode = "";
+                        this.refreshDataSource.update(v => v + 1);
                         this.showMessageBox("FACTORY_INVALID_AGAINST_LOCATION", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 }
@@ -8645,6 +8657,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     let exist: boolean = relations.some(rel => rel.workCenter == this.ncRecord.workCenter);
                     if (!exist) {
                         this.ncRecord.workCenter = "";
+                        this.refreshDataSource.update(v => v + 1);
                         this.showMessageBox("WORK_CENTER_INVAILD_AGAINST_LOCATION", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 }

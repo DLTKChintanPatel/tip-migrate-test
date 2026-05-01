@@ -52,6 +52,7 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
     eventTypeListGridData = signal<SnEvent[]>([]);
     eventTypeOkDisabled = signal<boolean>(true);
     showGrid = signal<boolean>(false);
+    refreshDataSource = signal<number>(0);
     selectedRow = signal<TcEventHistoryDTO>({});
     eventTypeListGrid = viewChild.required<GridComponent>(GridComponent);
     logEventsViewModal = viewChild.required<LogEventsViewEventComponent>(LogEventsViewEventComponent);
@@ -75,8 +76,9 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
             this.reloadGrid();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'REQUEST_RELOAD_EVENT_HISTORY', () => {
-            this.domain.dispatchEvent('RELOAD_EVENT_HISTORY');
+        this.subscribeToEventQueueService(this.logEventsDomain, 'REQUEST_RELOAD_EVENT_HISTORY', () => {
+            this.logEventsDomain.currentSelectedRecord = this.selectedRow() as any;
+            this.refreshDataSource.update(v => v + 1);
         });
 
         this.subscribeToEventQueueService(this.domain, 'OPEN_VIEW_EVENT', (arg) => {
@@ -99,8 +101,9 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
                 this.domain.manageIndenturedSelectedRow.serialNumber &&
                 this.domain.manageIndenturedSelectedRow.businessUnit) {
             this.selectedRow.set(this.convertRow(this.domain.manageIndenturedSelectedRow));
+            // Set currentSelectedRecord before showGrid so LogEventsLogEvent reads it on init
+            this.logEventsDomain.currentSelectedRecord = this.selectedRow() as any;
             this.showGrid.set(true);
-            // may need to add Lazyloader for log-events-log-events
             this.logEventsDomain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED, this.selectedRow());
         } else {
             this.selectedRow.set({

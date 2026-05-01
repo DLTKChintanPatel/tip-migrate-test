@@ -119,8 +119,18 @@ public class DmsBatchController {
     }
 
     /**
-     * Count documents actually indexed in dela_documents SQLite table.
-     * Ground-truth count — unaffected by checkpoint stale values or retry overcounting.
+     * Count documents actually indexed in dela_documents SQLite table,
+     * excluding stale rows for documents that are currently PENDING-failed.
+     *
+     * Problem with plain COUNT(*): when a document that was previously indexed
+     * fails on a subsequent run, DMSDocumentWriter records the failure in
+     * dela_skipped_documents (retry_status=PENDING) but does NOT delete the
+     * document's old row from dela_documents.  This leaves a stale row that
+     * inflates the count (e.g. "145 of 145" when only 142 are correctly indexed).
+     *
+     * Fix: exclude any (dmsn, business_unit) pair that has an active PENDING
+     * failure in dela_skipped_documents — these rows represent failed docs whose
+     * stale data should not be counted as "successfully indexed".
      *
      * Uses a direct JDBC connection (not the Spring-managed bean) to avoid any
      * autowiring / lazy-init ordering issues in the servlet context.
@@ -136,9 +146,21 @@ public class DmsBatchController {
             stmt.execute("PRAGMA journal_mode=WAL");
             stmt.execute("PRAGMA busy_timeout=5000");
 
-            try (java.sql.ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM dela_documents")) {
+            // Exclude stale dela_documents rows for docs that are currently PENDING-failed.
+            // A doc that failed (retry_status=PENDING) may still have an old row in
+            // dela_documents from a prior successful run — that row must not count as indexed.
+            String sql =
+                "SELECT COUNT(*) FROM dela_documents dd " +
+                "WHERE NOT EXISTS (" +
+                "  SELECT 1 FROM dela_skipped_documents dsd " +
+                "  WHERE dsd.dmsn = dd.dmsn " +
+                "  AND dsd.business_unit = dd.business_unit " +
+                "  AND dsd.retry_status = 'PENDING'" +
+                ")";
+
+            try (java.sql.ResultSet rs = stmt.executeQuery(sql)) {
                 long count = rs.next() ? rs.getLong(1) : 0L;
-                logger.debug("Indexed document count = {}", count);
+                logger.debug("Effectively indexed document count (excluding PENDING-failed stale rows) = {}", count);
                 return count;
             }
         } catch (Exception e) {
@@ -218,6 +240,33 @@ public class DmsBatchController {
     }
 
     /**
+     * Count PENDING failures scoped to a specific job execution.
+     * Used for the UI progress denominator — avoids stale PENDING rows from previous
+     * runs inflating the denominator (e.g. "5 of 8" when 3 failures are from an old run).
+     */
+    private long getPendingSkippedCount(Long jobExecutionId) {
+        if (jobExecutionId == null) return 0L;
+        String jdbcUrl = "jdbc:sqlite:" + sqliteDatabasePath;
+        try (java.sql.Connection conn = java.sql.DriverManager.getConnection(jdbcUrl);
+             java.sql.Statement pragmaStmt = conn.createStatement();
+             java.sql.PreparedStatement ps = conn.prepareStatement(
+                 "SELECT COUNT(*) FROM dela_skipped_documents " +
+                 "WHERE retry_status = 'PENDING' AND job_execution_id = ?")) {
+
+            pragmaStmt.execute("PRAGMA journal_mode=WAL");
+            pragmaStmt.execute("PRAGMA busy_timeout=5000");
+            ps.setLong(1, jobExecutionId);
+            try (java.sql.ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getLong(1) : 0L;
+            }
+        } catch (Exception e) {
+            logger.warn("Could not query current-run failed count from SQLite [{}]: {} - {}",
+                jdbcUrl, e.getClass().getSimpleName(), e.getMessage());
+            return 0L;
+        }
+    }
+
+    /**
      * Count total REL documents available for indexing.
      * Standard SQL — compatible with both Oracle and SQL Server.
      */
@@ -264,7 +313,7 @@ public class DmsBatchController {
             StringBuilder sql = new StringBuilder(
                 "SELECT COUNT(*) FROM DM_DOCUMENT d " +
                 "INNER JOIN DM_TYPE dt ON d.DM_TYPE_CODE = dt.DM_TYPE_CODE AND d.BUSINESS_UNIT = dt.BUSINESS_UNIT " +
-                "WHERE d.DM_STATUS IN ('REL','OBS','VD') AND d.FILENAME IS NOT NULL AND dt.INCLUDE_IN_DELA = 'Y'");
+                "WHERE d.DM_STATUS IN ('REL','OBS') AND d.FILENAME IS NOT NULL AND dt.INCLUDE_IN_DELA = 'Y'");
             List<Object> params = new ArrayList<>();
 
             // Date-scope filter — mirrors DMSDocumentReader logic exactly
@@ -1340,6 +1389,14 @@ public class DmsBatchController {
         // dela_skipped_documents with retry_status='PENDING'.  This is the authoritative count.
         long pendingSkippedCount = getPendingSkippedCount();
         response.put("pendingSkippedCount", pendingSkippedCount);
+
+        // Failures scoped to THIS job execution only — used by the UI denominator calculation.
+        // pendingSkippedCount (above) includes stale PENDING rows from previous runs, which
+        // inflates the denominator (e.g. "5 of 8" when 3 failures are from an old run).
+        // currentRunFailedCount is scoped to jobExecution.getId() so the denominator reflects
+        // only what this run actually attempted.
+        long currentRunFailedCount = getPendingSkippedCount(jobExecution.getId());
+        response.put("currentRunFailedCount", currentRunFailedCount);
 
         // Elapsed seconds since the job started (useful while the job is STARTED)
         if (jobExecution.getStartTime() != null) {

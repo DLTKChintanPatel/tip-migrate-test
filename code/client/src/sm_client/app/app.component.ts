@@ -1017,51 +1017,49 @@ export default class AppComponent extends BaseComponentController implements OnI
                         this.angularDataService.loginSuccess(this.userData.loginId, this.userData.businessUnit);
                     } else {
                         window.localStorage.removeItem('ssoapproverlogin');
-                        window.localStorage.removeItem('moduleSn');
-                        window.localStorage.removeItem('ncType');
-                        window.localStorage.removeItem('businessUnit');
-                        window.localStorage.removeItem('groupId');
-                        window.localStorage.removeItem('responsibleForAppr');
-                        window.localStorage.removeItem('ncApprPk');
-                        window.localStorage.removeItem('asmntOrder');
-                        window.localStorage.removeItem('revision');
-                        window.localStorage.removeItem('markNoNaAppr');
-                        window.localStorage.removeItem('apprGroup');
-                        window.localStorage.removeItem('dmApprPk');
-                        window.localStorage.removeItem('docRev');
-                        window.localStorage.removeItem('approvedBy');
-                        window.localStorage.removeItem('presp');
-                        window.localStorage.removeItem('asmntOrder');
-                        window.localStorage.removeItem('approvalStatus');
-                        window.localStorage.removeItem('isNew');
-                        window.localStorage.removeItem('groupId');
-                        window.localStorage.removeItem('caType');
-                        window.localStorage.removeItem('caWhoResp');
-                        window.localStorage.removeItem('caApprPk');
-                        window.localStorage.removeItem('isInsert');
-                        window.localStorage.removeItem('chsn');
-                        window.localStorage.removeItem('chType');
-                        window.localStorage.removeItem('chWhoResp');
-                        window.localStorage.removeItem('chApprPk');
-                        window.localStorage.removeItem('password');
-                        window.localStorage.removeItem('newpassword');
-                        window.localStorage.removeItem('confirmpassword');
-                        window.localStorage.removeItem('chgPwNextLogin');
-                        window.localStorage.removeItem('loginIdToChangePassword');
-                        window.localStorage.removeItem('loginIdModify');
-                        window.localStorage.removeItem('ncNumber');
-                        window.localStorage.removeItem('siteCode');
-                        window.localStorage.removeItem('supplierNumber');
-                        window.localStorage.removeItem('securityGroups');
-                        window.localStorage.removeItem('modLinkFrom');
-                        window.localStorage.removeItem('modLinkPk');
-                        window.localStorage.removeItem('supervisorLoginId');
-                        window.localStorage.removeItem('validateSuperviseOverride');
-                        window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
-                        window.localStorage.removeItem('overConsumptionWarningDetail');
-                        window.localStorage.removeItem('whoApproved');
-                        window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
                     }
+                    window.localStorage.removeItem('moduleSn');
+                    window.localStorage.removeItem('ncType');
+                    window.localStorage.removeItem('businessUnit');
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('responsibleForAppr');
+                    window.localStorage.removeItem('ncApprPk');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('revision');
+                    window.localStorage.removeItem('markNoNaAppr');
+                    window.localStorage.removeItem('apprGroup');
+                    window.localStorage.removeItem('dmApprPk');
+                    window.localStorage.removeItem('docRev');
+                    window.localStorage.removeItem('approvedBy');
+                    window.localStorage.removeItem('presp');
+                    window.localStorage.removeItem('approvalStatus');
+                    window.localStorage.removeItem('isNew');
+                    window.localStorage.removeItem('caType');
+                    window.localStorage.removeItem('caWhoResp');
+                    window.localStorage.removeItem('caApprPk');
+                    window.localStorage.removeItem('isInsert');
+                    window.localStorage.removeItem('chsn');
+                    window.localStorage.removeItem('chType');
+                    window.localStorage.removeItem('chWhoResp');
+                    window.localStorage.removeItem('chApprPk');
+                    window.localStorage.removeItem('password');
+                    window.localStorage.removeItem('newpassword');
+                    window.localStorage.removeItem('confirmpassword');
+                    window.localStorage.removeItem('chgPwNextLogin');
+                    window.localStorage.removeItem('loginIdToChangePassword');
+                    window.localStorage.removeItem('loginIdModify');
+                    window.localStorage.removeItem('ncNumber');
+                    window.localStorage.removeItem('siteCode');
+                    window.localStorage.removeItem('supplierNumber');
+                    window.localStorage.removeItem('securityGroups');
+                    window.localStorage.removeItem('modLinkFrom');
+                    window.localStorage.removeItem('modLinkPk');
+                    window.localStorage.removeItem('supervisorLoginId');
+                    window.localStorage.removeItem('validateSuperviseOverride');
+                    window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
+                    window.localStorage.removeItem('overConsumptionWarningDetail');
+                    window.localStorage.removeItem('whoApproved');
+                    window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
                     let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                     let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
                     if (navigateToState && this.checkNavigatePermissionToState(menuAccessMap, menuItem)) {
@@ -1397,7 +1395,10 @@ export default class AppComponent extends BaseComponentController implements OnI
             return;
         }
         for (let openItem in this.openItemsArray) {
-            if (toState.name.startsWith(this.openItemsArray[openItem].parentName)) {
+            const parentName = this.openItemsArray[openItem].parentName;
+            if (!parentName || !parentName.includes('.')) continue;
+            const normalizedParentName = '/' + parentName.replace(/\./g, '/');
+            if (toState.name === normalizedParentName || toState.name.startsWith(normalizedParentName + '/')) {
                 this.openItemsArray[openItem].url = toState.name;
             }
         }

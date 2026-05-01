@@ -673,8 +673,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		if (row) {
 			this.caRowData = row;
 			this.updateMemoText(row);
-			this.capaAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
-			this.followUpAttachSettings.attachmentGrp = row.attachGrpFollowup;
+			this.capaAttachSettings = { ...this.capaAttachSettings, attachmentGrp: row.attachGrpTaskPlan };
+			this.followUpAttachSettings = { ...this.followUpAttachSettings, attachmentGrp: row.attachGrpFollowup };
 			this.selectedRowIndex = this.caTaskPlanGrid()?.getGridInstance().getRowIndexByKey(row);
 		}
 	}
@@ -915,7 +915,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 		if (taskPlan.nextEscDate) {
 			try {
-				taskPlan.nextEscDate = new Date(taskPlan.nextEscDate).toISOString();
+				taskPlan.nextEscDate = dateToFrmtDate(new Date(taskPlan.nextEscDate));
 			} catch (e) {
 				console.error('Error converting nextEscDate:', taskPlan.nextEscDate, e);
 			}

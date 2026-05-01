@@ -52,6 +52,7 @@ export class GridComponent implements OnInit, OnChanges {
 	private loadIndicatorTimer: ReturnType<typeof setTimeout>;
 
 	@Input() currentGridState: TipPaginatedGridStateInfo;
+	@Input() refreshDataSource: boolean;
 	rowClickTracker?: TipGridRowCickTrackerType;
 
 	isExporting?: boolean;

@@ -2,7 +2,7 @@ import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasic
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, QueryList, signal, viewChild, effect, ViewChildren } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, signal, viewChild, effect } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -162,7 +162,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     linkedNcCreationPromptSignal = viewChild(TipLinkedNcCreationPromptComponent);
     riNcHistoryModalSignal = viewChild(RiNcHistory);
 
-    constructor(public nonTraceableResultService: NonTraceableResultService, public domain: ReceivingInspectionProcessDomain, public receivingInspectionService: ReceivingInspectionService, public riParametersDomain: RiParametersDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef) {
+    constructor(public nonTraceableResultService: NonTraceableResultService, public domain: ReceivingInspectionProcessDomain, public receivingInspectionService: ReceivingInspectionService, public riParametersDomain: RiParametersDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router) {
         super(receivingInspectionService, domain, riParametersDomain, notificationService, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         // Removed UI-Router reference - replaced with NavigationService
@@ -546,7 +546,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     getNonTraceableResultUILayoutView() {
-        return [ this.RIDrawerView(), this.inspectedQuantityView, this.quantityView, this.criticalView() ];
+        return [ this.RIDrawerView(), this.inspectedQuantityView(), this.quantityView(), this.criticalView() ];
     }
 
     clearNonTraceableResultQuantities() {
@@ -582,7 +582,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
     defaultNonTraceableResultUiFields() {
         this.RIDrawerView.set([]);
-        this.inspectedQuantityView = [ {
+        this.inspectedQuantityView.set([ {
             "id":             "lotQty",
             "elementType":    "number",
             "displayLabelID": "INSPECTED",
@@ -592,8 +592,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "bindValue":      "lotQty",
             "helpdoc_key":    "INSPECTED"
         }
-    ];
-        this.quantityView = [ {
+    ]);
+        this.quantityView.set([ {
             "id":             "qtyOpen",
             "elementType":    "number",
             "displayLabelID": "OPEN",
@@ -801,7 +801,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "defaultValue":   0,
             "helpdoc_key":    "QUANTITY_STOCKED"
         }
-    ];
+    ]);
         this.criticalView.set([ {
             "id":                "dateInsp",
             "elementType":       "datetime",
@@ -879,15 +879,15 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "ngClickEvent":        this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm.bind(this)}
     ]);
         if (this.isFromRiUIConfig && this.riParametersDomain) {
-            [ ...this.inspectedQuantityView, ...this.quantityView, ...this.criticalView() ].forEach(element => {
+            [ ...this.inspectedQuantityView(), ...this.quantityView(), ...this.criticalView() ].forEach(element => {
                 if (element) {
                     element.localizationService = this.riParametersDomain.localizationService;
                     element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
                 }
             });
             if (this.riParametersDomain.isScreenReadOnly) {
-                uiLayoutUtils.disableValidationIcons(this.inspectedQuantityView);
-                uiLayoutUtils.disableValidationIcons(this.quantityView);
+                uiLayoutUtils.disableValidationIcons(this.inspectedQuantityView());
+                uiLayoutUtils.disableValidationIcons(this.quantityView());
                 uiLayoutUtils.disableValidationIcons(this.criticalView());
             }
         }
@@ -1230,7 +1230,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             },
             "update": () => {
                 if (this.receiving) {
-                    this.inspectedQuantityView.map(function (i) {
+                    this.inspectedQuantityView().map(function (i) {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
@@ -1253,7 +1253,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             },
             "update": () => {
                 if (this.receiving) {
-                    this.quantityView.map(function (i) {
+                    this.quantityView().map(function (i) {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
