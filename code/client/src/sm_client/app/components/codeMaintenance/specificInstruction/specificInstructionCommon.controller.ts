@@ -95,7 +95,6 @@ export class SpecificInstructionCommonController extends BaseComponentController
                                 let dataGrid = this.domain.operationStepsGridComponent().getGridInstance();
                                 if (dataGrid) {
                                     dataGrid.refresh();
-                                    dataGrid.repaint();
                                 }
                             }
                         }
@@ -233,11 +232,13 @@ export class SpecificInstructionCommonController extends BaseComponentController
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0  && (isNullOrUndefined(self.domain.selectedStep()) || Object.keys(self.domain.selectedStep()).length == 0 ) ) {
-                e.component.selectRowsByIndexes([0]);
-            }else{
-                let selectedIndex = self.domain.operationStepsGridData().indexOf(self.domain.selectedStep());
-                e.component.selectRowsByIndexes([ selectedIndex ]);
+            if (keys.length == 0) {
+                if (isNullOrUndefined(self.domain.selectedStep()) || Object.keys(self.domain.selectedStep()).length == 0) {
+                    e.component.selectRowsByIndexes([0]);
+                } else {
+                    let selectedIndex = self.domain.operationStepsGridData().indexOf(self.domain.selectedStep());
+                    e.component.selectRowsByIndexes([selectedIndex]);
+                }
             }
             let selectedOperationStepInPlanRouting = lodash.get(this, 'mdManufacturingPlanDomain.selectedRouteStepForNavigationPurpose', null);
             if (this.domain.operationStepsLoaded() && selectedOperationStepInPlanRouting) {
