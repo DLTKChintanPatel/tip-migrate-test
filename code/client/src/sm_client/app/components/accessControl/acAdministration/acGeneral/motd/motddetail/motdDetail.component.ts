@@ -499,6 +499,8 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
             this.motdDetailService.getMemoText( motdTextParams )
                 .subscribe( data => {
                     this.record.motdCommentText = data.text;
+                    // Fix for Bug 2660812: Form blank on navigation/editing
+                    this.cdr.detectChanges();
                 } );
         }
     }
