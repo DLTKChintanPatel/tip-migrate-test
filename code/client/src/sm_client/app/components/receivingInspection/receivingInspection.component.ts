@@ -7,6 +7,7 @@ import { ReceivingInspectionService } from './receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, signal, viewChild, effect } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionCommonController } from './receivingInspectionCommonController';
@@ -68,6 +69,7 @@ import { TipNavigationBarComponent } from '../tipBasicComponents/tip-nav-bar/tip
         RouterModule,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
+        DxTextBoxModule,
         GridComponent,
         FormsModule,
         TipDownloadFileComponent,
