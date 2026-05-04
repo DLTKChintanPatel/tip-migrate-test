@@ -1168,23 +1168,18 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 this.keyDataSavedRow = null;
                 this.domain.currentSelectedKeyData = {};
                 this.domain.currentSelectedKeyDataIndex = 0;
-                if (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.riRecord.risn == this.domain.currentSelectedRI.risn) {
-                    this.keyDataOriginalData = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
-                    this.loadKeyDataGrid();
-                } else {
-                    let params = {
-                        "risn":         this.domain.currentSelectedRI.risn,
-                        "businessUnit": this.userData.businessUnit
-                    };
-                    this.receivingInspectionService.getRIIdent(params).subscribe(data => {
-                        if (data.message) {
-                            this.tipShardService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            this.keyDataOriginalData = data.transactList ? data.transactList : [];
-                            this.loadKeyDataGrid();
-                        }
-                    });
-                }
+                let params = {
+                    "risn":         this.domain.currentSelectedRI.risn,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.receivingInspectionService.getRIIdent(params).subscribe(data => {
+                    if (data.message) {
+                        this.tipShardService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.keyDataOriginalData = data.transactList ? data.transactList : [];
+                        this.loadKeyDataGrid();
+                    }
+                });
             } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.tipShardService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -1376,7 +1371,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             } else {
                 this.keyDataOriginalData = data.transactList;
                 this.isModifyKeyDataOkClicked = false;
-                this.cancelKeyDataChanges();
                 this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
             }
             this.unlockRecord(this.domain.currentSelectedRI.risn);
