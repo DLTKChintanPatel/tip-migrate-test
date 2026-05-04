@@ -188,10 +188,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.tinyMceConfig.set(getDefaultTinyMCEEditorConfig(this, false));
         this.tinymceFirstLoad = true;
 
-        effect(() => {
-            this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord();
-        });
-
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
             self.saveData();
         });
@@ -338,8 +334,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     performPostNavigationOperationOnMfgPlan(self: SpecificInstructionDetailsComponent) {
-        self.domain.clearDomain();
-        cleanTinyMCEEditor(self.tinyMceEditor());
+        self.domain.reloadOpSteps.set(true);
+        self.domain.operationStepsLoaded.set(false);
         self.getOperationStepsOfRoutingUnderMFGPlan();
     }
 
@@ -639,10 +635,16 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.domain.screenIsViewOnly.set(this.domain.screenIsViewOnly() || condition);
         }
         if (this.visibleAttachmentSettings) {
-            this.visibleAttachmentSettings.isViewOnly = this.domain.screenIsViewOnly() || this.domain.isSpecficInstructionAddToPlan() || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit);
+            this.visibleAttachmentSettings = {
+                ...this.visibleAttachmentSettings,
+                isViewOnly: this.domain.screenIsViewOnly() || this.domain.isSpecficInstructionAddToPlan() || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)
+            };
         }
         if (this.specificInstructionAttachmentSettings) {
-            this.specificInstructionAttachmentSettings.isViewOnly = this.domain.screenIsViewOnly() || this.domain.isSpecficInstructionAddToPlan() || this.specificInstructionRecord.businessUnit != this.userData.businessUnit;
+            this.specificInstructionAttachmentSettings = {
+                ...this.specificInstructionAttachmentSettings,
+                isViewOnly: this.domain.screenIsViewOnly() || this.domain.isSpecficInstructionAddToPlan() || this.specificInstructionRecord.businessUnit != this.userData.businessUnit
+            };
         }
         if (this.domain.screenIsViewOnly() || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
             setTimeout(() => {
@@ -1043,6 +1045,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         "mfgPlanBusinessUnit":                this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit,
                     };
                 } else {
+                    const domainRecord = this.domain.currentSelectedSpecificInstructionRecord();
+                    if (domainRecord && !objectIsEmpty(domainRecord)) {
+                        Object.assign(this.specificInstructionRecord, domainRecord);
+                    }
                     if (this.isSpecificInstructionCommentUpdated()) {
                         this.updateRecordChangedField();
                     } else {
