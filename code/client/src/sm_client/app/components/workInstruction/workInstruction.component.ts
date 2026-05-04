@@ -62,6 +62,13 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
   })
 export class WorkInstructionController extends WorkInstructionCommonController implements OnInit, OnDestroy, AfterViewInit{
 
+    warningMessage = signal<string>('');
+
+    protected override showWorkInstructionWarning(message: string): void {
+        this.warningMessage.set(message);
+        showModal('#generalWorkInstructionWarningModal');
+    }
+
     workOrderMRUValues = signal<any[]>([]);
     routeCodeMRUValues = signal<any[]>([]);
     partNumberMRUValues = signal<any[]>([]);
@@ -275,6 +282,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             self.activate();
         } );
 
+        this.subscribeToEventQueueService(this.domain, 'APPROVAL_PARENT_RECORD_CHANGED', () => {
+            self.selectedWoSignal.set(self.domain.workInstructions().selectedWo);
+            self.updateChangeCommentsViewOnlyState();
+        });
+
         this.subscribeToEventQueueService(this.domain, 'UPDATE_WORK_ORDER_SELECTION', () => {
             self.selectedWoSignal.set(self.domain.workInstructions().selectedWo);
             self.isChangeCommentsEdited.set(false);
@@ -283,6 +295,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             // updates the dx-html-editor on first selection.
             self.domain.workInstructions.update(wi => {
                 wi.header.changeCommentsText = '';
+                if (wi.selectedWo) { wi.selectedWo.changeCommentsText = ''; }
                 return wi;
             });
             self.populateChangeComments();
@@ -683,8 +696,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             .subscribe( data => {
                 $log.info( 'workInstruction: ', data );
                 if ( data.message ) {
-                    this.warningMessage = data.message;
-                    showModal( '#generalWorkInstructionWarningModal' );
+                    this.showWorkInstructionWarning(data.message);
                 } else {
                     this.domain.workInstructions.update(wi => {
                         wi.selectedWo = data.workOrder;
@@ -736,8 +748,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 data = data.data;
                 $log.info( 'workInstruction: ', data );
                 if ( data.message ) {
-                    this.warningMessage = data.message;
-                    showModal( '#generalWorkInstructionWarningModal' );
+                    this.showWorkInstructionWarning(data.message);
                 } else {
                     if (data.workOrder) {
                         this.domain.workInstructions.update(wi => {
@@ -981,8 +992,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     data = data.data;
                     $log.info( 'workInstruction: ', data );
                     if ( data && data.message ) {
-                        this.warningMessage = data.message;
-                        showModal( '#generalWorkInstructionWarningModal' );
+                        this.showWorkInstructionWarning(data.message);
                     } else {
                         this.releaseLockAndMarkClean(
                             'Plan Approval Type',
@@ -1122,15 +1132,22 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             );
     }
 
-    handleTabNavigation(event: Event, targetState?: string): void {
+    handleTabNavigation(event: Event, targetState?: string, releaseLockOnNavigate: boolean = false): void {
         event.preventDefault();
         event.stopPropagation();
         const currentState = this.tipSharedService.navigationService.getCurrentState().name;
         const isOnStepOrderPage = currentState.includes('workordersteprelation') ||
                                   currentState.includes('workinstructionsteprelation');
 
-        if (isOnStepOrderPage && this.isStepOrderOrSpecificInstructionsDirty()) {
-            return;
+        if (isOnStepOrderPage && this.domain.wiLockState.isStepOrderDirty) {
+            if (releaseLockOnNavigate) {
+                // Discard pending step changes and release lock before navigating
+                this.unlockAndResetState();
+                this.domain.recordEdited.set(false);
+            } else {
+                this.isStepOrderOrSpecificInstructionsDirty();
+                return;
+            }
         }
         if (targetState) {
             this.navigate([targetState], {});
@@ -1154,6 +1171,12 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     updateWorkInstructionsHeader(field: string, value: any) {
         this.domain.workInstructions.update(wi => {
             wi.header[field] = value;
+            // When DxHtmlEditor normalizes text (e.g. plain text → <p>...</p>) and fires valueChange,
+            // keep selectedWo in sync so the Save button doesn't falsely enable.
+            // Only do this when the user has not started editing (isChangeCommentsEdited === false).
+            if (field === 'changeCommentsText' && !this.isChangeCommentsEdited() && wi.selectedWo) {
+                wi.selectedWo.changeCommentsText = value;
+            }
             return wi;
         });
         if (field === 'changeCommentsText') {
@@ -1263,15 +1286,13 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.copyWorOrder(this.domain.workInstructions().header, this.domain.workInstructions().selectedWo)
         let params: any = {
             "businessUnit": this.userData.businessUnit,
-            "qryResult":    this.domain.workInstructions().selectedWo
+            "qryResult":    this.convertDatesForServer(this.domain.workInstructions().selectedWo)
         };
         this.angularDataService.workOrderChangeCommentsSaveOrUpdate( params ).pipe(map(res => res.body))
             .subscribe( data => {
                 if ( data && data.message ) {
-                    this.warningMessage = data.message;
-                    showModal( '#generalWorkInstructionWarningModal' );
+                    this.showWorkInstructionWarning(data.message);
                 } else {
-                    console.log('[WI ChangeComments] saveChangeComments success. data.workOrder.changeCommentsMtsn:', data?.workOrder?.changeCommentsMtsn, 'changeCommentsText:', data?.workOrder?.changeCommentsText?.substring(0, 100));
                     this.releaseLockAndMarkClean(
                         'Change Comments',
                         () => this.isChangeCommentsEdited(),

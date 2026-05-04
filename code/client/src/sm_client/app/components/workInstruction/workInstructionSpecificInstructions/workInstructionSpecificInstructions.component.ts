@@ -528,9 +528,11 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                         const currentWi = this.domain.workInstructions();
                         if (currentWi.specificInstructionsHeader.snSpecInstructionsPk == 0) {
                             this.domain.workInstructions.update(wi => {
-                                wi.specificInstructionList = [];
-                                wi.specificInstructionsIndex = 0;
+                                if (!wi.specificInstructionList) {
+                                    wi.specificInstructionList = [];
+                                }
                                 wi.specificInstructionList.push(data.snSpecificInstruction);
+                                wi.specificInstructionsIndex = wi.specificInstructionList.length - 1;
                                 wi.specificInstructions = data.snSpecificInstruction;
                                 wi.specificInstructionsHeader = lodash.cloneDeep(wi.specificInstructions);
                                 return wi;
