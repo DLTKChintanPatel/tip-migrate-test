@@ -601,9 +601,18 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
 
     setMemoAndAttachment() : void {
         // this.getMemo();
-        this.tmSchedulingAttachmentSettings.isViewOnly = this.isScreenReadOnly() || ( this.domain.isRecordEdited() && !this.newRelation ) || isObjectNullOrEmpty(this.selectedRelationKey);
-        this.tmSchedulingAttachmentSettings.businessUnit = lodash.get(this.selectedRelationKey, 'businessUnit', this.userData.businessUnit);
-        this.tmSchedulingAttachmentSettings.attachmentGrp = lodash.get(this.selectedRelationKey, 'attachmentGrp', 0);
+        // Spread into a new object so the signal input on the OnPush attachment-bar wrapper
+        // detects the reference change and re-propagates isViewOnly to the core component.
+        // Direct property mutation on the existing reference is silently ignored by Angular
+        // signal inputs, which caused the attachment button to remain disabled after row
+        // selection even when the user has edit access (regression introduced in 10.20 when
+        // the attachment bar was migrated to Angular Signals).
+        this.tmSchedulingAttachmentSettings = {
+            ...this.tmSchedulingAttachmentSettings,
+            isViewOnly:   this.isScreenReadOnly() || ( this.domain.isRecordEdited() && !this.newRelation ) || isObjectNullOrEmpty(this.selectedRelationKey),
+            businessUnit: lodash.get(this.selectedRelationKey, 'businessUnit', this.userData.businessUnit),
+            attachmentGrp: lodash.get(this.selectedRelationKey, 'attachmentGrp', 0),
+        };
         this.memoText = lodash.get(this.selectedRelationKey, 'memoText', '');
     }
 
