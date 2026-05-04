@@ -106,6 +106,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
         this.loadExportLicenseData().then(resolved => {
             if (resolved) {
                 this.refreshExportLicenseCountryCodeRelGrid();
+                this.codeMaintenanceFormViewComponent?.changeRecordTo(this.domain.record);
             }
         });
     }
@@ -291,7 +292,9 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
             let alreadyAdded = new Map<string, boolean>();
             for (let i = 0;i < this.countryCodeRelationList.length;i++) {
                 if (this.countryCodeRelationList[i].acExportLicenseDetailPk == 0 && this.countryCodeRelationList[i].countryCode && !alreadyAdded.get(this.countryCodeRelationList[i].countryCode)) {
-                    this.domain.exportLicenseRelations.push(this.countryCodeRelationList[i]);
+                    if (!this.domain.exportLicenseRelations.includes(this.countryCodeRelationList[i])) {
+                        this.domain.exportLicenseRelations.push(this.countryCodeRelationList[i]);
+                    }
                     alreadyAdded.set(this.countryCodeRelationList[i].countryCode, true);
                 } else if (this.countryCodeRelationList[i].acExportLicenseDetailPk > 0) {
                     this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk", this.countryCodeRelationList[i].acExportLicenseDetailPk, "C")] = this.countryCodeRelationList[i];
