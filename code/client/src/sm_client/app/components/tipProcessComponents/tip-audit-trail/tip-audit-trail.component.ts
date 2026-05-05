@@ -122,8 +122,19 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       }
     })
     this.subscriptions.push(subscription);
+    $(this.auditTrailGridModal.nativeElement).on('click', '.panel-heading [data-toggle="collapse"]', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const target = $(e.currentTarget).attr('href');
+      ($(this.auditTrailGridModal.nativeElement).find(target) as any).collapse('toggle');
+    });
     $(this.auditTrailGridModal.nativeElement).on('shown.bs.collapse', '.panel', (e) => {
       this.refreshGrids();
+      if (this.auditTrailModule === 'IP' && this.editReversalCommentMemoComponent?.instance) {
+        setTimeout(() => {
+          this.editReversalCommentMemoComponent.instance.repaint();
+        }, 100);
+      }
     });
   }
 
