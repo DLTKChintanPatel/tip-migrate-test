@@ -394,6 +394,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     } else {
                         this.partNumberHeaderInfo.partNumberList = data.partNumberList;
                         this.partNumberHeaderInfo.savePartNumberRelList = false;
+                        this.refreshDataSource.update(v => v + 1);
                     }
                 });
         }
@@ -1854,6 +1855,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (this.userData.restrictSupplier) {
             this.charManagementRecord.siteCodeList = this.charManagementRecord.supplier ? this.charManagementRecord.supplier : [];
             this.charManagementRecord.siteCodeList.sort();
+            this.refreshDataSource.update(v => v + 1);
         } else {
             this.validateSupplierAndGetSiteCodes();
         }
@@ -4086,6 +4088,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     headerPartNumberRelationGridUpdated() {
         this.partNumberHeaderInfo.savePartNumberRelList = true;
+        this.refreshDataSource.update(v => v + 1);
         this.dataModified();
     }
 
