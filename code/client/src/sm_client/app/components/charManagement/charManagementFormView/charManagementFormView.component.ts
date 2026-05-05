@@ -3374,7 +3374,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         critRecord.critSn = 0;
         critRecord.measurementReq = "F";
         critRecord.businessUnit = this.userData.businessUnit;
-        critRecord.critStatus = this.domain.getIpRiSetup(this.charManagementRecord.inspectionType)?.reqCritApproval == "F" ? "A" : "W";
+        critRecord.critStatus = this.domain.getIpRiSetup(this.charManagementRecord.inspectionType).reqCritApproval == "F" ? "A" : "W";
         critRecord.toleranceType = "T";
         critRecord.dateExpires = null;
         critRecord.machineCapable = "F";
