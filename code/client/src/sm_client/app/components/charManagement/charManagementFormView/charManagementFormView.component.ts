@@ -3374,7 +3374,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         critRecord.critSn = 0;
         critRecord.measurementReq = "F";
         critRecord.businessUnit = this.userData.businessUnit;
-        critRecord.critStatus = this.domain.getIpRiSetup(this.charManagementRecord.inspectionType).reqCritApproval == "F" ? "A" : "W";
+        critRecord.critStatus = this.domain.getIpRiSetup(this.charManagementRecord.inspectionType)?.reqCritApproval == "F" ? "A" : "W";
         critRecord.toleranceType = "T";
         critRecord.dateExpires = null;
         critRecord.machineCapable = "F";
@@ -3611,18 +3611,18 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (!criteriaScope.domain) {
             criteriaScope.domain = {};
         }
-        criteriaScope.domain.riSetup = this.domain.riSetup;
-        criteriaScope.domain.currentSelectedRecord = this.currentCritRecord;
-        criteriaScope.domain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
+        criteriaScope.domain.riSetup.set(this.domain.riSetup);
+        criteriaScope.domain.currentSelectedRecord.set(this.currentCritRecord);
+        criteriaScope.domain.requiredToolsList.set(this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : []);
     }
 
     prepareIpDomain(criteriaScope) {
         if (!criteriaScope.domain) {
             criteriaScope.domain = {};
         }
-        criteriaScope.domain.ipSetup = this.domain.ipSetup;
-        criteriaScope.domain.currentSelectedRecord = this.currentCritRecord;
-        criteriaScope.domain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
+        criteriaScope.domain.ipSetup.set(this.domain.ipSetup);
+        criteriaScope.domain.currentSelectedRecord.set(this.currentCritRecord);
+        criteriaScope.domain.requiredToolsList.set(this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : []);
     }
 
     scopeApply() {
