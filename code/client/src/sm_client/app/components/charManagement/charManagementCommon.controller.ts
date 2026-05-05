@@ -480,6 +480,9 @@ export class CharManagementCommonController extends BaseComponentController {
             if (this.objectIsNullOrEmpty(this.domain.riSetup)) {
                 this.getRiSetup();
             }
+            if (this.objectIsNullOrEmpty(this.domain.ipSetup)) {
+                this.getIpSetup();
+            }
         } else {
             if (this.objectIsNullOrEmpty(this.domain.ipSetup)) {
                 this.getIpSetup();
