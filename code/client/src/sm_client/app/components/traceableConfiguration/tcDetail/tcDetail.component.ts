@@ -187,6 +187,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     isTraceBomConfirmed:any;
     specifyUseTraceBom: boolean;
     skipValidation: boolean;
+    private isReturningFocusToOpCode: boolean = false;
     warningMessageYesNo2: string;
     softWarningClickYes2: any;
     softWarningClickNo2: any;
@@ -3851,6 +3852,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     operationCodeBlurred (newTcRecord) {
+        if (this.isReturningFocusToOpCode) { return; }
         let params = {
             "operation":    newTcRecord ? this.newTcRecord().ulOperation : this.modifyTcRecord().ulOperation,
             "businessUnit": this.userData.businessUnit
@@ -3859,19 +3861,23 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             firstValueFrom(this.tcDetailService.getOperation(params)).then(result => result).then(data => {
                 if (data && data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                        this.isReturningFocusToOpCode = true;
                         if (newTcRecord) {
                             $('#newTcRecord_ulOperation').focus();
                         } else {
                             $('#modifyTcRecord_ulOperation').focus();
                         }
+                        setTimeout(() => { this.isReturningFocusToOpCode = false; }, 0);
                     });
                 } else if (data && data.appliesToTc != 'T') {
                     this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_TC'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                        this.isReturningFocusToOpCode = true;
                         if (newTcRecord) {
                             $('#newTcRecord_ulOperation').focus();
                         } else {
                             $('#modifyTcRecord_ulOperation').focus();
                         }
+                        setTimeout(() => { this.isReturningFocusToOpCode = false; }, 0);
                     });
                 }
             });
