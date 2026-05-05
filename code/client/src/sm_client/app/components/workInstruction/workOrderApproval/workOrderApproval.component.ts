@@ -68,7 +68,7 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
                 return { ...wi, selectedWo: newSelectedWo, workOrderList: newWorkOrderList };
             });
             this.setHeader();
-            this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+            setTimeout(() => this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED"), 0);
         } else {
             var params = {
                 "businessUnit": this.userData.businessUnit,
