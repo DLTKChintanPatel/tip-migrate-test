@@ -2654,7 +2654,7 @@ export class TcDetailService {
         qryParms = this.mergeWithCommonData(qryParms);
         let result = await firstValueFrom(this.validateLowerLevel(qryParms));
 
-        for (const row of result.llCheckRows) {
+        for (const row of result.llCheckRows ?? []) {
             shouldContinue = await this.checkDupCount(row.ulLlDupCheckResponseDTO, row.lowerConfigurationRecord, thisScope);
             if (!shouldContinue) {
                 return false;
