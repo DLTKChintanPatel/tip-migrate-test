@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -36,7 +36,8 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
 
     constructor(globalProductParametersCommentService: GlobalProductParametersCommentService,
-                globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router) {
+                globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router,
+                private cdr: ChangeDetectorRef) {
         super("globalProductParametersComment", globalProductParametersDomain, tipSharedService, router);
 
         this.globalProductParametersCommentService = globalProductParametersCommentService;
@@ -74,6 +75,7 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
     ngAfterViewInit(): void {
         this.setCommentsTextEditor();
         this.setCommentsAttachSettings();
+        this.cdr.detectChanges();
     }
 
     setCommentsAttachSettings() : void {
