@@ -419,6 +419,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                 if (message) {
                     if (message == "DUPLICATE_GTMASTER") {
                         this.warningMessage = this.lang().DUPLICATE_GTMASTER;
+                        this.domain.refreshDataSource.update(v => v + 1);
                         showModal('#warningMessGTMasterIdentification');
                     } else {
                         let isFromCopyWizard = true;
