@@ -1,5 +1,5 @@
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { AfterViewInit, Component, OnInit, ViewChild , input, signal} from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild , input, ChangeDetectorRef} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
@@ -36,10 +36,7 @@ export class MotdPopUp implements OnInit, AfterViewInit {
     @ViewChild("popMotdMemoContainer") popMotdHtmlEditorComponent: DxHtmlEditorComponent;
     tipSharedService: TipSharedService;
 
-    // Signal-based refresh for change detection after async data load
-    refreshDataSource = signal<number>(0);
-
-    constructor(tipSharedService: TipSharedService) {
+    constructor(tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
         this.angularDataService = tipSharedService.angularDataService;
         this.tipSharedService = tipSharedService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -85,8 +82,8 @@ export class MotdPopUp implements OnInit, AfterViewInit {
             this.tipSharedService.angularDataService.getMemoText( motdTextParams )
                 .pipe(map(response => (response as any).body)).subscribe( (data: any) => {
                     this.currMotdText = data.text;
-                    // Fix for Signal Migration: Update signal to trigger change detection
-                    this.refreshDataSource.update(v => v + 1);
+                    // Fix for LazyLoadedChildHelper signal migration: Trigger change detection after async data load
+                    this.cdr.detectChanges();
                 } );
         }
     }
