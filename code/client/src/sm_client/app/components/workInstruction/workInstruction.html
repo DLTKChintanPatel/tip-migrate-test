@@ -261,7 +261,9 @@
                     </a>
                 </li>
                 <li id="workOrderApproval" role="presentation" routerLinkActive="active" style="max-width:18em" [hidden]="domain.workInstructions().disallowApprove">
-                    <a id="sfe_workinstruction_workorderapproval" attr.title="{{lang().WORK_ORDER_APPROVAL}}" class="inner_tab wrap-lablel" [routerLink]="['/app/workinstruction/workorderapproval']"
+                    <span [routerLink]="['/app/workinstruction/workorderapproval']" style="display: none"></span>
+                    <a id="sfe_workinstruction_workorderapproval" attr.title="{{lang().WORK_ORDER_APPROVAL}}" class="inner_tab wrap-lablel"
+                       (click)="handleTabNavigation($event, '/app/workinstruction/workorderapproval', true)"
                        aria-controls="tab_disposition"
                        role="tab">
                         {{lang().WORK_ORDER_APPROVAL}}
@@ -278,7 +280,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
+                {{warningMessage()}}
             </div>
             <div class="modal-footer">
                 <button id='workInstructionButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"><div class="fixed-length" style="width: 30px;">{{lang().OK }}</div></button>

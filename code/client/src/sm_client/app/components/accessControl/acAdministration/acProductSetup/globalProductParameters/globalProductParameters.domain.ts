@@ -1,4 +1,4 @@
-import {Injectable} from "@angular/core";
+import {Injectable, signal} from "@angular/core";
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
@@ -34,6 +34,7 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
     viewOnly: boolean;
 
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+    readonly refreshDataSource = signal<number>(0);
 
     accessType: string;
     saveDataDisable: boolean;

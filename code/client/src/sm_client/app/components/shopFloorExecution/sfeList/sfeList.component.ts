@@ -214,10 +214,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     getTcmImSetup(e: any): void  {
-        if (this.domain.moduleSetup !== undefined) {
-            setTimeout(() => { e.component.option({ "disabled": !this.domain.moduleSetup }); }, 0);
-            return;
-        }
         let params: ModuleSetupRequestDTO = {
             "businessUnit":  this.userData.businessUnit,
             "moduleType":    'TCM'

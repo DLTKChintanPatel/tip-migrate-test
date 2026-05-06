@@ -734,6 +734,16 @@ export class ReassigneeFindFormComponent implements OnInit {
                 this.parentScope.approvalGroupClickOk(this.newWhoResp);
                 return;
             }
+            if (this.fromModuleScreen == "MASS_DOC_REASSIGNMENT" || this.fromModuleScreen == "DM_ESC") {
+                let assignedToValue = "";
+                if (this.searchBy == "person" || this.searchBy == 'commCode' || this.searchBy == 'endUsePartOrModelNum') {
+                    assignedToValue = assigneeRowData.loginId;
+                } else if (this.searchBy == "apprGroup") {
+                    assignedToValue = assigneeRowData.apprGrp;
+                }
+                this.parentScope.approvalGroupFindFormGridClickOK(assignedToValue);
+                return;
+            }
             this.validateAssignee().then( () => {
                 $("#newAssigneeId").css("border-color", "");
                 this.errorShow = false;
@@ -824,17 +834,6 @@ export class ReassigneeFindFormComponent implements OnInit {
                     this.parentScope.loginIdFindFormGridClickOK([{loginId: this.ccLoginId}]);
                 } else if (this.fromModuleScreen == 'DM_OWNER') {
                     this.parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
-                } else if (this.fromModuleScreen == "MASS_DOC_REASSIGNMENT" || this.fromModuleScreen == "DM_ESC") {
-                    let assignedToValue = "";
-                    if (assigneeRowData) {
-                        if (this.searchBy == "person" || this.searchBy == 'commCode' || this.searchBy == 'endUsePartOrModelNum') {
-                            assignedToValue = assigneeRowData.loginId;
-                        } else if (this.searchBy == "apprGroup") {
-                            assignedToValue = assigneeRowData.apprGrp;
-                        }
-                    }
-                    this.parentScope.approvalGroupFindFormGridClickOK(assignedToValue);
-                    // angular.element('#findAssigneeModel').modal('hide');
                 } else if (this.fromModuleScreen == "DM_DEPT_TO_APPROVAL") {
                     this.parentScope.approverFindFormGridClickOK(multiResults);
                     // angular.element('#findAssigneeModel').modal('hide');
