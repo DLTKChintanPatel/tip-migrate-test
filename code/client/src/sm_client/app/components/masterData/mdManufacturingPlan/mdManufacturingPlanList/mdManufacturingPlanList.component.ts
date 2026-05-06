@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import BaseComponentController from '../../../baseComponent.controller';
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MdManufacturingPlanListService } from './mdManufacturingPlanList.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
@@ -56,7 +56,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
 
     readonly refreshDataSource = signal<number>(0);
 
-    constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, protected router: Router, private activatedRoute: ActivatedRoute, navigationService: NavigationService) {
+    constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, protected router: Router, private activatedRoute: ActivatedRoute, navigationService: NavigationService, private cdr: ChangeDetectorRef) {
         super("mdManufacturingPlanList", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, router);
         this.angularDataService = angularDataService;
         this.domain = mdManufacturingPlanDomain;
@@ -291,6 +291,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
                         self.domain.currentSelectedRecordOriginalData = clickedData;
                         self.domain.currentSelectedRecord = lodash.cloneDeep(clickedData);
                         self.domain.currentRecordIndex.set(self.domain.manufacturingPlanListGridDataResult.indexOf(clickedData));
+                        this.cdr.markForCheck();
                         this.mdManufacturingPlanComponent.getManufacturingPlanRouteCodeData();
                     }, 350);
                 }

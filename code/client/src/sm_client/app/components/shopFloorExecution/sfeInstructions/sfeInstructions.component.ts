@@ -302,16 +302,18 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         $("#instructionsMemo").css("height", 200);
         let maxHeight = window.innerHeight / 1.35;
         // $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
-        this.instructionAttachSettings.attachmentGrp = 0;
-        this.instructionAttachSettings.attachmentGrpList = [0];
+        this.instructionAttachSettings = {...this.instructionAttachSettings, attachmentGrp: 0, attachmentGrpList: [0]};
 
         if (this.instructionData.instructionData.length > 0) {
             if (this.currentIndex == -1) {
                 this.memoText = this.instructionData.instructionConcatenated.memoText;
                 this.instructionImage.set(this.instructionData.instructionConcatenated.visableAttatchment);
-                this.instructionAttachSettings.attachmentGrp = 0;
-                this.instructionAttachSettings.businessUnit = this.userData.businessUnit;
-                this.instructionAttachSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp.concat(this.instructionData.nonViewableAttachments);
+                this.instructionAttachSettings = {
+                    ...this.instructionAttachSettings,
+                    attachmentGrp: 0,
+                    businessUnit: this.userData.businessUnit,
+                    attachmentGrpList: this.instructionData.instructionConcatenated.attatchmentGrp.concat(this.instructionData.nonViewableAttachments)
+                };
                 //$("#instructionsMemo").html(this.memoText);
                 $("#panelTest").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 $("#ShopFloorSplitter").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
@@ -334,9 +336,12 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     }
                     this.memoText = thisInstruction.memoText;
                     //$("#instructionsMemo").html(this.memoText);
-                    this.instructionAttachSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp.concat(this.instructionData.nonViewableAttachments);
-                    this.instructionAttachSettings.attachmentGrp = 0;
-                    this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
+                    this.instructionAttachSettings = {
+                        ...this.instructionAttachSettings,
+                        attachmentGrpList: this.instructionData.instructionConcatenated.attatchmentGrp.concat(this.instructionData.nonViewableAttachments),
+                        attachmentGrp: 0,
+                        businessUnit: thisInstruction.attachmentGrpBusinessUnit
+                    };
                     $("#panelTest").css("height", maxHeight);
                     $("#ShopFloorSplitter").css("height", maxHeight);
                 }
