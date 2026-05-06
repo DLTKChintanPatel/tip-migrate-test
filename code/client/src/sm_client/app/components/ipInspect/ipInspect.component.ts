@@ -361,7 +361,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
      private setupCreateViewDataSourceTracking() {
         effect(() => {
             const rec = this.newRec();
-            untracked(() => this.createView().forEach(el => el.dataSource = rec));
+            untracked(() => {
+                this.createView().forEach(el => el.dataSource = rec);
+                this.refreshDataSource.update(v => v + 1);
+            });
         });
     }
 
@@ -1691,12 +1694,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     warningMessForSerialClickOk() {
-        if (this.traceBySerialGridData.length > this.newRec().lotQty) {
+        const serialGridDataLength = this.traceBySerialGridData().length;
+        if (serialGridDataLength > this.newRec().lotQty) {
             hideModal(this.warningMessForSerialModal()?.nativeElement);
             showModal(this.traceBySerial()?.nativeElement);
-        } else if (this.traceBySerialGridData.length < this.newRec().lotQty) {
+        } else if (serialGridDataLength < this.newRec().lotQty) {
             hideModal(this.warningMessForSerialModal()?.nativeElement);
-            if (this.traceBySerialGridData.length == 0) {
+            if (serialGridDataLength == 0) {
                 this.warningMessForSerialRequired = this.lang().SERIAL_REQUIRED;
                 this.messageDialogBoxService.show(this.warningMessForSerialRequired, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1706,11 +1710,12 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     setSerialNumbersForCreateIP() {
-        if (this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
+        const serialGridData = this.traceBySerialGridData();
+        if (serialGridData && serialGridData.length > 0) {
             this.domain.ipDto.serialList = [];
-            for ( let i = 0 ; i < this.traceBySerialGridData.length ; i++ ) {
+            for ( let i = 0 ; i < serialGridData.length ; i++ ) {
                 let obj = {
-                    "serialNum": this.traceBySerialGridData[i].serialNum,
+                    "serialNum": serialGridData[i].serialNum,
                     "quantity":  1
                 };
                 this.domain.ipDto.serialList.push( obj );

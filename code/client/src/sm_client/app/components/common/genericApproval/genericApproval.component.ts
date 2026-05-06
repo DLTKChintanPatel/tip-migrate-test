@@ -532,7 +532,9 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     reload (data: any): void {
-        this.loadGAApprovalsGrid();
+        if (this.screenName !== 'workInstruction') {
+            this.loadGAApprovalsGrid();
+        }
         this.notifyParentToUpdateData(data);
         if (data.gWorkOrderResponse) {
             if (data.gWorkOrderResponse.dateModifiedRouting && !this.fromMdWorkOrder) {

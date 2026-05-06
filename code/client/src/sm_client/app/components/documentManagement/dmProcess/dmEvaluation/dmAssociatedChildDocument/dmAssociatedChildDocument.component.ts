@@ -167,6 +167,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid().getGridInstance());
         this._gridConfig.set(this.getGridConfig());
         this.loadGridData();
+        this.auditTrailComponent.loadComponent();
     }
 
     ngOnDestroy(): void {

@@ -11,6 +11,7 @@ import { ApprovalGroupCommonController } from "../approvalGroupCommon.controller
 import { ApprovalGroupFormViewService } from "./approvalGroupFormView.service";
 import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGroup.model";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 
 @Component({
     selector: 'approval-group-form-view',
@@ -19,7 +20,8 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipTrueFalseValueDirective
     ]
 })
 export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy {
