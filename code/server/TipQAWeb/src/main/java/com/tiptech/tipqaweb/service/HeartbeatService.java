@@ -6,6 +6,7 @@ import lombok.Getter;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -27,8 +28,18 @@ public class HeartbeatService implements Runnable {
     @Autowired
     public HeartbeatService(ServiceRegistryDAO serviceRegistryDAO) {
         this.serviceRegistryDAO = serviceRegistryDAO;
-        generatedId = serviceRegistryDAO.registerNode();
-        logger.info(generatedId);
+    }
+
+    @PostConstruct
+    public void init() {
+        // registerNode() writes to the DB — running async avoids blocking startup.
+        // run() already handles a missing/null generatedId via re-registration.
+        Thread t = new Thread(() -> {
+            generatedId = serviceRegistryDAO.registerNode();
+            logger.info(generatedId);
+        }, "heartbeat-register");
+        t.setDaemon(true);
+        t.start();
     }
 
     @Override

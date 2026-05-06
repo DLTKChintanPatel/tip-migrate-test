@@ -20,14 +20,21 @@
     </bean>    
     -->
     
-    <bean id="dataSource" class="org.springframework.jndi.JndiObjectFactoryBean">
-	<property name="jndiName" value="java:comp/env/jdbc/tipqa"/>
-    </bean>
-    
-    <import resource="classpath:tipQADataModelContext.xml"/>
- 
+    <!-- dataSource and SessionFactory (1,036 HBM mappings) are defined in the root
+         context via customContext.xml → tipQADataModelContext.xml. Importing them here
+         caused Hibernate to parse all mapping files and build a second SessionFactory,
+         doubling startup time. The servlet context inherits these beans from the parent. -->
+
     <mvc:annotation-driven />
-    <context:component-scan base-package="com.tiptech" />
+    <context:component-scan base-package="com.tiptech">
+        <!-- tipqadatamodel and tipqaservices are already loaded by the root context
+             (customContext.xml → tipQADataModelContext.xml). Excluding them here prevents
+             duplicate bean instantiation which caused ERP @PostConstruct methods to run
+             twice at startup, doubling connection-pool initialization time. -->
+        <context:exclude-filter type="regex" expression="com\.tiptech\.tipqadatamodel\..*"/>
+        <context:exclude-filter type="regex" expression="com\.tiptech\.tipqaservices\..*"/>
+        <context:exclude-filter type="regex" expression="com\.tiptech\.dela\..*"/>
+    </context:component-scan>
 <!--    <mvc:interceptors>
         <bean class="com.tiptech.tipqaweb.controller.Test" />
     </mvc:interceptors> -->

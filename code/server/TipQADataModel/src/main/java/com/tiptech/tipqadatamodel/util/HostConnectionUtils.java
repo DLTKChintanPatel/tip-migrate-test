@@ -21,6 +21,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
@@ -38,8 +39,8 @@ public final class HostConnectionUtils {
    
     final static Logger logger = LogManager.getLogger(HostConnectionUtils.class);
     
-    private static Map<String, SessionFactory> sessionFactories = new HashMap<>();
-    private static Map<String, InterfaceProfileToBuDTO> interfaceProfilesForERP = new HashMap<>();
+    private static Map<String, SessionFactory> sessionFactories = new ConcurrentHashMap<>();
+    private static Map<String, InterfaceProfileToBuDTO> interfaceProfilesForERP = new ConcurrentHashMap<>();
     
     //public static SessionFactory sessionFactoryORA = null;
 //    public static final SessionFactory sessionFactoryCP = null;
@@ -116,7 +117,7 @@ public final class HostConnectionUtils {
                 driverClass = "com.ddtek.jdbc.ddhybrid.DDHybridDriver";
                 connectionUrl = addUserNamePasswordToConnectionUrl(connectionUrl, userName, password);
             }
-            connectionUrl = connectionUrl + ";encrypt=false";
+            connectionUrl = connectionUrl + ";encrypt=false;connectTimeout=5";
         }
         prop.setProperty("hibernate.dialect", dialect);
         prop.setProperty("hibernate.connection.driver_class", driverClass);
@@ -152,6 +153,12 @@ public final class HostConnectionUtils {
         // long enough for the browser to appear stuck. 5 s per BU × 6 BUs = 30 s max.
         prop.setProperty("hibernate.hikari.connectionTimeout", "5000");
         prop.setProperty("hibernate.hikari.initializationFailTimeout", "5000");
+        if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
+            // Oracle SQL*Net-level connect timeout — caps the TCP handshake independently of
+            // HikariCP. Without this, hosts that drop packets (no RST) block the calling
+            // thread for the OS TCP retransmit period (~2 min) before HikariCP can give up.
+            System.setProperty("oracle.net.CONNECT_TIMEOUT", "5000");
+        }
 
 //        if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
 //            prop.setProperty("hibernate.c3p0.preferredTestQuery", "SELECT 1 FROM DUAL");

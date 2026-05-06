@@ -34,11 +34,19 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
     public void getEBSConnection(EnumTypes.MRP_TYPE mrpType) throws Exception{
         List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfilesByMrp(mrpType);
 
-        for (InterfaceProfileToBuDTO interfaceProfile : interfaceProfiles) {
-            if (!HostConnectionUtils.generateConnectionFactories(interfaceProfile, false)) {
-                logger.error("Error generating connection factory for " + interfaceProfile.getSchemaName());
+        Thread t = new Thread(() -> {
+            for (InterfaceProfileToBuDTO interfaceProfile : interfaceProfiles) {
+                try {
+                    if (!HostConnectionUtils.generateConnectionFactories(interfaceProfile, false)) {
+                        logger.error("Error generating connection factory for " + interfaceProfile.getSchemaName());
+                    }
+                } catch (Exception e) {
+                    logger.error("Error generating connection factory for " + interfaceProfile.getSchemaName(), e);
+                }
             }
-        }
+        }, "erp-init-" + mrpType.getValue());
+        t.setDaemon(true);
+        t.start();
     }
 
     public Boolean isViewPresent(SessionFactory sessionFactory, String viewName, AgentInfoDTO agentInfo) {

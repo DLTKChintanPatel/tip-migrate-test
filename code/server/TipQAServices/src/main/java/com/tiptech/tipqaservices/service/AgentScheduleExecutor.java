@@ -22,6 +22,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -77,18 +78,25 @@ public class AgentScheduleExecutor implements Runnable {
     private static ConcurrentHashMap<String, Future<?>> threadMap = new ConcurrentHashMap<>();
     private static volatile boolean alreadyInitialized = false;
     @Autowired
-    public AgentScheduleExecutor(
-            InterfaceDAO interfaceDAO
-    ) {
+    public AgentScheduleExecutor(InterfaceDAO interfaceDAO) {
         this.interfaceDAO = interfaceDAO;
-        try{
-            if(!alreadyInitialized) {
-                interfaceDAO.initializeAgent(InetAddress.getLocalHost().getHostName());
-                alreadyInitialized = true;
+    }
+
+    @PostConstruct
+    public void init() {
+        // initializeAgent() does a DNS lookup + DB write — blocking here delays startup.
+        Thread t = new Thread(() -> {
+            try {
+                if (!alreadyInitialized) {
+                    interfaceDAO.initializeAgent(InetAddress.getLocalHost().getHostName());
+                    alreadyInitialized = true;
+                }
+            } catch (Exception e) {
+                logger.error("AgentScheduleExecutor Initialization Exception: ", e);
             }
-        } catch (Exception e) {
-            logger.error("AgentScheduleExecutor Initialization Exception: " , e);
-        }
+        }, "agent-init");
+        t.setDaemon(true);
+        t.start();
     }
 
     @Override

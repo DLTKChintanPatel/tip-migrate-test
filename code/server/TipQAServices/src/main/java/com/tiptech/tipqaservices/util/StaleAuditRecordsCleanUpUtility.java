@@ -43,7 +43,10 @@ public class StaleAuditRecordsCleanUpUtility {
    
     @PostConstruct
     public void onStartUp() {
-        identifyStaleLoginRecordsAndPerformCleanup();
+        // Run async — queries G_SETUP and G_USER_SETTINGS tables, blocking startup otherwise.
+        Thread t = new Thread(this::identifyStaleLoginRecordsAndPerformCleanup, "stale-audit-cleanup-init");
+        t.setDaemon(true);
+        t.start();
     }
 
 //    @Scheduled(fixedDelay = 86400000)
