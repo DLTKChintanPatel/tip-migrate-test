@@ -138,11 +138,6 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         this.subscribeToEventQueueService(this.domain, 'HIDE_HEADER', () => {
             this.displayDetail.set(false);
         });
-        this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_RECORD_CHANGED', () => {
-            if (this.isInMfgPlanSpecificInstruction()) {
-                this.displayDetail.set(true);
-            }
-        });
         this.subscribeToEventQueueService(this.domain, 'SUBSCRIBE_PLAN_UPDATE', () => {
             this.subscribeToParentMfgPlanForUpdate();
         });
