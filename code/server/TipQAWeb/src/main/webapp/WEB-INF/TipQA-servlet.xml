@@ -27,13 +27,14 @@
 
     <mvc:annotation-driven />
     <context:component-scan base-package="com.tiptech">
-        <!-- tipqadatamodel and tipqaservices are already loaded by the root context
-             (customContext.xml → tipQADataModelContext.xml). Excluding them here prevents
-             duplicate bean instantiation which caused ERP @PostConstruct methods to run
-             twice at startup, doubling connection-pool initialization time. -->
+        <!-- Packages already loaded by the root context (customContext.xml). Excluding them
+             here prevents duplicate bean instantiation at startup. -->
         <context:exclude-filter type="regex" expression="com\.tiptech\.tipqadatamodel\..*"/>
         <context:exclude-filter type="regex" expression="com\.tiptech\.tipqaservices\..*"/>
         <context:exclude-filter type="regex" expression="com\.tiptech\.dela\..*"/>
+        <!-- security and config are scanned by customContext.xml explicitly -->
+        <context:exclude-filter type="regex" expression="com\.tiptech\.tipqaweb\.security\..*"/>
+        <context:exclude-filter type="regex" expression="com\.tiptech\.tipqaweb\.config\..*"/>
     </context:component-scan>
 <!--    <mvc:interceptors>
         <bean class="com.tiptech.tipqaweb.controller.Test" />

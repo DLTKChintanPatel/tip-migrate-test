@@ -62,23 +62,22 @@ public class PythonVectorService {
      */
     @PostConstruct
     public void initialize() {
-        // Auto-detect Python executable
-        this.pythonExecutable = detectPythonExecutable();
-
-        // Resolve vector service script path (try system prop, env, classpath, webapp, cwd)
-        this.vectorServiceScript = resolveVectorServiceScript();
-
-        // Set database path: system property overrides Spring-configured value
-        // Priority: -Ddela.database.path JVM arg > dela.sqlite.path in dela.properties > default
-        String sysPropOverride = System.getProperty("dela.database.path");
-        this.databasePath = (sysPropOverride != null && !sysPropOverride.isBlank())
-            ? sysPropOverride
-            : springConfiguredDatabasePath;
-
-        logger.info("Python Vector Service initialized");
-        logger.info("Python executable: " + pythonExecutable);
-        logger.info("Vector service script: " + vectorServiceScript);
-        logger.info("Database path: " + databasePath);
+        // Capture injected value before handing off to background thread.
+        final String configuredDbPath = springConfiguredDatabasePath;
+        Thread t = new Thread(() -> {
+            this.pythonExecutable = detectPythonExecutable();
+            this.vectorServiceScript = resolveVectorServiceScript();
+            String sysPropOverride = System.getProperty("dela.database.path");
+            this.databasePath = (sysPropOverride != null && !sysPropOverride.isBlank())
+                ? sysPropOverride
+                : configuredDbPath;
+            logger.info("Python Vector Service initialized");
+            logger.info("Python executable: " + pythonExecutable);
+            logger.info("Vector service script: " + vectorServiceScript);
+            logger.info("Database path: " + databasePath);
+        }, "dela-python-init");
+        t.setDaemon(true);
+        t.start();
     }
 
     /**

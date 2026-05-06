@@ -9,6 +9,10 @@
         <property name="hibernate.enable_lazy_load_no_trans">true</property>
         <property name="hibernate.connection.isolation">1</property>
         <property name="hibernate.id.db_structure_naming_strategy">legacy</property>
+        <!-- Prevent Hibernate from probing the DB for dialect/schema metadata during boot.
+             The dialect is resolved by TipCustomDialectResolver, so no probe is needed.
+             Saves ~20-60 seconds on startup per SessionFactory creation. -->
+        <property name="hibernate.boot.allow_jdbc_metadata_access">false</property>
         <!--<property name="hibernate.current_session_context_class">org.hibernate.context.internal.ThreadLocalSessionContext</property>-->
         <!--<property name="hibernate.default_schema"></property> -->
         <!-- enable second level cache and query cache -->
