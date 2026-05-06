@@ -331,6 +331,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                         this.domain.syncOperationStepSelection.set(true);
                         this.selectOperationStepBasedOnSelectedInstructionRecord();
                     }
+                    this.domain.dispatchEvent("SPECIFIC_INSTRUCTION_RECORD_CHANGED");
                 }
             }
         };
@@ -386,12 +387,20 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 this.specificInstructionGridData.set(filteredDataSubst);
             }
 
+            const previousRecord = this.domain.currentSelectedSpecificInstructionRecord();
             this.domain.currentSelectedSpecificInstructionRecord.set({});
             if (firstLoad) {
                 this.domain.firstLoad.set(true);
             }
             if (this.specificInstructionGridData().length >= 1) {
-                this.domain.currentSelectedSpecificInstructionRecord.set(this.specificInstructionGridData()[0]);
+                const previousInFiltered = !isObjectNullOrEmpty(previousRecord) &&
+                    this.specificInstructionGridData().some(row => row.snSpecInstructionsPk === previousRecord.snSpecInstructionsPk);
+                this.domain.currentSelectedSpecificInstructionRecord.set(
+                    previousInFiltered ? previousRecord : this.specificInstructionGridData()[0]
+                );
+                if (previousInFiltered) {
+                    this.domain.specificInstructionListRefresh.set(false);
+                }
                 const currentRecordIndex = ( this.domain.currentSpecificInstructionGridResults() && this.domain.currentSpecificInstructionGridResults().length > 0)
                     ? this.domain.currentSpecificInstructionGridResults().findIndex(row => row.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord().snSpecInstructionsPk)
                     : (this.domain.currentRecordIndex() != null ? this.domain.currentRecordIndex() : -1);

@@ -149,7 +149,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
 
     setDataFieldsofDetailstab(self: any) {
         self.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord();
-        self.dateModified = self.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( self.specificInstructionRecord.dateModified ) : null;
+        self.dateModified?.set(self.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( self.specificInstructionRecord.dateModified ) : null);
         if(!isNullOrUndefined(self.specificInstructionAttachmentSettings)) {
             self.specificInstructionAttachmentSettings.attachmentGrp  = self.specificInstructionRecord.attachmentGrp? self.specificInstructionRecord.attachmentGrp : 0;
         }
@@ -157,7 +157,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
             self.visibleAttachmentSettings.attachmentGrp = self.specificInstructionRecord.attachmentGrpViewable? self.specificInstructionRecord.attachmentGrpViewable : 0;
         }
         self.initializeVariables();
-        self.firstLoad = true;
+        self.firstLoad?.set(true);
     }
 
     canCreateSpecificInstruction() {

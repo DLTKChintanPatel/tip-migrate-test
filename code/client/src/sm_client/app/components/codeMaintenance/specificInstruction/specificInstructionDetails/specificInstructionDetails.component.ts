@@ -474,8 +474,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         if (!isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan()) && this.domain.isSpecficInstructionAddToPlan() == true) {
             this.domain.isDataModified.set(true);
             if (this.visibleAttachmentSettings) {
-                this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
-                this.visibleAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit;
+                this.visibleAttachmentSettings = {
+                    ...this.visibleAttachmentSettings,
+                    attachmentGrp: this.specificInstructionRecord.attachmentGrpViewable,
+                    businessUnit: this.specificInstructionRecord.businessUnit,
+                };
+                this.changeDetectorRef.markForCheck();
             }
             if (!this.isInMfgPlanSpecificInstruction()) {
                 // if adding to plan save instruction right away
@@ -550,7 +554,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.originalSpecificInstruction.set(lodash.cloneDeep( this.specificInstructionRecord ));
         this.dateModified.set(this.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null);
         if (this.visibleAttachmentSettings) {
-            this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable ? this.specificInstructionRecord.attachmentGrpViewable: 0;
+            this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable ? this.specificInstructionRecord.attachmentGrpViewable : 0;
             this.visibleAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit ? this.specificInstructionRecord.businessUnit : null;
         }
         if (this.specificInstructionAttachmentSettings) {
@@ -637,12 +641,16 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         if (this.visibleAttachmentSettings) {
             this.visibleAttachmentSettings = {
                 ...this.visibleAttachmentSettings,
+                attachmentGrp: this.specificInstructionRecord.attachmentGrpViewable || 0,
+                businessUnit: this.specificInstructionRecord.businessUnit || this.visibleAttachmentSettings.businessUnit,
                 isViewOnly: this.domain.screenIsViewOnly() || this.domain.isSpecficInstructionAddToPlan() || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)
             };
         }
         if (this.specificInstructionAttachmentSettings) {
             this.specificInstructionAttachmentSettings = {
                 ...this.specificInstructionAttachmentSettings,
+                attachmentGrp: this.specificInstructionRecord.attachmentGrp || 0,
+                businessUnit: this.specificInstructionRecord.businessUnit || this.specificInstructionAttachmentSettings.businessUnit,
                 isViewOnly: this.domain.screenIsViewOnly() || this.domain.isSpecficInstructionAddToPlan() || this.specificInstructionRecord.businessUnit != this.userData.businessUnit
             };
         }
@@ -974,20 +982,16 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     saveVisibleAttachment ( attachmentGrp ) {
-        this.dataModified();
         this.specificInstructionRecord.attachmentGrpViewable = attachmentGrp;
+        this.domain.currentSelectedSpecificInstructionRecord.update(r => ({...r, attachmentGrpViewable: attachmentGrp}));
+        this.dataModified();
         this.updateRecordChangedField();
     }
 
     saveSpecificInstructionVisibleAttachment ( attachmentGrp ) {
-        this.dataModified();
         this.specificInstructionRecord.attachmentGrp = attachmentGrp;
-        if (this.specificInstructionAttachmentSettings) {
-            this.specificInstructionAttachmentSettings = {
-                ...this.specificInstructionAttachmentSettings,
-                attachmentGrp
-            };
-        }
+        this.domain.currentSelectedSpecificInstructionRecord.update(r => ({...r, attachmentGrp: attachmentGrp}));
+        this.dataModified();
         this.updateRecordChangedField();
     }
 
@@ -1003,6 +1007,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 "businessUnit": instruction.businessUnit
             };
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
+                cleanTinyMCEEditor(this.tinyMceEditor());
                 promise = firstValueFrom(this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto ))
                     .then( data => {
                         this.isSpecificInstructionCommentUpdated.set(false);
@@ -1038,11 +1043,13 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 let params = {};
                 if (!isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan()) && this.domain.isSpecficInstructionAddToPlan() == true) {
                     params =  {
-                        "snSpecificInstruction":              this.domain.currentSelectedSpecificInstructionRecord(),
-                        "isSpecificInstructionDetailUpdated": true,
-                        "businessUnit":                       this.userData.businessUnit,
-                        "isFromManufacturingPlan":            true,
-                        "mfgPlanBusinessUnit":                this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit,
+                        "snSpecificInstruction":                   this.domain.currentSelectedSpecificInstructionRecord(),
+                        "isSpecificInstructionDetailUpdated":       true,
+                        "businessUnit":                             this.userData.businessUnit,
+                        "isFromManufacturingPlan":                  true,
+                        "mfgPlanBusinessUnit":                      this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit,
+                        "isSpecificInstructionCommentUpdated":      this.isSpecificInstructionCommentUpdated(),
+                        "specificInstructionCommentText":           this.updateHtml5ToSave(),
                     };
                 } else {
                     const domainRecord = this.domain.currentSelectedSpecificInstructionRecord();
@@ -1083,7 +1090,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.warningMessage.set(this.getVariMessage(data.message));
                         showModal("#specificInstructionDetailsWarningModal");
                     } else {
-                        if (this.isInMfgPlanSpecificInstruction() && (this.domain.isCreatingNewSpecificInstruction() == true || this.domain.isSpecficInstructionAddToPlan() == true)) {
+                        if (this.isInMfgPlanSpecificInstruction() && this.domain.isSpecficInstructionAddToPlan() == true) {
                             this.domain.dispatchEvent("HIDE_HEADER");
                         }
                         this.domain.isCreatingNewSpecificInstruction.set(false);
@@ -1091,7 +1098,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.domain.saveDataDisable.set(true);
                         this.domain.auditTrailDisable.set(false);
                         this.domain.isCopyHeaderDisable.set(true);
-                        data.snSpecificInstruction.specificInstruction = lodash.cloneDeep(this.specificInstructionRecord.specificInstruction);
+                        data.snSpecificInstruction.specificInstruction = this.updateHtml5ToSave();
                         this.specificInstructionRecord = data.snSpecificInstruction;
                         if (this.currentInstOpPk()) {
                             this.specificInstructionRecord.goperationPk = this.currentInstOpPk();
