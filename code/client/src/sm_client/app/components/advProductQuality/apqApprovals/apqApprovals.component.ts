@@ -52,7 +52,9 @@ interface ApqApprovalData extends ApqData{
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        ReassigneeFindFormComponent,
+        TipInfoDrilldownComponent
     ]
 })
 export class ApqApprovalsComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
