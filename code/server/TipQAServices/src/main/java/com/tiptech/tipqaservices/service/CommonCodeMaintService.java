@@ -5693,13 +5693,6 @@ public class CommonCodeMaintService {
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GOperationStatus> olist = gOperationStatusDAO.getOperationStatusList(businessUnitList, "GT");
-        // Deduplicate by statusCode — prefer user's own BU record over parent BU when both have the same code
-        Map<String, GOperationStatus> dedupMap = new java.util.LinkedHashMap<>();
-        for (GOperationStatus status : olist) {
-            dedupMap.merge(status.getStatusCode(), status,
-                (existing, incoming) -> existing.getBusinessUnit().equals(req.getBusinessUnit()) ? existing : incoming);
-        }
-        olist = new java.util.ArrayList<>(dedupMap.values());
         response.setOperationStatusList(olist);
 
         return response;
