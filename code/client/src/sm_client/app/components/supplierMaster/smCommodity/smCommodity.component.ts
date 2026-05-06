@@ -49,6 +49,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
     stateName: string;
     gridCanEdit: boolean;
     userCanEdit: boolean;
+    private _insertValidationInProgress = false;
     isSmCommodityViewOnly = signal<boolean>(false);
     gridCancelDisable = signal<boolean>(true);
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -274,8 +275,14 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         gridConfig.onRowInserting = (e: RowInsertingEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
             if (!this.validateNewCommodity(e.data)) {
                 e.cancel = true;
-                e.component.cancelEditData();
-                this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                if (!this._insertValidationInProgress) {
+                    this._insertValidationInProgress = true;
+                    this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                        setTimeout(() => {
+                            this._insertValidationInProgress = false;
+                        }, 500);
+                    });
+                }
             }
         };
         gridConfig.onRowInserted = (e: RowInsertedEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
