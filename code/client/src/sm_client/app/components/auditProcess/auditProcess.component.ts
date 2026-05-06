@@ -473,7 +473,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     loadIdentificationtab(newAuditParams: any): void {
         this.domain.setAuditIdentificationParams(newAuditParams);
-        this.navigate(['/app/auditprocess/auditidentification'], newAuditParams );
+        this.navigateWithReload('/app/auditprocess/auditidentification', newAuditParams);
     }
 
     //unlockAudit
