@@ -1595,6 +1595,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (!this.validData) {
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
+                return;
             }
 
             if (Number(this.ncRecord.ncQtyNc) > Number(this.ncRecord.ncLotQty)) {
@@ -1604,6 +1605,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.focusId = 'ncQtyNc';
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
+                return;
             } else {
                 this.lookUpUIElementById.get("ncQtyNc").drawRedBorder = false;
             }
@@ -1615,6 +1617,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.focusId = 'ncQtyInsp';
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
+                return;
             } else {
                 this.lookUpUIElementById.get("ncQtyInsp").drawRedBorder = false;
             }
@@ -1625,6 +1628,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.warningMessage = this.lang().PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     resolve(false);
+                    return;
                 }
             }
 
@@ -1633,6 +1637,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.focusId = 'ncSummary';
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
+                return;
             }
 
             if(this.ncType.lockDateCreFld != 'T' && isNullOrUndefined(this.ncRecord.ncDateCreat)) {
@@ -1640,12 +1645,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.focusId = 'ncDateCreat';
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
+                return;
             }
 
             if (!this.isOwnerValid) {
                 this.warningMessage = this.getVariMessage("INVALID_OWNER");
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
+                return;
             }
 
             if (this.ncType && this.ncType.validateRouting && 'N' != this.ncType.validateRouting && this.stateParams.fromModule != 'IP') {
@@ -8584,9 +8591,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     isValidStepOrder(isSubStepOrder: boolean = false): Promise<boolean> {
         if(!this.ncRecord.workOrder) {
             let warningMessage = this.getVariMessage("PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING");
-            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                return Promise.resolve(false);
-            })
+            return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                return false;
+            });
         }
 
         let params : GetGWorkOrderOperationStepsListRequestDTO = {
