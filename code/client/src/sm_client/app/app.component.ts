@@ -428,8 +428,6 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.routerEventsSubscription = this.router.events.pipe(
               filter(event => event instanceof NavigationEnd)
           ).subscribe((event: NavigationEnd) => {
-              console.log('toState ' + event.urlAfterRedirects);
-              // Need to extract state info from NavigationService or ActivatedRoute
               const currentStateInfo = this.navigationService.getCurrentState();
               const previousStateInfo = this.tipSharedService.stateInfoService.getPreviousState();
 
@@ -6490,9 +6488,6 @@ export default class AppComponent extends BaseComponentController implements OnI
 
             // Enhanced error handling for route navigation
             this.navigateWithReload(route, params).catch(error => {
-                console.warn(`Navigation failed for route: ${route}`, error);
-                console.log(`Original state: ${menuItem.url}`);
-
                 // Show user-friendly message instead of crash
                 this.warningMessage = `This feature is currently under development. Route: ${menuItem.url}`;
                 if (this.messageDialogBoxService) {
@@ -6654,6 +6649,12 @@ export default class AppComponent extends BaseComponentController implements OnI
 
         modList = this.updateMotdStockRoomList(modList);
 
+        // Convert URL format to state name format for menu matching
+        // URL format: /app/riskmanagement/rsklist -> State name: app.riskmanagement.rsklist
+        // This fixes the format mismatch between toState.name (URL format with slashes)
+        // and menu item URLs (state name format with dots)
+        const toStateName = toState.name ? toState.name.replace(/^\//, '').replace(/\//g, '.') : '';
+
         // extract list of going to state
         if (toState.name == "/app/dashboard" || fromState == "/app/transfer") {
             if ((this.openedModules.filter(row => row === "DASH")).length == 0) {
@@ -6669,42 +6670,42 @@ export default class AppComponent extends BaseComponentController implements OnI
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getAccessControl(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getAccessControl(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "AC")).length == 0) {
                 modList = modList.filter(row => row.appliesToAc === "T");
                 this.openedModules.push("AC");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getAuditManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getAuditManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "AM")).length == 0) {
                 modList = modList.filter(row => row.appliesToAm === "T");
                 this.openedModules.push("AM");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getCorrectiveAction(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getCorrectiveAction(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "CA")).length == 0) {
                 modList = modList.filter(row => row.appliesToCa === "T");
                 this.openedModules.push("CA");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getComplaintHandling(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getComplaintHandling(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "CH")).length == 0) {
                 modList = modList.filter(row => row.appliesToCh === "T");
                 this.openedModules.push("CH");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getDocumentManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getDocumentManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "DM")).length == 0) {
                 modList = modList.filter(row => row.appliesToDm === "T");
                 this.openedModules.push("DM");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && this.selectedStockRoom && this.selectedStockRoom.gtype && (this.buildFavoritesMenu(this.getGageTool(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && this.selectedStockRoom && this.selectedStockRoom.gtype && (this.buildFavoritesMenu(this.getGageTool(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             let gtModuleKey = "GT#" + this.selectedStockRoom.acGtsn;
             if ((this.openedModules.filter(row => row ===  gtModuleKey)).length == 0) {
                 modList = modList.filter(row => row.appliesToGt === "T"
@@ -6714,21 +6715,21 @@ export default class AppComponent extends BaseComponentController implements OnI
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getInProcessInspection(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getInProcessInspection(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "IP")).length == 0) {
                 modList = modList.filter(row => row.appliesToIp === "T");
                 this.openedModules.push("IP");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getNonconformance(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getNonconformance(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "NC")).length == 0) {
                 modList = modList.filter(row => row.appliesToNc === "T");
                 this.openedModules.push("NC");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getReceivingInspection(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getReceivingInspection(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "RI")).length == 0) {
                 modList = modList.filter(row => row.appliesToRi === "T");
                 this.openedModules.push("RI");
@@ -6742,21 +6743,21 @@ export default class AppComponent extends BaseComponentController implements OnI
         //     } else {
         //         modList = [];
         //     }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getShopFloorExecution(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getShopFloorExecution(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "SFE")).length == 0) {
                 modList = modList.filter(row => row.appliesToSfe === "T");
                 this.openedModules.push("SFE");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getConfigurationManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getConfigurationManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "SN")).length == 0) {
                 modList = modList.filter(row => row.appliesToSn === "T");
                 this.openedModules.push("SN");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getStatisticalProcessControl(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getStatisticalProcessControl(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "SPC")).length == 0) {
                 modList = modList.filter(row => row.appliesToSpc === "T");
                 this.openedModules.push("SPC");
@@ -6770,44 +6771,44 @@ export default class AppComponent extends BaseComponentController implements OnI
             //     } else {
             //         modList = [];
             //     }
-        } else if ((this.buildFavoritesMenu(this.getSupplierManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if ((this.buildFavoritesMenu(this.getSupplierManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "SR")).length == 0) {
                 modList = modList.filter(row => row.appliesToSr === "T");
                 this.openedModules.push("SR");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getAdvProductQuality(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if ((this.buildFavoritesMenu(this.getAdvProductQuality(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "APQ")).length == 0) {
-                modList = modList.filter(row => row.gMotdExt.appliesToApq === "T");
+                modList = modList.filter(row => row.gMotdExt && row.gMotdExt.appliesToApq === "T");
                 this.openedModules.push("APQ");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getRiskManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if ((this.buildFavoritesMenu(this.getRiskManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
-                modList = modList.filter(row => row.gMotdExt.appliesToRsk === "T");
+                modList = modList.filter(row => row.gMotdExt && row.gMotdExt.appliesToRsk === "T");
                 this.openedModules.push("RSK");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getFailureModeEffects(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if ((this.buildFavoritesMenu(this.getFailureModeEffects(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "FME")).length == 0) {
-                modList = modList.filter(row => row.gMotdExt.appliesToFme === "T");
+                modList = modList.filter(row => row.gMotdExt && row.gMotdExt.appliesToFme === "T");
                 this.openedModules.push("FME");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getTrainingManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if ((this.buildFavoritesMenu(this.getTrainingManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "TM")).length == 0) {
                 modList = modList.filter(row => row.appliesToTm === "T");
                 this.openedModules.push("TM");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getChangeManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getChangeManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "CM")).length == 0) {
-                modList = modList.filter(row => row.gMotdExt.appliesToCm === "T");
+                modList = modList.filter(row => row.gMotdExt && row.gMotdExt.appliesToCm === "T");
                 this.openedModules.push("CM");
             } else {
                 modList = [];
