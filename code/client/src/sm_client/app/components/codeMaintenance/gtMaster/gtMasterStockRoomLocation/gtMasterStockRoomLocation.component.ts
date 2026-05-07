@@ -71,6 +71,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     tabViewOnly: boolean;
 
     assetToStockRoomLocationGridComponent = viewChild.required<GridComponent>(GridComponent);
+    readonly refreshDataSource = signal<number>(0);
 
     stockRoomLocFindFormRef = viewChild<StockRoomLocFindFormComponent>(StockRoomLocFindFormComponent);
     stockRoomLocFindForm = new LazyLoadedChildHelper<StockRoomLocFindFormComponent>();
@@ -421,14 +422,17 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.deletedIriginalGridIndex = this.originalGridData.findIndex(row => row === this.currentStockLocationSelectedRecord);
         this.removeCurrentRowFromGrid();
         this.relationDataEdited = true;
+        this.refreshDataSource.update(v => v + 1);
     }
 
     saveStockRoomLocationRel() {
         let data = [];
         if (this.deletedRow && !isNullOrEmptyZeroAsNotNull(this.deletedIndex) && this.deletedIndex >= 0) {
             data.push(this.deletedRow);
-        } else {
+        } else if (this.currentStockLocationSelectedRecord) {
             data.push(this.currentStockLocationSelectedRecord);
+        } else {
+            return;
         }
         this.saveChangesInDb(data);
     }
@@ -499,6 +503,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.deletedIndex = null;
         this.isMultiSelect = false;
         this.unlockGtMaster(this.domain.gtMaster.toolNum);
+        this.refreshDataSource.update(v => v + 1);
     }
 
     rowCancelChanges() {
