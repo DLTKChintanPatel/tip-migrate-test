@@ -8512,6 +8512,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
             showModal("#serialCompletionModal");
             this.refreshDataSource.update(v => v + 1);
+            this.domain.refreshSerialModal.update(v => v + 1);
         });
     }
 

@@ -92,6 +92,7 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
 
     // ========== SIGNALS - Converted during Angular 20 migration ==========
 
+    refreshSerialModal = signal<number>(0);
     // List/Query info - converted to signals
     infoTI = signal<SfeListInfo<ShopFloorWorkOrderItem>>(null);
     infoWORoute = signal<SfeListInfo<ShopFloorWorkOrderItem>>(null);
