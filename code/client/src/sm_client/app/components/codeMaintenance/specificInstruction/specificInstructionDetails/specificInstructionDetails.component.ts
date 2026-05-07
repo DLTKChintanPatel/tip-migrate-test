@@ -380,6 +380,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     reactivateSpecificInstruction () {
         this.specificInstructionRecord = lodash.cloneDeep( this.specificInstructionRecord );
         this.specificInstructionRecord.RStatus = "A";
+        this.domain.currentSelectedSpecificInstructionRecord.update(r => ({ ...(r || {}), RStatus: "A" }));
         this.domain.isDataModified.set(true);
         this.saveData();
     }
@@ -519,6 +520,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     deleteSpecificInstruction () {
         this.specificInstructionRecord = lodash.cloneDeep( this.specificInstructionRecord );
         this.specificInstructionRecord.RStatus = "I";
+        this.domain.currentSelectedSpecificInstructionRecord.update(r => ({ ...(r || {}), RStatus: "I" }));
         this.domain.isDataModified.set(true);
         this.saveData();
     }
