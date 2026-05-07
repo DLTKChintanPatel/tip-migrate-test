@@ -1,7 +1,7 @@
 <project>
     <shortName>TIP</shortName>
     <fullName>TIPWEB</fullName>
-    <version>10.0.0-TIP.17</version>
+    <version>10.0.0-TIP.20</version>
     <splashImage>build_root/DeltekTipLogo.png</splashImage>
     <componentList>
         <component>
@@ -2235,14 +2235,15 @@ saml.keystore.alias.password = ${aliasPassword}
 		url="jdbc:${dbType}://${dbServer}${instanceName}${mssqlPort};databaseName=${dbName};encrypt=false;"
 		username="${dbUsername}"
 		password="${dbPassword}"
-		maxTotal="500"
+		maxTotal="300"
+		minIdle="20"
 		maxIdle="50"
-		maxWaitMillis="10000"
+		maxWaitMillis="3000"
 		logAbandoned="true"
 		removeAbandonedOnBorrow="true"
-		removeAbandonedOnMaintenance="true"
-		timeBetweenEvictionRunsMillis="600000"
-		removeAbandonedTimeout="600" 
+		removeAbandonedOnMaintenance="false"
+		timeBetweenEvictionRunsMillis="300000"
+		removeAbandonedTimeout="180"
 		/&gt;
 &lt;/Context&gt;</text>
             <ruleList>
@@ -2284,14 +2285,15 @@ saml.keystore.alias.password = ${aliasPassword}
 		url="jdbc:${dbType}:thin:@${dbServer}${oraclePort}${oracleOperator}${dbName}"
 		username="${dbUsername}"
 		password="${dbPassword}"
-		maxTotal="500"
+		maxTotal="300"
+		minIdle="20"
 		maxIdle="50"
-		maxWaitMillis="10000"
+		maxWaitMillis="3000"
 		logAbandoned="true"
 		removeAbandonedOnBorrow="true"
-		removeAbandonedOnMaintenance="true"
-		timeBetweenEvictionRunsMillis="600000"
-		removeAbandonedTimeout="600" 
+		removeAbandonedOnMaintenance="false"
+		timeBetweenEvictionRunsMillis="300000"
+		removeAbandonedTimeout="180"
 		/&gt;
 &lt;/Context&gt;
 </text>
