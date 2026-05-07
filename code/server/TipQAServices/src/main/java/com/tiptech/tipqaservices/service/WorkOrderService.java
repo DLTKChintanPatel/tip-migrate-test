@@ -3116,10 +3116,11 @@ public class WorkOrderService {
 
         GWorkOrderOperationSteps operationStep = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(detailReport.getGworkOrderOperStepsPk());
         if (!isNull(operationStep)) {
-            GOperation operation;
+            GOperation operation = null;
             if(operationStep.getGOperationHistPk() != null) {
                 operation = operationDAO.getOperationByHist(operationStep.getGOperationHistPk());
-            } else {
+            }
+            if(operation == null || operation.getGOperationPk() == 0) {
                 operation = operationDAO.getOperationCodeForStep(operationStep.getOperationCode(), businessUnitList,
                         operationStep.getPlanNumber(), operationStep.getPlanRevision(), operationStep.getOpcodeRevision());
             }
@@ -3219,9 +3220,6 @@ public class WorkOrderService {
         List<ShopDataBatchForReportDTO> shopDataBatchList = new ArrayList<>();
 
         for (SfeBatchRecords batchRecord : batchRecords) {
-            if(!"C".equals(batchRecord.getStatus())) {
-                continue;
-            }
             ShopDataBatchForReportDTO shopDataBatch = new ShopDataBatchForReportDTO();
             shopDataBatch.setBatchNumber(batchRecord.getBatchNumber());
             List<DataSegmentTypeReportDTO> dataSegmentTypesList = new ArrayList<>();
@@ -3287,16 +3285,48 @@ public class WorkOrderService {
                 shopDataBatchList.add(shopDataBatch);
             } else {
                 //Handle custom elements of Shop Data
-                if (!isNull(customElementList.getElements()) && !customElementList.getElements().isEmpty() && !isNullorEmpty(layoutObj)) {
+                if (!isNull(customElementList.getElements()) && !customElementList.getElements().isEmpty()) {
                     ObjectMapper mapper = new ObjectMapper();
                     try {
-                        JsonNode layoutJson = mapper.readTree(layoutObj);
-                        JsonNode uiElementList = !isNull(layoutJson)  ? layoutJson.get("customDataCaptureView") : null;
-                        if (!isNull(uiElementList)) {
-                            for (int i = 0; i < uiElementList.size(); i++) {
-                                JsonNode uiElement = uiElementList.get(i);
-                                CustomElementDTO customElement = customElementList.getElements().stream()
-                                        .filter(elem -> elem.getElementId() == uiElement.get("id").asLong()).findFirst().orElse(null);
+                        if (!isNullorEmpty(layoutObj)) {
+                            JsonNode layoutJson = mapper.readTree(layoutObj);
+                            JsonNode uiElementList = !isNull(layoutJson)  ? layoutJson.get("customDataCaptureView") : null;
+                            if (!isNull(uiElementList)) {
+                                for (int i = 0; i < uiElementList.size(); i++) {
+                                    JsonNode uiElement = uiElementList.get(i);
+                                    CustomElementDTO customElement = customElementList.getElements().stream()
+                                            .filter(elem -> elem.getElementId() == uiElement.get("id").asLong()).findFirst().orElse(null);
+                                    if (!isNull(customElement) && !"P".equals(customElement.getDataCaptureLevel())) {
+                                        SnCustomData customData = null;
+                                        if (!isNull(customElementDataList.getCustomElementsData()) && !customElementDataList.getCustomElementsData().isEmpty()) {
+                                            customData = customElementDataList.getCustomElementsData().stream().
+                                                    filter(element -> element.getElementId() == customElement.getElementId()
+                                                            && batchRecord.getBatchNumber().equals(element.getBatchNumber())).findAny().orElse(null);
+                                        }
+
+                                        List <SnAssetCustomData> assetCustomData = new ArrayList<>();
+                                        if ("recordAsset".equals(customElement.getElementType()) && !isNull(customData)
+                                                && !isNull(customElementDataList.getAssetCustomData()) && !customElementDataList.getAssetCustomData().isEmpty()) {
+                                            SnCustomData finalCustomData = customData;
+                                            assetCustomData = customElementDataList.getAssetCustomData().stream().
+                                                    filter(element -> finalCustomData.getSnCustomDataPk() == element.getSnCustomDataPk()).collect(Collectors.toList());
+                                        }
+
+                                        TimeLapseOperationDataResponseDTO timeLapseOperationData = null;
+                                        if ("timeLapseEvent".equals(customElement.getElementType()) && !isNull(timeLapseDataList)
+                                                && !isNull(timeLapseDataList.getTimeLapseOperationDataList()) && !timeLapseDataList.getTimeLapseOperationDataList().isEmpty()) {
+                                            timeLapseOperationData = timeLapseDataList.getTimeLapseOperationDataList().stream().
+                                                    filter(element -> batchRecord.getBatchNumber().equals(element.getBatchNumber())).findAny().orElse(null);
+                                        }
+                                        dataSegmentTypesList.add(reportService.getFormattedCustomDataForReport(customElement, operationPkForTimeLapse,
+                                                "shopData", customData, assetCustomData, batchRecord, timeLapseOperationData, modulePk));
+                                    }
+
+                                }
+                            }
+                        } else {
+                            for (int i = 0; i < customElementList.getElements().size(); i++) {
+                                CustomElementDTO customElement = customElementList.getElements().get(i);
                                 if (!isNull(customElement) && !"P".equals(customElement.getDataCaptureLevel())) {
                                     SnCustomData customData = null;
                                     if (!isNull(customElementDataList.getCustomElementsData()) && !customElementDataList.getCustomElementsData().isEmpty()) {
@@ -3322,7 +3352,6 @@ public class WorkOrderService {
                                     dataSegmentTypesList.add(reportService.getFormattedCustomDataForReport(customElement, operationPkForTimeLapse,
                                             "shopData", customData, assetCustomData, batchRecord, timeLapseOperationData, modulePk));
                                 }
-
                             }
                         }
                     } catch (Exception ex) {
