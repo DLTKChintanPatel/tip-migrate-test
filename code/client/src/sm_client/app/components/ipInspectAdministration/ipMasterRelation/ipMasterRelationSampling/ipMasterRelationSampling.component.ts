@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -68,7 +68,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     samplingHistoryListGridHelper: GridHelper;
 
     constructor(ipMasterRelationSamplingService: IpMasterRelationSamplingService,
-            ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService, router: Router) {
+            ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef) {
         super("ipMasterRelationSampling", tipSharedService.angularDataService, tipSharedService.navigationService, ipMasterRelationDomain, tipSharedService, router);
 
         this.ipMasterRelationSamplingService = ipMasterRelationSamplingService;
@@ -120,7 +120,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
         setTimeout( function () {
             self.dataLoading = false;
         }, 300 );
-        if (!isObjectNullOrEmpty(this.lang())) {
+        if (!isObjectNullOrEmpty(this.lang()) && this.ipMasterRelationSamplingListGridHelper) {
             this.ipMasterRelationSamplingListGridConfig = this.ipSampleLevelGetGridConfig( this );
         }
     }
@@ -531,6 +531,10 @@ export class IpMasterRelationSampling extends BaseComponentController implements
 
     getSamplingHistory() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ipMasterPk) {
+            // Clear previous data to prevent showing stale data
+            this.samplingHistoryList = [];
+            this.cdr.detectChanges();
+
             let params = {
                 "ipMasterPk":   this.domain.currentSelectedRecord.ipMasterPk,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
@@ -542,6 +546,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
                 } else {
                     this.ipMasterRelationSamplingHistListGridConfig = this.samplingHistoryListGetGridConfig();
                     this.samplingHistoryList = data.ipSampleLevelHistList;
+                    this.cdr.detectChanges();
                     showModal('#samplingAuditModal');
                 }
             });
