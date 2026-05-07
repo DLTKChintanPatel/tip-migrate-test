@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, viewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, viewChild, signal } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -39,6 +39,7 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
     currentSelectedRecord: GtTransRecordDTO;
 
     gtMasterViewTransactionGridComponent = viewChild.required<GridComponent>(GridComponent);
+    readonly refreshDataSource = signal<number>(0);
 
     constructor(private gtMasterViewTransactionService: GtMasterViewTransactionService,
         private gtMasterGridViewService: GtMasterGridViewService,
@@ -106,7 +107,7 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
                 } else {
                     this.viewTransactionListGridData = [];
                 }
-                this.domain.refreshDataSource.update(v => v + 1);
+                this.refreshDataSource.update(v => v + 1);
             }, error => {
                 // RACE CONDITION FIX: Check if error is still for the currently selected tool
                 const currentToolNum = this.domain.currentSelectedRecord()?.toolNum;
@@ -115,11 +116,11 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
                 }
 
                 this.viewTransactionListGridData = [];
-                this.domain.refreshDataSource.update(v => v + 1);
+                this.refreshDataSource.update(v => v + 1);
             });
         } else {
             this.viewTransactionListGridData = [];
-            this.domain.refreshDataSource.update(v => v + 1);
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 
