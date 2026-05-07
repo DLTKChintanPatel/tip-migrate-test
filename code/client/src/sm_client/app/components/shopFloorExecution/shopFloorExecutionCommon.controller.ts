@@ -7703,7 +7703,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             params.conditions = JSON.stringify(q);
             if (!this.tipSharedService.stateInfoService.getCurrentState().includes("/app/shopfloorexecution/sfelist")) {
                 if (!fromDashboard) {
-                    this.domain.current.lastQuery = params as any;
+                    this.domain.updateCurrentInfo(info => ({ ...info, lastQuery: params as any }));
+                    const gs = this.domain.gridStateInfo;
+                    gs.selectedHeaderRowIndex = null;
+                    gs.selectedHeaderRow = null;
+                    gs.shouldUpdateSelectionOnNextLoad = false;
+                    gs.allSelectedRows = [];
                 }
                 this.navigateToListTab();
             } else {
