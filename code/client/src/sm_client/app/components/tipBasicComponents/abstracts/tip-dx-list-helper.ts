@@ -227,14 +227,14 @@ export class TipDxListHelper {
             && this.selectedLayoutConfig
             && this.selectedLayoutConfig.configPk) {
             this.warningMessage.set(this.lang()?.DELETE_CONFIG_WARN);
-            showModal('#' + this.container + 'DeletePrompt');
+            setTimeout(() => showModal('#' + this.container + 'DeletePrompt'));
             this.selectedGridColumnsWithOriginalOrder = gridColumns;
             return;
         }
         if (this.selectedLayoutConfig && this.selectedLayoutConfig.configPk && !this.selectedLayoutConfig.canEdit && this.configList.length > 0) {
             $log.warn('You can not delete this public config.');
             this.warningMessage.set(this.lang()?.CAN_NOT_DELETE_WARN);
-            showModal('#' + this.container + 'Warn');
+            setTimeout(() => showModal('#' + this.container + 'Warn'));
             return;
         }
         if (this.selectedLayoutConfig && this.selectedLayoutConfig.configPk) {
@@ -400,12 +400,12 @@ export class TipDxListHelper {
             if (this.configListMap.get(config).configName === this.selectedLayoutConfig.configName) {
                 if (!confirm) {
                     this.warningMessage.set(this.lang()?.CONFIG_OVERWRITE_WARN);
-                    showModal('#' + this.container + 'SavePrompt');
+                    setTimeout(() => showModal('#' + this.container + 'SavePrompt'));
                     return;
                 } else {
                     if (!this.configListMap.get(config).canEdit) {
                         this.warningMessage.set(this.lang()?.CAN_NOT_CHANGE_WARN);
-                        showModal('#' + this.container + 'Warn');
+                        setTimeout(() => showModal('#' + this.container + 'Warn'));
                         return;
                     } else {
                         overWriteConfigPk = config;
@@ -428,7 +428,7 @@ export class TipDxListHelper {
         }
         if (this.selectedLayoutConfig.isPublic && securityGroups.length == 0) {
             this.warningMessage.set(this.lang()?.SELECT_SECURITY_GROUP);
-            showModal('#' + this.container + 'Warn');
+            setTimeout(() => showModal('#' + this.container + 'Warn'));
             return;
         }
         let configPk = this.selectedLayoutConfig.configPk || overWriteConfigPk;
