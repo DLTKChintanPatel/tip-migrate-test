@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -42,7 +42,8 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
 
     constructor(mdCategoryCodeFormViewService: MDCategoryCodeFormViewService, angularDataService: AngularDataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router,
+        private readonly cdr: ChangeDetectorRef) {
         super("mdCategoryCodeFormView",mdCategoryCodeFormViewService, angularDataService, messageDialogBoxService,navigationService, mdCategoryCodeDomain, tipSharedService, router);
         this.mdCategoryCodeFormViewService = mdCategoryCodeFormViewService;
         this.angularDataService = angularDataService;
@@ -67,6 +68,7 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.loadData();
             this.setUserAccess();
+            this.cdr.markForCheck();
         });
 
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
