@@ -1168,6 +1168,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         return this.loadMemoTextForLetter().then(() => {
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.standardView(), this.NCDrawerView(), this.popupView());
             this.updateUiElementDataSource();
+            this.refreshDataSource.update(v => v + 1);
         });
     }
 
