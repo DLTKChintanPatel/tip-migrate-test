@@ -73,11 +73,14 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
 
     ngOnInit(): void {
         super.onInit();
-        this.getEventTypeList();
+        if (this.logEventsQueryService.cachedEventTypeList) {
+            this.eventTypeList = this.logEventsQueryService.cachedEventTypeList;
+        } else {
+            this.getEventTypeList();
+        }
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         this.segmentMRUValues = this.angularDataService.getMRUList("segmentMRU");
-        this.eventTypeList = [ '' ];
     }
 
     ngOnDestroy(): void {
@@ -99,6 +102,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
                     this.eventTypeList = data.eventList.map(event => event.eventType);
                     this.eventTypeList = this.eventTypeList.sort((a, b) => a > b ? 1 : -1);
                     this.eventTypeList.splice(0, 0, '');
+                    this.logEventsQueryService.cachedEventTypeList = this.eventTypeList;
                 }
             }
         });
@@ -129,7 +133,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                this.domain.activeQuery = this.domain.active;
+                this.domain.activeQuery = this.domain.queryData.active;
                 this.domain.originalGridData = data.summaryList;
                 this.domain.currentRecordIndex = -1;
                 this.domain.currentSelectedRecord = null;
