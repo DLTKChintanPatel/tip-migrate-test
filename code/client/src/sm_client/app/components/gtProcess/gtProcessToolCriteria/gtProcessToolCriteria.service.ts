@@ -295,7 +295,11 @@ export class GtProcessToolCriteriaService {
                 "dataField": 'operationStatus',
                 "caption":   lang["CRITERIA_STATUS"],
                 "lookup" : {
-                    "dataSource":  self.domain.operationStatusList,
+                    "dataSource": function (options) {
+                        return {
+                            "store": self.domain.operationStatusList ? self.domain.operationStatusList : []
+                        };
+                    },
                     "valueExpr":   'statusCode',
                     "displayExpr": 'statusCode'
                 },
