@@ -3849,44 +3849,50 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 this.domain.ipSelectRow()?.ipsn
             )
         }));
-        this.resultsCommentsAttachSettings.update(() => ({
-            ...resultsSettings,
-            prevAttachGrp: resultsSettings.attachmentGrp,
-            dmWhereUsedDTOList: [],
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow()?.partNumber,
-                this.domain.selectedCriteria()?.critCode, "DM Template Toolbar", this.domain.ipSelectRow()?.ipsn)
-        }));
 
+        const resultsDmWhereUsedDTOList = [];
         for (let savedRow of this.domain.ipInspectInspectionGridData()) {
             let prevRow = this.ipInspectInspectionGridDataCopy?.find(row => row.ipNumResultPk == savedRow.ipNumResultPk);
             let tmpDmWhereUsedDTO = {
-                moduleType:     this.resultsCommentsAttachment()?.settings()?.moduleType,
-                businessUnit:   this.resultsCommentsAttachment()?.settings()?.businessUnit,
+                moduleType:     resultsSettings?.moduleType,
+                businessUnit:   resultsSettings?.businessUnit,
                 partAssetNum:   this.domain.ipSelectRow()?.partNumber,
                 critTaskSerial: savedRow.critCode,
                 seqSuppNum:     this.domain.ipSelectRow()?.ipsn?.toString(),
                 attachBarName:  "Result Remarks",
             }
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
-                this.resultsCommentsAttachment().settings().dmWhereUsedDTOList.push({
+                resultsDmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
                     attachmentGrp: savedRow.resultAttachmentGrp,
-                    moduleType:    this.resultsCommentsAttachment().settings().moduleType,
-                    businessUnit:  this.resultsCommentsAttachment().settings().businessUnit,
                     ...tmpDmWhereUsedDTO
                 });
             }
             // Add dto for Skill Override attchments
             if (!prevRow || savedRow.overrideAttachmentGrp != prevRow.overrideAttachmentGrp) {
-                this.resultsCommentsAttachment().settings().dmWhereUsedDTOList.push({
+                resultsDmWhereUsedDTOList.push({
                     prevAttachGrp: 0,
                     attachmentGrp: savedRow.overrideAttachmentGrp,
-                    moduleType:    this.resultsCommentsAttachment().settings().moduleType,
-                    businessUnit:  this.resultsCommentsAttachment().settings().businessUnit,
+                    moduleType:    resultsSettings?.moduleType,
+                    businessUnit:  resultsSettings?.businessUnit,
                 });
             }
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsCommentsAttachment(), this.instructionEditAttachment()]);
+
+        const completedResultsSettings: TipAttachmentSettings = {
+            ...resultsSettings,
+            prevAttachGrp: resultsSettings.attachmentGrp,
+            dmWhereUsedDTOList: resultsDmWhereUsedDTOList,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow()?.partNumber,
+                this.domain.selectedCriteria()?.critCode, "DM Template Toolbar", this.domain.ipSelectRow()?.ipsn)
+        };
+        this.resultRemarksAttachSettings.update(() => completedResultsSettings);
+
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [completedResultsSettings, this.instructionAttachSettings()],
+            this.resultsCommentsAttachment().attachmentService,
+            this.resultsCommentsAttachment().lang()
+        );
     }
 
     validateSerialNumberforMeasurement(rows: InspectionSaveCritDTO[]) {
@@ -3936,6 +3942,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     updateResult(value: string): void {
         this.domain.selectedCriteria.update(criteria => ({...criteria, result: value}));
+        this.domain.ipInspectInspectionGridData()[this.domain.selectedRowIndex].result = value;
     }
 
     processInstructions ( rowData ) {
