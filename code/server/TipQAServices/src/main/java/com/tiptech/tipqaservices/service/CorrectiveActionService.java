@@ -2085,6 +2085,15 @@ public class CorrectiveActionService extends BaseDAO {
         if (isNullorEmpty(calineCaCoUpdate.getHumanFactorContribution())) {
             calineCaCoUpdate.setHumanFactorContribution("F");
         }
+        if (isNullorEmpty(calineCaCoUpdate.getIsCauseTextRevised())) {
+            calineCaCoUpdate.setIsCauseTextRevised("F");
+        }
+        if (isNullorEmpty(calineCaCoUpdate.getIsCaTextRevised())) {
+            calineCaCoUpdate.setIsCaTextRevised("F");
+        }
+        if (isNullorEmpty(calineCaCoUpdate.getIsPreventTextRevised())) {
+            calineCaCoUpdate.setIsPreventTextRevised("F");
+        }
     }
 
     public CalineClsListDTO saveClosure(CalineClsListDTO req) throws Exception {
@@ -2537,10 +2546,8 @@ public class CorrectiveActionService extends BaseDAO {
                 return ;
             }
             if(isConsolidated) {
-                List<String> currentLetterList = new ArrayList<>();
-                currentLetterList.add(calineCaCo.getCaLetter());
-                List<CaTaskPlan> currentLetterPlans = caTaskPlanDAO.getCaTaskPlans(correct.getBusinessUnit(), correct.getCasn(), currentLetterList);
-                if(!currentLetterPlans.isEmpty()) {
+                List<CaTaskPlan> anyExistingPlans = caTaskPlanDAO.getCaTaskPlans(correct.getBusinessUnit(), correct.getCasn(), new ArrayList<>());
+                if(!anyExistingPlans.isEmpty()) {
                     return ;
                 }
             }
@@ -3021,15 +3028,21 @@ public class CorrectiveActionService extends BaseDAO {
     private BaseDTO hasTaskPlans(Correct carecord, CaTypeHistDTO caType) throws Exception {
         BaseDTO response = new BaseDTO();
         List<CaTaskPlan> allTaskPlans = caTaskPlanDAO.getCaTaskPlans(carecord.getBusinessUnit(), carecord.getCasn(), new ArrayList<>());
+        boolean isConsolidated = "T".equals(caType.getConsolidateTaskPlan());
         Set<String> letterWithTaskPlan = new HashSet<>();
         for (CaTaskPlan tp : allTaskPlans) {
             letterWithTaskPlan.add(tp.getCaLetter());
         }
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(carecord.getBusinessUnit(), carecord.getCasn());
         for (int i = 0; i < calineCaCo.size(); i++) {
-            if ("F".equals(caType.getDisableTaskPlan()) && "T".equals(calineCaCo.get(i).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(calineCaCo.get(i).getCaLetter())) {
-                response.setMessage("INSERT_TASK_PLAN_WARN");
-                return response;
+            if ("F".equals(caType.getDisableTaskPlan()) && "T".equals(calineCaCo.get(i).getDetailTaskPlanReq())) {
+                if (isConsolidated && letterWithTaskPlan.isEmpty()) {
+                    response.setMessage("INSERT_TASK_PLAN_WARN");
+                    return response;
+                } else if (!isConsolidated && !letterWithTaskPlan.contains(calineCaCo.get(i).getCaLetter())) {
+                    response.setMessage("INSERT_TASK_PLAN_WARN");
+                    return response;
+                }
             }
         }
         if ("F".equals(caType.getDisableTaskPlan()) && caType.getMustCompleteAssignTo().equals("T") && calineCaCo.size() > 0) {

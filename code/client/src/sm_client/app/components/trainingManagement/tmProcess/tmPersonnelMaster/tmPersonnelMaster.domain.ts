@@ -187,7 +187,7 @@ export class TmPersonnelMasterDomain extends PaginatedGridDomain<TmPersonnelDTO,
     }
 
     isTransitionInEditModeAllowed(url: string) {
-        let allowedUrls: string[] = ["tmpersonnelmaster.personnelmaster", "tmpersonnelmaster.tmbusinessunit"];
+        let allowedUrls: string[] = ["tmpersonnelmaster/personnelmaster", "tmpersonnelmaster/tmbusinessunit"];
         let allowedTransition = false;
 
         allowedUrls.forEach(item => {

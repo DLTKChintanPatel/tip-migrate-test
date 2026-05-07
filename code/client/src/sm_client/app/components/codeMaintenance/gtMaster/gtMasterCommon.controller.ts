@@ -189,6 +189,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                                 if (message == "DUPLICATE_GTMASTER") {
                                     this.focusId = 'toolNum';
                                     this.warningMessage = this.lang().DUPLICATE_GTMASTER;
+                                    this.domain.refreshDataSource.update(v => v + 1);
                                     showModal('#warningMessGTMasterIdentification');
                                 } else {
                                     this.handleValidationErrors(message);
@@ -248,6 +249,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     handleValidationErrors(message, isFromCopyWizard = false) {
         if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
             this.warningMessage = message;
+            this.domain.refreshDataSource.update(v => v + 1);
             showModal('#warningMessGTMasterIdentification');
         } else {
             this.warningMessage = '';
@@ -1153,7 +1155,7 @@ export class GtMasterCommonController extends BaseComponentController  {
 
 
     getAssetClassificationList() {
-        if (!this.domain.assetClassificationList()) {
+        if (!this.domain.assetClassificationList().length) {
             let params: GtToolClassRequestDTO = {
                 "status":       "A",
                 "businessUnit": this.userData.businessUnit
@@ -1175,7 +1177,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     getAssetStatusList() {
-        if (!this.domain.assetStatusList()) {
+        if (!this.domain.assetStatusList().length) {
             let params: GetAssetStatusListRequestDTO = {
                 "rStatus":       "A",
                 "businessUnit": this.userData.businessUnit
@@ -1193,6 +1195,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                         }
 
                         this.generateListStatusWithRecalDueDate();
+                        this.domain.refreshDataSource.update(v => v + 1);
                     }
                 } );
         } else {

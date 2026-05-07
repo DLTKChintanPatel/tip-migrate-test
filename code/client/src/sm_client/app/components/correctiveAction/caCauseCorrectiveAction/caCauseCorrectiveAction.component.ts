@@ -3179,22 +3179,31 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	}
 
 	updateAttachmentSettingsInUIElements(): void {
-		let causeElement = this.lookUpUIElementById().get('causeDescription');
-		if (causeElement) {
-			causeElement.attachmentSettings = this.causeAttachSettings;
-		}
-		let correctiveElement = this.lookUpUIElementById().get('correctiveActionDescription');
-		if (correctiveElement) {
-			correctiveElement.attachmentSettings = this.correctiveActionAttachSettings;
-		}
-		let preventiveElement = this.lookUpUIElementById().get('preventiveActionDescription');
-		if (preventiveElement) {
-			preventiveElement.attachmentSettings = this.preventiveActionAttachSettings;
-		}
-		let containmentElement = this.lookUpUIElementById().get('containmentText');
-		if (containmentElement) {
-			containmentElement.attachmentSettings = this.containmentAttachSettings;
-		}
+		// BUG FIX [2655310]: lookUpUIElementById maps to original elements built at layout load time.
+		// The caLineItem effect creates spread copies in the view signals — tip-qa-ui holds those copies.
+		// Search current view signal arrays so the correct element object is updated regardless of
+		// whether the effect ran before or after this method.
+		const allCurrentViews = [
+			...this.generalView(),
+			...this.subTierSupplierView(),
+			...this.causeDescriptionView(),
+			...this.correctiveActionDescView(),
+			...this.preventiveActionDescView(),
+			...this.containmentActionView(),
+			...this.rootCauseView(),
+			...this.humanFactorView(),
+			...this.firstPassYieldView(),
+			...this.permanentView(),
+			...this.adminDrawerView()
+		];
+		const causeElement = allCurrentViews.find(el => el.id === 'causeDescription');
+		if (causeElement) { causeElement.attachmentSettings = this.causeAttachSettings; }
+		const correctiveElement = allCurrentViews.find(el => el.id === 'correctiveActionDescription');
+		if (correctiveElement) { correctiveElement.attachmentSettings = this.correctiveActionAttachSettings; }
+		const preventiveElement = allCurrentViews.find(el => el.id === 'preventiveActionDescription');
+		if (preventiveElement) { preventiveElement.attachmentSettings = this.preventiveActionAttachSettings; }
+		const containmentElement = allCurrentViews.find(el => el.id === 'containmentText');
+		if (containmentElement) { containmentElement.attachmentSettings = this.containmentAttachSettings; }
 	}
 
 	refreshAllAttachmentBars(): void {

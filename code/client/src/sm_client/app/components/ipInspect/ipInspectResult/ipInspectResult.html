@@ -250,7 +250,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
+                {{warningMessage()}}
             </div>
             <div class="modal-footer">
                 <button id='ipInspectResultButton32' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
@@ -403,7 +403,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
+                {{warningMessage()}}
             </div>
             <div class="modal-footer">
                 <button id='ipInspectResultButton43' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalContinue()">{{lang().YES}}</button>
@@ -417,7 +417,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
+                {{warningMessage()}}
             </div>
             <div class="modal-footer">
                 <button id='ipInspectResultButton45' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warnClick()">{{lang().OK}}</button>
@@ -513,7 +513,7 @@
             <div class="modal-body" style="white-space:pre-line;" > 
                 <!-- ng-trim="false" -->
                 <div>
-                    {{warningMessage}}
+                    {{warningMessage()}}
                 </div>
                 <div>
                     <textarea id="additionalToolsWarnInfo" class="form-control" [readonly]="true" [(ngModel)]="critListMessage"></textarea>
@@ -533,7 +533,7 @@
             <div class="modal-body" style="white-space:pre-line;" >
                 <!-- ng-trim="false" -->
                 <div>
-                    {{warningMessage}}
+                    {{warningMessage()}}
                 </div>
                 <div>
                     <textarea id="additionalToolsPrevInfo" class="form-control" [readonly]="true" [(ngModel)]="critListMessage"></textarea>
@@ -615,7 +615,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
+                {{warningMessage()}}
             </div>
             <div class="modal-footer">
                 <button id='ipInspectResultButton55' type="button" class="btn btn-default"  attr.title="{{lang().YES}}" (click)="useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ lang().YES}}</div></button>

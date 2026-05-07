@@ -125,12 +125,16 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
 
     triggerReport() {
         let res = this.validate();
-        if (res.success) {
-            this.downloadReport();
-        } else {
+        if (!res.success) {
             this.warningMessage = res.messages.join("\n");
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            return;
         }
+        this.validatePartNumber().then(isValid => {
+            if (isValid) {
+                this.downloadReport();
+            }
+        });
     }
 
     validate() {
@@ -216,26 +220,31 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
         });
     }
 
-    validatePartNumber () {
-        if (this.record.partNumber) {
-            let params : FindPartNumberRequestDTO = {
-                "partNumber":             this.record.partNumber,
-                "intervalControlledItem": 'T',
-                "availableForMtbf":       'T',
-                "businessUnit":           this.userData.businessUnit
-            };
+    validatePartNumber(): Promise<boolean> {
+        if (!this.record.partNumber) {
+            return Promise.resolve(true);
+        }
+        let params: FindPartNumberRequestDTO = {
+            "partNumber":             this.record.partNumber,
+            "intervalControlledItem": 'T',
+            "availableForMtbf":       'T',
+            "businessUnit":           this.userData.businessUnit
+        };
+        return new Promise<boolean>(resolve => {
             this.mtbfReportingService.getPartNumberList(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    resolve(false);
+                } else if (!data.gItemMasterList || data.gItemMasterList.length == 0) {
+                    this.messageDialogBoxService.show(this.getVariMessage('ENTER_A_VALID_PART_NUMBER_WITH_AVAILABLE_FOR_MTBF_REPORTING_SET'), MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.doFocus('#partNumber');
+                    });
+                    resolve(false);
                 } else {
-                    if (!data.gItemMasterList || data.gItemMasterList.length == 0) {
-                        this.messageDialogBoxService.show(this.getVariMessage('ENTER_A_VALID_PART_NUMBER_WITH_AVAILABLE_FOR_MTBF_REPORTING_SET'), MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.doFocus('#partNumber');
-                        });
-                    }
+                    resolve(true);
                 }
             });
-        }
+        });
     }
 
     openModelNumberFindForm() {

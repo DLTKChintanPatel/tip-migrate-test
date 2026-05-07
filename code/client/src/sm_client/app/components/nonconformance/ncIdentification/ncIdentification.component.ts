@@ -1595,6 +1595,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (!this.validData) {
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
+                return;
             }
 
             if (Number(this.ncRecord.ncQtyNc) > Number(this.ncRecord.ncLotQty)) {
@@ -1604,6 +1605,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.focusId = 'ncQtyNc';
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
+                return;
             } else {
                 this.lookUpUIElementById.get("ncQtyNc").drawRedBorder = false;
             }
@@ -1615,6 +1617,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.focusId = 'ncQtyInsp';
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
+                return;
             } else {
                 this.lookUpUIElementById.get("ncQtyInsp").drawRedBorder = false;
             }
@@ -1625,6 +1628,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.warningMessage = this.lang().PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     resolve(false);
+                    return;
                 }
             }
 
@@ -1633,6 +1637,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.focusId = 'ncSummary';
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
+                return;
             }
 
             if(this.ncType.lockDateCreFld != 'T' && isNullOrUndefined(this.ncRecord.ncDateCreat)) {
@@ -1640,12 +1645,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.focusId = 'ncDateCreat';
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
+                return;
             }
 
             if (!this.isOwnerValid) {
                 this.warningMessage = this.getVariMessage("INVALID_OWNER");
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
+                return;
             }
 
             if (this.ncType && this.ncType.validateRouting && 'N' != this.ncType.validateRouting && this.stateParams.fromModule != 'IP') {
@@ -3377,6 +3384,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncIdentificationService.getGTMasterRecord(params).subscribe(data => {
             if (data) {
                 this.ncRecord.ncToolDesc = data.toolNumDesc;
+                this.refreshDataSource.update(v => v + 1);
             }
         });
     }
@@ -3395,7 +3403,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     checkNcQuantity(): void {
         // Bug 2522419 Fix: Handle multiple associated work orders
-        if (!listNullOrEmpty(this.associatedWoListGridData())) {
+        // Bug 2656828 Fix: Use length > 1 instead of !listNullOrEmpty because Bug 2494607 now always
+        // injects the primary WO into associatedWoListGridData. A list with only 1 entry means single
+        // WO scenario and must fall through to the else-if branch to preserve user-edited lot qty.
+        if (this.associatedWoListGridData().length > 1) {
             // Calculate total lot qty and NC qty from all associated work orders
             let totalLotQty = 0;
             let totalNcQty = 0;
@@ -5117,6 +5128,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.unitOfMeasure = "";
         this.ncRecord.ncDrawNum = "";
         this.updateSupplierAndSiteCodeField();
+        this.refreshDataSource.update(v => v + 1);
     }
 
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
@@ -5203,6 +5215,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.updateSiteCode();
         this.isPoValid.set(true);
         this.loadPartNumberDetails(this.ncRecord.ncPn);
+        this.refreshDataSource.update(v => v + 1);
     }
 
     setTraceabilityDisabled(data: PartNumberResponseDTO): void {
@@ -5943,6 +5956,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.serialPattern.set(rec.patternNumber? rec.patternNumber : "");
         this.setFactoryCode(rec.factoryCode);
         this.dmWhereUsedDataChanged.set(true);
+        this.refreshDataSource.update(v => v + 1);
     }
 
     setFactoryCode(factoryCode): void {
@@ -7877,6 +7891,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     } else {
                         this.ncRecord.workCenterDesc = "";
                     }
+                    this.refreshDataSource.update(v => v + 1);
                 }
             });
         } else {
@@ -8576,9 +8591,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     isValidStepOrder(isSubStepOrder: boolean = false): Promise<boolean> {
         if(!this.ncRecord.workOrder) {
             let warningMessage = this.getVariMessage("PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING");
-            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                return Promise.resolve(false);
-            })
+            return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                return false;
+            });
         }
 
         let params : GetGWorkOrderOperationStepsListRequestDTO = {
@@ -8630,6 +8645,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     let exist: boolean = relations.some(rel => rel.factoryCode == this.ncRecord.ncFactoryCode);
                     if (!exist) {
                         this.ncRecord.ncFactoryCode = "";
+                        this.refreshDataSource.update(v => v + 1);
                         this.showMessageBox("FACTORY_INVALID_AGAINST_LOCATION", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 }
@@ -8648,6 +8664,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     let exist: boolean = relations.some(rel => rel.workCenter == this.ncRecord.workCenter);
                     if (!exist) {
                         this.ncRecord.workCenter = "";
+                        this.refreshDataSource.update(v => v + 1);
                         this.showMessageBox("WORK_CENTER_INVAILD_AGAINST_LOCATION", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 }

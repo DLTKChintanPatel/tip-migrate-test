@@ -413,6 +413,12 @@ export class DmProcessCommonController extends BaseComponentController {
         elementToView.dataSource = this.customElementData();
         elementToView.ngChangeEvent = this.dataUpdated.bind(this);
         elementToView.zoomMemoEvent = this.domain.openZoomMemoForm;
+        // Bug #2599197: Allow setupEmptyTableCleanup to write the clean settled value back
+        // to the customElementData signal so syncUiElementsWithDomainData picks up the clean
+        // value instead of re-creating element objects with the pre-cleanup dirty value.
+        elementToView.updateDataSignal = (key: string, val: any) => {
+            this.customElementData.update(data => ({...data, [key]: val}));
+        };
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';

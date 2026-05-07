@@ -62,6 +62,8 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
     get isLoading(): boolean { return this.isLoadingSignal(); }
     set isLoading(value: boolean) { this.isLoadingSignal.set(value); }
 
+    private sfePriorityEdited: boolean = false;
+
     // Signal-based ViewChild
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     projectFindFormComponent = viewChild<ProjectFindFormComponent>(ProjectFindFormComponent);
@@ -148,8 +150,8 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
     }
 
     onConstructor(): void {
-    
         this.recordEdited = false;
+        this.sfePriorityEdited = false;
         this.sfePriority = {};
         this.curresntSfePriority = {};
         this.loadData();
@@ -194,6 +196,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
 
     dataChanged(): void {
         this.recordEdited = true;
+        this.sfePriorityEdited = true;
     }
 
     setSfePriority(sfePriorityData: SfePriorityResponseDTO) {
@@ -204,7 +207,10 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
 
     cancelChange(): void {
         this.recordEdited = false;
+        this.sfePriorityEdited = false;
         this.sfePriority = lodash.cloneDeep(this.curresntSfePriority);
+        this.workOrderData = lodash.cloneDeep(this.getCurrentSelectedWorkOrder());
+        this.domain.recordEdited = false;
     }
 
     getCurrentSelectedWorkOrder(): WorkOrderQueryResultMod {
@@ -239,12 +245,24 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.setSfePriority(data);
-                    this.recordEdited = false;
+                    this.sfePriorityEdited = false;
+                    if (!this.domain.recordEdited) {
+                        this.recordEdited = false;
+                    }
                     this.domain.currentGridResults[this.domain.currentWoRecordIndex].priority = this.sfePriority.priority;
                     this.domain.currentGridResults[this.domain.currentWoRecordIndex].prioritySequence = this.prioritySequence;
                     this.domain.selectedListRow = lodash.cloneDeep(this.domain.currentGridResults[this.domain.currentWoRecordIndex]);
                 }
             });
+    }
+
+    save(): void {
+        if (this.domain.recordEdited) {
+            this.saveRecord();
+        }
+        if (this.sfePriorityEdited) {
+            this.saveSfePriorityRecord();
+        }
     }
 
     openDeleteConfirmModal(): void {
@@ -309,6 +327,9 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
                     ...data.workOrder
                 };
                 this.domain.recordEdited = false;
+                if (!this.sfePriorityEdited) {
+                    this.recordEdited = false;
+                }
                 this.getProjectData(false);
             }
         });
@@ -368,6 +389,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
     dataChangedForWO(): void {
         if (!this.isLoading) {
             this.domain.recordEdited = true;
+            this.recordEdited = true;
         }
     }
 }
