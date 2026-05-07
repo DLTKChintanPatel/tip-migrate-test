@@ -47,15 +47,15 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
     relationService: DmAssociatedCustomerService;
 
     // Signal properties (internal use)
-    private _selectedRelationIndex = signal<number>(0);
-    private _selectedRelation = signal<DmCustomersDTO>({});
-    private _selectedRelationOriginalData = signal<DmCustomersDTO>({});
-    private _relationIsScreenReadOnly = signal<boolean>(false);
-    private _isCreatingNewRelation = signal<boolean>(false);
-    private _disableDeleteButton = signal<boolean>(false);
-    private _selectMultipleRelation = signal<boolean>(false);
-    private _gridData = signal<DmCustomersDTO[]>([]);
-    private _gridConfig = signal<TipGridConfig<DmCustomersDTO>>(null);
+    protected _selectedRelationIndex = signal<number>(0);
+    protected _selectedRelation = signal<DmCustomersDTO>({});
+    protected _selectedRelationOriginalData = signal<DmCustomersDTO>({});
+    protected _relationIsScreenReadOnly = signal<boolean>(false);
+    protected _isCreatingNewRelation = signal<boolean>(false);
+    protected _disableDeleteButton = signal<boolean>(false);
+    protected _selectMultipleRelation = signal<boolean>(false);
+    protected _gridData = signal<DmCustomersDTO[]>([]);
+    protected _gridConfig = signal<TipGridConfig<DmCustomersDTO>>(null);
 
     // Interface-compatible getters/setters
     get selectedRelationIndex(): number { return this._selectedRelationIndex(); }
@@ -299,10 +299,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
             "businessUnit":   this.userData.businessUnit,
             "notification":   "T",
         };
-        this._gridData.update(grid => {
-            grid.push(newRelation);
-            return grid;
-        });
+        this._gridData.update(grid => [...grid, newRelation]);
         this._selectedRelation.set(newRelation);
         this._selectedRelationIndex.set(this._gridData().length - 1);
         let dataGrid = this.dataGrid().getGridInstance();
@@ -311,10 +308,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
 
     cancelRelationChanges(): void {
         if (this._isCreatingNewRelation()) {
-            this._gridData.update(grid => {
-                grid.splice(grid.length - 1, 1);
-                return grid;
-            });
+            this._gridData.update(grid => grid.slice(0, -1));
             if (this._gridData().length > 0) {
                 this._selectedRelationIndex.set(0);
                 this._selectedRelation.set(this._gridData()[this._selectedRelationIndex()]);
@@ -322,11 +316,12 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                 dataGrid.selectRowsByIndexes([this._selectedRelationIndex()]);
             }
         } else {
-            this._selectedRelation.set(this._selectedRelationOriginalData());
             this._gridData.update(grid => {
-                grid[this._selectedRelationIndex()] = this._selectedRelationOriginalData();
-                return grid;
+                const newGrid = [...grid];
+                newGrid[this._selectedRelationIndex()] = this._selectedRelationOriginalData();
+                return newGrid;
             });
+            this._selectedRelation.set(this._selectedRelationOriginalData());
         }
         this._isCreatingNewRelation.set(false);
         this.domain.updateRelationDataEditFlag(false);
@@ -362,9 +357,13 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                             //     this.gridData[index] = data.caTypeTaskPlanTempRelRecord;
                             // }
                             this._gridData.update(grid => {
-                                grid[this._selectedRelationIndex()].whoModified = this.userData.loginId;
-                                grid[this._selectedRelationIndex()].dateModified = dateToFrmtDate(this.todayDate());
-                                return grid;
+                                const newGrid = [...grid];
+                                newGrid[this._selectedRelationIndex()] = {
+                                    ...newGrid[this._selectedRelationIndex()],
+                                    whoModified: this.userData.loginId,
+                                    dateModified: dateToFrmtDate(this.todayDate())
+                                };
+                                return newGrid;
                             });
                             this._isCreatingNewRelation.set(false);
                             this.domain.updateRelationDataEditFlag(false);
@@ -423,10 +422,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         if (this._gridData() && this._gridData().length > 0) {
             let index = this._gridData().indexOf(this._selectedRelation());
             if (index != -1) {
-                this._gridData.update(grid => {
-                    grid.splice(index, 1);
-                    return grid;
-                });
+                this._gridData.update(grid => grid.filter((_, i) => i !== index));
                 if (this._gridData().length > 0) {
                     if (this._gridData().length == index) {
                         this._selectedRelationIndex.update(i => i - 1);
@@ -440,10 +436,11 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                 }
             }
         }
-        this.domain.dmData.update(dmData => {
-            dmData.customers = lodash.cloneDeep(this._gridData());
-            return dmData;
-        });
+        this.domain.updateRelationDataEditFlag(false);
+        this.domain.dmData.update(dmData => ({
+            ...dmData,
+            customers: lodash.cloneDeep(this._gridData())
+        }));
         this.domain.makeDmCopy();
     }
 

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -160,6 +160,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         "mappedFieldRelPk": number,
     }[];
     charManageDrawerView: TipQaUiElement[] = [];
+    refreshDataSource = signal<number>(0);
     lookUpUIElementById: Map<string | number, TipQaUiElement>;
     sortableOptionsHeaderDrawer: { disabled: boolean; };
     methodElementArrayList: { id: string; name: string; }[] = [];
@@ -393,6 +394,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     } else {
                         this.partNumberHeaderInfo.partNumberList = data.partNumberList;
                         this.partNumberHeaderInfo.savePartNumberRelList = false;
+                        this.refreshDataSource.update(v => v + 1);
                     }
                 });
         }
@@ -1737,26 +1739,31 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     processCodeFindFormGridClickOK(selectedRow) {
         this.charManagementRecord.processCode = selectedRow[0].processCode;
+        this.refreshDataSource.update(v => v + 1);
         this.dataModified();
     }
 
     operationFindGridClickOK(selectedRow: OperationFindFormEvent) {
         this.charManagementRecord.operationCode = selectedRow[0].operationCode;
+        this.refreshDataSource.update(v => v + 1);
         this.dataModified();
     }
 
     poNumberFindFormGridClickOK(selectedRow) {
         this.charManagementRecord.poNumber = selectedRow[0].poNumber;
         this.charManagementRecord.poLine = selectedRow[0].poLine;
+        this.refreshDataSource.update(v => v + 1);
         this.dataModified();
     }
 
     manufacturerFindFormGridClickOK(selectedRow) {
         this.charManagementRecord.manufacturer = selectedRow[0].manufacturer;
+        this.refreshDataSource.update(v => v + 1);
     }
 
     customerFindFormGridClickOK(selectedRow) {
         this.charManagementRecord.customerNumber = selectedRow[0].customer;
+        this.refreshDataSource.update(v => v + 1);
         this.dataModified();
     }
 
@@ -1848,6 +1855,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (this.userData.restrictSupplier) {
             this.charManagementRecord.siteCodeList = this.charManagementRecord.supplier ? this.charManagementRecord.supplier : [];
             this.charManagementRecord.siteCodeList.sort();
+            this.refreshDataSource.update(v => v + 1);
         } else {
             this.validateSupplierAndGetSiteCodes();
         }
@@ -1863,6 +1871,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             this.charManagementFormViewService.validateSupplier(params).subscribe(data => {
                 this.charManagementRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 this.charManagementRecord.siteCodeList.sort();
+                this.refreshDataSource.update(v => v + 1);
             });
         }
     }
@@ -3611,18 +3620,18 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (!criteriaScope.domain) {
             criteriaScope.domain = {};
         }
-        criteriaScope.domain.riSetup = this.domain.riSetup;
-        criteriaScope.domain.currentSelectedRecord = this.currentCritRecord;
-        criteriaScope.domain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
+        criteriaScope.domain.riSetup.set(this.domain.riSetup);
+        criteriaScope.domain.currentSelectedRecord.set(this.currentCritRecord);
+        criteriaScope.domain.requiredToolsList.set(this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : []);
     }
 
     prepareIpDomain(criteriaScope) {
         if (!criteriaScope.domain) {
             criteriaScope.domain = {};
         }
-        criteriaScope.domain.ipSetup = this.domain.ipSetup;
-        criteriaScope.domain.currentSelectedRecord = this.currentCritRecord;
-        criteriaScope.domain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
+        criteriaScope.domain.ipSetup.set(this.domain.ipSetup);
+        criteriaScope.domain.currentSelectedRecord.set(this.currentCritRecord);
+        criteriaScope.domain.requiredToolsList.set(this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : []);
     }
 
     scopeApply() {
@@ -4079,6 +4088,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     headerPartNumberRelationGridUpdated() {
         this.partNumberHeaderInfo.savePartNumberRelList = true;
+        this.refreshDataSource.update(v => v + 1);
         this.dataModified();
     }
 

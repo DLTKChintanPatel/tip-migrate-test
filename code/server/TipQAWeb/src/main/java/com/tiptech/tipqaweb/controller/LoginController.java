@@ -399,6 +399,11 @@ public class LoginController {
             }
             logger.info("credential loginid:"+ loginId);
             requestDTO.setLoginId(loginId);
+            if (!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getBusinessUnit())) {
+                requestDTO.setBusinessUnit(userLoginRequestDTO.getBusinessUnit());
+            } else if (!isNull(userInfo) && userInfo.getBusinessUnit() != null) {
+                requestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+            }
             String relayState = principal.getFirstAttribute("relayState");
             logger.info("SAML Login Enabled");
             samlAuthEnabled = true;

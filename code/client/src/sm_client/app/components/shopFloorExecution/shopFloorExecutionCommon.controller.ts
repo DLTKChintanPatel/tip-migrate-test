@@ -5193,6 +5193,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
                     } else {
                         showModal("#notWitnessedQuantityPrev");
+                        this.refreshDataSource.update(v => v + 1);
                     }
                     this.resolveSingleStepCompletionPromise(false);
                     rejectFunc();
@@ -5781,6 +5782,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal('#notWitnessedSnPrev');
+                this.refreshDataSource.update(v => v + 1);
             } else {
                 if (objectIsEmpty(groupManagementInfo)) {
                     this.domain.selectedWorkOrderData.workOrderStatus = 'CMP';
@@ -6001,7 +6003,11 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     getOperationNotesData(groupManagementInfo?: OperationStepBatchDTO): void {
         let operationStepObj = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo : this.domain.currentOperationInfo.woOperationStepRecord;
         if (operationStepObj) {
-            this.domain.operationAttachSettings.attachmentGrp = operationStepObj.stepOrderAttachmentGrp;
+            // Replace the reference so the signal-input on <tip-attachment-bar> picks up the new attachmentGrp.
+            this.domain.operationAttachSettings = {
+                ...this.domain.operationAttachSettings,
+                attachmentGrp: operationStepObj.stepOrderAttachmentGrp
+            };
             this.domain.savedAttachmentGroupForCurrentOpStep = this.domain.operationAttachSettings.attachmentGrp;
             let request = {
                 "stepSn":       operationStepObj.stepSn,
@@ -6015,6 +6021,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     } else {
                         this.domain.operationNotes = data;
                         this.domain.setSfeOperationNotesData(data);
+                        if (data.attachmentGrp !== undefined) {
+                            this.domain.operationAttachSettings = {
+                                ...this.domain.operationAttachSettings,
+                                attachmentGrp: data.attachmentGrp
+                            };
+                            this.domain.savedAttachmentGroupForCurrentOpStep = data.attachmentGrp;
+                        }
+                        this.refreshDataSource.update(n => n + 1);
                         this.isOperationNotesEdited.set(false);
                         this.addRedBorderToShopDataButton();
                     }
@@ -6622,6 +6636,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
                     } else {
                         showModal("#notWitnessedQuantityPrev");
+                        this.refreshDataSource.update(v => v + 1);
                     }
                     this.resolveSingleStepCompletionPromise(false);
                     return Promise.reject();
@@ -8496,6 +8511,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.storeTempSNsForPartialCompleteModal();
             }
             showModal("#serialCompletionModal");
+            this.refreshDataSource.update(v => v + 1);
         });
     }
 

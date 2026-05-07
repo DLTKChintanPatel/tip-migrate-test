@@ -190,7 +190,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     }
 
     getIpPwAdmin () {
-        if ( !this.domain.ipPwadmin()) {
+        if ( !this.domain.ipPwadmin() || !this.domain.ipPwadmin()?.ipPwadminPk) {
             this.specificCriteriaService.getIPPwAdmin().subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( "getIpPwAdmin: ", data );
                 if ( data.message ) {

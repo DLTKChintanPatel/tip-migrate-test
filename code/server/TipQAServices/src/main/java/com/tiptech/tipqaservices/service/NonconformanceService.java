@@ -8818,27 +8818,7 @@ public class NonconformanceService {
         // Create a map to store serials for each closure letter
         Map<String, List<SerialDTO>> closureLetterSerialsMap = new HashMap<>();
 
-        // First, add all IP serials to the serialList
-        for (SerialDTO ipSerial : ipResponse.getSerialList()) {
-            SerialNumberSaveDTO temp = new SerialNumberSaveDTO(ipSerial.getSerialNum(),
-                    ipSerial.getMrpStatus(), ipSerial.getIpTransactSn(), ipSerial.getLotCode(),
-                    ipSerial.getHeatCode(), ipSerial.getDateCode(), ipSerial.getIpTransactPk());
-            temp.setQuantity(ipSerial.getQuantity());
-
-            //Find all matching serial numbers that exist in NC and update their disposition
-            for (NcSerialDataDTO serial : ncSerialClsList) {
-                if (checkIfNcSerialMatchWithIpTransact(serial, ipSerial)) {
-                    NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serial.getNcLetter(), serial.getLineNumber(), serial.getBusinessUnit(), buList);
-                    temp.setMrpStatus(lineD.getMrpDisCode());
-                    // Create the key for the map using NC letter and line number
-                    String key = serial.getNcLetter() + "_" + serial.getLineNumber();
-                    // Add to map
-                    closureLetterSerialsMap.computeIfAbsent(key, k -> new ArrayList<>()).add(ipSerial);
-                    break;
-                }
-            }
-            serialList.add(temp);
-        }
+        serialList = doIpModLinkTraceableClose(nonconformRec, ipResponse, buList, closureLetterSerialsMap);
 
         //update quantitys
         BigDecimal ncrQty = ipResponse.getIpRec().getQtyMrb();
@@ -9014,6 +8994,58 @@ public class NonconformanceService {
             response = "OPERATION_COMPLETED";
         }
         return response;
+    }
+
+    private List<SerialNumberSaveDTO> doIpModLinkTraceableClose(Nonconform nonconformRec, IPInspectionResponseDTO ipResponse, List<String> buList, Map<String, List<SerialDTO>> closureLetterSerialsMap) {
+        closureLetterSerialsMap.clear();
+
+        List<SerialNumberSaveDTO> serialList = new ArrayList<>();
+        for (SerialDTO ipSerial : ipResponse.getSerialList()) {
+            BigDecimal remainingQty = ipSerial.getQuantity() != null ? ipSerial.getQuantity() : BigDecimal.ZERO;
+            long ipTransactSn = ipSerial.getIpTransactSn() != null ? ipSerial.getIpTransactSn() : 0L;
+            List<NcSerialDataDTO> ncLineClsList = nonconformanceLineDAO.getNCSerialClosuresByModLink(
+                    nonconformRec.getNcsn(), "IP", ipTransactSn,
+                    nonconformRec.getBusinessUnit(), buList);
+            if (ncLineClsList != null && !ncLineClsList.isEmpty()) {
+                boolean firstTrans = true;
+                for (NcSerialDataDTO ncLine : ncLineClsList) {
+                    if (remainingQty.compareTo(BigDecimal.ZERO) < 1) {
+                        continue;
+                    }
+                    BigDecimal ncLineQty = ncLine.getQuantity() != null ? ncLine.getQuantity() : BigDecimal.ZERO;
+                    SerialNumberSaveDTO temp = new SerialNumberSaveDTO(
+                            ipSerial.getSerialNum(),
+                            ncLine.getMrpDisCode(),
+                            firstTrans ? ipTransactSn : 0L,
+                            ipSerial.getLotCode(), ipSerial.getHeatCode(), ipSerial.getDateCode(),
+                            firstTrans ? ipSerial.getIpTransactPk() : 0L);
+                    temp.setQuantity(ncLineQty);
+                    temp.setChildNcsn(ipSerial.getChildNcsn());
+                    String key = ncLine.getNcLetter() + "_" + ncLine.getLineNumber();
+                    SerialDTO mapEntry = new SerialDTO();
+                    mapEntry.setQuantity(ncLineQty);
+                    closureLetterSerialsMap.computeIfAbsent(key, k -> new ArrayList<>()).add(mapEntry);
+                    remainingQty = remainingQty.subtract(ncLineQty);
+                    firstTrans = false;
+                    serialList.add(temp);
+                }
+            }
+        }
+        for (SerialDTO ipSerial : ipResponse.getSerialList()) {
+            long ipTransactSn = ipSerial.getIpTransactSn() != null ? ipSerial.getIpTransactSn() : 0L;
+            boolean alreadyInList = serialList.stream()
+                    .anyMatch(s -> ipSerial.getIpTransactPk() != 0L && ipSerial.getIpTransactPk() == s.getIpTransactPk());
+            if (!alreadyInList) {
+                SerialNumberSaveDTO temp = new SerialNumberSaveDTO(
+                        ipSerial.getSerialNum(),
+                        ipSerial.getMrpStatus(), ipTransactSn, ipSerial.getLotCode(),
+                        ipSerial.getHeatCode(), ipSerial.getDateCode(), ipSerial.getIpTransactPk());
+                temp.setQuantity(ipSerial.getQuantity());
+                temp.setChildNcsn(ipSerial.getChildNcsn());
+                serialList.add(temp);
+            }
+        }
+        return serialList;
     }
 
     private void createSpcSessionAfterCompletingIpFromNc(IPInspectionResponseDTO ipResponse) {

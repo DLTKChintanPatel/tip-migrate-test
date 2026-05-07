@@ -673,8 +673,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		if (row) {
 			this.caRowData = row;
 			this.updateMemoText(row);
-			this.capaAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
-			this.followUpAttachSettings.attachmentGrp = row.attachGrpFollowup;
+			this.capaAttachSettings = { ...this.capaAttachSettings, attachmentGrp: row.attachGrpTaskPlan };
+			this.followUpAttachSettings = { ...this.followUpAttachSettings, attachmentGrp: row.attachGrpFollowup };
 			this.selectedRowIndex = this.caTaskPlanGrid()?.getGridInstance().getRowIndexByKey(row);
 		}
 	}

@@ -100,9 +100,6 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
     }
 
     ngAfterViewInit() {
-        if (!this.objectIsNullOrEmpty(this.domain.currentSelectedRecord)) {
-            this.loadCommonCritList();
-        } 
         this.originalGridData = [];
         this.riClauseToCommonCritListGridData = [];
         this.oldRecord = {};
@@ -111,8 +108,9 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         this.relationDataEdited = false;
         this.record = {};
         this.riClauseToCommonCritListGridConfig = this.getClauseToCommonCritGridConfig();
-        this.riClauseToCommonCritListGridHelper = new GridHelper(this.angularDataService, this.riClauseToCommonCritListGridContainer, 
+        this.riClauseToCommonCritListGridHelper = new GridHelper(this.angularDataService, this.riClauseToCommonCritListGridContainer,
                 this.riClauseToCommonCritListGridGenericName, this.dataGrid.getGridInstance());
+        this.loadCommonCritList();
     }
 
     refreshMapSource() {
@@ -123,8 +121,10 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
     }
 
     loadCommonCritList() {
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
         let currentClauseCode = this.domain.currentSelectedRecord;
-        if (currentClauseCode) {
+        if (currentClauseCode && currentClauseCode.clauseCode) {
             let params : GetRiClauseToCommonCritListRequestDTO = {
                 "clauseCode":   currentClauseCode.clauseCode,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? currentClauseCode.businessUnit : this.userData.businessUnit,
@@ -424,7 +424,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         this.relationNewRecord = true;
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.refresh();
-        dataGrid.selectRowsByIndexes([this.domain.clauseCritList.length - 1]);
+        this.changeSelectedRow();
     }
 
     rowCancelChanges() {

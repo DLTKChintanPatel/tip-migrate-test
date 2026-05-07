@@ -268,6 +268,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     refreshDataOnFormView() {
+        this.getAttachmentSettings();
         this.setMemoAndAttachment();
         this.loadDescriptionListsData().then(success => {
             if (success) {

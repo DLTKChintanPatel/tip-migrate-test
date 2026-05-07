@@ -66,6 +66,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
         this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.changeRecordTo(this.domain.getCurrentSelectedRecord());
             this.updateSiteCode();
+            this.cdr.detectChanges();
         });
 
         this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {

@@ -12,7 +12,7 @@ import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.componen
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { Subscription } from 'rxjs';
-import { computed } from '@angular/core';
+import { computed, signal } from '@angular/core';
 
 export type CommonStateStoringConfig = {
     enabled?: DxoStateStoringComponent["enabled"];
@@ -37,7 +37,7 @@ export class TipDxListHelper {
     securityGroups: any;
     selectedLayoutConfig: any;
     instance: dxDataGrid | dxTreeList | dxPivotGrid;
-    warningMessage: string;
+    warningMessage = signal<string>('');
     selectedGridColumnsWithOriginalOrder: any;
 
     // MEMORY LEAK FIX: Track all subscriptions for proper cleanup
@@ -226,15 +226,15 @@ export class TipDxListHelper {
             && this.configList.length > 0
             && this.selectedLayoutConfig
             && this.selectedLayoutConfig.configPk) {
-            this.warningMessage = this.lang()?.DELETE_CONFIG_WARN;
-            showModal('#' + this.container + 'DeletePrompt');
+            this.warningMessage.set(this.lang()?.DELETE_CONFIG_WARN);
+            setTimeout(() => showModal('#' + this.container + 'DeletePrompt'));
             this.selectedGridColumnsWithOriginalOrder = gridColumns;
             return;
         }
         if (this.selectedLayoutConfig && this.selectedLayoutConfig.configPk && !this.selectedLayoutConfig.canEdit && this.configList.length > 0) {
             $log.warn('You can not delete this public config.');
-            this.warningMessage = this.lang()?.CAN_NOT_DELETE_WARN;
-            showModal('#' + this.container + 'Warn');
+            this.warningMessage.set(this.lang()?.CAN_NOT_DELETE_WARN);
+            setTimeout(() => showModal('#' + this.container + 'Warn'));
             return;
         }
         if (this.selectedLayoutConfig && this.selectedLayoutConfig.configPk) {
@@ -399,13 +399,13 @@ export class TipDxListHelper {
         for (let [config] of this.configListMap) {
             if (this.configListMap.get(config).configName === this.selectedLayoutConfig.configName) {
                 if (!confirm) {
-                    this.warningMessage = this.lang()?.CONFIG_OVERWRITE_WARN;
-                    showModal('#' + this.container + 'SavePrompt');
+                    this.warningMessage.set(this.lang()?.CONFIG_OVERWRITE_WARN);
+                    setTimeout(() => showModal('#' + this.container + 'SavePrompt'));
                     return;
                 } else {
                     if (!this.configListMap.get(config).canEdit) {
-                        this.warningMessage = this.lang()?.CAN_NOT_CHANGE_WARN;
-                        showModal('#' + this.container + 'Warn');
+                        this.warningMessage.set(this.lang()?.CAN_NOT_CHANGE_WARN);
+                        setTimeout(() => showModal('#' + this.container + 'Warn'));
                         return;
                     } else {
                         overWriteConfigPk = config;
@@ -427,8 +427,8 @@ export class TipDxListHelper {
             }
         }
         if (this.selectedLayoutConfig.isPublic && securityGroups.length == 0) {
-            this.warningMessage = this.lang()?.SELECT_SECURITY_GROUP;
-            showModal('#' + this.container + 'Warn');
+            this.warningMessage.set(this.lang()?.SELECT_SECURITY_GROUP);
+            setTimeout(() => showModal('#' + this.container + 'Warn'));
             return;
         }
         let configPk = this.selectedLayoutConfig.configPk || overWriteConfigPk;
