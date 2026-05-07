@@ -546,6 +546,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
             const gridSelectedKeys = dataGrid?.getSelectedRowKeys() ?? [];
             const gs = this.domain.gridStateInfo;
+            // Ensure first-row selection on fresh query; skip in multi-select mode unless rows were previously selected.
             if (!gs.shouldUpdateSelectionOnNextLoad && gridSelectedKeys.length === 0 && (dataGrid?.option("selection.mode") !== "multiple" || gs.allSelectedRows?.length > 0 || this.getQuickQueryEntry())) {
                 gs.listQueryInitiated = true;
             }
