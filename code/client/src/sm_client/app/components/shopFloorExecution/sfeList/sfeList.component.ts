@@ -546,8 +546,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
             const gridSelectedKeys = dataGrid?.getSelectedRowKeys() ?? [];
             const gs = this.domain.gridStateInfo;
-            // Ensure first-row selection on fresh query; skip in multi-select mode unless rows were previously selected.
-            if (!gs.shouldUpdateSelectionOnNextLoad && gridSelectedKeys.length === 0 && (dataGrid?.option("selection.mode") !== "multiple" || gs.allSelectedRows?.length > 0)) {
+            if (!gs.shouldUpdateSelectionOnNextLoad && gridSelectedKeys.length === 0 && (dataGrid?.option("selection.mode") !== "multiple" || gs.allSelectedRows?.length > 0 || this.getQuickQueryEntry())) {
                 gs.listQueryInitiated = true;
             }
             const response$ = this.angularDataService[this.domain.current.query](params) as Observable<HttpResponse<SFEWorkOrderListResponseDTO & SFETraceableItemListResponseDTO>>;
@@ -564,6 +563,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     return info;
                 });
                 this.populateWoToBatchData();
+                if (this.getQuickQueryEntry() && gridData.length === 0) {
+                    this.setQuickQueryEntry(false);
+                    (this.domain.parentScope as any)?.clearScreen?.();
+                }
 
                 const previousCustomDataKeys = new Set(Object.keys(this.customDataFields || {}));
                 this.customDataFields = data.customDataFields;
