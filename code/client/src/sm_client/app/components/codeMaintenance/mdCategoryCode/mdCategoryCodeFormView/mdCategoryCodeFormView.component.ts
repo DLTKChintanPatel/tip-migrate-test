@@ -81,10 +81,12 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
             this.cancelChanges();
+            this.cdr.markForCheck();
         });
 
         this.subscribeToEventQueueService(this.domain, "CREATE_RECORD", () => {
             this.initNew();
+            this.cdr.markForCheck();
         });
     }
 
