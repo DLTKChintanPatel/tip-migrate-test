@@ -1528,7 +1528,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.setElementState("dispPn", this.ncType.lockDispPnFld, subAssyAppliesOnDis ? this.ncType.dispPnValidate : 'D', "F");
             this.setElementState("dispPnSn", this.ncType.lockDispSnFld, subAssyAppliesOnDis ? this.ncType.dispSnValidate : 'D', "F");
             this.setElementState("referenceDesignator", "F", subAssyAppliesOnDis ? this.ncType.dispRefDesigValidate : 'D', this.ncType.requireRefDesig);
-            this.setElementState("responsibleUser", this.isFromNcUIConfig ? "T" : "F", this.ncType.validateResponsibleUser, this.ncType.validateResponsibleUser == "V" ? "T" : "F", "F");
+            this.setElementState("responsibleUser", this.isFromNcUIConfig() ? "T" : "F", this.ncType.validateResponsibleUser, this.ncType.validateResponsibleUser == "V" ? "T" : "F", "F");
             this.setElementState("ncDesc", "F", "O", (this.ncType.mustEnterNonconformDesc == "P") ? "T" : "F", this.ncType.editNcDescOnCreateTab);
 
             // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen
@@ -1666,7 +1666,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
         this.combinedArrayOfAllSection.set([ this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView(), this.childView(), this.popupView() ]);
-        uiLayoutUtils.assignTypeCodeChangeEvent(this.combinedArrayOfAllSection, this.updateNcType.bind(this));
+        uiLayoutUtils.assignTypeCodeChangeEvent(this.combinedArrayOfAllSection(), this.updateNcType.bind(this));
     }
 
     openTaskPlanning(): void {
