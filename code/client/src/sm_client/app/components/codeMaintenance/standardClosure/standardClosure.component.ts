@@ -1,11 +1,12 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, signal } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import {StandardClosureDomain} from './standardClosure.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { StandardClosureService } from './standardClosure.service';
@@ -27,6 +28,7 @@ export class StandardClosure extends BaseComponentController implements OnInit, 
     angularDataService: AngularDataService;
     domain: StandardClosureDomain;
     navigationService: NavigationService;
+    refreshDataSource = signal<number>(0);
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private standardClosureService: StandardClosureService, angularDataService: AngularDataService,
@@ -42,6 +44,8 @@ export class StandardClosure extends BaseComponentController implements OnInit, 
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
+        [DOMAIN_EVENT_TYPES.RECORD_CHANGED, DOMAIN_EVENT_TYPES.CREATE_RECORD, DOMAIN_EVENT_TYPES.CANCEL_CHANGES]
+            .forEach(event => this.subscribeToEventQueueService(this.domain as any, event, () => this.refreshDataSource.update(v => v + 1)));
     }
 
     ngOnDestroy(): void {
