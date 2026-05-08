@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewChecked, Component, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef, ViewChild, ChangeDetectorRef, viewChild, signal, effect, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef, ViewChild, viewChild, signal, effect, ChangeDetectionStrategy } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -82,6 +82,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     dateModified = signal<any>(null);
     isSpecificInstructionCommentUpdated = signal<boolean>(false);
     originalRStatus = signal<string>('');
+    readonly refreshDataSource = signal<number>(0);
     visibleAttachmentSettings: any = null;
     specificInstructionAttachmentSettings: any = null;
     specificInstructionAuditTrailListGridContainer: string;
@@ -159,7 +160,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     // @ViewChild('visibleAttachment') visibleAttachmentComponent: TipAttachmentBarComponent;
     // @ViewChild('specificInstructionAttachment') specificInstructionAttachmentComponent: TipAttachmentBarComponent;
 
-constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, navigationService: NavigationService, renderer : Renderer2, elementRef: ElementRef, private changeDetectorRef: ChangeDetectorRef, private sanitizer: DomSanitizer, public notificationService: NotificationService, router: Router) {
+constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, navigationService: NavigationService, renderer : Renderer2, elementRef: ElementRef, private sanitizer: DomSanitizer, public notificationService: NotificationService, router: Router) {
         super("specificinstructiondetails", angularDataService,  specificInstructionDomain, navigationService, tipSharedService, mdManufacturingPlanDomain, specificInstructionListService, notificationService, router);
         super.activate();
         let self = this;
@@ -479,7 +480,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     attachmentGrp: this.specificInstructionRecord.attachmentGrpViewable,
                     businessUnit: this.specificInstructionRecord.businessUnit,
                 };
-                this.changeDetectorRef.markForCheck();
+                this.refreshDataSource.update(v => v + 1);
             }
             if (!this.isInMfgPlanSpecificInstruction()) {
                 // if adding to plan save instruction right away
@@ -554,13 +555,20 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.originalSpecificInstruction.set(lodash.cloneDeep( this.specificInstructionRecord ));
         this.dateModified.set(this.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null);
         if (this.visibleAttachmentSettings) {
-            this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable ? this.specificInstructionRecord.attachmentGrpViewable : 0;
-            this.visibleAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit ? this.specificInstructionRecord.businessUnit : null;
+            this.visibleAttachmentSettings = {
+                ...this.visibleAttachmentSettings,
+                attachmentGrp: this.specificInstructionRecord.attachmentGrpViewable ? this.specificInstructionRecord.attachmentGrpViewable : 0,
+                businessUnit: this.specificInstructionRecord.businessUnit ? this.specificInstructionRecord.businessUnit : null,
+            };
         }
         if (this.specificInstructionAttachmentSettings) {
-            this.specificInstructionAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrp ? this.specificInstructionRecord.attachmentGrp : 0;
-            this.specificInstructionAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit ? this.specificInstructionRecord.businessUnit : null;
+            this.specificInstructionAttachmentSettings = {
+                ...this.specificInstructionAttachmentSettings,
+                attachmentGrp: this.specificInstructionRecord.attachmentGrp ? this.specificInstructionRecord.attachmentGrp : 0,
+                businessUnit: this.specificInstructionRecord.businessUnit ? this.specificInstructionRecord.businessUnit : null,
+            };
         }
+        this.refreshDataSource.update(v => v + 1);
         this.originalRStatus.set(!this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord()) ? this.domain.currentSelectedSpecificInstructionRecord().RStatus : 'A');
         await this.checkIfTinyMceLoaded();
         this.checkForEditable();
