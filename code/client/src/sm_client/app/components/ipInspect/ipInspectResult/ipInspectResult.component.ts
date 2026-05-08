@@ -4294,6 +4294,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
+                    this.currentInspectorRemarks.set(quillInstane.root.innerHTML);
                     this.updateInstructionRemarks();
                 }
             });
