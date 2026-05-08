@@ -1324,7 +1324,7 @@ public class GageAndToolService {
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtType gtType = gtTypeDao.getGtType(req.getGtype(), req.getBusinessUnit(), buList);
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-         if (req.isIsNew()) {
+         if (req.isIsNew() && !req.getToolNum().equals(getDefaultToolNumber(gtType))) {
               String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GtMaster.class,
                     "toolNum",
@@ -1334,7 +1334,7 @@ public class GageAndToolService {
                     req.isIsReactivating()
             );
          if (duplicateMessage != null) {
-                response.setMessage("A duplicate active/inactive record already exists in your business unit.  Please re-enter.");
+                response.setMessage("DUPLICATE_GTMASTER");
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             }
