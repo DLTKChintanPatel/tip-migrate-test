@@ -751,9 +751,9 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                 this.getRequiredToolsGridList();
             });
         } else if (this.module == "IP") {
-            this.setAllDataFromParent(this.domain.inspectDetails.ipRec.ipsn, 'ipsn', this.domain.inspectDetails.ipRec.businessUnit,
-                this.domain.inspectDetails.specificCriteriaDTOList, this.domain.inspectDetails.ipToolUsageData, this.domain.inspectDetails.critRequiredTools,
-                this.selectedCriteria, this.domain.inspectDetails.ipTypeObj.gageValidate, 'pk');
+            this.setAllDataFromParent(this.domain.inspectDetails().ipRec.ipsn, 'ipsn', this.domain.inspectDetails().ipRec.businessUnit,
+                this.domain.inspectDetails().specificCriteriaDTOList, this.domain.inspectDetails().ipToolUsageData, this.domain.inspectDetails().critRequiredTools,
+                this.selectedCriteria, this.domain.inspectDetails().ipTypeObj.gageValidate, 'pk');
             this.inspectionCriteriaListData().forEach(insp => insp.critSn = insp.critSN);
         } else if (this.module == "GT") {
             this.setAllDataFromParent(this.domain.gtCalRecord.gtsn, 'gtsn', this.domain.gtCalRecord.businessUnit,
@@ -773,9 +773,9 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     cancelClicked() {
         if (this.module == "RI" && this.inspectionData.riRecord.risn == this.inspectionSnValue) {
             this.riToolUsageData = lodash.cloneDeep(this.origAllAssetsRecordedData);
-        } else if (this.module == "IP" && this.domain.inspectDetails.ipRec.ipsn == this.inspectionSnValue) {
-            this.domain.inspectDetails.specificCriteriaDTOList = lodash.cloneDeep(this.origInspectionCriteriaListData);
-            this.domain.inspectDetails.ipToolUsageData = lodash.cloneDeep(this.origAllAssetsRecordedData);
+        } else if (this.module == "IP" && this.domain.inspectDetails().ipRec.ipsn == this.inspectionSnValue) {
+            this.domain.inspectDetails().specificCriteriaDTOList = lodash.cloneDeep(this.origInspectionCriteriaListData);
+            this.domain.inspectDetails().ipToolUsageData = lodash.cloneDeep(this.origAllAssetsRecordedData);
         } else if (this.module == "GT" && this.domain.gtCalRecord.gtsn == this.inspectionSnValue) {
             this.domain.toolCriteria = lodash.cloneDeep(this.origInspectionCriteriaListData);
             this.domain.gtToolUsageData = lodash.cloneDeep(this.origAllAssetsRecordedData);
