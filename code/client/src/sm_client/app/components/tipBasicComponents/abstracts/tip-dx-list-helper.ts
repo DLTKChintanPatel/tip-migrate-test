@@ -227,8 +227,8 @@ export class TipDxListHelper {
             && this.selectedLayoutConfig
             && this.selectedLayoutConfig.configPk) {
             this.warningMessage.set(this.lang()?.DELETE_CONFIG_WARN);
-            setTimeout(() => showModal('#' + this.container + 'DeletePrompt'));
             this.selectedGridColumnsWithOriginalOrder = gridColumns;
+            setTimeout(() => showModal('#' + this.container + 'DeletePrompt'));
             return;
         }
         if (this.selectedLayoutConfig && this.selectedLayoutConfig.configPk && !this.selectedLayoutConfig.canEdit && this.configList.length > 0) {
