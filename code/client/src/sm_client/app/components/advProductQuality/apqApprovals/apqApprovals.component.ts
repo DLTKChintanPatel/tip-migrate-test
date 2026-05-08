@@ -426,9 +426,9 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     }
 
     setApqRecordAndHeader(apqRecord) {
-        this.domain.apqData().apqRecord = apqRecord;
+        this.domain.setApqRecord(apqRecord);
         this.updateSelectedListRow(apqRecord);
-        this.setApqDataInScreen(this.domain.apqData());
+        this.setApqDataInScreen(this.domain.getApqData());
         this.apqRecord.set(apqRecord);
     }
 
