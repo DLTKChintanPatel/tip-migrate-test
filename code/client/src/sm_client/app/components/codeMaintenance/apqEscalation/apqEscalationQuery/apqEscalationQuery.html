@@ -12,7 +12,7 @@
             <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 margin-btn-rows" style="margin-bottom: 10px;">
                 <select id='apqEscalationQueryDropdown1' multiple [(ngModel)]="domain.queryData.apqType" class="form-control"
                 (focus)="helpModalListener(lang().CRITICALITY_CODE, 'Criticality_Code', '9e350213cadaab9e636d2f152a213c770876371f7ab4fade1627dd789b042d73:2')"                              >
-                    <option [value]="apq.type" *ngFor="let apq of apqTypeList">{{apq.fullDesc}}</option>
+                    <option [value]="apq.type" *ngFor="let apq of domain.apqTypeList()">{{apq.fullDesc}}</option>
                 </select>
             </div>
         </div>
