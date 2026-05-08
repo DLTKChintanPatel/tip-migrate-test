@@ -450,9 +450,18 @@ public class CorrectiveActionReportService {
                                          CaProcessReportFullDTO reportType,
                                          AttachmentManager attachMgr) throws Exception {
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
-        // still need to check bu list for CA type that could be in MBU
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getCaBusinessUnit());
         Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getCaBusinessUnit(), request.getCasn());
+        if (caRecord == null) {
+            List<String> accessibleBUList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getCaBusinessUnit());
+            for (String bu : accessibleBUList) {
+                caRecord = correctiveActionDAO.getCaRecords(session, bu, request.getCasn());
+                if (caRecord != null) break;
+            }
+        }
+        if (caRecord == null) {
+            throw new IllegalArgumentException("CA record not found for CASN: " + request.getCasn() + " in business unit: " + request.getCaBusinessUnit());
+        }
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(session, caRecord.getBusinessUnit());
         caRecord = timeZoneConvertService.convertTimeZoneForCorrect(caRecord);
         CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
         request.setCaNumber(caRecord.getCanumber());
@@ -488,7 +497,7 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource headerDataSource = new JRBeanCollectionDataSource(headerContents);
 
         //CA Identification Data
-        List<UiElemRecDTO> identTemp = reportService.getCustomElementsWithoutDrawerElements("caIdentification","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),request.getCaBusinessUnit(),custRec);
+        List<UiElemRecDTO> identTemp = reportService.getCustomElementsWithoutDrawerElements("caIdentification","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),caRecord.getBusinessUnit(),custRec);
         List<UiElemRecDTO> identCustRec = new ArrayList<>();
         for (UiElemRecDTO item : identTemp) {
             UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
@@ -515,7 +524,7 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource caDiscrepancyDataSource = null;
         if ("T".equals(reportType.getShowDiscrepancy())) {
             List<ProcessReportDTO> caDiscrepancyData = new ArrayList<>();
-            List<UiElemRecDTO> discTemp = reportService.getCustomElementsWithoutDrawerElements("caDiscrepancy","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),request.getCaBusinessUnit(),custRec);
+            List<UiElemRecDTO> discTemp = reportService.getCustomElementsWithoutDrawerElements("caDiscrepancy","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),caRecord.getBusinessUnit(),custRec);
             List<UiElemRecDTO> discrepancyCustRec = new ArrayList<>();
             for (UiElemRecDTO item : discTemp) {
                 UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
@@ -552,7 +561,7 @@ public class CorrectiveActionReportService {
 
         //CA cause/corrective action Data
         ArrayList<ProcessReportDTO> caCauseCorrectiveData = new ArrayList<>();
-        List<UiElemRecDTO> causeTemp = reportService.getCustomElementsWithoutDrawerElements("caCauseCorrectiveAction","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),request.getCaBusinessUnit(),custRec);
+        List<UiElemRecDTO> causeTemp = reportService.getCustomElementsWithoutDrawerElements("caCauseCorrectiveAction","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),caRecord.getBusinessUnit(),custRec);
         List<UiElemRecDTO> causeCustRec = new ArrayList<>();
         for (UiElemRecDTO item : causeTemp) {
             UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
@@ -572,7 +581,7 @@ public class CorrectiveActionReportService {
 
         //CA Followup data
         ArrayList<ProcessReportDTO> ncFollowupData = new ArrayList<>();
-        List<UiElemRecDTO> followTemp = reportService.getCustomElementsWithoutDrawerElements("caFollowUp","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),request.getCaBusinessUnit(),custRec);
+        List<UiElemRecDTO> followTemp = reportService.getCustomElementsWithoutDrawerElements("caFollowUp","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),caRecord.getBusinessUnit(),custRec);
         List<UiElemRecDTO> followCustRec = new ArrayList<>();
         for (UiElemRecDTO item : followTemp) {
             UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
@@ -615,7 +624,7 @@ public class CorrectiveActionReportService {
                 "adminDrawerView",
                 caRecord.getCaType(),
                 caRecord.getTypeRev(),
-                request.getCaBusinessUnit(),
+                caRecord.getBusinessUnit(),
                 custRec);
         List<UiElemRecDTO> closeCustRec = new ArrayList<>();
         for (UiElemRecDTO item : closeTemp) {
@@ -964,7 +973,7 @@ public class CorrectiveActionReportService {
             }
 
             letter.setPopupList(preparePopupDataSourceForCaProcessReport(caRecord,
-                    request.getCaBusinessUnit(),
+                    caRecord.getBusinessUnit(),
                     "Discrepancy",
                     request.isIncludePopUpInformation(),
                     caLetter.getCaLetter()
@@ -1119,7 +1128,7 @@ public class CorrectiveActionReportService {
             }
 
             letter.setPopupList(preparePopupDataSourceForCaProcessReport(caRecord,
-                    request.getCaBusinessUnit(),
+                    caRecord.getBusinessUnit(),
                     "CauseCorrectiveAction",
                     request.isIncludePopUpInformation(),
                     caLetter.getCaLetter()
@@ -1225,7 +1234,7 @@ public class CorrectiveActionReportService {
 
         followupData.setPopupList(this.preparePopupDataSourceForCaProcessReport(
                 caRecord,
-                request.getCaBusinessUnit(),
+                caRecord.getBusinessUnit(),
                 "FollowUp",
                 request.isIncludePopUpInformation(),
                 caType.getTypeFlwPopup() == EnumTypes.TIP_POPUPS_TYPES.CA_MARINE_LOCATION_POPUP.getValue() ? " " : null
