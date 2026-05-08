@@ -6,9 +6,9 @@
             <h4>{{ lang().GAGE_R_R_ANALYSIS}}</h4>
         </div>
         <div class="col-md-7 col-sm-7" style="padding-right: 3px;">
-            <tip-code-maintenance-header-button-row headerButtonRow [lang]="lang()" [domain]="domain" 
+            <tip-code-maintenance-header-button-row headerButtonRow [lang]="lang()" [domain]="domain" [tabMoveTo]="'GageRRAnalysis'"
                 (onDelete)="deleteSelectedRecord()" >
-            </tip-code-maintenance-header-button-row> 
+            </tip-code-maintenance-header-button-row>
         </div>
         <div class="col-md-1 col-sm-1" style="padding-left: 0px;">
             <button id='gageRRButton1' class="btn" title="Report" ng-disabled="vm.disableDownloadReport()" data-toggle="modal" data-target="#GtRRReportModal"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>

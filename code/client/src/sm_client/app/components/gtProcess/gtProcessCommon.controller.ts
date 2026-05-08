@@ -346,6 +346,7 @@ export class GtProcessCommonController extends BaseComponentController {
                     // registered (and WebSocket notification broadcast) before the component unmounts
                     this.isInit = false;
                     this.lockGtRecord(data.gtCalRecord.gtsn).then(() => {
+                        this.loadGtProcessData();
                         this.navigateWithReload('/app/gtprocess/gtprocesstoolcriteria', {});
                     });
                 } else {
