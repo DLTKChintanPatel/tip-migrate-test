@@ -3022,7 +3022,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.userClickedOkayForNcInvestWarning = [];
         if (!isNullOrEmpty(this.ncData.nclinesD) && index != this.currentLetterScope.currentNumber && index >= 0 && index < this.ncData.nclinesD.length) {
             // No need to hit the server if we can't edit the data
-            if (this.isStatusViewOnly() || this.isNcNewLineAdded() || !this.domain.isNcUpdating()) {
+            if (this.isStatusViewOnly() || this.isNcNewLineAdded()) {
                 this.isNcNewLineAdded.set(false);
                 this.setupActiveRecord(index);
                 this.setCustomElementsReadOnlyLogic(this.isStatusViewOnly());
