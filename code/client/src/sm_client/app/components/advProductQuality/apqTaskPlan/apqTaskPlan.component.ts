@@ -1591,6 +1591,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                             });
                         });
                     }
+                    this.refreshDataSource.update(val => !val);
                     this.showApqTaskPlanTemplateModal();
                 }
             });
@@ -1607,6 +1608,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             this.apqTaskTemplateText = '';
             let rows = dataGrid.getSelectedRowsData() as GTaskPlanTemplateDTO[];
             this.taskPlanTemplateLower = rows[0].gtaskPlanTemplateLower;
+            this.refreshDataSource.update(val => !val);
             // forcefully refreshing the grid so that onContentReady() gets initiated.
             let lowerDataGrid = this.taskPlanTemplateLowerGrid().getGridInstance();
             if (lowerDataGrid) {
