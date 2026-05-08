@@ -1952,6 +1952,12 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
     updateSelectedCriteriaResultText(value: string) {
         this.selectedCriteria.update(c => ({ ...c, resultText: value }));
+        this.gtToolCriteriaGridData.update(data => {
+            if (data[this.selectedRowIndex()]) {
+                data[this.selectedRowIndex()].resultText = value;
+            }
+            return data;
+        });
     }
 
     updateInsertCriteriaCommonCriteria(value: string) {
