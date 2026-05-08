@@ -5,7 +5,7 @@
         (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
     </tip-code-maintenance-header-button-row>
 
-    <tip-code-maintenance-tabs tabs [lang]="lang()" [tabInfoList]="domain.getTabInfoList()">
+    <tip-code-maintenance-tabs tabs [lang]="lang()" [tabInfoList]="domain.getTabInfoList()" [refreshDataSource]="refreshDataSource()">
     </tip-code-maintenance-tabs>
 
 </tip-code-maintenance>
