@@ -499,6 +499,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
             this.motdDetailService.getMemoText( motdTextParams )
                 .subscribe( data => {
                     this.record.motdCommentText = data.text;
+                    this.cdr.markForCheck();
                 } );
         }
     }
