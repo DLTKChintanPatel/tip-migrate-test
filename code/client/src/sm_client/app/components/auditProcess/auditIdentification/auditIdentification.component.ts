@@ -159,11 +159,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     partNumberListGenericName: string;
     gridConfigForPartNumberList: TipGridConfig<AmAuditToPn>;
     isNcViewOnly: boolean;
-    isLocationCodeReq: boolean;
-    isSupplierReq: boolean;
-    isFactoryCodeReq: boolean;
-    isProjectReq: boolean;
-    isSiteCodeReq: boolean;
+    isLocationCodeReq = signal(false);
+    isSupplierReq     = signal(false);
+    isFactoryCodeReq  = signal(false);
+    isProjectReq      = signal(false);
+    isSiteCodeReq     = signal(false);
     isStatusViewOnly: boolean;
     canEditWithoutReverse: boolean;
     previewCritGridContainer: string;
@@ -2719,30 +2719,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
         this.previewSiteCodeList = this.auditIdentificationData.amRecord.siteCodeList;
 
-        this.isLocationCodeReq = false;
-        if (this.amTypeData?.locationValidate == 'V') {
-            this.isLocationCodeReq = true;
-        }
-
-        this.isSupplierReq = false;
-        if (this.amTypeData?.supplierValidate == 'V' || this.amTypeData?.reqSupSiteCode == 'T') {
-            this.isSupplierReq = true;
-        }
-
-        this.isFactoryCodeReq = false;
-        if (this.amTypeData?.factoryValidate == 'V') {
-            this.isFactoryCodeReq = true;
-        }
-
-        this.isProjectReq = false;
-        if (this.amTypeData?.projectValidate == 'V') {
-            this.isProjectReq = true;
-        }
-
-        this.isSiteCodeReq = false;
-        if (this.amTypeData?.siteCodeValidate == 'V' || this.amTypeData?.reqSupSiteCode == 'T') {
-            this.isSiteCodeReq = true;
-        }
+        this.isLocationCodeReq.set(this.amTypeData?.locationValidate == 'V');
+        this.isSupplierReq.set(this.amTypeData?.supplierValidate == 'V' || this.amTypeData?.reqSupSiteCode == 'T');
+        this.isFactoryCodeReq.set(this.amTypeData?.factoryValidate == 'V');
+        this.isProjectReq.set(this.amTypeData?.projectValidate == 'V');
+        this.isSiteCodeReq.set(this.amTypeData?.siteCodeValidate == 'V' || this.amTypeData?.reqSupSiteCode == 'T');
 
         this.isFromPreview = isPreview;
         if (isPreview) {
@@ -2877,7 +2858,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     this.populateProjectRelatedFields(data.projectList[0]);
                 } else {
                     this.populateProjectRelatedFields({});
-                    if (this.isProjectReq) {
+                    if (this.isProjectReq()) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("INVALID_PROJECT"), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 }
