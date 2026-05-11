@@ -10,6 +10,7 @@ import { ChToCaRelationService } from "./chToCaRelation.service";
 import { ChReportsCommonController } from "../chReportsCommon.controller";
 import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
 import { LocationFindFormComponent, LocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
 import { ChReportsService } from "../chReports.service";
 import { ChToRelationReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/chToRelationReportRequestDTO.model";
 
@@ -20,8 +21,9 @@ import { ChToRelationReportRequestDTO } from "src/sm_client/app/common/dataservi
     imports: [
         CommonModule,
         FormsModule,
-        TipDownloadFileComponent
-    ],    
+        TipDownloadFileComponent,
+        LocationFindFormModule
+    ],
 })
 export class ChToCaRelation extends ChReportsCommonController implements OnInit, OnDestroy {
 
