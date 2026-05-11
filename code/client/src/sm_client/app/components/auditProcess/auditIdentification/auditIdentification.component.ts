@@ -168,6 +168,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     canEditWithoutReverse: boolean;
     previewCritGridContainer: string;
     previewCritGridConfig: TipGridConfig<CriteriaDetailsResponseDTO>;
+    previewGridVisible = signal<boolean>(false);
     focusId: string;
     validData: boolean;
     savedDataWarningMsgs: string[];
@@ -3167,9 +3168,17 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     openPreviewCritGridModal() {
-        showModal("#previewCritModal");
+        // Destroy any previous grid instance so the next one initializes inside a visible modal.
+        this.previewGridVisible.set(false);
         this.previewCritGridContainer = "previewCritGridContainer";
         this.previewCritGridConfig = this.getPreviewCritGridConfig();
+        // Create the grid only after the modal has finished its show transition so the DxDataGrid
+        // computes its layout against a visible parent. Setting a signal triggers CD even outside
+        // Angular zone, which is needed because jQuery event callbacks run outside zone.
+        $('#previewCritModal').one('shown.bs.modal', () => {
+            this.previewGridVisible.set(true);
+        });
+        showModal("#previewCritModal");
     }
 
     getPreviewCritGridConfig() {
