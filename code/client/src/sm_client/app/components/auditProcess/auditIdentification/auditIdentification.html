@@ -402,7 +402,7 @@
 <tip-part-group-find-form [lang]='lang()' (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>
 
 <!-- Reassign and Find Assignee model -->
-@if (reassignFindFormSettings.fromModule) {
+@if (reassignFindFormVisible()) {
     <tip-reassignee-find-form [lang]="lang()"
         [fromModuleScreen]="reassignFindFormSettings.fromModule"
         [approvalOnly]="reassignFindFormSettings.approvalOnly"
