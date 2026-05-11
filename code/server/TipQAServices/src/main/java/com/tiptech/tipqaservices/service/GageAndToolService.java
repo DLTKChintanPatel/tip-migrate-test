@@ -35,6 +35,8 @@ import com.tiptech.tipqadatamodel.dao.GtStdUsedDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
+import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
+import com.tiptech.tipqadatamodel.domain.SFEToolUsage;
 import com.tiptech.tipqadatamodel.dao.GtTransUseDAO;
 import com.tiptech.tipqadatamodel.dao.GtTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GtTstStationDAO;
@@ -354,6 +356,9 @@ public class GageAndToolService {
 
     @Autowired
     private GtToolUseDAO gtToolUseDAO;
+
+    @Autowired
+    private SFEToolUsageDAO sfeToolUsageDAO;
 
     @Autowired
     private UserService userService;
@@ -3052,6 +3057,27 @@ public class GageAndToolService {
 
                     //Saving GT_MASTER_USAGE
                     gtToolUseDAO.saveOrUpdateRecordToolUsages(gtMasterUsage, oldGtMaster);
+
+                    // Write to SFE_TOOL_USAGE so GT-recorded asset usage is visible in SFE Asset Usage modal
+                    SFEToolUsage sfeToolUsage = new SFEToolUsage();
+                    sfeToolUsage.setGtUsageSn(gtUsageSn);
+                    sfeToolUsage.setModuleSn(gWorkOrderOperationSteps.getGWorkOrderOperStepsPk());
+                    sfeToolUsage.setModule("GT");
+                    sfeToolUsage.setToolNum(request.getToolNum());
+                    sfeToolUsage.setBusinessUnit(request.getBusinessUnit());
+                    sfeToolUsage.setWorkOrder(request.getWorkOrder());
+                    sfeToolUsage.setOperationCode(request.getOperationCode());
+                    sfeToolUsage.setStepOrder((long) request.getStepOrder());
+                    sfeToolUsage.setStepOrderSub((long) request.getStepOrderSub());
+                    sfeToolUsage.setPartNumber(gWorkOrder.getPartNumber());
+                    sfeToolUsage.setWhoModified(userInfo.getLoginId());
+                    sfeToolUsage.setDateModified(dateUtils.getCurrentUTCDate());
+                    try {
+                        sfeToolUsageDAO.saveSFEToolUsage(sfeToolUsage, false);
+                    } catch (Exception e) {
+                        logger.error("Failed to write SFE_TOOL_USAGE for gtUsageSn={}: {}", gtUsageSn, e.getMessage(), e);
+                        throw new RuntimeException("Failed to save SFE tool usage record", e);
+                    }
                 } else {
                     response.setMessage("GT_STATUS_USAGE_MODE_PREVENTED");
                 }

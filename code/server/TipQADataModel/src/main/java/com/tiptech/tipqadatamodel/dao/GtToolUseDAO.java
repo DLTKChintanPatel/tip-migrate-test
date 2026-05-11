@@ -331,29 +331,32 @@ public class GtToolUseDAO extends BaseDAO{
          
     public boolean saveOrUpdateRecordToolUsages(GtMasterUsage gtMasterUsage, GtMaster gtMaster) {
         Transaction tx = null;
-        Boolean isSuccess = false;
-        GtMasterHist gtMasterHist = new GtMasterHist();
-        
+        // Use openSession() (not getCurrentSession()) to avoid OSIV session interference.
+        // When getCurrentSession() is used, the OSIV session may already hold a stale L1-cached
+        // GtMaster snapshot (TOOL_NUM_REV=old), causing merge() to see no dirty change and skip
+        // the GT_MASTER UPDATE entirely — leaving TOOL_NUM_REV stuck and causing duplicate-key
+        // errors on GT_MASTER_HIST on every subsequent save. openSession() gives a fresh,
+        // independent session where update() directly re-attaches the modified detached entity
+        // and guarantees the UPDATE is flushed within the explicit transaction commit.
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
-            tx.setTimeout(1000);
+            tx.setTimeout(5000);
+            GtMasterHist gtMasterHist = new GtMasterHist();
             PropertyHelper.copyProperties(gtMaster, gtMasterHist);
-            session.saveOrUpdate(gtMasterUsage);
-            session.saveOrUpdate(gtMaster);
-            session.saveOrUpdate(gtMasterHist);
+            session.update(gtMaster);
+            session.save(gtMasterUsage);
+            session.save(gtMasterHist);
             tx.commit();
-            isSuccess = true;
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
-            throw e; 
+            return true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
         } finally {
             session.close();
         }
-        
-        return isSuccess;
     }
 
     public boolean saveOrUpdateAssetUsageRecord(GtMasterUsage gtMasterUsage) {
