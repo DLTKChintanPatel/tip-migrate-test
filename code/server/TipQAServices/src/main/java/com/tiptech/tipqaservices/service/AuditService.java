@@ -2419,50 +2419,22 @@ public class AuditService {
         return response;
     }
 
-    public AuditSchedulingQueryResponseDTO getAuditSchedulingList(AuditSchedulingQueryRequestDTO request){
+    public AuditSchedulingQueryResponseDTO getAuditSchedulingList(AuditSchedulingQueryRequestDTO request) {
         AuditSchedulingQueryResponseDTO response = new AuditSchedulingQueryResponseDTO();
-//        List<String> availableAuditTypes = auditDAO.getAvailableAuditTypes(request.getBusinessUnit());
-//        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-//        List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
-//        List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");//            partNumbers = auditDAO.getPartsByAudit(audit.getAmSn(), audit.getBusinessUnit());
+
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        if(!isNull(userInfo.getRestrictCustomer())) {
+        if (!isNull(userInfo.getRestrictCustomer())) {
             request.setCustomer(userInfo.getRestrictCustomer());
         }
+
         List<AmRecord> tempList = auditDAO.getAuditSchedulingList(request, businessUnitList);
-//        List<AuditListResultDTO> resultList = new ArrayList<>();
-//        for(AuditListResultDTO audit: tempList){
-//            boolean isAllowedToView = true;
-//            List<String> partNumbers = new ArrayList<>();
-//            if(partNumbers.size()>0){
-//                for(String partNumber: partNumbers){
-//                    if(isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)){
-//                        isAllowedToView = false;
-//                    }
-//                }
-//            }
-//            if(isAllowedToView){
-//                resultList.add(audit);
-//            }
-//        }sdsdi,.lfnghs
-//        HashMap<String, String> auditTypesAvailableToViewOnly = new HashMap<>();
-//
-//        //AuditTypes which are available to view and/or edit
-//        for(String key: auditTypesToView){
-//            auditTypesAvailableToViewOnly.put(key, key);    //Key and value both are samejfggvybnyg
-//        }
-//
-//        //Keep AuditTypes which are available to view only(not available for edit)
-//        for(String key: auditTypesToEdit){
-//            auditTypesAvailableToViewOnly.remove(key);    //Key and value both are same
-//        }
-//        for(AuditListResultDTO audit : resultList){
-//            if (auditTypesAvailableToViewOnly.containsKey(audit.getAuditType())) {
-//                audit.setIsAuditViewOnly(Boolean.TRUE);
-//            }else{
-//                audit.setIsAuditViewOnly(Boolean.FALSE);
-//            }
-//        }
+
+        for (AmRecord audit : tempList) {
+            if ("C".equals(audit.getAuditStatus())) {
+                audit.setIsAuditViewOnly(Boolean.TRUE);
+            }
+        }
+
         response.setAmRecordList(tempList);
         return response;
     }
