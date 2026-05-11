@@ -168,6 +168,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { AngularSplitModule } from 'angular-split';
 import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components/common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component';
 import { TipNavigationBarComponent, TipNavigationEvent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
     selector: 'shop-floor-execution',
@@ -204,7 +205,8 @@ import { TipNavigationBarComponent, TipNavigationEvent } from '../tipBasicCompon
         MaterialExpirationWarningMessagesComponent,
         NcWorkFlowHoldStatusPromptComponent,
         TipSfeMultiOpClockComponent,
-        TipNavigationBarComponent
+        TipNavigationBarComponent,
+        CapitalizeDirective
     ]
 })
 export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
