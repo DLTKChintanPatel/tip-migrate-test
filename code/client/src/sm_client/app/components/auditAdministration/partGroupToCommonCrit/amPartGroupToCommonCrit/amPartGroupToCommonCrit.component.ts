@@ -70,6 +70,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
     locationGridKey: AmPgrpToCrit;
     oldRecord: AmPgrpToCrit;
     mapSource: DataSource<AmPgrpToCrit, AmPgrpToCrit>;
+    private loadRequestId: number = 0;
 
     constructor(partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService, angularDataService: AngularDataService,
         partGroupToCommonCritDomain: PartGroupToCommonCritDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -141,8 +142,11 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         this.relationDataEdited = false;
         this.relationNewRecord = false;
         this.multiSelectCommonCritFindForm = false;
+        this.amPartGroupToCommonCritListGridData = [];
+        this.dataGrid?.getGridInstance()?.option('dataSource', this.amPartGroupToCommonCritListGridData);
         let currentPartGroupCode = this.domain.currentSelectedRecord;
         if (currentPartGroupCode) {
+            const requestId = ++this.loadRequestId;
             let params : GetAmPartGroupToCommonCritListRequestDTO = {
                 "partGroup":          currentPartGroupCode.partGroup,
                 "rStatus":            "A",
@@ -151,18 +155,24 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                 "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentPartGroupCode.businessUnit : this.userData.businessUnit,
                 "queryLbu":           this.domain.queryData.usingChildren,
             };
-            this.partGroupToCommonCritFormViewService.getAMPartGroupToCommonCriteriaList(params).subscribe(data =>{
+            this.partGroupToCommonCritFormViewService.getAMPartGroupToCommonCriteriaList(params).subscribe(data => {
+                if (requestId !== this.loadRequestId) return;
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.amPartGroupToCommonCritListGridData = data.partGroupToCommonCritList;
-                    this.originalGridData = lodash.cloneDeep(data.partGroupToCommonCritList);
+                    const newData = data.partGroupToCommonCritList || [];
+                    this.amPartGroupToCommonCritListGridData.length = 0;
+                    newData.forEach(item => this.amPartGroupToCommonCritListGridData.push(item));
+                    this.originalGridData = lodash.cloneDeep(this.amPartGroupToCommonCritListGridData);
                     this.refreshMapSource();
                     this.relationDataEdited = false;
+                    this.dataGrid.getGridInstance().refresh();
                     if (this.amPartGroupToCommonCritListGridData.length) {
                         this.currentSelectedRecord = this.amPartGroupToCommonCritListGridData[0];
                         this.changeSelectedRow();
+                    } else {
+                        this.currentSelectedRecord = null;
                     }
                 }
             });
