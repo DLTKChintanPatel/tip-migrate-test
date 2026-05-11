@@ -62,6 +62,7 @@ export class MemoTextFindFormComponent implements OnInit {
     textAction: string;
     addCheckBoxForTextAction: boolean;
     attachmentGrpTemplate: number;
+    attachmentGrp: number;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -170,12 +171,14 @@ export class MemoTextFindFormComponent implements OnInit {
             } else {
                 this.memoText.set(data?.text);
                 this.memoResponseObj = data;
+                this.attachmentGrp = memoTextRowData.attachmentGrp;
                 this.attachmentGrpTemplate = memoTextRowData.attachmentGrpTemplate;
                 this.attachmentSettings.set({
                     ...this.attachmentSettings(),
-                    businessUnit: memoTextRowData.businessUnit,
-                    attachmentGrp: memoTextRowData.attachmentGrpTemplate || memoTextRowData.attachmentGrp || 0,
-                    useDmTemplate: !!memoTextRowData.attachmentGrpTemplate
+                    businessUnit:      memoTextRowData.businessUnit,
+                    attachmentGrp:     0,
+                    attachmentGrpList: [memoTextRowData.attachmentGrp, memoTextRowData.attachmentGrpTemplate].filter(g => g),
+                    useDmTemplate:     !!memoTextRowData.attachmentGrpTemplate
                 });
             }
         });
@@ -192,19 +195,19 @@ export class MemoTextFindFormComponent implements OnInit {
     }
 
     async copyAttachments(): Promise<number> {
-        const settings = this.attachmentSettings();
-        if (!this.copyToAttachmentDTO || !(settings?.attachmentGrp || this.attachmentGrpTemplate)) {
+        if (!this.copyToAttachmentDTO || !(this.attachmentGrp || this.attachmentGrpTemplate)) {
             return 0;
         }
         if (this.textAction == 'R') {
             this.copyToAttachmentDTO.attachmentGrp = 0;
         }
+        const settings = this.attachmentSettings();
         const copyAttachmentsDTO: AttachmentCopyRequestDTO = {
             copyFromAttachmentDTO: {
                 moduleType:            settings?.moduleType,
                 rStatus:               'A',
                 businessUnit:          settings?.businessUnit,
-                attachmentGrp:         settings?.attachmentGrp,
+                attachmentGrp:         this.attachmentGrp,
                 attachmentGrpTemplate: this.attachmentGrpTemplate
             },
             "copyToAttachmentDTO":   this.copyToAttachmentDTO
