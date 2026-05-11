@@ -79,6 +79,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("auditCommentsHtmlEditor") auditCommentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild('auditTrailModal', { static: false }) auditTrailElement: ElementRef;
+    @ViewChild('historyGrid') historyGrid: GridComponent;
     constructor(amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService, angularDataService: AngularDataService,
         amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, amCommonCrteriaService: AmCommonCriteriaService, router: Router) {
@@ -498,6 +499,10 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                     this.auditMemoText = "";
                     this.prepareGridInfo();
                     this.gridInfo.gridData = data.auditCommonCriteriaList;
+                    // Refresh after modal animation so the DxDataGrid instance is fully initialized on first load.
+                    $(this.auditTrailElement.nativeElement).one('shown.bs.modal', () => {
+                        this.historyGrid?.getGridInstance()?.refresh();
+                    });
                     ($(this.auditTrailElement.nativeElement) as any).modal('show');
                 }
             } );
