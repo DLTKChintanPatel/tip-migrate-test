@@ -168,8 +168,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     canEditWithoutReverse: boolean;
     previewCritGridContainer: string;
     previewCritGridConfig: TipGridConfig<CriteriaDetailsResponseDTO>;
+
     previewGridVisible = signal<boolean>(false);
+    reassignFindFormVisible = signal<boolean>(false);
     focusId: string;
+
     validData: boolean;
     savedDataWarningMsgs: string[];
     processCodeListGridHelper: GridHelper;
@@ -2445,6 +2448,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 approvalOnly: false,
                 supplierRestObj
             }
+            this.reassignFindFormVisible.set(true);
             // Wait for next change detection cycle to render the component
             setTimeout(() => {
                 const component = this.reassigneeFindFormComponent();
@@ -2464,6 +2468,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 approvalOnly: false,
                 supplierRestObj
             }
+            this.reassignFindFormVisible.set(true);
             // Wait for next change detection cycle to render the component
             setTimeout(() => {
                 const component = this.reassigneeFindFormComponent();
@@ -2601,6 +2606,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     parentType: this.amRecord().auditType,
                     showCCLoginFld: false
                 }
+                this.reassignFindFormVisible.set(true);
                 // Wait for next change detection cycle to render the component
                 setTimeout(() => {
                     const component = this.reassigneeFindFormComponent();
