@@ -1,11 +1,11 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CommonCalibrationService } from './commonCalibration.svc';
 import { CommonCalibrationDomain } from './commonCalibration.domain';
 import { CommonCalibrationCommonController } from './commonCalibrationCommon.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model';
 import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
@@ -23,7 +23,8 @@ import { Router } from '@angular/router';
 })
 export class CommonCalibrationComponent extends CommonCalibrationCommonController  implements OnInit, OnDestroy {
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-    
+    refreshDataSource = signal<number>(0);
+
     constructor(commonCalibrationService: CommonCalibrationService, domain: CommonCalibrationDomain, tipSharedService: TipSharedService, router: Router) {
         super('commonCalibration', domain, commonCalibrationService, tipSharedService, router);
     }
@@ -32,6 +33,8 @@ export class CommonCalibrationComponent extends CommonCalibrationCommonControlle
         super.onInit();
         super.activate();
         this.loadDescriptionListsData();
+        [DOMAIN_EVENT_TYPES.RECORD_CHANGED, DOMAIN_EVENT_TYPES.CREATE_RECORD, DOMAIN_EVENT_TYPES.CANCEL_CHANGES]
+            .forEach(event => this.subscribeToEventQueueService(this.domain as any, event, () => this.refreshDataSource.update(v => v + 1)));
     }
 
     ngOnDestroy(): void {
