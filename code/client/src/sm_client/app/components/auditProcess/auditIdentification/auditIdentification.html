@@ -338,12 +338,14 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12">
-                        <tip-grid #previewCritGrid
-                            [gridContainer]="previewCritGridContainer" 
-                            [gridConfig]="previewCritGridConfig" 
-                            [results]="domain.previewCritDataList" 
-                            [lang]="lang()">
-                        </tip-grid>
+                        @if (previewGridVisible()) {
+                            <tip-grid #previewCritGrid
+                                [gridContainer]="previewCritGridContainer"
+                                [gridConfig]="previewCritGridConfig"
+                                [results]="domain.previewCritDataList"
+                                [lang]="lang()">
+                            </tip-grid>
+                        }
                     </div>
                 </div>
             </div>
