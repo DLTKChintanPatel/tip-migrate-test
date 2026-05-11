@@ -224,12 +224,12 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label>{{lang().SUPPLIER}}</label>
-                        <span [hidden]="!isSupplierReq" class="required">*</span>
+                        <span [hidden]="!isSupplierReq()" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
                         <input id='auditIdentification1' class="form-control" type="text" list="supplierMRUList" 
                             [(ngModel)]="setParams.supplier" capitalize="true"
-                            (blur)="validateSupplierAndGetSiteCodes()" [ngClass]="{'required-field': isSupplierReq}"
+                            (blur)="validateSupplierAndGetSiteCodes()" [ngClass]="{'required-field': isSupplierReq()}"
                             (focus)="helpModalListener(lang().SUPPLIER, 'Supplier', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:0')" >
                         <datalist id="supplierMRUList">
                             @for (supplierMRUData of supplierMRUValues; track $index) {
@@ -242,11 +242,11 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label>{{lang().SITE_CODE}}</label>
-                        <span [hidden]="!isSiteCodeReq" class="required">*</span>
+                        <span [hidden]="!isSiteCodeReq()" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
                         <select id='auditIdentificationDropdown1' [(ngModel)]="setParams.siteCode" class="form-control"
-                            [ngClass]="{'required-field': isSiteCodeReq}"
+                            [ngClass]="{'required-field': isSiteCodeReq()}"
                             (focus)="helpModalListener(lang().SITE_CODE, 'Site_Code', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:1')">
                             @for (temp of previewSiteCodeList; track $index) {
                                 <option [value]="temp">{{temp}}</option>
@@ -258,11 +258,11 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label>{{lang().PROJECT}}</label>
-                            <span [hidden]="!isProjectReq" class="required">*</span>
+                            <span [hidden]="!isProjectReq()" class="required">*</span>
                         </div>
                         <div class="col-sm-5">
                             <input id='auditIdentification2' class="form-control" type="text" [(ngModel)]="setParams.project"
-                            capitalize="true" [ngClass]="{'required-field': isProjectReq}"
+                            capitalize="true" [ngClass]="{'required-field': isProjectReq()}"
                             (focus)="helpModalListener(lang().PROJECT, 'Project_Number', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:2')" >
                             <span (click)="openProjectFindForm()" style="pointer-events: auto; cursor:pointer; left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -271,11 +271,11 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label>{{lang().LOCATION_CODE}}</label>
-                        <span [hidden]="!isLocationCodeReq" class="required">*</span>
+                        <span [hidden]="!isLocationCodeReq()" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
                         <input id='auditIdentification3' type="text" [(ngModel)]="setParams.locationCode" class="form-control"
-                            [ngClass]="{'required-field': isLocationCodeReq}" (blur)="locationCodeOrFactoryCodeChanged()" capitalize="true" 
+                            [ngClass]="{'required-field': isLocationCodeReq()}" (blur)="locationCodeOrFactoryCodeChanged()" capitalize="true" 
                             (focus)="helpModalListener(lang().LOCATION_CODE, 'Location_Code', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:3')">
                         <span style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px);" class="form-control-feedback"
                             (click)="openLocationFindForm()">
@@ -286,11 +286,11 @@
                 @if (isFromInitiate) {
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label>{{lang().FACTORY_CODE}}</label><span [hidden]="!isFactoryCodeReq" class="required">*</span>
+                            <label>{{lang().FACTORY_CODE}}</label><span [hidden]="!isFactoryCodeReq()" class="required">*</span>
                         </div>
                         <div class="col-sm-5">
                             <input id='auditIdentification4' type="text" [(ngModel)]="setParams.factoryCode" class="form-control"
-                                [ngClass]="{'required-field': isFactoryCodeReq}" (blur)="locationCodeOrFactoryCodeChanged()" capitalize="true"
+                                [ngClass]="{'required-field': isFactoryCodeReq()}" (blur)="locationCodeOrFactoryCodeChanged()" capitalize="true"
                                 (focus)="helpModalListener(lang().FACTORY_CODE, 'Factory_Code', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:4')" >
                             <span style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px);" class="form-control-feedback"
                                 (click)="openFactoryFindForm()">
