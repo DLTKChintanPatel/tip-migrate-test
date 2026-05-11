@@ -7701,10 +7701,17 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             };
             //Add other modules with Active status here &&
             params.conditions = JSON.stringify(q);
+            if (!fromDashboard) {
+                this.domain.updateCurrentInfo(info => ({ ...info, lastQuery: params as any }));
+                const gs = this.domain.gridStateInfo;
+                gs.selectedHeaderRowIndex = null;
+                gs.selectedHeaderRow = null;
+                gs.shouldUpdateSelectionOnNextLoad = false;
+                gs.allSelectedRows = [];
+                gs.pageData?.clear();
+                gs.selectedRowIndexesInPage?.clear();
+            }
             if (!this.tipSharedService.stateInfoService.getCurrentState().includes("/app/shopfloorexecution/sfelist")) {
-                if (!fromDashboard) {
-                    this.domain.current.lastQuery = params as any;
-                }
                 this.navigateToListTab();
             } else {
                 this.domain.listQuery.loadFunction(params, fromDashboard);
