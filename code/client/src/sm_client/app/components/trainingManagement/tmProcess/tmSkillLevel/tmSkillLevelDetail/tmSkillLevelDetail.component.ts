@@ -80,6 +80,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         });
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
             this.createNewRecord();
+            this.cdr.markForCheck();
         });
     }
 
