@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import BaseComponentController from '../../../baseComponent.controller';
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MdManufacturingPlanListService } from './mdManufacturingPlanList.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
@@ -56,7 +56,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
 
     readonly refreshDataSource = signal<number>(0);
 
-    constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, protected router: Router, private activatedRoute: ActivatedRoute, navigationService: NavigationService, private cdr: ChangeDetectorRef) {
+    constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, protected router: Router, private activatedRoute: ActivatedRoute, navigationService: NavigationService) {
         super("mdManufacturingPlanList", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, router);
         this.angularDataService = angularDataService;
         this.domain = mdManufacturingPlanDomain;
@@ -73,9 +73,6 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         }
 
         this.stateParams = this.navigationService.getCurrentParams();
-        if (this.stateParams.data) {
-            this.qeueryFromDashboard();
-        }
 
         if (!this.domain.addCol) {
             this.domain.addCol = {};
@@ -130,6 +127,18 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         );
         this.gridListConfig.set(this.getListGridConfigs(this));
         this.updateMapsource();
+
+        // Bug 2675522: Read navigation state from window.history.state directly.
+        // For Angular lazy-loaded standalone components, getCurrentNavigation()?.extras?.state
+        // is null in the constructor because navigation may complete before the async chunk
+        // finishes loading. window.history.state is set by Angular's router during history.pushState
+        // (navigation finalization), which is always available by ngAfterViewInit regardless of
+        // whether NavigationEnd has fired yet or not.
+        const historyState = window.history.state;
+        if (historyState?.data) {
+            this.stateParams = historyState;
+            this.qeueryFromDashboard();
+        }
     }
 
     barCodeHandleMethod() {
@@ -291,7 +300,6 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
                         self.domain.currentSelectedRecordOriginalData = clickedData;
                         self.domain.currentSelectedRecord = lodash.cloneDeep(clickedData);
                         self.domain.currentRecordIndex.set(self.domain.manufacturingPlanListGridDataResult.indexOf(clickedData));
-                        this.cdr.markForCheck();
                         this.mdManufacturingPlanComponent.getManufacturingPlanRouteCodeData();
                     }, 350);
                 }
