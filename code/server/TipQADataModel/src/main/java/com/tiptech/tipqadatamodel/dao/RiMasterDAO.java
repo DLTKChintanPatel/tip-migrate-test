@@ -906,6 +906,7 @@ public class RiMasterDAO extends BaseDAO {
                     riSampLevel.setRiMasterPk(riMasterPk);
                     riSampLevel.setCurrLvlRev(Long.valueOf(1));
                     riSampLevel.setChangeDate(dateUtils.getCurrentUTCDate());
+                    riSampLevel.setChangeEvent(dateUtils.getCurrentUTCDate());
                     session.save(riSampLevel);
                 }
                 else{

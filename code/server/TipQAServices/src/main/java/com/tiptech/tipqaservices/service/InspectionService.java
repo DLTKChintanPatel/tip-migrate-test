@@ -7761,6 +7761,7 @@ public class InspectionService {
             } else {
                 ipSampLevel.setIpMasterPk(ipMasterPk);
                 ipSampLevel.setCurrLvlRev(1L);
+                ipSampLevel.setChangeEvent(dateUtils.getCurrentUTCDate());
             }
             populateDefaultValues(ipSampLevel, ipMasterPk);
 
