@@ -1688,7 +1688,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         }
         const taskPlanData = this.caTaskPlanGridData();
         for (let i = 0; i < taskPlanData.length; i++) {
-            if(((this.caRecord().caStatus == 'WCA' && this.caType.validateAssignedToDueDateWca == 'T') || (this.caRecord().caStatus == 'WFL' && this.caType.validateAssignedToDueDateWfl == 'T')) && (isNullOrEmpty(taskPlanData[i].assignTo) || isNullOrEmpty(taskPlanData[i].dateActionDue))){
+            if(this.caType.disableTaskPlan != 'T' && ((this.caRecord().caStatus == 'WCA' && this.caType.validateAssignedToDueDateWca == 'T') || (this.caRecord().caStatus == 'WFL' && this.caType.validateAssignedToDueDateWfl == 'T')) && (isNullOrEmpty(taskPlanData[i].assignTo) || isNullOrEmpty(taskPlanData[i].dateActionDue))){
                     if(isNullOrEmpty(taskPlanData[i].assignTo) && isNullOrEmpty(taskPlanData[i].dateActionDue))
                     {
                         dateAndAssgnToList.push(taskPlanData[i].correctCode +" Letter: [" +taskPlanData[i].caLetter +"]");
