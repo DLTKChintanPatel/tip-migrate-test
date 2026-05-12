@@ -5124,6 +5124,60 @@ a.title, a > span.title {
   }
 }
 
+.dx-gantt {
+  // devExTheme.css sets visibility:hidden on .dx-treelist-empty-space::before (DevExtreme 22.x spacer).
+  // In DevExtreme 24.x dx-treelist-expanded/collapsed are the SAME div, so visibility:hidden hides the icon.
+  .dx-treelist-rowsview .dx-treelist-expanded::before,
+  .dx-treelist-rowsview .dx-treelist-collapsed::before {
+    visibility: visible !important;
+    color: #3178b9 !important;
+  }
+  // Color on the element itself (inherited by ::before for robustness).
+  .dx-treelist-rowsview .dx-treelist-expanded,
+  .dx-treelist-rowsview .dx-treelist-collapsed {
+    color: #3178b9 !important;
+  }
+  // Replace the DXIcons font character with CSS border triangles so the arrow shape is
+  // pixel-accurate regardless of font rendering or transform matrix issues.
+  // Collapsed state → filled DOWN triangle ▼ (task has hidden children, click to expand).
+  .dx-treelist-rowsview .dx-treelist-collapsed::before {
+    content: "" !important;
+    font-size: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    border-left: 5px solid transparent !important;
+    border-right: 5px solid transparent !important;
+    border-top: 7px solid #3178b9 !important;
+    border-bottom: none !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    position: absolute !important;
+  }
+  // Expanded state → filled UP triangle ▲ (children are visible, click to collapse).
+  .dx-treelist-rowsview .dx-treelist-expanded::before {
+    content: "" !important;
+    font-size: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    border-left: 5px solid transparent !important;
+    border-right: 5px solid transparent !important;
+    border-bottom: 7px solid #3178b9 !important;
+    border-top: none !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    position: absolute !important;
+  }
+  // devExTheme.css overrides inline-flex → inline-block on the icon container, breaking DevExtreme 24.x
+  // align-items:center. Without it the ::before at top:0/translateY(-50%) sits above the td boundary
+  // and is clipped by overflow:hidden. Restore flex centering with explicit height.
+  .dx-treelist-rowsview .dx-treelist-icon-container {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 24px !important;
+    max-height: 24px !important;
+  }
+}
+
 .tip-gantt-chart-read-only {
   .dx-gantt-task-edit-progress, .dx-gantt-task-edit-start, .dx-gantt-task-edit-end{
     display: none !important;
