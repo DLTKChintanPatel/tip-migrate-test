@@ -1793,7 +1793,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.dataModified(rowData);
         this.setHasChanged();
         this.resultRemarksAttachSettings.update(settings => ({...settings, attachmentGrp}));
-        this.domain.selectedCriteria().resultAttachmentGrp = attachmentGrp;
+        rowData.resultAttachmentGrp = attachmentGrp;
+        this.domain.selectedCriteria.update(c => ({...c, resultAttachmentGrp: attachmentGrp}));
         this.processResultsAttachment(rowData);
     }
 
