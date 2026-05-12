@@ -399,6 +399,21 @@ export class TipAttachmentBarCoreComponent {
   cancelAttachmentBar() {
     const downloadComponent = this.downloadFileComponent();
     downloadComponent?.clearLocalStore();
+    // Also wipe the in-memory attachment list and the loaded-core marker so an
+    // unsaved insert isn't left visible after the parent cancels. Previously
+    // this method only cleared the download local store; the chip / Remove
+    // popover are driven by the `attachments` signal, which is populated by
+    // saveAttachment() the moment the user inserts a file. Resetting
+    // loadedAttachmentCoreSettings forces the next settings-input change to
+    // re-fetch via getFile(), so screens that had genuinely persisted
+    // attachments before the cancelled edit will reload them from the server
+    // through the normal effect chain.
+    this.attachments.set([]);
+    this.loadedAttachmentCoreSettings.set({
+      businessUnit:  "",
+      attachmentGrp: 0,
+      moduleType:    "G"
+    });
   }
 
 }
