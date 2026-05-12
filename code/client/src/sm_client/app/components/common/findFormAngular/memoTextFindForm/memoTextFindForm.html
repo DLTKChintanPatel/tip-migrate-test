@@ -39,7 +39,8 @@
         <find-form-grid [lang]="lang()" [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
         <div class="col-sm-12">
             <find-form-text-attachment [lang]="lang()" [editorConfig]="editorConfig"
-                [attachmentSettings]="attachmentSettings" [(memoText)]="memoText"></find-form-text-attachment>
+                [attachmentSettings]="attachmentSettings()"
+                [memoText]="memoText()" (memoTextChange)="memoText.set($event)"></find-form-text-attachment>
         </div>
     </div>
 
