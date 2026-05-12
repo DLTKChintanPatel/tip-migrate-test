@@ -527,23 +527,20 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         };
 
         gridConfig.onCellClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (e.data) {
                 this.selectedAssociation = e.data;
             }
-            e.component.selectRows([this.selectedAssociation], false);
+            if (e.rowIndex >= 0) {
+                e.component.selectRowsByIndexes([e.rowIndex]);
+            }
         };
 
         gridConfig.onEditorPreparing =  (e) => {
-            let valueChangedSuper;
-            if (e.parentType === "dataRow" && e.dataField === "associationType") {
+            if (e.parentType === "dataRow" && (e.dataField === "associationType" || e.dataField === "association")) {
                 let currentRow = e.row.data;
-                e.editorOptions.readOnly = this.domain.addedAssociationList
-                    .findIndex(x => x.association == currentRow.association
-                                 && x.associationType == currentRow.associationType) < 0;
-                valueChangedSuper = e.editorOptions.onValueChanged;
-                e.editorOptions.onValueChanged =  (args) => {
-                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+                e.editorOptions.readOnly = !!currentRow?.acIdAssociationPk;
+                const valueChangedSuper = e.editorOptions.onValueChanged;
+                e.editorOptions.onValueChanged = (args) => {
                     this.associationDataChanged();
                     valueChangedSuper(args);
                 };
@@ -551,11 +548,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         };
 
         gridConfig.onEditingStart = (e) => {
-
-             e.cancel = this.domain.addedAssociationList
-            .findIndex(x => x.association == this.selectedAssociation.association
-                         && x.associationType == this.selectedAssociation.associationType) < 0;
-           
+            e.cancel = !!e.data?.acIdAssociationPk;
         }
 
         gridConfig.onSelectionChanged = (e) => {
@@ -612,11 +605,6 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
             grid.selectRowsByIndexes([newLength > dataIndex ? dataIndex : dataIndex - 1]);
             this.selectedAssociation = grid.getSelectedRowsData() && grid.getSelectedRowsData()[0];
         }
-    }
-
-    onAssociationValueChanged(e, options) {
-        options.data.association = lodash.toUpper(e.value);
-        this.associationDataChanged();
     }
 
     associationAuditTrail() {
