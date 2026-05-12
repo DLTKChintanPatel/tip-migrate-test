@@ -5399,9 +5399,9 @@ public class InspectionService {
             if("F".equals(ipSetup.getReqCritApproval())){
                 ipCommonCriteria.setDateApproved(now);
                 ipCommonCriteria.setCritStatus("A");
-                ipCommonCriteria.setApprovedBy("system");
+                ipCommonCriteria.setApprovedBy(userInfo.getLoginId());
                 requestData.setIsApprovedByModified("F");
-                ipCommonCriteria.setCompletedBy("system");
+                ipCommonCriteria.setCompletedBy(userInfo.getLoginId());
                 ipCommonCriteria.setDateCompleted(now);
             } else if(!isNull(requestData.getIsApprovedByModified()) && requestData.getIsApprovedByModified().equals("T")) {
                 ipCommonCriteria.setDateApproved(now);
@@ -5428,7 +5428,7 @@ public class InspectionService {
                     ipCommonCriteria.setDateApproved(null);
                     ipCommonCriteria.setCritStatus("W");
                     ipCommonCriteria.setApprovedBy(null);
-                    ipCommonCriteria.setCompletedBy("system");
+                    ipCommonCriteria.setCompletedBy(userInfo.getLoginId());
                     ipCommonCriteria.setDateCompleted(now);
                 }
             }
