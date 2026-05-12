@@ -19,6 +19,7 @@ import { AssetFamilyFindFormComponent } from "src/sm_client/app/components/commo
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'gage-rr-query',
@@ -28,13 +29,14 @@ import { CommonModule } from '@angular/common';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
+    TipAttributeDirectivesModule,
     CustomerFindFormComponent,
     AssetNumberFindFormComponent,
     AssetFamilyFindFormComponent,
     PartNumberFindFormComponent,
     GenericCodeMaintenanceQueryComponent
   ],
-    
+
 })
 
 export class GageRRQuery extends GageRRCommonController implements OnInit, OnDestroy{
@@ -56,7 +58,7 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
     @ViewChild(CustomerFindFormComponent) set customerFindFormInit(e: CustomerFindFormComponent) {
         this.customerFindForm.componentSetter(e);
     }
-    
+
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
         this.assetNumberFindForm.componentSetter(e);
     }
@@ -78,7 +80,7 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
         this.dialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
         this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
-        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU"); 
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.userData = this.angularDataService.getUser().getUserData();
         this.domain.setCurrentGridResults(this.domain.originalGridData);
 
@@ -113,6 +115,12 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
     }
 
     performQuery() {
+        const numericFields = [this.domain.queryData.session, this.domain.queryData.nominal,
+                               this.domain.queryData.tolerancePlus, this.domain.queryData.toleranceMinus];
+        if (numericFields.some(v => v !== null && v !== undefined && v !== '' && isNaN(Number(v)))) {
+            this.dialogBoxService.show(this.lang().INVALID_NUMERIC_FORMAT, MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         if (this.domain.queryData.partNumber) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
