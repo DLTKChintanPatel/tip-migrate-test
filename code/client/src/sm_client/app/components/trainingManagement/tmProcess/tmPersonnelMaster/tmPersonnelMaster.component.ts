@@ -387,5 +387,6 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
 
     setDataOnNavigation(data: TipNavigationEvent): void {
         this.setRecord(data.record);
+        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
     }
 }
