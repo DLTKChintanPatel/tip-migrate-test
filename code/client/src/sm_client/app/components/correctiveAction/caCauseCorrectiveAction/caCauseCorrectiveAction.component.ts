@@ -2908,7 +2908,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	forceLoginIdOpen(loginList) {
         this.loginIdContainer = 'loginIdContainer';
         this.loginIdGridConfig = this.getLoginIdGridConfig( this.loginIdContainer, this.forceLoginIdListGrid());
-        this.loginIdGridData = loginList;
+        this.loginIdGridData.set(loginList);
         showModal('#forceLoginIdModal');
     }
 
