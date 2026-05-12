@@ -53,9 +53,6 @@ export class SampleAdjustList extends BaseComponentController implements OnInit,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
             this.sampleAdjustListService.getListGridColumns(this.lang()),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
-        // prepareDefaultCodeMaintenanceGrid mutates gridInfo in place (same reference), so the OnPush
-        // child's signal input never detects a change. Incrementing refreshDataSource triggers the child
-        // to re-evaluate its template and pick up the populated gridConfig.
         this.refreshDataSource.update(val => val + 1);
     }
 
