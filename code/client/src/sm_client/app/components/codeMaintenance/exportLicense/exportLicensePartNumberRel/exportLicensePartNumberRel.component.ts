@@ -395,6 +395,10 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
                 }
             }
             this.getLowerPartExportRelData();
+            this.selectedRelationLower = null;
+            dataGrid.clearSelection();
+            dataGrid.option('dataSource', this.lowerPartNumberRelationList);
+            dataGrid.refresh();
             this.domain.setRecordEdited(true);
         }
     }
@@ -411,6 +415,10 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
                 }
             }
             this.refreshExportLicensePartNumberRelGrid();
+            this.selectedRelation = null;
+            dataGrid.clearSelection();
+            dataGrid.option('dataSource', this.partNumberRelationList);
+            dataGrid.refresh();
             this.domain.setRecordEdited(true);
         }
     }
