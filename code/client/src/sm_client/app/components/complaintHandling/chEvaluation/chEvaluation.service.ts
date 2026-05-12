@@ -19,6 +19,7 @@ import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/data
 import { GetItemMasterQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
+import { ChBaseDTO } from "src/sm_client/app/common/dataservice/dto/chBaseDTO.model";
 import { ReassignChRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignChRequestDTO.model";
 import { ValidatePartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
@@ -105,8 +106,8 @@ export class ChEvaluationService {
         return this.angularDataService.validatePartNum(params).pipe(map(response => response.body));
     }
 
-    validateSerialAllotment(params: NcBaseDTO) {
-        return this.angularDataService.validateSerialAllotment(params).pipe(map(response => response.body));
+    validateSerialAllotment(params: ChBaseDTO) {
+        return this.angularDataService.validateSerialAllotmentForCh(params).pipe(map(response => response.body));
     }
 
     processToNextChStatus(params: ChProcessToNextStatusRequestDTO) {
