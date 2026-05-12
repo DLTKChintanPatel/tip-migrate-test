@@ -182,7 +182,7 @@ export class GtMasterTestStationService {
             {
                 alignment: 'center',
                 dataField: 'subToolNum',
-                caption:   lang['SECURITY_GROUP']
+                caption:   lang['ASSET_NUMBER']
             },
             {
                 alignment: 'center',
