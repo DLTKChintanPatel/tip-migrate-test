@@ -2136,12 +2136,13 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             setTimeout(() => {
                 this.warningMessage = this.lang().YES_NO_VARIABLE;
                 this.warningMessage = this.warningMessage.replace( "%1%", this.lang()[this.lookUpUIElementById().get(key).displayLabelID] );
+                this.cdr.detectChanges();
 				showModal('#warningMessYesNoCaCause');
             }, 0);
             return false;
         } else {
             this.userAcceptedAllWarnings.set(true);
-            this.saveData();
+            this.saveData().then(() => this.processToWA());
             return true;
         }
     }
