@@ -5036,9 +5036,9 @@ public class InspectionService {
             if("F".equals(ipSetup.getReqCritApproval())){
                 ipCriteria.setDateApproved(now);
                 ipCriteria.setCritStatus("A");
-                ipCriteria.setApprovedBy("system");
+                ipCriteria.setApprovedBy(fromGenericIntf ? "system" : userInfo.getLoginId());
                 ipCriteria.setIsApprovedByModified("F");
-                ipCriteria.setCompletedBy("system");
+                ipCriteria.setCompletedBy(fromGenericIntf ? "system" : userInfo.getLoginId());
                 ipCriteria.setDateCompleted(now);
             } else if(!isNull(ipCriteria.getIsApprovedByModified()) && ipCriteria.getIsApprovedByModified().equals("T")) {
                 ipCriteria.setDateApproved(now);
@@ -5074,7 +5074,7 @@ public class InspectionService {
                     ipCriteria.setDateApproved(null);
                     ipCriteria.setCritStatus("W");
                     ipCriteria.setApprovedBy(null);
-                    ipCriteria.setCompletedBy("system");
+                    ipCriteria.setCompletedBy(fromGenericIntf ? "system" : userInfo.getLoginId());
                     ipCriteria.setDateCompleted(now);
                 }
             }
