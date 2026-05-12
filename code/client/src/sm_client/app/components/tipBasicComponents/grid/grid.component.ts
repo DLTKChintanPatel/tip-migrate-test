@@ -849,14 +849,6 @@ export class GridComponent implements OnInit, OnChanges {
 		if (this.gridHelper && (!this.currentGridState || (this.currentGridState.listQueryInitiated && !this.currentGridState.shouldUpdateSelectionOnNextLoad))) {
 			sessionStorage.removeItem(this.gridHelper.genericConfigName);
 
-			// TFS-2528864: After clearing sessionStorage, force DevExtreme to reload state to prevent column misalignment
-			// When sessionStorage is cleared AFTER grid initialization, DevExtreme's in-memory state becomes out of sync
-			// Calling state(null) forces the grid to reinitialize with cleared state and recalculate column widths
-			// Only executes when sessionStorage was actually cleared (when listQueryInitiated = true)
-			const grid = this.getGridInstance();
-			if (grid && this.currentGridState?.listQueryInitiated) {
-				grid.state(null);
-			}
 		}
 
 		let useParamsFilter = true;
