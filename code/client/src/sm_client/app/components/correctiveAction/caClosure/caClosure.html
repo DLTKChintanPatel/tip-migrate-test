@@ -25,7 +25,7 @@
                 <button id='caClosureButton4' class="btn btn-default" [disabled]="!allowLast() || isFromCaUIConfig() || hasUnsavedClosureAttachmentChanges()" (click)="clickLast()" attr.title="{{lang().LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='caClosureButton5' class="btn btn-default" [disabled]="isFromCaUIConfig() || isCaViewOnly()" (click)="clickCancel()" attr.title="{{lang().CANCEL}}">
+                <button id='caClosureButton5' class="btn btn-default" [disabled]="isFromCaUIConfig() || isCaViewOnly() || !domain.getIsCaUpdating()" (click)="clickCancel()" attr.title="{{lang().CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
