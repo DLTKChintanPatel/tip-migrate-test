@@ -89,7 +89,9 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
             "lockPoLineFld",
             "lockSiteCode",
             "lockBuyerFld",
-            "lockCustomerName"
+            "lockCustomerName",
+            "validateAssignedToDueDateWp",
+            "requireCommentOnDateExtended"
         ];
         this.saveDataWarningModalActive = false;
     }
