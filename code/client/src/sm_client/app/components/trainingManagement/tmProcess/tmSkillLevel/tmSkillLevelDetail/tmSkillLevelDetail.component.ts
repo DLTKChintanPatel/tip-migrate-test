@@ -22,6 +22,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from '../../../../../services/navigation.service';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'tm-skill-level-detail',
@@ -31,8 +32,9 @@ import { NavigationService } from '../../../../../services/navigation.service';
         CommonModule,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
-        FormsModule
-    ],    
+        FormsModule,
+        TipTrueFalseValueDirective
+    ],
 })
 export class TmSkillLevelDetail extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillLevelDetailService: TmSkillLevelDetailService;
