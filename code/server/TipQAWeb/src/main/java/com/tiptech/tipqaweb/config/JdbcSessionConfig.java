@@ -53,7 +53,25 @@ public class JdbcSessionConfig {
 
         // Choose the SQL dialect that matches the connected database.
         // ConnectionStats.USED_DATABASE is set at startup by ConnectionStats.initializeOnStartup().
-        if (ConnectionStats.USED_DATABASE == ConnectionStats.SUPPORTED_DATABASES.MSSQL) {
+        if (ConnectionStats.USED_DATABASE == ConnectionStats.SUPPORTED_DATABASES.ORACLE) {
+            new OracleJdbcIndexedSessionRepositoryCustomizer().customize(repo);
+            // Fix ORA-01461: Oracle JDBC calls setBytes() for byte[] parameters, which Oracle
+            // treats as LONG type when the value exceeds 4000 bytes inside a MERGE...USING DUAL
+            // subquery (where Oracle cannot infer the target column type). This causes
+            // "ORA-01461: can bind a LONG value only for insert into a LONG column".
+            //
+            // Setting streamAsLob=true makes DefaultLobHandler use setBlob(int,InputStream,long)
+            // instead of setBytes(), which Oracle JDBC correctly identifies as BLOB regardless
+            // of binding context.
+            //
+            // The MERGE pattern itself is intentionally preserved (not replaced with plain INSERT)
+            // because SAML authentication on Oracle can save the same session attribute in two
+            // consecutive save() calls before the persisted state is refreshed — MERGE handles
+            // that race by updating the existing row instead of throwing ORA-00001 (Bug 2648704).
+            DefaultLobHandler lobHandler = new DefaultLobHandler();
+            lobHandler.setStreamAsLob(true);
+            repo.setLobHandler(lobHandler);
+        } else {
             new SqlServerJdbcIndexedSessionRepositoryCustomizer().customize(repo);
         }
 
