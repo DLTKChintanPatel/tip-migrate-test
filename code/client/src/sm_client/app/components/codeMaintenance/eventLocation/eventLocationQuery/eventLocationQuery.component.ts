@@ -42,8 +42,9 @@ export class EventLocationQuery extends BaseComponentController {
 
     queryData() {
         let params: EventLocationListRequestDTO = {
-            eventLocation: this.domain.userData.eventLocation,
-            eventLocDesc: this.domain.userData.eventLocDesc,
+            eventLocation: this.domain.queryData.eventLocation,
+            eventLocDesc: this.domain.queryData.eventLocDesc,
+            rStatus: this.domain.queryData.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit
         };
 
