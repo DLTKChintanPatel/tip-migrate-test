@@ -444,12 +444,21 @@ export class AuditProcessCommonController extends BaseComponentController {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for (let value of this.lookUpUIElementById.values()) {
                     if ( dataFromDb[i].elementId == value.elementId ) {
+                        // The customElementData.update() calls below create a new object via spread, but the
+                        // template binds to element.dataSource[key] (a stale reference captured in
+                        // prepareElementToDisplay). Mutate dataSource in-place so the loaded value displays.
+                        const writeToDataSource = (key: string | number, val: any) => {
+                            if (value.dataSource) {
+                                value.dataSource[key] = val;
+                            }
+                        };
                         switch ( value.elementType ) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
                             case 'radiogroup':
                                 this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: dataFromDb[i].textValue}));
+                                writeToDataSource(dataFromDb[i].elementId, dataFromDb[i].textValue);
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
@@ -458,12 +467,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
                                         this.customElementData.update(customData => ({...customData, [dataFromDb[i].elementId]: data.text}));
                                         value.memoTextOriginal = lodash.cloneDeep(this.customElementData()[dataFromDb[i].elementId]);
-                                        // Also mutate the element's dataSource directly so the template picks up the
-                                        // loaded text — the signal update above creates a new object (spread) which
-                                        // the stale dataSource reference does not point to.
-                                        if (value.dataSource) {
-                                            value.dataSource[dataFromDb[i].elementId] = data.text;
-                                        }
+                                        writeToDataSource(dataFromDb[i].elementId, data.text);
                                         // Fire a second refresh AFTER the mutation so tip-qa-ui re-renders with
                                         // the correct value (the first refreshDataSource.update at the end of the
                                         // subscribe callback fires before this async .then() resolves).
@@ -471,6 +475,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                                     });
                                 } else {
                                     this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: ""}));
+                                    writeToDataSource(dataFromDb[i].elementId, "");
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
                                     value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
@@ -478,18 +483,27 @@ export class AuditProcessCommonController extends BaseComponentController {
                                 break;
                             case 'number':
                                 this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: dataFromDb[i].numberValue}));
+                                writeToDataSource(dataFromDb[i].elementId, dataFromDb[i].numberValue);
                                 break;
                             case 'date':
                             case 'datetime':
-                                this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: frmtDateToDate( dataFromDb[i].dateValue )}));
+                                const dateVal = frmtDateToDate( dataFromDb[i].dateValue );
+                                this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: dateVal}));
+                                writeToDataSource(dataFromDb[i].elementId, dateVal);
                                 break;
                             case 'timeControlled':
+                                const elapsed = dataFromDb[i].elapsedTime;
+                                const startVal = frmtDateToDate( dataFromDb[i].startTime, true );
+                                const endVal = frmtDateToDate( dataFromDb[i].endTime, true );
                                 this.customElementData.update(data => ({
                                     ...data,
-                                    [dataFromDb[i].elementId]: dataFromDb[i].elapsedTime,
-                                    [dataFromDb[i].elementId + 'ev2']: frmtDateToDate( dataFromDb[i].startTime, true ),
-                                    [dataFromDb[i].elementId + 'ev3']: frmtDateToDate( dataFromDb[i].endTime, true )
+                                    [dataFromDb[i].elementId]: elapsed,
+                                    [dataFromDb[i].elementId + 'ev2']: startVal,
+                                    [dataFromDb[i].elementId + 'ev3']: endVal
                                 }));
+                                writeToDataSource(dataFromDb[i].elementId, elapsed);
+                                writeToDataSource(dataFromDb[i].elementId + 'ev2', startVal);
+                                writeToDataSource(dataFromDb[i].elementId + 'ev3', endVal);
                                 break;
                             default:
                                 break;
@@ -596,34 +610,37 @@ export class AuditProcessCommonController extends BaseComponentController {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: any = {};
                     data.elementId = parseInt(key);
-                    data.guiElementsFk = this.lookUpUIElementById.get(data.elementId).guiElementsPk;
-                    switch (this.lookUpUIElementById.get(data.elementId).elementType) {
+                    const element = this.lookUpUIElementById.get(data.elementId);
+                    data.guiElementsFk = element.guiElementsPk;
+                    // User input mutates element.dataSource[key] in-place via updateElementValue() in tip-qa-ui;
+                    // the customElementData signal is not updated by the value-change binding and stays at the
+                    // initial value set in prepareElementToDisplay. Read the live mutated dataSource with a
+                    // fallback to currentData for the initial-load case.
+                    const liveValue = element?.dataSource?.[key] ?? currentData[key];
+                    switch (element.elementType) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
-                            data.textValue = currentData[key];
+                            data.textValue = liveValue;
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                         case 'attachmentbarWithTextareaAndButton':
-                            // Read from element.dataSource[key] (the object [(value)] mutates in-place when the user
-                            // types) rather than currentData[key] (the signal value, which stays null from
-                            // prepareElementToDisplay and is not updated by the HTML editor two-way binding).
-                            data.memoText = this.lookUpUIElementById.get(data.elementId)?.dataSource?.[key] ?? currentData[key];
-                            if (data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
+                            data.memoText = liveValue;
+                            if (data.memoText != element.memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if (this.lookUpUIElementById.get(data.elementId).attachmentSettings && this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp) {
-                                data.attachmentGrp = this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
+                            if (element.attachmentSettings && element.attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = element.attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number(currentData[key]);
+                            data.numberValue = liveValue != null ? Number(liveValue) : null;
                             break;
                         case 'date':
                         case 'datetime':
-                            data.dateValue = currentData[key] ? dateToFrmtDateDetailedWithoutAmPm(currentData[key], true) : null;
+                            data.dateValue = liveValue ? dateToFrmtDateDetailedWithoutAmPm(liveValue, true) : null;
                             break;
                         case 'timeControlled'://TODO
                             // data.startTime = currentData[key + 'ev2']? this.frmtDateDetailedToDate( currentData[key + 'ev2'], true ) : null;
