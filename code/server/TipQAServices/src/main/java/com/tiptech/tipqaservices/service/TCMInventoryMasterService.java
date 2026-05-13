@@ -1713,9 +1713,11 @@ public class TCMInventoryMasterService {
                 Long  newAttachment = attachmentService.copyAttachments(copyAttachmentReq);
                 inventory.setAttachmentGrp(newAttachment);
             }
+            stampInventoryTimeOfDay(inventory);
             tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
 
             TcmInventoryRequalification requalification = request.getRequalificationRecord();
+            stampRequalificationTimeOfDay(requalification);
             if(request.isCommentUpdated()) {
                 requalification.setCommentMtsn(memoService.saveMemo("TCM", request.getBusinessUnit(), request.getCommentText(), 0L));;
             }
@@ -3260,6 +3262,40 @@ public class TCMInventoryMasterService {
         }
 
         return response;
+    }
+
+    // Bug 2664217: combine user-picked date with current time-of-day so audit trail shows real save moment while preserving back-dating
+    private void stampRequalificationTimeOfDay(TcmInventoryRequalification requalification) {
+        if (requalification == null) {
+            return;
+        }
+        Calendar now = Calendar.getInstance();
+        requalification.setDateOfRequalification(combineWithCurrentTimeOfDay(requalification.getDateOfRequalification(), now));
+        requalification.setCurrentShelfLifeExpirationDate(combineWithCurrentTimeOfDay(requalification.getCurrentShelfLifeExpirationDate(), now));
+        requalification.setNewShelfLifeExpirationDate(combineWithCurrentTimeOfDay(requalification.getNewShelfLifeExpirationDate(), now));
+    }
+
+    // Bug 2664217: stamp current time-of-day on inventory date fields whose audit-hist columns are displayed with time
+    private void stampInventoryTimeOfDay(TcmInventory inventory) {
+        if (inventory == null) {
+            return;
+        }
+        Calendar now = Calendar.getInstance();
+        inventory.setLifeLimitExpDate(combineWithCurrentTimeOfDay(inventory.getLifeLimitExpDate(), now));
+        inventory.setStorageLifeExpirationDate(combineWithCurrentTimeOfDay(inventory.getStorageLifeExpirationDate(), now));
+    }
+
+    private Date combineWithCurrentTimeOfDay(Date pickedDate, Calendar now) {
+        if (pickedDate == null) {
+            return null;
+        }
+        Calendar picked = Calendar.getInstance();
+        picked.setTime(pickedDate);
+        picked.set(Calendar.HOUR_OF_DAY, now.get(Calendar.HOUR_OF_DAY));
+        picked.set(Calendar.MINUTE, now.get(Calendar.MINUTE));
+        picked.set(Calendar.SECOND, now.get(Calendar.SECOND));
+        picked.set(Calendar.MILLISECOND, now.get(Calendar.MILLISECOND));
+        return picked.getTime();
     }
 
     private void populateEnhancedRequalificationFields(TcmInventoryRequalification requalificationRec, TcmInventoryRequalification enhancedFields) {
