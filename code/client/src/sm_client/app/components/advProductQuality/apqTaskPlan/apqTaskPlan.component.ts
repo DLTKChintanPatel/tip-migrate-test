@@ -668,7 +668,12 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             this.lockApqRecord(this.apqRecord.apqsn);
             row.taskReopening = row.taskComplete;
             row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
-            this.triggerTaskPlanSave();
+            this.triggerTaskPlanSave().then(() => {
+                const grid = this.apqTaskPlanGrid().getGridInstance();
+                grid.cancelEditData();
+                grid.option('dataSource', this.apqTaskPlanGridData);
+                this.cdr.detectChanges();
+            });
         }
     }
 
