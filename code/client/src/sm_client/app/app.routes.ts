@@ -915,7 +915,7 @@ const baseRoutes: Routes = [
       // CM Notification Template
       {
         path: 'cmnotificationtemplate',
-        loadComponent: () => import('./components/codeMaintenance/genericNotificationTemplate/genericNotificationTemplate.component').then(m => m.GenericNotificationTemplate)
+        loadChildren: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmNotificationTemplate/cmNotificationTemplate.routes').then(m => m.cmNotificationTemplateRoute)
       },
 
       {
