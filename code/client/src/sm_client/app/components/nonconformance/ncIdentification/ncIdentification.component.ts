@@ -2957,10 +2957,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.setElementState("unitOfMeasure", "T", this.ncType.unitOfMeasureValidate, "F");
         this.setElementState("workCenter", this.ncType.lockWorkCntrFld, this.ncType.wcValidate, "F");
         this.setElementState("workSupervisor", this.ncType.lockWorkSupervisorFld, this.ncType.workSupervisorValidate, "F");
-        if (!listNullOrEmpty(this.associatedReceiversGridData()) || (this.ncRecord.ncRecNum && !this.domain.isNcCreating)) {
+        if (!listNullOrEmpty(this.associatedReceiversGridData()) || (this.ncRecord.ncRecNum && !this.domain.isNcCreating())) {
             this.lookUpUIElementById.get("ncRecNum").isReadOnly = true;
         }
-        this.lookUpUIElementById.get("ncRecNum").isAddButtonEnable = this.ncType.allowMultipleReceivers == "T" && !this.domain.isNcCreating ? true : false;
+        this.lookUpUIElementById.get("ncRecNum").isAddButtonEnable = this.ncType.allowMultipleReceivers == "T" && !this.domain.isNcCreating() ? true : false;
         if (this.lookUpUIElementById.get("ncRecNum").isAddButtonEnable) {
             this.lookUpUIElementById.get("ncRecNum").isAssociatedAddDeleteEnable = true;
             if (!this.ncRecord || (this.ncRecord && (
