@@ -493,10 +493,10 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       return this.riAuditTrailService.getRiCriteriaAuditTrailListGridColumns(this.lang());
     }
 
-    return this.getAuditTrailCaptions(dataFromDb.columnNames, dataFromDb.rowData);
+    return this.getAuditTrailCaptions(dataFromDb.columnNames);
   }
 
-  private getAuditTrailCaptions(columnNames: AuditTrailColumnDTO[], rowData?: any[]): AuditTrailColumnDTO[] {
+  private getAuditTrailCaptions(columnNames: AuditTrailColumnDTO[]): AuditTrailColumnDTO[] {
     columnNames = columnNames.map(nameObj => {
         let column: TipGridColumn = { "dataField": nameObj.dataField, "alignment": 'center' }; // default
 
@@ -512,15 +512,8 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
         } else if (nameObj.dataField === 'mechanicalLifeUpdateType' || nameObj.dataField === 'handlingLifeUpdateType' || nameObj.dataField === 'containerQtyUpdateType') {
             column.dataType = 'string';
         } else if (nameObj.dataField.toLowerCase().includes('date')) {
-            // Bug 2664217: auto-detect date vs datetime from server value to avoid phantom "12:00:00 AM" on date-only fields
-            const sampleValue = this.findFirstNonNullValue(rowData, nameObj.dataField);
-            if (sampleValue && sampleValue.includes(':')) {
-                column.dataType = 'datetime';
-                column.format = "MM/dd/yyyy hh:mm:ss a";
-            } else {
-                column.dataType = 'date';
-                column.format = "MM/dd/yyyy";
-            }
+            column.dataType = 'datetime';
+            column.format = "MM/dd/yyyy hh:mm:ss a";
         } else if (nameObj.dataField === 'remainingRoomMinutes') {
             column.caption = "Remaining Mechanical Life Minutes";
         } else if (nameObj.dataField === 'roomLifeMinutes') {
@@ -546,17 +539,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     const filteredColumns = columnNames.filter(column => column.dataField !== "isExpanded" && !(this.auditTrailModule === "G" && column.dataField === "templateRouteRevUsed"  || column.dataField === "woRoutingTemplateRev"));
     return filteredColumns;
 }
-
-  private findFirstNonNullValue(rowData: any[], fieldName: string): string | null {
-    if (!rowData || !rowData.length) return null;
-    for (const row of rowData) {
-        const val = row?.[fieldName];
-        if (val != null && val !== '') {
-            return typeof val === 'string' ? val : String(val);
-        }
-    }
-    return null;
-  }
 
   private getAuditTrailGridData(index) {
     let dataFromDb = this.allAuditTrails[index];

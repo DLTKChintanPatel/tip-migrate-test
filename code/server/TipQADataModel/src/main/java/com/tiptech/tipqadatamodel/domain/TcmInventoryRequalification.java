@@ -11,8 +11,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import com.tiptech.tipqadatamodel.util.JsonDateTimeDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateTimeSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -23,16 +21,16 @@ import java.util.Date;
  */
 public class TcmInventoryRequalification extends DomainBase {
     private String requalifiedBy;
-    @JsonSerialize(using=JsonDateTimeSerializer.class)
-    @JsonDeserialize(using=JsonDateTimeDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOfRequalification;
     private String authorizingDocument;
-    @JsonSerialize(using=JsonDateTimeSerializer.class)
-    @JsonDeserialize(using=JsonDateTimeDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date currentShelfLifeExpirationDate;
     private Long currentRemainingRoomMinutes;
-    @JsonSerialize(using=JsonDateTimeSerializer.class)
-    @JsonDeserialize(using=JsonDateTimeDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date newShelfLifeExpirationDate;
     private Long newRemainingRoomMinutes;
     private long commentMtsn;
