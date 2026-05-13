@@ -142,11 +142,11 @@ export class ApqTaskPlanService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'taskSequence',
-                "caption":      lang.TASK_SEQUENCE,
-                "allowEditing": true,
-                "dataType":     'number'
+                "alignment":        'center',
+                "dataField":        'taskSequence',
+                "caption":          lang.TASK_SEQUENCE,
+                "allowEditing":     true,
+                "editCellTemplate": "taskSequenceEditTemplate"
             },
             {
                 "alignment":    'center',
