@@ -665,6 +665,14 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
             next: (response: any) => {
                 console.log('[DEBUG] Run Once job started successfully:', response);
 
+                // Reset progress counters so the UI doesn't show stale values from a previous run
+                this.statusData.indexingProgress.current = 0;
+                this.statusData.indexingProgress.total = 0;
+                this.statusData.failedDocuments.count = 0;
+                this.statusData.failedDocuments.hasErrors = false;
+                this.statusData.lastIndexedDocument.name = '';
+                this.statusData.lastIndexedDocument.timestamp = '';
+
                 // Update status
                 this.statusData.indexingStatus = 'Indexing';
                 this.cdr.detectChanges();
@@ -672,9 +680,9 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
                 // Show success message
                 console.log('[SUCCESS] Run Once job started successfully');
 
-                // Immediate refresh to get progress
-                this.loadBatchStatus();
-
+                // Do NOT call loadBatchStatus() here — doing so immediately overwrites the
+                // reset values above with the server's stale previous-run data (the new job
+                // hasn't started writing yet). Let polling handle the first real update.
                 // Start polling to track progress
                 this.startStatusPolling();
             },

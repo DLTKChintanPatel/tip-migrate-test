@@ -1,5 +1,6 @@
 package com.tiptech.dela.batch;
 
+import com.tiptech.dela.config.BYOKConfigurationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.batch.core.*;
@@ -69,6 +70,15 @@ public class DMSVectorSyncBatchJob {
 
     @Autowired
     private ObsoleteCleanupTasklet obsoleteCleanupTasklet;
+
+    @Autowired
+    private BYOKConfigurationService byokConfigurationService;
+
+    @Autowired
+    private com.tiptech.dela.repository.DelaSQLiteRepository delaSQLiteRepository;
+
+    @Autowired
+    private com.tiptech.dela.service.DelaShardManager delaShardManager;
 
     @Value("${dms.sync.batch.chunk.size:10}")
     private int chunkSize;
@@ -176,7 +186,7 @@ public class DMSVectorSyncBatchJob {
             .incrementer(new RunIdIncrementer())
             .start(obsoleteCleanupStep)   // ← purge obsolete docs first
             .next(dmsVectorSyncStep)      // ← then run the normal sync
-            .listener(new DMSVectorSyncJobListener(checkpointManager, syncStatusManager))
+            .listener(new DMSVectorSyncJobListener(checkpointManager, syncStatusManager, byokConfigurationService, delaSQLiteRepository, delaShardManager))
             .build();
     }
 
@@ -243,11 +253,20 @@ public class DMSVectorSyncBatchJob {
 
         private final CheckpointManager checkpointManager;
         private final DMSSyncStatusManager syncStatusManager;
+        private final BYOKConfigurationService byokConfigurationService;
+        private final com.tiptech.dela.repository.DelaSQLiteRepository delaSQLiteRepository;
+        private final com.tiptech.dela.service.DelaShardManager delaShardManager;
 
         public DMSVectorSyncJobListener(CheckpointManager checkpointManager,
-                                        DMSSyncStatusManager syncStatusManager) {
+                                        DMSSyncStatusManager syncStatusManager,
+                                        BYOKConfigurationService byokConfigurationService,
+                                        com.tiptech.dela.repository.DelaSQLiteRepository delaSQLiteRepository,
+                                        com.tiptech.dela.service.DelaShardManager delaShardManager) {
             this.checkpointManager = checkpointManager;
             this.syncStatusManager = syncStatusManager;
+            this.byokConfigurationService = byokConfigurationService;
+            this.delaSQLiteRepository = delaSQLiteRepository;
+            this.delaShardManager = delaShardManager;
         }
 
         @Override
@@ -258,6 +277,24 @@ public class DMSVectorSyncBatchJob {
             logger.info("═══════════════════════════════════════════════════════════════");
             logger.info("Job ID: {}", jobExecution.getJobId());
             logger.info("Start Time: {}", jobExecution.getStartTime());
+
+            // Bootstrap SQLite schema if startup init() was skipped (e.g. G_SETUP unreachable
+            // at Tomcat startup time with a fresh dela.db). Idempotent — safe to call every run.
+            if (delaSQLiteRepository != null) {
+                delaSQLiteRepository.ensureSchemaInitialized();
+            }
+            if (delaShardManager != null) {
+                delaShardManager.ensureShardingTablesExist();
+            }
+
+            // Force-refresh BYOK provider config from G_SETUP before job processes any documents.
+            // This ensures the latest embedding/completion URLs and keys are loaded even if
+            // the admin saved config AFTER Tomcat startup (bypassing the startup init() read).
+            if (byokConfigurationService != null) {
+                logger.info("BYOK: Force-refreshing provider configuration from G_SETUP...");
+                byokConfigurationService.refreshConfig();
+                logger.info("BYOK: Provider configuration refresh complete");
+            }
 
             // Task 2570169: Record sync start in DMS_SYNC_STATUS table
             // This ensures a row exists for the afterJob() UPDATE to succeed
