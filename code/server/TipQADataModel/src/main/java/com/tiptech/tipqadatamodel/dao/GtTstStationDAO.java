@@ -119,7 +119,7 @@ public class GtTstStationDAO extends BaseDAO {
                   " GT_TST_STATION_HST.REASON_MODIFIED, GT_TST_STATION_HST.BUSINESS_UNIT, GT_TST_STATION_HST.GT_TST_STATION_HST_PK, \n" +
                 " GT_MASTER.TOOL_NUM_DESC \n" +
                 " FROM GT_TST_STATION_HST \n" +
-                " LEFT JOIN GT_MASTER on GT_TST_STATION_HST.TOOL_NUM = GT_MASTER.TOOL_NUM and GT_TST_STATION_HST.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n" +
+                " LEFT JOIN GT_MASTER on GT_TST_STATION_HST.SUB_TOOL_NUM = GT_MASTER.TOOL_NUM and GT_TST_STATION_HST.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n" +
                 " WHERE GT_TST_STATION_HST.BUSINESS_UNIT = :businessUnit AND GT_TST_STATION_HST.TOOL_NUM = :toolNum ");
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);

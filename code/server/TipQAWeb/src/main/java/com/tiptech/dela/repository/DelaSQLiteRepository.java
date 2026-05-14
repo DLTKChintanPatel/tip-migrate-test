@@ -228,6 +228,28 @@ public class DelaSQLiteRepository {
     }
 
     /**
+     * Ensure the SQLite schema exists before a batch job begins.
+     * Called from DMSVectorSyncJobListener.beforeJob() to self-heal when the startup
+     * init() was skipped (e.g. G_SETUP unreachable at Tomcat startup with a fresh dela.db).
+     * Uses CREATE TABLE IF NOT EXISTS throughout so it is fully idempotent.
+     */
+    public void ensureSchemaInitialized() {
+        try {
+            List<String> tables = jdbcTemplate.queryForList(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name='dela_documents'",
+                String.class);
+            if (tables.isEmpty()) {
+                logger.warn("dela_documents table missing — schema was not initialized at startup. Initializing now...");
+                initializeSchema();
+                logger.info("✓ SQLite schema bootstrapped successfully by beforeJob()");
+            }
+        } catch (Exception e) {
+            logger.error("Failed to bootstrap SQLite schema in beforeJob(): {}", e.getMessage(), e);
+            throw new RuntimeException("SQLite schema bootstrap failed", e);
+        }
+    }
+
+    /**
      * Initialize database schema if not exists
      */
     private void initializeSchema() {
