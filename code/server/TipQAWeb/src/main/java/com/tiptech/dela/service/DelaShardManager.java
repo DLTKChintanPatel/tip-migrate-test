@@ -443,9 +443,11 @@ public class DelaShardManager {
     }
 
     /**
-     * Ensure sharding tables exist (idempotent)
+     * Ensure sharding tables exist (idempotent).
+     * Promoted to public so DMSVectorSyncJobListener.beforeJob() can call it
+     * when the startup init() was skipped due to G_SETUP being unavailable.
      */
-    private void ensureShardingTablesExist() {
+    public void ensureShardingTablesExist() {
         try {
             // Check if dela_vector_shards table exists
             String checkTableSql = """
