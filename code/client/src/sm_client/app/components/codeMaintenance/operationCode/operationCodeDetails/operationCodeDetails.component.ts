@@ -1184,6 +1184,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                         resolve(false);
                     }
                 });
+            } else if (this.operationRecord.reqToolUsage == 'T' && Number(this.operationRecord.minToolsRequired) < 0) {
+                this.messageDialogBoxService.show(this.lang().INVALID_NUMERIC_RANGE_MIN?.replace('%1%', '0'), MESSAGE_DIALOG_BOX.OK);
+                resolve(false);
             }
             resolve(true);
         });
