@@ -3539,6 +3539,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caRecord.update(current => ({ ...current, caFactoryCode: selectedRow[0].factoryCode }));
 			this.cdr.markForCheck();
 			this.dataModified();
+			this.locationFactoryWorkCenterChanged();
 			// this.focusId.set("caFactoryCode");
 			// this.doFocus();
 		}
