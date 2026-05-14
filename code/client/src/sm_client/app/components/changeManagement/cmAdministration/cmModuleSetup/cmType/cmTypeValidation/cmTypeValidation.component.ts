@@ -8,6 +8,7 @@ import { CmTypeService } from "../cmType.svc";
 import { CmTypeCommonController } from "../cmTypeCommon.controller";
 import { CmTypeValidationService } from "./cmTypeValidation.svc";
 import { Router } from '@angular/router';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'cm-type-validation',
@@ -15,8 +16,9 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        TipTrueFalseValueDirective
+    ],
 })
 export class CmTypeValidationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
 
