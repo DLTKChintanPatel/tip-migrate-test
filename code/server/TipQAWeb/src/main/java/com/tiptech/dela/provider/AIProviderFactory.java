@@ -1,5 +1,6 @@
 package com.tiptech.dela.provider;
 
+import com.tiptech.dela.config.BYOKConfigurationService;
 import com.tiptech.dela.config.DelaConfiguration;
 import com.tiptech.dela.provider.impl.*;
 import org.slf4j.Logger;
@@ -25,6 +26,7 @@ public class AIProviderFactory {
     private static final Logger logger = LoggerFactory.getLogger(AIProviderFactory.class);
 
     private DelaConfiguration config;
+    private BYOKConfigurationService byokConfigurationService;
     private Map<String, AIProviderService> providers;
 
     // Individual provider instances (injected via Spring XML)
@@ -37,6 +39,10 @@ public class AIProviderFactory {
     // Setter methods for XML-based dependency injection
     public void setConfig(DelaConfiguration config) {
         this.config = config;
+    }
+
+    public void setByokConfigurationService(BYOKConfigurationService byokConfigurationService) {
+        this.byokConfigurationService = byokConfigurationService;
     }
 
     public void setOpenAIProvider(AIProviderService openAIProvider) {
@@ -83,6 +89,10 @@ public class AIProviderFactory {
      * @throws RuntimeException if provider not found or unavailable
      */
     public AIProviderService getCompletionProvider() {
+        // Ensure config is fresh — handles the case where admin saved G_SETUP after Tomcat startup
+        if (byokConfigurationService != null) {
+            byokConfigurationService.getLatestGSetup();
+        }
         String providerName = config.getAiProviderCompletion();
         logger.debug("Requesting completion provider: {}", providerName);
 
@@ -126,6 +136,10 @@ public class AIProviderFactory {
      * @throws RuntimeException if provider not found or unavailable
      */
     public AIProviderService getEmbeddingProvider() {
+        // Ensure config is fresh — handles the case where admin saved G_SETUP after Tomcat startup
+        if (byokConfigurationService != null) {
+            byokConfigurationService.getLatestGSetup();
+        }
         String providerName = config.getAiProviderEmbedding();
         logger.debug("Requesting embedding provider: {}", providerName);
 
