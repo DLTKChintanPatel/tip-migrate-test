@@ -1,49 +1,52 @@
 'use strict';
-import { Component, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { EnvironmentQueryService } from './environmentQuery.service';
-import {EnvironmentDomain} from '../environment.domain';
+import { EnvironmentDomain } from '../environment.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
-import {EnvironmentListRequestDTO} from "src/sm_client/app/common/dataservice/dto/environmentListRequestDTO.model";
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
+import { EnvironmentListRequestDTO } from "src/sm_client/app/common/dataservice/dto/environmentListRequestDTO.model";
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+
 @Component({
-	selector: 'environment-query',
-	templateUrl: './environmentQuery.html',
+    selector: 'environment-query',
+    templateUrl: './environmentQuery.html',
     standalone: true,
     imports: [
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class EnvironmentQuery extends BaseComponentController {
-    environmentQueryService: EnvironmentQueryService;
-    angularDataService: AngularDataService;
-    domain: EnvironmentDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    constructor(environmentQueryService: EnvironmentQueryService, angularDataService: AngularDataService, 
-        environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("environmentQuery", angularDataService, navigationService, environmentDomain, tipSharedService, router);
-        
-        this.environmentQueryService = environmentQueryService;
-        this.angularDataService = angularDataService;
-        this.domain = environmentDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
+export class EnvironmentQuery extends BaseComponentController implements OnInit, OnDestroy {
+    queryComponent = viewChild(GenericCodeMaintenanceQueryComponent);
+
+    constructor(readonly environmentQueryService: EnvironmentQueryService, readonly angularDataService: AngularDataService,
+        readonly domain: EnvironmentDomain, readonly messageDialogBoxService: MessageDialogBoxService,
+        readonly navigationService: NavigationService, readonly tipSharedService: TipSharedService, router: Router) {
+        super("environmentQuery", angularDataService, navigationService, domain, tipSharedService, router);
     }
 
-    queryData() {
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    runQuery() {
         let params: EnvironmentListRequestDTO = {
-            environment: this.domain.userData.environment,
-            environmentDesc: this.domain.userData.environmentDesc,
+            environment: this.domain.queryData.environment,
+            environmentDesc: this.domain.queryData.environmentDesc,
+            queryLbu: this.domain.queryData.usingChildren,
             businessUnit: this.userData.businessUnit
         };
 
@@ -55,7 +58,10 @@ export class EnvironmentQuery extends BaseComponentController {
                     this.domain.originalGridData = data.environmentList || [];
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    const queryComp = this.queryComponent();
+                    if (queryComp) {
+                        queryComp.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    }
                 }
             });
     }
