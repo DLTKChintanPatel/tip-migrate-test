@@ -1233,7 +1233,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     getFedSupplyClassificationList() {
         if (!this.domain.fedSupplyClassificationList) {
             let params: GtFedSupplyClassRequestDTO = {
-                "status":       "A",
+                "rstatus":      "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.gtMasterService.listFederalSupplyClassification( params )
