@@ -9,12 +9,29 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_PERSONNEL_BUM_JOB")
 public class StgPersonnelBumJob extends StgBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "PERSONNEL_BUM_JOB_ID")
     private long personnelBumJobId;
+    @Column(name = "PERSONNEL_ID", nullable = false, length = 50)
     private String personnelId;
+    @Column(name = "JOB_CODE", nullable = false, length = 20)
     private String jobCode;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "HOST_LAST_IMPORT_DATE", nullable = false, length = 8)
     private Date hostLastImportDate;
 
 

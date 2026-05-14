@@ -14,22 +14,43 @@ import jakarta.persistence.Lob;
 import java.sql.Clob;
 import java.util.Date;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "RI_NUM_CUST_DATA_CALC_HIST")
 public class RiNumCustDataCalcHist extends DomainBase{
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "RI_NUM_CUST_DATA_CALC_HIST_PK")
     private long riNumCustDataCalcHistPk;
+    @Column(name = "WHO_MODIFIED", nullable = false, length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", nullable = false)
     private Date dateModified;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "CRIT_FK", nullable = false)
     private long critFk;
+    @Column(name = "G_UI_ELEMENTS_FK", nullable = false)
     private long gUiElementsFk;
+    @Column(name = "ELEMENT_ID", nullable = false)
     private long elementId;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
     @Lob
     @Basic(fetch = FetchType.EAGER) 
     @Column(name="CUSTOM_DATA_CALC", columnDefinition="CLOB", nullable=true)
     private Clob customDataCalc;
+    @Column(name = "RI_NUM_RESULT_FK", nullable = false)
     private long riNumResultFk;
+    @Column(name = "MODULE_NAME", length = 10)
     private String moduleName;
 
     public RiNumCustDataCalcHist() {

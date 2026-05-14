@@ -15,13 +15,29 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.Lob;
 import javax.sql.rowset.serial.SerialBlob;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_CLAUSE_CODE")
 public class StgClauseCode extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CLAUSE_CODE_ID")
     private long clauseCodeId;
+    @Column(name = "CLAUSE_CODE", nullable = false, length = 20)
     private String clauseCode;
+    @Column(name = "CLAUSE_DESC", length = 100)
     private String clauseDesc;
+    @Column(name = "ATTACHMENT_FILE_NAME", length = 100)
     private String attachmentFileName;
 
 
+    @Transient
     private byte[] fileAttachment;
     @JsonIgnore
     @Lob
@@ -36,6 +52,7 @@ public class StgClauseCode extends StgMasterBase {
     private Clob clauseTextClob;
 
     // Non-DB field
+    @Transient
     private String clauseText;
     
     public long getClauseCodeId() {
@@ -126,4 +143,3 @@ public class StgClauseCode extends StgMasterBase {
                 '}';
     }
 }
-

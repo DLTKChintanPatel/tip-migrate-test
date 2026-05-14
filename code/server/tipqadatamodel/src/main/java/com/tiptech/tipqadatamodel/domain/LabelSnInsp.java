@@ -10,16 +10,37 @@ import jakarta.persistence.Lob;
 import java.sql.Clob;
 import java.util.Date;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "LABEL_SN_INSP")
 public class LabelSnInsp extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "LABEL_SN_INSP_ID")
     private long labelSnInspId;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "OPERATOR", length = 8)
     private String operator;
+    @Column(name = "OPERATION_CODE", length = 15)
     private String operationCode;
+    @Column(name = "SERIAL_NUMBER", length = 40)
     private String serialNumber;
+    @Column(name = "PART_NUMBER", length = 50)
     private String partNumber;
+    @Column(name = "DEFECT_CODE", length = 8)
     private String defectCode;
+    @Column(name = "DEFECT_DESC", length = 80)
     private String defectDesc;
+    @Column(name = "RETEST", length = 1)
     private String retest;
+    @Column(name = "DATE_GENERATED", nullable = false, length = 8)
     private Date dateGenerated;
 
     @JsonIgnore

@@ -5,15 +5,32 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Dhaivat
  */
+@Entity
+@Table(name = "IP_MASTER")
 public class IpMaster extends DomainBase{
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "IP_MASTER_PK")
     private long ipMasterPk;
+    @Column(name = "PART_NUMBER", nullable = false, length = 50)
     private String partNumber;
+    @Column(name = "OPERATION_CODE", nullable = false, length = 15)
     private String operationCode;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
     public long getIpMasterPk() {

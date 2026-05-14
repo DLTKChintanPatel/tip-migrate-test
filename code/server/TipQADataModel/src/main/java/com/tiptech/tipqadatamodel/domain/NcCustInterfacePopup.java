@@ -7,41 +7,84 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "NC_CUST_INTERFACE_POPUP")
 public class NcCustInterfacePopup {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NC_CUST_INTERFACE_POPUP_PK")
     private long ncCustInterfacePopupPk;
+    @Column(name = "NCSN", nullable = false)
     private long ncsn;
+    @Column(name = "NC_LETTER", nullable = false, length = 2)
     private String ncLetter;
+    @Column(name = "LINE_NUMBER", nullable = false)
     private long lineNumber;
+    @Column(name = "NC_LETTER_ORD")
     private Long ncLetterOrd;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 8)
     private Date dateModified;
+    @Column(name = "CUST_INT_REQ_AFFECTED", length = 3)
     private String custIntReqAffected;
+    @Column(name = "CONTRACT_MATERIAL", length = 3)
     private String contractMaterial;
+    @Column(name = "WIND_SWEPT_SURFACE_CRITICAL", length = 3)
     private String windSweftSurfaceMaterial;
+    @Column(name = "FIELD_OBSERVABLE", length = 3)
     private String fieldObservable;
+    @Column(name = "FRACTURE_CRITICAL", length = 3)
     private String fractureCritical;
+    @Column(name = "COORDINATION", length = 3)
     private String coordination;
+    @Column(name = "LIFE", length = 3)
     private String life;
+    @Column(name = "INTERFACE", length = 3)
     private String interfac;
+    @Column(name = "AFUNCTION", length = 3)
     private String afunction;
+    @Column(name = "SAFETY", length = 3)
     private String safety;
+    @Column(name = "END_CATEGORY", length = 8)
     private String endCategory;
+    @Column(name = "CLASS_CODE", length = 4)
     private String classCode;
+    @Column(name = "DEFECT_CLASS_CODE", length = 4)
     private String defectClassCode;
+    @Column(name = "FREQUENCY", length = 4)
     private String frequency;
+    @Column(name = "FMEA_CIL", length = 40)
     private String fmeaCil;
+    @Column(name = "FIELD_1", length = 40)
     private String field1;
+    @Column(name = "FIELD_2", length = 40)
     private String field2;
 
     //Non db field
+    @Transient
     private String lineAndLetter;
+    @Transient
     private String dateModifiedForReport;
+    @Transient
     private String endCategoryDesc;
+    @Transient
     private String classCodeDesc;
+    @Transient
     private String defectClassCodeDesc;
 
 

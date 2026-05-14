@@ -8,19 +8,40 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Dhaivat
  */
+@Entity
+@Table(name = "G_TRANSACTION_AUDIT")
 public class GTransactionAudit extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "TRANSACTION_SN")
     private long transactionSN;
+    @Column(name = "LOGINID", nullable = false, length = 8)
     private String loginId;
+    @Column(name = "APPLICATION_ID", nullable = false, length = 20)
     private String applicationId;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "TRANSACTION_TYPE", nullable = false, length = 20)
     private String transactionType;
+    @Column(name = "TRANSACTION_QUANTITY", nullable = false)
     private long transactionQuantity;
+    @Column(name = "TRANSACTION_DATE", nullable = false, length = 7)
     private Date transactionDate;
+    @Column(name = "MACHINE", length = 64)
     private String machine;
+    @Column(name = "SERVER_NAME", length = 30)
     private String serverName;
 
     public GTransactionAudit() {

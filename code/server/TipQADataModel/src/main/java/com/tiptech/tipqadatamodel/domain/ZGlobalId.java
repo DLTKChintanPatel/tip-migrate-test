@@ -6,13 +6,27 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Paul
  */
+@Entity
+@Table(name = "Z_GLOBAL_ID")
 public class ZGlobalId extends DomainBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NAME")
     private String name;
+    @Column(name = "NEXT_ID", nullable = false)
     private long nextId;
 
     public ZGlobalId() {

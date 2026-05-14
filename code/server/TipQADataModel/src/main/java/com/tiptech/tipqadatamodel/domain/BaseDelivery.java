@@ -6,19 +6,29 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.Transient;
 import java.math.BigDecimal;
 
 /**
  *
  * @author mob
  */
+@MappedSuperclass
 public class BaseDelivery extends DomainBase {
     
+     @Transient
      private String businessUnit;
+     @Column(name = "DAYS_EARLY")
      private BigDecimal daysEarly;
+     @Column(name = "DAYS_LATE")
      private BigDecimal daysLate;
+     @Column(name = "QTY_EARLY")
      private BigDecimal qtyEarly;
+     @Column(name = "QTY_LATE")
      private BigDecimal qtyLate;
+     @Transient
      private String siteCode;
 
     public String getBusinessUnit() {

@@ -4,16 +4,36 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_MOTD_EXT")
 public class GMotdExt extends DomainBase {
 
 
+     @Id
+     @GeneratedValue(strategy = GenerationType.AUTO)
+     @Column(name = "G_MOTD_PK")
      private long GMotdPk;
+     @Column(name = "MOTD_SN", nullable = false)
      private long motdSn;
+     @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
      private String businessUnit;
+     @Column(name = "APPLIES_TO_APQ", nullable = false, length = 1)
      private String appliesToApq;
+    @Column(name = "APPLIES_TO_RSK", nullable = false, length = 1)
     private String appliesToRsk;
+    @Column(name = "APPLIES_TO_FME", nullable = false, length = 1)
     private String appliesToFme;
+    @Column(name = "APPLIES_TO_GT_STOCKROOMS", length = 1024)
     private String appliesToGtStockRooms;
+    @Column(name = "APPLIES_TO_CM", nullable = false, length = 1)
     private String appliesToCm;
 
      @JsonIgnore
@@ -94,5 +114,4 @@ public class GMotdExt extends DomainBase {
         this.appliesToCm = appliesToCm;
     }
 }
-
 

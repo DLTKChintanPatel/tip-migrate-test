@@ -6,16 +6,32 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Ryali
  */
+@Entity
+@Table(name = "DM_DOCUMENT_TO_KEYWORD")
 public class GEscalationDocumentToKeyword extends DomainBase {
 
 
+     @Id
+     @GeneratedValue(strategy = GenerationType.AUTO)
+     @Column(name = "DM_DOCUMENT_TO_KEYWORD_PK")
      private long dmDocumentToKeywordPk;
+     @Column(name = "DMSN", nullable = false)
      private long dmsn;
+     @Column(name = "KEYWORD", nullable = false, length = 30)
      private String keyword;
+     @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
      private String businessUnit;
 
     public GEscalationDocumentToKeyword() {

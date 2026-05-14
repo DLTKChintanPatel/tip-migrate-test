@@ -14,27 +14,50 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author aef
  */
+@Entity
+@Table(name = "SFE_WITNESS_TRANS")
 public class SfeWitnessTrans extends DomainBase{
+    @EmbeddedId
     private SfeWitnessTransId sfeWitnessTransId;
+    @Transient
     private String workOrder;
+    @Transient
     private String businessUnit;
+    @Transient
     private String operationCode;
+    @Transient
     private Long stepOrder;
+    @Transient
     private Long stepOrderSub;
+    @Transient
     private String serialNum;
+    @Column(name = "QUANTITY", nullable = false)
     private BigDecimal quantity;
+    @Transient
     private String whoWitnessed;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Transient
     private Date dateWitnessed;
+    @Column(name = "WITNESS_COMMENT_MTSN", nullable = false)
     private Long witnessCommentMtsn;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "ATTTACHMENT_GRP", nullable = false)
     private Long attachmentGrp;
+    @Transient
     private String firstName;
+    @Transient
     private String lastName;
 
     public SfeWitnessTrans() {

@@ -13,26 +13,48 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Ryali
  */
+@Entity
+@Table(name = "G_TASK_PLAN_TEMPLATE_LOWER")
 public class GTaskPlanTemplateLower extends DomainBase {
+    @EmbeddedId
     private GTaskPlanTemplateLowerId gTaskPlanTemplateLowerId;
+     @Transient
      private long templateLLSN;
+     @Transient
      private String businessUnit;
+     @Column(name = "TEMPLATE_ULSN", nullable = false)
      private long templateULSN;
+     @Column(name = "TASK_CODE", length = 10)
      private String taskCode;
+     @Column(name = "TASK_DESC", length = 50)
      private String taskDesc;
+     @Column(name = "TASK_PLAN_MTSN")
      private Long taskPlanMtsn;
+     @Column(name = "ATTACH_GRP_TASK_PLAN", nullable = false)
      private long attachGrpTaskPlan;
+     @Column(name = "WHO_MODIFIED", length = 8)
      private String whoModified;
      @JsonSerialize(using= UTCDateSerializer.class)
      @JsonDeserialize(using= UTCDateDeserializer.class)
+     @Column(name = "DATE_MODIFIED", length = 7)
      private Date dateModified;
+     @Column(name = "TASK_SEQUENCE")
      private Long taskSequence;
+     @Column(name = "ASSIGN_TO", length = 8)
      private String assignTo;
+     @Transient
      private String stringTaskPlanMtsn;
+     @Column(name = "ORIG_BUSINESS_UNIT", length = 3)
      private String origBusinessUnit;
 
     public GTaskPlanTemplateLower() {

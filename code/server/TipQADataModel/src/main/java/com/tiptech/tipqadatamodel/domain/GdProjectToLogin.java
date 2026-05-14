@@ -11,17 +11,36 @@ import lombok.Setter;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 @Getter
 @Setter
+@Entity
+@Table(name = "GD_PROJECT_TO_LOGIN")
 public class GdProjectToLogin extends DomainBase{
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "GD_PROJECT_TO_LOGIN_PK")
     private long gdProjectToLoginPk;
+    @Column(name = "PROJECT", nullable = false, length = 50)
     private String project;
+    @Column(name = "LOGINID", nullable = false, length = 8)
     private String loginid;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "ORIG_BUSINESS_UNIT", nullable = false, length = 3)
     private String origBusinessUnit;
 
     public GdProjectToLogin() {

@@ -3,7 +3,12 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class GSampleLettersExtId implements Serializable {
+    @Column(name = "REVISED_BY", nullable = false, length = 8)
     private String revisedBy;
 
     public GSampleLettersExtId() {

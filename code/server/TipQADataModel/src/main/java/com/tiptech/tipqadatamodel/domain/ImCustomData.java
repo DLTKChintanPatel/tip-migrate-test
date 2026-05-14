@@ -12,32 +12,62 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "IM_CUSTOM_DATA")
 public class ImCustomData extends DomainBase implements CustomData {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "IM_CUSTOM_DATA_PK")
     private long imCustomDataPk;
+    @Column(name = "TEXT_VALUE", length = 255)
     private String textValue;
+    @Column(name = "NUMBER_VALUE")
     private BigDecimal numberValue;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_VALUE")
     private Date dateValue;
+    @Column(name = "TEXT_MTSN", nullable = false)
     private long textMtsn;
+    @Column(name = "ATTACHMENT_GRP", nullable = false)
     private long attachmentGrp;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @Column(name = "START_TIME")
     private Date startTime;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @Column(name = "END_TIME")
     private Date endTime;
+    @Column(name = "ELAPSED_TIME")
     private Long elapsedTime;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED")
     private Date dateModified;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "G_ITEM_MASTER_PK", nullable = false)
     private long GItemMasterPk;
+    @Column(name = "SCREEN_NAME", nullable = false, length = 80)
     private String screenName;
+    @Column(name = "G_UI_ELEMENTS_FK", nullable = false)
     private long GUiElementsFk;
+    @Column(name = "ELEMENT_ID", nullable = false)
     private long elementId;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "DOC_REVISION")
     private long docRevision;
 
     public long getImCustomDataPk() {

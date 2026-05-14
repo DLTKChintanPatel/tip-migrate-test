@@ -6,28 +6,57 @@ import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "NC_CONCLUSION_POPUP")
 public class NcConclusionPopup extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NC_CONCLUSION_POPUP_PK")
     private long ncConclusionPopupPk;
+    @Column(name = "NCSN", nullable = false)
     private long ncsn;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "NC_LETTER", nullable = false, length = 2)
     private String ncLetter;
+    @Column(name = "LINE_NUMBER", nullable = false)
     private long lineNumber;
+    @Column(name = "NC_LETTER_ORD")
     private long ncLetterOrd;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "COMMENTS_MTSN", nullable = false)
     private long commentsMtsn;
+    @Column(name = "ATTACHMENT_GRP", nullable = false)
     private long attachmentGrp;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "METHOD_CODE", length = 6)
     private String methodCode;
+    @Column(name = "RESULT_CODE", length = 6)
     private String resultCode;
+    @Column(name = "CONCLUSION_CODE", length = 6)
     private String conclusionCode;
+    @Column(name = "REMEDIAL_ACTION_CODE", length = 6)
     private String remedialActionCode;
 
     //non-DB field
+    @Transient
     private String commentsText;
+    @Transient
     private String isCommentsRevised;
 
     public NcConclusionPopup() {}

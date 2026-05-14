@@ -12,18 +12,31 @@ import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author aef
  */
+@Entity
+@Table(name = "IP_PROCESS_TO_CRIT_EXT")
 public class IpProcessToCritExt extends DomainBase{
 
+    @EmbeddedId
     private IpProcessToCritExtId ipProcessToCritExtId;
+    @Transient
     private Long ipProcessToCritPk;
+    @Column(name = "REVISED_BY", nullable = false, length = 8)
     private String revisedBy;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @Column(name = "DATE_REVISED", nullable = false, length = 7)
     private Date dateRevised;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
 
     public IpProcessToCritExt(){

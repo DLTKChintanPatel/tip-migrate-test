@@ -3,8 +3,14 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class GInterfaceProfileBuId implements Serializable {
+    @Column(name = "PROFILE_NAME", nullable = false, length = 20)
     private String profileName;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
     public GInterfaceProfileBuId() {

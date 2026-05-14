@@ -4,17 +4,40 @@ package com.tiptech.tipqadatamodel.domain;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "LABEL_NC_DFCT")
 public class LabelNcDfct extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "LABEL_NC_DFCT_ID")
     private long labelNcDfctId;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "NCNUMBER", length = 10)
     private String ncnumber;
+    @Column(name = "NC_PN", length = 50)
     private String ncPn;
+    @Column(name = "PART_DESC", length = 240)
     private String partDesc;
+    @Column(name = "NC_PO", length = 20)
     private String ncPo;
+    @Column(name = "NC_QTY_NC")
     private BigDecimal ncQtyNc;
+    @Column(name = "LOGINID", length = 8)
     private String loginid;
+    @Column(name = "NC_SUMMARY", length = 255)
     private String ncSummary;
+    @Column(name = "NC_REFERENCE_DOC", length = 15)
     private String ncReferenceDoc;
+    @Column(name = "DATE_GENERATED", nullable = false, length = 8)
     private Date dateGenerated;
 
     public long getLabelNcDfctId() {

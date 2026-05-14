@@ -3,13 +3,28 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_STANDARD_DEVIATION")
 public class GStandardDeviation extends DomainBase {
+    @EmbeddedId
     private GStandardDeviationId gStandardDeviationId;
+    @Transient
     private String sampleCode;
+    @Transient
     private String inspectionLevel;
+    @Column(name = "SAMPLE_SIZE")
     private Long sampleSize;
+    @Column(name = "KVALUE")
     private BigDecimal kvalue;    
+    @Column(name = "FVALUE")
     private BigDecimal fvalue;
+    @Transient
     private String businessUnit;
 
     public GStandardDeviation() {

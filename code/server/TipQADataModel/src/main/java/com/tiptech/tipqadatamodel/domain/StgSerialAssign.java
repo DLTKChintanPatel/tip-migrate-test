@@ -4,117 +4,240 @@ package com.tiptech.tipqadatamodel.domain;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_SERIAL_ASSIGN")
 public class StgSerialAssign extends StgMasterBase {
+     @Id
+     @GeneratedValue(strategy = GenerationType.AUTO)
+     @Column(name = "SN_TRANS_TMP_ID")
      private long stgSerialAssignPk;
+     @Column(name = "SERIALNUM", length = 40)
      private String serialnum;
+     @Column(name = "PART_NUMBER", nullable = false, length = 50)
      private String partNumber;
+     @Column(name = "WORK_ORDER", length = 50)
      private String workOrder;
+     @Column(name = "OPERATION", nullable = false, length = 15)
      private String operation;
+     @Column(name = "OPDATETIME", length = 7)
      private Date opdatetime;
+     @Column(name = "OPERATOR", length = 8)
      private String operator;
+     @Column(name = "DEFECTNUM", length = 8)
      private String defectnum;
+     @Column(name = "COMPONENT", length = 50)
      private String component;
+     @Column(name = "DESIGNATE", length = 255)
      private String designate;
+     @Column(name = "COMPVEND", length = 30)
      private String compvend;
+     @Column(name = "TRANS_TMP_MTSN")
      private Long transTmpMtsn;
+     @Column(name = "OPERRESP", length = 8)
      private String operresp;
+     @Column(name = "QUE_TIME_HRS")
      private BigDecimal queTimeHrs;
+     @Column(name = "RETEST_INSP", length = 1)
      private String retestInsp;
+     @Column(name = "DEFECT_QTY")
      private Long defectQty;
+     @Column(name = "NCSN")
      private Long ncsn;
+     @Column(name = "CHAMBER")
      private Byte chamber;
+     @Column(name = "TEST_SET", length = 2)
      private String testSet;
+     @Column(name = "SYSTEM")
      private Byte system;
+     @Column(name = "STATION", length = 2)
      private String station;
+     @Column(name = "CHANNEL")
      private Byte channel;
+     @Column(name = "CYCLE", length = 3)
      private String cycle;
+     @Column(name = "TEMP", length = 2)
      private String temp;
+     @Column(name = "VOLTAGE", length = 1)
      private String voltage;
+     @Column(name = "VIB", length = 1)
      private String vib;
+     @Column(name = "NOTES_MTSN")
      private Long notesMtsn;
+     @Column(name = "FAILURE_SN")
      private Long failureSn;
+     @Column(name = "FAILURE_GROUPING")
      private Long failureGrouping;
+     @Column(name = "FAILURE_PARENT")
      private Long failureParent;
+     @Column(name = "ESS_SESSION_SN")
      private Long essSessionSn;
+     @Column(name = "ESS_TESTDATE", length = 7)
      private Date essTestdate;
+     @Column(name = "ESS_SET_NUMBER")
      private Long essSetNumber;
+     @Column(name = "ESS_SET_POSITION")
      private Long essSetPosition;
+     @Column(name = "ATTACHMENT_GRP", nullable = false)
      private long attachmentGrp;
+     @Column(name = "DEFECT_POPUP_SN")
      private Long defectPopupSn;
+     @Column(name = "TEST_CYCLE", length = 5)
      private String testCycle;
+     @Column(name = "TEST_TIME", length = 10)
      private String testTime;
+     @Column(name = "ETI", length = 5)
      private String eti;
+     @Column(name = "FAIL_DEP_ON_ENV", length = 1)
      private String failDepOnEnv;
+     @Column(name = "AMBIENT", length = 1)
      private String ambient;
+     @Column(name = "BURNIN_TEMP", length = 1)
      private String burninTemp;
+     @Column(name = "BURNIN_TEMP_DESC", length = 5)
      private String burninTempDesc;
+     @Column(name = "VIBR_LVL", length = 1)
      private String vibrLvl;
+     @Column(name = "VIBR_LVL_DESC", length = 5)
      private String vibrLvlDesc;
+     @Column(name = "OTHER_ENV", length = 20)
      private String otherEnv;
+     @Column(name = "BIT", length = 1)
      private String bit;
+     @Column(name = "FUNCTIONAL", length = 1)
      private String functional;
+     @Column(name = "ATP", length = 1)
      private String atp;
+     @Column(name = "ATE", length = 1)
      private String ate;
+     @Column(name = "VISUAL", length = 1)
      private String visual;
+     @Column(name = "PHOTOMETRICS", length = 1)
      private String photometrics;
+     @Column(name = "OTHER_DETECT", length = 1)
      private String otherDetect;
+     @Column(name = "OTHER_DETECT_DESC", length = 10)
      private String otherDetectDesc;
+     @Column(name = "PART_REV", length = 20)
      private String partRev;
+     @Column(name = "PREV_WORK_ORDER", length = 50)
      private String prevWorkOrder;
+     @Column(name = "NCNUMBER", length = 10)
      private String ncnumber;
+     @Column(name = "NC_LETTER", length = 2)
      private String ncLetter;
+     @Column(name = "LINE_QTY")
      private Long lineQty;
+     @Column(name = "WORK_CENTER", length = 30)
      private String workCenter;
+     @Column(name = "DATE_CODE", length = 20)
      private String dateCode;
+     @Column(name = "ACCEPTED", length = 1)
      private String accepted;
+     @Column(name = "DATE_CODE_QUANTITY")
      private Long dateCodeQuantity;
+     @Column(name = "LOT_CODE", length = 50)
      private String lotCode;
+     @Column(name = "SN_POPUP_TYPE", length = 30)
      private String snPopupType;
+     @Column(name = "FIELD1")
      private BigDecimal field1;
+     @Column(name = "FIELD2")
      private BigDecimal field2;
+     @Column(name = "FIELD3")
      private BigDecimal field3;
+     @Column(name = "FIELD4")
      private BigDecimal field4;
+     @Column(name = "FIELD5")
      private BigDecimal field5;
+     @Column(name = "FIELD6")
      private BigDecimal field6;
+     @Column(name = "FIELD7")
      private BigDecimal field7;
+     @Column(name = "FIELD8")
      private BigDecimal field8;
+     @Column(name = "FIELD9")
      private BigDecimal field9;
+     @Column(name = "FIELD10")
      private BigDecimal field10;
+     @Column(name = "FIELD11", length = 40)
      private String field11;
+     @Column(name = "FIELD12", length = 40)
      private String field12;
+     @Column(name = "FIELD13", length = 40)
      private String field13;
+     @Column(name = "FIELD14", length = 40)
      private String field14;
+     @Column(name = "FIELD15", length = 40)
      private String field15;
+     @Column(name = "FIELD16", length = 40)
      private String field16;
+     @Column(name = "FIELD17", length = 40)
      private String field17;
+     @Column(name = "FIELD18", length = 40)
      private String field18;
+     @Column(name = "FIELD19", length = 40)
      private String field19;
+     @Column(name = "FIELD20", length = 40)
      private String field20;
+     @Column(name = "CUSTOM_POP_REVISION")
      private Long customPopRevision;
+     @Column(name = "STORED_UID", length = 90)
      private String storedUid;
+     @Column(name = "RAW_UID", length = 90)
      private String rawUid;
+     @Column(name = "CONCATENATED_UID", length = 90)
      private String concatenatedUid;
+     @Column(name = "LABEL_PRINTED", length = 1)
      private String labelPrinted;
+     @Column(name = "STEP_ORDER")
      private Long stepOrder;
+     @Column(name = "HEAT_CODE", length = 20)
      private String heatCode;
+     @Column(name = "TRANSACTION_TYPE", length = 10)
      private String transactionType;
+     @Column(name = "SITE_CODE", length = 15)
      private String siteCode;
+     @Column(name = "USAGE_SN")
      private Long usageSn;
+     @Column(name = "CUST_SERIAL_NUMBER", length = 40)
      private String custSerialNumber;
+     @Column(name = "CONTRACT", length = 130)
      private String contract;
+     @Column(name = "CONTRACT_LINE")
      private Long contractLine;
+     @Column(name = "ASSET_ID", length = 10)
      private String assetId;
+     @Column(name = "CUSTOMER_NUMBER", length = 30)
      private String customerNumber;
+     @Column(name = "LOCATE_CODE", length = 60)
      private String locateCode;
+     @Column(name = "FROM_HOST", nullable = false, length = 1)
      private String fromHost;
+     @Column(name = "TRACE_CODE", length = 60)
      private String traceCode;
+     @Column(name = "PART_MOD_SN")
      private Long partModSn;
+     @Column(name = "COMPONENT_SN", length = 40)
      private String componentSn;
+     @Column(name = "NEXT_OPERATION_STEP_ORDER")
      private Long nextOperationStepOrder;
+     @Column(name = "FACTORY_CODE", length = 10)
      private String factoryCode;
+     @Column(name = "STEP_ORDER_SUB")
      private Long stepOrderSub;
+     @Column(name = "PROJECT", length = 50)
      private String project;
+     @Column(name = "CREATE_CONFIGURATION", length = 1)
      private String createConfiguration;
+     @Column(name = "OPCODE_REVISION")
      private Long opcodeRevision;
 
     public long getStgSerialAssignPk() {
@@ -932,5 +1055,4 @@ public class StgSerialAssign extends StgMasterBase {
         return strBuilder.toString();
     }
 }
-
 

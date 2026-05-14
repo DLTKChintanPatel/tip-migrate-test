@@ -1,10 +1,26 @@
 // LINT_TAG E283BE84CD148BEF2F745057E7CA224009384464E72F4635074A25DE416FD927
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "SR_VENDOR_RATE_HIST")
 public class SrVendorRateHist extends BaseVendorRate {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SR_VENDOR_RATE_HIST_PK")
     private long srVendorRateHistPk;
+    @Column(name = "SR_VENDOR_RATE_PK", nullable = false)
     private long srVendorRatePk;
+    @Column(name = "SUPPLIER_REVISION", nullable = false)
     private long supplierRevision;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
 
     public long getSrVendorRateHistPk() {

@@ -3,16 +3,36 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_WORK_ORDER_CALL_BOARD")
 public class GWorkOrderCallBoard extends DomainBase {
 
 
+     @Id
+     @GeneratedValue(strategy = GenerationType.AUTO)
+     @Column(name = "G_WORK_ORDER_CALL_BOARD_PK")
      private long gWorkOrderCallBoardPk;
+     @Column(name = "WORK_ORDER", nullable = false, length = 50)
      private String workOrder;
+     @Column(name = "APPROVAL_GROUP", nullable = false, length = 8)
      private String approvalGroup;
+     @Column(name = "DATE_ADDED", nullable = false, length = 7)
      private Date dateAdded;
+     @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
      private String businessUnit;
+     @Column(name = "R_STATUS", nullable = false, length = 1)
      private String rStatus;
+     @Column(name = "STEP_ORDER", nullable = false)
      private long stepOrder;
+     @Column(name = "STEP_ORDER_SUB", nullable = false)
      private long stepOrderSub;
 
     public GWorkOrderCallBoard() {
@@ -93,5 +113,4 @@ public class GWorkOrderCallBoard extends DomainBase {
         this.stepOrderSub = stepOrderSub;
     }
 }
-
 

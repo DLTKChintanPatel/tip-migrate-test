@@ -3,20 +3,48 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.sql.Blob;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "SR_ATTACHMENTS")
 public class SrAttachments  extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SR_ATTACHMENTS_PK")
     private long srAttachmentsPk;
+    @Column(name = "AT_SN", nullable = false)
     private long atSn;
+    @Column(name = "ATTACHMENT_GRP", nullable = false)
     private long attachmentGrp;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "FILENAME", length = 255)
     private String filename;
+    @Column(name = "STORE_FILE", length = 1)
     private String storeFile;
+    @Lob
+    @Column(name = "ATTACHMENT")
     private Blob attachment;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "STORE_DOC", nullable = false, length = 1)
     private String storeDoc;
+    @Column(name = "DMSN")
     private Long dmsn;
+    @Column(name = "PROPRIETARY", nullable = false, length = 1)
     private String proprietary;
+    @Column(name = "DMSN_BUSINESS_UNIT", length = 3)
     private String dmsnBusinessUnit;
+    @Column(name = "DOC_REV", length = 5)
     private String docRev;
+    @Column(name = "DOC_VIEWED", nullable = false, length = 1)
     private String docViewed;
 
     public SrAttachments() {
@@ -134,5 +162,4 @@ public class SrAttachments  extends DomainBase {
         this.docViewed = docViewed;
     }
 }
-
 

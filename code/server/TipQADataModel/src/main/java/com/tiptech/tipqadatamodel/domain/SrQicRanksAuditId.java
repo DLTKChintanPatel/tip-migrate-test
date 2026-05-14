@@ -3,12 +3,22 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class SrQicRanksAuditId implements Serializable {
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "SR_CATEGORY", nullable = false, length = 30)
     private String srCategory;
+    @Column(name = "SUPPLIER_NUMBER", nullable = false, length = 30)
     private String supplierNumber;
+    @Column(name = "QIC_CODE", nullable = false, length = 10)
     private String qicCode;
+    @Column(name = "SITE_CODE", nullable = false, length = 15)
     private String siteCode;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
 
     public SrQicRanksAuditId() {

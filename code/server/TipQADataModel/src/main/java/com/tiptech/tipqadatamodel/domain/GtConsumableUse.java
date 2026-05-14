@@ -8,30 +8,62 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "GT_CONSUMABLE_USE")
 public class GtConsumableUse extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "GT_CONSUMABLE_USE_PK")
     private long gtConsumableUsePk;
+    @Column(name = "ITEM_NUMBER", length = 20)
     private String itemNumber;
+    @Column(name = "STOCK_ROOM", length = 2)
     private String stockRoom;
+    @Column(name = "GTYPE", length = 4)
     private String gtype;
+    @Column(name = "OUT_EMPLOYEE", length = 8)
     private String outEmployee;
+    @Column(name = "OUT_QTY")
     private Long outQty;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "OUT_DATE", length = 7)
     private Date outDate;
+    @Column(name = "IN_EMPLOYEE", length = 8)
     private String inEmployee;
+    @Column(name = "IN_QTY")
     private Long inQty;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "IN_DATE", length = 7)
     private Date inDate;
+    @Column(name = "CONSUME_MTSN")
     private Long consumeMtsn;
+    @Column(name = "WORK_ORDER", length = 50)
     private String workOrder;
+    @Column(name = "LOCATION", length = 60)
     private String location;
+    @Column(name = "PROJECT", length = 50)
     private String project;
+    @Column(name = "CONSUMABLE_STATUS", length = 1)
     private String consumableStatus;
+    @Column(name = "CONS_USE_SN", nullable = false)
     private long consUseSn;
+    @Column(name = "UNIT_OF_MEASURE", length = 4)
     private String unitOfMeasure;
+    @Column(name = "ISSUED_TO_LOCATION", length = 20)
     private String issuedToLocation;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "CONTRACT", length = 130)
     private String contract;
 
     public long getGtConsumableUsePk() {

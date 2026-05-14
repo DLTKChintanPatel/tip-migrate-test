@@ -3,13 +3,28 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 
 /**
  * @author touhid
  */
+@Entity
+@Table(name = "SERVICE_REG")
 public class ServiceRegistry {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "ID")
     private String id;
+    @Column(name = "CREATED", nullable = false)
     private Date createdAt;
+    @Column(name = "UPDATED", nullable = false)
     private Date updatedAt;
 
 

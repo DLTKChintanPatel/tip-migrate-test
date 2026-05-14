@@ -9,21 +9,44 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_UI_ASSET_SPEC_DATA")
 public class GUiAssetSpecData extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_UI_ASSET_SPEC_DATA_PK")
     private long GUiAssetSepecDataPk;
     @JsonProperty("guiCustomRecordsPk")
+    @Column(name = "G_UI_CUSTOM_RECORDS_PK", nullable = false)
     private long GUiCustomRecordsPk;
     @JsonProperty("GUiElementsId")
+    @Column(name = "G_UI_ELEMENTS_ID", nullable = false)
     private long GUiElementsId;
+    @Column(name = "SCREEN_NAME", nullable = false, length = 80)
     private String screenName;
+    @Column(name = "ROW_ID", nullable = false)
     private long rowId;
+    @Column(name = "GROUP_NO", nullable = false)
     private long groupNo;
+    @Column(name = "ASSET_VALUE", length = 80)
     private String assetValue;
+    @Column(name = "GROUP_NAME", nullable = false, length = 80)
     private String groupName;
+    @Column(name = "IS_REQUIRED", nullable = false, length = 1)
     private String isRequired;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED")
     private Date dateModified;
 
     public long getGUiAssetSepecDataPk() {

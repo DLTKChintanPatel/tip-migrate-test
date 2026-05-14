@@ -3,22 +3,50 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.interfaces.Pwadmin;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "CM_PWADMIN")
 public class CmPwadmin extends DomainBase implements Pwadmin {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CM_PWADMIN_PK")
     private long cmPwadminPk;
+    @Column(name = "SECURITY_GROUP", nullable = false, length = 10)
     private String securityGroup;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "MOD_SPECIFIC_MOTD", nullable = false, length = 1)
     private String modSpecificMotd;
+    @Column(name = "ALLOW_DOCUMENT_CREATION", nullable = false, length = 1)
     private String allowDocumentCreation;
+    @Column(name = "ALLOW_CA_DOCUMENT_CREATION", nullable = false, length = 1)
     private String allowCaDocumentCreation;
+    @Column(name = "ALW_APPR_GROUP_ADD", nullable = false, length = 1)
     private String allowApprGroupAdd;
+    @Column(name = "APPR_OVERRIDE", nullable = false, length = 1)
     private String apprOverride;
+    @Column(name = "ALW_REASSIGN", nullable = false, length = 1)
     private String alwReassign;
+    @Column(name = "ALW_RVRS_RVS_OTHER", nullable = false, length = 1)
     private String alwReverseRevisionOther;
+    @Column(name = "ALW_RVRS_RVS_CLS", nullable = false, length = 1)
     private String alwReverseRevisionClose;
+    @Column(name = "ALLOW_PROC_NEW", nullable = false, length = 1)
     private String allowProcNew;
+    @Column(name = "ALLOW_PROC_WP", nullable = false, length = 1)
     private String allowProcWp;
+    @Column(name = "ALLOW_PROC_WCL", nullable = false, length = 1)
     private String allowProcWcl;
+    @Column(name = "ALLOW_SUBSCRIBE_OWN_LOGIN", nullable = false, length = 1)
     private String allowSubscribeOwnLogin;
+    @Column(name = "ALLOW_SUBSCRIBE_ALL_LOGIN", nullable = false, length = 1)
     private String allowSubscribeAllLogin;
 
     public void update(long cmPwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String allowCaDocumentCreation, String allowApprGroupAdd, String apprOverride, String alwReassign, String alwReverseRevisionOther, String alwReverseRevisionClose, String allowProcNew, String allowProcWp, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin) {

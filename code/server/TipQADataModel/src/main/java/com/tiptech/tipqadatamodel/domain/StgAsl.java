@@ -1,18 +1,33 @@
 // LINT_TAG 756A3201B6A4943751AB1D83101499F59CD411CB860659BABF81744DB6959711
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.AttributeOverride;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  * @author touhid
  */
+@AttributeOverride(name = "id", column = @Column(name = "ASL_ID"))
+@Entity
+@Table(name = "STG_ASL")
 public class StgAsl extends StgCommon {
+    @Column(name = "SUPPLIER_NUMBER", length = 30)
     private String supplierNumber;
+    @Column(name = "SITE_CODE", nullable = false, length = 15)
     private String siteCode;
+    @Column(name = "PART_NUMBER", nullable = false, length = 50)
     private String partNumber;
+    @Column(name = "COMMODITY_CODE", length = 81)
     private String commodityCode;
+    @Column(name = "SUPPLIER_STATUS", nullable = false, length = 20)
     private String status;
 
 
     //Non db field
+    @Transient
     private String supplierStatus;
 
     public StgAsl() {
@@ -77,4 +92,3 @@ public class StgAsl extends StgCommon {
                 '}';
     }
 }
-

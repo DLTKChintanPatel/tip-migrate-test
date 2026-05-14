@@ -9,28 +9,59 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_ITEM_MASTER_REL_SEGMENT_AUDIT")
 public class GItemMasterRelSegmentAudit extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_ITEM_MASTER_REL_SEGMENT_AUDIT_PK")
     private long GItemMasterRelSegmentAuditPk;
+    @Column(name = "G_ITEM_MASTER_REL_SEGMENT_PK", nullable = false)
     private long GItemMasterRelSegmentPk;
+    @Column(name = "REVISION")
     private long itemMasterRevision;
+    @Column(name = "PART_NUMBER", nullable = false, length = 50)
     private String partNumber;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "ELEMENT_ID", nullable = false)
     private long elementId;
+    @Column(name = "ORIG_BUSINESS_UNIT", nullable = false, length = 3)
     private String origBusinessUnit;
     @JsonProperty("RStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "INTERVAL_HOURS", nullable = false)
     private BigDecimal intervalHours;
+    @Column(name = "INTERVAL_HOURS_WARN", nullable = false)
     private BigDecimal intervalHoursWarn;
+    @Column(name = "LIFE_LIMIT_HOURS", nullable = false)
     private BigDecimal lifeLimitHours;
+    @Column(name = "LIFE_HOURS_WARN", nullable = false)
     private BigDecimal lifeHoursWarn;
+    @Column(name = "INTERVAL_USE", nullable = false)
     private BigDecimal intervalUse;
+    @Column(name = "INTERVAL_USE_WARN", nullable = false)
     private BigDecimal intervalUseWarn;
+    @Column(name = "LIFE_LIMIT_USE", nullable = false)
     private BigDecimal lifeLimitUse;
+    @Column(name = "LIFE_USE_WARN", nullable = false)
     private BigDecimal lifeUseWarn;
+    @Column(name = "LIFE_USE", nullable = false)
     private BigDecimal lifeUse;
+    @Column(name = "WHO_MODIFIED", nullable = false, length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", nullable = false, length = 7)
     private Date dateModified;
 
     public long getGItemMasterRelSegmentAuditPk() {

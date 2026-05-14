@@ -9,37 +9,62 @@ import jakarta.persistence.Lob;
 import java.sql.Clob;
 import java.sql.SQLException;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Paul
  */
+@Entity
+@Table(name = "SN_SETUP_EXT")
 public class SnSetupExt {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SN_SETUP_PK")
     private long snSetupPk;
     private String alwDvaprSerialAccept;   //allowDeviceApprSerialNumRtvDispoAndSubseqAccept;
+    @Column(name = "EVL_NONROUT_SPC_FAIL_AS_EXCEPT", nullable = false, length = 1)
     private String evlNonroutSpcFailAsExcept;
     private String pvtDvaprSerialNoAcptRidis; //prvntDeviceApprSerialNumWithoutAcceptRiDispo;
     private String pvtDvaprSerialNoAcptIpdis; //prvntDeviceApprSerialNumWithoutAcceptIpDispo;
     private String showAllNonUniqTraceByRi; //showAllNonUniqueRiTraceByException;
     private String showAllNonUniqTraceByIp; //showAllNonUniqueIpTraceByException;
     private String showSerialSntestInspFail; //showAllSerializedSnTestInspectionFailuresAsException;
+    @Column(name = "INVENTORY_ITEM_NUMBER_VALIDATE", nullable = false, length = 1)
     private String inventoryItemNumberValidate;
+    @Column(name = "SHELF_LIFE_EXPIRE_VALIDATE", nullable = false, length = 1)
     private String shelfLifeExpireValidate;
+    @Column(name = "SHELF_LIFE_WIP_EXPIRE_VALIDATE", nullable = false, length = 1)
     private String shelfLifeWipExpireValidate;
+    @Column(name = "ENABLE_LOWER_TRACE_CONF_EMAIL", nullable = false, length = 1)
     private String enableLowerTraceConfEmail;
+    @Column(name = "NOTIFY_TEMPLATE", length = 100)
     private String notifyTemplate;
+    @Column(name = "INCLUDE_TRAVELER_IN_GENEALOGY", nullable = false, length = 1)
     private String includeWoTravelerInGenealogy;
     @JsonIgnore
     @Lob
     @Basic(fetch = FetchType.EAGER)
+    @Column(name = "TRACE_REPORT_CONFIG")
     private Clob traceReportConfig;
+    @Column(name = "INTERVAL_WARNING_TEMPLATE", length = 100)
     private String intervalWarningTemplate;
+    @Column(name = "EVAL_WO_COMP_FAIL_AS_EXCEPT", nullable = false, length = 1)
     private String evalWoCompFailAsExcept;
 
     // non db fields
+    @Transient
     private String traceReportConfigString;
     // one-to-one
     @JsonIgnore
+    @Transient
     private SnSetup snSetup;
 
     public SnSetupExt() {

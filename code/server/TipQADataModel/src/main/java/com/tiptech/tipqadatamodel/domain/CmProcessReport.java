@@ -1,42 +1,87 @@
 // LINT_TAG D4AD8E97AA03741E66F4A5FAE23CCAAF2B9FF9529A28BE5C34B47420FB0208F4
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "CM_PROCESS_REPORT")
 public class CmProcessReport extends DomainBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CM_PROCESS_REPORT_PK")
     private long cmProcessReportPk;
+    @Column(name = "CM_RPT_TYPE", nullable = false, length = 20)
     private String cmRptType;
+    @Column(name = "CM_RPT_TYPE_ORDER", nullable = false)
     private long cmRptTypeOrder;
+    @Column(name = "SHOW_PROCESSING", nullable = false, length = 1)
     private String showProcessing;
+    @Column(name = "SHOW_APPROVALS", nullable = false, length = 1)
     private String showApprovals;
+    @Column(name = "SHOW_CLOSURE", nullable = false, length = 1)
     private String showClosure;
+    @Column(name = "SHOW_ACTION_HIST", nullable = false, length = 1)
     private String showActionHist;
+    @Column(name = "DFLT_LINES_HEADER")
     private Long dfltLinesHeader;
+    @Column(name = "DFLT_LINES_BODY")
     private Long dfltLinesBody;
+    @Column(name = "DFLT_LINES_FOOTER")
     private Long dfltLinesFooter;
+    @Column(name = "ATTENTION", length = 30)
     private String attention;
+    @Column(name = "SHOW_ATTENTION", nullable = false, length = 1)
     private String showAttention;
+    @Column(name = "REPORT_TITLE", length = 60)
     private String reportTitle;
+    @Column(name = "SHOW_REPORT_TITLE", nullable = false, length = 1)
     private String showReportTitle;
+    @Column(name = "INTRO_MTSN")
     private Long introMtsn;
+    @Column(name = "SHOW_INTRO_MTSN", nullable = false, length = 1)
     private String showIntroMtsn;
+    @Column(name = "CLOSE_MTSN")
     private Long closeMtsn;
+    @Column(name = "SHOW_CLOSE_MTSN", nullable = false, length = 1)
     private String showCloseMtsn;
+    @Column(name = "AUTHOR", length = 40)
     private String author;
+    @Column(name = "SHOW_AUTHOR", nullable = false, length = 1)
     private String showAuthor;
+    @Column(name = "AUTH_TITLE", length = 60)
     private String authTitle;
+    @Column(name = "SHOW_AUTH_TITLE", nullable = false, length = 1)
     private String showAuthTitle;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "SHOW_BLANK_APPROVAL", nullable = false, length = 1)
     private String showBlankApproval;
+    @Column(name = "SHOW_BLANK_CLOSURE", nullable = false, length = 1)
     private String showBlankClosure;
+    @Column(name = "PAGE_HEADER_MTSN")
     private Long pageHeaderMtsn;
+    @Column(name = "PAGE_FOOTER_MTSN")
     private Long pageFooterMtsn;
+    @Column(name = "ADD_PAGE_HEADER", nullable = false, length = 1)
     private String addPageHeader;
+    @Column(name = "ADD_PAGE_FOOTER", nullable = false, length = 1)
     private String addPageFooter;
 
     // Non-DB Fields
+    @Transient
     private String introText;
+    @Transient
     private String closeText;
+    @Transient
     private String pageHeaderText;
+    @Transient
     private String pageFooterText;
 
     public long getCmProcessReportPk() {

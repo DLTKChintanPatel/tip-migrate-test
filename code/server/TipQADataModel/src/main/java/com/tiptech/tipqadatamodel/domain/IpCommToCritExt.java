@@ -13,18 +13,31 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Dhaivat
  */
+@Entity
+@Table(name = "IP_COMM_TO_CRIT_EXT")
 public class IpCommToCritExt extends DomainBase{
+    @EmbeddedId
     private IpCommToCritExtId ipCommToCritExtId;
     
+    @Transient
     private long ipCommToCritPk;
+    @Column(name = "REVISED_BY", nullable = false, length = 8)
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED", nullable = false, length = 7)
     private Date dateRevised;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
 
     public IpCommToCritExt() {

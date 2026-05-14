@@ -9,20 +9,37 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author pkk
  */
+@Entity
+@Table(name = "AM_AUDIT_TO_CRIT_HIST")
 public class AmAuditToCritHist extends DomainBase  {
 
+    @EmbeddedId
     private AmAuditToCritHistId amAuditToCritHistId;
+    @Column(name = "AM_AUDIT_TO_CRIT_PK", nullable = false)
     private long amAuditToCritPk;
+    @Transient
     private String auditTypeCode;
+    @Transient
     private String critCode;
+    @Transient
     private String businessUnit;
+    @Column(name = "ORIG_BUSINESS_UNIT", nullable = false, length = 3)
     private String origBusinessUnit;
+    @Column(name = "R_STATUS", length = 1)
     private String RStatus;
+    @Transient
     private Date dateModified;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
 
     public AmAuditToCritHist() {

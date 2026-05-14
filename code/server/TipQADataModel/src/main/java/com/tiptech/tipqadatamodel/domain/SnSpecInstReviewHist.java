@@ -9,16 +9,36 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "SN_SPEC_INST_REVIEW_HIST")
 public class SnSpecInstReviewHist extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SN_SPEC_INST_REVIEW_HIST_PK")
     private long snSpecInstReviewHistPk;
+    @Column(name = "OPERATION_CODE", nullable = false, length = 15)
     private String operationCode;
+    @Column(name = "WORK_ORDER", nullable = false, length = 50)
     private String workOrder;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "ACKNOWLEDGED_BY", nullable = false, length = 8)
     private String acknowledgedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_ACKNOWLEDGED", nullable = false, length = 8)
     private Date dateAcknowledged;
+    @Column(name = "STEP_ORDER", nullable = false)
     private long stepOrder;
+    @Column(name = "STEP_ORDER_SUB", nullable = false)
     private long stepOrderSub;
 
     public long getSnSpecInstReviewHistPk() {

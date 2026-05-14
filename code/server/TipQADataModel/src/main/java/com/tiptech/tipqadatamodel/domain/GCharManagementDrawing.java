@@ -9,15 +9,36 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.sql.Blob;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_CHAR_MANAGEMENT_DRAWING")
 public class GCharManagementDrawing extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_CHAR_MANAGEMENT_DRAWING_PK")
     private long gCharManagementDrawingPk;
+    @Column(name = "G_CHAR_MANAGEMENT_PK", nullable = false)
     private long gCharManagementPk;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", nullable = false, length = 7)
     private Date dateModified;
+    @Column(name = "WHO_MODIFIED", nullable = false, length = 8)
     private String whoModified;
+    @Column(name = "FILE_NAME", length = 255)
     private String fileName;
+    @Lob
+    @Column(name = "DRAWING_FILE", nullable = false)
     private Blob drawingFile;
 
     public long getgCharManagementDrawingPk() {

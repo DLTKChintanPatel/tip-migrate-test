@@ -9,16 +9,28 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class SfeWitnessTransId implements Serializable {
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_WITNESSED", nullable = false, length = 7)
     private Date dateWitnessed;
+    @Column(name = "OPERATION_CODE", nullable = false, length = 15)
     private String operationCode;
+    @Column(name = "SERIALNUM", length = 40)
     private String serialNum;
+    @Column(name = "STEP_ORDER")
     private Long stepOrder;
+    @Column(name = "STEP_ORDER_SUB")
     private Long stepOrderSub;
+    @Column(name = "WHO_WITNESSED", nullable = false, length = 8)
     private String whoWitnessed;
+    @Column(name = "WORK_ORDER", nullable = false, length = 50)
     private String workOrder;
 
     public SfeWitnessTransId() {

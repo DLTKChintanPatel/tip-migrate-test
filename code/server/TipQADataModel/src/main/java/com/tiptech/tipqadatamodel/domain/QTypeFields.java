@@ -6,19 +6,35 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Paul
  */
+@Entity
+@Table(name = "Q_TYPE_FIELDS")
 public class QTypeFields extends DomainBase {
 
+    @EmbeddedId
     private QTypeFieldsId qTypeFieldsId;
+    @Transient
     private String qType;
+    @Transient
     private long qFieldId;
+    @Column(name = "Q_ORDER")
     private int qOrder;
+    @Column(name = "GROUPING_KEY", length = 50)
     private String groupingKey;
+    @Column(name = "Q_OP_GROUP_NAME", length = 20)
     private String qOpGroupName;
+    @Column(name = "MRU_NAME", length = 30)
     private String mruName;
+    @Column(name = "MODAL_NAME", length = 120)
     private String modalName;
 
     public QTypeFields () {

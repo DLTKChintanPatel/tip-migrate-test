@@ -13,16 +13,32 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author rs
  */
+@IdClass(DmProcessReportExtId.class)
+@Entity
+@Table(name = "DM_PROCESS_REPORT_EXT")
 public class DmProcessReportExt extends DomainBase {
+    @Id
+    @Column(name = "RPT_HEADER", nullable = false, length = 40)
     private String rptHeader;
+    @Id
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED", nullable = false, length = 7)
     private Date dateRevised;
+    @Column(name = "REVISED_BY", nullable = false, length = 8)
     private String revisedBy;
 
     public DmProcessReportExt(String rptHeader, String businessUnit, Date dateRevised, String revisedBy) {

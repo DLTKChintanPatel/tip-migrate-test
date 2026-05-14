@@ -3,8 +3,14 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class AcExportClassificationId implements Serializable {
+    @Column(name = "EXPORT_CLASSIFICATION", nullable = false, length = 50)
     private String exportClassification;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
     public AcExportClassificationId() {

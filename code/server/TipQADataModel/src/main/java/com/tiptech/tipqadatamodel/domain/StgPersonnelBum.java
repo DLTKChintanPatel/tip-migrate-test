@@ -8,41 +8,86 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_PERSONNEL_BUM")
 public class StgPersonnelBum extends StgBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "PERSONNEL_BUM_ID")
     private long personnelBumId;
+    @Column(name = "TM_SUPERVISOR", length = 20)
     private String tmSupervisor;
+    @Column(name = "DEPT_NUM", length = 20)
     private String deptNum;
+    @Column(name = "LOCATION_CODE", length = 20)
     private String locationCode;
+    @Column(name = "WORK_SHIFT", length = 20)
     private String workShift;
+    @Column(name = "LOGINID", length = 8)
     private String loginid;
+    @Column(name = "AC_SUPERVISOR", length = 8)
     private String acSupervisor;
+    @Column(name = "PERSONNEL_TITLE", length = 40)
     private String personnelTitle;
+    @Column(name = "TM_ALLOW_BU_ACCESS", nullable = false, length = 1)
     private String tmAllowBuAccess;
+    @Column(name = "AC_ALLOW_BU_ACCESS", nullable = false, length = 1)
     private String acAllowBuAccess;
+    @Column(name = "INSTRUCTOR", nullable = false, length = 1)
     private String instructor;
+    @Column(name = "SHOW_PART_COST", nullable = false, length = 1)
     private String showPartCost;
+    @Column(name = "PROJECT_ACCESS", nullable = false, length = 1)
     private String projectAccess;
+    @Column(name = "PRINT_PART_COST", nullable = false, length = 1)
     private String printPartCost;
+    @Column(name = "AC_TRACE", nullable = false, length = 1)
     private String acTrace;
+    @Column(name = "AM_TRACE", nullable = false, length = 1)
     private String amTrace;
+    @Column(name = "CA_TRACE", nullable = false, length = 1)
     private String caTrace;
+    @Column(name = "CH_TRACE", nullable = false, length = 1)
     private String chTrace;
+    @Column(name = "DM_TRACE", nullable = false, length = 1)
     private String dmTrace;
+    @Column(name = "GT_TRACE", nullable = false, length = 1)
     private String gtTrace;
+    @Column(name = "IP_TRACE", nullable = false, length = 1)
     private String ipTrace;
+    @Column(name = "NC_TRACE", nullable = false, length = 1)
     private String ncTrace;
+    @Column(name = "PS_TRACE", nullable = false, length = 1)
     private String psTrace;
+    @Column(name = "RI_TRACE", nullable = false, length = 1)
     private String riTrace;
+    @Column(name = "SN_TRACE", nullable = false, length = 1)
     private String snTrace;
+    @Column(name = "SPC_TRACE", nullable = false, length = 1)
     private String spcTrace;
+    @Column(name = "SR_TRACE", nullable = false, length = 1)
     private String srTrace;
+    @Column(name = "TM_TRACE", nullable = false, length = 1)
     private String tmTrace;
+    @Column(name = "SPR_TRACE", nullable = false, length = 1)
     private String sprTrace;
+    @Column(name = "SFE_TRACE", nullable = false, length = 1)
     private String sfeTrace;
+    @Column(name = "PERSONNEL_ID", length = 50)
     private String personnelId;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "HOST_LAST_IMPORT_DATE", nullable = false, length = 8)
     private Date hostLastImportDate;
 
     public String getPersonnelId() {

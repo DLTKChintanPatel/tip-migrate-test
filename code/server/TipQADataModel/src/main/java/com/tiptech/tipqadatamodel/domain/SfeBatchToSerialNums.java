@@ -13,15 +13,33 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "SFE_BATCH_TO_SERIAL_NUMS")
 public class SfeBatchToSerialNums extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SFE_BATCH_TO_SERIAL_NUMS_PK")
     private long sfeBatchToSerialNumsPk;
+    @Column(name = "SFE_BATCH_RECORDS_PK", nullable = false)
     private long sfeBatchRecordsPk;
+    @Column(name = "G_SERIAL_ASSIGN_PK", nullable = false)
     private long gSerialAssignPk;
+    @Column(name = "WHO_MODIFIED", nullable = false, length = 8)
     private String whoModified;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", nullable = false, length = 7)
     private Date dateModified;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
 
     public String getrStatus() {

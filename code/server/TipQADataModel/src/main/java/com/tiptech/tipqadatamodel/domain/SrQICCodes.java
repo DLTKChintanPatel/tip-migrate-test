@@ -14,20 +14,39 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Dhaivat
  */
+@Entity
+@Table(name = "SR_QIC_CODES")
 public class SrQICCodes extends DomainBase{
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "QIC_CODE_PK")
     private long qicCodesPk;
+    @Column(name = "QIC_CODE", nullable = false, length = 10)
     private String qicCode;
+    @Column(name = "QIC_DESC", nullable = false, length = 50)
     private String qicDesc;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
     @JsonProperty("RStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "REVISED_BY", length = 8)
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED", length = 7)
     private Date dateRevised;
     
     public SrQICCodes() {

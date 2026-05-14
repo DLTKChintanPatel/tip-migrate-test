@@ -15,22 +15,48 @@ import java.sql.SQLException;
 import java.util.Arrays;
 import java.util.Date;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_GT_CAL_RECORD")
 public class StgGtCalRecord extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "STG_GT_CAL_RECORD_ID")
     private long stgGtCalRecordId;
+    @Column(name = "TOOL_NUM", length = 32)
     private String toolNum;
+    @Column(name = "START_DATE", length = 7)
     private Date startDate;
+    @Column(name = "COMPLETE_DATE", length = 7)
     private Date completeDate;
+    @Column(name = "CAL_DUE_DATE", length = 7)
     private Date calDueDate;
+    @Column(name = "NEXT_CAL_DATE", length = 7)
     private Date nextCalDate;
+    @Column(name = "END_LOGINID", length = 8)
     private String endLoginid;
+    @Column(name = "CAL_COMPLETE", nullable = false, length = 1)
     private String calComplete;
+    @Column(name = "CERTIFICATE_NUM", length = 60)
     private String certificateNum;
+    @Column(name = "NCSN")
     private Long ncsn;
+    @Column(name = "CAL_PASS_FAIL", length = 1)
     private String calPassFail;
+    @Transient
     private String calRecordMemoText;
+    @Column(name = "CAL_ADJ_REQ", length = 1)
     private String calAdjReq;
 
+    @Column(name = "ATTACHMENT_FILE_NAME", length = 100)
     private String attachmentFileName;
+    @Transient
     private byte[] fileAttachment;
     @JsonIgnore
     @Lob
@@ -38,15 +64,25 @@ public class StgGtCalRecord extends StgMasterBase {
     @Column(name = "FILE_ATTACHMENT", columnDefinition = "BLOB", nullable = true)
     private Blob fileAttachmentBlob;
 
+    @Column(name = "V_NUMBER", length = 30)
     private String vNumber;
+    @Column(name = "STARTED_BY", length = 8)
     private String startedBy;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "PM_TYPE", length = 15)
     private String pmType;
+    @Column(name = "TEMPERATURE")
     private BigDecimal temperature;
+    @Column(name = "HUMIDITY")
     private BigDecimal humidity;
+    @Column(name = "CAL_TYPE", nullable = false, length = 1)
     private String calType;
+    @Column(name = "PM_COMPLETE", nullable = false, length = 1)
     private String pmComplete;
+    @Column(name = "SITE_CODE", length = 15)
     private String siteCode;
 
     @JsonIgnore

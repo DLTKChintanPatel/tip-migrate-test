@@ -3,40 +3,80 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Ashfaqul
  */
 
+@Entity
+@Table(name = "CA_TYPE_EXT_HIST")
 public class CaTypeExtHist {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CA_TYPE_HIST_PK")
     private long caTypeHistPk;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "TYPE_CODE", nullable = false, length = 2)
     private String typeCode;
+    @Column(name = "USE_EMAIL_FOR_CA", length = 1)
     private String useEmailForCa;
+    @Column(name = "NOTI_TEMPLT_WARN_USER", length = 100)
     private String notiTempltWarnUser;
+    @Column(name = "NOTI_TEMPLT_REASSIGNED", length = 100)
     private String notiTempltReassigned;
+    @Column(name = "NOTI_TEMPLT_ESCALATION", length = 100)
     private String notiTempltEscalation;
+    @Column(name = "TYPE_REV", nullable = false)
     private long typeRev;
+    @Column(name = "REQ_TASK_ACTION_DUE_DATE", nullable = false, length = 1)
     private String reqTaskActionDueDate;
+    @Column(name = "STATUS_FOR_TASK_EMAIL", nullable = false, length = 1)
     private String statusForTaskEmail;
+    @Column(name = "SEND_TASK_EMAIL_ASSIGNED", nullable = false, length = 1)
     private String sendTaskEmailAssigned;
+    @Column(name = "SEND_TASK_EMAIL_APPROVED", nullable = false, length = 1)
     private String sendTaskEmailApproved;
+    @Column(name = "SEND_TASK_EMAIL_PRIOR", nullable = false, length = 1)
     private String sendTaskEmailPrior;
+    @Column(name = "NOTI_TEMPLT_ASSIGNED", length = 100)
     private String notiTempltAssigned;
+    @Column(name = "OWNER_VALIDATE", nullable = false, length = 1)
     private String ownerValidate;
+    @Column(name = "DFLT_EFFECTIVENESS_DAYS")
     private Long dfltEffectivenessDays;
+    @Column(name = "USE_DATE_EFFECTIVENSS_DUE", length = 1)
     private String useDateEffectivenessDue;
+    @Column(name = "REQ_APPR_REJECT_COMMENT", length = 1)
     private String reqApprRejectComment;
+    @Column(name = "REQ_APPR_REJECT_REASON", length = 1)
     private String reqApprRejectReason;
+    @Column(name = "EDIT_OWNER_WO_REVERSE", nullable = false, length = 1)
     private String editOwnerWoReverse;
+    @Column(name = "FORCE_ACTION_DUE_DATE", nullable = false, length = 1)
     private String forceActionDueDate;
     @JsonIgnore
+    @Transient
     private CaTypeHist caTypeHist;
+    @Column(name = "DISCREPANCY_DESC", length = 40)
     private String discrepancyDesc;
+    @Column(name = "DISCREPANCY_DESC_TABLE", length = 40)
     private String discrepancyDescTable;
+    @Column(name = "FOLLOW_UP_DESC", length = 40)
     private String followUpDesc;
+    @Column(name = "FOLLOW_UP_DESC_TABLE", length = 40)
     private String followUpDescTable;
+    @Column(name = "TAB_OPT_FOR_CONTAINMENT_ACTION", nullable = false, length = 1)
     private String tabOptForContainmentAction;
+    @Transient
     private String requireCommentOnDateExtended;
 
     public String getReqApprRejectReason() {

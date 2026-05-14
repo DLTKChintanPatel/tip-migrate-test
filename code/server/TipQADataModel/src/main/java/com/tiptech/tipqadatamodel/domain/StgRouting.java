@@ -19,17 +19,37 @@ import java.sql.SQLException;
 import java.util.Comparator;
 import java.util.Date;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 @AllArgsConstructor
+@Entity
+@Table(name = "STG_ROUTE_CODE")
 public class StgRouting extends StgMasterBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "ROUTE_CODE_ID")
     private long routeCodeId;
+    @Column(name = "ROUTE_CODE", nullable = false, length = 50)
     private String routeCode;
+    @Column(name = "OPERATION_CODE", nullable = false, length = 15)
     private String operationCode;
+    @Column(name = "WORK_ORDER", length = 50)
     private String workOrder;
+    @Column(name = "ROUTING_REVISION", length = 20)
     private String routingRevision;
+    @Column(name = "ROUTE_DESC", length = 60)
     private String routeDesc;
+    @Column(name = "SUPERSEDE_PREV", nullable = false, length = 1)
     private String supersedePrev;
+    @Column(name = "STEP_ORDER", nullable = false)
     private long stepOrder;
+    @Column(name = "OPERATION_DESC", length = 60)
     private String operationDesc;
 
     @JsonIgnore
@@ -38,32 +58,58 @@ public class StgRouting extends StgMasterBase {
     @Column(name = "OPERATION_REMARKS", columnDefinition = "CLOB", nullable = true)
     private Clob operationRemarksClob;
     private String operationRemarks;     // Non-DB field
+    @Column(name = "WORK_CENTER", length = 30)
     private String workCenter;
+    @Column(name = "OPERATION_STATUS", length = 10)
     private String operationStatus;
+    @Column(name = "DEPT_CODE", length = 20)
     private String deptCode;
+    @Column(name = "REWORK_TYPE", length = 1)
     private String reworkType;
+    @Column(name = "PROCESS_CODE", length = 20)
     private String processCode;
+    @Column(name = "TOOL_NUM", length = 32)
     private String toolNum;
+    @Column(name = "PRIORITY_OVERRIDE_TYPE", length = 1)
     private String priorityOverrideType;
+    @Column(name = "SKILL_LEVEL", length = 10)
     private String skillLevel;
+    @Column(name = "LAUNCH_EXTERNAL_TYPE", nullable = false, length = 1)
     private String launchExternalType;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
+    @Column(name = "DATE_MODIFIED", length = 8)
     private Date dateModified;
+    @Column(name = "STEP_ORDER_DESC", length = 60)
     private String stepOrderDesc;
+    @Column(name = "ALT_OPERATION", nullable = false, length = 1)
     private String altOperation;
+    @Column(name = "OP_CONTROL_INSPECTION", nullable = false, length = 1)
     private String opControlInspection;
+    @Column(name = "OP_CONTROL_MANUFACTURING", nullable = false, length = 1)
     private String opControlManufacturing;
+    @Column(name = "OP_CONTROL_OSP", nullable = false, length = 1)
     private String opControlOsp;
     
+    @Column(name = "TYPE_RECORD", length = 10)
     private String typeRecord;
+    @Column(name = "ROUTE_RELEASED", nullable = false, length = 1)
     private String routeReleased;
+    @Column(name = "ROUTE_TYPE", nullable = false, length = 1)
     private String routeType;
+    @Column(name = "ROUTING_SEQUENCE_ID", nullable = false)
     private long routingSequenceId;
+    @Column(name = "ALTERNATE", length = 60)
     private String alternate;
+    @Column(name = "STEP_ORDER_SUB", nullable = false)
     private Long stepOrderSub;
+    @Column(name = "ROUTE_NUMBER", nullable = false)
     private long routeNumber;
+    @Column(name = "OPERATION_HOURS")
     private BigDecimal operationHours;
+    @Column(name = "START_DATE", length = 8)
     private Date startDate;
+    @Column(name = "END_DATE", length = 8)
     private Date endDate;
 
     public StgRouting() {

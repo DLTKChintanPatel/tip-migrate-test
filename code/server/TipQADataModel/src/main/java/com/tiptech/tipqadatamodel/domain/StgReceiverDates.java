@@ -5,12 +5,31 @@ package com.tiptech.tipqadatamodel.domain;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_RECEIVER_DATES")
 public class StgReceiverDates extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "STG_RECEIVER_DATES_ID")
     private long stgReceiverDatesId;
+    @Column(name = "RECEIVER_NUM", nullable = false, length = 50)
     private String receiverNum;
+    @Column(name = "DATE_ORG_PROMISED", length = 8)
     private Date dateOrgPromised;
+    @Column(name = "SCHEDULE_DATE", length = 8)
     private Date scheduleDate;
+    @Column(name = "LOT_QTY")
     private BigDecimal lotQty;
+    @Column(name = "SHIPMENT_NUM", nullable = false)
     private Long shipmentNum;
 
 

@@ -6,17 +6,29 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 
 
 /**
  *
  * @author pkk
  */
+@Entity
+@Table(name = "G_VENDOR_SUBTIERS")
 public class GVendorSubtiers extends DomainBase {
 
+    @EmbeddedId
     private GVendorSubtiersId gVendorSubtiersId;
+    @Transient
     private long GVendorSitesPk;
+    @Transient
     private long GVendorPk;
+    @Column(name = "SUBTIER_SITE_CODE", length = 50)
     private String subtierSiteCode;
 
     public GVendorSubtiers() {this.gVendorSubtiersId = new GVendorSubtiersId();}

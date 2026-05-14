@@ -11,81 +11,162 @@ import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "LABEL_IP_INSP")
 public class LabelIpInsp extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "LABEL_IP_INSP_ID")
     private long labelIpInspId;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "WORK_ORDER", length = 50)
     private String workOrder;
+    @Column(name = "PART_NUMBER", length = 50)
     private String partNumber;
+    @Column(name = "PART_DESC", length = 240)
     private String partDesc;
+    @Column(name = "LOT_QTY")
     private BigDecimal lotQty;
+    @Column(name = "QTY_ACCEPTED")
     private BigDecimal qtyAccepted;
     @JsonIgnore
     @Lob
     @Basic(fetch = FetchType.EAGER)
     @Column(name = "REMARKS", columnDefinition = "CLOB", nullable = true)
     private Clob remarks;
+    @Column(name = "ETI_HOURS", length = 50)
     private String etiHours;
+    @Column(name = "MODIFICATIONS", length = 50)
     private String modifications;
+    @Column(name = "NC_NUMBER_1")
     private Long ncNumber1;
+    @Column(name = "NC_STATUS_1", length = 3)
     private String ncStatus1;
+    @Column(name = "NC_NUMBER_2")
     private Long ncNumber2;
+    @Column(name = "NC_STATUS_2", length = 3)
     private String ncStatus2;
+    @Column(name = "NC_NUMBER_3")
     private Long ncNumber3;
+    @Column(name = "NC_STATUS_3", length = 3)
     private String ncStatus3;
+    @Column(name = "NC_NUMBER_4")
     private Long ncNumber4;
+    @Column(name = "NC_STATUS_4", length = 3)
     private String ncStatus4;
+    @Column(name = "NC_NUMBER_5")
     private Long ncNumber5;
+    @Column(name = "NC_STATUS_5", length = 3)
     private String ncStatus5;
+    @Column(name = "NC_NUMBER_6")
     private Long ncNumber6;
+    @Column(name = "NC_STATUS_6", length = 3)
     private String ncStatus6;
+    @Column(name = "NC_NUMBER_7")
     private Long ncNumber7;
+    @Column(name = "NC_STATUS_7", length = 3)
     private String ncStatus7;
+    @Column(name = "NC_NUMBER_8")
     private Long ncNumber8;
+    @Column(name = "NC_STATUS_8", length = 3)
     private String ncStatus8;
+    @Column(name = "NC_NUMBER_9")
     private Long ncNumber9;
+    @Column(name = "NC_STATUS_9", length = 3)
     private String ncStatus9;
+    @Column(name = "NC_NUMBER_10")
     private Long ncNumber10;
+    @Column(name = "NC_STATUS_10", length = 3)
     private String ncStatus10;
+    @Column(name = "NC_NUMBER_11")
     private Long ncNumber11;
+    @Column(name = "NC_STATUS_11", length = 3)
     private String ncStatus11;
+    @Column(name = "NC_NUMBER_12")
     private Long ncNumber12;
+    @Column(name = "NC_STATUS_12", length = 3)
     private String ncStatus12;
+    @Column(name = "NC_NUMBER_13")
     private Long ncNumber13;
+    @Column(name = "NC_STATUS_13", length = 3)
     private String ncStatus13;
+    @Column(name = "NC_NUMBER_14")
     private Long ncNumber14;
+    @Column(name = "NC_STATUS_14", length = 3)
     private String ncStatus14;
+    @Column(name = "NC_NUMBER_15")
     private Long ncNumber15;
+    @Column(name = "NC_STATUS_15", length = 3)
     private String ncStatus15;
+    @Column(name = "NC_NUMBER_16")
     private Long ncNumber16;
+    @Column(name = "NC_STATUS_16", length = 3)
     private String ncStatus16;
+    @Column(name = "NC_NUMBER_17")
     private Long ncNumber17;
+    @Column(name = "NC_STATUS_17", length = 3)
     private String ncStatus17;
+    @Column(name = "NC_NUMBER_18")
     private Long ncNumber18;
+    @Column(name = "NC_STATUS_18", length = 3)
     private String ncStatus18;
+    @Column(name = "NC_NUMBER_19")
     private Long ncNumber19;
+    @Column(name = "NC_STATUS_19", length = 3)
     private String ncStatus19;
+    @Column(name = "NC_NUMBER_20")
     private Long ncNumber20;
+    @Column(name = "NC_STATUS_20", length = 3)
     private String ncStatus20;
+    @Column(name = "NC_NUMBER_21")
     private Long ncNumber21;
+    @Column(name = "NC_STATUS_21", length = 3)
     private String ncStatus21;
+    @Column(name = "NC_NUMBER_22")
     private Long ncNumber22;
+    @Column(name = "NC_STATUS_22", length = 3)
     private String ncStatus22;
+    @Column(name = "NC_NUMBER_23")
     private Long ncNumber23;
+    @Column(name = "NC_STATUS_23", length = 3)
     private String ncStatus23;
+    @Column(name = "NC_NUMBER_24")
     private Long ncNumber24;
+    @Column(name = "NC_STATUS_24", length = 3)
     private String ncStatus24;
+    @Column(name = "NC_NUMBER_25")
     private Long ncNumber25;
+    @Column(name = "NC_STATUS_25", length = 3)
     private String ncStatus25;
+    @Column(name = "NC_NUMBER_26")
     private Long ncNumber26;
+    @Column(name = "NC_STATUS_26", length = 3)
     private String ncStatus26;
+    @Column(name = "NC_NUMBER_27")
     private Long ncNumber27;
+    @Column(name = "NC_STATUS_27", length = 3)
     private String ncStatus27;
+    @Column(name = "NC_NUMBER_28")
     private Long ncNumber28;
+    @Column(name = "NC_STATUS_28", length = 3)
     private String ncStatus28;
+    @Column(name = "NC_NUMBER_29")
     private Long ncNumber29;
+    @Column(name = "NC_STATUS_29", length = 3)
     private String ncStatus29;
+    @Column(name = "NC_NUMBER_30")
     private Long ncNumber30;
+    @Column(name = "NC_STATUS_30", length = 3)
     private String ncStatus30;
+    @Column(name = "DATE_GENERATED", nullable = false, length = 8)
     private Date dateGenerated;
 
     public long getLabelIpInspId() {

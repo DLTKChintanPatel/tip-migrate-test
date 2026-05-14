@@ -11,137 +11,265 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "CM_TYPE_HIST")
 public class CmTypeHist extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CM_TYPE_HIST_PK")
     private long cmTypeHistPk;
+    @Column(name = "CM_TYPE_PK", nullable = false)
     private long cmTypePk;
+    @Column(name = "TYPE_REV", nullable = false)
     private long typeRev;
+    @Column(name = "TYPE_ORDER")
     private Long typeOrder;
+    @Column(name = "DEFAULT_DATE_DUE")
     private Long defaultDateDue;
+    @Column(name = "TYPE", nullable = false, length = 4)
     private String type;
+    @Column(name = "TYPE_DESC", length = 30)
     private String typeDesc;
+    @Column(name = "CM_STYLE", nullable = false, length = 50)
     private String cmStyle;
+    @Column(name = "AUTO_ASSIGN_AUTHOR_WCL", nullable = false, length = 1)
     private String autoAssignAuthorWcl;
+    @Column(name = "AUTO_ASSIGN_AUTHOR_WA", nullable = false, length = 1)
     private String autoAssignAuthorWa;
+    @Column(name = "ACTIVATE_PARALLEL_EMAILS", nullable = false, length = 1)
     private String activateParallelEmails;
+    @Column(name = "RESTRICT_TASK_COMPLETION", nullable = false, length = 1)
     private String restrictTaskCompletion;
+    @Column(name = "EDIT_TASK_PLAN_DATE_COMPLETE", nullable = false, length = 1)
     private String editTaskPlanDateComplete;
+    @Column(name = "LOGIN_APPR_WP_ASSIGNEE", length = 8)
     private String loginApprWpAssignee;
+    @Column(name = "LOGIN_APPR_WP_CC_EMAIL", length = 8)
     private String loginApprWpCcEmail;
+    @Column(name = "LOGIN_APPR_WP_PRI_INTER_CONT", nullable = false, length = 1)
     private String loginApprWpPriInterCont;
+    @Column(name = "LOGIN_APPR_WCL_ASSIGNEE", length = 8)
     private String loginApprWclAssignee;
+    @Column(name = "LOGIN_APPR_WCL_CC_EMAIL", length = 8)
     private String loginApprWclCcEmail;
+    @Column(name = "LOGIN_APPR_WCL_PRI_INTER_CONT", nullable = false, length = 1)
     private String loginApprWclPriInterCont;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
 
+    @Column(name = "ESC_NOTIFY_NEW")
     private Long escNotifyNew;
+    @Column(name = "ESC_OVERDUE_NEW")
     private Long escOverdueNew;
+    @Column(name = "ESC_NOTIFY_WP")
     private Long escNotifyWp;
+    @Column(name = "ESC_OVERDUE_WP")
     private Long escOverdueWp;
+    @Column(name = "ESC_NOTIFY_WA")
     private Long escNotifyWa;
+    @Column(name = "ESC_OVERDUE_WA")
     private Long escOverdueWa;
+    @Column(name = "ESC_NOTIFY_WCL")
     private Long escNotifyWcl;
+    @Column(name = "ESC_OVERDUE_WCL")
     private Long escOverdueWcl;
+    @Column(name = "NOTIFI_TEMPLT_WARN_USER", length = 100)
     private String notifiTempltWarnUser;
+    @Column(name = "NOTIFI_TEMPLT_ESCALATION", length = 100)
     private String notifiTempltEscalation;
+    @Column(name = "REQ_TASK_ACTION_DUE_DATE", nullable = false, length = 1)
     private String reqTaskActionDueDate;
+    @Column(name = "SEND_TASK_EMAIL_ASSIGNED", nullable = false, length = 1)
     private String sendTaskEmailAssigned;
+    @Column(name = "SEND_TASK_EMAIL_APPROVED", nullable = false, length = 1)
     private String sendTaskEmailApproved;
+    @Column(name = "SEND_TASK_EMAIL_PRIOR", nullable = false, length = 1)
     private String sendTaskEmailPrior;
+    @Column(name = "USE_EMAIL_FOR_CM", nullable = false, length = 1)
     private String useEmailForCm;
+    @Column(name = "NOTIFI_TEMPLT_TASK_COMPLETED", length = 100)
     private String notifiTempltTaskCompleted;
+    @Column(name = "NOTIFI_TEMPLT_ASSIGNED", length = 100)
     private String notiTempltAssigned;
+    @Column(name = "NOTIFI_TEMPLT_REASSIGNED", length = 100)
     private String notifiTempltReassigned;
+    @Column(name = "SEND_EMAIL_REASSIGNED", nullable = false, length = 1)
     private String sendEmailReassigned;
+    @Column(name = "REQUIRE_COMMENT_ON_DATE_EXTENDED", nullable = false, length = 1)
     private String requireCommentOnDateExtended;
 
     //comments
+    @Column(name = "COMMENTS_MTSN")
     private Long commentsMtsn;
+    @Column(name = "ATTACHMENT_GRP", nullable = false)
     private long attachmentGrp;
 
     // UI Configuration - Identification
+    @Column(name = "FORCE_CM_SUMMARY", nullable = false, length = 1)
     private String forceCmSummary;
+    @Column(name = "SN_VALIDATE", nullable = false, length = 1)
     private String snValidate;
+    @Column(name = "PN_VALIDATE", nullable = false, length = 1)
     private String pnValidate;
+    @Column(name = "CONTRACT_VALIDATE", nullable = false, length = 1)
     private String contractValidate;
+    @Column(name = "PROJECT_VALIDATE", nullable = false, length = 1)
     private String projectValidate;
+    @Column(name = "PO_NUMBER_VALIDATE", nullable = false, length = 1)
     private String poNumberValidate;
+    @Column(name = "PROGRAM_VALIDATE", nullable = false, length = 1)
     private String programValidate;
+    @Column(name = "CUSTOMER_NUMBER_VALIDATE", nullable = false, length = 1)
     private String customerNumberValidate;
 
     // Integration
+    @Column(name = "REQ_LINKED_CA_CLS_BEF_COMP_CM", nullable = false, length = 1)
     private String reqlinkedCaClsBefCompCm;
+    @Column(name = "TRANSFER_TEXT_GEN_CA", nullable = false, length = 1)
     private String transferTextGenCA;
+    @Column(name = "USE_CM_TYPE_TO_CA_TYPE_REL", nullable = false, length = 1)
     private String useCmTypeToCaTypeRel;
+    @Column(name = "USING_CA_TRACE", nullable = false, length = 1)
     private String usingCaTrace;
     // Validation
+    @Column(name = "REQ_CATEGORY_CODE", nullable = false, length = 1)
     private String reqCategoryCode;
+    @Column(name = "REQ_CHANGE_CLASSIFICATION", nullable = false, length = 1)
     private String reqChangeClassification;
+    @Column(name = "REQ_CHANGE_DESC", nullable = false, length = 1)
     private String reqChangeDesc;
+    @Column(name = "REQ_CHANGE_EFFECTIVITY", nullable = false, length = 1)
     private String reqChangeEffectivity;
+    @Column(name = "REQ_CHANGE_PRIORITY", nullable = false, length = 1)
     private String reqChangePriority;
+    @Column(name = "REQ_REASON_FOR_CHANGE", nullable = false, length = 1)
     private String reqReasonForChange;
     // Void / Revision / Reassingment
+    @Column(name = "ALW_VD_FROM_NEW", nullable = false, length = 1)
     private String alwVdFromNew;
+    @Column(name = "ALW_VD_FROM_WP", nullable = false, length = 1)
     private String alwVdFromWp;
+    @Column(name = "ALW_VD_FROM_WA", nullable = false, length = 1)
     private String alwVdFromWa;
+    @Column(name = "ALW_VD_FROM_WCL", nullable = false, length = 1)
     private String alwVdFromWcl;
+    @Column(name = "ALW_VD_FROM_CLS", nullable = false, length = 1)
     private String alwVdFromCls;
+    @Column(name = "RESTRICT_CLS", nullable = false, length = 1)
     private String restrictCls;
+    @Column(name = "ALW_RVRS_FROM_CLS", nullable = false, length = 1)
     private String alwRvrsFromCls;
+    @Column(name = "RVRS_CMNT_PRMPT", nullable = false, length = 1)
     private String rvrsCmntPrmpt;
+    @Column(name = "FORCE_REVERSE_COMMENT", nullable = false, length = 1)
     private String forceReverseComment;
+    @Column(name = "REAS_CMNT_PRMPT", length = 1)
     private String reasCmntPrmpt;
+    @Column(name = "FORCE_REASSIGN_COMMENT", nullable = false, length = 1)
     private String forceReassignComment;
+    @Column(name = "RESET_ESC_IF_REASSIGN", nullable = false, length = 1)
     private String resetEscIfReassign;
+    @Column(name = "LIMIT_REASSIGN_TO_AUTHOR", nullable = false, length = 1)
     private String limitReassignToAuthor;
 
     // missing not nullable fields in DB
+    @Column(name = "LOCK_SUPPLIER_FLD", nullable = false, length = 1)
     private String lockSupplierFld;
+    @Column(name = "LOCK_PN_FLD", nullable = false, length = 1)
     private String lockPnFld;
+    @Column(name = "LOCK_CONTRACT_FLD", nullable = false, length = 1)
     private String lockContractFld;
+    @Column(name = "LOCK_PROJECT_FLD", nullable = false, length = 1)
     private String lockProjectFld;
+    @Column(name = "LOCK_PO_FLD", nullable = false, length = 1)
     private String lockPoFld;
+    @Column(name = "LOCK_PLANNER_FLD", nullable = false, length = 1)
     private String lockPlannerFld;
+    @Column(name = "LOCK_PROGRAM_FLD", nullable = false, length = 1)
     private String lockProgramFld;
+    @Column(name = "LOCK_CUSTOMER_NUMBER", nullable = false, length = 1)
     private String lockCustomerNumber;
+    @Column(name = "LOCK_PO_LINE_FLD", nullable = false, length = 1)
     private String lockPoLineFld;
+    @Column(name = "LOCK_SITE_CODE", nullable = false, length = 1)
     private String lockSiteCode;
+    @Column(name = "LOCK_BUYER_FLD", nullable = false, length = 1)
     private String lockBuyerFld;
+    @Column(name = "OWNER_VALIDATE", nullable = false, length = 1)
     private String ownerValidate;
+    @Column(name = "FORCE_CHANGE_DISPOSITION", nullable = false, length = 1)
     private String forceChangeDisposition;
+    @Column(name = "FLOW_OVER_SUPPLIER", nullable = false, length = 1)
     private String flowOverSupplier;
+    @Column(name = "FLOW_OVER_PART_NUMBER", nullable = false, length = 1)
     private String flowOverPartNumber;
+    @Column(name = "FLOW_OVER_CONTRACT", nullable = false, length = 1)
     private String flowOverContract;
+    @Column(name = "FLOW_OVER_PROJECT", nullable = false, length = 1)
     private String flowOverProject;
+    @Column(name = "FLOW_OVER_PO_NUMBER", nullable = false, length = 1)
     private String flowOverPoNumber;
+    @Column(name = "FLOW_OVER_PRODUCT_GROUP", nullable = false, length = 1)
     private String flowOverProductGroup;
+    @Column(name = "FLOW_OVER_PROGRAM_CODE", nullable = false, length = 1)
     private String flowOverProgramCode;
+    @Column(name = "FLOW_OVER_PLANNER", nullable = false, length = 1)
     private String flowOverPlanner;
+    @Column(name = "FLOW_OVER_CUSTOMER", nullable = false, length = 1)
     private String flowOverCustomer;
+    @Column(name = "FLOW_OVER_PRODUCT_SUB_GROUP", nullable = false, length = 1)
     private String flowOverProductSubGroup;
+    @Column(name = "FLOW_OVER_MANUFACTURER_PART_NUMBER", nullable = false, length = 1)
     private String flowOverManufacturerPartNumber;
+    @Column(name = "FLOW_OVER_PART_CRITICALITY", nullable = false, length = 1)
     private String flowOverPartCriticality;
+    @Column(name = "FLOW_OVER_SALES_ORDER_NUMBER", nullable = false, length = 1)
     private String flowOverSalesOrderNumber;
+    @Column(name = "FLOW_OVER_SALES_ORDER_LINE_NUMBER", nullable = false, length = 1)
     private String flowOverSalesOrderLineNumber;
+    @Column(name = "FLOW_OVER_SITE_CODE", nullable = false, length = 1)
     private String flowOverSiteCode;
+    @Column(name = "FLOW_OVER_BUYER", nullable = false, length = 1)
     private String flowOverBuyer;
+    @Column(name = "FLOW_OVER_PRIORITY", nullable = false, length = 1)
     private String flowOverPriority;
+    @Column(name = "FLOW_OVER_RELEASE_NUMBER", nullable = false, length = 1)
     private String flowOverReleaseNumber;
+    @Column(name = "FLOW_OVER_PART_REVISION", nullable = false, length = 1)
     private String flowOverPartRevision;
+    @Column(name = "FLOW_OVER_COMMODITY_CODE", nullable = false, length = 1)
     private String flowOverCommodityCode;
+    @Column(name = "FLOW_OVER_SUMMARY", nullable = false, length = 1)
     private String flowOverSummary;
+    @Column(name = "FLOW_OVER_END_USE_PART_MODEL_NUMBER", nullable = false, length = 1)
     private String flowOverEndUsePartModelNumber;
+    @Column(name = "FLOW_OVER_PART_DESCRIPTION", nullable = false, length = 1)
     private String flowOverPartDescription;
+    @Column(name = "FLOW_OVER_PO_LINE_NUMBER", nullable = false, length = 1)
     private String flowOverPoLineNumber;
+    @Column(name = "FLOW_OVER_CHANGE_DESCRIPTION", nullable = false, length = 1)
     private String flowOverChangeDescription;
 
 
+    @Column(name = "VALIDATE_ASSIGNED_TO_DUE_DATE_WP", nullable = false, length = 1)
     private String validateAssignedToDueDateWp;
+    @Column(name = "CUSTOMER_NAME_VALIDATE", length = 1)
     private String customerNameValidate;
+    @Column(name = "LOCK_CUSTOMER_NAME", nullable = false, length = 1)
     private String lockCustomerName;
 
     public CmTypeHist() {

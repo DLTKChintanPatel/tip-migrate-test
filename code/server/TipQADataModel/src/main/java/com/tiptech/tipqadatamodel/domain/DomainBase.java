@@ -8,10 +8,13 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.io.Serializable;
 
+import jakarta.persistence.MappedSuperclass;
+
 /**
  *
  * @author tab
  */
+@MappedSuperclass
 public class DomainBase implements Serializable {
 //    private boolean partHasCountryCodeRestrictions;
 //    private boolean partIsProprietary;

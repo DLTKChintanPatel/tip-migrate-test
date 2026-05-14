@@ -8,36 +8,73 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_EMAIL_MSG_WEB")
 public class GEmailMsgWeb extends DomainBase {
 
+    @Column(name = "MSG_ID", nullable = false)
     private long msgId;
+    @Column(name = "RECIPIENT_CODE", nullable = false, length = 30)
     private String recipientCode;
+    @Column(name = "RECIPIENT_TYPE", nullable = false, length = 1)
     private String recipientType;
+    @Column(name = "RECIPNT_EMAIL_ADDR", length = 255)
     private String recipntEmailAddr;
+    @Column(name = "MESSAGE_TYPE", length = 20)
     private String messageType;
+    @Column(name = "MESSAGE_TEXT", length = 255)
     private String messageText;
+    @Column(name = "COMMENTS", length = 50)
     private String comments;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "ENTERED_DATE", length = 8)
     private Date enteredDate;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "SENT_DATE", length = 8)
     private Date sentDate;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "MESSAGE_TEXT_2", length = 255)
     private String messageText2;
+    @Column(name = "REPORT_TYPE", length = 20)
     private String reportType;
+    @Column(name = "PRIMARY_LOGINS", length = 255)
     private String primaryLogins;
+    @Column(name = "CC_LOGINS", length = 1000)
     private String ccLogins;
+    @Column(name = "CC_EMAIL_ADDR", length = 255)
     private String ccEmailAddr;
+    @Column(name = "MESSAGE_MTSN", nullable = false)
     private long messageMtsn;
+    @Column(name = "RECIPNT_EMAIL_ADDR2", length = 255)
     private String recipntEmailAddr2;
+    @Column(name = "CC_EMAIL_ADDR2", length = 255)
     private String ccEmailAddr2;
+    @Column(name = "DOCUMENT_SN")
     private Long documentSn;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_EMAIL_MSG_WEB_PK")
     private long gEmailMsgWebPk;
+    @Column(name = "SITE_CODE", length = 15)
     private String siteCode;
+    @Column(name = "CONTENT", length = 2147483647)
     private String content;
+    @Column(name = "SUBJECT", length = 255)
     private String subject;
+    @Column(name = "FROM_EMAIL", length = 100)
     private String fromEmail;
 
     public long getMsgId() {

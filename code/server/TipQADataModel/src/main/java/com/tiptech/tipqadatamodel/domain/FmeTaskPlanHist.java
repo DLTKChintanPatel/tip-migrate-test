@@ -10,64 +10,119 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "FME_TASK_PLAN_HIST")
 public class FmeTaskPlanHist extends DomainBase {
 
+    @Column(name = "FME_TASK_PLAN_PK", nullable = false)
     private long fmeTaskPlanPk;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "FME_TASK_PLAN_HIST_PK")
     private long fmeTaskPlanHistPk;
+    @Column(name = "TPSN", nullable = false)
     private long tpsn;
 //    private long parentTpsn;
+    @Column(name = "FMESN", nullable = false)
     private long fmesn;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "ITEM", length = 255)
     private String item;
+    @Column(name = "FUNCTIONS", length = 255)
     private String functions;
+    @Column(name = "REQUIREMENTS", length = 255)
     private String requirements;
+    @Column(name = "FAILURE_MODE", length = 255)
     private String failureMode;
+    @Column(name = "EFFECTS", length = 255)
     private String effects;
+    @Column(name = "SEVERITY")
     private Long severity;
+    @Column(name = "CLASS", length = 1)
     private String klass;
+    @Column(name = "CAUSES", length = 255)
     private String causes;
+    @Column(name = "PREVENTION_CONTROL", length = 255)
     private String preventionControl;
+    @Column(name = "OCCURRENCE")
     private Long occurrence;
+    @Column(name = "DETECTION_CONTROL", length = 255)
     private String detectionControl;
+    @Column(name = "DETECTION")
     private Long detection;
+    @Column(name = "CA_REQUIRED", nullable = false, length = 1)
     private String caRequired;
+    @Column(name = "CANUMBER", length = 10)
     private String canumber;
+    @Column(name = "RPN")
     private Long rpn;
+    @Column(name = "ACTION", length = 255)
     private String action;
+    @Column(name = "RE_EVAL_SEVERITY")
     private Long reEvalSeverity;
+    @Column(name = "RE_EVAL_OCCURRENCE")
     private Long reEvalOccurrence;
+    @Column(name = "RE_EVAL_DETECTION")
     private Long reEvalDetection;
+    @Column(name = "RE_EVAL_RPN")
     private Long reEvalRpn;
+    @Column(name = "TASK_COMPLETE", nullable = false, length = 1)
     private String taskComplete;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_COMPLETED", length = 7)
     private Date dateCompleted;
+    @Column(name = "COMPLETED_BY", length = 8)
     private String completedBy;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "ASSIGN_TO", length = 8)
     private String assignTo;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "DATE_ACTION_DUE", length = 7)
     private Date dateActionDue;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "DATE_EXTENDED", length = 7)
     private Date dateExtended;
+    @Column(name = "EXTENDED_BY", length = 8)
     private String extendedBy;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "NEXT_ESC_DATE", length = 7)
     private Date nextEscDate;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "LAST_ESC_DATE", length = 7)
     private Date lastEscDate;
+    @Column(name = "LAST_ESC_LOGINID", length = 8)
     private String lastEscLoginid;
 //    private long daysRequired;
+    @Column(name = "TASK_SEQUENCE")
     private Long taskSequence;
+    @Column(name = "ESCSN")
     private Long escsn;
+    @Column(name = "REASON_DATE_EXTENDED", length = 255)
     private String reasonDateExtended;
+    @Column(name = "OPERATION", length = 255)
     private String operation;
+    @Column(name = "STEP", length = 255)
     private String step;
 
     public Long getEscsn() {

@@ -9,17 +9,36 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "APQ_SUBSCRIPTION_RELATION")
 public class ApqSubscriptionRelation  extends DomainBase {
 
 
+     @Id
+     @GeneratedValue(strategy = GenerationType.AUTO)
+     @Column(name = "APQ_SUBSCRIPTION_RELATION_PK")
      private long apqSubscriptionRelationPk;
+     @Column(name = "APQSN", nullable = false)
      private long apqsn;
+     @Column(name = "LOGINID", nullable = false, length = 8)
      private String loginid;
+     @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
      private String businessUnit;
      @JsonSerialize(using= UTCDateSerializer.class)
      @JsonDeserialize(using= UTCDateDeserializer.class)
+     @Column(name = "DATE_MODIFIED", length = 7)
      private Date dateModified;
+     @Column(name = "WHO_MODIFIED", length = 8)
      private String whoModified;
+     @Column(name = "SUBSCRIPTION_IDENT", length = 20)
      private String subscriptionIdent;
 
     public ApqSubscriptionRelation() {
@@ -97,5 +116,4 @@ public class ApqSubscriptionRelation  extends DomainBase {
 
 
 }
-
 

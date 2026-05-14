@@ -15,68 +15,118 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author rafiul
  */
+@Entity
+@Table(name = "TCM_INVENTORY_REQUALIFICATION")
 public class TcmInventoryRequalification extends DomainBase {
+    @Column(name = "REQUALIFIED_BY", nullable = false, length = 50)
     private String requalifiedBy;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "DATE_OF_REQUALIFICATION", nullable = false, length = 8)
     private Date dateOfRequalification;
+    @Column(name = "AUTHORIZING_DOCUMENT", length = 200)
     private String authorizingDocument;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "CURRENT_SHELF_LIFE_EXP_DATE", length = 8)
     private Date currentShelfLifeExpirationDate;
+    @Column(name = "CURRENT_REMAINING_ROOM_MINUTES")
     private Long currentRemainingRoomMinutes;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "NEW_SHELF_LIFE_EXPIRATION_DATE", nullable = false, length = 8)
     private Date newShelfLifeExpirationDate;
+    @Column(name = "NEW_REMAINING_ROOM_MINUTES", nullable = false)
     private Long newRemainingRoomMinutes;
+    @Column(name = "COMMENT_MTSN")
     private long commentMtsn;
+    @Column(name = "ATTACHMENT_GRP")
     private Long attachmentGrp;
     @JsonProperty("rStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 2)
     private String rStatus;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "TCM_INV_REQUALIFICATION_PK")
     private long tcmInventoryRequalificationPk;
+    @Column(name = "TCM_INVENTORY_PK", nullable = false)
     private long tcmInventoryPk;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "NEW_LIFE_LIMIT_EXP_DATE", length = 8)
     private Date newLifeLimitExpDate;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Transient
     private Date currentLifeLimitExpDate;
 
+    @Transient
     private String preReleaseNumber;
 
     // Enhanced Requalification Modal Fields (Bug TFS-2331817)
+    @Column(name = "NEW_MECHANICAL_LIFE_MINUTES")
     private Long newMechanicalLifeMinutes;
+    @Column(name = "NEW_HANDLING_LIFE_MINUTES")
     private Long newHandlingLifeMinutes;
+    @Column(name = "NEW_ACCUMULATED_TIME")
     private Long newAccumulatedTime;
+    @Column(name = "NEW_STAGING_LIFE_MINUTES")
     private Long newStagingLifeMinutes;
+    @Column(name = "REQUALIFICATION_MODE", length = 20)
     private String requalificationMode;
+    @Column(name = "NEW_REMAINING_MECHANICAL_LIFE_MINUTES")
     private Long newRemainingMechanicalLifeMinutes;
+    @Column(name = "NEW_REMAINING_HANDLING_LIFE_MINUTES")
     private Long newRemainingHandlingLifeMinutes;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "NEW_SHELF_LIFE_WIP_EXP_DATE", length = 8)
     private Date newShelfLifeWipExpirationDate;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "NEW_STORAGE_LIFE_EXP_DATE", length = 8)
     private Date newStorageLifeExpirationDate;
+    @Column(name = "INVENTORY_STATUS_UPDATE", length = 50)
     private String inventoryStatusUpdate;
+    @Column(name = "PRE_RELEASE_NUMBER_UPDATE", length = 50)
     private String preReleaseNumberUpdate;
+    @Column(name = "CLEAR_PRE_RELEASE_NUMBER", length = 1)
     private String clearPreReleaseNumber;
+    @Column(name = "NEW_REMAINING_CONTAINER_QTY")
     private BigDecimal newRemainingContainerQty;
+    @Column(name = "CONTAINER_QTY_UPDATE_TYPE", length = 10)
     private String containerQtyUpdateType;
+    @Column(name = "CONTAINER_QTY_UPDATE_VALUE")
     private BigDecimal containerQtyUpdateValue;
+    @Column(name = "MECHANICAL_LIFE_UPDATE_TYPE", length = 10)
     private String mechanicalLifeUpdateType;
+    @Column(name = "MECHANICAL_LIFE_UPDATE_VALUE")
     private Long mechanicalLifeUpdateValue;
+    @Column(name = "HANDLING_LIFE_UPDATE_TYPE", length = 10)
     private String handlingLifeUpdateType;
+    @Column(name = "HANDLING_LIFE_UPDATE_VALUE")
     private Long handlingLifeUpdateValue;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "DATE_OF_INV_MAN_REC_SHI", length = 8)
     private Date dateOfInvManRecShi;
+    @Column(name = "SHELF_LIFE_CALC_DATE_TYPE", length = 20)
     private String shelfLifeCalcDateType;
+    @Column(name = "LAUNCHED_FROM_HEADER", length = 1)
     private String launchedFromHeader;
 
     public TcmInventoryRequalification() {

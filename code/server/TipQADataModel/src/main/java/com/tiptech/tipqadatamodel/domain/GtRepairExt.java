@@ -13,17 +13,30 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author rs
  */
+@Entity
+@Table(name = "GT_REPAIR_EXT")
 public class GtRepairExt extends DomainBase {
+    @EmbeddedId
     private GtRepairExtId gtRepairExtId;
+    @Transient
     private long repairSn;
+    @Column(name = "REVISED_BY", nullable = false, length = 8)
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED", nullable = false, length = 7)
     private Date dateRevised;
+    @Transient
     private String businessUnit;
 
     public GtRepairExt(long repairSn, String revisedBy, Date dateRevised, String businessUnit) {

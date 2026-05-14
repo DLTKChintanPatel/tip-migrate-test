@@ -3,9 +3,16 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class GAqlSampleExtId implements Serializable {
+    @Column(name = "G_AQL_SAMPLE_PK", nullable = false)
     private long gAqlSamplePk;
+    @Column(name = "REVISED_BY", nullable = false, length = 8)
     private String revisedBy;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
     public GAqlSampleExtId() {

@@ -5,9 +5,25 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_RECEIVER_STOCK")
 public class StgReceiverStock extends StgMasterBase{
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "STG_RECEIVER_STOCK_ID")
     private long stgReceiverStockId;
+    @Column(name = "RECEIVER_NUM", nullable = false, length = 50)
     private String receiverNum;
+    @Column(name = "QTY_STOCKED", nullable = false)
     private BigDecimal qtyStocked;
 
     public StgReceiverStock() {

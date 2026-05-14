@@ -11,26 +11,57 @@ import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "LABEL_RI_INSP")
 public class LabelRiInsp extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "LABEL_RI_INSP_ID")
     private long labelRiInspId;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "RECEIVER_NUM", length = 50)
     private String receiverNum;
+    @Column(name = "PO_NUMBER", length = 20)
     private String poNumber;
+    @Column(name = "LINE_NUMBER")
     private Long lineNumber;
+    @Column(name = "PART_NUMBER", length = 50)
     private String partNumber;
+    @Column(name = "PART_DESC", length = 240)
     private String partDesc;
+    @Column(name = "PART_REVISION", length = 20)
     private String partRevision;
+    @Column(name = "SUPPLIER", length = 30)
     private String supplier;
+    @Column(name = "SHELF_LIFE_EXPIRE", length = 8)
     private Date shelfLifeExpire;
+    @Column(name = "LOT_QTY")
     private BigDecimal lotQty;
+    @Column(name = "ACCEPTED_QTY")
     private BigDecimal acceptedQty;
+    @Column(name = "INSPECTED_BY", length = 8)
     private String inspectedBy;
+    @Column(name = "SITE_CODE", length = 15)
     private String siteCode;
+    @Column(name = "WDS_PROJECT", length = 50)
     private String wdsProject;
+    @Column(name = "PROJECT_DESC", length = 60)
     private String projectDesc;
+    @Column(name = "DATE_COMPLETED", length = 8)
     private Date dateCompleted;
+    @Column(name = "LOT_CODE", length = 50)
     private String lotCode;
+    @Column(name = "UOM", length = 4)
     private String uom;
+    @Column(name = "DATE_GENERATED", nullable = false, length = 8)
     private Date dateGenerated;
     @JsonIgnore
     @Lob

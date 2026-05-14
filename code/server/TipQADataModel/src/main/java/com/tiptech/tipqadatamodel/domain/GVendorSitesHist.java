@@ -1,73 +1,152 @@
 // LINT_TAG 992593F669C18FA39196A850ABF90F28E6970EBD0911533612E37DE3D4189F5
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_VENDOR_SITES_HIST")
 public class GVendorSitesHist extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_VENDOR_SITES_HIST_PK")
     private long GVendorSitesHistPk;
+    @Column(name = "SUPPLIER_REVISION", nullable = false)
     private long supplierRevision;
+    @Column(name = "G_VENDOR_SITES_PK", nullable = false)
     private long GVendorSitesPk;
+    @Column(name = "V_NUMBER", nullable = false, length = 30)
     private String VNumber;
+    @Column(name = "SITE_CODE", nullable = false, length = 15)
     private String siteCode;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "ADD1", length = 80)
     private String add1;
+    @Column(name = "ADD2", length = 80)
     private String add2;
+    @Column(name = "ADD3", length = 80)
     private String add3;
+    @Column(name = "CITY", length = 30)
     private String city;
+    @Column(name = "STATE", length = 2)
     private String state;
+    @Column(name = "ZIP", length = 20)
     private String zip;
+    @Column(name = "PROVINCE", length = 25)
     private String province;
+    @Column(name = "COUNTY", length = 25)
     private String county;
+    @Column(name = "COUNTRY", length = 30)
     private String country;
+    @Column(name = "PHONE", length = 32)
     private String phone;
+    @Column(name = "FAX", length = 32)
     private String fax;
+    @Column(name = "WWW", length = 80)
     private String www;
+    @Column(name = "CONTACT1", length = 80)
     private String contact1;
+    @Column(name = "CONTACT1_PHONE", length = 32)
     private String contact1Phone;
+    @Column(name = "CONTACT1_EMAIL", length = 100)
     private String contact1Email;
+    @Column(name = "CONTACT2", length = 80)
     private String contact2;
+    @Column(name = "CONTACT2_PHONE", length = 32)
     private String contact2Phone;
+    @Column(name = "CONTACT2_EMAIL", length = 100)
     private String contact2Email;
+    @Column(name = "USE_FOR_REPORTS", nullable = false, length = 1)
     private String useForReports;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "ADD4", length = 35)
     private String add4;
+    @Column(name = "ADD5", length = 35)
     private String add5;
+    @Column(name = "ADD6", length = 35)
     private String add6;
+    @Column(name = "V_NAME_2", length = 80)
     private String VName2;
+    @Column(name = "HOST_SITE_ID", length = 40)
     private String hostSiteId;
+    @Column(name = "IAC_D_CAGE_CODE", nullable = false, length = 1)
     private String iacDCageCode;
+    @Column(name = "IAC_LB_ANSI_TI_220", nullable = false, length = 1)
     private String iacLbAnsiTi220;
+    @Column(name = "IAC_LD_DO_DAAC", nullable = false, length = 1)
     private String iacLdDoDaac;
+    @Column(name = "IAC_LH_EHIBCC", nullable = false, length = 1)
     private String iacLhEhibcc;
+    @Column(name = "IAC_UN_DUNS", nullable = false, length = 1)
     private String iacUnDuns;
+    @Column(name = "IAC_EAN_UCC_0", nullable = false, length = 1)
     private String iacEanUcc0;
+    @Column(name = "IAC_EAN_UCC_1", nullable = false, length = 1)
     private String iacEanUcc1;
+    @Column(name = "IAC_EAN_UCC_2", nullable = false, length = 1)
     private String iacEanUcc2;
+    @Column(name = "IAC_EAN_UCC_3", nullable = false, length = 1)
     private String iacEanUcc3;
+    @Column(name = "IAC_EAN_UCC_4", nullable = false, length = 1)
     private String iacEanUcc4;
+    @Column(name = "IAC_EAN_UCC_5", nullable = false, length = 1)
     private String iacEanUcc5;
+    @Column(name = "IAC_EAN_UCC_6", nullable = false, length = 1)
     private String iacEanUcc6;
+    @Column(name = "IAC_EAN_UCC_7", nullable = false, length = 1)
     private String iacEanUcc7;
+    @Column(name = "IAC_EAN_UCC_8", nullable = false, length = 1)
     private String iacEanUcc8;
+    @Column(name = "IAC_EAN_UCC_9", nullable = false, length = 1)
     private String iacEanUcc9;
+    @Column(name = "ENTID_D_CAGE_CODE", length = 10)
     private String entidDCageCode;
+    @Column(name = "ENTID_LB_ANSI_TI_220", length = 10)
     private String entidLbAnsiTi220;
+    @Column(name = "ENTID_LD_DO_DAAC", length = 10)
     private String entidLdDoDaac;
+    @Column(name = "ENTID_LH_EHIBCC", length = 10)
     private String entidLhEhibcc;
+    @Column(name = "ENTID_UN_DUNS", length = 10)
     private String entidUnDuns;
+    @Column(name = "ENTID_EAN_UCC_0", length = 10)
     private String entidEanUcc0;
+    @Column(name = "ENTID_EAN_UCC_1", length = 10)
     private String entidEanUcc1;
+    @Column(name = "ENTID_EAN_UCC_2", length = 10)
     private String entidEanUcc2;
+    @Column(name = "ENTID_EAN_UCC_3", length = 10)
     private String entidEanUcc3;
+    @Column(name = "ENTID_EAN_UCC_4", length = 10)
     private String entidEanUcc4;
+    @Column(name = "ENTID_EAN_UCC_5", length = 10)
     private String entidEanUcc5;
+    @Column(name = "ENTID_EAN_UCC_6", length = 10)
     private String entidEanUcc6;
+    @Column(name = "ENTID_EAN_UCC_7", length = 10)
     private String entidEanUcc7;
+    @Column(name = "ENTID_EAN_UCC_8", length = 10)
     private String entidEanUcc8;
+    @Column(name = "ENTID_EAN_UCC_9", length = 10)
     private String entidEanUcc9;
+    @Column(name = "CODE_USED_FOR_UID", nullable = false, length = 1)
     private String codeUsedForUid;
+    @Column(name = "DEFAULT_INTERNAL_CONTACT1", length = 8)
     private String defaultInternalContact1;
+    @Column(name = "DEFAULT_INTERNAL_CONTACT2", length = 8)
     private String defaultInternalContact2;
+    @Column(name = "BYPASS_FAI_ENGINEERING", nullable = false, length = 1)
     private String bypassFaiEngineering;
+    @Column(name = "BYPASS_FAI_MANUFACTURING", nullable = false, length = 1)
     private String bypassFaiManufacturing;
+    @Column(name = "BYPASS_FAI_REPAIR", nullable = false, length = 1)
     private String bypassFaiRepair;
 
     public GVendorSitesHist() {

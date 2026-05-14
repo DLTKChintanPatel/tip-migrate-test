@@ -14,19 +14,42 @@ import lombok.AllArgsConstructor;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 @AllArgsConstructor
+@Entity
+@Table(name = "STG_CUSTOMER_SITE_CONTACTS")
 public class StgCustomerSiteContacts extends StgBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CUSTOMER_SITE_CONTACTS_ID")
     private long customerSiteContactsId;
+    @Column(name = "CUSTOMER_NUMBER", nullable = false, length = 30)
     private String customerNumber;
+    @Column(name = "HOST_ADDRESS_ID", nullable = false, length = 20)
     private String hostAddressId;
+    @Column(name = "HOST_CONTACT_ID", nullable = false, length = 20)
     private String hostContactId;
+    @Column(name = "LAST_NAME", nullable = false, length = 50)
     private String lastName;
+    @Column(name = "FIRST_NAME", length = 40)
     private String firstName;
+    @Column(name = "PHONE_NUMBER", length = 25)
     private String phoneNumber;
+    @Column(name = "FAX_NUMBER", length = 25)
     private String faxNumber;
+    @Column(name = "EMAIL_ADDRESS", length = 240)
     private String emailAddress;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "HOST_LAST_IMPORT_DATE", nullable = false, length = 8)
     private Date hostLastImportDate;
 
     public StgCustomerSiteContacts() {

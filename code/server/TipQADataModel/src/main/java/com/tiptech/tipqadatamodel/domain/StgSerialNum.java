@@ -5,23 +5,53 @@ package com.tiptech.tipqadatamodel.domain;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_SERIAL_NUM")
 public class StgSerialNum extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SERIAL_NUM_ID")
     private long serialNumId;
+    @Column(name = "RECEIVER_NUM", nullable = false, length = 50)
     private String receiverNum;
+    @Column(name = "SERIAL_NUMBER", length = 40)
     private String serialNumber;
+    @Column(name = "DATE_CODE", length = 20)
     private String dateCode;
+    @Column(name = "QUANTITY", nullable = false)
     private BigDecimal quantity;
+    @Column(name = "LOT_CODE", length = 50)
     private String lotCode;
+    @Column(name = "HEAT_CODE", length = 20)
     private String heatCode;
+    @Column(name = "SYSTEM_LOT", length = 30)
     private String systemLot;
+    @Column(name = "MANUFACTURER", length = 25)
     private String manufacturer;
+    @Column(name = "SHELF_LIFE_EXPIRE", length = 8)
     private Date shelfLifeExpire;
+    @Column(name = "ACTION", length = 1)
     private String action;
+    @Column(name = "HOST_ORDER_NUMBER", length = 50)
     private String hostOrderNumber;
+    @Column(name = "TRACE_CODE", length = 60)
     private String traceCode;
+    @Column(name = "HOST_SERIAL_LOT_SUB_KEY")
     private Long hostSerialLotSubKey;
+    @Column(name = "CUSTOM1", length = 50)
     private String custom1;
+    @Column(name = "CUSTOM2", length = 50)
     private String custom2;
+    @Column(name = "CUSTOM3", length = 50)
     private String custom3;
 
     public String getAction() {

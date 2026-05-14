@@ -8,21 +8,43 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_NOTIFICATION_TEMPLATE")
 public class GNotificationTemplate extends DomainBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_NOTIFICATION_TEMPLATE_PK")
     private long gNotificationTemplatePk;
+    @Column(name = "DESCRIPTION", nullable = false, length = 100)
     private String description;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "MODULE_TYPE", nullable = false, length = 20)
     private String moduleType;
+    @Column(name = "SUBJECT", length = 255)
     private String subject;
+    @Column(name = "FROM_EMAIL", nullable = false, length = 100)
     private String fromEmail;
+    @Column(name = "REVISED_BY", length = 20)
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED")
     private Date dateRevised;
+    @Column(name = "CONTENT", length = 2147483647)
     private String content;
     
     //non-db fields
+    @Transient
     private String contentText;
 
     public long getgNotificationTemplatePk() {

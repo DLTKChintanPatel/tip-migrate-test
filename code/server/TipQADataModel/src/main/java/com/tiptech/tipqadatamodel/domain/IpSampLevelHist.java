@@ -13,37 +13,65 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "IP_SAMP_LEVEL_HIST")
 public class IpSampLevelHist extends DomainBase{
 
+    @EmbeddedId
     private IpSampLevelHistId ipSampLevelHistId;
+    @Transient
     private String planCode;
+    @Column(name = "CURR_LEVEL", length = 8)
     private String currLevel;
+    @Column(name = "PREV_LEVEL", length = 8)
     private String prevLevel;
+    @Column(name = "CHANGE_DIRECTION", length = 1)
     private String changeDirection;
+    @Column(name = "CHANGE_ID", length = 8)
     private String changeId;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "CHANGE_DATE", length = 7)
     private Date changeDate;
+    @Column(name = "CHANGE_SOURCE", length = 1)
     private String changeSource;
+    @Column(name = "CHANGE_REASON", length = 21)
     private String changeReason;
+    @Transient
     private long currLvlRev;
+    @Column(name = "USE_AS_SAMP", nullable = false, length = 1)
     private String useAsSamp;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "NC_START_DATE", nullable = false, length = 7)
     private Date ncStartDate;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "IP_START_DATE", nullable = false, length = 7)
     private Date ipStartDate;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "SCR_START_DATE", nullable = false, length = 7)
     private Date scrStartDate;
+    @Transient
     private String businessUnit;
+    @Column(name = "DISCONTINUE", nullable = false, length = 1)
     private String discontinue;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "CHANGE_EVENT", length = 7)
     private Date changeEvent;
+    @Transient
     private long ipMasterPk;
+    @Column(name = "IPSN")
     private Long ipsn;
 
     public IpSampLevelHist() {

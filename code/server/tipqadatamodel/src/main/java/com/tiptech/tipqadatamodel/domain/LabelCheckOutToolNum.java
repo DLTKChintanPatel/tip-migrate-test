@@ -8,13 +8,30 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "LABEL_CHECK_OUT_TOOL_NUM")
 public class LabelCheckOutToolNum extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "LABEL_CHECK_OUT_TOOL_NUM_ID")
     private long labelCheckOutToolNumId;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "TOOL_NUM", length = 32)
     private String toolNum;
+    @Column(name = "CAL_DUE_DATE", length = 8)
     private Date calDueDate;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_GENERATED", nullable = false, length = 8)
     private Date dateGenerated;
 
     public long getLabelCheckOutToolNumId() {

@@ -13,31 +13,64 @@ import jakarta.persistence.Column;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Lob;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_PO_LINE_ITEM")
 public class StgPoLineItem extends StgMasterBase{
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "PO_LINE_ITEM_ID")
     private long poLineItemId;
+    @Column(name = "PO_NUMBER", nullable = false, length = 20)
     private String poNumber;
+    @Column(name = "RELEASE_NUM", nullable = false)
     private long releaseNum;
+    @Column(name = "PO_LINE", nullable = false)
     private long poLine;
+    @Column(name = "SHIPMENT_NUM", nullable = false)
     private long shipmentNum;
+    @Column(name = "SHIPMENT_QTY")
     private BigDecimal shipmentQty;
     @JsonSerialize(using = UTCDateSerializer.class)
+    @Column(name = "SCHEDULE_DATE", length = 8)
     private Date scheduleDate;
     @JsonSerialize(using = UTCDateSerializer.class)
+    @Column(name = "DATE_MRP_NEEDED", length = 8)
     private Date dateMrpNeeded;
     @JsonSerialize(using = UTCDateSerializer.class)
+    @Column(name = "DATE_ORG_PROMISED", length = 8)
     private Date dateOrgPromised;
+    @Column(name = "PART_NUMBER", length = 50)
     private String partNumber;
+    @Column(name = "PART_REVISION", length = 20)
     private String partRevision;
+    @Column(name = "SUPPLIER", nullable = false, length = 30)
     private String supplier;
+    @Column(name = "SITE_CODE", length = 15)
     private String siteCode;
+    @Column(name = "SUPPLIER_PART_NUMBER", length = 50)
     private String supplierPartNumber;
+    @Column(name = "PO_LINE_STATUS", nullable = false, length = 1)
     private String poLineStatus;
+    @Column(name = "INSP_REQUIRED", length = 1)
     private String inspRequired;
+    @Column(name = "PURCHASE_TYPE", nullable = false, length = 4)
     private String purchaseType;
+    @Column(name = "PURCH_HEADER_NOTES_MTSN")
     private Long purchHeaderNotesMtsn;
+    @Column(name = "MFG_PART_NUMBER", length = 50)
     private String mfgPartNumber;
+    @Column(name = "CONTRACT_HEADER", length = 40)
     private String contractHeader;
+    @Column(name = "CONTRACT_LINE_ITEM")
     private Long contractLineItem;
+    @Column(name = "PRIORITY_RATING", length = 30)
     private String priorityRating;
     
     @JsonIgnore
@@ -46,6 +79,7 @@ public class StgPoLineItem extends StgMasterBase{
     @Column(name = "PURCHASE_HEADER_TEXT", columnDefinition = "CLOB", nullable = true)
     private Clob purchaseHeaderTextClob;
     //NON-DB Field
+    @Transient
     private String purchaseHeaderText;
     
     @JsonIgnore
@@ -54,9 +88,11 @@ public class StgPoLineItem extends StgMasterBase{
     @Column(name = "PURCHASE_TEXT", columnDefinition = "CLOB", nullable = true)
     private Clob purchaseTextClob;
     //NON-DB Field
+    @Transient
     private String purchaseText;
     
     @JsonSerialize(using = UTCDateSerializer.class)
+    @Column(name = "PROCESS_DATE", length = 8)
     private Date processDate;
     
     public Date getProcessDate() {

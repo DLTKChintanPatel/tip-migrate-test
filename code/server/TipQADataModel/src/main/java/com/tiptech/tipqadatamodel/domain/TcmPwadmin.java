@@ -3,19 +3,43 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.interfaces.Pwadmin;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "TCM_PWADMIN")
 public class TcmPwadmin extends DomainBase implements Pwadmin {
 
+    @Column(name = "SECURITY_GROUP", nullable = false, length = 10)
     private String securityGroup;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "CONDITIONAL_FORMATTING_ALW", nullable = false)
     private long conditionalFormattingAllowance;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "TCM_PWADMIN_PK")
     private long tcmPwadminPk;
+    @Column(name = "LIMIT_CHANGE_INV_STAT_ONLY", nullable = false, length = 1)
     private String limitChangeInventoryStatusOnly;
+    @Column(name = "ALLOW_INV_REQUALIFICATION", nullable = false, length = 1)
     private String allowInventoryRequalification;
+    @Column(name = "ALLOW_PRE_RELEASE_CHECK_OUT", nullable = false, length = 1)
     private String allowPreReleaseCheckOut;
+    @Column(name = "ALLOW_INVENTORY_ITEM_SPLIT", nullable = false, length = 1)
     private String allowInventoryItemSplit;
+    @Column(name = "ALLOW_TRANS_ALLOC_LAB_WORK", nullable = false, length = 1)
     private String allowTransAllocLabWork;
+    @Column(name = "ALLOW_ENTRY_SHELFLIFE_EXPDATE", nullable = false, length = 1)
     private String allowEntryShelflifeExpdate;
+    @Column(name = "ALLOW_ENTRY_REM_ROOM_MINS", nullable = false, length = 1)
     private String allowEntryRemRoomMins;
+    @Column(name = "ALLOW_ALLOC_MATE_MASS_UPDATE", nullable = false, length = 1)
     private String allowAllocatedMaterialMassUpdate;
 
     public TcmPwadmin() {

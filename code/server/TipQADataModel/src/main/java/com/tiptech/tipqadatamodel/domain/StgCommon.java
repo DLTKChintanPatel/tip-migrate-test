@@ -2,6 +2,12 @@
 package com.tiptech.tipqadatamodel.domain;
 
 
+import jakarta.persistence.Column;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.Transient;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 
 import java.util.Date;
@@ -9,13 +15,21 @@ import java.util.Date;
 /**
  * @author touhid
  */
+@MappedSuperclass
 public class StgCommon extends StgBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
+    @Transient
     private String transactionType;
 
+    @Column(name = "HOST_LAST_IMPORT_DATE", nullable = false)
     private Date hostImportedAt;
+    @Column(name = "HOST_LAST_MODIFIED_DATE")
     private Date hostModifiedAt;
+    @Column(name = "HOST_MRP_TYPE", nullable = false, length = 20)
     private String hostMrpType;
+    @Column(name = "HOST_ORGANIZATION", length = 10)
     private String hostOrganization;
 
     public StgCommon() {

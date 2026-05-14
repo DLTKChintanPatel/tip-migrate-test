@@ -10,86 +10,173 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "APQ_TYPE_HIST")
 public class ApqTypeHist extends DomainBase {
+    @Column(name = "APQ_TYPE_PK", nullable = false)
     private long apqTypePk;
+    @Column(name = "TYPE", nullable = false, length = 2)
     private String type;
+    @Column(name = "TYPE_REV", nullable = false)
     private long typeRev;
+    @Column(name = "TYPE_DESC", length = 30)
     private String typeDesc;
+    @Column(name = "APPROVE_ASSIGNMNT", length = 8)
     private String approveAssignmnt;
+    @Column(name = "WAIT_CLS_ASSIGNMNT", length = 8)
     private String waitClsAssignmnt;
+    @Column(name = "ALW_VD_FROM_NEW", nullable = false, length = 1)
     private String alwVdFromNew;
+    @Column(name = "ALW_VD_FROM_WP", nullable = false, length = 1)
     private String alwVdFromWp;
+    @Column(name = "ALW_VD_FROM_WA", nullable = false, length = 1)
     private String alwVdFromWa;
+    @Column(name = "ALW_VD_FROM_WCL", nullable = false, length = 1)
     private String alwVdFromWcl;
+    @Column(name = "ALW_VD_FROM_CLS", nullable = false, length = 1)
     private String alwVdFromCls;
+    @Column(name = "RESTRICT_TASK_COMPLETION", nullable = false, length = 1)
     private String restrictTaskCompletion;
+    @Column(name = "EDIT_TASK_PLAN_DATE_COMPLETE", nullable = false, length = 1)
     private String editTaskPlanDateComplete;
+    @Column(name = "ACTIVATE_PARALLEL_EMAILS", nullable = false, length = 1)
     private String activateParallelEmails;
+    @Column(name = "RESTRICT_CLS", nullable = false, length = 1)
     private String restrictCls;
+    @Column(name = "ALW_RVRS_FROM_CLS", nullable = false, length = 1)
     private String alwRvrsFromCls;
+    @Column(name = "RVRS_CMNT_PRMPT", nullable = false, length = 1)
     private String rvrsCmntPrmpt;
+    @Column(name = "FORCE_REVERSE_COMMENT", nullable = false, length = 1)
     private String forceReverseComment;
+    @Column(name = "REAS_CMNT_PRMPT", length = 1)
     private String reasCmntPrmpt;
+    @Column(name = "FORCE_REASSIGN_COMMENT", nullable = false, length = 1)
     private String forceReassignComment;
+    @Column(name = "RESET_ESC_IF_REASSIGN", nullable = false, length = 1)
     private String resetEscIfReassign;
+    @Column(name = "LIMIT_REASSIGN_TO_AUTHOR", nullable = false, length = 1)
     private String limitReassignToAuthor;
+    @Column(name = "SEND_EMAIL_REASSIGNED", nullable = false, length = 1)
     private String sendEmailReassigned;
+    @Column(name = "NOTIFI_TEMPLT_REASSIGNED", length = 100)
     private String notifiTempltReassigned;
+    @Column(name = "ESC_NOTIFY_NEW")
     private Long escNotifyNew;
+    @Column(name = "ESC_OVERDUE_NEW")
     private Long escOverdueNew;
+    @Column(name = "ESC_NOTIFY_WP")
     private Long escNotifyWp;
+    @Column(name = "ESC_OVERDUE_WP")
     private Long escOverdueWp;
+    @Column(name = "ESC_NOTIFY_WA")
     private Long escNotifyWa;
+    @Column(name = "ESC_OVERDUE_WA")
     private Long escOverdueWa;
+    @Column(name = "ESC_NOTIFY_WCL")
     private Long escNotifyWcl;
+    @Column(name = "ESC_OVERDUE_WCL")
     private Long escOverdueWcl;
+    @Column(name = "NOTIFI_TEMPLT_WARN_USER", length = 100)
     private String notifiTempltWarnUser;
+    @Column(name = "NOTIFI_TEMPLT_ESCALATION", length = 100)
     private String notifiTempltEscalation;
+    @Column(name = "REQ_TASK_ACTION_DUE_DATE", nullable = false, length = 1)
     private String reqTaskActionDueDate;
+    @Column(name = "SEND_TASK_EMAIL_ASSIGNED", nullable = false, length = 1)
     private String sendTaskEmailAssigned;
+    @Column(name = "SEND_TASK_EMAIL_PRIOR", nullable = false, length = 1)
     private String sendTaskEmailPrior;
+    @Column(name = "NOTIFI_TEMPLT_ASSIGNED", length = 100)
     private String notiTempltAssigned;
+    @Column(name = "NOTIFI_TEMPLT_TASK_COMPLETED", length = 100)
     private String notifiTempltTaskCompleted;
+    @Column(name = "COMMENTS_MTSN")
     private Long commentsMtsn;
+    @Column(name = "ATTACHMENT_GRP", nullable = false)
     private long attachmentGrp;
+    @Column(name = "FORCE_APQ_SUMMARY", nullable = false, length = 1)
     private String forceApqSummary;
+    @Column(name = "LOCK_SUPPLIER_FLD", nullable = false, length = 1)
     private String lockSupplierFld;
+    @Column(name = "LOCK_PN_FLD", nullable = false, length = 1)
     private String lockPnFld;
+    @Column(name = "LOCK_CONTRACT_FLD", nullable = false, length = 1)
     private String lockContractFld;
+    @Column(name = "LOCK_PROJECT_FLD", nullable = false, length = 1)
     private String lockProjectFld;
+    @Column(name = "LOCK_PO_FLD", nullable = false, length = 1)
     private String lockPoFld;
+    @Column(name = "LOCK_PLANNER_FLD", nullable = false, length = 1)
     private String lockPlannerFld;
+    @Column(name = "LOCK_PROGRAM_FLD", nullable = false, length = 1)
     private String lockProgramFld;
+    @Column(name = "LOCK_CUSTOMER_NUMBER", nullable = false, length = 1)
     private String lockCustomerNumber;
+    @Column(name = "LOCK_PO_LINE_FLD", nullable = false, length = 1)
     private String lockPoLineFld;
+    @Column(name = "LOCK_SITE_CODE", nullable = false, length = 1)
     private String lockSiteCode;
+    @Column(name = "LOCK_BUYER_FLD", nullable = false, length = 1)
     private String lockBuyerFld;
+    @Column(name = "PO_NUMBER_VALIDATE", nullable = false, length = 1)
     private String poNumberValidate;
+    @Column(name = "SN_VALIDATE", nullable = false, length = 1)
     private String snValidate;
+    @Column(name = "PN_VALIDATE", nullable = false, length = 1)
     private String pnValidate;
+    @Column(name = "CONTRACT_VALIDATE", nullable = false, length = 1)
     private String contractValidate;
+    @Column(name = "PROJECT_VALIDATE", nullable = false, length = 1)
     private String projectValidate;
+    @Column(name = "CUSTOMER_NUMBER_VALIDATE", nullable = false, length = 1)
     private String customerNumberValidate;
+    @Column(name = "PROGRAM_VALIDATE", nullable = false, length = 1)
     private String programValidate;
+    @Column(name = "OWNER_VALIDATE", nullable = false, length = 1)
     private String ownerValidate;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
+    @Column(name = "TYPE_ORDER")
     private Long typeOrder;
+    @Column(name = "AUTO_ASSIGN_AUTHOR_WA", nullable = false, length = 1)
     private String autoAssignAuthorWa;
+    @Column(name = "AUTO_ASSIGN_AUTHOR_WCL", nullable = false, length = 1)
     private String autoAssignAuthorWcl;
+    @Column(name = "USE_EMAIL_FOR_APQ", nullable = false, length = 1)
     private String useEmailForApq;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "APQ_TYPE_HIST_PK")
     private long apqTypeHistPk;
+    @Column(name = "SCHEDULE_AUTOMATION", length = 1)
     private String scheduleAutomation;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "NEXT_RUN_DATE", length = 7)
     private Date nextRunDate;
 
+    @Column(name = "VALIDATE_ASSIGNED_TO_DUE_DATE_WP", nullable = false, length = 1)
     private String validateAssignedToDueDateWp;
+    @Column(name = "REQUIRE_COMMENT_ON_DATE_EXTENDED", nullable = false, length = 1)
     private String requireCommentOnDateExtended;
+    @Column(name = "CUSTOMER_NAME_VALIDATE", length = 1)
     private String customerNameValidate;
+    @Column(name = "LOCK_CUSTOMER_NAME", nullable = false, length = 1)
     private String lockCustomerName;
 
     public long getApqTypePk() {

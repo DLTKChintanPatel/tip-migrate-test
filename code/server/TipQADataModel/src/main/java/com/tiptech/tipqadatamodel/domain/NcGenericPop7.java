@@ -5,32 +5,68 @@ import com.tiptech.tipqadatamodel.dto.SupplierPOLineDTO;
 import java.math.BigDecimal;
 import java.util.List;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "NC_GENERIC_POP7")
 public class NcGenericPop7 extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NC_GENERIC_POP7_PK")
     private long ncGenericPop7Pk;
+    @Column(name = "NCSN", nullable = false)
     private long ncsn;
+    @Column(name = "NC_LETTER", nullable = false, length = 2)
     private String ncLetter;
+    @Column(name = "LINE_NUMBER", nullable = false)
     private long lineNumber;
+    @Column(name = "SKETCH_REQ", nullable = false, length = 1)
     private String sketchReq;
+    @Column(name = "DES_CHG_REQ", nullable = false, length = 1)
     private String desChgReq;
+    @Column(name = "W_O_REQ", nullable = false, length = 1)
     private String woReq;
+    @Column(name = "W_O_NUMBER", length = 10)
     private String woNumber;
+    @Column(name = "MAJOR_MINOR", length = 7)
     private String majorMinor;
+    @Column(name = "CODE", length = 2)
     private String code;
+    @Column(name = "HOURS")
     private BigDecimal hours;
+    @Column(name = "COST")
     private BigDecimal cost;
+    @Column(name = "SUPPLIER_RESP", length = 1)
     private String supplierResp;
+    @Column(name = "SUPPLIER", length = 30)
     private String supplier;
+    @Column(name = "PO_NUMBER", length = 20)
     private String poNumber;
+    @Column(name = "PO_LINE")
     private long poLine;
+    @Column(name = "SITE_CODE", length = 1)
     private String siteCode;
+    @Column(name = "INSPECTION_CODE", length = 1)
     private String inspectionCode;
+    @Column(name = "NC_LETTER_ORD")
     private long ncLetterOrd;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
     //non-db fields
+    @Transient
     private List<SupplierPOLineDTO> supplierPoList;
+    @Transient
     private String lineLetter;
+    @Transient
     private String siteCodeDesc;
+    @Transient
     private String inspectionCodeDesc;
 
     public long getNcGenericPop7Pk() {

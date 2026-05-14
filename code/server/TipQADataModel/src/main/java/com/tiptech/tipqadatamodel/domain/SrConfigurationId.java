@@ -3,9 +3,16 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class SrConfigurationId implements Serializable {
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "SR_CATEGORY", nullable = false, length = 30)
     private String srCategory;
+    @Column(name = "SR_CATEGORY_REV", nullable = false)
     private long srCategoryRev;
 
     public SrConfigurationId() {

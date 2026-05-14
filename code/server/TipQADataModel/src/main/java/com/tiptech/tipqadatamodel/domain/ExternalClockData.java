@@ -15,28 +15,58 @@ import jakarta.persistence.Lob;
 import java.sql.Clob;
 import java.util.Date;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "EXTERNAL_CLOCK_DATA")
 public class ExternalClockData extends DomainBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "EXTERNAL_CLOCK_DATA_PK")
     private long externalClockDataPk;
+    @Column(name = "LOGINID", nullable = false, length = 8)
     private String loginid;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "TRANSACT_TYPE", nullable = false, length = 1)
     private String transactType;
+    @Column(name = "TIME_CHARGE_TYPE", nullable = false, length = 1)
     private String timeChargeType;
+    @Column(name = "EVENT_OFFLINE", nullable = false, length = 1)
     private String eventOffline;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "CLOCK_IN_OUT_TIME", nullable = false, length = 7)
     private Date clockInOutTime;
+    @Column(name = "BU_TIME_ZONE", nullable = false, length = 35)
     private String buTimeZone;
+    @Column(name = "LABOR_TYPE", nullable = false, length = 3)
     private String laborType;
+    @Column(name = "ORG_ID", length = 10)
     private String orgId;
+    @Column(name = "WORK_ORDER", length = 50)
     private String workOrder;
+    @Column(name = "WORK_CENTER", length = 30)
     private String workCenter;
+    @Column(name = "STEP_ORDER")
     private Long stepOrder;
+    @Column(name = "STEP_ORDER_SUB", nullable = false)
     private Long stepOrderSub;
+    @Column(name = "CLOCKED_OUT", nullable = false, length = 1)
     private String clockedOut;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
+    @Column(name = "IS_LOCKED", nullable = false, length = 1)
     private String isLocked;
+    @Column(name = "OPERATION_CODE", length = 15)
     private String operationCode;
+    @Column(name = "REVISED_BY", length = 8)
     private String revisedBy;
 
     @JsonIgnore
@@ -46,6 +76,7 @@ public class ExternalClockData extends DomainBase {
     private Clob errorMsg;
 
     // Non-DB field
+    @Transient
     private String errorMsgStr;
 
     public ExternalClockData() {

@@ -4,84 +4,175 @@ package com.tiptech.tipqadatamodel.domain;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_SN_CONFIG")
 public class StgSnConfig extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "STG_SN_CONFIG_ID")
     private long stgSnConfigId;
+    @Column(name = "ECP_NUMBER", length = 30)
     private String ecpNumber;
+    @Column(name = "BUILD_COMMENT", length = 40)
     private String buildComment;
+    @Column(name = "LL_COMPONENT_BOM_CONFIG_ID", length = 20)
     private String llComponentBomConfigId;
+    @Column(name = "LL_COMPONENT_FIND_NUMBER", length = 4)
     private String llComponentFindNumber;
+    @Column(name = "COMPONENT_ID", nullable = false)
     private long componentId;
+    @Column(name = "LL_COMPONENT_LN_NUMBER")
     private Long llComponentLnNumber;
+    @Column(name = "LL_COMPONENT_RELEASE", nullable = false, length = 1)
     private String llComponentRelease;
+    @Column(name = "LL_COMPONENT_RELEASE_DATE", length = 7)
     private Date llComponentReleaseDate;
+    @Column(name = "COMPONENT_REV", nullable = false)
     private long componentRev;
+    @Column(name = "LL_COMPONENT_TYPE", length = 1)
     private String llComponentType;
+    @Column(name = "LL_CUST_CODE", length = 10)
     private String llCustCode;
+    @Column(name = "LL_CUST_MTSN")
     private Long llCustMtsn;
+    @Column(name = "LL_CUSTOMER_REPORTABLE", nullable = false, length = 1)
     private String llCustomerReportable;
+    @Column(name = "DATE_CODE", length = 20)
     private String dateCode;
+    @Column(name = "LL_DRAWING_NUMBER", length = 30)
     private String llDrawingNumber;
+    @Column(name = "LL_DRAWING_REV", length = 10)
     private String llDrawingRev;
+    @Column(name = "LL_EFFECT_END_DATE", length = 7)
     private Date llEffectEndDate;
+    @Column(name = "LL_EFFECT_START_DATE", length = 7)
     private Date llEffectStartDate;
+    @Column(name = "HEAT_CODE", length = 20)
     private String heatCode;
+    @Column(name = "ITEM_TYPE", nullable = false, length = 1)
     private String itemType;
+    @Column(name = "LIFE_CYCLE_DURATION")
     private Long lifeCycleDuration;
+    @Column(name = "LL_LINE_REPLACEABLE_UNIT", nullable = false, length = 1)
     private String llLineReplaceableUnit;
+    @Column(name = "LOT_CODE", length = 50)
     private String lotCode;
+    @Column(name = "LL_MAKE_BUY", length = 1)
     private String llMakeBuy;
+    @Column(name = "LL_ORDER", nullable = false)
     private long llOrder;
+    @Column(name = "PHANTOM_NEXT_ASSEMBLY", length = 50)
     private String phantomNextAssembly;
+    @Column(name = "LL_PART_NUMBER", length = 50)
     private String llPartNumber;
+    @Column(name = "LL_QTY_TYPE", length = 1)
     private String llQtyType;
+    @Column(name = "LL_QUANTITY")
     private BigDecimal llQuantity;
+    @Column(name = "RECEIVER_NUMBER", length = 50)
     private String receiverNumber;
+    @Column(name = "LL_REF_DESIGNATOR", length = 255)
     private String llRefDesignator;
+    @Column(name = "LL_REV", length = 10)
     private String llRev;
+    @Column(name = "LL_SERIAL_NUMBER", length = 40)
     private String llSerialNumber;
+    @Column(name = "SOFTWARE_CSC_NAME", length = 20)
     private String softwareCscName;
+    @Column(name = "SOFTWARE_REQUIRED", nullable = false, length = 1)
     private String softwareRequired;
+    @Column(name = "SOFTWARE_TYPE", nullable = false, length = 1)
     private String softwareType;
+    @Column(name = "SOFTWARE_VERSION", length = 20)
     private String softwareVersion;
+    @Column(name = "TIME_CONTROLLED_ITEM", nullable = false, length = 1)
     private String timeControlledItem;
+    @Column(name = "TRACE_CODE", length = 60)
     private String traceCode;
+    @Column(name = "LL_WORK_ORDER", length = 50)
     private String llWorkOrder;
+    @Column(name = "UL_OPERATION", length = 15)
     private String ulOperation;
+    @Column(name = "PROGRAM_CODE", length = 10)
     private String programCode;
+    @Column(name = "TRACE_BY_HEAT_CODE", nullable = false, length = 1)
     private String traceByHeatCode;
+    @Column(name = "TRACE_BY_DATE_CODE", nullable = false, length = 1)
     private String traceByDateCode;
+    @Column(name = "TRACE_BY_LOT_CODE", nullable = false, length = 1)
     private String traceByLotCode;
+    @Column(name = "TRACE_BY_TRACE_CODE", nullable = false, length = 1)
     private String traceByTraceCode;
+    @Column(name = "TRACE_BY_RECEIVER_NUMBER", nullable = false, length = 1)
     private String traceByReceiverNumber;
+    @Column(name = "TRACE_BY_SERIAL_NUMBER", nullable = false, length = 1)
     private String traceBySerialNumber;
+    @Column(name = "TRACE_BY_SHELF_LIFE", nullable = false, length = 1)
     private String traceByShelfLife;
+    @Column(name = "TRACE_BY_UID", nullable = false, length = 1)
     private String traceByUid;
+    @Column(name = "TRACE_BY_WORK_ORDER", nullable = false, length = 1)
     private String traceByWorkOrder;
+    @Column(name = "CONFIG_EFF_DATE", length = 7)
     private Date configEffDate;
+    @Column(name = "UL_CONFIG_MTSN")
     private Long ulConfigMtsn;
+    @Column(name = "UL_CUSTOMER_REPORTABLE", nullable = false, length = 1)
     private String ulCustomerReportable;
+    @Column(name = "UL_DATE_CODE", length = 20)
     private String ulDateCode;
+    @Column(name = "UL_DRAWING_NUMBER", length = 30)
     private String ulDrawingNumber;
+    @Column(name = "UL_DRAWING_REV", length = 10)
     private String ulDrawingRev;
+    @Column(name = "UL_HEAT_CODE", length = 20)
     private String ulHeatCode;
+    @Column(name = "UL_LINE_REPLACEABLE_UNIT", nullable = false, length = 1)
     private String ulLineReplaceableUnit;
+    @Column(name = "UL_LOT_CODE", length = 50)
     private String ulLotCode;
+    @Column(name = "UL_PART_NUMBER", nullable = false, length = 50)
     private String ulPartNumber;
+    @Column(name = "UL_QUANTITY")
     private BigDecimal ulQuantity;
+    @Column(name = "UL_RECEIVER_NUMBER", length = 50)
     private String ulReceiverNumber;
+    @Column(name = "UL_REV", nullable = false)
     private BigDecimal ulRev;
+    @Column(name = "UL_SERIAL_NUMBER", length = 40)
     private String ulSerialNumber;
+    @Column(name = "UL_SYSTEM_REVISION", length = 2)
     private String ulSystemRevision;
+    @Column(name = "UL_SYSTEM_VERSION", length = 10)
     private String ulSystemVersion;
+    @Column(name = "UL_TRACE_CODE", length = 60)
     private String ulTraceCode;
+    @Column(name = "UL_WORK_ORDER", length = 50)
     private String ulWorkOrder;
+    @Column(name = "LL_SUPPLY_TYPE", length = 80)
     private String llSupplyType;
+    @Column(name = "UL_INVENTORY_ITEM_NUMBER", length = 60)
     private String ulInventoryItemNumber;
+    @Column(name = "LL_INVENTORY_ITEM_NUMBER", length = 60)
     private String llInventoryItemNumber;
+    @Column(name = "LL_CONTAINER", length = 50)
     private String llContainer;
+    @Column(name = "LL_SHELF_LIFE_EXPIRATION", length = 7)
     private Date llShelfLifeExpiration;
+    @Column(name = "LL_SHELF_LIFE_WIP_EXPIRATION", length = 7)
     private Date llShelfLifeWipExpiration;
+    @Column(name = "LL_ISSUED_QUANTITY")
     private BigDecimal llIssuedQuantity;
+    @Column(name = "LL_STEP_ORDER")
     private Long llStepOrder;
 
 

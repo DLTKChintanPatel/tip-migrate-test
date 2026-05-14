@@ -1,15 +1,35 @@
 // LINT_TAG 31EC0D4AF0D8F815147FF87AD4B580B6B1EEFCC3B6CA7FF34F8903727DF84BE0
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "SPC_CRITERIA_EXT_HIST")
 public class SpcCriteriaExtHist extends DomainBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SPC_CRITERIA_EXT_HIST_PK")
     private long spcCriteriaExtHistPk;
+    @Column(name = "SPC_CRITERIA_EXT_PK", nullable = false)
     private long spcCriteriaExtPk;
+    @Column(name = "CRIT_SN", nullable = false)
     private long critSn;
+    @Column(name = "CRIT_REV", nullable = false)
     private long critRev;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "STEP_ORDER")
     private Long stepOrder;
+    @Column(name = "STEP_ORDER_SUB")
     private Long stepOrderSub;
+    @Column(name = "METHOD", length = 5)
     private String method;
 
     public SpcCriteriaExtHist() {
@@ -90,4 +110,3 @@ public class SpcCriteriaExtHist extends DomainBase {
         this.method = method;
     }
 }
-

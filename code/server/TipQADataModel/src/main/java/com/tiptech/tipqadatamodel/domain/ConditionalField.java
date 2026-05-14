@@ -1,16 +1,30 @@
 // LINT_TAG A911E494A6446B5DE945FBC49525D328B0E191D6A2BD3F328F70AA268DD1B1AC
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Paul
  */
+@Entity
+@Table(name = "CONDITIONAL_FIELD")
 public class ConditionalField extends DomainBase {
+    @EmbeddedId
     private ConditionalFieldId conditionalFieldId;
+    @Transient
     private String id;
+    @Transient
     private String moduleType;
+    @Column(name = "DISPLAY_KEY", nullable = false, length = 50)
     private String displayKey;
+    @Column(name = "DISPLAY_ORDER", nullable = false)
     private int displayOrder;
+    @Column(name = "OP_GROUP_NAME", nullable = false, length = 20)
     private String opGroupName;
     
     public ConditionalField() {

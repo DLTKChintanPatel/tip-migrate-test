@@ -2,12 +2,30 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "STG_LOCATION_CODES")
 public class StgLocationCodes extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "LOCATION_CODES_ID")
     private long locationCodesId;
+    @Column(name = "LOCATION_CODE", nullable = false, length = 60)
     private String locationCode;
+    @Column(name = "LOCATION_CODE_DESC", length = 120)
     private String locationCodeDesc;
+    @Column(name = "LOCATION_ID")
     private long locationId;
+    @Column(name = "APPLIES_TO_RI", nullable = false, length = 1)
     private String appliesToRi;
 
     public long getLocationCodesId() {

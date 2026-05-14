@@ -9,21 +9,41 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "AC_IDS_BUM_AUDIT_EXT")
 public class AcIdsBumAuditExt extends DomainBase {
     
 //    private long acIdsBumAuditExtPk;
+    @EmbeddedId
     private AcIdsBumAuditExtId acIdsBumAuditExtId;
+    @Transient
     private String loginid;
+    @Transient
     private String businessUnit;
+    @Transient
     private long revision;
+    @Transient
     private String mdAccess;
+    @Column(name = "TCM_ACCESS", nullable = false, length = 1)
     private String tcmAccess;
+    @Column(name = "DM_VIEWER_ONLY", nullable = false, length = 1)
     private String dmViewerOnly;
+    @Column(name = "APQ_ACCESS", nullable = false, length = 1)
     private String apqAccess;
+    @Transient
     private String rskAccess;
+    @Column(name = "FME_ACCESS", nullable = false, length = 1)
     private String fmeAccess;
+    @Column(name = "CM_ACCESS", nullable = false, length = 1)
     private String cmAccess;
+    @Column(name = "PROGRAM_CODE_ACCESS", nullable = false, length = 1)
     private String programCodeAccess;
 
 

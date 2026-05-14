@@ -3,28 +3,54 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Paul
  */
+@Entity
+@Table(name = "AC_SECURITY_GROUP_EXT")
 public class AcSecurityGroupExt {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "AC_SECURITY_GROUP_PK")
     private long acSecurityGroupPk;
+    @Column(name = "PERFORM_SKILL_OVERRIDE", nullable = false, length = 1)
     private String performSkillOverride;
+    @Column(name = "ALLOW_ACCESS_SUPPLIER_AUDIT", nullable = false, length = 1)
     private String allowAccessSupplierAudit;
+    @Column(name = "ALLOW_ACCESS_AUDIT_TRAIL", nullable = false, length = 1)
     private String allowAcAuditTrail;
+    @Column(name = "ALLOW_ACCESS_LABEL_PRINT", nullable = false, length = 1)
     private String allowAcLabelPrint;
+    @Column(name = "ALW_USR_USE_FREEFORM_DATASET", nullable = false, length = 1)
     private String allowFreeformToUser;
+    @Column(name = "ALLOW_DENY_APQ_TYPE", nullable = false, length = 1)
     private String allowDenyApqType;
+    @Column(name = "ALLOW_DENY_RSK_TYPE", nullable = false, length = 1)
     private String allowDenyRskType;
+    @Column(name = "ALLOW_DENY_FME_TYPE", nullable = false, length = 1)
     private String allowDenyFmeType;
+    @Column(name = "ALLOW_DENY_CM_TYPE", nullable = false, length = 1)
     private String allowDenyCmType;
+    @Column(name = "DENY_APP_ACCESS", nullable = false, length = 1)
     private String denyAppAccess;
+    @Column(name = "VIEW_ONLY_SECURITY_GROUP", nullable = false, length = 1)
     private String viewOnlySecurityGroup;
 
+    @Column(name = "ALLOW_SHOW_SQL_FOR_REPORT", nullable = false, length = 1)
     private String allowShowSqlForReport;
     // one-to-one
     @JsonIgnore
+    @Transient
     private AcSecurityGroup acSecurityGroup;
 
     public AcSecurityGroupExt() {

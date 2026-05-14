@@ -14,24 +14,44 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.util.Date;
 import java.util.List;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Ryali
  */
+@Entity
+@Table(name = "G_TASK_PLAN_TEMPLATE_UPPER")
 public class GTaskPlanTemplateUpper extends DomainBase {
+    @EmbeddedId
     private GTaskPlanTemplateUpperId gTaskPlanTemplateUpperId;
+     @Transient
      private long templateULSN;
+     @Column(name = "TEMPLATE_NAME", nullable = false, length = 30)
      private String templateName;
+     @Column(name = "TEMPLATE_DESC", length = 80)
      private String templateDesc;
+     @Column(name = "R_STATUS", nullable = false, length = 1)
      private String RStatus;
+     @Transient
      private String businessUnit;
+     @Column(name = "APPLIES_TO_DM", nullable = false, length = 1)
      private String appliesToDM;
      @JsonSerialize(using= UTCDateSerializer.class)
      @JsonDeserialize(using= UTCDateDeserializer.class)
+     @Column(name = "DATE_MODIFIED", length = 7)
      private Date dateModified;
+     @Column(name = "WHO_MODIFIED", length = 8)
      private String whoModified;
+     @Column(name = "APPLIES_TO_APQ", length = 1)
      private String appliesToAPQ;
+     @Column(name = "APPLIES_TO_CM", length = 1)
      private String appliesToCM;
+     @Transient
      private List<GTaskPlanTemplateLower> gtaskPlanTemplateLower;
 
     public GTaskPlanTemplateUpper() {

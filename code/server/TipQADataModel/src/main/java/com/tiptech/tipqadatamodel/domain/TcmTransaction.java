@@ -12,61 +12,114 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "TCM_TRANSACTION")
 public class TcmTransaction extends DomainBase {
 
+    @Column(name = "LOT_CODE", length = 50)
     private String lotCode;
+    @Column(name = "CONTAINER", length = 50)
     private String container;
+    @Column(name = "INVENTORY_STATUS", length = 50)
     private String inventoryStatus;
+    @Column(name = "TOOL_NUM", length = 50)
     private String toolNum;
+    @Column(name = "PO_NUMBER", length = 50)
     private String poNumber;
+    @Column(name = "PO_RELEASE_NUM")
     private Long poReleaseNum;
+    @Column(name = "PO_LINE")
     private Long poLine;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "DATE_OF_INVENTORY", length = 8)
     private Date dateOfInventory;
+    @Column(name = "RECEIVED_BY", length = 50)
     private String receivedBy;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "SHELF_LIFE_EXPIRATION_DATE", length = 8)
     private Date shelfLifeExpirationDate;
+    @Column(name = "REQUALIFICATION_PERFORMED")
     private Long requalificationPerformed;
+    @Column(name = "REMAINING_ROOM_MINUTES")
     private Long remainingRoomMinutes;
+    @Column(name = "RECEIVER_NUMBER", length = 50)
     private String receiverNumber;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_RECEIVER_COMPLETED", length = 8)
     private Date dateReceiverCompleted;
+    @Column(name = "INSPECTED_BY", length = 50)
     private String inspectedBy;
+    @Column(name = "RECEIVER_DISPOSITION", length = 50)
     private String receiverDisposition;
+    @Column(name = "CERTIFICATE_NUMBER", length = 50)
     private String certificateNumber;
+    @Column(name = "PRE_RELEASE_NUMBER", length = 50)
     private String preReleaseNumber;
+    @Column(name = "REVISED_BY", length = 50)
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED", length = 8)
     private Date dateRevised;
+    @Column(name = "ALLOCATION_STATUS", length = 50)
     private String allocationStatus;
+    @Column(name = "ROOM_TEMP_EXPIRATION", length = 8)
     private Date roomTemperatureExpirationDate;
+    @Column(name = "STATUS_TYPE", length = 3)
     private String statusType;
+    @Column(name = "INVENTORY_ITEM_NUMBER", nullable = false, length = 101)
     private String inventoryItemNumber;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "TCM_TRANSACTION_PK")
     private long tcmTransactionPk;
+    @Column(name = "IN_DATE", length = 8)
     private Date inDate;
+    @Column(name = "OUT_DATE", length = 8)
     private Date outDate;
+    @Column(name = "LOCATION_CODE", length = 60)
     private String locationCode;
     @JsonProperty("RStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "TRANSACTION_SN", nullable = false)
     private long transactionSn;
+    @Column(name = "STORAGE_TYPE", length = 7)
     private String storageType;
+    @Column(name = "LIFE_LIMIT_EXP_DATE", length = 8)
     private Date lifeLimitExpDate;
+    @Column(name = "STOCK_ROOM_LOCATION", length = 25)
     private String stockRoomLocation;
+    @Column(name = "PART_NUMBER", length = 50)
     private String partNumber;
+    @Column(name = "WORK_ORDER", length = 50)
     private String workOrder;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "SHELF_LIFE_WIP_EXPIRATION_DATE", length = 8)
     private Date shelfLifeWipExpirationDate;
+    @Column(name = "REMAINING_CONTAINER_QTY")
     private BigDecimal remainingContainerQty;
+    @Column(name = "REMAINING_HANDLING_LIFE_MINUTES")
     private Long remainingHandlingLifeMinutes;
+    @Column(name = "HANDLING_LIFE_MINUTES")
     private Long handlingLifeMinutes;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "HANDLING_LIFE_EXPIRATION_DATE", length = 8)
     private Date handlingLifeExpirationDate;
 
     public TcmTransaction() {

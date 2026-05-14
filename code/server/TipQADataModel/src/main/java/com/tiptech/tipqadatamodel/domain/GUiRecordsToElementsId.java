@@ -2,10 +2,17 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class GUiRecordsToElementsId implements Serializable {
 
+    @Column(name = "G_UI_CUSTOM_RECORDS_PK", nullable = false)
     private long GUiCustomRecordsPk;
+    @Column(name = "G_UI_ELEMENTS_PK", nullable = false)
     private long GUiElementsPk;
+    @Column(name = "SCREEN_NAME", nullable = false, length = 80)
     private String screenName;
 
     public GUiRecordsToElementsId(){

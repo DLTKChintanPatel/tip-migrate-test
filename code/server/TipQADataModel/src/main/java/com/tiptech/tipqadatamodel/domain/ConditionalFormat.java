@@ -10,23 +10,42 @@ import jakarta.persistence.Lob;
 import java.sql.Clob;
 import java.sql.SQLException;
 
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Paul
  */
+@Entity
+@Table(name = "CONDITIONAL_FORMAT")
 public class ConditionalFormat extends DomainBase {
 
+    @EmbeddedId
     private ConditionalFormatId conditionalFormatCompId;
+    @Transient
     private String ownerId;
+    @Transient
     private String formatName;
+    @Transient
     private String moduleType;
+    @Column(name = "ENABLED", length = 1)
     private String enabled;
+    @Column(name = "FILL_COLOR", length = 7)
     private String fillColor;
+    @Column(name = "TEXT_COLOR", length = 7)
     private String textColor;
+    @Column(name = "SEND_EMAIL", length = 1)
     private String sendEmail;
+    @Column(name = "SEND_SMS", length = 1)
     private String sendSms;
+    @Column(name = "RECIPIENTS", length = 2000)
     private String recipients;
+    @Column(name = "CONDITIONAL_FORMAT_ID", nullable = false)
     private long conditionalFormatId;
+    @Column(name = "NOTIFI_TEMPLT", length = 100)
     private String notifiTemplt;
 
     @JsonIgnore
@@ -35,6 +54,7 @@ public class ConditionalFormat extends DomainBase {
     @Column(name = "CONDITIONS", columnDefinition = "CLOB", nullable = true)
     private Clob conditionsClob;
 
+    @Transient
     private String conditions;
 
     public ConditionalFormat() {

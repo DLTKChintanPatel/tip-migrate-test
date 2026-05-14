@@ -10,43 +10,87 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_LOT_TRANSACTIONS")
 public class GLotTransactions {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_LOT_TRANSACTIONS_PK")
     private long gLotTransactionsPk;
+    @Column(name = "HOST_ORGANIZATION", length = 20)
     private String hostOrganization;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "WAREHOUSE", length = 8)
     private String warehouse;
+    @Column(name = "PART_NUMBER", nullable = false, length = 50)
     private String partNumber;
+    @Column(name = "PART_DESC", length = 240)
     private String partDesc;
+    @Column(name = "PART_DESC2", length = 240)
     private String partDesc2;
+    @Column(name = "UNIT_OF_MEASURE", length = 3)
     private String unitOfMeasure;
+    @Column(name = "PART_REVISION", length = 20)
     private String partRevision;
+    @Column(name = "SUBINVENTORY", nullable = false, length = 20)
     private String subinventory;
+    @Column(name = "LOCATOR_ID", length = 15)
     private String locatorId;
+    @Column(name = "LOCATION_DESCRIPTION", length = 50)
     private String locationDescription;
+    @Column(name = "ROW", length = 40)
     private String row;
+    @Column(name = "RACK", length = 40)
     private String rack;
+    @Column(name = "BIN", length = 40)
     private String bin;
+    @Column(name = "PROJECT_ID")
     private Long projectId;
+    @Column(name = "TASK_ID")
     private Long taskId;
+    @Column(name = "DELIMITER", length = 1)
     private String delimiter;
+    @Column(name = "LOCATOR", length = 204)
     private String locator;
+    @Column(name = "LOT_NUMBER", length = 80)
     private String lotNumber;
 
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "EXPIRATION_DATE", length = 8)
     private Date expirationDate;
+    @Column(name = "PLANNING_GROUP", length = 30)
     private String planningGroup;
+    @Column(name = "TRANSACTION_QUANTITY")
     private BigDecimal transactionQuantity;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "HOST_LAST_IMPORT_DATE", length = 8)
     private Date hostLastImportDate;
+    @Column(name = "HOST_MRP_TYPE", length = 24)
     private String hostMrpType;
+    @Column(name = "INV_ABREV", length = 20)
     private String invAbbr;
+    @Column(name = "RAW_INV", length = 20)
     private String rawInv;
+    @Column(name = "SUB_INV", length = 20)
     private String subInv;
+    @Column(name = "COM_STOCK_INV", length = 20)
     private String comStockInv;
+    @Column(name = "COMMON_STOCK_FL", length = 1)
     private String commonStockFl;
+    @Column(name = "MRP_OP", length = 1)
     private String mrpOp;
 
     public long getgLotTransactionsPk() {

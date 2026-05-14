@@ -10,21 +10,45 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_PLANNING_APPROVAL_TYPE")
 public class GPlanningApprovalType extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_PLANNING_APPROVAL_TYPE_PK")
     private long gPlanningApprovalTypePk;
+    @Column(name = "PLANNING_APPROVAL_TYPE", nullable = false, length = 50)
     private String planningApprovalType;
+    @Column(name = "PLANNING_APPROVAL_DESC", length = 240)
     private String planningApprovalDesc;
     @JsonProperty("rStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 8)
     private Date dateModified;
+    @Column(name = "REQUIRE_COMPLETE_CM", nullable = false, length = 1)
     private String requireCompleteCm;
+    @Column(name = "SEND_EMAIL_AT_STATUS_WAITING", nullable = false, length = 1)
     private String sendEmailAtStatusWaiting;
+    @Column(name = "ACTIVATE_PARALLEL_EMAIL", nullable = false, length = 1)
     private String activateParallelEmail;
+    @Column(name = "MFG_PLAN_NOTI_TEMPLT", length = 100)
     private String mfgPlanNotiTemplt;
+    @Column(name = "WORK_ORDER_NOTI_TEMPLT", length = 100)
     private String workOrderNotiTemplt;
 
     public GPlanningApprovalType() {

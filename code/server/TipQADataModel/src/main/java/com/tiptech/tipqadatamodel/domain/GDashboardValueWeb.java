@@ -11,19 +11,40 @@ import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author prashant
  */
+@Entity
+@Table(name = "G_DASHBOARD_VALUE_WEB")
 public class GDashboardValueWeb extends DomainBase {
 
 
+     @Id
+     @GeneratedValue(strategy = GenerationType.AUTO)
+     @Column(name = "G_DASHBOARD_VALUE_WEB_PK")
      private long gDashboardValueWebPk;
+     @Column(name = "ITEM_ID", nullable = false)
      private long itemId;
+     @Lob
+     @Column(name = "DRILLDOWN_VALUE")
      private Clob drilldownValue;
+     @Column(name = "SNAPSHOT_DATETIME", nullable = false, length = 7)
      private Date snapshotDatetime;
+     @Column(name = "VALUE")
      private Long value;
+     @Column(name = "FIELDNAME", length = 64)
      private String fieldName;
+     @Column(name = "SLOPE")
      private BigDecimal slope;
 
     public long getgDashboardValueWebPk() {

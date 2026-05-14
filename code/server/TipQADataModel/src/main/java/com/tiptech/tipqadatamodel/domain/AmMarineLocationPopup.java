@@ -7,38 +7,78 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "AM_MARINE_LOCATION_POPUP")
 public class AmMarineLocationPopup extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "AM_MARINE_LOCATION_POPUP_PK")
     private long amMarineLocationPopupPk;
+    @Column(name = "AMSN", nullable = false)
     private long amsn;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "FRAME_DIMENSION", length = 30)
     private String frameDimension;
+    @Column(name = "AFT_FORWARD_FRAME", length = 1)
     private String aftForwardFrame;
+    @Column(name = "FRAME_NUMBER", length = 20)
     private String frameNumber;
+    @Column(name = "LONGITUDINAL", length = 20)
     private String longitudinal;
+    @Column(name = "LONGITUDINAL_DIMENSION", length = 30)
     private String longitudinalDimension;
+    @Column(name = "PORT_CENTER_STARBOARD_FRAME", length = 1)
     private String portCentStarbFrame;
+    @Column(name = "DECK_DIMENSION", length = 30)
     private String deckDimension;
+    @Column(name = "ABOVE_BELOW_DECK_LEVEL", length = 1)
     private String aboveBelowDeckLevel;
+    @Column(name = "DECK_LEVEL", length = 20)
     private String deckLevel;
+    @Column(name = "COMPARTMENT1", length = 40)
     private String compartment1;
+    @Column(name = "COMPARTMENT2", length = 40)
     private String compartment2;
+    @Column(name = "COMPARTMENT3", length = 40)
     private String compartment3;
+    @Column(name = "COMPARTMENT4", length = 40)
     private String compartment4;
+    @Column(name = "COMPARTMENT5", length = 40)
     private String compartment5;
+    @Column(name = "COMPARTMENT6", length = 40)
     private String compartment6;
+    @Column(name = "LOCATION_COMMENT_MTSN")
     private Long locationCommentMtsn;
+    @Column(name = "MODULE", length = 3)
     private String module;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
 
     //non-DB field
+    @Transient
     private String commentsText;
+    @Transient
     private String isCommentsRevised;
+    @Transient
     private String aboveBelowDeckLevelValForReport;
+    @Transient
     private String portCentStarbFrameValForReport;
+    @Transient
     private String aftForwardFrameValForReport;
+    @Transient
     private String dateModifiedForReport;
 
 

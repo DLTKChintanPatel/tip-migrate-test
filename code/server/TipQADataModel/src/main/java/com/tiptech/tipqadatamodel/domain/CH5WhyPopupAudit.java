@@ -8,25 +8,53 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "CH_5WHY_POPUP_AUDIT")
 public class CH5WhyPopupAudit extends DomainBase {
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CH_5WHY_POPUP_AUDIT_PK")
     private long cH5WhyPopupAuditPk;
+    @Column(name = "CH_5WHY_POPUP_PK")
     private long cH5WhyPopupPk;
+    @Column(name = "CH_LETTER", nullable = false, length = 2)
     private String chLetter;
+    @Column(name = "CHSN", nullable = false)
     private long chsn;
+    @Column(name = "CH_LETTER_ORD")
     private long chLetterOrd;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
+    @Column(name = "ROOT_CAUSE_MTSN")
     private Long rootCauseMtsn;
+    @Column(name = "WHY_1_MTSN")
     private Long why1Mtsn;
+    @Column(name = "WHY_2_MTSN")
     private Long why2Mtsn;
+    @Column(name = "WHY_3_MTSN")
     private Long why3Mtsn;
+    @Column(name = "WHY_4_MTSN")
     private Long why4Mtsn;
+    @Column(name = "WHY_5_MTSN")
     private Long why5Mtsn;
 
     public String getBusinessUnit() {

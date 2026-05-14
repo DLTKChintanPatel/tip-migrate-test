@@ -9,16 +9,36 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "OP_TIME_LAPSE_BATCH_REL")
 public class OpTimeLapseBatchRel extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "OP_TIME_LAPSE_BATCH_REL_PK")
     private long OpTimeLapseBatchRelPk;
+    @Column(name = "OPERATION_TIME_LAPSE_DATA_PK", nullable = false)
     private long operationTimeLapseDataPk;
+    @Column(name = "BATCH_NUMBER", nullable = false, length = 3)
     private String batchNumber;
+    @Column(name = "OP_COLLECTION_BATCH_NUMBER", nullable = false, length = 3)
     private String OpCollectionBatchNumber;
+    @Column(name = "WHO_MODIFIED", nullable = false, length = 8)
     private String whoModified;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", nullable = false, length = 7)
     private Date dateModified;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
+    @Column(name = "SNSN", nullable = false)
     private long snsn;
 
     public long getOpTimeLapseBatchRelPk() {

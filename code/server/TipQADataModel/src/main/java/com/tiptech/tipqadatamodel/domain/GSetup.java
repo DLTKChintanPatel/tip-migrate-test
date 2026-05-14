@@ -18,93 +18,177 @@ import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 import static com.tiptech.tipqadatamodel.util.StringHelper.clobToString;
 import static com.tiptech.tipqadatamodel.util.StringHelper.stringToClob;
 
 @Component(value = "GSetup")
 @Scope("singleton")
+@Entity
+@Table(name = "G_SETUP")
 public class GSetup extends DomainBase {
 
 
+     @Id
+     @GeneratedValue(strategy = GenerationType.AUTO)
+     @Column(name = "G_SETUP_PK")
      private long GSetupPk;
+     @Column(name = "GSETUP_SN", nullable = false)
      private long gsetupSn;
+     @Column(name = "MENU_HEADING", length = 3)
      private String menuHeading;
+     @Column(name = "COMPANY_ID", length = 8)
      private String companyId;
+     @Column(name = "COMPANY_NAME", length = 50)
      private String companyName;
+     @Column(name = "COMPANY_ADD1", length = 35)
      private String companyAdd1;
+     @Column(name = "COMPANY_ADD2", length = 35)
      private String companyAdd2;
+     @Column(name = "COMPANY_ADD3", length = 35)
      private String companyAdd3;
+     @Column(name = "LOCATION", length = 40)
      private String location;
      @JsonSerialize(using= UTCDateSerializer.class)
      @JsonDeserialize(using= UTCDateDeserializer.class)
+     @Column(name = "REVISION_DATE", length = 7)
      private Date revisionDate;
+     @Column(name = "REVISED_BY", length = 8)
      private String revisedBy;
+     @Column(name = "DB_TYPE", length = 10)
      private String dbType;
+     @Column(name = "DB_UPDATE_REV", length = 15)
      private String dbUpdateRev;
+     @Column(name = "SERIAL_NUM", length = 40001)
      private String serialNum;
+     @Column(name = "NUM_USERS")
      private Long numUsers;
+     @Column(name = "USE_PASSWDS", nullable = false, length = 1)
      private String usePasswds;
+     @Column(name = "ALLW_USR_CHNG", nullable = false, length = 1)
      private String allwUsrChng;
+     @Column(name = "FRC_PASSWORD_CHG")
      private Long frcPasswordChg;
+     @Column(name = "ALLW_SINGLE_LOGIN", length = 1)
      private String allwSingleLogin;
+     @Column(name = "MAX_RECORD_COUNT", nullable = false)
      private long maxRecordCount;
+     @Column(name = "USE_PW_TIMEOUT", nullable = false, length = 1)
      private String usePwTimeout;
+     @Column(name = "DFLT_PW_VALID_TIME", nullable = false)
      private int dfltPwValidTime;
+     @Column(name = "LOCK_LOGIN_COUNT", nullable = false)
      private long lockLoginCount;
+     @Column(name = "DENY_OVER_MAX_CNT", nullable = false, length = 1)
      private String denyOverMaxCnt;
+     @Column(name = "LOGIN_CURSOR_LOC", nullable = false, length = 1)
      private String loginCursorLoc;
+     @Column(name = "ADMIN_LOGIN_ID", length = 8)
      private String adminLoginId;
+     @Column(name = "RESTRICT_ACCESS", nullable = false, length = 1)
      private String restrictAccess;
+     @Column(name = "RESTRICT_ACCESS_ID", length = 8)
      private String restrictAccessId;
+     @Column(name = "MAX_ATTACHMENT_SIZE")
      private Long maxAttachmentSize;
+     @Column(name = "COMMENTS_MTSN")
      private Long commentsMtsn;
+     @Column(name = "ATTACHMENT_GRP", nullable = false)
      private long attachmentGrp;
+     @Column(name = "PASSWD_MIN_LENGTH")
      private Byte passwdMinLength;
+     @Column(name = "PASSWD_ALLOW_ALPHA", length = 1)
      private String passwdAllowAlpha;
+     @Column(name = "PASSWD_DIFF_ALIAS", length = 1)
      private String passwdDiffAlias;
+     @Column(name = "PASSWD_NUM_TO_REMEMBER")
      private Byte passwdNumToRemember;
+     @Column(name = "PASSWD_MIN_AGE")
      private Byte passwdMinAge;
+     @Column(name = "PASSWD_INACTIVE_NUM_DAYS")
      private Short passwdInactiveNumDays;
+     @Column(name = "INACTIVE_USER_LOGOUT", nullable = false, length = 1)
      private String inactiveUserLogout;
+     @Column(name = "INACTIVE_USER_TIME", nullable = false)
      private short inactiveUserTime;
+     @Column(name = "INACTIVE_USER_NOTIFY", length = 8)
      private String inactiveUserNotify;
+     @Column(name = "ORGANIZATION_NAME", length = 50)
      private String organizationName;
+     @Column(name = "ACTIVATE_EXPORT_CONTROL", nullable = false, length = 1)
      private String activateExportControl;
+     @Column(name = "MAX_LOGIN_COMPUTERS")
      private Short maxLoginComputers;
+     @Column(name = "OVERRIDE_SSO_FOR_TI", nullable = false, length = 1)
      private String overrideSsoForTi;
+     @Column(name = "CLIENT_ENABLED_MODULES")
      private Long clientEnabledModules;
+     @Column(name = "ENABLE_EXTERNAL_TRANS_LOGGING", length = 1)
      private String enableExternalTransLogging;
+     @Column(name = "STORE_ATTACHMENTS_TO_FILE", nullable = false, length = 1)
      private String storeAttachmentsToFile;
+     @Column(name = "FILE_STORAGE_PATH", length = 255)
      private String fileStoragePath;
+     @Column(name = "ALW_FREEFORM_DATASET", nullable = false, length = 1)
      private String allowFreeFormDataset;
+     @Column(name = "SUPPRESS_SSO_APPROVAL", length = 1)
      private String suppressSsoApproval;
+     @Column(name = "NON_PROD_MEGA_COLOR", length = 15)
      private String nonProdMegaColor;
+     @Column(name = "AI_AGENT_ENDPOINT", length = 500)
      private String aiAgentEndpoint;
+     @Column(name = "AI_AGENT_API_KEY", length = 500)
      private String aiAgentApiKey;
+     @Column(name = "AI_AGENT_EMBEDDING_DEPLOYMENT", length = 200)
      private String aiAgentEmbeddingDeployment;
+     @Column(name = "AI_AGENT_EMBEDDING_MODEL", length = 200)
      private String aiAgentEmbeddingModel;
+     @Column(name = "AI_AGENT_EMBEDDING_REQUEST_DELAY")
      private Integer aiAgentEmbeddingRequestDelay;
+     @Column(name = "AI_AGENT_COMPLETION_DEPLOYMENT", length = 200)
      private String aiAgentCompletionDeployment;
+     @Column(name = "AI_AGENT_COMPLETION_MODEL", length = 200)
      private String aiAgentCompletionModel;
+     @Column(name = "AI_AGENT_CONNECTION_STATUS", length = 50)
      private String aiAgentConnectionStatus;
+     @Column(name = "EMBEDDING_API_URL", length = 500)
      private String embeddingApiUrl;
+     @Column(name = "EMBEDDING_API_KEY", length = 500)
      private String embeddingApiKey;
+     @Column(name = "COMPLETION_API_URL", length = 500)
      private String completionApiUrl;
+     @Column(name = "COMPLETION_API_KEY", length = 500)
      private String completionApiKey;
+     @Column(name = "AI_AGENT_TEMPERATURE")
      private BigDecimal aiAgentTemperature;
+     @Column(name = "AI_AGENT_MAX_TOKENS")
      private Long aiAgentMaxTokens;
+     @Column(name = "AI_AGENT_EMBEDDING_RATE_LIMIT")
      private Long aiAgentEmbeddingRateLimit;
+     @Column(name = "INDEXING_OPTION", length = 20)
      private String indexingOption;
+     @Column(name = "INDEX_START_DATE", length = 50)
      private String indexStartDate;
+     @Column(name = "DOCUMENT_TYPES", length = 500)
      private String documentTypes;
      private Integer delaEnabled;  // DELA enable/disable flag: 1 = enabled, 0 = disabled
     @JsonIgnore
     @Lob
     @Basic(fetch = FetchType.EAGER)
+    @Column(name = "DM_VIEWER_GRID_CONFIG")
     private Clob dmViewerGridConfig;
 
      //nonDb Field
+     @Transient
      private String dbVersionInfo;
+    @Transient
     private String dmViewerGridConfigString;
 
     public GSetup() {
@@ -660,5 +744,4 @@ public class GSetup extends DomainBase {
         this.delaEnabled = delaEnabled;
     }
 }
-
 

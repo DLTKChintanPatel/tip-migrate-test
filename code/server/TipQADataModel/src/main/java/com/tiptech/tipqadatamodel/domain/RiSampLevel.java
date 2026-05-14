@@ -10,34 +10,61 @@ import org.springframework.beans.BeanUtils;
 import java.io.Serializable;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Paul
  */
+@Entity
+@Table(name = "RI_SAMP_LEVEL")
 public class RiSampLevel implements Serializable {
+    @EmbeddedId
     private RiSampLevelId riSampLevelId;
+    @Transient
     private String planCode;
+    @Column(name = "CURR_LEVEL", length = 20)
     private String currLevel;
+    @Column(name = "PREV_LEVEL", length = 20)
     private String prevLevel;
+    @Column(name = "CHANGE_DIRECTION", length = 1)
     private String changeDirection;
+    @Column(name = "CHANGE_ID", length = 8)
     private String changeId;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "CHANGE_DATE", length = 7)
     private Date changeDate;
+    @Column(name = "CHANGE_SOURCE", length = 1)
     private String changeSource;
+    @Column(name = "CHANGE_REASON", length = 21)
     private String changeReason;
+    @Column(name = "CURR_LVL_REV")
     private Long currLvlRev;
+    @Column(name = "USE_AS_SAMP", nullable = false, length = 1)
     private String useAsSamp;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
+    @Transient
     private String businessUnit;
+    @Column(name = "DISCONTINUE", nullable = false, length = 1)
     private String discontinue;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "CHANGE_EVENT", length = 7)
     private Date changeEvent;
+    @Transient
     private long riMasterPk;
     //Non Db Field
+    @Transient
     private String riSampleType;
+    @Transient
     private String isEdited;
+    @Transient
     protected String partRevision;
 
     public RiSampLevel() {

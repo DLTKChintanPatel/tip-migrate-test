@@ -9,18 +9,40 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "DATA_SEGMENT_SUP_OVERRIDE")
 public class DataSegmentSupOverride {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "DATA_SEGMENT_SUP_OVERRIDE_PK")
     private long dataSegmentSupOverridePk;
+    @Column(name = "BATCH_PK", nullable = false)
     private long batchPk;
+    @Column(name = "ELEMENT_ID", nullable = false)
     private long elementId;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "ELEMENT_REVISION", nullable = false)
     private long elementRevision;
+    @Column(name = "OVERRIDE_MTSN", nullable = false)
     private long overrideMtsn;
+    @Column(name = "OVERRIDE_ATTACHMENT_GRP", nullable = false)
     private long overrideAttachmentGrp;
+    @Column(name = "WHO_APPROVED", nullable = false, length = 8)
     private String whoApproved;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_APPROVED", nullable = false, length = 7)
     private Date dateApproved;
+    @Column(name = "OVERRIDDEN_FOR", length = 8)
     private String overriddenFor;
 
     //non db fields

@@ -9,22 +9,47 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.util.Date;
 import java.util.List;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "TCM_ALLOC_STAT")
 public class TCMAllocationStatus extends DomainBase {
     
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "TCM_ALLOC_STAT_PK")
     private long tcmAllocStatPk;
+    @Column(name = "ALLOCATION_STATUS", nullable = false, length = 20)
     private String allocStatus;
+    @Column(name = "DESCRIPTION", length = 80)
     private String description;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "AUTHOR", length = 20)
     private String author;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "AUTHORED_AT")
     private Date authoredAt;
+    @Column(name = "PREVENT_MATERIAL_USAGE", nullable = false, length = 1)
     private String preventMaterialUsage;
+    @Column(name = "DEFAULT_FOR_NEW_ALLOC", nullable = false, length = 1)
     private String defaultForNewAllocation;
+    @Column(name = "R_STATUS", length = 1)
     private String active;
+    @Column(name = "HOST_TRANSACTION_TYPE_ID", length = 50)
     private String hostTransactionTypeId;
+    @Column(name = "TRANSACTION_TYPE", length = 1)
     private String transactionType;
+    @Column(name = "SUPPRESS_HOST_DEALLOCATION", nullable = false, length = 1)
     private String suppressHostDeAllocation;
+    @Transient
     private List<TCMAllocationStatusReasonCode> reasonCodeList;
 
     public long getTcmAllocStatPk() {

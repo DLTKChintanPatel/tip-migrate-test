@@ -4,52 +4,105 @@ package com.tiptech.tipqadatamodel.domain;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  * GHostRouteOperationSteps - Outbound table for routing operation step records to be sent to host ERP system
  * TFS-2093935-JMW-0007.13
  */
+@Entity
+@Table(name = "G_HOST_ROUTE_OPERATION_STEPS")
 public class GHostRouteOperationSteps extends DomainBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_HOST_ROUTE_OPERATION_STEPS_PK")
     private long gHostRouteOperationStepsPk;
+    @Column(name = "ROUTE_CODE", nullable = false, length = 50)
     private String routeCode;
+    @Column(name = "OPERATION_CODE", nullable = false, length = 15)
     private String operationCode;
+    @Column(name = "STEP_ORDER", nullable = false)
     private long stepOrder;
+    @Column(name = "AUDIT_TRAIL_REVISION")
     private Long auditTrailRevision;
+    @Column(name = "OPERATION_HOURS")
     private BigDecimal operationHours;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "WORK_CENTER", length = 30)
     private String workCenter;
+    @Column(name = "DEPT_CODE", length = 20)
     private String deptCode;
+    @Column(name = "REWORK_TYPE", length = 1)
     private String reworkType;
+    @Column(name = "PRIORITY_OVERRIDE_TYPE", length = 1)
     private String priorityOverrideType;
+    @Column(name = "STEP_ORDER_DESC", length = 60)
     private String stepOrderDesc;
+    @Column(name = "HOST_ITEMID")
     private Long hostItemid;
+    @Column(name = "HOST_MRP_TYPE", length = 12)
     private String hostMrpType;
+    @Column(name = "HOST_ORGANIZATION", length = 10)
     private String hostOrganization;
+    @Column(name = "ROUTE_NUMBER", nullable = false)
     private long routeNumber;
+    @Column(name = "STEP_ORDER_SUB")
     private Long stepOrderSub;
+    @Column(name = "REWORK_STEP", length = 1)
     private String reworkStep;
+    @Column(name = "ROUTING_SEQUENCE_ID", nullable = false)
     private long routingSequenceId;
+    @Column(name = "ROUTING_REVISION", length = 20)
     private String routingRevision;
+    @Column(name = "STEP_TYPE", length = 20)
     private String stepType;
+    @Column(name = "OPERATION_TYPE", length = 20)
     private String operationType;
+    @Column(name = "LABOR_SUBCONTRACT", length = 20)
     private String laborSubcontract;
+    @Column(name = "OPERATION_RELEASE_STATUS", length = 20)
     private String operationReleaseStatus;
+    @Column(name = "PROCESS_TYPE", length = 20)
     private String processType;
+    @Column(name = "RUN_TYPE", length = 20)
     private String runType;
+    @Column(name = "SETUP_HOURS")
     private BigDecimal setupHours;
+    @Column(name = "MOVE_HOURS")
     private BigDecimal moveHours;
+    @Column(name = "QUEUE_HOURS")
     private BigDecimal queueHours;
+    @Column(name = "OVERLAP_HOURS")
     private BigDecimal overlapHours;
+    @Column(name = "RATE_SOURCE", length = 20)
     private String rateSource;
+    @Column(name = "KEY_RESOURCE", length = 20)
     private String keyResource;
+    @Column(name = "ORGANIZATION", length = 10)
     private String organization;
+    @Column(name = "ORG_ABBREV", length = 10)
     private String orgAbbrev;
+    @Column(name = "ENTRY_USER", length = 8)
     private String entryUser;
+    @Column(name = "ENTRY_DATE", length = 7)
     private Date entryDate;
+    @Column(name = "CHANGE_USER", length = 8)
     private String changeUser;
+    @Column(name = "CHANGE_DATE", length = 7)
     private Date changeDate;
+    @Column(name = "TRANSTAT", length = 1)
     private String transtat;
+    @Column(name = "START_DATE", length = 7)
     private Date startDate;
+    @Column(name = "END_DATE", length = 7)
     private Date endDate;
 
     public GHostRouteOperationSteps() {

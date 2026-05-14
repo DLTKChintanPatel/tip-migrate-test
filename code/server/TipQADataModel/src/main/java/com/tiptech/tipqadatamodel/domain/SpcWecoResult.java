@@ -1,30 +1,65 @@
 // LINT_TAG C42350A73BE21F1607990BFB076755C36D277EED4619B995C4282B7C5437ED42
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "SPC_WECO_RESULT")
 public class SpcWecoResult extends DomainBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SPC_WECO_RESULT_PK")
     private long spcWecoResultPk;
+    @Column(name = "SESSION_SN", nullable = false)
     private long sessionSn;
+    @Column(name = "CRIT_SN", nullable = false)
     private long critSn;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "XBAR_1_OUTSIDE_ZONE_A", length = 1)
     private String xbar1OutsideZoneA;
+    @Column(name = "XBAR_2_OF_3_SUCC_IN_ZONE_A", length = 1)
     private String xbar2Of3SuccInZoneA;
+    @Column(name = "XBAR_4_OF_5_SUCC_IN_ZONE_B", length = 1)
     private String xbar4Of5SuccInZoneB;
+    @Column(name = "XBAR_8_SUCC_IN_ZONE_C", length = 1)
     private String xbar8SuccInZoneC;
+    @Column(name = "XBAR_9_SUCC_IN_ZONE_C", length = 1)
     private String xbar9SuccInZoneC;
+    @Column(name = "XBAR_6_CONS_TREND", length = 1)
     private String xbar6ConsTrend;
+    @Column(name = "XBAR_14_CONS_ALT", length = 1)
     private String xbar14ConsAlt;
+    @Column(name = "XBAR_8_CONS_NOT_IN_ZONE_C", length = 1)
     private String xbar8ConsNotInZoneC;
+    @Column(name = "XBAR_15_CONS_IN_ZONE_C", length = 1)
     private String xbar15ConsInZoneC;
+    @Column(name = "RANGE_1_OUTSIDE_ZONE_A", length = 1)
     private String range1OutsideZoneA;
+    @Column(name = "RANGE_2_OF_3_SUCC_IN_ZONE_A", length = 1)
     private String range2Of3SuccInZoneA;
+    @Column(name = "RANGE_4_OF_5_SUCC_IN_ZONE_B", length = 1)
     private String range4Of5SuccInZoneB;
+    @Column(name = "RANGE_8_SUCC_IN_ZONE_C", length = 1)
     private String range8SuccInZoneC;
+    @Column(name = "RANGE_9_SUCC_IN_ZONE_C", length = 1)
     private String range9SuccInZoneC;
+    @Column(name = "RANGE_6_CONS_TREND", length = 1)
     private String range6ConsTrend;
+    @Column(name = "RANGE_14_CONS_ALT", length = 1)
     private String range14ConsAlt;
+    @Column(name = "RANGE_8_CONS_NOT_IN_ZONE_C", length = 1)
     private String range8ConsNotInZoneC;
+    @Column(name = "RANGE_15_CONS_IN_ZONE_C", length = 1)
     private String range15ConsInZoneC;
+    @Column(name = "RESULT_ID")
     private Long resultId;
     
     public SpcWecoResult() {

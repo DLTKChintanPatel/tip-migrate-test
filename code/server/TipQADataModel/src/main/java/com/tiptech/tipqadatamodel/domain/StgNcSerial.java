@@ -9,18 +9,41 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_NC_SERIAL")
 public class StgNcSerial extends StgBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "DETAIL_SN_ID")
     private long detailSnId;
+    @Column(name = "DETAIL_ID", nullable = false)
     private long detailId;
+    @Column(name = "SERIAL_NUMBER", length = 40)
     private String serialNumber;
+    @Column(name = "HEAT_CODE", length = 20)
     private String heatCode;
+    @Column(name = "DATE_CODE", length = 20)
     private String dateCode;
+    @Column(name = "LOT_CODE", length = 50)
     private String lotCode;
+    @Column(name = "TRACE_CODE", length = 60)
     private String traceCode;
+    @Column(name = "MOD_LINK_TRANSACT_SN")
     private Long modLinkTransactSn;
+    @Column(name = "QUANTITY", nullable = false)
     private BigDecimal quantity;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "HOST_LAST_IMPORT_DATE", nullable = false, length = 8)
     private Date hostLastImportDate;
 
     public long getDetailSnId() {

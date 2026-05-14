@@ -6,16 +6,37 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "OPERATION_TIME_LAPSE_DATA")
 public class OperationTimeLapseData extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "OPERATION_TIME_LAPSE_DATA_PK")
     private long operationTimeLapseDataPk;
+    @Column(name = "G_OPERATION_PK", nullable = false)
     private long gOperationPk;
+    @Column(name = "OP_CODE_REVISION", nullable = false)
     private long opCodeRevision;
+    @Column(name = "G_UI_ELEMENT_PK", nullable = false)
     private long gUiElementPk;
+    @Column(name = "DATA_SEGMENT_PK", nullable = false)
     private long dataSegmentPk;
+    @Column(name = "OPERATION_CODE_COLLECTION_PK", nullable = false)
     private long operationCodeCollectionPk;
+    @Column(name = "STEP_ORDER", nullable = false)
     private long stepOrder;
+    @Column(name = "SUB_STEP_ORDER", nullable = false)
     private long subStepOrder;
+    @Column(name = "MODULE_PK")
     private Long modulePk;
     
     public OperationTimeLapseData() {

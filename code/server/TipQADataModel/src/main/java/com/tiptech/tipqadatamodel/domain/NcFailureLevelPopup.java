@@ -7,35 +7,74 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "NC_FAILURE_LEVEL_POPUP")
 public class NcFailureLevelPopup extends DomainBase {
+    @Column(name = "ADD_ATTACHMENT_GRP", nullable = false)
     private long addAttachmentGrp;
+    @Column(name = "ADD_COMMENTS_MTSN")
     private long addCommentsMtsn;
+    @Column(name = "ADD_COMMENTS_REVISED", length = 1)
     private String addCommentsRevised;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "COMP_LVL_ATTACHMENT_GRP", nullable = false)
     private long compLvlAttachmentGrp;
+    @Column(name = "COMP_LVL_DATE_CODE", length = 20)
     private String compLvlDateCode;
+    @Column(name = "COMP_LVL_DEFECT_CODE", length = 8)
     private String compLvlDefectCode;
+    @Column(name = "COMP_LVL_FAILURE_MTSN")
     private long compLvlFailureMtsn;
+    @Column(name = "COMP_LVL_FAILURE_REVISED", length = 1)
     private String compLvlFailureRevised;
+    @Column(name = "COMP_LVL_FAULT_CORRECTED", nullable = false, length = 1)
     private String compLvlFaultCorrected;
+    @Column(name = "COMP_LVL_PART_NUMBER", length = 50)
     private String compLvlPartNumber;
+    @Column(name = "COMP_LVL_REF_DESIGNATOR", length = 15)
     private String compLvlRefDesignator;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED")
     private Date dateModified;
+    @Column(name = "LINE_NUMBER", nullable = false)
     private long lineNumber;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NC_FAILURE_LEVEL_POPUP_PK")
     private long ncFailureLevelPopupPk;
+    @Column(name = "NC_LETTER", nullable = false, length = 2)
     private String ncLetter;
+    @Column(name = "NC_LETTER_ORD")
     private long ncLetterOrd;
+    @Column(name = "NCSN", nullable = false)
     private long ncsn;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "SUB_LVL_ATTACHMENT_GRP", nullable = false)
     private long subLvlAttachmentGrp;
+    @Column(name = "SUB_LVL_CAUSE_CODE", length = 3)
     private String subLvlCauseCode;
+    @Column(name = "SUB_LVL_DEFECT_CODE", length = 8)
     private String subLvlDefectCode;
+    @Column(name = "SUB_LVL_FAILURE_MTSN")
     private long subLvlFailureMtsn;
+    @Column(name = "SUB_LVL_FAILURE_REVISED", length = 255)
     private String subLvlFailureRevised;
+    @Column(name = "SUB_LVL_PART_NUMBER", length = 100)
     private String subLvlPartNumber;
+    @Column(name = "SUB_LVL_SERIALNUM", length = 50)
     private String subLvlSerialNum;
+    @Column(name = "WHO_MODIFIED", length = 100)
     private String whoModified;
 
 

@@ -6,15 +6,28 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author rs
  */
+@Entity
+@Table(name = "G_MANUFACTURER_EXT")
 public class GManufacturerExt extends DomainBase {
+    @EmbeddedId
     private GManufacturerExtId gManufacturerExtId;
+    @Transient
     private long GManufacturerPk;
+    @Column(name = "ISSUING_AGENCY_CODE", length = 40)
     private String issuingAgencyCode;
+    @Column(name = "ENTERPRISE_IDENTIFIER", length = 40)
     private String enterpriseIdentifier;
+    @Transient
     private String businessUnit;
 
     public GManufacturerExt() {

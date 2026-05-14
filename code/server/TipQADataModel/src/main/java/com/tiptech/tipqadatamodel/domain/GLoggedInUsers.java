@@ -8,19 +8,40 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_LOGGED_IN_USERS")
 public class GLoggedInUsers extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_LOGGED_IN_USERS_PK")
     private long gLoggedInUsersPk;
+    @Column(name = "LOGINID", nullable = false, length = 8)
     private String loginid;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "MACHINE", length = 50)
     private String machine;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "CONNECT_TIME", length = 8)
     private Date connectTime;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "LAST_ACTIVE", length = 8)
     private Date lastActive;
+    @Column(name = "SESSION_ID", nullable = false, length = 100)
     private String sessionId;
+    @Column(name = "WORKFLOW", length = 8)
     private String workflow;
+    @Column(name = "READ_ONLY", length = 1)
     private String readOnly;
 
 

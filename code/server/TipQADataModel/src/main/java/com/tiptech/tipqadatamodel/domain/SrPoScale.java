@@ -6,8 +6,17 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "SR_PO_SCALE")
 public class SrPoScale extends SrBaseScale {
+    @EmbeddedId
     private SrPoScaleId srPoScaleId;
 
     public SrPoScale() {

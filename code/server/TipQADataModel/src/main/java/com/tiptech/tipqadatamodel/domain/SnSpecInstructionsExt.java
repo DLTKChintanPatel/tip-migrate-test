@@ -1,17 +1,39 @@
 // LINT_TAG 64030E4B074597FDCB8C2EB33839488B13ED19B8C7E7E89B954158A4789C432C
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "SN_SPEC_INSTRUCTIONS_EXT")
 public class SnSpecInstructionsExt extends DomainBase {
+    @Column(name = "SPEC_INST_SN", nullable = false)
     private long specInstSn;
+    @Column(name = "SPEC_INST_REV", nullable = false)
     private long specInstRev;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "PLAN_NUMBER", nullable = false)
     private Long planNumber;
+    @Column(name = "PLAN_REVISION", nullable = false)
     private Long planRevision;
+    @Column(name = "PLAN_APPROVAL_STATUS", length = 8)
     private String planApprovalStatus;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SN_SPEC_INSTRUCTIONS_PK")
     private long snSpecInstructionsPk;
+    @Column(name = "APPROVAL_MTSN")
     private Long approvalMtsn;
+    @Column(name = "ATTACH_GRP_APPR")
     private Long attachGrpAppr;
+    @Column(name = "RECORD_CHANGED", length = 1)
     private String recordChanged;
 
     public long getSpecInstSn() {

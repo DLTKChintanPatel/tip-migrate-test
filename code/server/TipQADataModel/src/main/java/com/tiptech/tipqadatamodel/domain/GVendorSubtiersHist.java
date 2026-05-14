@@ -6,14 +6,39 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_VENDOR_SUBTIERS_HIST")
 public class GVendorSubtiersHist extends DomainBase {
+    @Transient
     private long GVendorSitesPk;
+    @Transient
     private long GVendorPk;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "G_VENDOR_SITES_PK")
     private GVendorSites gVendorSites;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "G_VENDOR_PK")
     private GVendor gVendor;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_VENDOR_SUBTIERS_HIST_PK")
     private long GVendorSubtiersHistPk;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "SITE_SUPPLIER_REVISION", nullable = false)
     private long siteSupplierRevision;
+    @Column(name = "SUBTIER_SITE_CODE", length = 50)
     private String subtierSiteCode;
 
     public GVendorSubtiersHist() {

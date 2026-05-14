@@ -8,28 +8,59 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "TCM_SETUP")
 public class ImSetup extends DomainBase {
 
+    @Column(name = "ALW_SHELF_LIFE_EXP_ENTRY", length = 1)
     private String allowShelfLifeExpirationEntry;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "COMMENTS_ATTACHMENT_GRP")
     private Long commentsAttachmentGrp;
+    @Column(name = "COMMENTS_MTSN")
     private Long commentsMtsn;
+    @Column(name = "LOCATE_CODE_VALIDATE", length = 1)
     private String locateCodeValidate;
+    @Column(name = "REQ_TOOL_NUM", length = 1)
     private String reqToolNum;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "REVISED_BY", length = 8)
     private String revisedBy;
     @JsonDeserialize(using = UTCDateDeserializer.class)
     @JsonSerialize(using = UTCDateSerializer.class)
+    @Column(name = "REVISION_DATE", length = 8)
     private Date revisionDate;
+    @Column(name = "TOOL_NUM_VALIDATE", length = 1)
     private String toolNumValidate;
+    @Column(name = "MATL_OVER_CONS_NOTIF_TEMPLATE", length = 100)
     private String matlOverConsNotifTemplate;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "TCM_SETUP_PK")
     private Long imSetupPk;
+    @Column(name = "AUTO_GEN_LABEL", nullable = false, length = 1)
     private String autoGenLabel;
+    @Column(name = "MATL_ALLOC_PROJECT_VALIDATE", length = 1)
     private String matlAllocProjectValidate;
+    @Column(name = "GTYPE", length = 4)
     private String gtype;
+    @Column(name = "STOCK_ROOM", length = 2)
     private String stockRoom;
+    @Column(name = "STOCK_ROOM_LOCATION", length = 25)
     private String stockRoomLocation;
+    @Column(name = "STOCK_ROOM_LOCATION_VALIDATE", length = 1)
     private String stockRoomLocationValidate;
+    @Column(name = "DEFAULT_TOTAL_QTY_TO_ALLOCATE", nullable = false, length = 1)
     private String defaultTotalQtyToAllocate;
 
     public ImSetup() {

@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.MappedSuperclass;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import java.util.Date;
 
@@ -19,15 +21,20 @@ import java.util.Date;
  *
  * @author mob
  */
+@MappedSuperclass
 @XmlRootElement(name = "CommodityHost")
 public class StgMasterBase extends StgBase {
 
 
+    @Column(name = "HOST_LAST_MODIFIED_DATE", length = 8)
     private Date hostLastModifiedDate;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "HOST_LAST_IMPORT_DATE", nullable = false, length = 8)
     private Date hostLastImportDate;
+    @Column(name = "HOST_MRP_TYPE", nullable = false, length = 20)
     private String hostMrpType;
+    @Column(name = "HOST_ORGANIZATION", length = 10)
     private String hostOrganization;
     public StgMasterBase() {
         super();

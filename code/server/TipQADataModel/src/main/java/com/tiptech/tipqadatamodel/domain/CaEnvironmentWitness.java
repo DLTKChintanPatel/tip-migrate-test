@@ -7,26 +7,52 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "CA_ENVIRONMENT_WITNESS")
 public class CaEnvironmentWitness extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CA_ENVIRONMENT_WITNESS_PK")
     private long caEnvironmentWitnessPk;
+    @Column(name = "CASN", nullable = false)
     private long casn;
+    @Column(name = "CA_LETTER", nullable = false, length = 2)
     private String caLetter;
+    @Column(name = "CA_LETTER_ORD")
     private Long caLetterOrd;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
 
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 8)
     private Date dateModified;
 
+    @Column(name = "FIRSTNAME", length = 80)
     private String firstname;
+    @Column(name = "LASTNAME", length = 80)
     private String lastname;
+    @Column(name = "PERSONNEL_ID", length = 50)
     private String personnelId;
+    @Column(name = "DEPT_NUM", length = 20)
     private String deptNum;
+    @Column(name = "PHONE_NUM", length = 25)
     private String phoneNum;
+    @Column(name = "JOB_CODE", length = 20)
     private String jobCode;
 
     // non db fields
+    @Transient
     private String jobCodeDesc;
 
     public long getCaEnvironmentWitnessPk() {

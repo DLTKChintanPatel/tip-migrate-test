@@ -3,8 +3,14 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class QSavedMachineId implements Serializable {
+    @Column(name = "OWNER_ID", nullable = false, length = 100)
     private String ownerId;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
     public QSavedMachineId() {

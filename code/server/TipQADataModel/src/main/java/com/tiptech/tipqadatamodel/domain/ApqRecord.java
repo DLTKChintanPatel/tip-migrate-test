@@ -11,106 +11,195 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "APQ_RECORD")
 public class ApqRecord extends DomainBase {
+    @Column(name = "APQSN", nullable = false)
     private long apqsn;
+    @Column(name = "APQNUMBER", nullable = false, length = 10)
     private String apqnumber;
+    @Column(name = "APQ_STATUS", length = 3)
     private String apqStatus;
+    @Column(name = "APQ_WHO_RESP", length = 10)
     private String apqWhoResp;
+    @Column(name = "APQ_DEPT_RESP", length = 20)
     private String apqDeptResp;
+    @Column(name = "APQ_TYPE", length = 2)
     private String apqType;
+    @Column(name = "TYPE_REV")
     private Long typeRev;
+    @Column(name = "APQ_REV", length = 2)
     private String apqRev;
+    @Column(name = "APQ_SUMMARY", length = 255)
     private String apqSummary;
+    @Column(name = "APQ_PO", length = 20)
     private String apqPo;
+    @Column(name = "APQ_LN")
     private Long apqLn;
+    @Column(name = "RELEASE_NUM")
     private Long releaseNum;
+    @Column(name = "APQ_SUP_PN", length = 50)
     private String apqSupPn;
+    @Column(name = "APQ_SUPPLIER", length = 30)
     private String apqSupplier;
+    @Column(name = "SITE_CODE", length = 15)
     private String siteCode;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "APQ_DATE_CREAT", length = 7)
     private Date apqDateCreat;
+    @Column(name = "MFG_PART_NUMBER", length = 50)
     private String mfgPartNumber;
+    @Column(name = "APQ_PN", length = 50)
     private String apqPn;
+    @Column(name = "APQ_PN_REV", length = 20)
     private String apqPnRev;
+    @Column(name = "APQ_COMMODITY", length = 81)
     private String apqCommodity;
+    @Column(name = "APQ_MODEL_NUMBER", length = 50)
     private String apqModelNumber;
+    @Column(name = "APQ_PART_CRITICALITY", length = 15)
     private String apqPartCriticality;
+    @Column(name = "APQ_MSL_LEVEL", length = 2)
     private String apqMslLevel;
+    @Column(name = "PRODUCT_GROUP", length = 16)
     private String productGroup;
+    @Column(name = "PRODUCT_SUBGROUP", length = 10)
     private String productSubgroup;
+    @Column(name = "ALTERNATE", length = 60)
     private String alternate;
+    @Column(name = "APQ_CONTRACT", length = 130)
     private String apqContract;
+    @Column(name = "APQ_PROJECT", length = 50)
     private String apqProject;
+    @Column(name = "APQ_PRIORITY", length = 30)
     private String apqPriority;
+    @Column(name = "APQ_PROGRAMCODE", length = 20)
     private String apqProgramcode;
+    @Column(name = "APQ_DRAW_NUM", length = 30)
     private String apqDrawNum;
+    @Column(name = "APQ_DRAW_REV", length = 10)
     private String apqDrawRev;
+    @Column(name = "PLANNER", length = 12)
     private String planner;
+    @Column(name = "APQ_BUYER", length = 12)
     private String apqBuyer;
+    @Column(name = "APQ_INSPECTOR", length = 8)
     private String apqInspector;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "CUSTOMER_NUMBER", length = 30)
     private String customerNumber;
+    @Column(name = "SALES_ORDER_NUMBER", length = 20)
     private String salesOrderNumber;
+    @Column(name = "SALES_ORDER_LINE_NUMBER", length = 10)
     private String salesOrderLineNumber;
   @JsonSerialize(using= JsonDateSerializer.class)
   @JsonDeserialize(using= JsonDateDeserializer.class)
+    @Column(name = "DUE_DATE", length = 7)
     private Date dueDate;
   @JsonSerialize(using= JsonDateSerializer.class)
   @JsonDeserialize(using= JsonDateDeserializer.class)
+    @Column(name = "APQ_EXTENSION", length = 7)
     private Date apqExtension;
+    @Column(name = "SCHEDULE_STATUS", length = 10)
     private String scheduleStatus;
+    @Column(name = "CATEGORY", length = 30)
     private String category;
+    @Column(name = "OWNER", length = 8)
     private String owner;
+    @Column(name = "PROCESSING_MTSN", nullable = false)
     private long processingMtsn;
+    @Column(name = "PROCESSING_ATTACH_GRP", nullable = false)
     private long processingAttachGrp;
+    @Column(name = "IS_PROCESSING_TEXT_REVISED", nullable = false, length = 1)
     private String isProcessingTextRevised;
+    @Column(name = "IS_PROCESSING_ATTACH_REVISED", nullable = false, length = 1)
     private String isProcessingAttachRevised;
+    @Column(name = "RISK_MTSN")
     private Long riskMtsn;
+    @Column(name = "RISK_ATTACHMENT_GRP", nullable = false)
     private long riskAttachmentGrp;
+    @Column(name = "RISK_ASSESSMENT_LEVEL", length = 20)
     private String riskAssessmentLevel;
+    @Column(name = "RISK_COMPLETED", nullable = false, length = 1)
     private String riskCompleted;
+    @Column(name = "RISK_COMPLETED_BY", length = 8)
     private String riskCompletedBy;
+    @Column(name = "IS_RISK_TEXT_REVISED", nullable = false, length = 1)
     private String isRiskTextRevised;
+    @Column(name = "IS_RISK_ATTACHMENT_REVISED", nullable = false, length = 1)
     private String isRiskAttachmentRevised;
   @JsonSerialize(using= UTCDateSerializer.class)
   @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_RISK_COMPLETED", length = 7)
     private Date dateRiskCompleted;
+    @Column(name = "TASK_PLAN_COMPLETE", nullable = false, length = 1)
     private String taskPlanComplete;
+    @Column(name = "APPROVAL_MTSN")
     private Long approvalMtsn;
+    @Column(name = "ATTACH_GRP_APPR", nullable = false)
     private long attachGrpAppr;
+    @Column(name = "IS_APPROVAL_TEXT_REVISED", nullable = false, length = 1)
     private String isApprovalTextRevised;
+    @Column(name = "IS_APPROVAL_ATTACHMENT_REVISED", nullable = false, length = 1)
     private String isApprovalAttachmentRevised;
+    @Column(name = "APQ_DOCUMENT_COMPLETED", nullable = false, length = 1)
     private String apqDocumentCompleted;
+    @Column(name = "CLOSURE_MTSN", nullable = false)
     private long closureMtsn;
+    @Column(name = "CLOSURE_ATTACHMENT_GRP", nullable = false)
     private long closureAttachmentGrp;
+    @Column(name = "IS_CLOSURE_TEXT_REVISED", nullable = false, length = 1)
     private String isClosureTextRevised;
+    @Column(name = "IS_CLOSURE_ATTACHMENT_REVISED", nullable = false, length = 1)
     private String isClosureAttachmentRevised;
   @JsonSerialize(using= UTCDateSerializer.class)
   @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "PROCESS_DATE_WP", length = 7)
     private Date processDateWp;
   @JsonSerialize(using= UTCDateSerializer.class)
   @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "PROCESS_DATE_APPR", length = 7)
     private Date processDateAppr;
   @JsonSerialize(using= UTCDateSerializer.class)
   @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "PROCESS_DATE_WCL", length = 7)
     private Date processDateWcl;
   @JsonSerialize(using= UTCDateSerializer.class)
   @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "PROCESS_DATE_CLS", length = 7)
     private Date processDateCls;
   @JsonSerialize(using= UTCDateSerializer.class)
   @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "NEXT_ESC_DATE", length = 7)
     private Date nextEscDate;
+    @Column(name = "LAST_ESC_LOGINID", length = 8)
     private String lastEscLoginid;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "APQ_RECORD_PK")
     private long apqRecordPk;
 
     //non-db field(s)
+    @Transient
     private String customerName;
 
   public long getApqsn() {

@@ -3,14 +3,35 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_GT_TST_STATION")
 public class StgGtTstStation extends StgBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "STG_GT_TST_STATION_PK")
     private long stgGtTstStationPk;
+    @Column(name = "TOOL_NUM", nullable = false, length = 32)
     private String toolNum;
+    @Column(name = "SUB_TOOL_NUM", nullable = false, length = 32)
     private String subToolNum;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
+    @Column(name = "DATE_MODIFIED", length = 8)
     private Date dateModified;
+    @Column(name = "REASON_MODIFIED", length = 1)
     private String reasonModified;
+    @Column(name = "HOST_LAST_IMPORT_DATE", length = 8)
     private Date hostLastImportDate;
+    @Column(name = "HOST_MRP_TYPE", nullable = false, length = 20)
     private String hostMrpType;
 
     public String getToolNum() {

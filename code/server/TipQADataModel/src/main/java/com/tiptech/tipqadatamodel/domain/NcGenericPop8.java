@@ -1,27 +1,61 @@
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "NC_GENERIC_POP8")
 public class NcGenericPop8 extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NC_GENERIC_POP8_PK")
     private long ncGenericPop8Pk;
+    @Column(name = "NCSN", nullable = false)
     private long ncsn;
+    @Column(name = "NC_LETTER", nullable = false, length = 2)
     private String ncLetter;
+    @Column(name = "WORK_CENTER_RESP", length = 30)
     private String workCenter;
+    @Column(name = "NC_LETTER_ORD")
     private long ncLetterOrd;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "COM_OR_MIL", length = 3)
     private String comOrMil;
+    @Column(name = "EFFECTIVITY", length = 6)
     private String effectivity;
+    @Column(name = "ELCTRCL_ELCTRNC", length = 10)
     private String elctrclElctrcl;
+    @Column(name = "ESCAPE_TYPE", length = 3)
     private String escapeType;
+    @Column(name = "INSPECTION_TYPE", length = 4)
     private String inspectionType;
+    @Column(name = "NC_BAR_CODE")
     private Long ncBarCode;
+    @Column(name = "OBSERVATION_CODE", length = 5)
     private String observationCode;
+    @Column(name = "PICKUP_NBR", length = 7)
     private String pickupNbr;
+    @Column(name = "OPTIONAL1", length = 20)
     private String optional1;
+    @Column(name = "OPTIONAL2", length = 20)
     private String optional2;
+    @Column(name = "PRODUCTION_ORDER", length = 20)
     private String productionOrder;
+    @Column(name = "RESP_FOR_DEFECT", length = 6)
     private String respForDefect;
+    @Column(name = "RESP_FOR_ESCAPE", length = 6)
     private String respForEscape;
+    @Column(name = "RESPONSIBLE_QC")
     private Long responsibleQc;
+    @Column(name = "REWORK_REQ", length = 1)
     private String reworkReq;
+    @Column(name = "SHOP_RESP", length = 1)
     private String shopResp;
 
     public long getNcGenericPop8Pk() {

@@ -13,72 +13,133 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "APQ_TASK_PLAN_HIST")
 public class ApqTaskPlanHist extends DomainBase {
+    @Column(name = "TPSN", nullable = false)
     private long tpsn;
+    @Column(name = "PARENT_TPSN", nullable = false)
     private long parentTpsn;
+    @Column(name = "APQSN", nullable = false)
     private long apqsn;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "TASK_CODE", length = 10)
     private String taskCode;
+    @Column(name = "TASK_DESC", length = 50)
     private String taskDesc;
+    @Column(name = "TASK_PLAN_MTSN")
     private Long taskPlanMtsn;
+    @Column(name = "ATTACH_GRP_TASK_PLAN", nullable = false)
     private long attachGrpTaskPlan;
+    @Column(name = "IS_TASK_PLAN_TEXT_REVISED", nullable = false, length = 1)
     private String isTaskPlanTextRevised;
+    @Column(name = "TASK_COMPLETE", nullable = false, length = 1)
     private String taskComplete;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_COMPLETED", length = 7)
     private Date dateCompleted;
+    @Column(name = "COMPLETED_BY", length = 8)
     private String completedBy;
+    @Column(name = "INSPECT_COMPLETE", nullable = false, length = 1)
     private String inspectComplete;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_INSPECTED", length = 7)
     private Date dateInspected;
+    @Column(name = "INSPECTED_BY", length = 8)
     private String inspectedBy;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "TASK_ID")
     private Long taskId;
+    @Column(name = "PREDECESSOR_ID")
     private Long predecessorId;
+    @Column(name = "ASSIGN_TO", length = 8)
     private String assignTo;
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
+    @Column(name = "DATE_ACTION_DUE", length = 7)
     private Date dateActionDue;
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
+    @Column(name = "DATE_EXTENDED", length = 7)
     private Date dateExtended;
+    @Column(name = "EXTENDED_BY", length = 8)
     private String extendedBy;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @Column(name = "NEXT_ESC_DATE", length = 7)
     private Date nextEscDate;
+    @Column(name = "LAST_ESC_LOGINID", length = 8)
     private String lastEscLoginid;
+    @Column(name = "TASK_SEQUENCE")
     private Long taskSequence;
+    @Column(name = "RESULT_MTSN")
     private Long resultMtsn;
+    @Column(name = "ATTACH_GRP_RESULT", nullable = false)
     private long attachGrpResult;
+    @Column(name = "IS_RESULT_TEXT_REVISED", nullable = false, length = 1)
     private String isResultTextRevised;
+    @Column(name = "ESCSN")
     private Long escsn;
+    @Column(name = "IS_HEADER", nullable = false, length = 1)
     private String isHeader;
+    @Column(name = "PERCENT_COMPLETE")
     private BigDecimal percentComplete;
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
+    @Column(name = "SCHEDULED_START_DATE", length = 7)
     private Date scheduledStartDate;
+    @Column(name = "RISK_ASSESSMENT_LEVEL", length = 20)
     private String riskAssessmentLevel;
+    @Column(name = "OCCURRENCE")
     private BigDecimal occurrence;
+    @Column(name = "ORGANIZATION")
     private BigDecimal organization;
+    @Column(name = "EFFECTIVENESS")
     private BigDecimal effectiveness;
+    @Column(name = "DAYS_REQUIRED")
     private long daysRequired;
+    @Column(name = "RISK_DESC", length = 60)
     private String riskDesc;
+    @Column(name = "RISK_MITIGATIONS", length = 60)
     private String riskMitigations;
+    @Column(name = "APQ_TASK_PLAN_PK", nullable = false)
     private long apqTaskPlanPk;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+
+    @Column(name = "APQ_TASK_PLAN_HIST_PK")
     private long apqTaskPlanHistPk;
+    @Column(name = "SCHEDULE_STATUS", length = 8)
     private String scheduleStatus;
+    @Column(name = "RISK_ASSESSMENT_REQ", nullable = false, length = 1)
     private String riskAssessmentReq;
 
+    @Column(name = "APPROVAL_REQUIRED", nullable = false, length = 1)
     private String approvalRequired;
+    @Column(name = "APPROVED_BY", length = 8)
     private String approvedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_APPROVED", length = 7)
     private Date dateApproved;
+    @Column(name = "REASON_DATE_EXTENDED", length = 255)
     private String reasonDateExtended;
 
     public String getRiskAssessmentReq() {

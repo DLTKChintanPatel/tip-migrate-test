@@ -3,10 +3,18 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class GUiLayoutId implements Serializable {
+    @Column(name = "SCREEN_NAME", nullable = false, length = 80)
     private String screenName;
+    @Column(name = "TYPE_CODE", nullable = false, length = 30)
     private String typeCode;
+    @Column(name = "TYPE_REV", nullable = false)
     private long typeRev;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
     public GUiLayoutId() {

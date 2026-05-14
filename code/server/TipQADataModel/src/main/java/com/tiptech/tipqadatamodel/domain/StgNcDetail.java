@@ -18,33 +18,68 @@ import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_NC_DETAIL")
 public class StgNcDetail extends StgBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "DETAIL_ID")
     private long detailId;
+    @Column(name = "HEADER_ID", nullable = false)
     private long headerId;
+    @Column(name = "DETAIL_TYPE", nullable = false, length = 1)
     private String detailType;
+    @Column(name = "NC_LETTER", nullable = false, length = 2)
     private String ncLetter;
+    @Column(name = "LINE_NUMBER")
     private Long lineNumber;
+    @Column(name = "LINE_QTY")
     private BigDecimal lineQty;
+    @Column(name = "CAUSE_CODE", length = 3)
     private String causeCode;
+    @Column(name = "DISPOSITION", length = 3)
     private String disposition;
+    @Column(name = "DEFECT_CODE", length = 8)
     private String defectCode;
+    @Column(name = "LOGINID", length = 8)
     private String loginid;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "NDATE", length = 7)
     private Date ndate;
+    @Column(name = "DEFECT_QTY")
     private BigDecimal defectQty;
+    @Column(name = "PHYSICAL_QTY")
     private BigDecimal physicalQty;
+    @Column(name = "COMPONENT_PN", length = 50)
     private String componentPn;
+    @Column(name = "COMPONENT_SN", length = 40)
     private String componentSn;
+    @Column(name = "ATTACHMENT_GRP")
     private Long attachmentGrp;
+    @Column(name = "PROCESS_CODE", length = 20)
     private String processCode; 
+    @Column(name = "REFERENCE_DESIGNATOR", length = 255)
     private String referenceDesignator;
+    @Column(name = "CORR_CODE", length = 4)
     private String corrCode;
 
+    @Transient
     private String ncDesc;
+    @Transient
     private String correctiveActionDescription;
+    @Transient
     private String causeDescription;
+    @Transient
     private String dispDescription;
+    @Transient
     private String clsCommentsText;
 
     @JsonIgnore
@@ -79,6 +114,7 @@ public class StgNcDetail extends StgBase {
 
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "HOST_LAST_IMPORT_DATE", nullable = false, length = 8)
     private Date hostLastImportDate;
 
 

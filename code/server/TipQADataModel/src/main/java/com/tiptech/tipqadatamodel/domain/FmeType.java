@@ -10,100 +10,204 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "FME_TYPE")
 public class FmeType extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "FME_TYPE_PK")
     private long fmeTypePk;
+    @Column(name = "TYPE", nullable = false, length = 2)
     private String type;
+    @Column(name = "TYPE_REV", nullable = false)
     private long typeRev;
+    @Column(name = "TYPE_DESC", length = 30)
     private String typeDesc;
+    @Column(name = "FME_STYLE", length = 50)
     private String fmeStyle;
+    @Column(name = "ALW_VD_FROM_NEW", nullable = false, length = 1)
     private String alwVdFromNew;
+    @Column(name = "ALW_VD_FROM_WP", nullable = false, length = 1)
     private String alwVdFromWp;
+    @Column(name = "ALW_VD_FROM_WA", nullable = false, length = 1)
     private String alwVdFromWa;
+    @Column(name = "ALW_VD_FROM_WCL", nullable = false, length = 1)
     private String alwVdFromWcl;
+    @Column(name = "ALW_VD_FROM_CLS", nullable = false, length = 1)
     private String alwVdFromCls;
+    @Column(name = "RESTRICT_TASK_COMPLETION", nullable = false, length = 1)
     private String restrictTaskCompletion;
+    @Column(name = "EDIT_TASK_PLAN_DATE_COMPLETE", nullable = false, length = 1)
     private String editTaskPlanDateComplete;
+    @Column(name = "ACTIVATE_PARALLEL_EMAILS", nullable = false, length = 1)
     private String activateParallelEmails;
+    @Column(name = "RESTRICT_CLS", nullable = false, length = 1)
     private String restrictCls;
+    @Column(name = "ALW_RVRS_FROM_CLS", nullable = false, length = 1)
     private String alwRvrsFromCls;
+    @Column(name = "RVRS_CMNT_PRMPT", nullable = false, length = 1)
     private String rvrsCmntPrmpt;
+    @Column(name = "FORCE_REVERSE_COMMENT", nullable = false, length = 1)
     private String forceReverseComment;
+    @Column(name = "REAS_CMNT_PRMPT", length = 1)
     private String reasCmntPrmpt;
+    @Column(name = "FORCE_REASSIGN_COMMENT", nullable = false, length = 1)
     private String forceReassignComment;
+    @Column(name = "RESET_ESC_IF_REASSIGN", nullable = false, length = 1)
     private String resetEscIfReassign;
+    @Column(name = "LIMIT_REASSIGN_TO_AUTHOR", nullable = false, length = 1)
     private String limitReassignToAuthor;
+    @Column(name = "SEND_EMAIL_REASSIGNED", nullable = false, length = 1)
     private String sendEmailReassigned;
+    @Column(name = "NOTIFI_TEMPLT_REASSIGNED", length = 100)
     private String notifiTempltReassigned;
+    @Column(name = "ESC_NOTIFY_NEW")
     private Long escNotifyNew;
+    @Column(name = "ESC_OVERDUE_NEW")
     private Long escOverdueNew;
+    @Column(name = "ESC_NOTIFY_WP")
     private Long escNotifyWp;
+    @Column(name = "ESC_OVERDUE_WP")
     private Long escOverdueWp;
+    @Column(name = "ESC_NOTIFY_WA")
     private Long escNotifyWa;
+    @Column(name = "ESC_OVERDUE_WA")
     private Long escOverdueWa;
+    @Column(name = "ESC_NOTIFY_WCL")
     private Long escNotifyWcl;
+    @Column(name = "ESC_OVERDUE_WCL")
     private Long escOverdueWcl;
+    @Column(name = "NOTIFI_TEMPLT_WARN_USER", length = 100)
     private String notifiTempltWarnUser;
+    @Column(name = "NOTIFI_TEMPLT_ESCALATION", length = 100)
     private String notifiTempltEscalation;
+    @Column(name = "NOTI_TEMPLT_ASSIGNED", length = 100)
     private String notiTempltAssigned;
+    @Column(name = "REQ_TASK_ACTION_DUE_DATE", nullable = false, length = 1)
     private String reqTaskActionDueDate;
+    @Column(name = "SEND_TASK_EMAIL_ASSIGNED", nullable = false, length = 1)
     private String sendTaskEmailAssigned;
+    @Column(name = "SEND_TASK_EMAIL_PRIOR", nullable = false, length = 1)
     private String sendTaskEmailPrior;
+    @Column(name = "NOTIFI_TEMPLT_TASK_COMPLETED", length = 100)
     private String notifiTempltTaskCompleted;
+    @Column(name = "COMMENTS_MTSN")
     private Long commentsMtsn;
+    @Column(name = "ATTACHMENT_GRP", nullable = false)
     private long attachmentGrp;
+    @Column(name = "FORCE_FME_SUMMARY", nullable = false, length = 1)
     private String forceFmeSummary;
+    @Column(name = "LOCK_SUPPLIER_FLD", nullable = false, length = 1)
     private String lockSupplierFld;
+    @Column(name = "LOCK_PN_FLD", nullable = false, length = 1)
     private String lockPnFld;
+    @Column(name = "LOCK_CONTRACT_FLD", nullable = false, length = 1)
     private String lockContractFld;
+    @Column(name = "LOCK_PROJECT_FLD", nullable = false, length = 1)
     private String lockProjectFld;
+    @Column(name = "LOCK_PO_FLD", nullable = false, length = 1)
     private String lockPoFld;
+    @Column(name = "LOCK_PLANNER_FLD", nullable = false, length = 1)
     private String lockPlannerFld;
+    @Column(name = "LOCK_PROGRAM_FLD", nullable = false, length = 1)
     private String lockProgramFld;
+    @Column(name = "LOCK_CUSTOMER_NUMBER", nullable = false, length = 1)
     private String lockCustomerNumber;
+    @Column(name = "LOCK_PO_LINE_FLD", nullable = false, length = 1)
     private String lockPoLineFld;
+    @Column(name = "LOCK_SITE_CODE", nullable = false, length = 1)
     private String lockSiteCode;
+    @Column(name = "LOCK_BUYER_FLD", nullable = false, length = 1)
     private String lockBuyerFld;
+    @Column(name = "PO_NUMBER_VALIDATE", nullable = false, length = 1)
     private String poNumberValidate;
+    @Column(name = "SN_VALIDATE", nullable = false, length = 1)
     private String snValidate;
+    @Column(name = "PN_VALIDATE", nullable = false, length = 1)
     private String pnValidate;
+    @Column(name = "CONTRACT_VALIDATE", nullable = false, length = 1)
     private String contractValidate;
+    @Column(name = "PROJECT_VALIDATE", nullable = false, length = 1)
     private String projectValidate;
+    @Column(name = "CUSTOMER_NUMBER_VALIDATE", nullable = false, length = 1)
     private String customerNumberValidate;
+    @Column(name = "PROGRAM_VALIDATE", nullable = false, length = 1)
     private String programValidate;
+    @Column(name = "OWNER_VALIDATE", nullable = false, length = 1)
     private String ownerValidate;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
+    @Column(name = "TYPE_ORDER")
     private Long typeOrder;
+    @Column(name = "AUTO_ASSIGN_AUTHOR_WA", nullable = false, length = 1)
     private String autoAssignAuthorWa;
+    @Column(name = "AUTO_ASSIGN_AUTHOR_WCL", nullable = false, length = 1)
     private String autoAssignAuthorWcl;
+    @Column(name = "USE_EMAIL_FOR_FME", nullable = false, length = 1)
     private String useEmailForFme;
+    @Column(name = "RISK_PRIORITY_MED_THRES")
     private Long riskPriorityMedThres;
+    @Column(name = "RISK_PRIORITY_HIGH_THRES")
     private Long riskPriorityHighThres;
+    @Column(name = "RISK_PRIORITY_EXTR_THRES")
     private Long riskPriorityExtrThres;
+    @Column(name = "RISK_PRIORITY_LOW_COLOR", length = 7)
     private String riskPriorityLowColor;
+    @Column(name = "RISK_PRIORITY_MED_COLOR", length = 7)
     private String riskPriorityMedColor;
+    @Column(name = "RISK_PRIORITY_HIGH_COLOR", length = 7)
     private String riskPriorityHighColor;
+    @Column(name = "RISK_PRIORITY_EXTR_COLOR", length = 7)
     private String riskPriorityExtrColor;
+    @Column(name = "RISK_PRIORITY_LOW_CA_REQ", nullable = false, length = 1)
     private String riskPriorityLowCaReq;
+    @Column(name = "RISK_PRIORITY_MED_CA_REQ", nullable = false, length = 1)
     private String riskPriorityMedCaReq;
+    @Column(name = "RISK_PRIORITY_HIGH_CA_REQ", nullable = false, length = 1)
     private String riskPriorityHighCaReq;
+    @Column(name = "RISK_PRIORITY_EXTR_CA_REQ", nullable = false, length = 1)
     private String riskPriorityExtrCaReq;
+    @Column(name = "LIMIT_TASK_PLAN_COMPLETE", nullable = false, length = 1)
     private String limitTaskPlanComplete;
+    @Column(name = "SPECIFIED_RPN", nullable = false)
     private Long specifiedRpn;
+    @Column(name = "REQ_ALL_LINKED_CA_CLS", nullable = false, length = 1)
     private String reqAllLinkedCaCls;
+    @Column(name = "ALW_TASK_PLAN_COMPLETE_WO_CA", nullable = false, length = 1)
     private String alwTaskPlanCompleteWoCa;
+    @Column(name = "REQ_CLS_CA_FOR_TASK_PLAN_COMP", nullable = false, length = 1)
     private String reqClsCaForTaskPlanComp;
+    @Column(name = "TRANSFER_TEXT_FOR_CA", nullable = false, length = 1)
     private String transferTextForCa;
+    @Column(name = "USE_FME_TYPE_TO_CA_TYPE_REL", nullable = false, length = 1)
     private String useFmeTypeToCaTypeRel;
+    @Column(name = "DETECTION_CONTROL_VAL", nullable = false, length = 1)
     private String detectionControlVal;
+    @Column(name = "PREVENTION_CONTROL_VAL", nullable = false, length = 1)
     private String preventionControlVal;
+    @Column(name = "FAILURE_MODE_VAL", nullable = false, length = 1)
     private String failureModeVal;
+    @Column(name = "USING_CA_TRACE", nullable = false, length = 1)
     private String usingCaTrace;
+    @Column(name = "REQUIRE_COMMENT_ON_DATE_EXTENDED", nullable = false, length = 1)
     private String requireCommentOnDateExtended;
+    @Column(name = "CUSTOMER_NAME_VALIDATE", length = 1)
     private String customerNameValidate;
+    @Column(name = "LOCK_CUSTOMER_NAME", nullable = false, length = 1)
     private String lockCustomerName;
 
     public String getFailureModeVal() {

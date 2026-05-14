@@ -14,28 +14,20 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.w3c.dom.Document;
-import org.w3c.dom.Element;
-import org.w3c.dom.NodeList;
 
 import jakarta.persistence.Basic;
 import jakarta.persistence.Column;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Lob;
+import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.Transient;
 import jakarta.xml.bind.annotation.XmlRootElement;
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-import java.io.ByteArrayInputStream;
-import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
-import java.nio.charset.StandardCharsets;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -48,14 +40,20 @@ import java.util.Objects;
 /**
  * @author mob
  */
+@MappedSuperclass
 @XmlRootElement(name = "StgBase")
 public class StgBase extends DomainBase {
 
+    @Transient
     private EnumTypes.AGENT_STAT agentStat;
 
-    private String businessUnit;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
+    protected String businessUnit;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
+    @Column(name = "TRANS_TYPE", nullable = false, length = 1)
     private String transType;
+    @Column(name = "ERROR_CODE")
     private Integer errorCode;
 
     @JsonIgnore
@@ -64,7 +62,7 @@ public class StgBase extends DomainBase {
     @Column(name = "ERROR_MSG", columnDefinition = "CLOB", nullable = true)
     private Clob errorMsgClob;
 
-    // Non-DB field
+    @Transient
     private String errorMsg;
     private static Map<String, List<ClassProperties> > savedClassProperties = new HashMap<>();
     final static Logger logger = LogManager.getLogger(StgBase.class);
@@ -180,45 +178,38 @@ public class StgBase extends DomainBase {
         return result;
     }
 
-    ///todo Remove the method and the call of the method once TWJ-775 is resolved
-    private InputStream getHBMFileAsInputStream(String filePath) throws Exception {
-        ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-        String hbmAsTxt = "";
-        InputStream inputStream = classLoader.getResourceAsStream(filePath);
-        hbmAsTxt = IOUtils.toString(inputStream, StandardCharsets.UTF_8);
-        hbmAsTxt = hbmAsTxt.replace("SYSTEM \"classpath://org/hibernate/hibernate-mapping-3.0.dtd\"", "");
-        return new ByteArrayInputStream(hbmAsTxt.getBytes());
-    }
-
     private List<ClassProperties> getColumnPropertyForObject(ClassValidationDTO classValidationDTO) throws Exception {
         Object object = classValidationDTO.getObject();
         List<ClassProperties> classProperties = new ArrayList<>();
-        String domainBaseName = object.getClass().getSimpleName() + ".hbm.xml";
-        String keyForObject = generateKeyForClassPropertes(classValidationDTO.getAgentInfo(), domainBaseName);
-        if(savedClassProperties.containsKey(keyForObject)) {
+        String keyForObject = generateKeyForClassPropertes(classValidationDTO.getAgentInfo(),
+                object.getClass().getSimpleName());
+        if (savedClassProperties.containsKey(keyForObject)) {
             return savedClassProperties.get(keyForObject);
         }
-        String domainPath = File.separator + "com" + File.separator + "tiptech" + File.separator + "tipqadatamodel" +
-                File.separator + "domain" + File.separator + domainBaseName;
 
-        InputStream targetStream = getHBMFileAsInputStream(domainPath);
-        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-        DocumentBuilder builder = factory.newDocumentBuilder();
+        Class<?> curClass = object.getClass();
+        while (curClass != null && !Object.class.equals(curClass)) {
+            for (Field field : curClass.getDeclaredFields()) {
+                if (!String.class.equals(field.getType())) continue;
+                if (field.isAnnotationPresent(Transient.class)) continue;
+                Column col = field.getAnnotation(Column.class);
+                if (col == null) continue;
 
-        Document doc = builder.parse(targetStream);
-        doc.getDocumentElement().normalize();
-        Element classNode = (Element) doc.getElementsByTagName("class").item(0);
+                String propertyName = field.getName();
+                if (classValidationDTO.getPropertiesToSkip() != null &&
+                        classValidationDTO.getPropertiesToSkip().contains(propertyName)) continue;
 
-
-        NodeList propertyList = classNode.getElementsByTagName("property");
-
-        for (int i = 0; i < propertyList.getLength(); i++) {
-            Element columnElement = (Element) propertyList.item(i);
-            ClassProperties property = getPropertiesFromElement(columnElement, classValidationDTO);
-            if (property != null) {
-                classProperties.add(property);
+                String columnName = col.name().isEmpty() ? propertyName.toUpperCase() : col.name();
+                int length = col.length();
+                boolean required = !col.nullable();
+                if (classValidationDTO.getNotNullProperties() != null) {
+                    required = required || classValidationDTO.getNotNullProperties().contains(propertyName);
+                }
+                classProperties.add(new ClassProperties(propertyName, columnName, length, required));
             }
+            curClass = curClass.getSuperclass();
         }
+
         savedClassProperties.put(keyForObject, classProperties);
         return classProperties;
     }
@@ -230,28 +221,6 @@ public class StgBase extends DomainBase {
                     domainBaseName;
         return key;
     }
-    private ClassProperties getPropertiesFromElement(Element columnElement,ClassValidationDTO classValidationDTO) throws Exception {
-        String dataType = columnElement.getAttribute("type");
-        String propertyName = columnElement.getAttribute("name");
-        if(!"string".equals(dataType) || (classValidationDTO.getPropertiesToSkip() != null && classValidationDTO.getPropertiesToSkip().contains(propertyName))) {
-            return null;
-        }
-        Element c = (Element) columnElement.getElementsByTagName("column").item(0);
-        String columnName = c.getAttribute("name");
-        String columnSize = null;
-        columnSize = c.getAttribute("length");
-        boolean nullable = true;
-        if(classValidationDTO.getNotNullProperties()!=null){
-           nullable = classValidationDTO.getNotNullProperties().indexOf(propertyName) == -1;
-        }
-        boolean isNullable = nullable && c.getAttribute("not-null").isEmpty();
-
-        if (columnSize.isEmpty()) {
-            columnSize = "255";
-        }
-        return new ClassProperties(propertyName, columnName, Integer.parseInt(columnSize), !isNullable);
-    }
-
     public String validate(String propName, String value, int length, boolean required, long logId,
                            AgentInfoDTO agentInfo, AgentLog agentLog) throws SQLException, IOException {
         String response = value;

@@ -1,12 +1,30 @@
 // LINT_TAG DEBA8BA5953CEBE7E1CD5984DCDEE524032E3EBF4031EA52050A345AE2B2B1E7
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "APQ_GRP_TO_ATTACH")
 public class ApqGrpToAttach extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "APQ_GRP_TO_ATTACH_PK")
     private long apqGrpToAttachPk;
+    @Column(name = "ATTACHMENT_GRP", nullable = false)
     private long attachmentGrp;
+    @Column(name = "AT_SN", nullable = false)
     private long atSn;
+    @Column(name = "AT_REV", nullable = false)
     private long atRev;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
     public ApqGrpToAttach() {

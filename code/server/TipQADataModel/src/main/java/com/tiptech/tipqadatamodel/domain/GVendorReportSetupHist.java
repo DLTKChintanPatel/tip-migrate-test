@@ -3,26 +3,58 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_VENDOR_REPORT_SETUP_HIST")
 public class GVendorReportSetupHist extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_VENDOR_REPORT_SETUP_HIST_PK")
     private long GVendorReportSetupHistPk;
+    @Column(name = "SUPPLIER_REVISION", nullable = false)
     private long supplierRevision;
+    @Column(name = "G_VENDOR_REPORT_SETUP_PK", nullable = false)
     private long GVendorReportSetupPk;
+    @Column(name = "SUPPLIER", nullable = false, length = 30)
     private String supplier;
+    @Column(name = "SITE_CODE", nullable = false, length = 15)
     private String siteCode;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "V_QUAL_LAST", length = 30)
     private String VQualLast;
+    @Column(name = "V_QUAL_EMAIL", length = 100)
     private String VQualEmail;
+    @Column(name = "DLVR_PRFM_TRGT")
     private BigDecimal dlvrPrfmTrgt;
+    @Column(name = "QLTY_PRFM_TRGT")
     private BigDecimal qltyPrfmTrgt;
+    @Column(name = "LETTER_GROUP", length = 3)
     private String letterGroup;
+    @Column(name = "DEST_BY_PRINTER", nullable = false, length = 1)
     private String destByPrinter;
+    @Column(name = "DEST_BY_EMAIL", nullable = false, length = 1)
     private String destByEmail;
+    @Column(name = "DEST_BY_FAX", nullable = false, length = 1)
     private String destByFax;
+    @Column(name = "USE_ALERT_RATING", nullable = false, length = 1)
     private String useAlertRating;
+    @Column(name = "RATING_ALERT_USER", length = 8)
     private String ratingAlertUser;
+    @Column(name = "ALERT_RATING_PERCNT")
     private BigDecimal alertRatingPercnt;
+    @Column(name = "ALERT_USE_RATE", nullable = false, length = 3)
     private String alertUseRate;
+    @Column(name = "V_QUAL_FIRST", length = 20)
     private String VQualFirst;
 
     public long getGVendorReportSetupHistPk() {

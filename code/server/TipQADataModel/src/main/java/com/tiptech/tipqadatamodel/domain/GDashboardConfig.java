@@ -11,36 +11,75 @@ import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author prashant
  */
+@Entity
+@Table(name = "G_DASHBOARD_CONFIG")
 public class GDashboardConfig extends DomainBase {
 
+    @Column(name = "ITEM_ID", nullable = false)
     private long itemId;
+    @Column(name = "DESCRIPTION", length = 50)
     private String description;
+    @Column(name = "ALERT_HIGH")
     private Long alertHigh;
+    @Column(name = "ALERT_LOW")
     private Long alertLow;
+    @Column(name = "ALARM_HIGH")
     private Long alarmHigh;
+    @Column(name = "ALARM_LOW")
     private Long alarmLow;
+    @Column(name = "PERIOD", length = 10)
     private String period;
+    @Column(name = "PERIOD_TYPE", length = 10)
     private String periodType;
+    @Column(name = "TREND_AVERAGE", length = 10)
     private String trendAverage;
+    @Column(name = "TREND_SUM", length = 10)
     private String trendSum;
+    @Transient
     private String drillDownTable;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_DASHBOARD_CONFIG_PK")
     private long gDashboardConfigPk;
+    @Lob
+    @Column(name = "QUERY")
     private Clob query;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "SCHEDULE_TYPE", length = 10)
     private String scheduleType;
+    @Column(name = "SCHEDULE_INTERVAL", length = 20)
     private String scheduleInterval;
+    @Column(name = "LAST_RUN_TIME", length = 7)
     private Date lastRunTime;
+    @Column(name = "NEXT_START_TIME", length = 7)
     private Date nextStartTime;
+    @Column(name = "TREND_LOW")
     private BigDecimal trendLow;
+    @Column(name = "TREND_HIGH")
     private BigDecimal trendHigh;
+    @Column(name = "POINTS_TO_PLOT", nullable = false)
     private long pointsToPlot;
+    @Column(name = "POINTS_TO_SAVE", nullable = false)
     private long pointsToSave;
+    @Column(name = "EXECUTE_BUSINESS_UNIT", length = 3)
     private String executeBusinessUnit;
 
     public GDashboardConfig() {

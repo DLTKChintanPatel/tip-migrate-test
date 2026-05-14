@@ -9,20 +9,38 @@ package com.tiptech.tipqadatamodel.domain;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author mob
  */
+@Entity
+@Table(name = "RI_PO_LINE_SHIPMENT")
 public class RiPoLineShipment extends DomainBase {
+    @EmbeddedId
     private RiPoLineShipmentId riPoLineShipmentId;
+    @Transient
     private String businessUnit;
+    @Transient
     private String poNumber;
+    @Transient
     private long releaseNum;
+    @Transient
     private long poLine;
+    @Transient
     private long shipmentNum;
+    @Column(name = "SHIPMENT_QTY")
     private BigDecimal shipmentQty;
+    @Column(name = "SCHEDULE_DATE", length = 7)
     private Date scheduleDate;
+    @Column(name = "DATE_MRP_NEEDED", length = 7)
     private Date dateMrpNeeded;
+    @Column(name = "DATE_ORG_PROMISED", length = 7)
     private Date dateOrgPromised;
 
     public RiPoLineShipment() {

@@ -7,12 +7,25 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "SR_QIC_WEIGHTS")
 public class SrQicWeights extends DomainBase{
+    @EmbeddedId
     private SrQicWeightsId srQicWeightsId;
+    @Transient
     private String qicCode;
+    @Column(name = "QIC_WEIGHT", nullable = false)
     private Long qicWeight;
+    @Transient
     private String businessUnit;
+    @Transient
     private String srCategory;
 
     public SrQicWeights() {

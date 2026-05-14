@@ -6,20 +6,35 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 
 /**
  *
  * @author Paul
  */
 @Entity
+@Table(name = "Q_FIELD")
 public class QField extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "ID")
     private long id;
+    @Column(name = "DISPLAY_KEY", nullable = false, length = 50)
     private String displayKey;
+    @Column(name = "GROUPING_KEY", length = 50)
     private String groupingKey;
+    @Column(name = "Q_OP_GROUP_NAME", length = 20)
     private String qOpGroupName;
+    @Column(name = "DB_FIELD", nullable = false, length = 349)
     private String dbField;
+    @Column(name = "FORCE_UPPER", length = 1)
     private String forceUpper;
     
     public QField() {

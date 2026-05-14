@@ -1,11 +1,28 @@
 // LINT_TAG F77C0FADA5A31AE4AE38FA9CF1936EA8D009B5EDAAEEDA5A8FF9FEDCB4AC44EA
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "APQ_TYPE_RPT_TYPE_REL")
 public class ApqTypeRptTypeRel extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "APQ_TYPE_RPT_TYPE_REL_PK")
     private long apqTypeRptTypeRelPk;
+    @Column(name = "APQ_TYPE", nullable = false, length = 2)
     private String apqType;
+    @Column(name = "APQ_RPT_TYPE", nullable = false, length = 20)
     private String apqRptType;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "ORIG_BUSINESS_UNIT", length = 3)
     private String origBusinessUnit;
 
     public long getApqTypeRptTypeRelPk() {

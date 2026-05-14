@@ -3,9 +3,16 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class AcIdsBumAuditExtId implements Serializable {
+    @Column(name = "LOGINID", nullable = false, length = 8)
     private String loginid;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
 
     public AcIdsBumAuditExtId() {

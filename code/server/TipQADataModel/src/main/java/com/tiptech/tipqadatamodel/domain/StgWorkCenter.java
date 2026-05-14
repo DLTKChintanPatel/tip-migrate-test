@@ -3,10 +3,26 @@ package com.tiptech.tipqadatamodel.domain;
 
 import lombok.AllArgsConstructor;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 @AllArgsConstructor
+@Entity
+@Table(name = "STG_WORK_CENTER")
 public class StgWorkCenter extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "WORK_CENTER_ID")
     private long workCenterId;
+    @Column(name = "WORK_CENTER", nullable = false, length = 30)
     private String workCenter;
+    @Column(name = "WC_DESC", length = 40)
     private String wcDesc;
 
     public StgWorkCenter () {

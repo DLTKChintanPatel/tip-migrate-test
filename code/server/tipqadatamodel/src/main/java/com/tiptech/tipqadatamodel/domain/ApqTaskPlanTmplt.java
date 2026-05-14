@@ -1,12 +1,29 @@
 // LINT_TAG 5649597D11BD879867844EF9C6FFCE2372ACD9EFEF5B1DE238E7173C02B4E96D
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "APQ_TYPE_TASK_PLAN_TMPLT")
 public class ApqTaskPlanTmplt extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "APQ_TYPE_TASK_PLAN_TMPLT_PK")
     private long apqTypeTaskPlanTmpltPk;
+    @Column(name = "APQ_TYPE", nullable = false, length = 2)
     private String apqType;
+    @Column(name = "TEMPLATE_NAME", nullable = false, length = 30)
     private String templateName;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "ORIG_BUSINESS_UNIT", length = 3)
     private String origBusinessUnit;
 
     public long getApqTypeTaskPlanTmpltPk() {

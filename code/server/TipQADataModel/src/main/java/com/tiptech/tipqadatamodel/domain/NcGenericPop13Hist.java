@@ -7,42 +7,83 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "NC_GENERIC_POP13_HIST")
 public class NcGenericPop13Hist  extends DomainBase  {
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "COMSEC", nullable = false, length = 1)
     private String comsec;
+    @Column(name = "CUST_FURNISHED_NC", nullable = false, length = 1)
     private String custFurnishedNc;
+    @Column(name = "CUST_NC_NUMBER", length = 15)
     private String custNcNumber;
+    @Column(name = "CUST_SCAR_NUMBER", length = 15)
     private String custScarNumber;
 
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_EMAIL_SENT", length = 8)
     private Date dateEmailSent;
 
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 8)
     private Date dateModified;
 
+    @Column(name = "DEPARTMENT_RESP", length = 10)
     private String departmentResp;
+    @Column(name = "EMAIL_SENT", nullable = false, length = 1)
     private String emailSent;
+    @Column(name = "ESCAPE_TYPE", length = 3)
     private String escapeType;
+    @Column(name = "GFE_DD1149", nullable = false, length = 1)
     private String gfeDd1149;
+    @Column(name = "GFE_DD250", nullable = false, length = 1)
     private String gfeDd250;
+    @Column(name = "MACHINE_NUMBER", length = 8)
     private String machineNumber;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NC_GENERIC_POP13_HIST_PK")
     private long ncGenericPop13HistPk;
+    @Column(name = "NC_LETTER", nullable = false, length = 2)
     private String ncLetter;
+    @Column(name = "NC_LETTER_ORD")
     private long ncLetterOrd;
+    @Column(name = "NCSN", nullable = false)
     private long ncsn;
+    @Column(name = "OPERATION_NUMBER", length = 4)
     private String operationNumber;
+    @Column(name = "OPTIONAL1", length = 20)
     private String optional1;
+    @Column(name = "OPTIONAL2", length = 20)
     private String optional2;
+    @Column(name = "PART_NUMBER_OUT", length = 50)
     private String partNumberOut;
+    @Column(name = "RESP_FOR_DEFECT_1", length = 8)
     private String respForDefect1;
+    @Column(name = "RESP_FOR_DEFECT_2", length = 8)
     private String respForDefect2;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "REVISION_OUT", length = 10)
     private String revisionOut;
+    @Column(name = "SALES_ORDER", length = 30)
     private String salesOrder;
+    @Column(name = "SERIAL_NUMBER_OUT", length = 40)
     private String serialNumberOut;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
+    @Column(name = "WORK_CENTER_RESP", length = 30)
     private String workCenterResp;
 
     public String getBusinessUnit() {

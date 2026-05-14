@@ -8,16 +8,38 @@ package com.tiptech.tipqadatamodel.domain;
 
 import lombok.AllArgsConstructor;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 @AllArgsConstructor
+@Entity
+@Table(name = "STG_OPERATION")
 public class StgOperation extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "OPERATION_ID")
     private long operationId;
+    @Column(name = "OPERATION_CODE", nullable = false, length = 15)
     private String operationCode;
+    @Column(name = "DEPARTMENT_CODE", length = 10)
     private String departmentCode;
+    @Column(name = "OPERATION_DESC", length = 240)
     private String operationDesc;
+    @Column(name = "DEPARTMENT_ID")
     private Long departmentId;
+    @Column(name = "STANDARD_OPERATION_ID", nullable = false)
     private long standardOperationId;
+    @Column(name = "OP_CONTROL_INSPECTION", length = 1)
     private String opControlInspection;
+    @Column(name = "OP_CONTROL_MANUFACTURING", length = 1)
     private String opControlManufacturing;
+    @Column(name = "OP_CONTROL_OSP", length = 1)
     private String opControlOsp;
 
     public StgOperation() {

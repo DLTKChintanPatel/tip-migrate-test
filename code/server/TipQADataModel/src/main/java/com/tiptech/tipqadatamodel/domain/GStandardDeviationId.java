@@ -3,9 +3,16 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class GStandardDeviationId implements Serializable {
+    @Column(name = "SAMPLE_CODE", length = 1)
     private String sampleCode;
+    @Column(name = "INSPECTION_LEVEL", length = 20)
     private String inspectionLevel;
+    @Column(name = "BUSINESS_UNIT", length = 3)
     private String businessUnit;
 
     public GStandardDeviationId() {

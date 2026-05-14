@@ -4,8 +4,14 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class QTypeFieldsId implements Serializable {
+    @Column(name = "Q_TYPE", nullable = false, length = 20)
     private String qType;
+    @Column(name = "Q_FIELD_ID", nullable = false)
     private long qFieldId;
 
     public QTypeFieldsId() {

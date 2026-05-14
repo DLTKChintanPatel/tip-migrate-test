@@ -15,22 +15,37 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author mwi
  */
+@Entity
+@Table(name = "AC_EXPORT_CLASSIFICATION")
 public class AcExportClassification extends DomainBase{
 
+    @EmbeddedId
     private AcExportClassificationId acExportClassificationId;
     
+    @Transient
     private String exportClassification;
+    @Transient
     private String businessUnit;
+    @Column(name = "EXPORT_CLASSIFICATION_DESC", length = 255)
     private String exportClassificationDesc;
     @JsonProperty("RStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "REVISED_BY", length = 8)
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED", length = 7)
     private Date dateRevised;
 
     public AcExportClassification() {

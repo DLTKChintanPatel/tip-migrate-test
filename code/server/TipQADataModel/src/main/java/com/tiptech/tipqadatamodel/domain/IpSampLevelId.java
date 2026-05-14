@@ -3,9 +3,16 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class IpSampLevelId implements Serializable {
+    @Column(name = "PLAN_CODE", length = 20)
     private String planCode;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "IP_MASTER_PK", nullable = false)
     private long ipMasterPk;
 
     public IpSampLevelId() {

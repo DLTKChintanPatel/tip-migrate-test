@@ -9,13 +9,30 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "Q_SAVED_QUERY_SEC_GRP_REL")
 public class QSavedQuerySecGrpRel extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "Q_SAVED_QUERY_SEC_GRP_REL_PK")
     private long qSavedQuerySecGrpRelPk;
+    @Column(name = "Q_SAVED_QUERY_ID", nullable = false)
     private long qSavedQueryId;
+    @Column(name = "AC_SECURITY_GROUP_PK", nullable = false)
     private long acSecurityGroupPk;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
 
     public long getqSavedQuerySecGrpRelPk() {

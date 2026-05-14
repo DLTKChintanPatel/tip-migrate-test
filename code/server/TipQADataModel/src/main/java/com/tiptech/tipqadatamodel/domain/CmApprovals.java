@@ -3,15 +3,36 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "CM_APPROVALS")
 public class CmApprovals extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CM_APPROVALS_PK")
     private long cmApprovalsPk;
+    @Column(name = "CM_TYPE", nullable = false, length = 4)
     private String cmType;
+    @Column(name = "GROUP_ID", nullable = false, length = 8)
     private String groupId;
+    @Column(name = "ASMNT_ORDER")
     private Long asmntOrder;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "ORIG_BUSINESS_UNIT", nullable = false, length = 3)
     private String origBusinessUnit;
+    @Column(name = "LOCATE_CODE", length = 60)
     private String locateCode;
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
 
     public long getCmApprovalsPk() {

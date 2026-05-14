@@ -1,19 +1,40 @@
 // LINT_TAG CD6F8B86CE1A68CD1E2FA424D4BC047297379BE732D35BAEEC612AB74E443C6E
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 
+
+@Entity
+@Table(name = "G_DASHBOARD_USER_WEB")
 public class GDashboardUserWeb extends DomainBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_DASHBOARD_USER_WEB_PK")
     private long gDBUserWebPk;
 
+    @Column(name = "LOGINID", nullable = false, length = 8)
     private String loginid;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "ITEM_ID", nullable = false)
     private long itemId;
+    @Column(name = "DISPLAY_ORDER")
     private long displayOrder;
+    @Column(name = "EMAIL_ON_ALERT_HIGH", nullable = false, length = 1)
     private String emailOnAlertHigh;
+    @Column(name = "EMAIL_ON_ALERT_LOW", nullable = false, length = 1)
     private String emailOnAlertLow;
+    @Column(name = "EMAIL_SENT", length = 1)
     private String emailSent;
+    @Column(name = "CHART_ORDER")
     private Long chartOrder;
 
     public GDashboardUserWeb() {

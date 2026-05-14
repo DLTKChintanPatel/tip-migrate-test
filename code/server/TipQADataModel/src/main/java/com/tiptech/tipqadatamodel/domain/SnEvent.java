@@ -9,30 +9,63 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "SN_EVENT")
 public class SnEvent extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SN_EVENT_PK")
     private long snEventPk;
+    @Column(name = "EVENT_TYPE", nullable = false, length = 50)
     private String eventType;
+    @Column(name = "DESCRIPTION", length = 255)
     private String description;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
     @JsonProperty("RStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "CASCADE_EVENT", nullable = false, length = 1)
     private String cascadeEvent;
+    @Column(name = "INCR_INTERVAL_ITEMS", nullable = false, length = 1)
     private String incrIntervalItems;
+    @Column(name = "INCR_INT_ITEM_HOURS", nullable = false, length = 1)
     private String incrIntItemHours;
+    @Column(name = "INCR_INT_ITEM_USE", nullable = false, length = 1)
     private String incrIntItemUse;
+    @Column(name = "RESET_INTERVAL_ITEMS", nullable = false, length = 1)
     private String resetIntervalItems;
+    @Column(name = "RESET_INT_ITEM_HOURS", nullable = false, length = 1)
     private String resetIntItemHours;
+    @Column(name = "RESET_INT_ITEM_USE", nullable = false, length = 1)
     private String resetIntItemUse;
+    @Column(name = "INCR_USE_SEG_ADV_INTERVAL", nullable = false, length = 1)
     private String incrUseSegAdvInterval;
+    @Column(name = "INCR_USE_SEG_RESET_INTERVAL", nullable = false, length = 1)
     private String incrUseSegResetInterval;
+    @Column(name = "INCR_HOURS_SEG_ADV_INTERVAL", nullable = false, length = 1)
     private String incrHoursSegAdvInterval;
+    @Column(name = "INCR_HOURS_SEG_RESET_INTERVAL", nullable = false, length = 1)
     private String incrHoursSegResetInterval;
+    @Column(name = "WHO_MODIFIED", nullable = false, length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", nullable = false, length = 7)
     private Date dateModified;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "UI_CONFIG_WIDTH")
     private Long uiConfigWidth;
+    @Column(name = "UI_CONFIG_HEIGHT")
     private Long uiConfigHeight;
 
     public Long getUiConfigHeight() {

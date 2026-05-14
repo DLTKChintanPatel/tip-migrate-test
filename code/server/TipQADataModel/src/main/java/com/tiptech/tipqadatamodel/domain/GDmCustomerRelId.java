@@ -3,6 +3,10 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class GDmCustomerRelId implements Serializable {
     private GCustomer gCustomer;
     private DmDocument dmDocument;

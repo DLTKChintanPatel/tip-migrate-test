@@ -4,47 +4,101 @@ package com.tiptech.tipqadatamodel.domain;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_NC_HEADER")
 public class StgNcHeader extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "HEADER_ID")
     private long headerId;
+    @Column(name = "NC_PN", length = 50)
     private String ncPn;
+    @Column(name = "NC_TYPE", length = 2)
     private String ncType;
+    @Column(name = "NC_SUPPLIER", length = 30)
     private String ncSupplier;
+    @Column(name = "MOD_LINK_SN")
     private Long modLinkSn;
+    @Column(name = "NC_WHO_RESP", length = 10)
     private String ncWhoResp;
+    @Column(name = "NC_SUMMARY", length = 255)
     private String ncSummary;
+    @Column(name = "NC_QTY_NC")
     private BigDecimal ncQtyNc;
+    @Column(name = "NC_LOT_QTY")
     private BigDecimal ncLotQty;
+    @Column(name = "NC_QTY_INSP")
     private BigDecimal ncQtyInsp;
+    @Column(name = "NC_DATE_CREAT", length = 7)
     private Date ncDateCreat;
+    @Column(name = "NC_PO", length = 20)
     private String ncPo;
+    @Column(name = "NC_LN")
     private Long ncLn;
+    @Column(name = "NC_REC_NUM", length = 50)
     private String ncRecNum;
+    @Column(name = "NC_INSPECTOR", length = 8)
     private String ncInspector;
+    @Column(name = "NC_SUP_PN", length = 50)
     private String ncSupPn;
+    @Column(name = "NC_DRAW_NUM", length = 30)
     private String ncDrawNum;
+    @Column(name = "NC_DRAW_REV", length = 4)
     private String ncDrawRev;
+    @Column(name = "NC_BUYER", length = 12)
     private String ncBuyer;
+    @Column(name = "NC_CONTRACT", length = 130)
     private String ncContract;
+    @Column(name = "NC_PROJECT", length = 50)
     private String ncProject;
+    @Column(name = "NC_PRIORITY", length = 10)
     private String ncPriority;
+    @Column(name = "MOD_LINK_FROM", length = 3)
     private String modLinkFrom;
+    @Column(name = "NC_PROGRAMCODE", length = 20)
     private String ncProgramcode;
+    @Column(name = "NC_LOCATION", length = 20)
     private String ncLocation;
+    @Column(name = "NC_FACTORY_CODE", length = 10)
     private String ncFactoryCode;
+    @Column(name = "NC_PN_REV", length = 20)
     private String ncPnRev;
+    @Column(name = "NC_REFERENCE_DOC", length = 15)
     private String ncReferenceDoc;
+    @Column(name = "OPERATION_CODE", length = 15)
     private String operationCode;
+    @Column(name = "MANUFACTURER", length = 25)
     private String manufacturer;
+    @Column(name = "SITE_CODE", length = 15)
     private String siteCode;
+    @Column(name = "WORK_ORDER", length = 50)
     private String workOrder;
+    @Column(name = "WORK_CENTER", length = 30)
     private String workCenter;
+    @Column(name = "WORK_SUPERVISOR", length = 8)
     private String workSupervisor;
+    @Column(name = "CUSTOMER_NUMBER", length = 30)
     private String customerNumber;
+    @Column(name = "NC_END_ITEM_SN", length = 40)
     private String ncEndItemSn;
+    @Column(name = "NC_PART_CRITICALITY", length = 15)
     private String ncPartCriticality;
+    @Column(name = "PROCESS_CODE", length = 20)
     private String processCode;
+    @Column(name = "PART_FAMILY", length = 50)
     private String partFamily;
+    @Column(name = "NC_TOOL_NUM", length = 32)
     private String ncToolNum;
+    @Column(name = "BIN_LOCATION_CODE", length = 60)
     private String binLocationCode;
 
     public String getNcPartCriticality() {

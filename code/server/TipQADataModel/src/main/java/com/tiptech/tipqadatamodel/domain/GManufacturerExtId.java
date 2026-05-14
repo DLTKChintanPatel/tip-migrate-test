@@ -3,8 +3,14 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class GManufacturerExtId implements Serializable {
+    @Column(name = "G_MANUFACTURER_PK", nullable = false)
     private long GManufacturerPk;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
     public GManufacturerExtId() {

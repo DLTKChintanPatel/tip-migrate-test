@@ -3,9 +3,16 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class GWarehouseToItemRelId implements Serializable {
+    @Column(name = "PART_NUMBER", nullable = false, length = 50)
     private String partNumber;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "WAREHOUSE", nullable = false, length = 8)
     private String warehouse;
 
     public GWarehouseToItemRelId() {

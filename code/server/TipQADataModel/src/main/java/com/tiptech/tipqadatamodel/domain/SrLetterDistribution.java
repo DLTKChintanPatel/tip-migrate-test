@@ -9,41 +9,86 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "SR_LETTER_DISTRIBUTION")
 public class SrLetterDistribution extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SR_LETTER_DISTRIBUTION_PK")
     private long srLetterDistributionPk;
+    @Column(name = "DISTRIBUTION_NAME", nullable = false, length = 20)
     private String distributionName;
+    @Column(name = "DISTRIBUTION_DESC", length = 60)
     private String distributionDesc;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
+    @Column(name = "RATE_MONTH", length = 6)
     private String month;
+    @Column(name = "RATE_YEAR", length = 4)
     private String year;
+    @Column(name = "LIMIT_RATING", nullable = false, length = 1)
     private String limitRating;
+    @Column(name = "INCLUDE_MONTH", nullable = false, length = 1)
     private String includeMonth;
+    @Column(name = "USE_SUPPLIER", nullable = false, length = 1)
     private String useSupplier;
+    @Column(name = "SETUP_TYPE", length = 10)
     private String setupType;
+    @Column(name = "REPORT_OPTION", length = 10)
     private String reportOption;
+    @Column(name = "AUTOMATE_DISTRIBUTION", nullable = false, length = 1)
     private String automateDistribution;
+    @Column(name = "REVISED_BY", nullable = false, length = 8)
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED", nullable = false, length = 8)
     private Date dateRevised;
+    @Column(name = "SUPPLIER", length = 30)
     private String supplier;
+    @Column(name = "SITE_CODE", length = 15)
     private String siteCode;
+    @Column(name = "SUPPLIER_TYPE", length = 25)
     private String supplierType;
+    @Column(name = "PRINT_GROUP", length = 3)
     private String printGroup;
+    @Column(name = "MRP_STATUS", length = 3)
     private String mrpStatus;
+    @Column(name = "SR_CATEGORY", length = 30)
     private String srCategory;
+    @Column(name = "Q_1_MONTH", length = 20)
     private String qualOneMonth;
+    @Column(name = "Q_3_MONTH", length = 20)
     private String qualThreeMonth;
+    @Column(name = "Q_6_MONTH", length = 20)
     private String qualSixMonth;
+    @Column(name = "Q_12_MONTH", length = 20)
     private String qualTwelveMonth;
+    @Column(name = "D_1_MONTH", length = 20)
     private String delOneMonth;
+    @Column(name = "D_3_MONTH", length = 20)
     private String delThreeMonth;
+    @Column(name = "D_6_MONTH", length = 20)
     private String delSixMonth;
+    @Column(name = "D_12_MONTH", length = 20)
     private String delTwelveMonth;
+    @Column(name = "O_1_MONTH", length = 20)
     private String overallOneMonth;
+    @Column(name = "O_3_MONTH", length = 20)
     private String overallThreeMonth;
+    @Column(name = "O_6_MONTH", length = 20)
     private String overallSixMonth;
+    @Column(name = "O_12_MONTH", length = 20)
     private String overallTwelveMonth;
 
     public long getSrLetterDistributionPk() {

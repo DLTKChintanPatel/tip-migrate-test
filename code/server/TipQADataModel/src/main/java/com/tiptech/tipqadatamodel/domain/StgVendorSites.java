@@ -9,39 +9,83 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_VENDOR_SITES")
 public class StgVendorSites extends StgBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "VENDOR_SITES_ID")
     private long vendorSitesId;
+    @Column(name = "V_NUMBER", nullable = false, length = 30)
     private String vNumber;
+    @Column(name = "SITE_CODE", nullable = false, length = 15)
     private String siteCode;
+    @Column(name = "ADD1", length = 80)
     private String add1;
+    @Column(name = "ADD2", length = 80)
     private String add2;
+    @Column(name = "ADD3", length = 80)
     private String add3;
+    @Column(name = "CITY", length = 30)
     private String city;
+    @Column(name = "STATE", length = 2)
     private String state;
+    @Column(name = "ZIP", length = 20)
     private String zip;
+    @Column(name = "FAX", length = 32)
     private String fax;
+    @Column(name = "WWW", length = 80)
     private String www;
+    @Column(name = "PROVINCE", length = 25)
     private String province;
+    @Column(name = "COUNTY", length = 25)
     private String county;
+    @Column(name = "COUNTRY", length = 30)
     private String country;
+    @Column(name = "PHONE", length = 32)
     private String phone;
+    @Column(name = "CONTACT1", length = 80)
     private String contact1;
+    @Column(name = "CONTACT1_PHONE", length = 32)
     private String contact1Phone;
+    @Column(name = "CONTACT1_EMAIL", length = 100)
     private String contact1Email;
+    @Column(name = "CONTACT2", length = 80)
     private String contact2;
+    @Column(name = "CONTACT2_PHONE", length = 32)
     private String contact2Phone;
+    @Column(name = "CONTACT2_EMAIL", length = 100)
     private String contact2Email;
+    @Column(name = "USE_FOR_REPORTS", nullable = false, length = 1)
     private String useForReports;
+    @Column(name = "ADD4", length = 35)
     private String add4;
+    @Column(name = "ADD5", length = 35)
     private String add5;
+    @Column(name = "ADD6", length = 35)
     private String add6;
+    @Column(name = "V_NAME_2", length = 80)
     private String VName2;
+    @Column(name = "HOST_SITE_ID", length = 40)
     private String hostSiteId;
+    @Column(name = "ENTID_LD_DO_DAAC", length = 10)
     private String entidLdDoDaac;
+    @Column(name = "ENTID_UN_DUNS", length = 10)
     private String entidUnDuns;
+    @Column(name = "ENTID_D_CAGE_CODE", length = 10)
     private String entidDCageCode;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "HOST_LAST_IMPORT_DATE", nullable = false, length = 8)
     private Date hostLastImportDate;
 
     public String getHostSiteId() {

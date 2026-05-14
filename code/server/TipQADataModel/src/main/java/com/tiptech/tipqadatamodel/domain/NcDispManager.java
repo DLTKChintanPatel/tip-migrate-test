@@ -8,30 +8,63 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "NC_DISP_MANAGER")
 public class NcDispManager extends DomainBase {
 
+     @Id
+     @GeneratedValue(strategy = GenerationType.AUTO)
+     @Column(name = "NC_DISP_MANAGER_PK")
      private long ncDispManagerPk;
+     @Column(name = "NCSN", nullable = false)
      private long ncsn;
+     @Column(name = "NC_LETTER", nullable = false, length = 2)
      private String ncLetter;
+     @Column(name = "LINE_NUMBER")
      private Long lineNumber;
+     @Column(name = "NC_LINE", nullable = false, length = 12)
      private String ncLine;
+     @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
      private String businessUnit;
+     @Column(name = "DISPOSITION", length = 3)
      private String disposition;
+     @Column(name = "TASK_CODE", length = 1)
      private String taskCode;
+     @Column(name = "ACTION_COMPLETE", nullable = false, length = 1)
      private String actionComplete;
+     @Column(name = "ACTION_COMPLETED_BY", length = 8)
      private String actionCompletedBy;
+     @Column(name = "DATE_ACTION_COMPLETED", length = 7)
      private Date dateActionCompleted;
+     @Column(name = "INSPECTION_COMPLETE", nullable = false, length = 1)
      private String inspectionComplete;
+     @Column(name = "INSPECTED_BY", length = 8)
      private String inspectedBy;
+     @Column(name = "DATE_INSPECTED", length = 7)
      private Date dateInspected;
+     @Column(name = "REVISION")
      private Long revision;
+     @Column(name = "ACTION_NEEDED_MTSN")
      private Long actionNeededMtsn;
+     @Column(name = "ATTACHMENT_GRP_ACTION_NEEDED", nullable = false)
      private long attachmentGrpActionNeeded;
+     @Column(name = "ACTION_TAKEN_MTSN")
      private Long actionTakenMtsn;
+     @Column(name = "ATTACHMENT_GRP_ACTION_TAKEN", nullable = false)
      private long attachmentGrpActionTaken;
+     @Column(name = "WHO_MODIFIED", length = 8)
      private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+     @Column(name = "DATE_MODIFIED", length = 7)
      private Date dateModified;
      
     public NcDispManager() {
@@ -166,5 +199,4 @@ public class NcDispManager extends DomainBase {
     }
     
 }
-
 

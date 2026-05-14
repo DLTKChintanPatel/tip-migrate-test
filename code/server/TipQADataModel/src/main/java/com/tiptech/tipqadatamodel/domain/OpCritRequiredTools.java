@@ -2,15 +2,35 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "OP_CRIT_REQ_TOOLS")
 public class OpCritRequiredTools extends DomainBase{
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "OP_CRIT_REQ_TOOLS_PK")
     private long opCritReqToolsPk;
+    @Column(name = "OPERATION_CODE", nullable = false, length = 15)
     private String operationCode;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "ASSET_NAME", nullable = false, length = 80)
     private String assetName;
+    @Column(name = "ASSET_TYPE", nullable = false, length = 1)
     private String assetType;
+    @Column(name = "PLAN_NUMBER", nullable = false)
     private long planNumber;
+    @Column(name = "PLAN_REVISION", nullable = false)
     private long planRevision;
 
     public OpCritRequiredTools() {

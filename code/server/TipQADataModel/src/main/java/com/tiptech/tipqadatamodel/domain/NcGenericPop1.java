@@ -7,56 +7,108 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "NC_GENERIC_POP1")
 public class NcGenericPop1 extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NC_GENERIC_POP1_PK")
     private long ncGenericPop1Pk;
+    @Column(name = "NCSN", nullable = false)
     private long ncsn;
+    @Column(name = "NC_LETTER", length = 2)
     private String ncLetter;
+    @Column(name = "NC_LINE")
     private long ncLine;
+    @Column(name = "NC_LETTER_ORD")
     private long ncLetterOrd;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "PROCEDURE_TEST", length = 15)
     private String procTest;
+    @Column(name = "PARAGRAPH", length = 10)
     private String paragraph;
+    @Column(name = "ENVIRONMENT_CODE", length = 2)
     private String envCode;
+    @Column(name = "ETM", length = 7)
     private String etm;
+    @Column(name = "REF_DES", length = 10)
     private String refDes;
+    @Column(name = "DAR_NBR", length = 7)
     private String darNbr;
+    @Column(name = "TECH_ID_TEST", length = 8)
     private String techIdTest;
+    @Column(name = "PROCEDURE_FAIL", length = 15)
     private String procFail;
+    @Column(name = "SYMPTOM_CODE", length = 2)
     private String symptomCode;
+    @Column(name = "SYSTEM_CORRECTED", length = 1)
     private String systemCorrected;
+    @Column(name = "COAT_REQUIRED", length = 1)
     private String coatReq;
+    @Column(name = "NEXT_TFR", length = 10)
     private String nextTfr;
+    @Column(name = "TECH_ID_FAILURE", length = 8)
     private String techIdFailure;
+    @Column(name = "OPER_ID_FAILURE", length = 8)
     private String operIdFailure;
+    @Column(name = "QUAL_ID_FAILURE", length = 8)
     private String qualIdFailure;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "QUAL_DATE_FAILURE", length = 7)
     private Date qualDateFailure;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "OPER_DATE_FAILURE", length = 7)
     private Date operDateFailure;
+    @Column(name = "MANUFACTURE_CODE", length = 10)
     private String manufactureCode;
+    @Column(name = "DATE_CODE_OUT", length = 8)
     private String dateCodeOut;
+    @Column(name = "DATE_CODE_IN", length = 8)
     private String dateCodeIn;
+    @Column(name = "SERIAL_NO_OUT", length = 40)
     private String serialNoOut;
+    @Column(name = "SERIAL_NO_IN", length = 40)
     private String serialNoIn;
+    @Column(name = "OPER_ID_REMOVE", length = 8)
     private String operIdRemove;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "OPER_DATE_REMOVE", length = 7)
     private Date operDateRemove;
+    @Column(name = "QUAL_ID_REMOVE", length = 8)
     private String qualIdRemove;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "QUAL_DATE_REMOVE", length = 7)
     private Date qualDateRemove;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "TEST_TECH_DATE", length = 7)
     private Date testTechDate;
+    @Column(name = "CHAR_OPER", length = 15)
     private String charOper;
+    @Column(name = "REF_LOC", length = 15)
     private String refLoc;
+    @Column(name = "OPER_ID_3", length = 8)
     private String operId3;
+    @Column(name = "REWORK_HRS")
     private long reworkHrs;
+    @Column(name = "HOURS_1")
     private long hours1;
+    @Column(name = "HOURS_2")
     private long hours2;
+    @Column(name = "HOURS_3")
     private long hours3;
 
     public long getNcGenericPop1Pk() {

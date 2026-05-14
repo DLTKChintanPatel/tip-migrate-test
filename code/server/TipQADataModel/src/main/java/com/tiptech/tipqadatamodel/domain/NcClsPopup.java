@@ -8,40 +8,76 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "NC_CLS_POPUP")
 public class NcClsPopup extends DomainBase  {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NC_CLS_POPUP_PK")
     private long ncClsPopupPk;
+    @Column(name = "NCSN", nullable = false)
     private long ncsn;
+    @Column(name = "NC_LETTER", nullable = false, length = 2)
     private String ncLetter;
+    @Column(name = "NC_LETTER_ORD")
     private long ncLetterOrd;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "LINE_NUMBER", nullable = false)
     private long lineNumber;
+    @Column(name = "CLOSE_COMMENTS", length = 255)
     private String closeComments;
+    @Column(name = "CLOSEOUT", nullable = false, length = 1)
     private String closeOut;
+    @Column(name = "ENG_RELEASE", length = 15)
     private String engRelease;
+    @Column(name = "INSP", length = 21)
     private String insp;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "INSP_DATE", length = 8)
     private Date inspDate;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "L_I_C_DATE", length = 8)
     private Date licDate;
+    @Column(name = "LINE_ITEM_CMPLT", length = 8)
     private String lineItemCmplt;
+    @Column(name = "MFG", length = 20)
     private String mfg;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "MFG_DATE", length = 8)
     private Date mfgDate;
+    @Column(name = "PARTS_BY_MRB", length = 20)
     private String partsByMrb;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "PBM_DATE", length = 8)
     private Date pbmDate;
+    @Column(name = "PHYSICAL_QTY")
     private BigDecimal physicalQty;
+    @Column(name = "QTY", length = 5)
     private String qty;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
+    @Column(name = "RELOAD_TABLES", nullable = false, length = 1)
     private String reloadTables;
+    @Column(name = "RESUB_REV_REQ", length = 8)
     private String resubRevReq;
+    @Column(name = "SERIALIZED", nullable = false, length = 1)
     private String serialized;
 
     //non-db field
+    @Transient
     private String ncLetterAndLineNumber;
 
     public long getNcClsPopupPk() {

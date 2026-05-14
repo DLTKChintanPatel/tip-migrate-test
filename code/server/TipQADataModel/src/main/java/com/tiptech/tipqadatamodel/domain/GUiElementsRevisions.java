@@ -7,16 +7,31 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "G_UI_ELEMENTS_REVISIONS")
 public class GUiElementsRevisions extends DomainBase {
 
+    @EmbeddedId
     private GUiElementsRevisionsId gUiElementsRevisionsId;
     
+    @Transient
     private String moduleName;
+    @Transient
     private long moduleSn;
+    @Transient
     private long elementId;
+    @Transient
     private long elementPk;
+    @Transient
     private long elementRevision;
+    @Transient
     private String businessUnit;
 
     public GUiElementsRevisions() {

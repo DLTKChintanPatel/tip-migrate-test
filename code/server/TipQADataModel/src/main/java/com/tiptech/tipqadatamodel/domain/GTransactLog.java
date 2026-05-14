@@ -15,45 +15,85 @@ import jakarta.persistence.Lob;
 import java.sql.Clob;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author mob
  */
+@Entity
+@Table(name = "G_TRANSACT_LOG")
 public class GTransactLog extends DomainBase {
  
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "TRANSACT_ID")
     private long transactId;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "TRANSACT_DATE", nullable = false)
     private Date transactDate;
+    @Column(name = "LOGINID", nullable = false, length = 8)
     private String loginId;
+    @Column(name = "BUSINESS_UNIT", length = 3)
     private String businessUnit;
 
     @Lob
-     private Clob request;
+    @Column(name = "REQUEST")
+    private Clob request;
 
     @Lob
+    @Column(name = "RESPONSE")
     private Clob response;
+    @Column(name = "OPERATION", nullable = false, length = 255)
     private String operation;
+    @Column(name = "USER_TYPE", nullable = false, length = 20)
     private String userType;
+    @Column(name = "SOURCE_KEY", length = 255)
     private String sourceKey;
+    @Column(name = "V_NUMBER", length = 30)
     private String vNumber;
+    @Column(name = "SITE_CODE", length = 15)
     private String siteCode;
+    @Column(name = "MODULE_TYPE", length = 5)
     private String moduleType;
+    @Column(name = "SEQUENCE_NUMBER")
     private long sequenceNumber;
+    @Column(name = "REVISION", length = 10)
     private String revision;
+    @Column(name = "EVENT_TYPE", length = 20)
     private String eventType;
+    @Column(name = "FORM", length = 40)
     private String form;
+    @Column(name = "FILENAME", length = 255)
     private String filename;
+    @Column(name = "YEAR_MONTH", length = 41)
     private String yearMonth;
+    @Column(name = "AT_SN")
     private long atSn;
+    @Column(name = "EXPORT_LICENSE", length = 20)
     private String exportLicense;
+    @Column(name = "EXPORT_DATE_VALID")
     private Date exportDateValid;
+    @Column(name = "EXPORT_CLASSIFICATION_US", length = 50)
     private String exportClassificationUs;
+    @Column(name = "EXPORT_CLASSIFICATION_UK", length = 60)
     private String exportClassificationUk;
+    @Column(name = "CONNECTION_IP", length = 45)
     private String connectionIp;
+    @Column(name = "PROPRIETARY", length = 1)
     private String proprietary;
+    @Column(name = "ATTACHMENT_GRP")
     private long attachmentGrp;
+    @Column(name = "PO_NUMBER", length = 20)
     private String poNumber;
+    @Column(name = "PO_LINE")
     private long poLine;
 
     public GTransactLog(Object[] element) {

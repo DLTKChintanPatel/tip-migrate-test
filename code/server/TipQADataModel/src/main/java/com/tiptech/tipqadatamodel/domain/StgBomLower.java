@@ -10,51 +10,103 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_BOM_LOWER")
 public class StgBomLower extends StgBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "BOM_LOWER_ID")
     private long bomLowerId;
+    @Column(name = "BOM_UPPER_ID", nullable = false)
     private long bomUpperId;
+    @Column(name = "LL_ORDER", nullable = false)
     private BigDecimal llOrder;
+    @Column(name = "LL_PART_NUMBER", nullable = false, length = 50)
     private String llPartNumber;
+    @Column(name = "LL_PART_REV", length = 20)
     private String llPartRev;
+    @Column(name = "LL_QUANTITY")
     private BigDecimal llQuantity;
+    @Column(name = "LL_CUST_CODE", length = 20)
     private String llCustCode;
+    @Column(name = "LL_REF_DESIGNATOR", length = 255)
     private String llRefDesignator;
+    @Column(name = "TRACE_BY_SERIAL_NUMBER", nullable = false, length = 1)
     private String traceBySerialNumber;
+    @Column(name = "TRACE_BY_LOT_CODE", nullable = false, length = 1)
     private String traceByLotCode;
+    @Column(name = "TRACE_BY_DATE_CODE", nullable = false, length = 1)
     private String traceByDateCode;
+    @Column(name = "TRACE_BY_RECEIVER_NUMBER", nullable = false, length = 1)
     private String traceByReceiverNumber;
+    @Column(name = "LL_QTY_TYPE", length = 1)
     private String llQtyType;
+    @Column(name = "LL_COMPONENT_FIND_NUMBER", length = 4)
     private String llComponentFindNumber;
+    @Column(name = "LL_COMPONENT_LN_NUMBER")
     private Long llComponentLnNumber;
+    @Column(name = "LL_COMPONENT_TYPE", length = 1)
     private String llComponentType;
+    @Column(name = "LL_COMPONENT_RELEASE", nullable = false, length = 1)
     private String llComponentRelease;
+    @Column(name = "LL_COMPONENT_RELEASE_DATE", length = 8)
     private Date llComponentReleaseDate;
+    @Column(name = "LL_COMPONENT_BOM_CONFIG_ID", length = 20)
     private String llComponentBomConfigId;
+    @Column(name = "LL_MAKE_BUY", length = 1)
     private String llMakeBuy;
+    @Column(name = "LL_EFFECT_START_DATE", length = 8)
     private Date llEffectStartDate;
+    @Column(name = "LL_EFFECT_END_DATE", length = 8)
     private Date llEffectEndDate;
+    @Column(name = "TRACE_BY_UID", nullable = false, length = 1)
     private String traceByUid;
+    @Column(name = "TRACE_BY_HEAT_CODE", nullable = false, length = 1)
     private String traceByHeatCode;
+    @Column(name = "TRACE_BY_WORK_ORDER", nullable = false, length = 1)
     private String traceByWorkOrder;
+    @Column(name = "TRACE_BY_SHELF_LIFE", nullable = false, length = 1)
     private String traceByShelfLife;
+    @Column(name = "LIFE_CYCLE_DURATION")
     private Long lifeCycleDuration;
+    @Column(name = "TIME_CONTROLLED_ITEM", nullable = false, length = 1)
     private String timeControlledItem;
+    @Column(name = "SOFTWARE_REQUIRED", nullable = false, length = 1)
     private String softwareRequired;
+    @Column(name = "ITEM_TYPE", nullable = false, length = 1)
     private String itemType;
+    @Column(name = "SOFTWARE_TYPE", nullable = false, length = 1)
     private String softwareType;
+    @Column(name = "PHANTOM_NEXT_ASSEMBLY", length = 50)
     private String phantomNextAssembly;
+    @Column(name = "ECP_NUMBER", length = 30)
     private String ecpNumber;
+    @Column(name = "LL_CUST_MTSN")
     private Long llCustMtsn;
+    @Column(name = "ATTACHMENT_GRP", nullable = false)
     private long attachmentGrp;
+    @Column(name = "STEP_ORDER")
     private Long stepOrder;
+    @Column(name = "LL_SUPPLY_TYPE", length = 80)
     private String llSupplyType;
 
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "LL_HOST_LAST_MODIFIED_DATE", length = 8)
     private Date llHostLastModifiedDate;
 
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "HOST_LAST_IMPORT_DATE", nullable = false, length = 8)
     private Date hostLastImportDate;
 
     public String getLlSupplyType() {

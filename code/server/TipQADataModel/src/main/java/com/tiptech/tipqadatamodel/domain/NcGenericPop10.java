@@ -2,31 +2,66 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "NC_GENERIC_POP10")
 public class NcGenericPop10 extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NC_GENERIC_POP10_PK")
     private long ncGenericPop10Pk;
+    @Column(name = "NCSN", nullable = false)
     private long ncsn;
+    @Column(name = "NC_LETTER", nullable = false, length = 2)
     private String ncLetter;
+    @Column(name = "LINE_NUMBER", nullable = false)
     private long lineNumber;
+    @Column(name = "NC_LETTER_ORD")
     private long ncLetterOrd;
+    @Column(name = "INHERENT", length = 1)
     private String inherent;
+    @Column(name = "INDUCED", length = 1)
     private String induced;
+    @Column(name = "UNKNOWN", length = 1)
     private String unknown;
+    @Column(name = "CRITICAL", length = 1)
     private String critical;
+    @Column(name = "MAJOR", length = 1)
     private String major;
+    @Column(name = "MINOR", length = 1)
     private String minor;
+    @Column(name = "COMP_ANALYSIS", length = 1)
     private String compAnalysis;
+    @Column(name = "POST_MORTUM_CODE", length = 5)
     private String postMortemCode;
+    @Column(name = "FAILURE", length = 1)
     private String failure;
+    @Column(name = "ELAPSED_TIME_IN")
     private BigDecimal elapsedTimeIn;
+    @Column(name = "ELAPSED_TIME_OUT")
     private BigDecimal elapsedTimeOut;
+    @Column(name = "FIELD_A", length = 20)
     private String fieldA;
+    @Column(name = "FIELD_B", length = 20)
     private String fieldB;
+    @Column(name = "FIELD_C", length = 20)
     private String fieldC;
+    @Column(name = "FIELD_D", length = 20)
     private String fieldD;
+    @Column(name = "FIELD_E", length = 20)
     private String fieldE;
+    @Column(name = "BUSINESS_UNIT", length = 3)
     private String businessUnit;
 
     //non-db field
+    @Transient
     private String ncLetterAndLineNumber;
 
     public NcGenericPop10() {

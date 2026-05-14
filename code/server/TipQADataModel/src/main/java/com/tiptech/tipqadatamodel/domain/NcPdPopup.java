@@ -8,33 +8,68 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "NC_PD_POPUP")
 public class NcPdPopup extends DomainBase  {
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "BUYERS_AUTH", length = 24)
     private String buyersAuth;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "BUYERS_DATE", length = 8)
     private Date buyersDate;
+    @Column(name = "BUYERS_MEMO", length = 16)
     private String buyersMemo;
+    @Column(name = "CHARGE", length = 10)
     private String charge;
+    @Column(name = "CONTACT", length = 23)
     private String contact;
+    @Column(name = "CREDIT_PO", length = 10)
     private String creditPo;
+    @Column(name = "DISPOSITION1", length = 26)
     private String disposition1;
+    @Column(name = "DISPOSITION2", length = 26)
     private String disposition2;
+    @Column(name = "ITEM_QTY", length = 5)
     private String itemQty;
+    @Column(name = "LINE_NUMBER", nullable = false)
     private long lineNumber;
+    @Column(name = "LOCATION", length = 13)
     private String location;
+    @Column(name = "NC_LETTER", length = 2)
     private String ncLetter;
+    @Column(name = "NC_LETTER_ORD")
     private long ncLetterOrd;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NC_PD_POPUP_PK")
     private long ncPdPopupPk;
+    @Column(name = "NCSN", nullable = false)
     private long ncsn;
     @JsonProperty("RStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "RETURN_NUMBER", length = 23)
     private String returnNumber;
+    @Column(name = "SUPLR_ADDRESS1", length = 27)
     private String suplrAddress1;
+    @Column(name = "SUPLR_ADDRESS2", length = 27)
     private String suplrAddress2;
+    @Column(name = "SUPLR_ADDRESS3", length = 27)
     private String suplrAddress3;
+    @Column(name = "SUPLR_ADDRESS4", length = 27)
     private String suplrAddress4;
 
+    @Transient
     private String letterAndLine;
 
     public String getBusinessUnit() {

@@ -2,23 +2,52 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "NC_GENERIC_POP5")
 public class NcGenericPop5 extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NC_GENERIC_POP5_PK")
     private long ncGenericPop5Pk;
+    @Column(name = "ACTIVITY", length = 1)
     private String activity;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "DATE_CODE", length = 6)
     private String dateCode;
+    @Column(name = "FAULT_CORRECTED", length = 1)
     private String faultCorrected;
+    @Column(name = "LINE_NUMBER", nullable = false)
     private long lineNumber;
+    @Column(name = "MFG_NAME", length = 20)
     private String mfgName;
+    @Column(name = "MFG_PART_NUMBER", length = 16)
     private String mfgPartNumber;
+    @Column(name = "MTL_ISSUE_IND", length = 1)
     private String mtlIssueInd;
+    @Column(name = "MTL_REQ_FLAG", length = 1)
     private String mtlReqFlag;
+    @Column(name = "NC_LETTER", nullable = false, length = 2)
     private String ncLetter;
+    @Column(name = "NC_LETTER_ORD")
     private long ncLetterOrd;
+    @Column(name = "NCSN", nullable = false)
     private long ncsn;
+    @Column(name = "QTY_REQUIRED")
     private BigDecimal qtyRequired;
+    @Column(name = "REFERENCE_DESIG", length = 8)
     private String referenceDesig;
+    @Column(name = "TEMPERATURE", length = 1)
     private String temperature;
+    @Column(name = "TEST_TYPE", length = 1)
     private String testType;
 
     public long getNcGenericPop5Pk() {

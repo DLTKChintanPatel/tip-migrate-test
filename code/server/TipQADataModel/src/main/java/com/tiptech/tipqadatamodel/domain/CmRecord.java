@@ -8,115 +8,216 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "CM_RECORD")
 public class CmRecord extends DomainBase {
+    @Column(name = "CMSN", nullable = false)
     private long cmsn;
+    @Column(name = "CMNUMBER", nullable = false, length = 12)
     private String cmnumber;
+    @Column(name = "CM_STATUS", length = 3)
     private String cmStatus;
+    @Column(name = "CM_WHO_RESP", length = 10)
     private String cmWhoResp;
+    @Column(name = "CM_DEPT_RESP", length = 20)
     private String cmDeptResp;
+    @Column(name = "CM_TYPE", length = 4)
     private String cmType;
+    @Column(name = "TYPE_REV")
     private Long typeRev;
+    @Column(name = "CM_REV", length = 2)
     private String cmRev;
+    @Column(name = "CM_SUMMARY", length = 255)
     private String cmSummary;
+    @Column(name = "CM_PO", length = 20)
     private String cmPo;
+    @Column(name = "CM_LN")
     private Long cmLn;
+    @Column(name = "RELEASE_NUM")
     private Long releaseNum;
+    @Column(name = "CM_SUP_PN", length = 50)
     private String cmSupPn;
+    @Column(name = "CM_SUPPLIER", length = 30)
     private String cmSupplier;
+    @Column(name = "SITE_CODE", length = 15)
     private String siteCode;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "CM_DATE_CREAT", length = 7)
     private Date cmDateCreat;
+    @Column(name = "MFG_PART_NUMBER", length = 50)
     private String mfgPartNumber;
+    @Column(name = "CM_PN", length = 50)
     private String cmPn;
+    @Column(name = "CM_PN_REV", length = 20)
     private String cmPnRev;
+    @Column(name = "CM_COMMODITY", length = 81)
     private String cmCommodity;
+    @Column(name = "CM_MODEL_NUMBER", length = 50)
     private String cmModelNumber;
+    @Column(name = "CM_PART_CRITICALITY", length = 15)
     private String cmPartCriticality;
+    @Column(name = "CM_MSL_LEVEL", length = 2)
     private String cmMslLevel;
+    @Column(name = "PRODUCT_GROUP", length = 16)
     private String productGroup;
+    @Column(name = "PRODUCT_SUBGROUP", length = 10)
     private String productSubgroup;
+    @Column(name = "ALTERNATE", length = 60)
     private String alternate;
+    @Column(name = "CM_CONTRACT", length = 130)
     private String cmContract;
+    @Column(name = "CM_PROJECT", length = 50)
     private String cmProject;
+    @Column(name = "CM_PRIORITY", length = 30)
     private String cmPriority;
+    @Column(name = "CM_PROGRAMCODE", length = 20)
     private String cmProgramcode;
+    @Column(name = "CM_DRAW_NUM", length = 30)
     private String cmDrawNum;
+    @Column(name = "CM_DRAW_REV", length = 10)
     private String cmDrawRev;
+    @Column(name = "PLANNER", length = 12)
     private String planner;
+    @Column(name = "CM_BUYER", length = 12)
     private String cmBuyer;
+    @Column(name = "CM_INSPECTOR", length = 8)
     private String cmInspector;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "CUSTOMER_NUMBER", length = 30)
     private String customerNumber;
+    @Column(name = "SALES_ORDER_NUMBER", length = 20)
     private String salesOrderNumber;
+    @Column(name = "SALES_ORDER_LINE_NUMBER", length = 10)
     private String salesOrderLineNumber;
+    @Column(name = "PLAN_NUMBER")
     private Long planNumber;
+    @Column(name = "PLAN_REVISION")
     private Long planRevision;
+    @Column(name = "REF_DOC_MODULE_CODE", length = 3)
     private String refDocModuleCode;
+    @Column(name = "REF_DOC_SEQUENCE")
     private Long refDocSequence;
+    @Column(name = "REF_DOC_REV", length = 5)
     private String refDocRevision;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DUE_DATE", length = 7)
     private Date dueDate;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "CM_EXTENSION", length = 7)
     private Date cmExtension;
+    @Column(name = "CHANGE_PRIORITY", length = 20)
     private String changePriority;
+    @Column(name = "CHANGE_DESC_MTSN", nullable = false)
     private long changeDescMtsn;
+    @Column(name = "CHANGE_DESC_ATTACH_GRP", nullable = false)
     private long changeDescAttachGrp;
+    @Column(name = "IS_CHANGE_DESC_TEXT_REVISED", nullable = false, length = 1)
     private String isChangeDescTextRevised;
+    @Column(name = "IS_CHANGE_DESC_ATTACH_REVISED", nullable = false, length = 1)
     private String isChangeDescAttachRevised;
+    @Column(name = "REASON_CHANGE_MTSN", nullable = false)
     private long reasonChangeMtsn;
+    @Column(name = "REASON_CHANGE_ATTACH_GRP", nullable = false)
     private long reasonChangeAttachGrp;
+    @Column(name = "IS_REAS_CHNG_TEXT_REVISED", nullable = false, length = 1)
     private String isReasonChangeTextRevised;
+    @Column(name = "IS_REAS_CHNG_ATTACH_REVISED", nullable = false, length = 1)
     private String isReasonChangeAttachRevised;
+    @Column(name = "CHANGE_CLASSIFICATION", length = 20)
     private String changeClassification;
+    @Column(name = "CHANGE_DISPOSITION", length = 20)
     private String changeDisposition;
+    @Column(name = "CATEGORY", length = 30)
     private String category;
+    @Column(name = "OWNER", length = 8)
     private String owner;
+    @Column(name = "PROCESSING_MTSN", nullable = false)
     private long processingMtsn;
+    @Column(name = "PROCESSING_ATTACH_GRP", nullable = false)
     private long processingAttachGrp;
+    @Column(name = "IS_PROCESSING_TEXT_REVISED", nullable = false, length = 1)
     private String isProcessingTextRevised;
+    @Column(name = "IS_PROCESSING_ATTACH_REVISED", nullable = false, length = 1)
     private String isProcessingAttachRevised;
+    @Column(name = "DM_NUM")
     private Long dmNum;
+    @Column(name = "NC_NUM", length = 10)
     private String ncNum;
+    @Column(name = "CH_NUM", length = 10)
     private String chNum;
+    @Column(name = "CA_NUM", length = 10)
     private String caNum;
+    @Column(name = "CM_NUM", length = 12)
     private String cmNum;
+    @Column(name = "TASK_PLAN_COMPLETE", nullable = false, length = 1)
     private String taskPlanComplete;
+    @Column(name = "APPROVAL_MTSN")
     private Long approvalMtsn;
+    @Column(name = "ATTACH_GRP_APPR", nullable = false)
     private long attachGrpAppr;
+    @Column(name = "IS_APPROVAL_TEXT_REVISED", nullable = false, length = 1)
     private String isApprovalTextRevised;
+    @Column(name = "IS_APPROVAL_ATTACHMENT_REVISED", nullable = false, length = 1)
     private String isApprovalAttachmentRevised;
+    @Column(name = "CM_DOCUMENT_COMPLETED", nullable = false, length = 1)
     private String cmDocumentCompleted;
+    @Column(name = "CLOSURE_MTSN", nullable = false)
     private long closureMtsn;
+    @Column(name = "CLOSURE_ATTACHMENT_GRP", nullable = false)
     private long closureAttachmentGrp;
+    @Column(name = "IS_CLOSURE_TEXT_REVISED", nullable = false, length = 1)
     private String isClosureTextRevised;
+    @Column(name = "IS_CLOSURE_ATTACHMENT_REVISED", nullable = false, length = 1)
     private String isClosureAttachmentRevised;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "PROCESS_DATE_WP", length = 7)
     private Date processDateWp;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "PROCESS_DATE_APPR", length = 7)
     private Date processDateAppr;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "PROCESS_DATE_WCL", length = 7)
     private Date processDateWcl;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "PROCESS_DATE_CLS", length = 7)
     private Date processDateCls;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "NEXT_ESC_DATE", length = 7)
     private Date nextEscDate;
+    @Column(name = "LAST_ESC_LOGINID", length = 8)
     private String lastEscLoginid;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CM_RECORD_PK")
     private long cmRecordPk;
 
     //non-db field(s)
+    @Transient
     private String customerName;
 
     public long getCmsn() {

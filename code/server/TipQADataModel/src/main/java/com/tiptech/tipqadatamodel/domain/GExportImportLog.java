@@ -9,14 +9,31 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_EXPORT_IMPORT_LOG")
 public class GExportImportLog extends DomainBase {
     
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_EXPORT_IMPORT_LOG_PK")
     private long GExportImportLogPk;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "LOG_DATE", nullable = false)
     private Date logDate;
+    @Column(name = "LOG_TRACE", nullable = false, length = 255)
     private String logTrace;
+    @Column(name = "LOG_LEVEL", nullable = false)
     private int logLevel;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
     public long getGExportImportLogPk() {

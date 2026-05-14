@@ -4,46 +4,96 @@ package com.tiptech.tipqadatamodel.domain;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_WORK_ORDER")
 public class StgWorkOrder extends StgMasterBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "WORK_ORDER_ID")
     private long workOrderId;
+    @Column(name = "WORK_ORDER", nullable = false, length = 50)
     private String workOrder;
+    @Column(name = "PART_NUMBER", length = 50)
     private String partNumber;
+    @Column(name = "ORDER_QTY")
     private BigDecimal orderQty;
+    @Column(name = "PROJECT", length = 50)
     private String project;
+    @Column(name = "PLANNER", length = 12)
     private String planner;
+    @Column(name = "PART_REVISION", length = 20)
     private String partRevision;
+    @Column(name = "PART_STD_COST")
     private BigDecimal partStdCost;
+    @Column(name = "BOM_CONFIG_ID", length = 20)
     private String bomConfigId;
+    @Column(name = "PRODUCT_GROUP", length = 16)
     private String productGroup;
+    @Column(name = "PRODUCT_SUBGROUP", length = 10)
     private String productSubgroup;
+    @Column(name = "FRACAS_IDENTIFIER", length = 15)
     private String fracasIdentifier;
+    @Column(name = "ACTUAL_COST")
     private BigDecimal actualCost;
+    @Column(name = "WORK_SUPERVISOR", length = 8)
     private String workSupervisor;
+    @Column(name = "WORK_ORDER_TYPE", nullable = false, length = 10)
     private String workOrderType;
+    @Column(name = "ACCT_CLASS_CODE", length = 20)
     private String acctClassCode;
+    @Column(name = "REPAIR_NUMBER", length = 30)
     private String repairNumber;
+    @Column(name = "WORK_ORDER_STATUS", nullable = false, length = 3)
     private String workOrderStatus;
+    @Column(name = "WAREHOUSE", length = 8)
     private String warehouse;
+    @Column(name = "TOTAL_INCURRED_COST")
     private BigDecimal totalIncurredCost;
+    @Column(name = "CONTRACT", length = 130)
     private String contract;
+    @Column(name = "JOB_DATE", length = 7)
     private Date jobDate;
+    @Column(name = "SCH_COMPLETE_DATE", length = 7)
     private Date schCompleteDate;
+    @Column(name = "CONFIG_EFF_DATE", length = 7)
     private Date configEffDate;
+    @Column(name = "COMPLETION_SUBINVENTORY", length = 10)
     private String completionSubinventory;
+    @Column(name = "PROJECT_ID")
     private Long projectId;
+    @Column(name = "TASK_ID")
     private Long taskId;
+    @Column(name = "PLANNING_GROUP", length = 30)
     private String planningGroup;
     // private String mrpRouteRev;
     private String routingRevision;  // TFS-2506375: Renamed from mrpRouteRev
+    @Column(name = "ALTERNATE", length = 60)
     private String alternate;
+    @Column(name = "LOT_CODE", length = 80)
     private String lotCode;
+    @Column(name = "HOST_WORK_ORDER_PRIORITY")
     private Long hostWorkOrderPriority;
+    @Column(name = "WORK_ORDER_NOTE_MTSN", nullable = false)
     private long workOrderNoteMtsn;
+    @Column(name = "BLD_INVT_ABBRV", length = 20)
     private String bldInvtAbbrv;
+    @Column(name = "BLD_PROJ_ABBRV", length = 6)
     private String bldProjAbbvr;
+    @Column(name = "SASY_INVT_ABBRV", length = 20)
     private String sasyInvtAbbrv;
+    @Column(name = "RM_INVT_ABBRV", length = 20)
     private String rmInvtAbbrv;
+    @Column(name = "CS_INVT_ABBRV", length = 20)
     private String csInvtAbbrv;
 
     public StgWorkOrder() {

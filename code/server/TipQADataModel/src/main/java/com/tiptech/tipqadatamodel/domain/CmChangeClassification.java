@@ -9,17 +9,36 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "CM_CHANGE_CLASSIFICATION")
 public class CmChangeClassification extends DomainBase {
+     @Id
+     @GeneratedValue(strategy = GenerationType.AUTO)
+     @Column(name = "CM_CHANGE_CLASSIFICATION_PK")
      private long CmChangeClassificationPk;
+     @Column(name = "CHANGE_CLASSIFICATION", nullable = false, length = 20)
      private String changeClassification;
+     @Column(name = "CHANGE_CLASSIFICATION_DESC", length = 255)
      private String changeClassificationDesc;
+     @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
      private String businessUnit;
      @JsonProperty("RStatus")
+     @Column(name = "R_STATUS", nullable = false, length = 1)
      private String RStatus;
+     @Column(name = "REVISED_BY", length = 8)
      private String revisedBy;
      @JsonSerialize(using= UTCDateSerializer.class)
      @JsonDeserialize(using= UTCDateDeserializer.class)
+     @Column(name = "DATE_REVISED", length = 7)
      private Date dateRevised;
 
     public CmChangeClassification() {
@@ -81,5 +100,4 @@ public class CmChangeClassification extends DomainBase {
         this.dateRevised = dateRevised;
     }
 }
-
 

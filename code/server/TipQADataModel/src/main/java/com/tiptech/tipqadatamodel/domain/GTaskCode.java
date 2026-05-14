@@ -14,31 +14,57 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Ryali
  */
+@Entity
+@Table(name = "G_TASK_CODE")
 public class GTaskCode extends DomainBase {
 
+    @EmbeddedId
     private GTaskCodeId gTaskCodeId;
+    @Transient
     private String taskCode;
+    @Column(name = "TASK_DESC", length = 50)
     private String taskDesc;
+    @Column(name = "TASK_PLAN_MTSN")
     private Long taskPlanMtsn;
+    @Column(name = "ATTACH_GRP_TASK_PLAN", nullable = false)
     private long attachGrpTaskPlan;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Transient
     private String businessUnit;
+    @Column(name = "APPLIES_TO_DM", nullable = false, length = 1)
     private String appliesToDM;
+    @Column(name = "TASK_COMPLETION", nullable = false, length = 1)
     private String taskPlanCompletion;
+    @Transient
     private String stringTaskPlanMtsn;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "APPLIES_TO_APQ", length = 1)
     private String appliesToAPQ;
+    @Column(name = "HEADER", length = 1)
     private String header;
+    @Column(name = "RISK_ASSESSMENT_REQ", length = 1)
     private String riskAssesmentRequired;
+    @Column(name = "ALW_SCHEDULE_STAT_IMPACT_APQ", length = 1)
     private String alwScheduleStatImpactApq;
+    @Column(name = "APPLIES_TO_CM", length = 1)
     private String appliesToCM;
+    @Column(name = "TASK_APPROVAL_REQUIRED", nullable = false, length = 1)
     private String taskApprovalRequired;
     
     public GTaskCode() {

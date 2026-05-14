@@ -13,18 +13,32 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author rs
  */
+@Entity
+@Table(name = "G_DEPARTMENT_TO_APROVALS_EXT")
 public class GDepartmentToAprovalsExt extends DomainBase {
+    @EmbeddedId
     private GDepartmentToAprovalsExtId gDepartmentToAprovalsExtId;
+    @Transient
     private long gdepartmentToAprovalsPk;
+    @Column(name = "REVISED_BY", nullable = false, length = 8)
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED", nullable = false, length = 7)
     private Date dateRevised;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "ORIG_BUSINESS_UNIT", length = 3)
     private String origBusinessUnit;
 
     public GDepartmentToAprovalsExt(long gdepartmentToAprovalsPk, String revisedBy, Date dateRevised, String businessUnit) {

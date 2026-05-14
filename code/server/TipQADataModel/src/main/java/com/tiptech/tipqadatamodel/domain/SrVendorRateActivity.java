@@ -6,25 +6,51 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author mob
  */
+@Entity
+@Table(name = "SR_VENDOR_RATE_ACTIVITY")
 public class SrVendorRateActivity extends DomainBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SR_VENDOR_RATE_ACTIVITY_PK")
     private long srVendorRateActivityPk;
+    @Column(name = "RATING_TYPE", nullable = false, length = 1)
     private String ratingType;
+    @Column(name = "V_NUMBER", nullable = false, length = 30)
     private String VNumber;
+    @Column(name = "SITE_CODE", length = 15)
     private String siteCode;
+    @Column(name = "PART_NUMBER", length = 50)
     private String partNumber;
+    @Column(name = "COMM_REF", length = 81)
     private String commRef;
+    @Column(name = "R_YR", nullable = false)
     private long RYr;
+    @Column(name = "R_MNT", nullable = false)
     private long RMnt;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "RI_ACTIVITY", length = 1)
     private String riActivity;
+    @Column(name = "RI_QUALITY_ACTIVITY", length = 1)
     private String riQualityActivity;
+    @Column(name = "PO_ACTIVITY", length = 1)
     private String poActivity;
+    @Column(name = "NC_ACTIVITY", length = 1)
     private String ncActivity;
+    @Column(name = "RATE_FK", nullable = false)
     private long rateFk;
 
     public long getSrVendorRateActivityPk() { return srVendorRateActivityPk; }

@@ -15,28 +15,58 @@ import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_GT_CAL_RESULT")
 public class StgGtCalResult extends StgBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "STG_GT_CAL_RESULT_ID")
     private long stgGtCalResultId;
+    @Column(name = "STG_GT_CAL_RECORD_ID", nullable = false)
     private long stgGtCalRecordId;
+    @Column(name = "CRIT_SN", nullable = false)
     private long critSn;
+    @Column(name = "CRIT_REV", nullable = false)
     private long critRev;
+    @Column(name = "PASS_FAIL", length = 1)
     private String passFail;
+    @Column(name = "BEFORE_CAL", length = 8)
     private String beforeCal;
+    @Column(name = "AFTER_CAL", length = 8)
     private String afterCal;
+    @Column(name = "LOGIN_ID", length = 8)
     private String loginId;
+    @Column(name = "SKILL_LEVEL", length = 10)
     private String skillLevel;
+    @Column(name = "OPERATION_STATUS", length = 10)
     private String operationStatus;
+    @Transient
     private String calResultMemoText;
+    @Column(name = "REVISION_DATE", length = 8)
     private Date revisionDate;
+    @Column(name = "CRIT_TYPE", length = 1)
     private String critType;
+    @Column(name = "CRIT_CODE_ORDER")
     private Long critCodeOrder;
+    @Column(name = "CRIT_GROUP_ORDER")
     private Long critGroupOrder;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "IS_TEXT_REVISED", nullable = false, length = 1)
     private String isTextRevised;
+    @Column(name = "CRIT_CODE", length = 20)
     private String critCode;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "HOST_LAST_IMPORT_DATE", nullable = false, length = 8)
     private Date hostLastImportDate;
 
     @JsonIgnore

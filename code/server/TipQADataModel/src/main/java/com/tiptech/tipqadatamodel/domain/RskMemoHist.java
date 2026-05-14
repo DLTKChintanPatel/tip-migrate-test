@@ -3,10 +3,28 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.sql.Clob;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "RSK_MEMO_HIST")
 public class RskMemoHist extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "RSK_MEMO_HIST_PK")
     private long rskMemoHistPk;
+    @Column(name = "MTSN", nullable = false)
     private long mtsn;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Lob
+    @Column(name = "MEMO_TEXT")
     private Clob memoText;
 
     public RskMemoHist() {

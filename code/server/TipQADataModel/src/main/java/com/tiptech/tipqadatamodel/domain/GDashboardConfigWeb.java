@@ -16,40 +16,81 @@ import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author prashant
  */
+@Entity
+@Table(name = "G_DASHBOARD_CONFIG_WEB")
 public class GDashboardConfigWeb extends DomainBase {
 
+    @Column(name = "ITEM_ID", nullable = false)
     private long itemId;
+    @Column(name = "DESCRIPTION", length = 50)
     private String description;
+    @Column(name = "ALERT_HIGH")
     private Long alertHigh;
+    @Column(name = "ALERT_LOW")
     private Long alertLow;
+    @Column(name = "ALARM_HIGH")
     private Long alarmHigh;
+    @Column(name = "ALARM_LOW")
     private Long alarmLow;
+    @Transient
     private String drillDownTable;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_DASHBOARD_CONFIG_WEB_PK")
     private long gDashboardConfigWebPk;
+    @Lob
+    @Column(name = "QUERY")
     private Clob query;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "SCHEDULE_TYPE", length = 10)
     private String scheduleType;
+    @Column(name = "SCHEDULE_INTERVAL", length = 20)
     private String scheduleInterval;
+    @Column(name = "SCHEDULE_INTERVAL_TIME", length = 10)
     private String scheduleIntervalTime;
+    @Column(name = "LAST_RUN_TIME", length = 7)
     private Date lastRunTime;
+    @Column(name = "NEXT_START_TIME", length = 7)
     private Date nextStartTime;
+    @Transient
     private String aggregateFunction;
+    @Transient
     private String aggregateColumn;
+    @Column(name = "TREND_LOW")
     private BigDecimal trendLow;
+    @Column(name = "TREND_HIGH")
     private BigDecimal trendHigh;
+    @Column(name = "POINTS_TO_PLOT", nullable = false)
     private long pointsToPlot;
+    @Column(name = "POINTS_TO_SAVE", nullable = false)
     private long pointsToSave;
+    @Column(name = "IS_DEFINED", nullable = false, length = 1)
     private String isDefined;
+    @Column(name = "EXECUTE_BUSINESS_UNIT", length = 3)
     private String executeBusinessUnit;
+    @Column(name = "HIGH_ALERT_NOTI_TEMPLATE_PK")
     private Long highAlertNotiTemplatePk;
+    @Column(name = "LOW_ALERT_NOTI_TEMPLATE_PK")
     private Long lowAlertNotiTemplatePk;
 
     public GDashboardConfigWeb() {

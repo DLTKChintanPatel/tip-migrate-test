@@ -17,24 +17,45 @@ import jakarta.persistence.Column;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Lob;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "IP_NUM_CUST_DATA_CALC_HIST")
 public class IpNumCustDataCalcHist extends DomainBase {
     
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "IP_NUM_CUST_DATA_CALC_HIST_PK")
     private long ipNumCustDataCalcHistPk;
+    @Column(name = "WHO_MODIFIED", nullable = false, length = 8)
     private String whoModified;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", nullable = false, length = 7)
     private Date dateModified;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "CRIT_FK", nullable = false)
     private long critFk;
+    @Column(name = "G_UI_ELEMENTS_FK", nullable = false)
     private long gUiElementsFk;
+    @Column(name = "ELEMENT_ID", nullable = false)
     private long elementId;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
     @Lob
     @Basic(fetch = FetchType.EAGER) 
     @Column(name="CUSTOM_DATA_CALC", columnDefinition="CLOB", nullable=true)
     private Clob customDataCalc;
+    @Column(name = "IP_NUM_RESULT_FK", nullable = false)
     private long ipNumResultFk;
+    @Column(name = "MODULE_NAME", length = 10)
     private String moduleName;
 
     public long getIpNumCustDataCalcHistPk() {

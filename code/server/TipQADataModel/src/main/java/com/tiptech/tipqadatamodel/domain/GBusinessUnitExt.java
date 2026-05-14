@@ -5,31 +5,63 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.util.TimeZone;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_BUSINESS_UNIT_EXT")
 public class GBusinessUnitExt {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_BUSINESS_UNIT_PK")
     private long GBusinessUnitPk;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "BUSINESS_UNIT_REV", nullable = false)
     private long businessUnitRev;
+    @Column(name = "TIME_ZONE_ID", nullable = false, length = 35)
     private String timeZoneId;
+    @Column(name = "SEND_LABOR_CHARGING_DATA_EXT", nullable = false, length = 1)
     private String sendLaborChargingDataExt;
+    @Column(name = "SFT_USERNAME", length = 64)
     private String sftUsername;
+    @Column(name = "SFT_PASSWORD", length = 255)
     private String sftPassword;
+    @Column(name = "SFT_API_BASE_URL", length = 255)
     private String sftApiBaseUrl;
+    @Column(name = "SFT_API_KEY", length = 255)
     private String sftApiKey;
+    @Column(name = "HOST_MAT_CONSUMPTION", nullable = false, length = 1)
     private String hostMatConsumption;
+    @Column(name = "SFE_ACTION_ITEM_EMAIL_TEMPLT", length = 100)
     private String sfeActionItemEmailTemplate;
+    @Column(name = "ACTIVATE_AC_BY_PROG_CODE", nullable = false, length = 1)
     private String activateAcByProgCode;
+    @Column(name = "ENABLE_EXTERNAL_LINK", nullable = false, length = 1)
     private String enableExternalLink;
+    @Column(name = "AGENT_SERVER", length = 64)
     private String agentServer;
 
+    @Column(name = "SFE_CLOCK_ON_AUTO_PROMPT", length = 1)
     private String sfeClockOnAutoPrompt;
+    @Column(name = "PRVNT_NON_HOST_STEP_LABOR_CHRG", nullable = false, length = 1)
     private String prvntNonHostStepLaborChrg;
 
+    @Column(name = "ENABLE_EMAIL_AGENT", nullable = false, length = 1)
     private String enableEmailAgent;
+    @Column(name = "SUPP_HOST_ORDER_FOR_WIP", nullable = false, length = 1)
     private String suppHostOrderForWip;
+    @Column(name = "SUPP_HOST_ORDER_FOR_COMPLETED", nullable = false, length = 1)
     private String suppHostOrderForCompleted;
 
     @JsonIgnore
+    @Transient
     private GBusinessUnit gBusinessUnit;
 
     public GBusinessUnitExt() {

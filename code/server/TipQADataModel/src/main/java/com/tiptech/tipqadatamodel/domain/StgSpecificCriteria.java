@@ -12,73 +12,141 @@ import jakarta.persistence.Column;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Lob;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_SPECIFIC_CRITERIA")
 public class StgSpecificCriteria extends StgMasterBase{
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "STG_SPECIFIC_CRITERIA_ID")
     private long stgSpecificCriteriaId;
+    @Column(name = "APPLIES_TO_IP", nullable = false, length = 1)
     private String appliesToIp;
+    @Column(name = "APPLIES_TO_RI", nullable = false, length = 1)
     private String appliesToRi;
+    @Column(name = "ACCOUNTABILITY", nullable = false, length = 1)
     private String accountability;
+    @Column(name = "ALLOW_ATTRIBUTE_SPECS", nullable = false, length = 1)
     private String allowAttributeSpecs;
+    @Column(name = "APPLIES_TO_CERTIFY", nullable = false, length = 1)
     private String appliesToCertify;
+    @Column(name = "AQL")
     private BigDecimal aql;
+    @Column(name = "BILATERAL_TOLERANCE")
     private BigDecimal bilateralTolerance;
+    @Column(name = "CLASSIFICATION", length = 8)
     private String classification;
+    @Column(name = "COMPONENT_PART_NUMBER", length = 50)
     private String componentPartNumber;
+    @Column(name = "CRIT_CODE", nullable = false, length = 20)
     private String critCode;
+    @Column(name = "CRIT_DESC", length = 30)
     private String critDesc;
+    @Column(name = "DATE_EXPIRES", length = 7)
     private Date dateExpires;
+    @Column(name = "DEFECT_LOCATION", length = 25)
     private String defectLocation;
+    @Column(name = "DISPLAY_ORDER")
     private Long displayOrder;
+    @Column(name = "ENGINEERING", nullable = false, length = 1)
     private String engineering;
+    @Column(name = "FIRSTARTICLE", nullable = false, length = 1)
     private String firstarticle;
+    @Column(name = "FORCE_COMP_REPLACEMENT_COUNT")
     private Long forceCompReplacementCount;
+    @Column(name = "FREQUENCY")
     private Long frequency;
+    @Column(name = "FREQUENCY_TYPE", length = 1)
     private String frequencyType;
+    @Column(name = "INSPECTION_LEVEL", length = 20)
     private String inspectionLevel;
-    @JsonIgnore
     @Lob
-    @Basic(fetch = FetchType.EAGER)
-    @Column(name = "ERROR_MSG", columnDefinition = "CLOB", nullable = true)
+    @Column(name = "INSTRUCTION_TEXT")
     private Clob instructionTextClob;
+    @Column(name = "LOT_BY_LOT", nullable = false, length = 1)
     private String lotByLot;
+    @Column(name = "MANUFACTURER", length = 25)
     private String manufacturer;
+    @Column(name = "MEASUREMENT_REQ", nullable = false, length = 1)
     private String measurementReq;
+    @Column(name = "MEASUREMENT_TYPE", nullable = false, length = 1)
     private String measurementType;
+    @Column(name = "MIN_DECIMAL_PRECISION")
     private Long minimumDecimalPrecision;
+    @Column(name = "MINIMUM_NUMBER_TOOLS_REQUIRED")
     private Long minimumNumberToolsRequired;
+    @Column(name = "NEGATIVE_TOLERANCE")
     private BigDecimal negativeTolerance;
+    @Column(name = "NUMBER_ROWS_PER_PIECE")
     private Long numberRowsPerPiece;
+    @Column(name = "OPERATION_CODE", length = 15)
     private String operationCode;
+    @Column(name = "PART_NUMBER", length = 50)
     private String partNumber;
+    @Column(name = "PART_REVISION", length = 20)
     private String partRevision;
+    @Column(name = "PERCENT_QTY")
     private Long percentQty;
+    @Column(name = "PERIODIC_INSP", nullable = false, length = 1)
     private String periodicInsp;
+    @Column(name = "PERIOD_TYPE", nullable = false, length = 1)
     private String periodType;
+    @Column(name = "PLAN_CODE", length = 20)
     private String planCode;
+    @Column(name = "PO_LINE")
     private Long poLine;
+    @Column(name = "PO_NUMBER", length = 20)
     private String poNumber;
+    @Column(name = "POSITIVE_TOLERANCE")
     private BigDecimal positiveTolerance;
+    @Column(name = "PRELOAD_QTY_TYPE", length = 1)
     private String preloadQtyType;
+    @Column(name = "PROCESS_CODE", length = 20)
     private String processCode;
+    @Column(name = "QUANTITY")
     private BigDecimal quantity;
+    @Column(name = "QUANTITY_TYPE", length = 1)
     private String quantityType;
+    @Column(name = "REFERENCE_LOCATION", length = 20)
     private String referenceLocation;
+    @Column(name = "REWORK", nullable = false, length = 1)
     private String rework;
+    @Column(name = "SITE_CODE", length = 15)
     private String siteCode;
+    @Column(name = "SKILL_LEVEL", length = 10)
     private String skillLevel;
+    @Column(name = "SOURCE_INSP", nullable = false, length = 1)
     private String sourceInsp;
+    @Column(name = "SPEC_MAX")
     private BigDecimal specMax;
+    @Column(name = "SPEC_MIN")
     private BigDecimal specMin;
+    @Column(name = "STEP_ORDER")
     private Long stepOrder;
+    @Column(name = "SUPPLIER", length = 30)
     private String supplier;
+    @Column(name = "TARGET")
     private BigDecimal target;
+    @Column(name = "TOLERANCE_TYPE", nullable = false, length = 1)
     private String toleranceType;
+    @Column(name = "TOOL_NUMBERS_REQUIRED", nullable = false, length = 1)
     private String toolNumbersRequired;
+    @Column(name = "UNITS2", length = 4)
     private String units2;
+    @Column(name = "PRVNT_IF_PRIOR_CRIT_INCMP", nullable = false, length = 1)
     private String prvntIfPriorCritIncmp;
+    @Column(name = "REQUIRE_REVISION", nullable = false, length = 1)
     private String requireRevision;
     
     //Non-db Field
     
+    @Transient
     private String instructionText;
 
     public long getStgSpecificCriteriaId() {

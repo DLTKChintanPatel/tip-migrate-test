@@ -12,22 +12,44 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author mwi
  */
+@Entity
+@Table(name = "CA_6M_POPUP")
 public class Ca6MPopup extends DomainBase {
+    @Column(name = "CASN")
     private long casn;
+    @Column(name = "CA_LETTER", length = 2)
     private String caLetter;
+    @Column(name = "CA_LETTER_ORD")
     private Long caLetterOrd;
+    @Column(name = "PRIMARY_CAUSE")
     private Long primaryCause;
+    @Column(name = "SECONDARY_CAUSE")
     private Long secondaryCause;
+    @Column(name = "TERTIARY_CAUSE")
     private Long tertiaryCause;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CA_6M_POPUP_PK")
     private long ca6MPopupPk;
 
     public long getCasn() {

@@ -6,17 +6,28 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 
 /**
  *
  * @author Paul
  */
 @Entity
+@Table(name = "Q_OP_GROUP")
 public class QOpGroup extends DomainBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NAME")
     private String name;
+    @Column(name = "QUERY", length = 999999)
     private String query;
 
     public QOpGroup () {

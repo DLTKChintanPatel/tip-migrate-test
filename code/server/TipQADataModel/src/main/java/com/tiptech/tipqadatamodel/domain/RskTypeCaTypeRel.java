@@ -2,15 +2,35 @@
 package com.tiptech.tipqadatamodel.domain;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "RSK_TYPE_CA_TYPE_REL")
 public class RskTypeCaTypeRel extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "RSK_TYPE_CA_TYPE_REL_PK")
     private long rskTypeCaTypeRelPk;
+    @Column(name = "RSK_TYPE", nullable = false, length = 2)
     private String rskType;
+    @Column(name = "CA_TYPE", nullable = false, length = 2)
     private String caType;
+    @Column(name = "RISK_IMPACT", nullable = false, length = 20)
     private String riskImpact;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "REVISED_BY", length = 8)
     private String revisedBy;
+    @Column(name = "DATE_REVISED", length = 7)
     private Date dateRevised;
+    @Column(name = "ORIG_BUSINESS_UNIT", length = 3)
     private String origBusinessUnit;
 
     public RskTypeCaTypeRel() {

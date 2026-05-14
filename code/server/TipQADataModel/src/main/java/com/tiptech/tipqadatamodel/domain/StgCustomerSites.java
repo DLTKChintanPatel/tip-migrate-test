@@ -14,32 +14,68 @@ import lombok.AllArgsConstructor;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 @AllArgsConstructor
+@Entity
+@Table(name = "STG_CUSTOMER_SITES")
 public class StgCustomerSites extends StgBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CUSTOMER_SITES_ID")
     private long customerSitesId;
+    @Column(name = "CUSTOMER_NUMBER", nullable = false, length = 30)
     private String customerNumber;
+    @Column(name = "HOST_ADDRESS_ID", nullable = false, length = 20)
     private String hostAddressId;
+    @Column(name = "ADDRESS1", length = 240)
     private String address1;
+    @Column(name = "ADDRESS2", length = 240)
     private String address2;
+    @Column(name = "ADDRESS3", length = 240)
     private String address3;
+    @Column(name = "ADDRESS4", length = 240)
     private String address4;
+    @Column(name = "CITY", length = 60)
     private String city;
+    @Column(name = "STATE", length = 60)
     private String state;
+    @Column(name = "COUNTY", length = 60)
     private String county;
+    @Column(name = "PROVINCE", length = 60)
     private String province;
+    @Column(name = "COUNTRY", length = 60)
     private String country;
+    @Column(name = "POSTAL_CODE", length = 60)
     private String postalCode;
+    @Column(name = "LOCATION", length = 20)
     private String location;
+    @Column(name = "PHONE_NUMBER", length = 25)
     private String phoneNumber;
+    @Column(name = "FAX_NUMBER", length = 25)
     private String faxNumber;
+    @Column(name = "EMAIL_ADDRESS", length = 240)
     private String emailAddress;
+    @Column(name = "INSTITUTION", length = 40)
     private String institution;
+    @Column(name = "USE_FOR_COMPLAINT_REPORT", nullable = false, length = 1)
     private String useForComplaintReport;
+    @Column(name = "ADDRESS5", length = 240)
     private String address5;
+    @Column(name = "ADDRESS6", length = 240)
     private String address6;
+    @Column(name = "CUSTOMER_NAME_2", length = 80)
     private String customerName2;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "HOST_LAST_IMPORT_DATE", nullable = false, length = 8)
     private Date hostLastImportDate;
 
     public StgCustomerSites() {

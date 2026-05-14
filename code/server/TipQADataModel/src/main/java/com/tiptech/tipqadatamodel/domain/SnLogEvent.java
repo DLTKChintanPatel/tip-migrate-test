@@ -10,31 +10,61 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "SN_LOG_EVENT")
 public class SnLogEvent extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SN_LOG_EVENT_PK")
     private long snLogEventPk;
+    @Column(name = "UUID", nullable = false, length = 36)
     private String uuid;
+    @Column(name = "PART_NUMBER", nullable = false, length = 50)
     private String partNumber;
+    @Column(name = "SERIAL_NUMBER", nullable = false, length = 40)
     private String serialNumber;
+    @Column(name = "WORK_ORDER", length = 50)
     private String workOrder;
+    @Column(name = "EVENT_TYPE", nullable = false, length = 50)
     private String eventType;
+    @Column(name = "EVENT_REVISION", nullable = false)
     private long eventRevision;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "EVENT_DATE", nullable = false, length = 7)
     private Date eventDate;
+    @Column(name = "INTERVAL_ITEM_HOURS", nullable = false)
     private BigDecimal intervalItemHours;
+    @Column(name = "INCR_INTERVAL_ITEM_USE", nullable = false, length = 1)
     private String incrIntervalItemUse;
+    @Column(name = "COMMENTS_MTSN")
     private Long commentsMtsn;
+    @Column(name = "ATTACHMENT_GRP", nullable = false)
     private long attachmentGrp;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
     @JsonProperty("RStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "WHO_MODIFIED", nullable = false, length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", nullable = false, length = 7)
     private Date dateModified;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
 
     // Not in the DB
+    @Transient
     private String commentsText;
 
     public SnLogEvent() {

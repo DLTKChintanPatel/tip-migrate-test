@@ -8,29 +8,61 @@ package com.tiptech.tipqadatamodel.domain;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.Date;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 /**
  *
  * @author habibur
  */
+@Entity
+@Table(name = "STG_REPAIR_ORDER")
 public class StgRepairOrder extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "REPAIR_ORDER_ID")
     private Long repairOrderId;
+    @Column(name = "REPAIR_NUMBER", nullable = false, length = 30)
     private String repairNumber;
+    @Column(name = "WORK_ORDER", length = 50)
     private String workOrder;
+    @Column(name = "PART_NUMBER", nullable = false, length = 50)
     private String partNumber;
+    @Column(name = "PART_REVISION", length = 20)
     private String partRevision;
+    @Column(name = "SERIAL_NUMBER", length = 40)
     private String serialNumber;
+    @Column(name = "PROBLEM_DESCRIPTION", length = 80)
     private String problemDescription;
+    @Column(name = "CUSTOMER_NUMBER", length = 30)
     private String customerNumber;
+    @Column(name = "SERVICE_REQUEST_NUMBER", length = 64)
     private String serviceRequestNumber;
+    @Column(name = "REQUEST_TYPE", length = 90)
     private String requestType;
+    @Column(name = "DATE_CREATED", nullable = false, length = 8)
     private Date dateCreated;
+    @Column(name = "DATE_CLOSED", length = 8)
     private Date dateClosed;
+    @Column(name = "RESOLVE_BY_DATE", length = 8)
     private Date resolveByDate;
+    @Column(name = "PROMISE_DATE", length = 8)
     private Date promiseDate;
+    @Column(name = "QUANTITY")
     private BigDecimal quantity;
+    @Column(name = "UNIT_OF_MEASURE", length = 3)
     private String unitOfMeasure;
+    @Column(name = "QUANTITY_RCVD")
     private BigDecimal quantityRcvd;
+    @Column(name = "QUANTITY_SHIPPED")
     private BigDecimal quantityShipped;
+    @Column(name = "QUANTITY_IN_WIP")
     private BigDecimal quantityInWip;
     
     public StgRepairOrder(String repairNumber, String workOrder, String partNumber, String partRevision, String serialNumber, String problemDescription, String customerNumber, String serviceRequestNumber, String requestType, Date dateCreated, Date dateClosed, Date resolveByDate, Date promiseDate, BigDecimal quantity, String unitOfMeasure, BigDecimal quantityRcvd, BigDecimal quantityShipped, BigDecimal quantityInWip, String businessUnit, String transType, String rStatus, int errorCode, String errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType, Date hostLastModifiedDate) throws SQLException {

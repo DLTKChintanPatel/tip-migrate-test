@@ -9,20 +9,44 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "GT_CONSUMABLES")
 public class GtConsumables extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "GT_CONSUMABLES_PK")
     private long gtConsumablesPk;
+    @Column(name = "ITEM_NUMBER", nullable = false, length = 20)
     private String itemNumber;
+    @Column(name = "ITEM_DESC", length = 40)
     private String itemDesc;
+    @Column(name = "CATEGORY", length = 5)
     private String category;
+    @Column(name = "MANUFACTURER", length = 25)
     private String manufacturer;
+    @Column(name = "COST")
     private BigDecimal cost;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "COMMENTS_MTSN")
     private Long commentsMtsn;
+    @Column(name = "ATTACHMENT_GRP", nullable = false)
     private long attachmentGrp;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
 
     public long getGtConsumablesPk() {

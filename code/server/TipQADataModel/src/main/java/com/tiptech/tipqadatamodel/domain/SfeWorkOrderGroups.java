@@ -13,29 +13,58 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "SFE_WORK_ORDER_GROUPS")
 public class SfeWorkOrderGroups extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SFE_WORK_ORDER_GROUPS_PK")
     private long sfeWorkOrderGroupsPk;
+    @Column(name = "GROUP_NUMBER", nullable = false, length = 20)
     private String groupNumber;
+    @Column(name = "WHO_MODIFIED", nullable = false, length = 8)
     private String whoModified;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", nullable = false, length = 7)
     private Date dateModified;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "GROUP_QUANTITY")
     private Long groupQuantity;
+    @Column(name = "GROUP_STATUS", nullable = false, length = 1)
     private String groupStatus;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "SNSN", nullable = false)
     private long snsn;
+    @Column(name = "START_LOGIN_ID", length = 8)
     private String startLoginId;
+    @Column(name = "STOP_LOGIN_ID", length = 8)
     private String stopLoginId;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "START_DATE_TIME", length = 7)
     private Date startDateTime;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "STOP_DATE_TIME", length = 7)
     private Date stopDateTime;
+    @Column(name = "BATCH_NUMBER", length = 3)
     private String batchNumber;
+    @Column(name = "GROUP_NOTE_MTSN", nullable = false)
     private long groupNoteMtsn;
+    @Column(name = "GROUP_NOTE_ATTACH_GRP", nullable = false)
     private long groupNoteAttachGrp;
+    @Column(name = "SERIALNUM", length = 40)
     private String serialNum;
 
     public long getSfeWorkOrderGroupsPk() {

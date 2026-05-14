@@ -3,9 +3,15 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class ConditionalFieldId implements Serializable {
 
+    @Column(name = "ID", nullable = false, length = 30)
     private String id;
+    @Column(name = "MODULE_TYPE", nullable = false, length = 20)
     private String moduleType;
 
     public ConditionalFieldId() {

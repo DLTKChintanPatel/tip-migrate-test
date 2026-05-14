@@ -9,19 +9,40 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 
+
+@Entity
+@Table(name = "G_MANUFACTURING_CHANGE_RECORD")
 public class GManufacturingChangeRecord extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "MANUFACTURING_CHANGE_RECORD_PK")
     private long manufacturingChangeRecordPk;
+    @Column(name = "PLAN_NUMBER", nullable = false)
     private long planNumber;
+    @Column(name = "PLAN_REVISION", nullable = false)
     private long planRevision;
+    @Column(name = "CHANGE_EVENT", nullable = false, length = 1)
     private String changeEvent;
+    @Column(name = "CHANGED", nullable = false, length = 1)
     private String changed;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "APPROVAL_STATUS", length = 8)
     private String approvalStatus;
 
     public void setManufacturingChangeRecordPk(long manufacturingChangeRecordPk) {

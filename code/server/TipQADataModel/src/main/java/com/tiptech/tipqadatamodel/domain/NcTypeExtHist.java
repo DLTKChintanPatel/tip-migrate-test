@@ -10,59 +10,116 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Paul
  */
+@Entity
+@Table(name = "NC_TYPE_EXT_HIST")
 public class NcTypeExtHist {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NC_TYPE_HIST_PK")
     private long ncTypeHistPk;
+    @Column(name = "NC_TYPE_PK", nullable = false)
     private long ncTypePk;
+    @Column(name = "TYPE_REV", nullable = false)
     private long typeRev;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "TYPE_CODE", nullable = false, length = 2)
     private String typeCode;
+    @Column(name = "LOCK_COMMODITY", nullable = false, length = 1)
     private String lockCommodity;
+    @Column(name = "COMMODITY_VALIDATE", nullable = false, length = 1)
     private String commodityValidate;
+    @Column(name = "ENDUSE_PART_MODEL_VALIDATE", nullable = false, length = 1)
     private String endusePartModelValidate;
+    @Column(name = "LOCK_PART_FAM", nullable = false, length = 1)
     private String lockPartFam;
+    @Column(name = "GT_COMM_REF_VALIDATE", nullable = false, length = 1)
     private String gtCommRefValidate;
+    @Column(name = "LOCK_PROD_GROUP", nullable = false, length = 1)
     private String lockProdGroup;
+    @Column(name = "LOCK_PROD_SUBGROUP", nullable = false, length = 1)
     private String lockProdSubgroup;
+    @Column(name = "LOCK_NC_RELEASE_NUM", nullable = false, length = 1)
     private String lockNcReleaseNum;
+    @Column(name = "LOCK_STEP_ORDER", nullable = false, length = 1)
     private String lockStepOrder;
+    @Column(name = "LOCK_SUBSTEP_ORDER", nullable = false, length = 1)
     private String lockSubstepOrder;
+    @Column(name = "LOCK_NC_END_ITEM_SN", nullable = false, length = 1)
     private String lockNcEndItemSn;
+    @Column(name = "FORCE_DEFECT_LOC", nullable = false, length = 1)
     private String forceDefectLoc;
+    @Column(name = "NOTI_TEMPLT_WARN_USER", length = 100)
     private String notiTempltWarnUser;
+    @Column(name = "NOTI_TEMPLT_ESCALATION", length = 100)
     private String notiTempltEscalation;
+    @Column(name = "NOTI_TEMPLT_ASSIGNED", length = 100)
     private String notiTempltAssigned;
+    @Column(name = "NOTI_TEMPLT_APPROVED", length = 100)
     private String notiTempltApproved;
+    @Column(name = "NOTI_TEMPLT_TASK_COMPLETED", length = 100)
     private String notiTempltTaskCompleted;
+    @Column(name = "USE_EMAIL_FOR_NC", length = 1)
     private String useEmailForNc;
+    @Column(name = "USE_EMAIL_FOR_APPROVED", length = 1)
     private String useEmailForApproved;
+    @Column(name = "USE_EMAIL_FOR_TASK_COMPLETED", length = 1)
     private String useEmailForTaskCompleted;
+    @Column(name = "NOTI_TEMPLT_REASSIGNED", length = 100)
     private String notiTempltReassigned;
+    @Column(name = "LOCK_PN_REV_FLD_GEN", nullable = false, length = 1)
     private String lockPnRevFldGen;
+    @Column(name = "EDIT_DATE_DUE_WO_REVERSE", nullable = false, length = 1)
     private String editDateDueWoReverse;
+    @Column(name = "APPLIES_TO_SFE_IP", nullable = false, length = 1)
     private String appliesToSfeIp;
+    @Column(name = "APPLIES_TO_SFE_SN", nullable = false, length = 1)
     private String appliesToSfeSn;
+    @Column(name = "APPLIES_TO_SHOP_FLOOR", nullable = false, length = 1)
     private String appliesToShopFloor;
+    @Column(name = "AUTO_CLOSE_BELOW_EXTENDED_COST")
     private BigDecimal autoCloseBelowExtendedCost;
+    @Column(name = "EDIT_CUSTOMER_WO_REVERSE", nullable = false, length = 1)
     private String editCustomerWoReverse;
+    @Column(name = "OWNER_VALIDATE", nullable = false, length = 1)
     private String ownerValidate;
+    @Column(name = "DISCREPANCY_DESC", length = 30)
     private String discrepancyDesc;
+    @Column(name = "DISPOSITION_DESC", length = 30)
     private String dispositionDesc;
+    @Column(name = "EDIT_OWNER_WO_REVERSE", nullable = false, length = 1)
     private String editOwnerWoReverse;
+    @Column(name = "VALIDATE_RESPONSIBLE_USER", nullable = false, length = 1)
     private String validateResponsibleUser;
+    @Column(name = "FORCE_CUST_NC_NUM", nullable = false, length = 1)
     private String forceCustNcNum;
+    @Column(name = "FORCE_SALES_ORDER_NUM", nullable = false, length = 1)
     private String forceSalesOrderNum;
+    @Column(name = "FORCE_SALES_ORDER_LINE_NUM", nullable = false, length = 1)
     private String forceSalesOrderLineNum;
+    @Column(name = "FORCE_END_ITEM_SN", nullable = false, length = 1)
     private String forceEndItemSn;
+    @Column(name = "REQ_APPR_REJECT_COMMENT", nullable = false, length = 1)
     private String reqApprRejectComment;
+    @Column(name = "REQ_APPR_REJECT_REASON", nullable = false, length = 1)
     private String reqApprRejectReason;
 
     // one-to-one
     @JsonIgnore
+    @Transient
     private NcTypeHist ncTypeHist;
 
     public NcTypeExtHist() {

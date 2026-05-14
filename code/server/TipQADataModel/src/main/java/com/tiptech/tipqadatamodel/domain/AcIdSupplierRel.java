@@ -9,19 +9,40 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author avmin
  */
+@Entity
+@Table(name = "AC_ID_SUPPLIER_REL")
 public class AcIdSupplierRel extends DomainBase {
+     @Id
+     @GeneratedValue(strategy = GenerationType.AUTO)
+     @Column(name = "AC_ID_SUPPLIER_REL_PK")
      private long aCIdSupplierRelPk;
+     @Column(name = "LOGINID", nullable = false, length = 8)
      private String loginid;
+     @Column(name = "SUPPLIER_NUMBER", nullable = false, length = 30)
      private String supplierNumber;
+     @Column(name = "SITE_CODE", length = 15)
      private String siteCode;
+     @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
      private String businessUnit;
+     @Column(name = "DATE_MODIFIED", nullable = false, length = 7)
      private Date dateModified;
+     @Column(name = "WHO_MODIFIED", nullable = false, length = 8)
      private String whoModified;
+     @Column(name = "RECORD_STATUS", length = 10)
      private String recordStatus;
+     @Column(name = "IS_DEFAULT", nullable = false, length = 1)
      private String isDefault;
 
     public long getaCIdSupplierRelPk() {

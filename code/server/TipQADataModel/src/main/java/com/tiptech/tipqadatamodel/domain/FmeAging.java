@@ -9,25 +9,51 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "FME_AGING")
 public class FmeAging extends DomainBase {
+    @Column(name = "FMESN")
     private Long fmesn;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "ACTION_DATE", length = 7)
     private Date actionDate;
+    @Column(name = "BEFORE_STAT", length = 3)
     private String beforeStat;
+    @Column(name = "AFTER_STAT", length = 3)
     private String afterStat;
+    @Column(name = "AFTER_RESP", length = 8)
     private String afterResp;
+    @Column(name = "AFTER_DEPT", length = 20)
     private String afterDept;
+    @Column(name = "ACTION_BY", length = 8)
     private String actionBy;
+    @Column(name = "REVISION", length = 2)
     private String revision;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "PREV_ACTION_DATE", length = 7)
     private Date prevActionDate;
+    @Column(name = "DELAY_MIN")
     private Long delayMin;
+    @Column(name = "AGING_MTSN")
     private Long agingMtsn;
+    @Column(name = "ATTACHMENT_GRP")
     private Long attachmentGrp;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "FME_AGING_PK")
     private long fmeAgingPk;
 
     public Long getFmesn() {

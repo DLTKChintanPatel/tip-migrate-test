@@ -3,13 +3,31 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "SN_BOM_LOWER_EXT")
 public class SnBomLowerExt  extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SN_BOM_LOWER_PK")
     private long snBomLowerPk;
+    @Column(name = "TRACE_BY_INVENTORY_ITEM_NUMBER", nullable = false, length = 1)
     private String traceByInventoryItemNumber;
+    @Column(name = "CURE_STEP_ORDER")
     private Long cureStepOrder;
+    @Column(name = "CURE_SUB_STEP_ORDER")
     private Long cureSubStepOrder;
+    @Column(name = "ORIG_BUSINESS_UNIT", length = 3)
     private String origBusinessUnit;
     @JsonIgnore
+    @Transient
     private SnBomLower snBomLower;
 
     public void setSnBomLowerPk(long snBomLowerPk) {

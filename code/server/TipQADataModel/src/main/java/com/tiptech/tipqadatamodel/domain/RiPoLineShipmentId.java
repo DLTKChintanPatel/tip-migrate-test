@@ -3,11 +3,20 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class RiPoLineShipmentId implements Serializable {
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "PO_LINE", nullable = false)
     private long poLine;
+    @Column(name = "PO_NUMBER", nullable = false, length = 20)
     private String poNumber;
+    @Column(name = "RELEASE_NUM", nullable = false)
     private long releaseNum;
+    @Column(name = "SHIPMENT_NUM", nullable = false)
     private long shipmentNum;
 
     public RiPoLineShipmentId() {

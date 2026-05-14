@@ -11,53 +11,103 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 @JsonIgnoreProperties(ignoreUnknown = true)
+@Entity
+@Table(name = "RSK_TASK_PLAN")
 public class RskTaskPlan extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "RSK_TASK_PLAN_PK")
     private long rskTaskPlanPk;
+    @Column(name = "TPSN", nullable = false)
     private long tpsn;
+    @Column(name = "RSKSN", nullable = false)
     private long rsksn;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "ITEM", length = 255)
     private String item;
+    @Column(name = "RISK", length = 30)
     private String risk;
+    @Column(name = "PT_AREAS_OF_IMP", length = 50)
     private String ptAreasOfImp;
+    @Column(name = "SEVERITY", length = 25)
     private String severity;
+    @Column(name = "LIKELIHOOD", length = 25)
     private String likelihood;
+    @Column(name = "RISK_IMPACT", length = 25)
     private String riskImpact;
+    @Column(name = "RISK_RATIO")
     private Long riskRatio;
+    @Column(name = "CA_REQUIRED", nullable = false, length = 1)
     private String caRequired;
+    @Column(name = "CANUMBER", length = 10)
     private String caNumber;
+    @Column(name = "ACTION", length = 255)
     private String action;
+    @Column(name = "RE_EVAL_SEVERITY", length = 25)
     private String reEvalSeverity;
+    @Column(name = "RE_EVAL_LIKELIHOOD", length = 25)
     private String reEvalLikelihood;
+    @Column(name = "RE_EVAL_RISK_IMPACT", length = 25)
     private String reEvalRiskImpact;
+    @Column(name = "RE_EVAL_RISK_RATIO")
     private Long reEvalRiskRatio;
+    @Column(name = "TASK_COMPLETE", nullable = false, length = 1)
     private String taskComplete;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_COMPLETED", length = 7)
     private Date dateCompleted;
+    @Column(name = "COMPLETED_BY", length = 8)
     private String completedBy;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "ASSIGN_TO", length = 8)
     private String assignTo;
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
+    @Column(name = "DATE_ACTION_DUE", length = 7)
     private Date dateActionDue;
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
+    @Column(name = "DATE_EXTENDED", length = 7)
     private Date dateExtended;
+    @Column(name = "EXTENDED_BY", length = 8)
     private String extendedBy;
+    @Column(name = "NEXT_ESC_DATE", length = 7)
     private Date nextEscDate;
+    @Column(name = "LAST_ESC_LOGINID", length = 8)
     private String lastEscLoginid;
+    @Column(name = "LAST_ESC_DATE", length = 7)
     private Date lastEscDate;
+    @Column(name = "TASK_SEQUENCE")
     private Long taskSequence;
+    @Column(name = "ESCSN")
     private Long escsn;
+    @Column(name = "OWNER", length = 8)
     private String owner;
+    @Column(name = "TASK_PLAN_MTSN")
     private Long taskPlanMtsn;
+    @Transient
     private String isTaskPlanTextRevised;
+    @Column(name = "RE_EVAL_REQUIRED", nullable = false, length = 1)
     private String reEvalRequired;
+    @Column(name = "REASON_DATE_EXTENDED", length = 255)
     private String reasonDateExtended;
 
     public String getOwner() {

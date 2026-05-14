@@ -4,11 +4,28 @@ package com.tiptech.tipqadatamodel.domain;
 
 import lombok.AllArgsConstructor;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 @AllArgsConstructor
+@Entity
+@Table(name = "STG_DEPARTMENT")
 public class StgDepartment extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "DEPARTMENT_ID")
     private long departmentId;
+    @Column(name = "DEPT_CODE", nullable = false, length = 20)
     private String deptCode;
+    @Column(name = "DEPT_NUMBER", nullable = false, length = 20)
     private String deptNumber;
+    @Column(name = "DEPT_NAME", length = 20)
     private String deptName;
 
     public StgDepartment() {

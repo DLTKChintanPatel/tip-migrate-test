@@ -8,12 +8,25 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "POPUP_MIGRATION_STATUS")
 public class PopupMigrationStatus extends DomainBase {
+    @EmbeddedId
     private PopupMigrationStatusId popupMigrationStatusId;
+    @Transient
     private long formId;
+    @Transient
     private String module;
+    @Transient
     private String businessUnit;
+    @Column(name = "DATE_COMPLETED", length = 7)
     private Date dateCompleted;
 
     public PopupMigrationStatus() {

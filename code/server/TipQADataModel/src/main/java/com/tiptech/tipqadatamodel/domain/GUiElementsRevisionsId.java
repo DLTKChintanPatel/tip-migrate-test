@@ -3,15 +3,25 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
 
+
+@Embeddable
 public class GUiElementsRevisionsId implements Serializable {
 
+    @Column(name = "MODULE_NAME", nullable = false, length = 3)
     private String moduleName;
+    @Column(name = "MODULE_SN", nullable = false)
     private long moduleSn;
+    @Column(name = "ELEMENT_ID", nullable = false)
     private long elementId;
+    @Column(name = "ELEMENT_PK", nullable = false)
     private long elementPk;
+    @Column(name = "ELEMENT_REVISION", nullable = false)
     private long elementRevision;
 
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
     public GUiElementsRevisionsId(String moduleName, long moduleSn, long elementId, long elementPk, long elementRevision, String businessUnit) {

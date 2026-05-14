@@ -12,31 +12,58 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author CSD5601
  */
+@Entity
+@Table(name = "DM_NOTIFICATIONS_HIST")
 public class DmNotificationsHist {
     
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "DM_NOTIFICATIONS_HIST_PK")
     private long dmNotificationsHistPk;
+     @Column(name = "DMSN", nullable = false)
      private long dmsn;
+     @Column(name = "APPROVAL_GROUP", length = 8)
      private String approvalGroup;
+     @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
      private String businessUnit;
+     @Column(name = "REVISION")
      private long revision;
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
+     @Column(name = "NEXT_ESC_DATE", length = 7)
      private Date nextEscDate;
+     @Column(name = "LAST_ESC_LOGINID", length = 8)
      private String lastEscLoginid;
+     @Column(name = "DOC_VIEWED_DATE", length = 7)
      private Date docReviewDate;
+     @Column(name = "DOC_REV", length = 5)
      private String docRev;
+     @Transient
      private String Status;
+     @Column(name = "DOC_VIEWED", length = 1)
      private String isVerified;
+     @Column(name = "DM_NOTIFICATIONS_PK", nullable = false)
      private long dmNotificationsPk;
 
+    @Column(name = "SUPPLIER_NUMBER", length = 30)
     private String supplier;
 
+    @Column(name = "SUPPLIER_SITE_CODE", length = 15)
     private String siteCode;
 
+    @Column(name = "CUSTOMER_NUMBER", length = 30)
     private String customer;
 
     public DmNotificationsHist() {

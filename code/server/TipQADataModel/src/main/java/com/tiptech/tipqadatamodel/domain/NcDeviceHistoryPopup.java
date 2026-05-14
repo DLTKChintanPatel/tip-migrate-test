@@ -10,44 +10,77 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.util.Date;
 import java.util.List;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "NC_DEVICE_HISTORY_POPUP")
 public class NcDeviceHistoryPopup extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NC_DEVICE_HISTORY_POPUP_PK")
     private long ncDeviceHistoryPopupPk;
+    @Column(name = "NCSN", nullable = false)
     private long ncsn;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "NC_LETTER", nullable = false, length = 2)
     private String ncLetter;
+    @Column(name = "NC_LETTER_ORD")
     private long ncLetterOrd;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
 
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 8)
     private Date dateModified;
 
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "MANUFACTURE_DATE", length = 8)
     private Date manufactureDate;
 
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "EXPIRATION_DATE", length = 8)
     private Date expirationDate;
 
+    @Column(name = "INVEST_REQUIRED", length = 1)
     private String investRequired;
+    @Column(name = "INVEST_ASSIGNED_TO", length = 10)
     private String investAssignedTo;
 
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_INVEST_ASSIGNED", length = 8)
     private Date dateInvestAssigned;
 
+    @Column(name = "COMMENTS_MTSN")
     private Long commentsMtsn;
+    @Column(name = "ATTACHMENT_GRP", nullable = false)
     private long attachmentGrp;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
 
     //non-DB field
+    @Transient
     private String commentsText;
+    @Transient
     private String isCommentsRevised;
+    @Transient
     private String complaintCode;
+    @Transient
     private String complaintDesc;
+    @Transient
     private String dateModifiedForReport;
     @JsonIgnore
+    @Transient
     private List<MemoTextForReportDTO> commentsContent;
  
     public long getNcDeviceHistoryPopupPk() {

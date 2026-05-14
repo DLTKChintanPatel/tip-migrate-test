@@ -12,14 +12,29 @@ import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  * @author touhid
  */
 @AllArgsConstructor
+@Entity
+@Table(name = "MSG_JOB")
 public class MessageJob {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "JID")
     private String id;
+    @Column(name = "NID", nullable = false, length = 50)
     private String nodeId;
+    @Column(name = "TOPIC", nullable = false, length = 50)
     private String topic;
+    @Column(name = "CREATED", nullable = false)
     private Date createdAt;
 
     @JsonIgnore
@@ -29,6 +44,7 @@ public class MessageJob {
     private Clob msgClob;
 
     //Non DB fields
+    @Transient
     private String message;
 
 

@@ -13,21 +13,42 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author mob
  */
+@Entity
+@Table(name = "GT_TOOL_CRITICALITY")
 public class GtToolCriticality extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "GT_TOOL_CRITICALITY_PK")
     private long gtToolCriticalityPk;
+    @Column(name = "TOOL_CRITICALITY_CODE", nullable = false, length = 20)
     private String toolCriticalityCode;
+    @Column(name = "TOOL_CRITICALITY_DESC", length = 40)
     private String toolCriticalityDesc;
+    @Column(name = "PRIORITY")
     private long priority;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "IS_DEFAULT", nullable = false, length = 1)
     private String isDefault;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "REVISED_BY", length = 8)
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED", length = 7)
     private Date dateRevised;
 
     public String getRevisedBy() {

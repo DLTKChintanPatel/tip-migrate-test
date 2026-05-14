@@ -8,21 +8,46 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_ITEM_MASTER_INT_CONTROL_AUDIT")
 public class GItemMasterIntControlAudit extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_ITEM_MASTER_INT_CONTROL_AUDIT_PK")
     private long gItemMasterIntControlAuditPk;
+    @Column(name = "G_ITEM_MASTER_INT_CONTROL_PK", nullable = false)
     private long gItemMasterIntControlPk;
+    @Column(name = "REVISION")
     private long itemMasterRevision;
+    @Column(name = "PART_NUMBER", nullable = false, length = 50)
     private String partNumber;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "CONTROL_TYPE", nullable = false, length = 5)
     private String controlType;
+    @Column(name = "INTERVAL")
     private BigDecimal interval;
+    @Column(name = "WARN_AT")
     private BigDecimal warnAt;
+    @Column(name = "LIFE_LIMITED", nullable = false, length = 1)
     private String lifeLimited;
+    @Column(name = "LIFE_LIMIT")
     private BigDecimal lifeLimit;
+    @Column(name = "LIFE_LIMIT_WARN_AT")
     private BigDecimal lifeLimitWarnAt;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
 
     public long getgItemMasterIntControlAuditPk() {

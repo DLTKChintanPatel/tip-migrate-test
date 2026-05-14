@@ -5,70 +5,147 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_ITEM_MASTER")
 public class StgItemMaster extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "ITEM_MASTER_ID")
     private long itemMasterId;
+    @Column(name = "PART_NUMBER", nullable = false, length = 50)
     private String partNumber;
+    @Column(name = "PART_DESC", length = 240)
     private String partDesc;
+    @Column(name = "WAREHOUSE", length = 8)
     private String warehouse;
+    @Column(name = "COMM_REF_NUM", length = 81)
     private String commRefNum;
+    @Column(name = "PART_DESC2", length = 240)
     private String partDesc2;
+    @Column(name = "PART_STD_COST")
     private BigDecimal partStdCost;
+    @Column(name = "CLASS_CODE", length = 6)
     private String classCode;
+    @Column(name = "INV_CODE", length = 30)
     private String invCode;
+    @Column(name = "PART_BUYER", length = 12)
     private String partBuyer;
+    @Column(name = "PART_PLANNER", length = 12)
     private String partPlanner;
+    @Column(name = "PROD_GROUP", length = 16)
     private String prodGroup;
+    @Column(name = "SHELF_LIFE")
     private Long shelfLife;
+    @Column(name = "PATTERN_NUMBER", length = 40)
     private String patternNumber;
+    @Column(name = "PART_GROUP", length = 20)
     private String partGroup;
+    @Column(name = "FACTORY_CODE", length = 10)
     private String factoryCode;
+    @Column(name = "PART_REVISION", length = 20)
     private String partRevision;
+    @Column(name = "TRACE_BY_SERIAL_NUMBER", nullable = false, length = 1)
     private String traceBySerialNumber;
+    @Column(name = "TRACE_BY_LOT_CODE", nullable = false, length = 1)
     private String traceByLotCode;
+    @Column(name = "TRACE_BY_DATE_CODE", nullable = false, length = 1)
     private String traceByDateCode;
+    @Column(name = "TRACE_BY_RECEIVER_NUMBER", nullable = false, length = 1)
     private String traceByReceiverNumber;
+    @Column(name = "UNIT_OF_MEASURE", length = 4)
     private String unitOfMeasure;
+    @Column(name = "MODEL_NUMBER", length = 50)
     private String modelNumber;
+    @Column(name = "ITEM_MAKE", nullable = false, length = 1)
     private String itemMake;
+    @Column(name = "ITEM_BUY", nullable = false, length = 1)
     private String itemBuy;
+    @Column(name = "INSP_REQUIRED", nullable = false, length = 1)
     private String inspRequired;
+    @Column(name = "RI_PLANNING_REQUIRED", nullable = false, length = 1)
     private String riPlanningRequired;
+    @Column(name = "DESIGN_AUTHORITY", length = 10)
     private String designAuthority;
+    @Column(name = "TRACE_BY_HEAT_CODE", nullable = false, length = 1)
     private String traceByHeatCode;
+    @Column(name = "TRACE_BY_TRACE_CODE", nullable = false, length = 1)
     private String traceByTraceCode;
+    @Column(name = "AUTO_GEN_SERIAL_NUMBER", nullable = false, length = 1)
     private String autoGenSerialNumber;
+    @Column(name = "STARTING_SERIAL_NUMBER", length = 40)
     private String startingSerialNumber;
+    @Column(name = "LAST_SERIAL_NUMBER_USED", length = 40)
     private String lastSerialNumberUsed;
+    @Column(name = "PART_FAMILY", length = 50)
     private String partFamily;
+    @Column(name = "PART_CRITICALITY_CODE", length = 15)
     private String partCriticalityCode;
+    @Column(name = "ITEM_CFE_GFE", nullable = false, length = 1)
     private String itemCfeGfe;
+    @Column(name = "PROPRIETARY", nullable = false, length = 1)
     private String proprietary;
+    @Column(name = "COUNTRY_CODE", length = 3)
     private String countryCode;
+    @Column(name = "TRACE_BY_UID", nullable = false, length = 1)
     private String traceByUid;
+    @Column(name = "DRAWING_NUMBER", length = 30)
     private String drawingNumber;
+    @Column(name = "TRACE_BY_WORK_ORDER", nullable = false, length = 1)
     private String traceByWorkOrder;
+    @Column(name = "CONFIGURATION_REQUIRED", nullable = false, length = 1)
     private String configurationRequired;
+    @Column(name = "PRVNT_WO_CLOSE_OPEN_IP", nullable = false, length = 1)
     private String prvntWoCloseOpenIp;
+    @Column(name = "PRVNT_WO_CLOSE_OPEN_NC", nullable = false, length = 1)
     private String prvntWoCloseOpenNc;
+    @Column(name = "PRVNT_WO_CLOSE_MISSING_CONFIG", nullable = false, length = 1)
     private String prvntWoCloseMissingConfig;
+    @Column(name = "PRVNT_WO_CLOSE_INCOMP_CONFIG", nullable = false, length = 1)
     private String prvntWoCloseIncompConfig;
+    @Column(name = "PRVNT_WO_CLOSE_DEVICE_CONFIG", nullable = false, length = 1)
     private String prvntWoCloseDeviceConfig;
+    @Column(name = "PRVNT_WO_CLOSE_ROUTED_QTY", nullable = false, length = 1)
     private String prvntWoCloseRoutedQty;
+    @Column(name = "ENDING_SERIAL_NUMBER", length = 40)
     private String endingSerialNumber;
+    @Column(name = "TRACE_BY_SHELF_LIFE", nullable = false, length = 1)
     private String traceByShelfLife;
+    @Column(name = "LIFE_CYCLE_DURATION")
     private Long lifeCycleDuration;
+    @Column(name = "TIME_CONTROLLED_ITEM", nullable = false, length = 1)
     private String timeControlledItem;
+    @Column(name = "SOFTWARE_REQUIRED", nullable = false, length = 1)
     private String softwareRequired;
+    @Column(name = "HAZMAT_CONTROLLED", nullable = false, length = 1)
     private String hazmatControlled;
+    @Column(name = "MSDS_NUMBER", length = 10)
     private String msdsNumber;
+    @Column(name = "NATIONAL_STOCK_NUMBER", length = 15)
     private String nationalStockNumber;
+    @Column(name = "ITEM_TYPE", nullable = false, length = 1)
     private String itemType;
+    @Column(name = "SOFTWARE_TYPE", nullable = false, length = 1)
     private String softwareType;
+    @Column(name = "LINE_REPLACEABLE_UNIT", nullable = false, length = 1)
     private String lineReplaceableUnit;
+    @Column(name = "MSL_LEVEL", nullable = false, length = 2)
     private String mslLevel;
+    @Column(name = "PRODUCT_SUBGROUP", length = 10)
     private String productSubgroup;
+    @Column(name = "COTS_ITEM", nullable = false, length = 1)
     private String cotsItem;
+    @Column(name = "EXTERNALLY_MANAGED", nullable = false, length = 1)
     private String externallyManaged;
+    @Column(name = "DFLT_LOCATION_ACCEPT", length = 60)
     private String dfltLocationAccept;
 
     public long getItemMasterId() {

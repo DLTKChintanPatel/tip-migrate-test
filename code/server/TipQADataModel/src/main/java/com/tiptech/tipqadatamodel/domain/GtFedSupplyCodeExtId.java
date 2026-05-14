@@ -3,8 +3,14 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class GtFedSupplyCodeExtId implements Serializable {
+    @Column(name = "FED_SUPPLY_CODE", nullable = false, length = 8)
     private String fedSupplyCode;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
     public GtFedSupplyCodeExtId() {

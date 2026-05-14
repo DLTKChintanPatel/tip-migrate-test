@@ -9,22 +9,48 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "GT_INVENTORY_TRANS")
 public class GtInventoryTrans extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "GT_INVENTORY_TRANS_PK")
     private long gtInventoryTransPk;
+    @Column(name = "ITEM_NUMBER", length = 20)
     private String itemNumber;
+    @Column(name = "GTYPE", length = 4)
     private String gtype;
+    @Column(name = "STOCK_ROOM", length = 2)
     private String stockRoom;
+    @Column(name = "TRANS_QTY")
     private Long transQty;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "TRANS_DATE", length = 7)
     private Date transDate;
+    @Column(name = "TRANS_BY", length = 8)
     private String transBy;
+    @Column(name = "WORK_ORDER", length = 50)
     private String workOrder;
+    @Column(name = "TRANS_STATUS", length = 1)
     private String transStatus;
+    @Column(name = "UNIT_OF_MEASURE", length = 4)
     private String unitOfMeasure;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "COST")
     private BigDecimal cost;
+    @Column(name = "EXTENDED_COST")
     private BigDecimal extendedCost;
+    @Column(name = "COMMENTS_MTSN")
     private Long commentsMtsn;
 
     public long getGtInventoryTransPk() {

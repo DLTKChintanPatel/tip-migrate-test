@@ -9,21 +9,39 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author mwi
  */
 
+@Entity
+@Table(name = "SR_VENDOR_RATE_QIC")
 public class SrVendorRateQic extends DomainBase {
+    @EmbeddedId
     private SrVendorRateQicId srVendorRateQicId;
+    @Transient
     private String supplierNumber;
+    @Transient
     private String siteCode;
+    @Transient
     private String qicCode;
+    @Column(name = "QIC_WEIGHT", nullable = false)
     private long qicWeight;
+    @Column(name = "QIC_RANK", nullable = false)
     private long qicRank;
+    @Transient
     private String businessUnit;
+    @Column(name = "SR_CATEGORY", nullable = false, length = 30)
     private String srCategory;
+    @Transient
     private long ratingMonth;
+    @Transient
     private long ratingYear;
     
     public SrVendorRateQic(){

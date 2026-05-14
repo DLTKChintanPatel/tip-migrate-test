@@ -13,15 +13,33 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "CFG_WORK_ORDERS_EXCLUSION")
 public class CfgWorkOrdersExclusion {
+    @Column(name = "WORK_ORDER_TYPE", nullable = false, length = 50)
     private String workOrderType;
+    @Column(name = "HOST_ORGANIZATION", nullable = false, length = 10)
     private String hostOrganization;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "REVISED_BY", nullable = false, length = 8)
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED", nullable = false, length = 7)
     private Date dateRevised;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CFG_WORK_ORDERS_EXCLUSION_PK")
     private long cfgWorkOrdersExclusionPk;
 
     public String getWorkOrderType() {

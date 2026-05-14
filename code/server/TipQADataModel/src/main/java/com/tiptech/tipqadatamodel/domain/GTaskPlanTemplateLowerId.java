@@ -3,8 +3,14 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class GTaskPlanTemplateLowerId implements Serializable {
+    @Column(name = "TEMPLATE_LLSN", nullable = false)
     private long templateLLSN;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
     public GTaskPlanTemplateLowerId() {

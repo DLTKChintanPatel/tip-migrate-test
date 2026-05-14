@@ -7,27 +7,56 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_PN_TO_OPERATION_AUDIT")
 public class GPnToOperationAudit extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_PN_TO_OPERATION_AUDIT_PK")
     private long GPnToOperationAuditPk;
+    @Column(name = "G_PN_TO_OPERATION_PK", nullable = false)
     private long GPnToOperationPk;
+    @Column(name = "REVISION")
     private long revision;
+    @Column(name = "PART_NUMBER", nullable = false, length = 50)
     private String partNumber;
+    @Column(name = "OPERATION_CODE", nullable = false, length = 15)
     private String operationCode;
+    @Column(name = "OPPORTUNITY_COUNT")
     private Long opportunityCount;
+    @Column(name = "LOGINID", length = 8)
     private String loginid;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "GROUP_SIZE")
     private Long groupSize;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "LAST_CALC_DATE", length = 7)
     private Date lastCalcDate;
+    @Column(name = "EMAIL_TO", length = 8)
     private String emailTo;
+    @Column(name = "CPV")
     private Long cpv;
+    @Column(name = "CALC_FREQUENCY")
     private Long calcFrequency;
+    @Column(name = "PROCESS_CODE", nullable = false, length = 20)
     private String processCode;
+    @Column(name = "PROCESS_DEFAULT", nullable = false, length = 1)
     private String processDefault;
+    @Column(name = "APPLY_TO_DPM", nullable = false, length = 1)
     private String applyToDpm;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
     public long getGPnToOperationAuditPk() {

@@ -18,21 +18,46 @@ import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 @AllArgsConstructor
+@Entity
+@Table(name = "STG_WORK_ORDER_OPERATION_STEPS")
 public class StgWorkOrderOperationSteps extends StgBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "WORK_ORDER_OPERATION_STEPS_ID")
     private long workOrderOperationStepsId;
+    @Column(name = "WORK_ORDER_ROUTE_HEADER_ID", nullable = false)
     private long workOrderRouteHeaderId;
+    @Column(name = "STEP_ORDER", nullable = false)
     private long stepOrder;
+    @Column(name = "STEP_ORDER_DESC", length = 60)
     private String stepOrderDesc;
+    @Column(name = "OPERATION_CODE", length = 15)
     private String operationCode;
+    @Column(name = "WORK_CENTER", length = 30)
     private String workCenter;
+    @Column(name = "OPERATION_STATUS", length = 10)
     private String operationStatus;
+    @Column(name = "DEPT_CODE", length = 20)
     private String deptCode;
+    @Column(name = "REWORK_TYPE", length = 1)
     private String reworkType;
+    @Column(name = "PROCESS_CODE", length = 20)
     private String processCode;
+    @Column(name = "TOOL_NUM", length = 32)
     private String toolNum;
+    @Column(name = "PRIORITY_OVERRIDE_TYPE", length = 1)
     private String priorityOverrideType;
+    @Column(name = "SKILL_LEVEL", length = 10)
     private String skillLevel;
+    @Column(name = "LAUNCH_EXTERNAL_TYPE", nullable = false, length = 1)
     private String launchExternalType;
 
     @JsonIgnore
@@ -41,13 +66,21 @@ public class StgWorkOrderOperationSteps extends StgBase {
     @Column(name = "OPERATION_REMARKS", columnDefinition = "CLOB", nullable = true)
     private Clob operationRemarksClob;
     private String operationRemarks;     // Non-DB field
+    @Column(name = "ALT_OPERATION", nullable = false, length = 1)
     private String altOperation;
+    @Column(name = "OPERATION_DESC", length = 60)
     private String operationDesc;
+    @Column(name = "OP_CONTROL_INSPECTION", nullable = false, length = 1)
     private String opControlInspection;
+    @Column(name = "OP_CONTROL_MANUFACTURING", nullable = false, length = 1)
     private String opControlManufacturing;
+    @Column(name = "OP_CONTROL_OSP", nullable = false, length = 1)
     private String opControlOsp;
+    @Column(name = "HOST_LAST_IMPORT_DATE", nullable = false, length = 8)
     private Date hostLastImportDate;
+    @Column(name = "STEP_ORDER_SUB")
     private Long stepOrderSub;
+    @Column(name = "OPERATION_HOURS")
     private BigDecimal operationHours;
 
     public StgWorkOrderOperationSteps() {

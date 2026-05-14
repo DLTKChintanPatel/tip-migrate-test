@@ -9,24 +9,49 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "MATERIAL_EXPIR_SUP_OVERRIDE")
 public class MaterialExpirSupOverride extends DomainBase{
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "MATERIAL_EXPIR_SUP_OVERRIDE_PK")
     private long materialExpirSupOverridePk;
+    @Column(name = "MOD_LINK_FROM", nullable = false, length = 20)
     private String modLinkFrom;
+    @Column(name = "MOD_LINK_PK", nullable = false)
     private Long modLinkPk;
+    @Column(name = "MOD_LINK_REV")
     private Long modLinkRev;
+    @Column(name = "OVERRIDE_MTSN", nullable = false)
     private Long overrideMtsn;
+    @Column(name = "OVERRIDE_ATTACHMENT_GRP", nullable = false)
     private Long overrideAttachmentGrp;
+    @Column(name = "WHO_APPROVED", nullable = false, length = 8)
     private String whoApproved;
+    @Column(name = "OVERRIDDEN_FOR", length = 8)
     private String overriddenFor;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "DATE_APPROVED", nullable = false, length = 7)
     private Date dateApproved;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
     
     //non db fields
+    @Transient
     private String inventoryItemNumber;    
+    @Transient
     private String workOrder;
+    @Transient
     private String comments;
 
     public long getMaterialExpirSupOverridePk() {

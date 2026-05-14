@@ -2,16 +2,36 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "STG_BOM_UPPER")
 public class StgBomUpper extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "BOM_UPPER_ID")
     private long bomUpperId;
+    @Column(name = "UL_PART_NUMBER", nullable = false, length = 50)
     private String ulPartNumber;
+    @Column(name = "UL_PART_REV", length = 20)
     private String ulPartRev;
-    private String businessUnit;
+    @Column(name = "WORK_ORDER", length = 50)
     private String workOrder;
+    @Column(name = "UL_BOM_MTSN")
     private Long ulBomMtsn;
+    @Column(name = "ATTACHMENT_GRP", nullable = false)
     private long attachmentGrp;
+    @Column(name = "ALTERNATE", length = 60)
     private String alternate;
+    @Column(name = "BOM_CONFIG_ID", length = 20)
     private String bomConfigId;
 
     public long getBomUpperId() {
@@ -36,16 +56,6 @@ public class StgBomUpper extends StgMasterBase {
 
     public void setUlPartRev(String ulPartRev) {
         this.ulPartRev = ulPartRev;
-    }
-
-    @Override
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    @Override
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
     }
 
     public String getWorkOrder() {

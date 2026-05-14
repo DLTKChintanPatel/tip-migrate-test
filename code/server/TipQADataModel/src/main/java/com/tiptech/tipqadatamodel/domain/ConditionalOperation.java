@@ -6,17 +6,31 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Paul
  */
+@Entity
+@Table(name = "CONDITIONAL_OPERATION")
 public class ConditionalOperation extends DomainBase {
 
+    @EmbeddedId
     private ConditionalOperationId conditionalOperationId;
+    @Transient
     private String id;
+    @Column(name = "DISPLAY_KEY", nullable = false, length = 50)
     private String displayKey;
+    @Transient
     private String opGroupName;
+    @Column(name = "VALUE_TYPE", nullable = false, length = 20)
     private String valueType;
+    @Column(name = "VALUE_ALLOWED", nullable = false, length = 1)
     private String valueAllowed;
 
     public ConditionalOperation() {

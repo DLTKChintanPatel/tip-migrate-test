@@ -8,16 +8,35 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "AC_ID_ASSOCIATION_AUDIT")
 public class AcIdAssociationAudit extends DomainBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "AC_ID_ASSOCIATION_AUDIT_PK")
     private long acIdAssociationAuditPk;
+    @Column(name = "LOGINID", nullable = false, length = 8)
     private String loginid;
+    @Column(name = "ASSOCIATION", nullable = false, length = 12)
     private String association;
+    @Column(name = "ASSOCIATION_TYPE", nullable = false, length = 12)
     private String associationType;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
+    @Column(name = "RECORD_STATUS", length = 10)
     private String recordStatus;
 
     public AcIdAssociationAudit() {
@@ -107,5 +126,4 @@ public class AcIdAssociationAudit extends DomainBase {
     
     
 }
-
 

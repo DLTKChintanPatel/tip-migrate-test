@@ -9,18 +9,36 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "G_UI_RECORDS_TO_ELEMENTS")
 public class GUiRecordsToElements extends DomainBase {
 
+    @EmbeddedId
     private GUiRecordsToElementsId gUiRecordsToElementsId;
+    @Transient
     private long GUiCustomRecordsPk;
+    @Transient
     private long GUiElementsPk;
+    @Column(name = "IS_REQUIRED", nullable = false, length = 1)
     private String isRequired;
+    @Column(name = "IS_LOCKED", nullable = false, length = 1)
     private String isLocked;
+    @Column(name = "CAN_FLOW_OVER", nullable = false, length = 1)
     private String canFlowOver;
+    @Transient
     private String screenName;
+    @Column(name = "G_UI_ELEMENTS_REVISION")
     private Long gUiElementsRevision;
+    @Column(name = "CAN_PRINT", length = 1)
     private String canPrint;
+    @Column(name = "SEGMENT_LABEL", length = 40)
     private String segmentLabel;
 
     public GUiRecordsToElements() {

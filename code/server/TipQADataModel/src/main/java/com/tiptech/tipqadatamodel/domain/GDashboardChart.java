@@ -15,28 +15,55 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.sql.Clob;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author prashant
  */
+@Entity
+@Table(name = "G_DASHBOARD_CHART")
 public class GDashboardChart extends DomainBase{
 
     public GDashboardChart() { }
     
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_DASHBOARD_CHART_PK")
     private Long gDashboardChartPK;
+    @Column(name = "CHART_ID")
     private Long chartId;
+    @Column(name = "CHART_NAME", length = 50)
     private String chartName;
+    @Lob
+    @Column(name = "CHART")
     private Clob chart;
+    @Column(name = "QUERY_ID")
     private Long queryId;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED")
     private Date dateModified;
+    @Column(name = "INTERNAL_DASHBOARD", length = 1)
     private String internalDashboard;
+    @Column(name = "SUPPLIER_DASHBOARD", length = 1)
     private String supplierDashboard;
+    @Column(name = "POINTS_TO_PLOT")
     private Long pointsToPlot;
+    @Column(name = "X_LABEL", length = 80)
     private String xLabel;
+    @Column(name = "Y_LABEL", length = 80)
     private String yLabel;
 
     public Long getChartId() {

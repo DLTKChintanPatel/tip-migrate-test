@@ -10,48 +10,97 @@ import jakarta.persistence.Lob;
 import java.sql.Clob;
 import java.util.Date;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_PERSONNEL")
 public class StgPersonnel extends StgMasterBase {
 
+    @Transient
     private long stgPersonnelPk;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "STG_PERSONNEL_ID")
     private long stgPersonnelId;
+    @Column(name = "TM_AC_RECORD", nullable = false, length = 1)
     private String tmAcRecord;
+    @Column(name = "PERSONNEL_ID", length = 50)
     private String personnelId;
+    @Column(name = "LOGINID", length = 8)
     private String loginid;
+    @Column(name = "LOGINID_ALIAS", length = 50)
     private String loginidAlias;
+    @Column(name = "FIRSTNAME", length = 80)
     private String firstname;
+    @Column(name = "MIDDLE_INITIAL", length = 1)
     private String middleInitial;
+    @Column(name = "LASTNAME", length = 80)
     private String lastname;
+    @Column(name = "PHONE", length = 25)
     private String phone;
     private String phoneExtension; //Badri
+    @Column(name = "EMAIL", length = 100)
     private String email;
+    @Column(name = "PERSONNEL_TYPE", length = 20)
     private String personnelType;
+    @Column(name = "PERSONNEL_CLASS", length = 20)
     private String personnelClass;
+    @Column(name = "DATE_HIRED", length = 7)
     private Date dateHired;
+    @Column(name = "DATE_ASSIGNED", length = 7)
     private Date dateAssigned;
+    @Column(name = "INSP_STAMP_ID", length = 20)
     private String inspStampId;
+    @Column(name = "WORK_CENTER", length = 30)
     private String workCenter;
+    @Column(name = "VALID_DL", nullable = false, length = 1)
     private String validDl;
+    @Column(name = "DEV_PLAN_CREATED", nullable = false, length = 1)
     private String devPlanCreated;
+    @Column(name = "DFLT_BUSINESS_UNIT", nullable = false, length = 3)
     private String dfltBusinessUnit;
+    @Column(name = "SHOW_STATUS", nullable = false, length = 1)
     private String showStatus;
+    @Column(name = "RECEIVE_AM_EMAIL", nullable = false, length = 1)
     private String receiveAmEmail;
+    @Column(name = "RECEIVE_CA_EMAIL", nullable = false, length = 1)
     private String receiveCaEmail;
+    @Column(name = "RECEIVE_CH_EMAIL", nullable = false, length = 1)
     private String receiveChEmail;
+    @Column(name = "RECEIVE_DM_EMAIL", nullable = false, length = 1)
     private String receiveDmEmail;
+    @Column(name = "RECEIVE_NC_EMAIL", nullable = false, length = 1)
     private String receiveNcEmail;
+    @Column(name = "RECEIVE_TM_EMAIL", nullable = false, length = 1)
     private String receiveTmEmail;
+    @Column(name = "RECEIVE_SPR_EMAIL", nullable = false, length = 1)
     private String receiveSprEmail;
+    @Column(name = "RECEIVE_RI_EMAIL", nullable = false, length = 1)
     private String receiveRiEmail;
+    @Column(name = "RECEIVE_GT_EMAIL", nullable = false, length = 1)
     private String receiveGtEmail;
     private String partBuyer;       //Badri Not supported by SAP
     private String partPlanner;     //Badri Not supported by SAP
+    @Column(name = "DATE_ASSESSED", length = 7)
     private Date dateAssessed;
+    @Column(name = "NEXT_ASSESSMENT_DATE", length = 7)
     private Date nextAssessmentDate;
+    @Column(name = "RECEIVE_FME_EMAIL", length = 1)
     private String receiveFmeEmail;
+    @Column(name = "RECEIVE_RSK_EMAIL", length = 1)
     private String receiveRskEmail;
+    @Column(name = "RECEIVE_CM_EMAIL", length = 1)
     private String receiveCmEmail;
+    @Column(name = "RECEIVE_APQ_EMAIL", length = 1)
     private String receiveApqEmail;
+    @Column(name = "RECEIVE_SFE_EMAIL", length = 1)
     private String receiveSfeEmail;
+    @Column(name = "APPROVAL_GROUP", length = 64)
     private String approvalGroup;
     @JsonIgnore
     @Lob
@@ -59,7 +108,9 @@ public class StgPersonnel extends StgMasterBase {
     @Column(name = "SECURITY_GROUPS", columnDefinition = "CLOB", nullable = true)
     private Clob securityGroupsClob;
     //non-db field
+    @Transient
     private String securityGroups;
+    @Transient
     private String distinguishedName;
 
     public String getReceiveFmeEmail() {

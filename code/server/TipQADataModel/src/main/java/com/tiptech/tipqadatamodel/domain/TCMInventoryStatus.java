@@ -8,26 +8,55 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "TCM_INV_STAT")
 public class TCMInventoryStatus extends DomainBase {
     
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "TCM_INV_STAT_PK")
     private long tcmInvStatPk;
+    @Column(name = "INVENTORY_STATUS", length = 20)
     private String title;
+    @Column(name = "STATUS", nullable = false, length = 3)
     private String status;
+    @Column(name = "DESCRIPTION", length = 80)
     private String description;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "AUTHOR", length = 20)
     private String author;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "AUTHORED_AT")
     private Date authoredAt;
+    @Column(name = "PREVENT_CHECK_IN", nullable = false, length = 1)
     private String preventCheckIn;
+    @Column(name = "PREVENT_CHECK_OUT", nullable = false, length = 1)
     private String preventCheckOut;
+    @Column(name = "PRE_RELEASE", nullable = false, length = 1)
     private String preReleaseState;
+    @Column(name = "DEFAULT_FOR_NEW", nullable = false, length = 1)
     private String defaultForNew;
+    @Column(name = "IN_ACTIVE", nullable = false, length = 1)
     private String inActive;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String active;
+    @Column(name = "DFLT_OPN_CNTNR_TRNCTN", length = 1)
     private  String dfltOpnCntnrTransVal;
+    @Column(name = "ALW_TRANS_ALLOC_LAB_WORK_ONLY", nullable = false, length = 1)
     private String alwTransAllocLabWorkOnly;
+    @Column(name = "DEFAULT_FOR_TRACE_CONFIG", length = 1)
     private String defaultForTraceConfig;
+    @Column(name = "PREVENT_USE_EXPIRED_MATERIAL", length = 1)
     private String preventUseExpiredMaterial;
 
 

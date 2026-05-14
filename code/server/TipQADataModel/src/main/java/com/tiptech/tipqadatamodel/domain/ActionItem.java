@@ -15,27 +15,55 @@ import jakarta.persistence.Lob;
 import java.sql.Clob;
 import java.util.Date;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "ACTION_ITEM")
 public class ActionItem extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "ACTION_ITEM_PK")
     private long actionItemPk;
+    @Column(name = "ACTION_ITEM_NUMBER", nullable = false)
     private long actionItemNumber;
+    @Column(name = "OPERATION_CODE", nullable = false, length = 15)
     private String operationCode;
+    @Column(name = "STEP_ORDER_SUB", nullable = false)
     private long stepOrderSub;
+    @Column(name = "STEP_ORDER", nullable = false)
     private long stepOrder;
+    @Column(name = "WORK_ORDER", nullable = false, length = 50)
     private String workOrder;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "STATUS", nullable = false, length = 5)
     private String status;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "REVISED_BY", nullable = false, length = 8)
     private String revisedBy;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "DATE_CREATED", nullable = false, length = 7)
     private Date dateCreated;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED", nullable = false, length = 7)
     private Date dateRevised;
+    @Column(name = "AUTHOR", nullable = false, length = 8)
     private String author;
+    @Column(name = "ACTION_ITEM_MTSN")
     private Long actionItemMtsn;
+    @Column(name = "ACTION_ITEM_ATTACHMENT_GRP", nullable = false)
     private long actionItemAttachmentGrp;
+    @Column(name = "RESOLUTION_MTSN")
     private Long resolutionMtsn;
+    @Column(name = "RESOLUTION_ATTACHMENT_GRP", nullable = false)
     private long resolutionAttachmentGrp;
     @JsonIgnore
     @Lob
@@ -44,17 +72,27 @@ public class ActionItem extends DomainBase {
     private Clob summary;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "DATE_RESOLVED", length = 7)
     private Date dateResolved;
+    @Column(name = "RESOLVED_BY", length = 8)
     private String resolvedBy;
+    @Column(name = "PROJECT", length = 50)
     private String project;
+    @Column(name = "CONTRACT", length = 130)
     private String contract;
+    @Column(name = "CATEGORY", length = 30)
     private String category;
+    @Column(name = "ASSIGNED_TO", length = 8)
     private String assignedTo;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
 
     // Non-DB Fields
+    @Transient
     private String summaryText;
+    @Transient
     private String actionItemText;
+    @Transient
     private String resolutionText;
 
     public long getActionItemPk() {

@@ -13,18 +13,31 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author mob
  */
+@Entity
+@Table(name = "G_INTERFACE_PROFILE_BU")
 public class GInterfaceProfileBu extends DomainBase {
 
+    @EmbeddedId
     private GInterfaceProfileBuId gInterfaceProfileBuId;
+    @Transient
     private String profileName;
+    @Transient
     private String businessUnit;
+    @Column(name = "REVISED_BY", nullable = false, length = 8)
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED", nullable = false, length = 7)
     private Date dateRevised;
 
     public GInterfaceProfileBu() {

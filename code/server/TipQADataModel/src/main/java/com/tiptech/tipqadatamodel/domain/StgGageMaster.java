@@ -16,98 +16,173 @@ import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "STG_GAGE_MASTER")
 public class StgGageMaster extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "STG_GAGE_MASTER_PK")
     private long stgGageMasterPk;
+    @Column(name = "TOOL_NUM", nullable = false, length = 32)
     private String toolNum;
+    @Column(name = "STOCK_ROOM", nullable = false, length = 2)
     private String stockRoom;
+    @Column(name = "GTYPE", nullable = false, length = 4)
     private String gtype;
+    @Column(name = "CATEGORY", length = 5)
     private String category;
+    @Column(name = "LOCATION", length = 25)
     private String location;
+    @Column(name = "TOOL_NUM_DESC", length = 40)
     private String toolNumDesc;
+    @Column(name = "PART_NUMBER", length = 50)
     private String partNumber;
+    @Column(name = "PART_REVISION", length = 20)
     private String partRevision;
+    @Column(name = "FIXED_ASSET_NUMBER", length = 20)
     private String fixedAssetNumber;
+    @Column(name = "PO_NUMBER", length = 20)
     private String poNumber;
+    @Column(name = "LINE_NUMBER")
     private Long lineNumber;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "PURCHASE_DATE", length = 8)
     private Date purchaseDate;
+    @Column(name = "CAL_INT_OR_EXT", nullable = false, length = 1)
     private String calIntOrExt;
+    @Column(name = "CERTIFICATE_NUM", length = 60)
     private String certificateNum;
+    @Column(name = "FREQUENCY")
     private Long frequency;
+    @Column(name = "FREQUENCY_TYPE", length = 8)
     private String frequencyType;
+    @Column(name = "COMM_REF_NUM", length = 81)
     private String commRefNum;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "LAST_CAL_DATE", length = 8)
     private Date lastCalDate;
+    @Column(name = "LAST_CAL_BY", length = 30)
     private String lastCalBy;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "CAL_DUE_DATE", length = 8)
     private Date calDueDate;
+    @Column(name = "TOTAL_NUM_USES")
     private Long totalNumUses;
+    @Column(name = "GT_STATUS_CODE", nullable = false, length = 4)
     private String gtStatusCode;
+    @Column(name = "STATUS_CODE_LOGIN", length = 8)
     private String statusCodeLogin;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "STATUS_CODE_DATE", length = 8)
     private Date statusCodeDate;
+    @Column(name = "MANUFACTURER", length = 25)
     private String manufacturer;
+    @Column(name = "MANUFACTURER_SN", length = 40)
     private String manufacturerSn;
+    @Column(name = "MODEL_NUM", length = 50)
     private String modelNum;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "LAST_ACTIVITY_DATE", length = 8)
     private Date lastActivityDate;
+    @Column(name = "CAL_STANDARD", nullable = false, length = 1)
     private String calStandard;
+    @Column(name = "ENVIRONMENT_NUM", length = 7)
     private String environmentNum;
+    @Column(name = "TOOL_NUM_COST")
     private BigDecimal toolNumCost;
+    @Column(name = "RANGE_NUM", length = 50)
     private String rangeNum;
+    @Column(name = "USE_AS_TST_STATION", nullable = false, length = 1)
     private String useAsTstStation;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 8)
     private Date dateModified;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
+    @Column(name = "TOOL_CLASS", length = 10)
     private String toolClass;
+    @Column(name = "TEST_STATION_NUM", length = 20)
     private String testStationNum;
+    @Column(name = "OWNING_DEPARTMENT", length = 20)
     private String owningDepartment;
+    @Column(name = "FIRMWARE_REVISION", length = 20)
     private String firmwareRevision;
+    @Column(name = "OWNING_CONTRACT", length = 130)
     private String owningContract;
+    @Column(name = "CONTRACT_AUTH_DOC", length = 20)
     private String contractAuthDoc;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "CONTRACT_AUTH_DATE", length = 8)
     private Date contractAuthDate;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "CONTRACT_POST_DATE", length = 8)
     private Date contractPostDate;
+    @Column(name = "OWNING_ORGANIZATION", length = 30)
     private String owningOrganization;
+    @Column(name = "UNIT_OF_MEASURE", length = 4)
     private String unitOfMeasure;
+    @Column(name = "WEIGHT", length = 10)
     private String weight;
+    @Column(name = "NATO_STOCKROOM_NUMBER", length = 20)
     private String natoStockroomNumber;
+    @Column(name = "LOANTYPE", length = 30)
     private String loantype;
+    @Column(name = "INDUSTRIAL_SEC_CLASS", length = 20)
     private String industrialSecClass;
+    @Column(name = "CUSTODIAN", length = 30)
     private String custodian;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "INV_DATE", length = 8)
     private Date invDate;
+    @Column(name = "INV_REF_DOC", length = 20)
     private String invRefDoc;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "INV_REF_DOC_DATE", length = 8)
     private Date invRefDocDate;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "INV_POST_DATE", length = 8)
     private Date invPostDate;
+    @Column(name = "INV_LAST_ACCOUNTED", nullable = false, length = 1)
     private String invLastAccounted;
+    @Column(name = "TOOL_QUANTITY")
     private Long toolQuantity;
+    @Column(name = "COST")
     private BigDecimal cost;
+    @Column(name = "EXTENDED_COST")
     private BigDecimal extendedCost;
+    @Column(name = "FED_SUPPLY_CODE", length = 8)
     private String fedSupplyCode;
+    @Column(name = "FED_SUPPLY_CLASS", length = 10)
     private String fedSupplyClass;
+    @Column(name = "LOCATION_CODE", length = 60)
     private String locationCode;
+    @Transient
     private String gtMasterText;
     @JsonIgnore
     @Lob
     @Basic(fetch = FetchType.EAGER)
-    @Column(name = "gtMasterText", columnDefinition = "CLOB", nullable = true)
+    @Column(name = "GT_MASTER_TEXT")
     private Clob gtMasterTextClob;
+    @Column(name = "WAREHOUSE", length = 8)
     private String warehouse;
 
     public long getStgGageMasterPk() {

@@ -8,41 +8,79 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  * GHostRouteCode - Outbound table for routing header records to be sent to host ERP system
  * TFS-2093935-JMW-0007.13
  */
+@Entity
+@Table(name = "G_HOST_ROUTE_CODE")
 public class GHostRouteCode extends DomainBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_HOST_ROUTE_CODE_PK")
     private long gHostRouteCodePk;
+    @Column(name = "ROUTE_CODE", nullable = false, length = 50)
     private String routeCode;
+    @Column(name = "ROUTE_DESC", length = 60)
     private String routeDesc;
+    @Column(name = "AUDIT_TRAIL_REVISION")
     private Long auditTrailRevision;
+    @Column(name = "R_STATUS", length = 1)
     private String rStatus;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "LINE_NUMBER")
     private Long lineNumber;
+    @Column(name = "ORIG_ROUTE_CODE", length = 50)
     private String origRouteCode;
+    @Column(name = "WORK_ORDER", length = 50)
     private String workOrder;
+    @Column(name = "ROUTING_REVISION", length = 20)
     private String routingRevision;
+    @Column(name = "SUPERSEDE_PREV", length = 1)
     private String supersedePrev;
+    @Column(name = "HOST_MRP_TYPE", length = 12)
     private String hostMrpType;
+    @Column(name = "HOST_ORGANIZATION", length = 10)
     private String hostOrganization;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "HOST_LAST_IMPORT_DATE", length = 7)
     private Date hostLastImportDate;
+    @Column(name = "ROUTE_TYPE", length = 1)
     private String routeType;
+    @Column(name = "ROUTE_RELEASED", length = 1)
     private String routeReleased;
+    @Column(name = "ROUTE_NUMBER", nullable = false)
     private long routeNumber;
+    @Column(name = "ROUTING_SEQUENCE_ID", nullable = false)
     private long routingSequenceId;
+    @Column(name = "ALTERNATE", length = 60)
     private String alternate;
+    @Column(name = "OBSOLETE", length = 1)
     private String obsolete;
+    @Column(name = "MO_TYPE", length = 10)
     private String moType;
+    @Column(name = "TRANSTAT", length = 1)
     private String transtat;
+    @Column(name = "TRANSID")
     private Long transid;
+    @Column(name = "PERSONEL_ID", length = 8)
     private String personelId;
 
     public GHostRouteCode() {

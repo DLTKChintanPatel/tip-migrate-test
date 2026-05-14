@@ -8,15 +8,31 @@ package com.tiptech.tipqadatamodel.domain;
 
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlRootElement;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 /**
  *
  * @author mob
  */
 @XmlRootElement(name = "Commodity")
+@Entity
+@Table(name = "STG_COMM_CODE")
 public class StgCommCode extends StgMasterBase {
     
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "COMM_CODE_ID")
     private long commCodeId;
+    @Column(name = "COMM_REF_NUM", nullable = false, length = 81)
     private String commRefNum;
+    @Column(name = "COMM_DESC", length = 120)
     private String commDesc;
 
     public StgCommCode() {

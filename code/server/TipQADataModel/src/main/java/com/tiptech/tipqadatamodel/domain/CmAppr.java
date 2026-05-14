@@ -8,18 +8,40 @@ import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "CM_APPR")
 public class CmAppr extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CM_APPR_PK")
     private long cmApprPk;
+    @Column(name = "CMSN", nullable = false)
     private long cmsn;
+    @Column(name = "PRESP", nullable = false, length = 8)
     private String presp;
+    @Column(name = "REVISION", nullable = false, length = 2)
     private String revision;
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @Column(name = "DATETIME_APPR", length = 7)
     private Date datetimeAppr;
+    @Column(name = "APPROVEDBY", length = 8)
     private String approvedby;
+    @Column(name = "APPROVAL_STATUS", length = 3)
     private String approvalStatus;
+    @Column(name = "ASMNT_ORDER")
     private Long asmntOrder;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "LINKED_APPR_GROUP", length = 8)
     private String linkedApprGroup;
 
     public long getCmApprPk() {

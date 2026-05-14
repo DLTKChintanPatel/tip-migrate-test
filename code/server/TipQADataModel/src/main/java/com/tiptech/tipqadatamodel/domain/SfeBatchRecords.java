@@ -14,18 +14,39 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "SFE_BATCH_RECORDS")
 public class SfeBatchRecords extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SFE_BATCH_RECORDS_PK")
     private long sfeBatchRecordsPk;
+    @Column(name = "BATCH_NUMBER", nullable = false, length = 3)
     private String batchNumber;
+    @Column(name = "WHO_MODIFIED", nullable = false, length = 8)
     private String whoModified;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", nullable = false, length = 7)
     private Date dateModified;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "QUANTITY")
     private BigDecimal quantity;
+    @Column(name = "STATUS", nullable = false, length = 1)
     private String status;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "SNSN", nullable = false)
     private long snsn;
 
     public long getSfeBatchRecordsPk() {

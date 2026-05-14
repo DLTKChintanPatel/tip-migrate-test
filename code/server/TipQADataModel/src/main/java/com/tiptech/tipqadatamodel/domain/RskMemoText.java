@@ -4,12 +4,31 @@ package com.tiptech.tipqadatamodel.domain;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import java.sql.Clob;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "RSK_MEMO_TEXT")
 public class RskMemoText extends DomainBase implements MemoTextIntfc {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "RSK_MEMO_TEXT_PK")
     private long rskMemoTextPk;
+    @Column(name = "MTSN", nullable = false)
     private long mtsn;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Lob
+    @Column(name = "MEMO_TEXT")
     private Clob memoText;
 
     public RskMemoText() {

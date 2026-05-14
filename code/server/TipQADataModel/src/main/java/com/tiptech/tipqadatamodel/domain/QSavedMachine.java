@@ -8,20 +8,32 @@ package com.tiptech.tipqadatamodel.domain;
 
 
 import java.util.Date;
-import jakarta.persistence.Entity;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 /**
  *
  * @author Paul
  */
 @Entity
+@Table(name = "Q_SAVED_MACHINE")
 public class QSavedMachine extends DomainBase {
+    @EmbeddedId
     private QSavedMachineId qSavedMachineId;
+    @Transient
     private String ownerId;
+    @Column(name = "NAME", nullable = false, length = 54)
     private String name;
+    @Transient
     private String businessUnit;
+    @Column(name = "DATE_MODIFIED", nullable = false, length = 3)
     private Date dateModified;
+    @Column(name = "WHO_MODIFIED", nullable = false, length = 8)
     private String whoModified;
+    @Column(name = "CONDITIONS", length = 999999)
     private String conditions;
 
     public QSavedMachine () {

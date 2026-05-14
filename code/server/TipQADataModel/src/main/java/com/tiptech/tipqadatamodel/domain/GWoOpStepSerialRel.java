@@ -9,16 +9,35 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_WO_OP_STEP_SERIAL_REL")
 public class GWoOpStepSerialRel extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_WO_OP_STEP_SERIAL_REL_PK")
     private long gWoOpStepSerialRelPk;
+    @Column(name = "OP_MIN_STEP_SN", nullable = false)
     private long opMinStepSn;
+    @Column(name = "G_SERIAL_ASSIGN_PK", nullable = false)
     private long gSerialAssignPk;
     @JsonProperty("rStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
     public long getgWoOpStepSerialRelPk() {

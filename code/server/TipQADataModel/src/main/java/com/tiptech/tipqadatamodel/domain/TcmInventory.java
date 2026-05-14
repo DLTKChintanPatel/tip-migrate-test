@@ -19,107 +19,192 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author rafiul
  */
+@Entity
+@Table(name = "TCM_INVENTORY")
 public class TcmInventory extends DomainBase {
 
+    @Column(name = "INVENTORY_ITEM_NUMBER", nullable = false, length = 101)
     private String inventoryItemNumber;
+    @Column(name = "LOT_CODE", nullable = false, length = 50)
     private String lotCode;
+    @Column(name = "CONTAINER", nullable = false, length = 50)
     private String container;
+    @Column(name = "INVENTORY_STATUS", length = 50)
     private String inventoryStatus;
+    @Column(name = "TOOL_NUM", length = 50)
     private String toolNum;
+    @Column(name = "PO_NUMBER", length = 50)
     private String poNumber;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "DATE_OF_INVENTORY", length = 8)
     private Date dateOfInventory;
+    @Column(name = "RECEIVED_BY", length = 50)
     private String receivedBy;
+    @Column(name = "RECEIVER_NUMBER", length = 50)
     private String receiverNumber;
+    @Column(name = "REQUALIFICATION_PERFORMED")
     private long requalificationPerformed;
+    @Column(name = "INSPECTED_BY", length = 50)
     private String inspectedBy;
+    @Column(name = "COMMENT_MTSN")
     private long commentMtsn;
+    @Column(name = "ATTACHMENT_GRP")
     private Long attachmentGrp;
+    @Column(name = "REVISION")
     private long revision;
+    @Column(name = "REVISED_BY", length = 50)
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED", length = 8)
     private Date dateRevised;
+    @Column(name = "RECEIVER_DISPOSITION", length = 50)
     private String receiverDisposition;
+    @Column(name = "CERTIFICATE_NUMBER", length = 50)
     private String certificateNumber;
+    @Column(name = "PRE_RELEASE_NUMBER", length = 50)
     private String preReleaseNumber;
     @JsonProperty("rStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 2)
     private String rStatus;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "TCM_INVENTORY_PK")
     private long tcmInventoryPk;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "SHELF_LIFE_EXPIRATION_DATE", length = 8)
     private Date shelfLifeExpirationDate;
+    @Column(name = "PO_LINE")
     private long poLine;
+    @Column(name = "PO_RELEASE_NUM")
     private long poReleaseNum;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "DATE_RECEIVER_COMPLETED", length = 8)
     private Date dateReceiverCompleted;
+    @Column(name = "REMAINING_ROOM_MINUTES")
     private Long remainingRoomMinutes;
+    @Column(name = "TRANSACTION_SN")
     private Long transactionSn;
+    @Column(name = "WORK_ORDER", length = 50)
     private String workOrder;
+    @Column(name = "CONTAINER_OPENED", nullable = false, length = 1)
     private String containerOpened;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "DATE_CONTAINER_OPENED", length = 8)
     private Date dateContainerOpened;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "SHELF_LIFE_WIP_EXPIRATION_DATE", length = 8)
     private Date shelfLifeWipExpirationDate;
+    @Column(name = "PART_NUMBER", length = 50)
     private String partNumber;
+    @Column(name = "PART_BUYER", length = 12)
     private String partBuyer;
+    @Column(name = "PART_PLANNER", length = 12)
     private String partPlanner;
+    @Column(name = "ROOM_LIFE_MINUTES")
     private Long roomLifeMinutes;
+    @Column(name = "REQUALIFICATION_LIMIT")
     private Long requalificationLimit;
+    @Column(name = "MSL_LEVEL", nullable = false, length = 2)
     private String mslLevel;
+    @Column(name = "MSDS_NUMBER", length = 10)
     private String msdsNumber;
+    @Column(name = "SHELF_LIFE_DAYS_WIP")
     private Long shelfLifeDaysWip;
+    @Column(name = "SHELF_LIFE_WARNING_DAYS")
     private Long shelfLifeWarningDays;
+    @Column(name = "ROOM_LIFE_WARNING_MINUTES")
     private Long roomLifeWarningMinutes;
+    @Column(name = "COOLER_LIFE_MINUTES")
     private Long coolerLifeMinutes;
+    @Column(name = "COOLER_LIFE_WARNING_MINUTES")
     private Long coolerLifeWarningMinutes;
+    @Column(name = "CONTRACT", length = 130)
     private String contract;
+    @Column(name = "PROJECT", length = 50)
     private String project;
+    @Column(name = "PRIORITY_RATING", length = 30)
     private String priorityRating;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "MANUFACTURE_DATE", length = 8)
     private Date manufactureDate;
+    @Column(name = "SUPPLIER", length = 30)
     private String supplier;
+    @Column(name = "LIFE_LIMIT_DAYS")
     private Long lifeLimitDays;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @Column(name = "LIFE_LIMIT_EXP_DATE", length = 8)
     private Date lifeLimitExpDate;
+    @Column(name = "STOCK_ROOM_LOCATION", length = 25)
     private String stockRoomLocation;
+    @Column(name = "INITIAL_CONTAINER_QTY")
     private BigDecimal initialContainerQty;
+    @Column(name = "PARENT_INVENTORY_ITEM_NUMBER", length = 101)
     private String parentInventoryItemNumber;
+    @Column(name = "SHELF_LIFE_CALC_DATE_TYPE", nullable = false, length = 1)
     private String shelfLifeCalcDateType;
+    @Column(name = "REMAINING_CONTAINER_QTY")
     private BigDecimal remainingContainerQty;
+    @Column(name = "REASON_FOR_ADJUSTMENT", length = 200)
     private String reasonForAdjustment;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
+    @Column(name = "STORAGE_LIFE_EXPIRATION_DATE", length = 8)
     private Date storageLifeExpirationDate;
+    @Column(name = "REMAINING_HANDLING_LIFE_MINUTES")
     private Long remainingHandlingLifeMinutes;
+    @Column(name = "STORAGE_LIFE_DAYS")
     private Long storageLifeDays;
+    @Column(name = "HANDLING_LIFE_MINUTES")
     private Long handlingLifeMinutes;
+    @Column(name = "HANDLING_LIFE_WARNING_MINUTES")
     private Long handlingLifeWarningMinutes;
     
     // Enhanced Requalification Modal Fields (Bug TFS-2331817)
+    @Column(name = "STAGING_LIFE_MINUTES")
     private Long stagingLifeMinutes;
+    @Column(name = "ACCUMULATED_TIME")
     private Long accumulatedTime;
 
     //    non db fields
+    @Transient
     private String partDesc;
+    @Transient
     private String supplierName;
+    @Column(name = "LOCATION_CODE", length = 60)
     private String locationCode;
+    @Transient
     private BigDecimal receiverQuantity;
+    @Transient
     private String itemMasterUom;
+    @Transient
     private String purchasingUom;
+    @Transient
     private Long risn;
+    @Transient
     private String inventoryStatusInactive;
+    @Transient
     private String inventoryStatusType;
 
     public TcmInventory() {

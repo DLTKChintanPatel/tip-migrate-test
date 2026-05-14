@@ -4,19 +4,39 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author cbp
  */
+@Entity
+@Table(name = "GT_TYPE_EXT_HIST")
 public class GtTypeExtHist {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "GT_TYPE_HIST_PK")
     private long gtTypeHistPk;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "GTYPE", nullable = false, length = 4)
     private String gtype;
+    @Column(name = "NOTI_TEMPLT_WARN_USER", length = 100)
     private String notiTempltWarnUser;
+    @Column(name = "NOTI_TEMPLT_ESCALATION", length = 100)
     private String notiTempltEscalation;
+    @Column(name = "TYPE_REV", nullable = false)
     private long typeRev;
+    @Column(name = "GT_PRG_NOTIF_TEMPLT", length = 100)
     private String gtPrgNotifTemplt;
     @JsonIgnore
+    @Transient
     private GtTypeHist gtTypeHist;
 
     public String getGtPrgNotifTemplt() {

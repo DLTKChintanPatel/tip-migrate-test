@@ -6,17 +6,30 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 
 
 /**
  *
  * @author Paul
  */
+@Entity
+@Table(name = "Q_JOIN")
 public class QJoin extends DomainBase implements Comparable<QJoin> {
+    @EmbeddedId
     private QJoinId qJoinId;
+    @Transient
     private String joinTable;
+    @Transient
     private String qType;
+    @Transient
     private String joinText;
+    @Column(name = "JOIN_LEVEL", nullable = false)
     private Short joinLevel;
     
     public QJoin() {

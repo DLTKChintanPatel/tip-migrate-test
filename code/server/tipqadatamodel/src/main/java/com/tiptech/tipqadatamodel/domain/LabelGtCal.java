@@ -8,18 +8,40 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "LABEL_GT_CAL")
 public class LabelGtCal extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "LABEL_GT_CAL_ID")
     private long labelGtCalId;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "TOOL_NUM", length = 32)
     private String toolNum;
+    @Column(name = "TOOL_DESC", length = 40)
     private String toolDesc;
+    @Column(name = "PART_NUMBER", length = 50)
     private String partNumber;
+    @Column(name = "CAL_COMPLETE_DATE", length = 8)
     private Date calCompleteDate;
+    @Column(name = "CAL_DUE_DATE", length = 8)
     private Date calDueDate;
+    @Column(name = "PASS_FAIL", length = 1)
     private String passFail;
+    @Column(name = "CERT_NUMBER", length = 30)
     private String certNumber;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_GENERATED", nullable = false, length = 8)
     private Date dateGenerated;
 
     public long getLabelGtCalId() {

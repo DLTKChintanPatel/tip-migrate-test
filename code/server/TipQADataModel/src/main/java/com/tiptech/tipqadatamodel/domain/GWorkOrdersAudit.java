@@ -11,97 +11,185 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "G_WORK_ORDERS_AUDIT")
 public class GWorkOrdersAudit extends DomainBase{
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_WORK_ORDERS_AUDIT_PK")
     private long gWorkOrdersAuditPk;
+    @Column(name = "G_WORK_ORDERS_PK", nullable = false)
     private long GWorkOrdersPk;
+    @Column(name = "WORK_ORDER", nullable = false, length = 50)
     private String workOrder;
+    @Column(name = "PART_NUMBER", length = 50)
     private String partNumber;
+    @Column(name = "SUBJOB_NUM", length = 10)
     private String subjobNum;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "ADDDATE", length = 7)
     private Date adddate;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "JOBDATE", length = 7)
     private Date jobdate;
+    @Column(name = "PROJECT", length = 50)
     private String project;
+    @Column(name = "ORDER_QTY")
     private BigDecimal orderQty;
+    @Column(name = "PART_REVISION", length = 20)
     private String partRevision;
+    @Column(name = "PLANNER", length = 12)
     private String planner;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "SCH_COMPLETE_DATE", length = 7)
     private Date schCompleteDate;
+    @Column(name = "TEMPLATE_ROUTE_CODE_USED", length = 50)
     private String templateRouteCodeUsed;
+    @Column(name = "TEMPLATE_ROUTE_REV_USED")
     private Long templateRouteRevUsed;
+    @Column(name = "CUSTOMER_ID", length = 30)
     private String customerId;
+    @Column(name = "WO_PRIORITY")
     private Long woPriority;
+    @Column(name = "WO_OFFSET")
     private BigDecimal woOffset;
+    @Column(name = "SN_PATTERN", length = 40)
     private String snPattern;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "PART_STD_COST")
     private BigDecimal partStdCost;
+    @Column(name = "WORK_ORDER_TYPE", nullable = false, length = 10)
     private String workOrderType;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
+    @Column(name = "CONFIG_EFF_DATE", length = 7)
     private Date configEffDate;
+    @Column(name = "BOM_CONFIG_ID", length = 20)
     private String bomConfigId;
+    @Column(name = "PRODUCT_GROUP", length = 16)
     private String productGroup;
+    @Column(name = "PRODUCT_SUBGROUP", length = 10)
     private String productSubgroup;
+    @Column(name = "FRACAS_IDENTIFIER", length = 15)
     private String fracasIdentifier;
+    @Column(name = "ACTUAL_COST")
     private BigDecimal actualCost;
+    @Column(name = "WORK_SUPERVISOR", length = 8)
     private String workSupervisor;
     private String routingRevision;  // TFS-2506375: New property name (renamed from mrpRouteRev)
     private String workOrderTemplateUsed;  // TFS-2506375: Renamed from woRoutingTemplate
+    @Column(name = "WO_ROUTING_TEMPLATE_REV")
     private Long woRoutingTemplateRev;
+    @Column(name = "WHO_MODIFIED_ROUTING", length = 8)
     private String whoModifiedRouting;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED_ROUTING", length = 7)
     private Date dateModifiedRouting;
+    @Column(name = "AUDIT_TRAIL_REVISION")
     private Long auditTrailRevision;
+    @Column(name = "ROUTING_FROM_HOST", nullable = false, length = 1)
     private String routingFromHost;
+    @Column(name = "ACCT_CLASS_CODE", length = 20)
     private String acctClassCode;
+    @Column(name = "TOTAL_INCURRED_COST")
     private BigDecimal totalIncurredCost;
+    @Column(name = "REPAIR_NUMBER", length = 30)
     private String repairNumber;
+    @Column(name = "HOST_MRP_TYPE", length = 12)
     private String hostMrpType;
+    @Column(name = "HOST_ORGANIZATION", length = 10)
     private String hostOrganization;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "HOST_LAST_IMPORT_DATE", length = 7)
     private Date hostLastImportDate;
+    @Column(name = "WORK_ORDER_NOTE_MTSN", nullable = false)
     private long workOrderNoteMtsn;
+    @Column(name = "ATTACHMENT_GRP", nullable = false)
     private long attachmentGrp;
+    @Column(name = "WORK_ORDER_STATUS", nullable = false, length = 3)
     private String workOrderStatus;
+    @Column(name = "ROUTE_TYPE", nullable = false, length = 1)
     private String routeType;
+    @Column(name = "ROUTE_RELEASED", nullable = false, length = 1)
     private String routeReleased;
+    @Column(name = "TEMPLATE_ROUTE_NUMBER_USED", nullable = false)
     private long templateRouteNumberUsed;
+    @Column(name = "CONTRACT", length = 130)
     private String contract;
+    @Column(name = "FACTORY_CODE", length = 10)
     private String factoryCode;
+    @Column(name = "TEMPLATE_ROUTING_SEQ_ID_USED")
     private Long templateRoutingSeqIdUsed;
+    @Column(name = "WAREHOUSE", length = 8)
     private String warehouse;
+    @Column(name = "COMPLETION_SUBINVENTORY", length = 10)
     private String completionSubinventory;
+    @Column(name = "PROJECT_ID")
     private Long projectId;
+    @Column(name = "TASK_ID")
     private Long taskId;
+    @Column(name = "PLANNING_GROUP", length = 30)
     private String planningGroup;
+    @Column(name = "PLAN_NUMBER", nullable = false)
     private long planNumber;
+    @Column(name = "PLAN_REVISION", nullable = false)
     private long planRevision;
+    @Column(name = "ALTERNATE", length = 60)
     private String alternate;
+    @Column(name = "PLAN_APPROVAL_STATUS", length = 8)
     private String planApprovalStatus;
+    @Column(name = "PLANNING_APPROVAL_TYPE", length = 50)
     private String planningApprovalType;
+    @Column(name = "WORK_ORDER_REVISION", nullable = false)
     private long workOrderRevision;
+    @Column(name = "CHANGE_EVENT_NUM")
     private long changeEventNum;
+    @Column(name = "LOT_CODE", length = 80)
     private String lotCode;
+    @Column(name = "HOST_WORK_ORDER_PRIORITY")
     private Long hostWorkOrderPriority;
+    @Column(name = "HOLD_STEP_ORDER")
     private Long holdStepOrder;
+    @Column(name = "HOLD_STEP_ORDER_SUB")
     private Long holdStepOrderSub;
+    @Column(name = "APPROVAL_MTSN")
     private Long approvalMtsn;
+    @Column(name = "ATTACH_GRP_APPR")
     private Long attachGrpAppr;
+    @Column(name = "ROUTE_NUMBER")
     private long routeNumber;
+    @Column(name = "CHANGE_EVENT_PARENT_WORK_ORDER", length = 50)
     private String changeEventParentWorkOrder;
+    @Column(name = "BLD_INVT_ABBRV", length = 20)
     private String bldInvtAbbrv;
+    @Column(name = "BLD_PROJ_ABBRV", length = 6)
     private String bldProjAbbvr;
+    @Column(name = "SASY_INVT_ABBRV", length = 20)
     private String sasyInvtAbbrv;
+    @Column(name = "RM_INVT_ABBRV", length = 20)
     private String rmInvtAbbrv;
+    @Column(name = "CS_INVT_ABBRV", length = 20)
     private String csInvtAbbrv;
+    @Column(name = "CHANGE_COMMENTS_MTSN")
     private Long changeCommentsMtsn;
+    @Column(name = "ATTACH_GRP_CHANGE_COMMENTS")
     private Long attachGrpChangeComments;
 
     public GWorkOrdersAudit() {

@@ -9,23 +9,48 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "G_CATEGORY")
 public class GCategory extends DomainBase {
+    @Column(name = "CATEGORY", nullable = false, length = 5)
     private String category;
+    @Column(name = "CATEGORY_DESC", length = 40)
     private String categoryDesc;
     @JsonProperty("RStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_CATEGORY_PK")
     private long GCategoryPk;
+    @Column(name = "REVISED_BY", length = 8)
     private String revisedBy;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED", length = 7)
     private Date dateRevised;
+    @Column(name = "APPLIES_TO_CA", nullable = false, length = 1)
     private String appliesToCa;
+    @Column(name = "APPLIES_TO_APQ", nullable = false, length = 1)
     private String appliesToApq;
+    @Column(name = "APPLIES_TO_FME", nullable = false, length = 1)
     private String appliesToFme;
+    @Column(name = "APPLIES_TO_RSK", nullable = false, length = 1)
     private String appliesToRsk;
+    @Column(name = "APPLIES_TO_CM", nullable = false, length = 1)
     private String appliesToCm;
+    @Column(name = "APPLIES_TO_SFE", nullable = false, length = 1)
     private String appliesToSfe;
 
     public GCategory() {

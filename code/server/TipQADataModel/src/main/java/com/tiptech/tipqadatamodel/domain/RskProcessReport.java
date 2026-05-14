@@ -1,42 +1,87 @@
 // LINT_TAG 6B8F3FBC5B383131B06F058063B9FD11E47706BE4AC2084CEDF64B7D75CC7132
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "RSK_PROCESS_REPORT")
 public class RskProcessReport extends DomainBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "RSK_PROCESS_REPORT_PK")
     private long rskProcessReportPk;
+    @Column(name = "RSK_RPT_TYPE", nullable = false, length = 20)
     private String rskRptType;
+    @Column(name = "RSK_RPT_TYPE_ORDER", nullable = false)
     private long rskRptTypeOrder;
+    @Column(name = "SHOW_PROCESSING", nullable = false, length = 1)
     private String showProcessing;
+    @Column(name = "SHOW_APPROVALS", nullable = false, length = 1)
     private String showApprovals;
+    @Column(name = "SHOW_CLOSURE", nullable = false, length = 1)
     private String showClosure;
+    @Column(name = "SHOW_ACTION_HIST", nullable = false, length = 1)
     private String showActionHist;
+    @Column(name = "DFLT_LINES_HEADER")
     private Long dfltLinesHeader;
+    @Column(name = "DFLT_LINES_BODY")
     private Long dfltLinesBody;
+    @Column(name = "DFLT_LINES_FOOTER")
     private Long dfltLinesFooter;
+    @Column(name = "ATTENTION", length = 30)
     private String attention;
+    @Column(name = "SHOW_ATTENTION", nullable = false, length = 1)
     private String showAttention;
+    @Column(name = "REPORT_TITLE", length = 60)
     private String reportTitle;
+    @Column(name = "SHOW_REPORT_TITLE", nullable = false, length = 1)
     private String showReportTitle;
+    @Column(name = "INTRO_MTSN")
     private Long introMtsn;
+    @Column(name = "SHOW_INTRO_MTSN", nullable = false, length = 1)
     private String showIntroMtsn;
+    @Column(name = "CLOSE_MTSN")
     private Long closeMtsn;
+    @Column(name = "SHOW_CLOSE_MTSN", nullable = false, length = 1)
     private String showCloseMtsn;
+    @Column(name = "AUTHOR", length = 40)
     private String author;
+    @Column(name = "SHOW_AUTHOR", nullable = false, length = 1)
     private String showAuthor;
+    @Column(name = "AUTH_TITLE", length = 60)
     private String authTitle;
+    @Column(name = "SHOW_AUTH_TITLE", nullable = false, length = 1)
     private String showAuthTitle;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "SHOW_BLANK_APPROVAL", nullable = false, length = 1)
     private String showBlankApproval;
+    @Column(name = "SHOW_BLANK_CLOSURE", nullable = false, length = 1)
     private String showBlankClosure;
+    @Column(name = "PAGE_HEADER_MTSN")
     private Long pageHeaderMtsn;
+    @Column(name = "PAGE_FOOTER_MTSN")
     private Long pageFooterMtsn;
+    @Column(name = "ADD_PAGE_HEADER", nullable = false, length = 1)
     private String addPageHeader;
+    @Column(name = "ADD_PAGE_FOOTER", nullable = false, length = 1)
     private String addPageFooter;
 
     // Non-DB Fields
+    @Transient
     private String introMtsnText;
+    @Transient
     private String closeMtsnText;
+    @Transient
     private String pageHeaderMtsnText;
+    @Transient
     private String pageFooterMtsnText;
 
     public RskProcessReport() {

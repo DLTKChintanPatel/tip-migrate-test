@@ -2,15 +2,36 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "STG_PO_LINE_ITEM_CLAUSE")
 public class StgPoLineItemClause extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "PO_LINE_ITEM_CLAUSE_ID")
     private long poLineItemClauseId;
+    @Column(name = "PO_NUMBER", nullable = false, length = 20)
     private String poNumber;
+    @Column(name = "PO_LINE", nullable = false)
     private long poLine;
+    @Column(name = "CLAUSE_CODE", length = 20)
     private String clauseCode;
+    @Column(name = "CLAUSE_DESC", length = 100)
     private String clauseDesc;
+    @Column(name = "CLAUSE_MTSN")
     private Long clauseMtsn;
+    @Column(name = "RELEASE_NUM", nullable = false)
     private long releaseNum;
+    @Column(name = "SHIPMENT_NUM", nullable = false)
     private long shipmentNum;
 
     public long getPoLineItemClauseId() {

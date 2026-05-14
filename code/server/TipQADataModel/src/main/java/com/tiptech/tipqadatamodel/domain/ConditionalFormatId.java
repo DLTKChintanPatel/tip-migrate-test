@@ -3,10 +3,17 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class ConditionalFormatId implements Serializable {
 
+    @Column(name = "OWNER_ID", nullable = false, length = 8)
     private String ownerId;
+    @Column(name = "FORMAT_NAME", nullable = false, length = 255)
     private String formatName;
+    @Column(name = "MODULE_TYPE", nullable = false, length = 20)
     private String moduleType;
 
     public ConditionalFormatId() {

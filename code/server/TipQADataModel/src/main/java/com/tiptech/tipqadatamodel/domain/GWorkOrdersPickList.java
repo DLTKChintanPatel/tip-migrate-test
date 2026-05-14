@@ -11,42 +11,85 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_WORK_ORDERS_PICK_LIST")
 public class GWorkOrdersPickList  extends DomainBase {
 
+     @Id
+     @GeneratedValue(strategy = GenerationType.AUTO)
+     @Column(name = "G_WORK_ORDERS_PICK_LIST_PK")
      private long GWorkOrdersPickListPk;
+     @Column(name = "WORK_ORDER", nullable = false, length = 50)
      private String workOrder;
+     @Column(name = "PICKLIST_SEQ_NO", nullable = false)
      private BigDecimal picklistSeqNo;
+     @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
      private String businessUnit;
+     @Column(name = "R_STATUS", nullable = false, length = 1)
      private String RStatus;
+     @Column(name = "COMPONENT", nullable = false, length = 50)
      private String component;
+     @Column(name = "COMPONENT_DESC", length = 75)
      private String componentDesc;
+     @Column(name = "COMPONENT_REV", length = 10)
      private String componentRev;
+     @Column(name = "WAREHOUSE", length = 8)
      private String warehouse;
+     @Column(name = "OPERATION", length = 15)
      private String operation;
+     @Column(name = "FLOOR_STOCK_CODE", length = 1)
      private String floorStockCode;
+     @Column(name = "STOCK_LOCATION", length = 7)
      private String stockLocation;
+     @Column(name = "QTY_REQUIRED")
      private BigDecimal qtyRequired;
+     @Column(name = "QTY_ISSUED")
      private BigDecimal qtyIssued;
+     @Column(name = "BATCH_LOT_CODE", length = 50)
      private String batchLotCode;
+     @Column(name = "DATE_CODE", length = 20)
      private String dateCode;
+     @Column(name = "RECEIVER_NUMBER", length = 50)
      private String receiverNumber;
+     @Column(name = "SERIAL_NUMBER", length = 40)
      private String serialNumber;
+     @Column(name = "WHO_MODIFIED", length = 8)
      private String whoModified;
      @JsonSerialize(using= UTCDateSerializer.class)
      @JsonDeserialize(using= UTCDateDeserializer.class)
+     @Column(name = "DATE_MODIFIED", length = 7)
      private Date dateModified;
+     @Column(name = "HEAT_CODE", length = 20)
      private String heatCode;
+     @Column(name = "LOWER_WORK_ORDER", length = 50)
      private String lowerWorkOrder;
+     @Column(name = "HOST_MRP_TYPE", length = 12)
      private String hostMrpType;
+     @Column(name = "HOST_ORGANIZATION", length = 10)
      private String hostOrganization;
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
+     @Column(name = "HOST_LAST_IMPORT_DATE", length = 7)
      private Date hostLastImportDate;
+     @Column(name = "LL_COMPONENT_BOM_CONFIG_ID", length = 20)
      private String llComponentBomConfigId;
+     @Column(name = "LOCATOR_ID", length = 15)
      private String locatorId;
+     @Column(name = "PROJECT_ID")
      private Long projectId;
+     @Column(name = "TASK_ID")
      private Long taskId;
+     @Column(name = "PLANNING_GROUP", length = 30)
      private String planningGroup;
+     @Column(name = "TRANSACTION_ID")
      private Long transactionId;
 
     public GWorkOrdersPickList() {

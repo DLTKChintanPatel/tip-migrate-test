@@ -8,30 +8,61 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_ALT_ITEM_AUDIT")
 public class GAltItemAudit extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_ALT_ITEM_AUDIT_PK")
     private long GAltItemAuditPk;
+    @Column(name = "G_ALT_ITEM_PK", nullable = false)
     private long GAltItemPk;
+    @Column(name = "REVISION")
     private long revision;
+    @Column(name = "PART_NUMBER", nullable = false, length = 50)
     private String partNumber;
+    @Column(name = "ALT_PART_SEQ_NO", nullable = false)
     private long altPartSeqNo;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
     @JsonProperty("RStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "PREFERRED_PART", nullable = false, length = 1)
     private String preferredPart;
+    @Column(name = "SUPPLIER", length = 30)
     private String supplier;
+    @Column(name = "SUPPLIER_PART_NUMBER", length = 50)
     private String supplierPartNumber;
+    @Column(name = "SUPPLIER_PART_REV", length = 20)
     private String supplierPartRev;
+    @Column(name = "MANUFACTURER", length = 25)
     private String manufacturer;
+    @Column(name = "MFG_PART_NUMBER", length = 50)
     private String mfgPartNumber;
+    @Column(name = "MFG_PART_REV", length = 20)
     private String mfgPartRev;
+    @Column(name = "HOST_ORGANIZATION", length = 10)
     private String hostOrganization;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "HOST_LAST_IMPORT_DATE", length = 7)
     private Date hostLastImportDate;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "HOST_MRP_TYPE", length = 12)
     private String hostMrpType;
 
     public long getGAltItemAuditPk() {

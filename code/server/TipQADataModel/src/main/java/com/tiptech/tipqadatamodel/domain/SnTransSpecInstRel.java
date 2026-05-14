@@ -1,13 +1,32 @@
 // LINT_TAG E331F65096A1B0491F8263E26C54E030FBEF1E30BEA55FDAD59879370E707119
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "SN_TRANS_SPEC_INST_REL")
 public class SnTransSpecInstRel extends DomainBase{
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SN_TRANS_SPEC_INST_REL_PK")
     private long snTransSpecInstRelPk;
+    @Column(name = "SNSN", nullable = false)
     private long snsn;
+    @Column(name = "REVISION", nullable = false)
     private long snrev;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "SPEC_INST_SN", nullable = false)
     private Long specInstSn;
+    @Column(name = "SPEC_INST_REV", nullable = false)
     private Long specInstRev;
+    @Column(name = "ORG_BUSINESS_UNIT", length = 3)
     private String orgGusinessUnit;
 
     public SnTransSpecInstRel() {

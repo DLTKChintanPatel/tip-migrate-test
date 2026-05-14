@@ -1,16 +1,34 @@
 // LINT_TAG 401CCB3199731E5BB0AA0284179B259F5C8CD47789B31912936276AA581247AD
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "SR_VENDOR_LETTER_QM")
 public class SrVendorLetterQm  extends DomainBase {
+    @EmbeddedId
     private SrVendorLetterQmId srVendorLetterQmId;
+    @Transient
     private String configName;
+    @Transient
     private String businessUnit;
+    @Column(name = "SR_VENDOR_LETTER_PK", nullable = false)
     private long srVendorLetterPk;
+    @Column(name = "SHOW_PO_DELIVERY", nullable = false, length = 1)
     private String showPoDelivery;
+    @Column(name = "SHOW_PO_DELIVERY_ONTIME", nullable = false, length = 1)
     private String showPoDeliveryOntime;
+    @Column(name = "SHOW_PO_DELIVERY_EARLY", nullable = false, length = 1)
     private String showPoDeliveryEarly;
+    @Column(name = "SHOW_PO_DELIVERY_LATE", nullable = false, length = 1)
     private String showPoDeliveryLate;
+    @Column(name = "SHOW_PO_DELIVERY_OUTSTANDING", nullable = false, length = 1)
     private String showPoDeliveryOutstanding;
+    @Column(name = "PERIODS_PO_DELIVERY", nullable = false)
     private long periodsPoDelivery;
      
     public SrVendorLetterQm() {

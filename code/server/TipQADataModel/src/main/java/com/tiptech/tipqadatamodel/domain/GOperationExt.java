@@ -6,33 +6,67 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author aef
  */
+@Entity
+@Table(name = "G_OPERATION_EXT")
 public class GOperationExt extends DomainBase{
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "OPERATION_EXT_ID")
     private long operationExtId;
+    @Column(name = "OPERATION_CODE", nullable = false, length = 15)
     private String operationCode;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
     private long revision; //links to gOperation or gOperationHist
+    @Column(name = "REQ_SFE_WITNESS", nullable = false, length = 1)
     private String reqSfeWitness;
+    @Column(name = "PLAN_NUMBER", nullable = false)
     private long planNumber;
+    @Column(name = "PLAN_REVISION", nullable = false)
     private long planRevision;
+    @Column(name = "PLAN_APPROVAL_STATUS", length = 8)
     private String planApprovalStatus;
+    @Column(name = "COMMON_OPERATION", length = 1)
     private String commonOperation;
+    @Column(name = "G_OPERATION_PK")
     private Long GOperationPk;
+    @Column(name = "APPROVAL_MTSN")
     private Long approvalMtsn;
+    @Column(name = "ATTACH_GRP_APPR")
     private Long attachGrpAppr;
+    @Column(name = "ALLOW_PROCESS_PRERELEASE_TCM", length = 1)
     private String allowProcessPreReleaseTcm;
+    @Column(name = "ALLOW_GROUP_OP_COMPLETION", length = 1)
     private String allowGroupOpCompletion;
+    @Column(name = "APPLIES_TO_TC", nullable = false, length = 1)
     private String appliesToTc;
+    @Column(name = "APPLIES_TO_MFG", nullable = false, length = 1)
     private String appliesToMfg;
+    @Column(name = "CLONE_ASSOCIATED_SPEC_INST", nullable = false, length = 1)
     private String cloneAssociatedSpecInst;
+    @Column(name = "APPROVAL_GROUP", length = 8)
     private String approvalGroup;
+    @Column(name = "ALLOW_EDIT_PIECE_LEVEL_DATA", nullable = false, length = 1)
     private String allowEditPieceLevelData;
+    @Column(name = "WITNESS_EMAIL_TEMPLT", length = 100)
     private String witnessEmailTemplt;
+    @Column(name = "INSPECT_APPROVAL_GRP", length = 8)
     private String inspectApprovalGrp;
+    @Column(name = "ACTION_ITEM_EMAIL_TEMPLT", length = 100)
     private String actionItemEmailTemplt;
+    @Column(name = "ALW_PROC_OPEN_ACTION_ITEM", length = 1)
     private String alwProcOpenActionItem;
 
     public String getAppliesToMfg() {

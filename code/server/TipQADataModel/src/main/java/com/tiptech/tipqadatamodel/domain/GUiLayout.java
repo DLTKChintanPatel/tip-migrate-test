@@ -11,17 +11,33 @@ import org.hibernate.Session;
 import java.math.BigDecimal;
 import java.sql.Clob;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Dhaivat
  */
+@Entity
+@Table(name = "G_UI_LAYOUT")
 public class GUiLayout extends DomainBase{
 
+    @EmbeddedId
     private GUiLayoutId gUiLayoutId;
+    @Transient
     private String screenName;
+    @Transient
     private String typeCode;
+    @Transient
     private long typeRev;
+    @Transient
     private String businessUnit;
+    @Lob
+    @Column(name = "LAYOUT", nullable = false)
     private Clob layout;
 
     

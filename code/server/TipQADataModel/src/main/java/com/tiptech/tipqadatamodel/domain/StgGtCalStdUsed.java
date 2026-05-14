@@ -8,12 +8,29 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_GT_CAL_STD_USED")
 public class StgGtCalStdUsed extends StgBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "STG_GT_CAL_STD_USED_ID")
     private long stgGtCalStdUsedId;
+    @Column(name = "STG_GT_CAL_RECORD_ID", nullable = false)
     private long stgGtCalRecordId;
+    @Column(name = "TOOL_NUM", nullable = false, length = 32)
     private String toolNum;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "HOST_LAST_IMPORT_DATE", nullable = false, length = 8)
     private Date hostLastImportDate;
 
   public long getStgGtCalStdUsedId() {

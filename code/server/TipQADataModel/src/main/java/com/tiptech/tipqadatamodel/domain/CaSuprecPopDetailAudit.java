@@ -16,46 +16,88 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author mwi
  */
+@Entity
+@Table(name = "CA_SUPREC_POP_DETAIL_AUDIT")
 public class CaSuprecPopDetailAudit extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CA_SUPREC_POP_DETAIL_AUDIT_PK")
     private long caSuprecPopDetailAuditPk;
+    @Column(name = "CA_SUPREC_POP_DETAIL_PK")
     private Long caSuprecPopDetailPk;
+    @Column(name = "POPUP_ID", nullable = false)
     private long popupId;
+    @Column(name = "CASN", nullable = false)
     private long casn;
+    @Column(name = "CANUMBER", length = 10)
     private String canumber;
+    @Column(name = "CA_LETTER", nullable = false, length = 2)
     private String caLetter;
+    @Column(name = "CA_LETTER_ORD")
     private Long caLetterOrd;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "SUPPLIER", length = 30)
     private String supplier;
+    @Column(name = "SITE_CODE", length = 15)
     private String siteCode;
+    @Column(name = "REFERENCE_DOCUMENT", length = 50)
     private String referenceDocument;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "DATE_ADDED", length = 7)
     private Date dateAdded;
+    @Column(name = "DOCUMENT_TYPE", length = 10)
     private String documentType;
+    @Column(name = "DESCRIPTION", length = 40)
     private String description;
+    @Column(name = "ENTERED_BY", length = 8)
     private String enteredBy;
+    @Column(name = "LABOR_HOURS")
     private BigDecimal laborHours;
+    @Column(name = "LABOR_RATE")
     private BigDecimal laborRate;
+    @Column(name = "LABOR_COST")
     private BigDecimal laborCost;
+    @Column(name = "OTHER_COST")
     private BigDecimal otherCost;
+    @Column(name = "MATERIAL_COST")
     private BigDecimal materialCost;
+    @Column(name = "TOTAL_COST")
     private BigDecimal totalCost;
+    @Column(name = "RECOVERY_STATUS", nullable = false, length = 1)
     private String recoveryStatus;
+    @Column(name = "PROCESSED_BY", length = 8)
     private String processedBy;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "DATE_PROCESSED", length = 7)
     private Date dateProcessed;
+    @Column(name = "ITEM_MTSN")
     private Long itemMtsn;
+    @Column(name = "ITEM_ATTACHMENT_GRP")
     private Long itemAttachmentGrp;
+    @Column(name = "RECOVERED_AMOUNT")
     private BigDecimal recoveredAmount;
     
     public CaSuprecPopDetailAudit() {

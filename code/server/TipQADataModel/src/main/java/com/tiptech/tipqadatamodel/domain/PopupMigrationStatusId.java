@@ -3,9 +3,16 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class PopupMigrationStatusId implements Serializable {
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "FORM_ID", nullable = false)
     private long formId;
+    @Column(name = "MODULE", nullable = false, length = 3)
     private String module;
 
     public PopupMigrationStatusId() {

@@ -13,16 +13,35 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "CONDTNL_FRMT_EMAIL_RCPNT")
 public class ConditionalFormatEmailRecipient extends DomainBase {
 
+    @Column(name = "OWNER_ID", nullable = false, length = 8)
     private String ownerId;
+    @Column(name = "FORMAT_NAME", nullable = false, length = 255)
     private String formatName;
+    @Column(name = "MODULE_TYPE", nullable = false, length = 20)
     private String moduleType;
+    @Column(name = "LOGIN_ID", nullable = false, length = 8)
     private String loginId;
+    @Column(name = "REVISED_BY", nullable = false, length = 8)
     private String revisedBy;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED", nullable = false, length = 8)
     private Date dateRevised;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CONDTNL_FRMT_EMAIL_RCPNT_PK")
     private Long conditionalFormatEmailRecipientPk;
 
     public ConditionalFormatEmailRecipient() {

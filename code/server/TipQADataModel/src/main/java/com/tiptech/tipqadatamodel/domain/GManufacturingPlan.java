@@ -9,47 +9,89 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "G_MANUFACTURING_PLAN")
 public class GManufacturingPlan extends DomainBase{
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_MANUFACTURING_PLAN_PK")
     private long gManufacturingPlanPk;
+    @Column(name = "PLAN_NUMBER", nullable = false)
     private long planNumber;
+    @Column(name = "PLAN_REVISION", nullable = false)
     private long planRevision;
+    @Column(name = "PART_NUMBER", nullable = false, length = 50)
     private String partNumber;
+    @Column(name = "PART_REVISION", nullable = false, length = 20)
     private String partRevision;
+    @Column(name = "PRIOR_PLAN_ON_HOLD", nullable = false, length = 1)
     private String priorPlanOnHold;
+    @Column(name = "AUDIT_REVISION", nullable = false)
     private long auditRevision;
     @JsonProperty("rStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
+    @Column(name = "CHANGE_COMMENTS_MTSN")
     private long changeCommentsMtsn;
+    @Column(name = "CHANGE_COMMENTS_ATTACHMENT_GRP", nullable = false)
     private long changeCommentsAttachmentGrp;
+    @Column(name = "PLAN_COMMENTS_MTSN")
     private long planCommentsMtsn;
+    @Column(name = "PLAN_COMMENTS_ATTACHMENT_GRP", nullable = false)
     private long planCommentsAttachmentGrp;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "PLAN_APPROVAL_STATUS", nullable = false, length = 8)
     private String planApprovalStatus;
+    @Column(name = "PLANNING_APPROVAL_TYPE", nullable = false, length = 50)
     private String planningApprovalType;
+    @Column(name = "PLANNING_TYPE", length = 20)
     private String planningType;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
+    @Column(name = "ALTERNATE", length = 60)
     private String alternate;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "APPROVAL_MTSN")
     private Long approvalMtsn;
+    @Column(name = "ATTACH_GRP_APPR")
     private Long attachGrpAppr;
     // TFS-2506384: Commented out old property - replaced by routingRevision
     // private String mrpRouteRev;
     private String routingRevision;  // TFS-2506384: New property name (renamed from mrpRouteRev)
+    @Column(name = "CM_RECORD_PK")
     private Long cmRecordPk;
+    @Transient
     private String cmNumber;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Transient
     private Date cmDateCreated;
+    @Transient
     private String cmStatus;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Transient
     private Date cmDateClosed;
+    @Column(name = "SHOP_FLOOR_HEADER_MTSN")
     private Long shopFloorHeaderMtsn;
+    @Column(name = "SHOP_FLOOR_HEADER_ATTACH_GRP", nullable = false)
     private long shopFloorHeaderAttachGrp;
+    @Column(name = "SHOP_FLOOR_HEADER_ENABLE", length = 1)
     private String shopFloorHeaderEnable;
+    @Column(name = "ROUTE_NUMBER", nullable = false)
     private long routeNumber;
 
     public void setgManufacturingPlanPk(long gManufacturingPlanPk) {

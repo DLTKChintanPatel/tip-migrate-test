@@ -3,7 +3,12 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class IpOperationToCritExtId implements Serializable {
+    @Column(name = "IP_OPERATION_TO_CRIT_PK")
     private Long ipOperationToCritPk;
 
     public IpOperationToCritExtId() {

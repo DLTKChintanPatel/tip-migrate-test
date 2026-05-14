@@ -10,17 +10,37 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_PLANNING_TYPE")
 public class GPlanningType extends DomainBase{
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_PLANNING_TYPE_PK")
     private long gPlanningTypePk;
+    @Column(name = "PLANNING_TYPE", nullable = false, length = 50)
     private String planningType;
+    @Column(name = "PLANNING_DESC", length = 240)
     private String planningDesc;
+    @Column(name = "IS_DEFAULT", nullable = false, length = 1)
     private String isDefault;
     @JsonProperty("RStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 23)
     private Date dateModified;
 
     public long getgPlanningTypePk() {

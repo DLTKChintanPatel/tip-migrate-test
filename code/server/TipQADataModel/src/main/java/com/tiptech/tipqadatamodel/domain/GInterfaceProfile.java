@@ -15,28 +15,52 @@ import java.sql.Clob;
 import java.util.Date;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author mob
  */
+@Entity
+@Table(name = "G_INTERFACE_PROFILE")
 public class GInterfaceProfile extends DomainBase {
 
+    @EmbeddedId
     private GInterfaceProfileId gInterfaceProfileId;
     //private long profileId;
+    @Transient
     private String profileName;
+    @Column(name = "MRP_TYPE", nullable = false, length = 20)
     private String mrpType;
+    @Column(name = "MRP_VERSION", length = 50)
     private String mrpVersion;
+    @Column(name = "INTERFACE_DB_TYPE", nullable = false, length = 20)
     private String interfaceDbType;
+    @Column(name = "DB_CONN_URL", nullable = false, length = 250)
     private String dbConnUrl;
+    @Column(name = "SCHEMA_NAME", length = 128)
     private String schemaName;
+    @Column(name = "SCHEMA_PASSWORD", length = 128)
     private String schemaPassword;
+    @Column(name = "REVISED_BY", nullable = false, length = 8)
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED", nullable = false, length = 7)
     private Date dateRevised;
+    @Lob
+    @Column(name = "ERP_PROPERTIES")
     private Clob erpProperties;
+    @Transient
     private String erpPropertiesString;
+    @Column(name = "TIME_ZONE_ID", nullable = false, length = 35)
     private String timeZoneId;
+    @Column(name = "NOTIFI_TEMPLT", length = 100)
     private String notifiTemplt;
 
     public GInterfaceProfile() {

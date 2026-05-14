@@ -8,26 +8,47 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_AGENT_LOG")
 public class GAgentLog extends DomainBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "LOG_ID")
     private long logId;
 
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "LOG_DATE", nullable = false)
     private Date logDate;
 
+    @Column(name = "LOG_LEVEL", nullable = false)
     private int logLevel;
 
+    @Column(name = "LOG_TRACE", nullable = false, length = 255)
     private String logTrace;
 
+    @Column(name = "LOG_ID_FOR_EACH_RUN", nullable = false)
     private long logIdForEachRun;
 
+    @Column(name = "SERVICE_TYPE", nullable = false, length = 20)
     private String serviceType;
 
+    @Column(name = "PROCESS_TYPE", nullable = false, length = 20)
     private String processType;
 
+    @Column(name = "AGENT_TYPE", nullable = false, length = 20)
     private String agentType;
 
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
 

@@ -8,14 +8,33 @@ package com.tiptech.tipqadatamodel.domain;
 
 import lombok.AllArgsConstructor;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 @AllArgsConstructor
+@Entity
+@Table(name = "STG_WORK_ORDER_ROUTE_HEADER")
 public class StgWorkOrderRouteHeader extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "WORK_ORDER_ROUTE_HEADER_ID")
     private long workOrderRouteHeaderId;
+    @Column(name = "WORK_ORDER", nullable = false, length = 50)
     private String workOrder;
     private String routingRevision;  // TFS-2506375: Renamed from mrpRouteRev
+    @Column(name = "TEMPLATE_ROUTE_CODE_USED", length = 50)
     private String templateRouteCodeUsed;
+    @Column(name = "TEMPLATE_ROUTE_REV_USED")
     private Long templateRouteRevUsed;
+    @Column(name = "TEMPLATE_ROUTE_NUMBER_USED", nullable = false)
     private Long templateRouteNumberUsed;
+    @Column(name = "WORK_ORDER_STATUS", nullable = false, length = 3)
     private String workOrderStatus;
 
     public StgWorkOrderRouteHeader() {

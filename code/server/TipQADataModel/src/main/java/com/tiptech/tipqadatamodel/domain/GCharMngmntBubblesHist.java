@@ -15,26 +15,54 @@ import jakarta.persistence.Lob;
 import java.sql.Clob;
 import java.util.Date;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_CHAR_MNGMNT_BUBBLES_HIST")
 public class GCharMngmntBubblesHist extends DomainBase  {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_CHAR_MNGMNT_BUBBLES_HIST_PK")
     private long gCharMngmntBubblesHistPk;
+    @Column(name = "G_CHAR_MNGMNT_BUBBLES_PK", nullable = false)
     private long gCharMngmntBubblesPk;
+    @Column(name = "G_CHAR_MANAGEMENT_PK", nullable = false)
     private long gCharManagementPk;
+    @Column(name = "BUBBLE_NO", nullable = false)
     private Long bubbleNo;
+    @Column(name = "BUBBLE_STATE", length = 1)
     private String bubbleState;
+    @Column(name = "BUBBLE_TYPE", length = 1)
     private String bubbleType;
+    @Column(name = "MAPPED_FIELD", length = 30)
     private String mappedField;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", nullable = false, length = 7)
     private Date dateModified;
+    @Column(name = "WHO_MODIFIED", nullable = false, length = 8)
     private String whoModified;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "PAGE_NO", nullable = false)
     private long pageNo;
+    @Transient
     private String bubbleLocation;
+    @Transient
     private String bubbleText;
+    @Transient
     private String charDimProperties;
+    @Transient
     private String critRecordList;
     @JsonIgnore
     @Lob
@@ -56,7 +84,9 @@ public class GCharMngmntBubblesHist extends DomainBase  {
     @Basic(fetch = FetchType.EAGER)
     @Column(name = "CRIT_RECORD_LIST", columnDefinition = "CLOB", nullable = true)
     private Clob critRecordListClob;
+    @Column(name = "MAPPED_FIELD_REL_PK", nullable = false)
     private long mappedFieldRelPk;
+    @Transient
     private String bubbleAdditionalProperties;
     @JsonIgnore
     @Lob

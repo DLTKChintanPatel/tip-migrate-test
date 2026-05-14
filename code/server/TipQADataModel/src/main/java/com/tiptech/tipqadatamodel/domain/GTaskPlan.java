@@ -15,54 +15,95 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author tab
  */
+@Entity
+@Table(name = "G_TASK_PLAN")
 public class GTaskPlan extends DomainBase {
+    @EmbeddedId
     private GTaskPlanId gTaskPlanId;
+    @Transient
     private long tpsn;
+    @Transient
     private String businessUnit;
+    @Column(name = "PARENT_TPSN", nullable = false)
     private long parentTpsn;
+    @Column(name = "SN", nullable = false)
     private long sn;
+    @Column(name = "MODULE_TYPE", length = 4)
     private String moduleType;
+    @Column(name = "TASK_CODE", length = 10)
     private String taskCode;
+    @Column(name = "TASK_DESC", length = 50)
     private String taskDesc;
+    @Column(name = "TASK_PLAN_MTSN")
     private Long taskPlanMtsn;
+    @Column(name = "ATTACH_GRP_TASK_PLAN", nullable = false)
     private long attachGrpTaskPlan;
+    @Column(name = "IS_TASK_PLAN_TEXT_REVISED", length = 1)
     private String isTaskPlanTextRevised;
+    @Column(name = "ASSIGN_TO", length = 8)
     private String assignTo;
+    @Column(name = "DAYS_REQUIRED")
     private Long daysRequired;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "DATE_ACTION_DUE", length = 7)
     private Date dateActionDue;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "DATE_EXTENDED", length = 7)
     private Date dateExtended;
+    @Column(name = "EXTENDED_BY", length = 8)
     private String extendedBy;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "DATE_VERIFIED", length = 7)
     private Date dateVerified;
+    @Column(name = "VERIFIED_BY", length = 8)
     private String verifiedBy;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "NEXT_ESC_DATE", length = 7)
     private Date nextEscDate;
+    @Column(name = "LAST_ESC_LOGINID", length = 8)
     private String lastEscLoginid;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "TASK_ID")
     private Long taskId;
+    @Column(name = "PREDECESSOR_ID")
     private Long predecessorId;
+    @Column(name = "ESCSN")
     private Long escsn;
+    @Column(name = "TASK_SEQUENCE")
     private Long taskSequence;
+    @Column(name = "TASK_RESULT_MTSN")
     private Long taskResultMtsn;
+    @Column(name = "ATTACH_GRP_TASK_RESULT", nullable = false)
     private long attachGrpTaskResult;
+    @Column(name = "IS_TASK_RESULT_TEXT_REVISED", length = 1)
     private String isTaskResultTextRevised;
+    @Column(name = "HEADER", length = 1)
     private String header;
+    @Column(name = "REASON_DATE_EXTENDED", length = 255)
     private String reasonDateExtended;
     //nonDB
+    @Transient
     private String taskCompletion;
 
     public GTaskPlan() {

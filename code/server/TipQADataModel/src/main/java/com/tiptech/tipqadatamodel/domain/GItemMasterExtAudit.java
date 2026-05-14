@@ -1,39 +1,85 @@
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_ITEM_MASTER_EXT_AUDIT")
 public class GItemMasterExtAudit extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_ITEM_MASTER_EXT_AUDIT_PK")
     private long GItemMasterExtAuditPk;
+    @Column(name = "G_ITEM_MASTER_AUDIT_PK", nullable = false)
     private long GItemMasterAuditPk;
+    @Column(name = "PART_NUMBER", nullable = false, length = 50)
     private String partNumber;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "SHELF_LIFE_WARNING_DAYS")
     private Long shelfLifeWarningDays;
+    @Column(name = "SHELF_LIFE_DAYS_WIP")
     private Long shelfLifeDaysWip;
+    @Column(name = "TEMPERATURE_CONTROLLED_ITEM", length = 1)
     private String temperatureControlledItem;
+    @Column(name = "ROOM_LIFE_MINUTES")
     private Long roomLifeMinutes;
+    @Column(name = "ROOM_LIFE_WARNING_MINUTES")
     private Long roomLifeWarningMinutes;
+    @Column(name = "MINIMUM_WARMUP_MINUTES")
     private Long minimumWarmupMinutes;
+    @Column(name = "REQUALIFICATION_LIMIT")
     private Long requalificationLimit;
+    @Column(name = "CURE_TYPE", length = 20)
     private String cureType;
+    @Column(name = "PLANNING_APPROVAL_TYPE", length = 50)
     private String planningApprovalType;
+    @Column(name = "MANUFACTURING_PLAN_REQUIRED", length = 1)
     private String manufacturingPlanRequired;
+    @Column(name = "TRACE_BY_INVENTORY_ITEM_NUMBER", length = 1)
     private String traceByInventoryItemNumber;
+    @Column(name = "COOLER_LIFE_MINUTES")
     private Long coolerLifeMinutes;
+    @Column(name = "COOLER_LIFE_WARNING_MINUTES")
     private Long coolerLifeWarningMinutes;
+    @Column(name = "TCM_OVER_CONSUMPTION_VLD", length = 1)
     private String tcmOverConsumptionVld;
+    @Column(name = "SEND_BUYER_MAT_OVER_CONS_NOTIF", length = 1)
     private String sendBuyerMatOverConsNotif;
+    @Column(name = "REQUIRE_MANUFACTURE_DATE", length = 1)
     private String requireManufactureDate;
+    @Column(name = "WARN_DAYS_PAST_MANUFACTURE")
     private Long warnDaysPastManufacture;
+    @Column(name = "SUPPRESS_MAT_ALLOC_TO_HOST", length = 1)
     private String suppressMatAllocToHost;
+    @Column(name = "LIFE_LIMIT_DAYS")
     private Long lifeLimitDays;
+    @Column(name = "TREAT_INVENTORY_AS_SINGLE_ITEM", length = 1)
     private String treatInventoryAsSingleItem;
+    @Column(name = "INTERVAL_CONTROLLED_ITEM", length = 1)
     private String intervalControlledItem;
+    @Column(name = "AVAILABLE_FOR_MTBF_REPORTING", length = 1)
     private String availableForMtbfReporting;
+    @Column(name = "MAT_HANDLING_LIFE_MINUTES")
     private Long matHandlingLifeMinutes;
+    @Column(name = "MAT_HANDLING_LIFE_WARN_MINUTES")
     private Long matHandlingLifeWarnMinutes;
+    @Column(name = "AUTO_GEN_SN_WORK_ORDER", length = 1)
     private String autoGenSnWorkOrder;
+    @Column(name = "WO_SN_SUFF_PATTERN", length = 20)
     private String woSnSuffPattern;
+    @Column(name = "SHELF_LIFE_CALC_DATE_TYPE", nullable = false, length = 1)
     private String shelfLifeCalcDateType;
+    @Column(name = "STORAGE_LIFE_DAYS")
     private Long storageLifeDays;
+    @Column(name = "HANDLING_LIFE_MINUTES")
     private Long handlingLifeMinutes;
+    @Column(name = "HANDLING_LIFE_WARNING_MINUTES")
     private Long handlingLifeWarningMinutes;
 
     public long getGItemMasterExtAuditPk() {

@@ -15,28 +15,52 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "SR_QIC_RANKS")
 public class SrQicRanks extends DomainBase {
+    @EmbeddedId
     private SrQicRanksId srQicRanksId;
+    @Transient
     private String supplierNumber;
+    @Transient
     private String qicCode;
+    @Column(name = "QIC_WEIGHT", nullable = false)
     private long qicWeight;
+    @Column(name = "QIC_RANK", nullable = false)
     private long rank;
+    @Transient
     private String businessUnit;
+    @Transient
     private String srCategory;
+    @Transient
     private String siteCode;
+    @Transient
     private BigDecimal score;
+    @Column(name = "ATTACHMENT_GRP", nullable = false)
     private long attachmentGrp;
+    @Column(name = "COMMENTS_MTSN")
     private Long commentsMtsn;
+    @Column(name = "REVISED_BY", length = 20)
     private String revisedBy;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_REVISED")
     private Date dateRevised;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
     
     
     //Non DB field
+    @Transient
     private String commentText;
+    @Transient
     private boolean commentsRevised;
 
     public SrQicRanks() {

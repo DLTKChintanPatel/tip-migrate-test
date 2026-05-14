@@ -5,23 +5,49 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "SN_LOWER_LEVEL_EXT")
 public class SnLowerLevelExt extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SN_LOWER_LEVEL_PK")
     private long snLowerLevelPk;
+    @Column(name = "CONTAINER", length = 50)
     private String container;
+    @Column(name = "INVENTORY_ITEM_NUMBER", length = 60)
     private String inventoryItemNumber;
+    @Column(name = "TRACE_BY_INVENTORY_ITEM_NUMBER", nullable = false, length = 1)
     private String traceByInventoryItemNumber;
+    @Column(name = "SHELF_LIFE_EXPIRATION", length = 7)
     private Date shelfLifeExpiration;
+    @Column(name = "SHELF_LIFE_WIP_EXPIRATION", length = 7)
     private Date shelfLifeWipExpiration;
+    @Column(name = "CURE_STEP_ORDER")
     private Long cureStepOrder;
+    @Column(name = "CURE_SUB_STEP_ORDER")
     private Long cureSubStepOrder;
+    @Column(name = "BLD_INVT_ABBRV", length = 20)
     private String bldInvtAbbrv;
+    @Column(name = "BLD_PROJ_ABBRV", length = 6)
     private String bldProjAbbrv;
+    @Column(name = "SASY_INVT_ABBRV", length = 20)
     private String sasyInvtAbbrv;
+    @Column(name = "RM_INVT_ABBRV", length = 20)
     private String rmInvtAbbrv;
+    @Column(name = "CS_INVT_ABBRV", length = 20)
     private String csInvtAbbrv;
 
     @JsonIgnore
+    @Transient
     private SnLowerLevel snLowerLevel;
 
     public void setSnLowerLevelPk(long snLowerLevelPk) {

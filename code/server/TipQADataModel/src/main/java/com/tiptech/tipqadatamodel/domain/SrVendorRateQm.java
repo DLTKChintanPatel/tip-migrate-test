@@ -8,48 +8,95 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 
 /**
  *
  * @author mob
  */
+@Entity
+@Table(name = "SR_VENDOR_RATE_QM")
 public class SrVendorRateQm extends DomainBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "SR_VENDOR_RATE_QM_PK")
     private long srVendorRateQmPk;
+    @Column(name = "RATING_TYPE", nullable = false, length = 1)
     private String ratingType;
+    @Column(name = "V_NUMBER", nullable = false, length = 30)
     private String VNumber;
+    @Column(name = "SITE_CODE", length = 15)
     private String siteCode;
+    @Column(name = "PART_NUMBER", length = 50)
     private String partNumber;
+    @Column(name = "COMM_REF", length = 81)
     private String commRef;
+    @Column(name = "R_YR", nullable = false)
     private long RYr;
+    @Column(name = "R_MNT", nullable = false)
     private long RMnt;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "NC_OVERALL")
     private BigDecimal ncOverall;
+    @Column(name = "PO_OVERALL")
     private BigDecimal poOverall;
+    @Column(name = "QMI_OVERALL")
     private BigDecimal qmiOverall;
+    @Column(name = "DPMO")
     private BigDecimal dpmo;
+    @Column(name = "YIELD_PERCENT")
     private BigDecimal yieldPercent;
+    @Column(name = "DELIVERY_1_MONTH")
     private BigDecimal delivery1Month;
+    @Column(name = "DELIVERY_3_MONTH")
     private BigDecimal delivery3Month;
+    @Column(name = "DELIVERY_6_MONTH")
     private BigDecimal delivery6Month;
+    @Column(name = "DELIVERY_12_MONTH")
     private BigDecimal delivery12Month;
+    @Column(name = "RATE_FK", nullable = false)
     private long rateFk;
+    @Column(name = "NC_OVERALL_LOTS")
     private BigDecimal ncOverallLots;
+    @Column(name = "NC_OVERALL_PIECES")
     private BigDecimal ncOverallPieces;
+    @Column(name = "TOTAL_DEFECT_QTY")
     private BigDecimal totalDefectQty;
+    @Column(name = "TOTAL_OPPORTUNITY_COUNT")
     private BigDecimal totalOpportunityCount;
+    @Column(name = "TOTAL_RECEIVING_QTY")
     private BigDecimal totalReceivingQty;
+    @Column(name = "NC_OVERALL_FINAL")
     private BigDecimal ncOverallFinal;
+    @Column(name = "PO_QTY_RECEIVED")
     private BigDecimal poQtyReceived;
 
+    @Column(name = "PO_QTY_ORDERED")
     private BigDecimal poQtyOrdered;
+    @Column(name = "PO_QTY_OUTSTANDING")
     private BigDecimal poQtyOutstanding;
+    @Column(name = "PO_QTY_EARLY")
     private BigDecimal poQtyEarly;
+    @Column(name = "PO_QTY_LATE")
     private BigDecimal poQtyLate;
+    @Column(name = "PO_PERCENT_OUTSTANDING")
     private BigDecimal poPercentOutstanding;
+    @Column(name = "PO_PERCENT_EARLY")
     private BigDecimal poPercentEarly;
+    @Column(name = "PO_PERCENT_LATE")
     private BigDecimal poPercentLate;
+    @Column(name = "PO_DELIVERY")
     private BigDecimal poDelivery;
+    @Column(name = "CA_TASK_PLAN_LATE_ACTION")
     private BigDecimal caTaskPlanLateAction;
 
     public long getSrVendorRateQmPk() { return srVendorRateQmPk; }

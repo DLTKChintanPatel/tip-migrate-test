@@ -8,30 +8,59 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 
+
+@Entity
+@Table(name = "NC_CA_POPUP")
 public class NcCaPopup extends DomainBase  {
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NC_CA_POPUP_PK")
     private long ncCaPopupPk;
+    @Column(name = "NC_LETTER", nullable = false, length = 2)
     private String ncLetter;
+    @Column(name = "NCSN", nullable = false)
     private long ncsn;
+    @Column(name = "NC_LETTER_ORD")
     private long ncLetterOrd;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "MFG_PURCH_DATE", length = 7)
     private Date mfgPurchDate;
     @JsonProperty("RStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "CA_REQ", nullable = false, length = 1)
     private String caReq;
+    @Column(name = "CA_STATUS", length = 3)
     private String caStatus;
+    @Column(name = "CANUMBER", length = 19)
     private String caNumber;
+    @Column(name = "EFFECTIVITY", length = 12)
     private String effectivity;
+    @Column(name = "MFG_PURCH", length = 8)
     private String mfgPurch;
+    @Column(name = "QA_SUPVR", length = 8)
     private String qaSupvr;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "QA_SUPVR_DATE", length = 7)
     private Date qaSupvrDate;
+    @Column(name = "RESP_DEPT", length = 10)
     private String respDept;
+    @Column(name = "RESP_FOR_IMPL", length = 30)
     private String respForImpl;
+    @Column(name = "WC_CODE", length = 30)
     private String wcCode;
 
     public String getBusinessUnit() {

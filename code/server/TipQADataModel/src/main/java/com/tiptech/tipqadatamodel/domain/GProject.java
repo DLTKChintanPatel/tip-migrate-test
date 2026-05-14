@@ -8,24 +8,50 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.sql.SQLException;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+
+@Entity
+@Table(name = "G_PROJECT")
 public class GProject extends StgMasterBase {
     
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_PROJECT_PK")
     private long gProjectPK;
+    @Column(name = "HOST_PROJECT_ID")
     private long hostProjectId;
+    @Column(name = "PROJECT", nullable = false, length = 50)
     private String project;
+    @Column(name = "PROJECT_DESC", length = 60)
     private String projectDesc;
+    @Transient
     private long taskId;
+    @Transient
     private String taskNumber;
+    @Transient
     private String taskName;
+    @Column(name = "CONTRACT", length = 130)
     private String contract;
+    @Column(name = "CONTRACT_TYPE", length = 125)
     private String contractType;
+    @Column(name = "PRIORITY_RATING", length = 30)
     private String priorityRating;
+    @Column(name = "USE_PROJ_MRB_APPR", nullable = false, length = 1)
     private String useProjMrbAppr;
+    @Column(name = "APPLIES_TO_FRACAS", nullable = false, length = 1)
     private String appliesToFracas;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 8)
     private Date dateModified;
     
     

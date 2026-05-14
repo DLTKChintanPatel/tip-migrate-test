@@ -4,20 +4,48 @@ package com.tiptech.tipqadatamodel.domain;
 import com.tiptech.tipqadatamodel.interfaces.CritAttach;
 import java.sql.Blob;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "RSK_CRIT_ATTACH")
 public class RskCritAttach extends DomainBase implements CritAttach {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "RSK_CRIT_ATTACH_PK")
     private long rskCritAttachPk;
+    @Column(name = "AT_SN", nullable = false)
     private long atSn;
+    @Column(name = "AT_REV", nullable = false)
     private long atRev;
+    @Column(name = "FILENAME", length = 255)
     private String filename;
+    @Column(name = "STORE_FILE", nullable = false, length = 1)
     private String storeFile;
+    @Lob
+    @Column(name = "ATTACHMENT")
     private Blob attachment;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "STORE_DOC", nullable = false, length = 1)
     private String storeDoc;
+    @Column(name = "DMSN")
     private Long dmsn;
+    @Column(name = "PROPRIETARY", nullable = false, length = 1)
     private String proprietary;
+    @Column(name = "DMSN_BUSINESS_UNIT", length = 3)
     private String dmsnBusinessUnit;
+    @Column(name = "DOC_REV", length = 5)
     private String docRev;
+    @Column(name = "DOC_VIEWED", nullable = false, length = 1)
     private String docViewed;
+    @Column(name = "PAGE")
     private Long page;
 
     public RskCritAttach() {

@@ -6,12 +6,26 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author mwi
  */
+@IdClass(Ca6MPopupCodesRelId.class)
+@Entity
+@Table(name = "CA_6M_POPUP_CODES_REL")
 public class Ca6MPopupCodesRel extends DomainBase{
+    @Id
+    @Column(name = "CA_6M_POPUP_PK", nullable = false)
     private long ca6MPopupPk;
+    @Id
+    @Column(name = "G_DLL_CODES_PK", nullable = false)
     private long gDllCodesPk;
 
     public long getCa6MPopupPk() {

@@ -6,9 +6,13 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 
 /**
@@ -16,17 +20,30 @@ import jakarta.persistence.Entity;
  * @author Paul
  */
 @Entity
+@Table(name = "Q_SAVED_QUERY")
 public class QSavedQuery extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "ID")
     private long id;
+    @Column(name = "OWNER_ID", nullable = false, length = 8)
     private String ownerId;
+    @Column(name = "NAME", nullable = false, length = 50)
     private String name;
+    @Column(name = "Q_TYPE", nullable = false, length = 20)
     private String qType;
+    @Column(name = "Q_DEFAULT", length = 1)
     private String qDefault;
+    @Column(name = "CONDITIONS", length = 999999)
     private String conditions;
+    @Column(name = "SAVE_PUBLIC", nullable = false, length = 1)
     private String savePublic;
+    @Column(name = "BUSINESS_UNIT", length = 3)
     private String businessUnit;
+    @Column(name = "SUPERVISED_LOGIN_ID", nullable = false, length = 1)
     private String supervisedLoginId;
 
+    @Column(name = "ADDITIONAL_PROPERTIES", length = 999999)
     private String additionalProperties;
     
     public QSavedQuery() {

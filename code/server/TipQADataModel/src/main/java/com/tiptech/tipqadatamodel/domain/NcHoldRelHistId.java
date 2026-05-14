@@ -3,9 +3,16 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class NcHoldRelHistId implements Serializable {
+    @Column(name = "NCSN", nullable = false)
     private long ncsn;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
 
 

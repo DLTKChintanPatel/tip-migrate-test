@@ -7,11 +7,19 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
 
+
+@Embeddable
 public class AmAuditToCritHistId implements Serializable {
+    @Column(name = "AUDIT_TYPE_CODE", nullable = false, length = 10)
     private String auditTypeCode;
+    @Column(name = "CRIT_CODE", nullable = false, length = 20)
     private String critCode;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "DATE_MODIFIED")
     private Date dateModified;
 
     public AmAuditToCritHistId() {

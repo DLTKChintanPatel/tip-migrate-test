@@ -10,20 +10,35 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.io.Serializable;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 /**
  *
  * @author Anand
  */
+@Entity
+@Table(name = "NC_HOLD_REL_HIST")
 public class NcHoldRelHist  implements Serializable{
+    @EmbeddedId
     private NcHoldRelHistId ncHoldRelHistId;
     
+    @Transient
     private long ncsn;
+    @Transient
     private long revision;
+    @Transient
     private String businessUnit;
+    @Column(name = "IS_ON_HOLD", nullable = false, length = 1)
     private String isOnHold;
+    @Column(name = "WHO_MODIFIED", nullable = false, length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", nullable = false, length = 7)
     private Date dateModified;
     
     public NcHoldRelHist() {

@@ -8,11 +8,28 @@ package com.tiptech.tipqadatamodel.domain;
 
 import lombok.AllArgsConstructor;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 @AllArgsConstructor
+@Entity
+@Table(name = "STG_CUSTOMER")
 public class StgCustomer extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CUSTOMER_ID")
     private long customerId;
+    @Column(name = "CUSTOMER_NUMBER", nullable = false, length = 30)
     private String customerNumber;
+    @Column(name = "CUSTOMER_NAME", nullable = false, length = 80)
     private String customerName;
+    @Column(name = "HOST_CUSTOMER_ID", nullable = false, length = 20)
     private String hostCustomerId;
 
     public StgCustomer() {

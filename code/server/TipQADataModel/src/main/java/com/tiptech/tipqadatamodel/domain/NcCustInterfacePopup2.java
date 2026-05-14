@@ -6,39 +6,80 @@ import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "NC_CUST_INTERFACE_POPUP2")
 public class NcCustInterfacePopup2 extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "NC_CUST_INTERFACE_POPUP2_PK")
     private long ncCustInterfacePopup2Pk;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "CLASS_CHARACTERISTICS", length = 40)
     private String classCharacteristics;
+    @Column(name = "CLASS_CODE", length = 10)
     private String classCode;
+    @Column(name = "CLIFS_AFFECTED", length = 3)
     private String clifsAffected;
+    @Column(name = "CLIFS_CODE", length = 10)
     private String clifscode;
+    @Column(name = "CONTRACT_MATERIAL", length = 3)
     private String contractMaterial;
+    @Column(name = "CONTRACT_TYPE", length = 40)
     private String contractType;
+    @Column(name = "CUST_INT_REQ_AFFECTED", length = 3)
     private String custIntReqAffected;
+    @Column(name = "CUST_INT_REQUIRED", length = 3)
     private String custIntRequired;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 8)
     private Date dateModified;
+    @Column(name = "END_CATEGORY", length = 10)
     private String endCategory;
+    @Column(name = "FIELD_1", length = 40)
     private String customField1;
+    @Column(name = "FIELD_2", length = 40)
     private String customField2;
+    @Column(name = "FIELD_3", length = 40)
     private String customField3;
+    @Column(name = "FIELD_4", length = 40)
     private String customField4;
+    @Column(name = "FIELD_OBSERVABLE", length = 3)
     private String fieldObservable;
+    @Column(name = "FMEA_CIL", length = 40)
     private String fmeaCil;
+    @Column(name = "FRACTURE_AFFECTED", length = 3)
     private String fractureAffected;
+    @Column(name = "FRACTURE_CRITICAL_PART", length = 3)
     private String fractureCriticalPart;
+    @Column(name = "FREQUENCY", length = 4)
     private String frequency;
+    @Column(name = "LINE_NUMBER", nullable = false)
     private long lineNumber;
+    @Column(name = "NC_LETTER", nullable = false, length = 2)
     private String ncLetter;
+    @Column(name = "NC_LETTER_ORD")
     private Long ncLetterOrd;
+    @Column(name = "NCSN", nullable = false)
     private long ncsn;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
+    @Column(name = "WIND_SWEPT_SURFACE_CRITICAL", length = 3)
     private String windSweptSurfaceCritical;
 
     // non-DB property
+    @Transient
     private String letterAndLine;
 
     public NcCustInterfacePopup2() {}

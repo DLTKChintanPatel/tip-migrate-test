@@ -12,64 +12,129 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_CHAR_MANAGEMENT")
 public class GCharManagement  extends DomainBase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "G_CHAR_MANAGEMENT_PK")
     private long gCharManagementPk;
+    @Column(name = "DRAWING_NO", nullable = false, length = 30)
     private String drawingNo;
+    @Column(name = "DRAWING_REV", nullable = false, length = 10)
     private String drawingRev;
+    @Column(name = "SUPPLIER", length = 30)
     private String supplier;
+    @Column(name = "SITE_CODE", length = 15)
     private String siteCode;
+    @Column(name = "CUSTOMER_NUMBER", length = 30)
     private String customerNumber;
+    @Column(name = "MANUFACTURER", length = 25)
     private String manufacturer;
+    @Column(name = "PO_NUMBER", length = 20)
     private String poNumber;
+    @Column(name = "PO_LINE")
     private Long poLine;
+    @Column(name = "OPERATION_CODE", length = 15)
     private String operationCode;
+    @Column(name = "STEP_ORDER")
     private Long stepOrder;
+    @Column(name = "STEP_ORDER_SUB")
     private Long stepOrderSub;
+    @Column(name = "PROCESS_CODE", length = 20)
     private String processCode;
+    @Column(name = "CRIT_STATUS", length = 1)
     private String critStatus;
+    @Column(name = "CRIT_DESC", length = 30)
     private String critDesc;
+    @Column(name = "UNITS2", length = 4)
     private String units2;
+    @Column(name = "FIRSTARTICLE", nullable = false, length = 1)
     private String firstarticle;
+    @Column(name = "ENGINEERING", nullable = false, length = 1)
     private String engineering;
+    @Column(name = "LOT_BY_LOT", nullable = false, length = 1)
     private String lotByLot;
+    @Column(name = "PERIODIC_INSP", nullable = false, length = 1)
     private String periodicInsp;
+    @Column(name = "APPLIES_TO_CERTIFY", nullable = false, length = 1)
     private String appliesToCertify;
+    @Column(name = "SOURCE_INSP", nullable = false, length = 1)
     private String sourceInsp;
+    @Column(name = "PLAN_CODE", length = 20)
     private String planCode;
+    @Column(name = "PERCENT_QTY")
     private Long percentQty;
+    @Column(name = "AQL")
     private BigDecimal aql;
+    @Column(name = "CLASSIFICATION", length = 8)
     private String classification;
+    @Column(name = "INSPECTION_LEVEL", length = 20)
     private String inspectionLevel;
+    @Column(name = "PERIOD_TYPE", nullable = false, length = 1)
     private String periodType;
+    @Column(name = "FREQUENCY_TYPE", length = 1)
     private String frequencyType;
+    @Column(name = "FREQUENCY")
     private Long frequency;
+    @Column(name = "QUANTITY_TYPE", length = 1)
     private String quantityType;
+    @Column(name = "QUANTITY")
     private BigDecimal quantity;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @Column(name = "DATE_EXPIRES", length = 7)
     private Date dateExpires;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", nullable = false, length = 7)
     private Date dateModified;
+    @Column(name = "WHO_MODIFIED", nullable = false, length = 8)
     private String whoModified;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "FILE_NAME", length = 255)
     private String fileName;
+    @Column(name = "IS_COMPLETE", nullable = false, length = 1)
     private String isComplete;
+    @Column(name = "DECIMAL_TOL")
     private BigDecimal decimalTol;
+    @Column(name = "DECIMAL_TOL_X")
     private BigDecimal decimalTolX;
+    @Column(name = "DECIMAL_TOL_XX")
     private BigDecimal decimalTolXX;
+    @Column(name = "DECIMAL_TOL_XXX")
     private BigDecimal decimalTolXXX;
+    @Column(name = "ANGLE_TOL")
     private BigDecimal angleTol;
+    @Column(name = "ANGLE_TOL_X")
     private BigDecimal angleTolX;
+    @Column(name = "X_AXIS_SEGMENT_START", length = 2)
     private String xAxisSegmentStart;
+    @Column(name = "X_AXIS_SEGMENT_END", length = 2)
     private String xAxisSegmentEnd;
+    @Column(name = "Y_AXIS_SEGMENT_START", length = 2)
     private String yAxisSegmentStart;
+    @Column(name = "Y_AXIS_SEGMENT_END", length = 2)
     private String yAxisSegmentEnd;
+    @Column(name = "INSPECTION_TYPE", length = 2)
     private String inspectionType;
+    @Column(name = "UOM_TYPE", length = 1)
     private String uomType;
+    @Column(name = "SENSITIVITY_LEVEL", nullable = false, length = 1)
     private String sensitivityLevel;
 
     public long getgCharManagementPk() {
@@ -496,5 +561,4 @@ public class GCharManagement  extends DomainBase {
         this.sensitivityLevel = sensitivityLevel;
     }
 }
-
 

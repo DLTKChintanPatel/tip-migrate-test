@@ -3,10 +3,18 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class RiSampLevelHistId implements Serializable {
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "CURR_LVL_REV")
     private Long currLvlRev;
+    @Column(name = "PLAN_CODE", length = 20)
     private String planCode;
+    @Column(name = "RI_MASTER_PK", nullable = false)
     private long riMasterPk;
 
     public RiSampLevelHistId() {

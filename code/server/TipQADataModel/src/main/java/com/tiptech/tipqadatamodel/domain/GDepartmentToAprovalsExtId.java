@@ -3,7 +3,12 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class GDepartmentToAprovalsExtId implements Serializable {
+    @Column(name = "G_DEPARTMENT_TO_APROVALS_PK", nullable = false)
     private long gdepartmentToAprovalsPk;
 
     public GDepartmentToAprovalsExtId() {

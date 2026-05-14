@@ -9,24 +9,48 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "G_WAREHOUSE_TO_ITEM_REL")
 public class GWarehouseToItemRel extends DomainBase {
+    @EmbeddedId
     private GWarehouseToItemRelId gWarehouseToItemRelId;
+    @Transient
     private String partNumber;
+    @Transient
     private String businessUnit;
+    @Transient
     private String warehouse;
+    @Column(name = "ITEM_TYPE", nullable = false, length = 1)
     private String itemType;
+    @Column(name = "TRACE_BY_SERIAL_NUMBER", nullable = false, length = 1)
     private String traceBySerialNumber;
+    @Column(name = "TRACE_BY_LOT_CODE", nullable = false, length = 1)
     private String traceByLotCode;
+    @Column(name = "TRACE_BY_DATE_CODE", nullable = false, length = 1)
     private String traceByDateCode;
+    @Column(name = "TRACE_BY_TRACE_CODE", nullable = false, length = 1)
     private String traceByTraceCode;
+    @Column(name = "TRACE_BY_HEAT_CODE", nullable = false, length = 1)
     private String traceByHeatCode;
+    @Column(name = "TRACE_BY_SHELF_LIFE", nullable = false, length = 1)
     private String traceByShelfLife;
+    @Column(name = "SHELF_LIFE")
     private Long shelfLife;
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String rStatus;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 8)
     private Date dateModified;
+    @Column(name = "HOST_ORGANIZATION", length = 10)
     private String hostOrganization;
     
     public GWarehouseToItemRel() {

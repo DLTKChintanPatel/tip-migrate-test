@@ -5,13 +5,32 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import java.sql.Clob;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "TCM_MEMO_TEXT")
 public class TcmMemoText extends DomainBase implements MemoTextIntfc{
 
+    @Column(name = "MTSN", nullable = false)
     private long mtsn;
+    @Lob
+    @Column(name = "MEMO_TEXT")
     private Clob memoText;
     @JsonProperty("RStatus")
+    @Column(name = "R_STATUS", nullable = false, length = 1)
     private String RStatus;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "TCM_MEMO_TEXT_PK")
     private long tcmMemoTextPk;
 
     public TcmMemoText() {

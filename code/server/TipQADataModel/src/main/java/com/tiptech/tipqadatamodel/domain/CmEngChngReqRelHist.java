@@ -11,30 +11,64 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "CM_ENG_CHNG_REQ_REL_HIST")
 public class CmEngChngReqRelHist extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "CM_ENG_CHNG_REQ_REL_HIST_PK")
     private long cmEngChngReqRelHistPk;
+    @Column(name = "CM_ENG_CHNG_REQ_REL_PK", nullable = false)
     private long cmEngChngReqRelPk;
+    @Column(name = "CMSN", nullable = false)
     private long cmsn;
+    @Column(name = "OLD_REV", length = 20)
     private String oldRev;
+    @Column(name = "NEW_REV", length = 20)
     private String newRev;
+    @Column(name = "PART_NUMBER", length = 50)
     private String partNumber;
+    @Column(name = "DM_NUM")
     private Long dmNum;
+    @Column(name = "DOC_REV", length = 5)
     private String docRev;
+    @Column(name = "DM_CATEGORY_CODE", length = 30)
     private String dmCategoryCode;
+    @Column(name = "NC_NUM", length = 10)
     private String ncNum;
+    @Column(name = "CH_NUM", length = 10)
     private String chNum;
+    @Column(name = "CA_NUM", length = 10)
     private String caNum;
+    @Column(name = "CM_NUM", length = 12)
     private String cmNum;
+    @Column(name = "CHANGE_CLASSIFICATION", length = 20)
     private String changeClassification;
+    @Column(name = "CHANGE_DISPOSITION", length = 20)
     private String changeDisposition;
+    @Column(name = "CHANGE_EFFECTIVITY", length = 100)
     private String changeEffectivity;
+    @Column(name = "CATEGORY", length = 30)
     private String category;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "REVISION", nullable = false)
     private long revision;
+    @Column(name = "DM_STATUS", length = 3)
     private String dmStatus;
 
     public CmEngChngReqRelHist() {

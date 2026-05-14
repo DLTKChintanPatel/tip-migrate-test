@@ -3,15 +3,36 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "FME_APPROVALS")
 public class FmeApprovals extends DomainBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "FME_APPROVALS_PK")
     private long fmeApprovalsPk;
+    @Column(name = "FME_TYPE", nullable = false, length = 2)
     private String fmeType;
+    @Column(name = "GROUP_ID", nullable = false, length = 8)
     private String groupId;
+    @Column(name = "ASMNT_ORDER")
     private Long asmntOrder;
+    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
+    @Column(name = "ORIG_BUSINESS_UNIT", nullable = false, length = 3)
     private String origBusinessUnit;
+    @Column(name = "LOCATE_CODE", length = 60)
     private String locateCode;
+    @Column(name = "DATE_MODIFIED", length = 7)
     private Date dateModified;
+    @Column(name = "WHO_MODIFIED", length = 8)
     private String whoModified;
 
     public long getFmeApprovalsPk() {

@@ -19,13 +19,18 @@
     
     
     <!-- Hibernate -->
-    <bean id="sessionFactory"
-          class="org.springframework.orm.hibernate5.LocalSessionFactoryBean">
+        <bean id="sessionFactory"
+          class="org.springframework.orm.hibernate6.LocalSessionFactoryBean">
         <property name="dataSource" ref="dataSource" />
-        <property name="configLocation" value="classpath:hibernate.cfg.xml" />
+        <property name="packagesToScan" value="com.tiptech.tipqadatamodel.domain" />
         <property name="hibernateProperties">
             <props>
-                <!-- Specify the interceptor class -->
+                <prop key="hibernate.dialect_resolvers">com.tiptech.tipqadatamodel.util.TipCustomDialectResolver</prop>
+                <prop key="hibernate.id.new_generator_mappings">false</prop>
+                <prop key="hibernate.globally_quoted_identifiers">true</prop>
+                <prop key="hibernate.enable_lazy_load_no_trans">true</prop>
+                <prop key="hibernate.connection.isolation">1</prop>
+                <prop key="hibernate.id.db_structure_naming_strategy">legacy</prop>
                 <prop key="hibernate.session_factory.interceptor">com.tiptech.tipqadatamodel.interceptors.HibernateInterceptor</prop>
             </props>
         </property>

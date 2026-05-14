@@ -2,16 +2,39 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "STG_ALT_ITEM")
 public class StgAltItem extends StgMasterBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "STG_ALT_ITEM_ID")
     private long stgAltItemId;
+    @Column(name = "PART_NUMBER", nullable = false, length = 50)
     private String partNumber;
+    @Column(name = "ALT_PART_SEQ_NO", nullable = false)
     private Long altPartSeqNo;
+    @Column(name = "PREFERRED_PART", nullable = false, length = 1)
     private String preferredPart;
+    @Column(name = "SUPPLIER", length = 30)
     private String supplier;
+    @Column(name = "SUPPLIER_PART_NUMBER", length = 50)
     private String supplierPartNumber;
+    @Column(name = "SUPPLIER_PART_REV", length = 20)
     private String supplierPartRev;
+    @Column(name = "MANUFACTURER", length = 25)
     private String manufacturer;
+    @Column(name = "MFG_PART_NUMBER", length = 50)
     private String mfgPartNumber;
+    @Column(name = "MFG_PART_REV", length = 20)
     private String mfgPartRev;
 
     public StgAltItem() {
