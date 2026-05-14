@@ -357,7 +357,11 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             this.domain.doneReturn = stateParams.returnDest;
 
             if (this.domain.doneReturn == "/app/auditprocess/auditresult") {
-                this.domain.setSupplierReadOnly(lodash.get(this.navigationService.getCurrentParams(), 'data.params.readOnly'));
+                // readOnly is a top-level key on the navigation params (set by AuditResult.gotoSupplierStatus()),
+                // not nested at data.params.readOnly. Persisting it in the singleton domain ensures it survives
+                // intra-supplier-master tab navigation — on returning to this tab there is no amsn in the route
+                // params, so without this the read-only flag would be lost and the grid's + button would re-enable.
+                this.domain.setSupplierReadOnly(!!stateParams.readOnly);
             }
 
             promise = firstValueFrom(this.supplierMasterService.getSupplierListData(params)).then(data => {
