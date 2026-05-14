@@ -154,13 +154,13 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         || this.userData.businessUnitObj.activateOpWitness === 'F'
     );
 
-    disableInspectAssignmentGrpBox = computed(() =>
-        ![ 'I', 'S' ].includes(this.operationRecord?.launchExternalType)
-    );
+    disableInspectAssignmentGrpBox() {
+        return !['I', 'S'].includes(this.operationRecord?.launchExternalType);
+    }
 
-    disableAllowProcessActionItemField = computed(() =>
-        ![ 'I', 'S', 'N' ].includes(this.operationRecord?.launchExternalType)
-    );
+    disableAllowProcessActionItemField() {
+        return !['I', 'S', 'N'].includes(this.operationRecord?.launchExternalType);
+    }
 
     isFieldReadOnlyOnViewOnlyScreen = computed(() => {
         return (checkParentBu?: boolean) => {

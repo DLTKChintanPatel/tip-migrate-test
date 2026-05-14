@@ -52,7 +52,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     @Input() showCCLoginFld: boolean;
     @Input() parentType: any;
     @Input() includeInactive: boolean;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<any>();
     @Output() onReassign= new EventEmitter<ReassignParams>();
     multiSelect: boolean = false;
     assigneeFindForm: PersonApprGrpFindFormDataType;
@@ -815,7 +815,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                     this.parentScope.approvalGroupClickOk(this.newWhoResp);
                 } else if (this.fromModuleScreen == "APPROVAL_FIND_FORM") {
                     // angular.element('#findAssigneeModel').modal('hide');
-                    this.parentScope.approvalGroupClickOk(assigneeRowData);
+                    this.onOkClicked.emit(assigneeRowData);
                 } else if (this.fromModuleScreen == 'RI') {
                     this.parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
                     // angular.element('#findAssigneeModel').modal('hide');

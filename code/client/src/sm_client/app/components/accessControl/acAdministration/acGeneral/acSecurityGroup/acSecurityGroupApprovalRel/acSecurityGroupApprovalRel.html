@@ -62,9 +62,10 @@
     </div>
 </ng-template>
 
-<tip-reassignee-find-form 
-    [lang]="lang()" 
-    [fromModuleScreen]="fromModuleScreen" 
+<tip-reassignee-find-form
+    [lang]="lang()"
+    [fromModuleScreen]="fromModuleScreen"
     [approvalOnly]="true"
-    [parentScope]="thisContext">
+    [parentScope]="thisContext"
+    (onOkClicked)="approvalGroupClickOk($event)">
 </tip-reassignee-find-form>
