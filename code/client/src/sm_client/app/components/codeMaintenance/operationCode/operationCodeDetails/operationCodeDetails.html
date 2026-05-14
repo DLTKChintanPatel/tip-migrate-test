@@ -87,7 +87,7 @@
                                         <label>{{lang().SFE_OP_WITNESS_REQUIRED}}</label>
                                     </div>
                                     <div>
-                                        <select id='operationCodeDetailsDropdown2' class="form-control"[(ngModel)]="operationRecord.reqSfeWitness" [disabled]="disableSfeOpWitnessRequired() || isFieldReadOnlyOnViewOnlyScreen()" (ngModelChange)="dataModified()" (focus)="helpModalListener(lang().SFE_OP_WITNESS_REQUIRED, 'SFE_Op_Witness_Required', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:11')">
+                                        <select id='operationCodeDetailsDropdown2' class="form-control"[(ngModel)]="operationRecord.reqSfeWitness" [disabled]="disableSfeOpWitnessRequired() || isFieldReadOnlyOnViewOnlyScreen()()" (ngModelChange)="dataModified()" (focus)="helpModalListener(lang().SFE_OP_WITNESS_REQUIRED, 'SFE_Op_Witness_Required', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:11')">
                                             @for (witnessReqSelect of reqSfeWitnessList(); track witnessReqSelect.id) {
                                                 <option [value]="witnessReqSelect.id">{{witnessReqSelect.name}}</option>
                                             }
@@ -110,7 +110,7 @@
                                 <div class="col-md-12">
                                     <label>{{lang().WITNESS_EMAIL_TEMPLATE }}</label>
                                     <input type="text" id="witnessEmailTemplt" maxlength="100" [(ngModel)]="operationRecord.witnessEmailTemplt" 
-                                    [disabled]="disableSfeOpWitnessRequired() || operationRecord.reqSfeWitness === 'N' || isFieldReadOnlyOnViewOnlyScreen()"
+                                    [disabled]="disableSfeOpWitnessRequired() || operationRecord.reqSfeWitness === 'N' || isFieldReadOnlyOnViewOnlyScreen()()"
                                     class="form-control" name="witnessEmailTemplt" (ngModelChange)="dataModified()" 
                                      />
                                     <span class="form-control-feedback" 
@@ -131,7 +131,7 @@
                                         <label>{{lang().ALLOW_PROCESS_WITH_OPEN_ACTION_ITEM}}</label>
                                     </div>
                                     <div>
-                                        <select id='operationCodeDetailsDropdown3' class="form-control" [(ngModel)]="operationRecord.alwProcOpenActionItem" [disabled]="disableAllowProcessActionItemField() || isFieldReadOnlyOnViewOnlyScreen()" (ngModelChange)="dataModified()">
+                                        <select id='operationCodeDetailsDropdown3' class="form-control" [(ngModel)]="operationRecord.alwProcOpenActionItem" [disabled]="disableAllowProcessActionItemField() || isFieldReadOnlyOnViewOnlyScreen()()" (ngModelChange)="dataModified()">
                                             @for (x of nmpOptions(); track x.id) {
                                                 <option [value]="x.id">{{x.name}}</option>
                                             }
@@ -155,7 +155,7 @@
                                 <div class="col-md-12">
                                     <label>{{lang().ACTION_ITEM_EMAIL_TEMPLATE }}</label>
                                     <input type="text" id="actionItemEmailTemplt" maxlength="100" class="form-control"
-                                        [disabled]="disableInspectAssignmentGrpBox() || isFieldReadOnlyOnViewOnlyScreen()" 
+                                        [disabled]="disableInspectAssignmentGrpBox() || isFieldReadOnlyOnViewOnlyScreen()()"
                                         [(ngModel)]="operationRecord.actionItemEmailTemplt" 
                                         name="actionItemEmailTemplt" (ngModelChange)="dataModified()" />
                                     <span class="form-control-feedback" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px"
