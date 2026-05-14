@@ -155,11 +155,11 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     disableInspectAssignmentGrpBox() {
-        return ![ 'I', 'S' ].includes(this.operationRecord?.launchExternalType);
+        return !['I', 'S'].includes(this.operationRecord?.launchExternalType);
     }
 
     disableAllowProcessActionItemField() {
-        return ![ 'I', 'S', 'N' ].includes(this.operationRecord?.launchExternalType);
+        return !['I', 'S', 'N'].includes(this.operationRecord?.launchExternalType);
     }
 
     isFieldReadOnlyOnViewOnlyScreen = computed(() => {
