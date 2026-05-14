@@ -4905,6 +4905,58 @@ div.camera-modal > div.modal-dialog {
     }
 }
 
+/*
+ * Bug 2668148 — "Select/Unselect All checkbox is mixed with Asset Number column".
+ *
+ * Two problems combined caused the visual collision:
+ *
+ * 1. Unlike dxDataGrid, dxTreeList renders multi-select row checkboxes and the
+ *    select-all checkbox INSIDE the first data column (same <td> as the column
+ *    value/caption), as siblings of .dx-treelist-text-content.
+ *
+ * 2. DevExtreme's bundled theme (devExTheme.css) sets `position: absolute` on
+ *    .dx-treelist-cell-expandable .dx-select-checkbox and on
+ *    .dx-treelist-select-all .dx-select-checkbox.  Absolute positioning removes
+ *    the checkbox from normal flow — its siblings lay out as if it weren't there,
+ *    so the checkbox visually overlays the asset-number text and any `margin-*`
+ *    on the checkbox is ignored (no sibling to push).
+ *
+ * Fix: override `position` back to `static` so the checkbox flows inline with
+ * the text/caption, then use `margin-right` to create explicit visual separation.
+ *
+ * Scoped to .dx-treelist selectors only — dxDataGrid uses a dedicated
+ * .dx-command-select column and is structurally unaffected.
+ */
+/* BODY ROWS: drop the inline checkbox out of absolute positioning back into
+ * normal flow, then force inline-block so it sits horizontally next to the
+ * text-content sibling (not stacked above it). */
+.dx-treelist-rowsview .dx-treelist-cell-expandable .dx-select-checkbox {
+    position: static !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    margin-right: 10px !important;
+}
+.dx-treelist-rowsview .dx-treelist-select-checkbox-container,
+.dx-treelist-rowsview .dx-treelist-icon-container.dx-editor-inline-block {
+    margin-right: 10px !important;
+}
+
+/* HEADER: keep DevExtreme's `position: absolute` (which is what their layout
+ * expects), but pad the cell on the left so the absolutely-positioned
+ * select-all checkbox has its own space without overlapping the column caption.
+ * Cell needs `position: relative` so the absolute checkbox is positioned
+ * relative to the cell (its padding area), not the table/body.
+ *
+ * `white-space: nowrap` prevents the "Asset Number" caption from wrapping to
+ * "Asset" / "Number" when the tree list is empty and DevExtreme auto-shrinks
+ * the column based on caption width.  With nowrap, DevExtreme auto-sizes the
+ * column wide enough to fit the full caption + padding on a single line. */
+.dx-treelist-headers td.dx-treelist-select-all {
+    position: relative !important;
+    padding-left: 40px !important;
+    white-space: nowrap !important;
+}
+
 .red-bg {
   background: red;
   color: black;
