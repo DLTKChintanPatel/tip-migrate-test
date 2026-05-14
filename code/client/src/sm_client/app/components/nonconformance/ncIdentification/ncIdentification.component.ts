@@ -8817,7 +8817,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     return this.handleTraceabilityMismatch("receiver's");
                 }
 
-                if (this.stateParams.fromModule !== 'GT_PROCESS' && !this.itemMasterMatchedWithNCTraceability()) {
+                if (!this.itemMasterMatchedWithNCTraceability()) {
                     return this.handleTraceabilityMismatch("item master's");
                 }
 
