@@ -147,20 +147,20 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         || this.operationRecord?.commonOperation != 'T'
     );
 
-    disableSfeOpWitnessRequired = computed(() =>
-        this.operationRecord?.launchExternalType != 'N'
-        || this.isPlanApproved()
-        || this.operationRecord?.allowGroupOpCompletion === 'T'
-        || this.userData.businessUnitObj.activateOpWitness === 'F'
-    );
+    disableSfeOpWitnessRequired() {
+        return this.operationRecord?.launchExternalType != 'N'
+            || this.isPlanApproved()
+            || this.operationRecord?.allowGroupOpCompletion === 'T'
+            || this.userData.businessUnitObj.activateOpWitness === 'F';
+    }
 
-    disableInspectAssignmentGrpBox = computed(() =>
-        ![ 'I', 'S' ].includes(this.operationRecord?.launchExternalType)
-    );
+    disableInspectAssignmentGrpBox() {
+        return !['I', 'S'].includes(this.operationRecord?.launchExternalType);
+    }
 
-    disableAllowProcessActionItemField = computed(() =>
-        ![ 'I', 'S', 'N' ].includes(this.operationRecord?.launchExternalType)
-    );
+    disableAllowProcessActionItemField() {
+        return !['I', 'S', 'N'].includes(this.operationRecord?.launchExternalType);
+    }
 
     isFieldReadOnlyOnViewOnlyScreen = computed(() => {
         return (checkParentBu?: boolean) => {
@@ -1184,6 +1184,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                         resolve(false);
                     }
                 });
+            } else if (this.operationRecord.reqToolUsage == 'T' && Number(this.operationRecord.minToolsRequired) < 0) {
+                this.messageDialogBoxService.show(this.lang().INVALID_NUMERIC_RANGE_MIN?.replace('%1%', '0'), MESSAGE_DIALOG_BOX.OK);
+                resolve(false);
             }
             resolve(true);
         });

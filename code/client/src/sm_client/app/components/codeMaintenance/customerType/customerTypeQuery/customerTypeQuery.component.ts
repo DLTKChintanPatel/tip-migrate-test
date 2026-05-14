@@ -2,7 +2,7 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -22,18 +22,26 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         DxCheckBoxModule,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
-
 export class CustomerTypeQuery extends CustomerTypeCommonController implements OnInit, OnDestroy {
     customerTypeQueryService: CustomerTypeQueryService;
     angularDataService: AngularDataService;
     domain: CustomerTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+
+    queryData = signal<any>({
+        customerType: '',
+        customerTypeDesc: '',
+        usingChildren: false
+    });
+    active = signal<boolean>(true);
+
     constructor(customerTypeQueryService: CustomerTypeQueryService, angularDataService: AngularDataService, customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
         super('customerTypeQuery', angularDataService, navigationService, customerTypeDomain, tipSharedService, router);
-        
+
         this.customerTypeQueryService = customerTypeQueryService;
         this.angularDataService = angularDataService;
         this.domain = customerTypeDomain;
@@ -47,35 +55,60 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
 
     ngOnInit(): void {
         super.onInit();
+        this.queryData.set(this.domain.queryData || {
+            customerType: '',
+            customerTypeDesc: '',
+            usingChildren: false
+        });
+        this.active.set(this.domain.queryData?.active !== undefined ? this.domain.queryData.active : true);
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
-    clearQuery() {
-        // TODO: Fix hlog usage - $log.info('clearQuery');
-        this.domain.queryData = {
-            active:        true,
-            usingChildren: false,
-            customerType: "",
-            customerTypeDesc: "",
-        };
+    updateQueryDataProperty(property: string, value: any): void {
+        this.queryData.update(q => {
+            q[property] = value;
+            return q;
+        });
     }
 
-    queryData() {
-        // TODO: Fix hlog usage - $log.info('queryData');
-        let params : CustomerTypeListRequestDTO= {
-            customerType:     this.domain.queryData.customerType,
-            customerTypeDesc: this.domain.queryData.customerTypeDesc,
-            rStatus:          this.domain.queryData.active == true ? "A" : "I",
+    updateActiveStatus(value: boolean): void {
+        this.active.set(value);
+    }
+
+    onQueryDataChange(property: string, event: any, isCheckbox: boolean = false): void {
+        if (isCheckbox) {
+            this.updateQueryDataProperty(property, event.value);
+        } else {
+            this.updateQueryDataProperty(property, event);
+        }
+    }
+
+    clearQuery() {
+        this.queryData.set({
+            customerType: '',
+            customerTypeDesc: '',
+            usingChildren: false
+        });
+        this.active.set(true);
+        this.domain.queryData = { ...this.queryData(), active: true };
+    }
+
+    runQuery() {
+        this.domain.queryData = { ...this.queryData(), active: this.active() };
+
+        let params: CustomerTypeListRequestDTO = {
+            customerType:     this.queryData().customerType,
+            customerTypeDesc: this.queryData().customerTypeDesc,
+            rStatus:          this.active() ? "A" : "I",
             businessUnit:     this.userData.businessUnit,
-            queryLbu:         this.domain.queryData.usingChildren
+            queryLbu:         this.queryData().usingChildren
         };
         this.customerTypeQueryService.getCustomerTypeList(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('customerTypeList: ', data);
-                if ( data?.message ) {
+                if (data?.message) {
                     let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -84,6 +117,6 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
                     this.domain.currentSelectedRecord = {};
                     this.navigate(['/app/codemaintenance/customertype/customertypelist']);
                 }
-            } );
+            });
     }
 }

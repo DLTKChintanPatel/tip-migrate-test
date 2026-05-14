@@ -542,6 +542,24 @@ def batch_insert_into_shard(db_path, table_name, embeddings_json, dimension):
         if not load_vectorlite(conn):
             conn.close()
             return {"success": False, "error": "vectorlite not available", "shard": table_name}
+
+        # Auto-create the virtual table if it was dropped (e.g. after a DELA DB reset)
+        cursor = conn.cursor()
+        cursor.execute("SELECT name FROM sqlite_master WHERE type='table' AND name=?", (table_name,))
+        if cursor.fetchone() is None:
+            print(f"[SHARD] Virtual table '{table_name}' missing — auto-creating before insert", file=sys.stderr)
+            db_dir = Path(db_path).parent
+            index_file_path = str(db_dir / f"{table_name}.hnsw")
+            if Path(index_file_path).exists():
+                Path(index_file_path).unlink()
+                print(f"[SHARD] Removed stale .hnsw file: {index_file_path}", file=sys.stderr)
+            conn.execute(
+                f"CREATE VIRTUAL TABLE IF NOT EXISTS {table_name} "
+                f"USING vectorlite(embedding float32[{dimension}], "
+                f"hnsw(max_elements=500000), '{index_file_path}')"
+            )
+            conn.commit()
+
         for rowid, vec in zip(valid_rowids, valid_vectors):
             conn.execute(
                 f"INSERT OR REPLACE INTO {table_name}(rowid, embedding) VALUES (?, ?)",
