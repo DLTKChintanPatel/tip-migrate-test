@@ -46,6 +46,7 @@ export class ManufacturerSiteQuery extends BaseComponentController implements On
         let params: ManufacturerSiteListRequestDTO = {
             manufactureSite: this.domain.queryData.manufactureSite,
             manufactureSiteDesc: this.domain.queryData.manufactureSiteDesc,
+            rStatus: this.domain.queryData.active == true ? "A" : "I",
             queryLbu: this.domain.queryData.usingChildren,
             businessUnit: this.userData.businessUnit
         };
