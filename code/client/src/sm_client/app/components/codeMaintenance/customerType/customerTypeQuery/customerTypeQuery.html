@@ -1,30 +1,30 @@
 <!-- --ignore-html-conversion -->
-<div id="reporting" class="white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && queryData()">
+<div id="reporting" class="white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && runQuery()">
     <div class="row">
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-sm-3">
                     <label>{{lang().CUSTOMER_TYPE}}</label>
-                    <input id='customerTypeQuery1' type="text" maxlength="6" class="form-control" [(ngModel)]="domain.queryData.customerType" capitalize="true" name="none" autocomplete="off"
+                    <input id='customerTypeQuery1' type="text" maxlength="6" class="form-control" [ngModel]="queryData().customerType" (ngModelChange)="onQueryDataChange('customerType', $event)" capitalize="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(lang().CUSTOMER_TYPE, 'Customer_Type', 'a163d5186d98de111f8cf16353a0c5cd9ce64111c37c60137730750bb8825b9c:0')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-12">
                     <label>{{lang().DESCRIPTION}}</label>
-                    <input id='customerTypeQuery2' type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.customerTypeDesc" autocomplete="off"  name="none"
+                    <input id='customerTypeQuery2' type="text" maxlength="40" class="form-control" [ngModel]="queryData().customerTypeDesc" (ngModelChange)="onQueryDataChange('customerTypeDesc', $event)" autocomplete="off" name="none"
                     (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'a163d5186d98de111f8cf16353a0c5cd9ce64111c37c60137730750bb8825b9c:1')" />
                 </div>
             </div>
         </div>
         <div class="col-sm-6">
             <div class="pull-right">
-                <dx-check-box id='customerTypeQueryCheckbox1' [(value)]="domain.queryData.usingChildren" [visible]="showChildBUCheckBox()" text="{{lang().INCLUDE_CHILD_BU}}"></dx-check-box>
+                <dx-check-box id='customerTypeQueryCheckbox1' [value]="queryData().usingChildren" (onValueChanged)="onQueryDataChange('usingChildren', $event, true)" [visible]="showChildBUCheckBox()" text="{{lang().INCLUDE_CHILD_BU}}" class="dx-check-box-font-fix"></dx-check-box>
                 <label>
-                    <dx-check-box id='customerTypeQueryCheckbox2' [(value)]="domain.queryData.active" text="{{lang().ACTIVE}}"></dx-check-box>
+                    <dx-check-box id='customerTypeQueryCheckbox2' [value]="active()" (onValueChanged)="updateActiveStatus($event.value)" text="{{lang().ACTIVE}}" class="dx-check-box-font-fix"></dx-check-box>
                 </label>
                 <button id='customerTypeQueryButton1' type="button" class="btn btn-md btn-primary" (click)="clearQuery()">{{lang().CLEAR}}</button>
-                <button id='customerTypeQueryButton2' type="submit" class="btn btn-md btn-primary" (click)="queryData()">{{lang().OK}}</button>
+                <button id='customerTypeQueryButton2' type="submit" class="btn btn-md btn-primary" (click)="runQuery()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
