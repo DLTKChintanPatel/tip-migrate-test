@@ -73,13 +73,13 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
 
     getChPersonList() {
         const params : ChPersonListRequestDTO = {
-            "loginid":      this.domain.userData.person.loginId,
-            "deptNum":      this.domain.userData.person.deptNum,
-            "firstname":    this.domain.userData.person.firstName,
-            "lastname":     this.domain.userData.person.lastName,
-            "orderBy":      this.domain.userData.person.orderBy,
+            "loginid":      this.domain.queryData.person.loginId,
+            "deptNum":      this.domain.queryData.person.deptNum,
+            "firstname":    this.domain.queryData.person.firstName,
+            "lastname":     this.domain.queryData.person.lastName,
+            "orderBy":      this.domain.queryData.person.orderBy,
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.chPersonOrApprovalGroupQueryService.getChPersonList(params).subscribe(data => {
             if (data.message) {
@@ -98,10 +98,10 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
 
     getChApprovalGroupList() {
         const params : ChApprovalGroupListRequestDTO = {
-            "approvalGroup": this.domain.userData.approvalGroup.approvalGroup,
-            "description":   this.domain.userData.approvalGroup.description,
+            "approvalGroup": this.domain.queryData.approvalGroup.approvalGroup,
+            "description":   this.domain.queryData.approvalGroup.description,
             "businessUnit":  this.userData.businessUnit,
-            "queryLbu":      this.domain.userData.usingChildren
+            "queryLbu":      this.domain.queryData.usingChildren
         };
         this.chPersonOrApprovalGroupQueryService.getChApprovalGroupList(params).subscribe(data => {
             if (data.message) {
@@ -136,7 +136,7 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
     }
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
-        this.domain.userData.person.loginId = rows[0].loginId;
+        this.domain.queryData.person.loginId = rows[0].loginId;
     }
 
     openDepartmentFindForm() {
@@ -148,6 +148,6 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
     }
 
     departmentFindFormGridClickOK(selectedRows: DepartmentFindFormEvent) {
-        this.domain.userData.person.deptNum = selectedRows[0].deptNumber;
+        this.domain.queryData.person.deptNum = selectedRows[0].deptNumber;
     }
 }
