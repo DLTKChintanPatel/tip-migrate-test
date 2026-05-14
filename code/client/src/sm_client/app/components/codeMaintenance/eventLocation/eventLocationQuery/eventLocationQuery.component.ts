@@ -1,52 +1,49 @@
 'use strict';
-import { Component, OnInit, OnDestroy, viewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { EventLocationQueryService } from './eventLocationQuery.service';
-import { EventLocationDomain } from '../eventLocation.domain';
+import {EventLocationDomain} from '../eventLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { EventLocationListRequestDTO } from "src/sm_client/app/common/dataservice/dto/eventLocationListRequestDTO.model";
-import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import {EventLocationListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventLocationListRequestDTO.model";
+import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
-
 @Component({
-    selector: 'event-location-query',
-    templateUrl: './eventLocationQuery.html',
+	selector: 'event-location-query',
+	templateUrl: './eventLocationQuery.html',
     standalone: true,
     imports: [
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
-export class EventLocationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    queryComponent = viewChild(GenericCodeMaintenanceQueryComponent);
-
-    constructor(readonly eventLocationQueryService: EventLocationQueryService, readonly angularDataService: AngularDataService,
-        readonly domain: EventLocationDomain, readonly messageDialogBoxService: MessageDialogBoxService,
-        readonly navigationService: NavigationService, readonly tipSharedService: TipSharedService, router: Router) {
-        super("eventLocationQuery", angularDataService, navigationService, domain, tipSharedService, router);
+export class EventLocationQuery extends BaseComponentController {
+    eventLocationQueryService: EventLocationQueryService;
+    angularDataService: AngularDataService;
+    domain: EventLocationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    constructor(eventLocationQueryService: EventLocationQueryService, angularDataService: AngularDataService, 
+        eventLocationDomain: EventLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("eventLocationQuery", angularDataService, navigationService, eventLocationDomain, tipSharedService, router);
+        
+        this.eventLocationQueryService = eventLocationQueryService;
+        this.angularDataService = angularDataService;
+        this.domain = eventLocationDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
     }
 
-    ngOnInit(): void {
-        super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    runQuery() {
+    queryData() {
         let params: EventLocationListRequestDTO = {
-            eventLocation: this.domain.queryData.eventLocation,
-            eventLocDesc: this.domain.queryData.eventLocDesc,
-            queryLbu: this.domain.queryData.usingChildren,
+            eventLocation: this.domain.userData.eventLocation,
+            eventLocDesc: this.domain.userData.eventLocDesc,
             businessUnit: this.userData.businessUnit
         };
 
@@ -58,10 +55,7 @@ export class EventLocationQuery extends BaseComponentController implements OnIni
                     this.domain.originalGridData = data.eventLocationList || [];
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
-                    const queryComp = this.queryComponent();
-                    if (queryComp) {
-                        queryComp.navToTab(CODE_MAINTENANCE_TABS.LIST);
-                    }
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             });
     }
