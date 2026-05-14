@@ -46,6 +46,7 @@ export class EventLocationQuery extends BaseComponentController implements OnIni
         let params: EventLocationListRequestDTO = {
             eventLocation: this.domain.queryData.eventLocation,
             eventLocDesc: this.domain.queryData.eventLocDesc,
+            rStatus: this.domain.queryData.active == true ? "A" : "I",
             queryLbu: this.domain.queryData.usingChildren,
             businessUnit: this.userData.businessUnit
         };
