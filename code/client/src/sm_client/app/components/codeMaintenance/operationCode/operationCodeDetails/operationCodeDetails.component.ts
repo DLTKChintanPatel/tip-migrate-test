@@ -147,12 +147,12 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         || this.operationRecord?.commonOperation != 'T'
     );
 
-    disableSfeOpWitnessRequired = computed(() =>
-        this.operationRecord?.launchExternalType != 'N'
-        || this.isPlanApproved()
-        || this.operationRecord?.allowGroupOpCompletion === 'T'
-        || this.userData.businessUnitObj.activateOpWitness === 'F'
-    );
+    disableSfeOpWitnessRequired() {
+        return this.operationRecord?.launchExternalType != 'N'
+            || this.isPlanApproved()
+            || this.operationRecord?.allowGroupOpCompletion === 'T'
+            || this.userData.businessUnitObj.activateOpWitness === 'F';
+    }
 
     disableInspectAssignmentGrpBox() {
         return !['I', 'S'].includes(this.operationRecord?.launchExternalType);
