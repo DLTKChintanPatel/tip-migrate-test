@@ -341,7 +341,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 !this.domain.lockedByOther() &&
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
                 this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0 &&
-                (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
+                (this.checkCurrentPage('chcausecorrectiveaction') || this.checkCurrentPage('chclosure') || this.checkCurrentPage('chevaluation') || this.checkCurrentPage('chproductcomplaint')) &&
                 this.domain.relatedChTypeAllowsEdit()
                 && this.userData.businessUnitObj.buIsMasterBu == 'F'
                 && !this.domain.isChUpdating()) {
@@ -358,7 +358,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 this.domain.userHasEditAccess() &&
                 !this.domain.lockedByOther() &&
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
-                (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
+                (this.checkCurrentPage('chcausecorrectiveaction') || this.checkCurrentPage('chclosure') || this.checkCurrentPage('chevaluation') || this.checkCurrentPage('chproductcomplaint')) &&
                 this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true : false &&
                 this.domain.relatedChTypeAllowsEdit());
     }
