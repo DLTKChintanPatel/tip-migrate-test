@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" (onQuery)="queryData()" [showChildQueryCheckBox] = "true">
+    <tip-code-maintenance-query-button-row queryButtonRow [domain]="domain" (onQuery)="runQuery()" [showChildQueryCheckBox]="true">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
@@ -9,7 +9,7 @@
             <div class="col-sm-2">
                 <div class="equal-margin has-feedback">
                     <label>{{lang().ENVIRONMENT_HEADER}}</label>
-                    <input id='environmentQuery1' type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.environment" maxlength='10'  name="none" autocomplete="off"
+                    <input id='environmentQuery1' type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.environment" maxlength='10' name="none" autocomplete="off"
                     (focus)="helpModalListener(lang().ENVIRONMENT_HEADER, 'Environment', '9955dbebc948c857db32fe912ccbb045e17d00efc5e2f9307515d2fa0362b2dc:0')"/>
                 </div>
             </div>
@@ -18,11 +18,11 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{lang().DESCRIPTION}}</label>
-                    <input id='environmentQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.environmentDesc" maxlength='40'  name="none" autocomplete="off"
+                    <input id='environmentQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.environmentDesc" maxlength='40' name="none" autocomplete="off"
                     (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '9955dbebc948c857db32fe912ccbb045e17d00efc5e2f9307515d2fa0362b2dc:1')" />
                 </div>
             </div>
         </div>
     </div>
-    
+
 </tip-code-maintenance-query>
