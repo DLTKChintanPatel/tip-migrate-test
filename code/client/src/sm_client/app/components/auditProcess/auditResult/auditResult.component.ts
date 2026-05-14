@@ -1524,6 +1524,20 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     showModal('#warningMessAm');
                     return;
                 }
+                // Also block when criteria require a CA but none has been generated yet — a non-existent CA
+                // cannot satisfy the "linked CA must be closed" rule, so completion must be prevented.
+                // This overrides the allowCompleteWithoutCa setting because pventClsWOpnCa is the stricter rule.
+                let criteriaMissingCa: string[] = [];
+                for (let criteria of this.auditCriteriaGridData()) {
+                    if (criteria.amResult.caRequired == 'T' && !criteria.amResult.caNumber) {
+                        criteriaMissingCa.push(criteria.amResult.critCode);
+                    }
+                }
+                if (criteriaMissingCa.length > 0) {
+                    this.warningMessage = this.getVariMessage('CA_RECORD_IS_REQUIRED_FOR_CRITERIA_ROW').replace('%1%', criteriaMissingCa.join(', '));
+                    showModal('#warningMessAm');
+                    return;
+                }
             }
             offendingRecords = [];
             if (this.auditCriteriaAndDetails.amType.allowCompleteWithoutCa != 'N') {
