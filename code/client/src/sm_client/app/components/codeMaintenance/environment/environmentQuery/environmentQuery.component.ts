@@ -46,6 +46,7 @@ export class EnvironmentQuery extends BaseComponentController implements OnInit,
         let params: EnvironmentListRequestDTO = {
             environment: this.domain.queryData.environment,
             environmentDesc: this.domain.queryData.environmentDesc,
+            rStatus: this.domain.queryData.active == true ? "A" : "I",
             queryLbu: this.domain.queryData.usingChildren,
             businessUnit: this.userData.businessUnit
         };
