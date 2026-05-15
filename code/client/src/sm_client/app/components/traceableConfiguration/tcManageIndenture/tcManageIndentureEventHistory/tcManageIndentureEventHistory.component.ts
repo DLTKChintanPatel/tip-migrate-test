@@ -76,8 +76,9 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
             this.reloadGrid();
         });
 
-        this.subscribeToEventQueueService(this.logEventsDomain, 'REQUEST_RELOAD_EVENT_HISTORY', () => {
-            this.logEventsDomain.currentSelectedRecord = this.selectedRow() as any;
+        this.subscribeToEventQueueService(this.logEventsDomain, 'REQUEST_RELOAD_EVENT_HISTORY', (arg) => {
+            const savedRecord = arg && arg.payload && arg.payload.partNumber ? arg.payload : null;
+            this.logEventsDomain.currentSelectedRecord = (savedRecord ?? this.selectedRow()) as any;
             this.refreshDataSource.update(v => v + 1);
         });
 
