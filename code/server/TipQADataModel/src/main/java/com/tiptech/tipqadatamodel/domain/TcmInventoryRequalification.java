@@ -27,12 +27,12 @@ public class TcmInventoryRequalification extends DomainBase {
     @JsonDeserialize(using=JsonDateTimeDeserializer.class)
     private Date dateOfRequalification;
     private String authorizingDocument;
-    @JsonSerialize(using=JsonDateTimeSerializer.class)
-    @JsonDeserialize(using=JsonDateTimeDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date currentShelfLifeExpirationDate;
     private Long currentRemainingRoomMinutes;
-    @JsonSerialize(using=JsonDateTimeSerializer.class)
-    @JsonDeserialize(using=JsonDateTimeDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date newShelfLifeExpirationDate;
     private Long newRemainingRoomMinutes;
     private long commentMtsn;

@@ -1713,7 +1713,6 @@ public class TCMInventoryMasterService {
                 Long  newAttachment = attachmentService.copyAttachments(copyAttachmentReq);
                 inventory.setAttachmentGrp(newAttachment);
             }
-            stampInventoryTimeOfDay(inventory);
             tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
 
             TcmInventoryRequalification requalification = request.getRequalificationRecord();
@@ -3264,25 +3263,13 @@ public class TCMInventoryMasterService {
         return response;
     }
 
-    // Bug 2664217: combine user-picked date with current time-of-day so audit trail shows real save moment while preserving back-dating
+    // Bug 2664217: stamp current time-of-day on dateOfRequalification so audit trail shows real save moment while preserving back-dating
     private void stampRequalificationTimeOfDay(TcmInventoryRequalification requalification) {
         if (requalification == null) {
             return;
         }
         Calendar now = Calendar.getInstance();
         requalification.setDateOfRequalification(combineWithCurrentTimeOfDay(requalification.getDateOfRequalification(), now));
-        requalification.setCurrentShelfLifeExpirationDate(combineWithCurrentTimeOfDay(requalification.getCurrentShelfLifeExpirationDate(), now));
-        requalification.setNewShelfLifeExpirationDate(combineWithCurrentTimeOfDay(requalification.getNewShelfLifeExpirationDate(), now));
-    }
-
-    // Bug 2664217: stamp current time-of-day on inventory date fields whose audit-hist columns are displayed with time
-    private void stampInventoryTimeOfDay(TcmInventory inventory) {
-        if (inventory == null) {
-            return;
-        }
-        Calendar now = Calendar.getInstance();
-        inventory.setLifeLimitExpDate(combineWithCurrentTimeOfDay(inventory.getLifeLimitExpDate(), now));
-        inventory.setStorageLifeExpirationDate(combineWithCurrentTimeOfDay(inventory.getStorageLifeExpirationDate(), now));
     }
 
     private Date combineWithCurrentTimeOfDay(Date pickedDate, Calendar now) {
