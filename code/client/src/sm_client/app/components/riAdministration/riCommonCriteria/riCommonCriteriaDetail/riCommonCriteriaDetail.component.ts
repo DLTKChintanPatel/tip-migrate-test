@@ -241,7 +241,8 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 			// React to CREATE_NEW_CRIT event
 			effect(() => {
 				const inProcess = this.domain.recordCreationInProcess();
-				if (inProcess) {
+				const initialized = this.componentInitialized();
+				if (inProcess && initialized) {
 					// Wrap side effects in untracked() to prevent potential signal tracking issues
 					untracked(() => {
 						this.createNewCrit();
