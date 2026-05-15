@@ -318,7 +318,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
             "useAsSamp":       "T",
             "rStatus":         "A",
             "businessUnit":    this.domain.currentSelectedRecord.businessUnit,
-            "discontinue":     "T",
+            "discontinue":     "F",
             "changeEvent":     null,
             "isEdited":        "F",
             "isNew":           "T",
