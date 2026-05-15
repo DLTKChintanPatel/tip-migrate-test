@@ -153,7 +153,7 @@
                         <div class="pull-right">
                             <button id='loginIdDetailsButton4' class="btn" attr.title="{{lang().AUDIT_TRAIL}}" (click)="associationAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{lang().AUDIT_TRAIL}}</button>
                             <button id='loginIdDetailsButton5' class="btn" title="New" [disabled]="domain.isScreenReadOnly()" (click)="createNewAssociation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button id='loginIdDetailsButton6' class="btn" title="Delete" (click)="deleteAssociation()" [disabled]="(domain.isScreenReadOnly() || (domain.loginIdAssociationGridData.length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button id='loginIdDetailsButton6' class="btn" title="Delete" (click)="deleteAssociation()" [disabled]="(domain.isScreenReadOnly() || (domain.loginIdAssociationGridData().length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         </div>
                     </div>
                 </div>
@@ -167,9 +167,6 @@
                             [results]="domain.loginIdAssociationGridData()"
                             [stateGenericName]="loginIdAssociationListGenericName"
                             [gridHelper]="loginIdAssociationListGridHelper"
-                            [templates]="[
-                            {templateName: 'associationEditTemplate', template: associationEditTemplate},
-                            {templateName: 'associationViewTemplate', template: associationViewTemplate} ]"
                             [lang]="lang()"
                             >
                             </tip-grid>
@@ -578,18 +575,5 @@
 
 
 
-<ng-template #associationEditTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.association"   (onValueChanged)="onAssociationValueChanged($event, options)" 
-            [inputAttr]="{'style': 'text-transform: uppercase'}">
-        </dx-text-box>
-    </div>
-</ng-template>
-
-<ng-template #associationViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        {{options.value}}
-    </div>
-</ng-template>
 
 
