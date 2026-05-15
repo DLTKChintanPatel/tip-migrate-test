@@ -680,11 +680,23 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     }
 
     getWorkOrderTemplateParams(workOrder) {
-        let params: any = {
-            "QEValue": workOrder,
-            "QEChoice": "WO"
+        let cond = {
+            "relation": "AND",
+            "conditions": [
+                {
+                    "columnValue":    165,
+                    "operationValue": "1",
+                    "criteriaValue":  [workOrder]
+                }
+            ]
         };
-        params.menuAccessMap = 'SFEfrmSfeProcess822';
+        let params: any = {
+            "queryType":     "SFE_WO",
+            "conditions":    JSON.stringify(cond),
+            "qeBoxValue":    workOrder,
+            "qeBoxChoice":   "WO",
+            "menuAccessMap": "SFEfrmSfeProcess822"
+        };
         return params;
     }
 
