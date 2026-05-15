@@ -542,7 +542,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <button id='ncIdentificationButton27' class="btn" title="New" [disabled]="!isAssocReceiversEditable()" (click)="addNewReceivers()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button id='ncIdentificationButton28' class="btn" title="Delete" [disabled]="!isAssocReceiversEditable()" (click)="deleteReceiver()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button id='ncIdentificationButton28' class="btn" title="Delete" [disabled]="!isAssocReceiversEditable() || isPrimaryReceiverSelected()" (click)="deleteReceiver()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                     </div>
                 </div>
                 <div class="row">
