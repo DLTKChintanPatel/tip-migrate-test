@@ -379,7 +379,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
             "useAsSamp":    "T",
             "rStatus":      "A",
             "businessUnit": this.domain.record.businessUnit,
-            "discontinue":  "T",
+            "discontinue":  "F",
             "changeEvent":  null,
             "isEdited":     "F",
             // "isNew":        "T"
