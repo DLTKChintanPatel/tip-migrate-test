@@ -92,7 +92,7 @@ export class ImSetupCommonController extends BaseComponentController {
         let shouldPreventStateChange = false;
         let tabList = ['revisionHistory', 'activation', 'validation', 'comments'];
         if (tabList.indexOf(this.name) != -1) {
-            let allowedState = ['/app/imsetup/activation', 'app/imsetup/comments', 'app/imsetup/validation'];
+            let allowedState = ['/app/imsetup/activation', '/app/imsetup/comments', '/app/imsetup/validation'];
             shouldPreventStateChange = this.isRecordEdited() && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;
