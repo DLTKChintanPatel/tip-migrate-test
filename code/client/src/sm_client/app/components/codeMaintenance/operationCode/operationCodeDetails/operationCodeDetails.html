@@ -489,7 +489,7 @@ securitygroups="securityGroups" -->
 <tip-operation-update-form [lang]='lang()'></tip-operation-update-form>
 
 <!-- Route Code Level model -->
-@if (findFormLoaded().tipRouteCodeFindForm) {
+@if (routeCodeFindFormComponent.componentLoaded) {
     <tip-route-code-find-form [lang]='lang()' (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
 }
 @if (assetNumberFindFormComponent.componentLoaded) {
