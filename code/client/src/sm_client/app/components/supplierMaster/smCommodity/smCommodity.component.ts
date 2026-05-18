@@ -280,6 +280,12 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                     this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             this._insertValidationInProgress = false;
+                            const dataGrid = this.smCommodityGrid().getGridInstance();
+                            const visibleRows = dataGrid.getVisibleRows();
+                            const newRowIndex = visibleRows.findIndex(row => row.isNewRow);
+                            if (newRowIndex !== -1) {
+                                dataGrid.editCell(newRowIndex, !e.data.commRefNum ? 'commRefNum' : 'supplierStatus');
+                            }
                         }, 500);
                     });
                 }
@@ -342,8 +348,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         this.warningMessage = '';
         if (!rowData.commRefNum) {
             this.warningMessage = this.getVariMessage('ENTER_COMM_CODE');
-        }
-        if (!rowData.supplierStatus) {
+        } else if (!rowData.supplierStatus) {
             this.warningMessage = this.getVariMessage('ENTER_SUPPLIER_STATUS');
         }
         return !this.warningMessage;
