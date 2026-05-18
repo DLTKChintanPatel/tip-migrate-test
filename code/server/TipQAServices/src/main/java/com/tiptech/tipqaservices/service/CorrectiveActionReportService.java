@@ -161,6 +161,9 @@ import static java.util.Objects.isNull;
 @Scope("singleton")
 public class CorrectiveActionReportService {
 
+    private static final org.apache.logging.log4j.Logger logger =
+            org.apache.logging.log4j.LogManager.getLogger(CorrectiveActionReportService.class);
+
     @Autowired
     private CustomElementDAO customElementDAO;
     @Autowired
@@ -323,15 +326,26 @@ public class CorrectiveActionReportService {
             File file = new File(actualfolderPath);
             if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
                 List<Triple<Long, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
+                List<Long> failedCasns = new ArrayList<>();
                 for (Long casn : request.getCasnList()) {
                     request.setCasn(casn);
-//                    Map<String, byte[]> attachmentsList = new HashMap<>();
-                    AttachmentManager attachMgr = new AttachmentManager();
-                    JasperPrint jasperPrint = this.fillJasperReport(session, compiledReportFilePath, request, reportType, attachMgr);
-                    ReportResponseDTO responsePdf = new ReportResponseDTO();
-                    reportService.exportToPdf(jasperPrint, responsePdf,
-                            request.getCaNumber() + "_" + "CA Process Report.pdf");
-                    reports.add(Triple.of(casn, responsePdf, attachMgr));
+                    try {
+                        AttachmentManager attachMgr = new AttachmentManager();
+                        JasperPrint jasperPrint = this.fillJasperReport(session, compiledReportFilePath, request, reportType, attachMgr);
+                        ReportResponseDTO responsePdf = new ReportResponseDTO();
+                        reportService.exportToPdf(jasperPrint, responsePdf,
+                                request.getCaNumber() + "_" + "CA Process Report.pdf");
+                        reports.add(Triple.of(casn, responsePdf, attachMgr));
+                    } catch (Exception e) {
+                        // Skip this CASN so a single bad record does not abort the whole batch export.
+                        failedCasns.add(casn);
+                        logger.error("Failed to generate CA report for CASN " + casn
+                                + " (requested BU " + request.getCaBusinessUnit() + "): " + e.getMessage(), e);
+                    }
+                }
+                if (!failedCasns.isEmpty()) {
+                    logger.warn("CA report skipped {} of {} CASNs: {}",
+                            failedCasns.size(), request.getCasnList().size(), failedCasns);
                 }
 
                 for (Triple<Long, ReportResponseDTO, AttachmentManager> triple : reports) {
@@ -446,18 +460,52 @@ public class CorrectiveActionReportService {
         }
     }
 
+    /**
+     * Resolve a CA record by CASN across every BU the user can reach: the requested BU, its
+     * children/parent, the user's session BU, and the session BU's children/parent. Returns null if
+     * no row matches in any of those.
+     *
+     * Why: "Print All CA in Current Query" passes a casnList from the list-tab query but only one
+     * caBusinessUnit. When the session BU and request BU diverge, or CAs span MBU/CBUs not covered
+     * by getChildrenOrParentBusinessUnits of the request BU alone, the single-BU lookup returned
+     * null and the whole download failed with 500.
+     */
+    private Correct lookupCaRecord(Session session, String requestedBu, long casn) {
+        java.util.LinkedHashSet<String> candidates = new java.util.LinkedHashSet<>();
+        if (requestedBu != null && !requestedBu.isEmpty()) {
+            candidates.add(requestedBu);
+            try {
+                candidates.addAll(businessUnitService.getChildrenOrParentBusinessUnits(session, requestedBu));
+            } catch (Exception e) {
+                logger.warn("Could not expand children/parent BUs for {}: {}", requestedBu, e.getMessage());
+            }
+        }
+        String sessionBu = userInfo != null ? userInfo.getBusinessUnit() : null;
+        if (sessionBu != null && !sessionBu.isEmpty() && candidates.add(sessionBu)) {
+            try {
+                candidates.addAll(businessUnitService.getChildrenOrParentBusinessUnits(session, sessionBu));
+            } catch (Exception e) {
+                logger.warn("Could not expand children/parent BUs for session BU {}: {}", sessionBu, e.getMessage());
+            }
+        }
+
+        for (String bu : candidates) {
+            if (bu == null || bu.isEmpty()) {
+                continue;
+            }
+            Correct caRecord = correctiveActionDAO.getCaRecords(session, bu, casn);
+            if (caRecord != null) {
+                return caRecord;
+            }
+        }
+        return null;
+    }
+
     private JasperPrint fillJasperReport(Session session, String compiledReportFilePath, CaReportRequestDTO request,
                                          CaProcessReportFullDTO reportType,
                                          AttachmentManager attachMgr) throws Exception {
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
-        Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getCaBusinessUnit(), request.getCasn());
-        if (caRecord == null) {
-            List<String> accessibleBUList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getCaBusinessUnit());
-            for (String bu : accessibleBUList) {
-                caRecord = correctiveActionDAO.getCaRecords(session, bu, request.getCasn());
-                if (caRecord != null) break;
-            }
-        }
+        Correct caRecord = lookupCaRecord(session, request.getCaBusinessUnit(), request.getCasn());
         if (caRecord == null) {
             throw new IllegalArgumentException("CA record not found for CASN: " + request.getCasn() + " in business unit: " + request.getCaBusinessUnit());
         }
