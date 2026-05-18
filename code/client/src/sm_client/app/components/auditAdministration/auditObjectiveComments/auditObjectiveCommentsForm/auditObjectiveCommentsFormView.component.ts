@@ -133,6 +133,15 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
     setCommentsElement(memoHtml) {
         this.memoLoading = true;
         this.record.memoText = memoHtml;
+        // The [(value)] two-way binding does not reliably push the new HTML into the underlying Quill
+        // instance when memoText lands asynchronously (HTTP response) after the editor has already
+        // initialized — the model holds the value but the editor's DOM stays empty until a user click
+        // forces a re-render. Setting it directly on the dxHtmlEditor instance forces the editor to
+        // render the loaded value immediately. Guard for instance because this can also be called
+        // synchronously from ngAfterViewInit before the editor is fully ready (newRecord path).
+        if (this.commentsHtmlEditorComponent?.instance) {
+            this.commentsHtmlEditorComponent.instance.option('value', memoHtml || '');
+        }
         setTimeout(() => {
             this.memoLoading = false;
         }, 300);
