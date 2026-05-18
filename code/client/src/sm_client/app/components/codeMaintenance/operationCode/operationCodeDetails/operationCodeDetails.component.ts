@@ -117,7 +117,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     personApprovalFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     personApprovalFindFormSignal = viewChild(ReassigneeFindFormComponent);
-    routeCodeFindFormComponent = viewChild(RouteCodeFindFormComponent);
+    routeCodeFindFormComponent = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
+    routeCodeFindFormSignal = viewChild(RouteCodeFindFormComponent);
     // @ViewChild(ReassigneeFindFormComponent) personApprovalFindFormComponent : ReassigneeFindFormComponent;
     notificationTemplateFindFormComponent = viewChild(NotificationTemplateFindFormComponent);
     tipOperationUpdateForm = viewChild(TipOperationUpdateFormComponent);
@@ -275,6 +276,13 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             const element = this.personApprovalFindFormSignal();
             if (element) {
                 this.personApprovalFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.routeCodeFindFormSignal();
+            if (element) {
+                this.routeCodeFindFormComponent.componentSetter(element);
             }
         });
     }
@@ -997,11 +1005,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     openRouteCode () {
-        this.findFormLoaded.update(forms => ({...forms, tipRouteCodeFindForm: true}));
-        showModal("#routeCodeQuery");
-        this.routeCodeFindFormComponent()?.showFindForm();
-       // openRouteCodeFindForm( this );
-
+        this.routeCodeFindFormComponent.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
 
     routeCodeFindFormGridClickOK ( routeCodeSelectedRow ) {
