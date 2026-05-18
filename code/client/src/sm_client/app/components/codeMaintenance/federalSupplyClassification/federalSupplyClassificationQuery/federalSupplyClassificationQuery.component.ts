@@ -48,7 +48,8 @@ export class FederalSupplyClassificationQuery extends BaseComponentController {
             fedSupplyClass: this.domain.queryData.fedSupplyClass,
             fedSupplyClassDesc: this.domain.queryData.fedSupplyClassDesc,
             businessUnit: this.userData.businessUnit,
-            rstatus: this.domain.queryData.active ? 'A' : 'I'
+            rstatus: this.domain.queryData.active ? 'A' : 'I',
+            queryLbu: this.domain.queryData.usingChildren
         };
 
         this.federalSupplyClassificationQueryService.listFederalSupplyClassification(params)
