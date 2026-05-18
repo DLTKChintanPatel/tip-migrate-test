@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { OnInit, AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, Output, ViewChild, EventEmitter, input, WritableSignal } from "@angular/core";
+import { OnInit, AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Output, ViewChild, EventEmitter, input, WritableSignal } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -36,7 +36,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     textChanged: boolean;
     private restoreTabIndex: (() => void) | null = null;
 
-    constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+    constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, private cdr: ChangeDetectorRef) {
 		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;
     }
@@ -91,9 +91,16 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
         this.zoomMemoTextValue = (snapshotHtml != null) ? snapshotHtml : (signalValue ?? '');
         this.zoomElement.isSummaryElement = element?.isSummaryElement;
 
+        // OnPush: tell Angular to re-evaluate *ngIf on isSummaryElement so the correct
+        // input (plain textarea vs. HTML editor) is shown before user interaction.
+        this.cdr.markForCheck();
+
         // Push the value into the DevExtreme instance immediately so the editor renders
         // the correct content without waiting for Angular's OnPush change detection.
-        if (this.zoomMemoHtmlEditorComponent?.instance) {
+        // Guard: skip for summary elements — loading plain text into the HTML editor causes
+        // DX to emit valueChange with an HTML-wrapped string (e.g. <p>text</p>), which the
+        // [(value)] binding writes back into zoomMemoTextValue, corrupting the saved value.
+        if (this.zoomMemoHtmlEditorComponent?.instance && !element?.isSummaryElement) {
             const quillInstance = this.zoomMemoHtmlEditorComponent.instance.getQuillInstance();
             const hasTable = quillInstance?.root && this.zoomMemoTextValue?.includes('<table');
 
