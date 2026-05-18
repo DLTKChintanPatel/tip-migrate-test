@@ -460,14 +460,14 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                             this.checkRecordLockStatus(this.domain.inspectDetails().ipRec.ipsn).then( data => {
                                 if (!objectIsEmpty(data)) {
                                     if (data.message) {
-                                        this.warningMessage = this.getVariMessage(data.message);
-                                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                        this.warningMessage.set(this.getVariMessage(data.message));
+                                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
                                     } else if ( data.isLocked && this.domain.lockedByOther()) {
                                         //Only two fields are editable in screen
                                         this.setScreenViewOnly();
                                         if (data.lockedBy != this.userData.loginId) {
-                                            this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                            this.warningMessage.set(this.generateRecordLockInfoMessage(data));
+                                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
                                         }
                                     } else {
                                         this.subscribeRecordLockUpdate(this.domain.inspectDetails().ipRec);
@@ -1463,8 +1463,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage.set(this.lang().ERROR_SAVING_UI_LAYOUT + result.message);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
             this.updateCreateUi(adminDrawerView, criticalView);
         });
@@ -1567,8 +1567,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage.set(this.lang().ERROR_SAVING_UI_LAYOUT + result.message);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
@@ -1582,8 +1582,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     auditTrail () {
-        this.warningMessage = "Coming Soon!";
-        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.warningMessage.set("Coming Soon!");
+        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     showAuditTrail() {
@@ -2003,8 +2003,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             for (const element of selectedElements) {
                 let duplicateElement = this.lookUpUIElementById.get(element.elementId);
                 if ( duplicateElement ) {
-                    this.warningMessage = this.lang().DUPLICATE_DATA_SEGMENT_IN_TAB;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.warningMessage.set(this.lang().DUPLICATE_DATA_SEGMENT_IN_TAB);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
                     let newElementToAdd = structuredClone( element );
                     this.prepareElementToDisplay( newElementToAdd, true );
@@ -2127,8 +2127,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             return firstValueFrom(this.ipIdentService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(this.lang()[message] ? this.lang()[message] : message);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.customDataDivArray = [];
                     if (data.elements && data.elements.length > 0) {

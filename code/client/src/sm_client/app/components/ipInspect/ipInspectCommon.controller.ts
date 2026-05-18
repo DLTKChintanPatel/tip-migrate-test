@@ -62,6 +62,7 @@ export class IpInspectCommonController extends BaseComponentController {
     //This controller is used by the shopFloorExecution directive.  It just passes the name to shopFloorExecutionController
     //Place any required functionality for shopFloorExecution state in shopFloorExecutionController, not here.
     myType: any;
+    warningMessage = signal<string>('');
     readonly newRec = signal<any>({});
     isInitiating: boolean;
     hasCustomElement: boolean;
@@ -580,9 +581,9 @@ export class IpInspectCommonController extends BaseComponentController {
             return this.ipInspectService.getSavedCustomElementDataForIp( params ).subscribe( data => {
                 let message = data.message;
                 if ( message ) {
-                    this.warningMessage = this.getVariMessage(message);
+                    this.warningMessage.set(this.getVariMessage(message));
                     // this.displayErrorMessage( this.warningMessage );
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( data.customElementsData && data.customElementsData.length > 0) {
                         this.assignCustomDataToElement( data.customElementsData, "",false );
@@ -877,7 +878,7 @@ export class IpInspectCommonController extends BaseComponentController {
             let createWarningMessage = this.getVariMessage(ekey);
             createWarningMessage = createWarningMessage.replace( "%1%", this.getVariMessage(dkey) );
             this.setIpInspectYesNoMessage( createWarningMessage );
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.YESNO);
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.YESNO);
             return false;
         } else {
             this.saveFunc();
@@ -959,8 +960,8 @@ export class IpInspectCommonController extends BaseComponentController {
         return firstValueFrom(this.ipInspectService.updateRecordLockWithNewSession(params)).then(data => {
             if (data && data) {
                 if (data.message) {
-                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(this.lang()[data.message] ? this.lang()[data.message] : data.message);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.recordLock) {
                     this.updateLockStatus(data.recordLock.lockSn, false);
                 }
@@ -1093,8 +1094,8 @@ export class IpInspectCommonController extends BaseComponentController {
                     if ( this.domain.getFlagChange() ) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         doLogout = false;
-                        this.warningMessage = this.lang().WARN_ON_NAVIGATION;
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage),
+                        this.warningMessage.set(this.lang().WARN_ON_NAVIGATION);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()),
                         this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.changeState();
@@ -1158,9 +1159,9 @@ export class IpInspectCommonController extends BaseComponentController {
                     data = data;
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
+                        this.warningMessage.set(this.lang()[message] ? this.lang()[message] : message);
                         //this.displayErrorMessage(this.warningMessage);
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     resolve([]);
                 });
@@ -2168,8 +2169,8 @@ export class IpInspectCommonController extends BaseComponentController {
             return firstValueFrom(this.ipInspectService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.getVariMessage(message);
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(this.getVariMessage(message));
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
@@ -3374,8 +3375,8 @@ export class IpInspectCommonController extends BaseComponentController {
             return firstValueFrom(this.ipInspectService.getSavedCustomElementDataForIp(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.getVariMessage(message);
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(this.getVariMessage(message));
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.customElementsData) {
                         this.customElementsDataforNC = data.customElementsData;
