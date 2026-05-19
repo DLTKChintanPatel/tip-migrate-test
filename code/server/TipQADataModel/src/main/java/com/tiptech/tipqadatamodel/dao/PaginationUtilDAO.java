@@ -658,6 +658,9 @@ public class PaginationUtilDAO extends BaseDAO {
      *         The last element in each array typically contains the total row count for pagination.
      */
     public List<Object[]> executePaginationQuery(PaginationQueryParams params) {
+        if (params.isSplitCountQuery()) {
+            return executeSplitPaginationQuery(params);
+        }
         QueryOptionsDTO qOptions = params.getqOptions();
         if (qOptions != null && qOptions.getSelects() != null) {
             updateEnumWithCustomFields(qOptions.getSelects());
@@ -772,6 +775,203 @@ public class PaginationUtilDAO extends BaseDAO {
         }
 
         return  query.list();
+    }
+
+    /**
+     * Split-query variant of {@link #executePaginationQuery(PaginationQueryParams)}: runs the
+     * total-row count as a separate query, then runs the data query for the requested page only.
+     * This lets the database choose a TOP-N sort for the data query instead of materializing the
+     * entire base CTE (as <code>COUNT(*) OVER ()</code> forces), and short-circuits the data
+     * fetch entirely when the count is zero. Opt in via {@code splitCountQuery(true)} on the
+     * builder.
+     */
+    private List<Object[]> executeSplitPaginationQuery(PaginationQueryParams params) {
+        QueryOptionsDTO qOptions = params.getqOptions();
+        if (qOptions != null && qOptions.getSelects() != null) {
+            updateEnumWithCustomFields(qOptions.getSelects());
+        }
+
+        Map<String, String> loadOptions = params.getLoadOptions();
+        String filterString = "";
+        Map<String, Object> filterParams = new HashMap<>();
+        if (loadOptions != null && loadOptions.containsKey("filter")) {
+            ParameterizedFilter filterCriteria = getFilterStringWithParameters(loadOptions.get("filter"), params.getColumnMapping());
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
+            if (params.getFilterClauseModifier() != null) {
+                filterString = params.getFilterClauseModifier().apply(filterString);
+            }
+        }
+
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        if (loadOptions != null && loadOptions.containsKey("sort")) {
+            sortOptions = getSortOptions(loadOptions.get("sort"));
+        }
+
+        long takeRows = 0;
+        if (loadOptions != null && !loadOptions.isEmpty() && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+
+        long skipRows = 0;
+        if (loadOptions != null && !loadOptions.isEmpty() && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+
+        CteQueryResponseDTO countBase = chooseCountBaseCte(params, qOptions, filterString);
+
+        StringBuilder countWithSql = new StringBuilder(2048);
+        String countFinalCteName = buildBaseWithChain(params, countBase, qOptions, filterString, countWithSql);
+
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder countSql = new StringBuilder(countWithSql).append(" SELECT COUNT(*) FROM ").append(countFinalCteName);
+        NativeQuery<Object[]> countQuery = session.createNativeQuery(countSql.toString(), Object[].class);
+        bindCommonParameters(countQuery, qOptions, filterParams, params);
+        Object[] countRow = countQuery.uniqueResult();
+        long totalCount = (countRow != null && countRow.length > 0 && countRow[0] != null)
+                ? ((Number) countRow[0]).longValue()
+                : 0L;
+
+        if (totalCount == 0L && !Boolean.TRUE.equals(params.getExportingData())) {
+            return new ArrayList<>();
+        }
+
+        StringBuilder baseSql = new StringBuilder(2048);
+        String finalCteName = buildBaseWithChain(params, params.getBaseCte(), qOptions, filterString, baseSql);
+
+        final String queryAlias = "PR";
+        StringBuilder dataSql = new StringBuilder(baseSql);
+        dataSql.append(" SELECT ").append(queryAlias).append(".*, \n");
+        dataSql.append(" ").append(totalCount).append(" AS TotalCount \n");
+        dataSql.append(" FROM ").append(finalCteName).append(" ").append(queryAlias).append("\n");
+
+        appendSortClause(dataSql, params, sortOptions, queryAlias);
+
+        if (!Boolean.TRUE.equals(params.getExportingData())) {
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                getSkipAndTakeRowQueryString(loadOptions, dataSql);
+            } else {
+                dataSql.append(" OFFSET ").append(skipRows).append(" ROWS ");
+                if (takeRows > 0) {
+                    dataSql.append("FETCH NEXT ").append(takeRows).append(" ROWS ONLY ");
+                }
+            }
+        }
+
+        NativeQuery<Object[]> dataQuery = session.createNativeQuery(dataSql.toString(), Object[].class);
+
+        if (!Boolean.TRUE.equals(params.getExportingData())
+                && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            dataQuery.setParameter("skipRows", skipRows);
+            if (takeRows > 0) {
+                dataQuery.setParameter("takeRows", takeRows);
+            }
+        }
+
+        bindCommonParameters(dataQuery, qOptions, filterParams, params);
+
+        return dataQuery.list();
+    }
+
+    private String buildBaseWithChain(PaginationQueryParams params, CteQueryResponseDTO baseCte,
+                                      QueryOptionsDTO qOptions, String filterString, StringBuilder sql) {
+        sql.append("WITH \n");
+        sql.append(baseCte.getQueryString()).append(" \n");
+
+        if (qOptions != null && qOptions.getCriteria() != null && !params.isSkipQoptionsCriteria()) {
+            for (String crit : qOptions.getCriteria()) {
+                sql.append(crit);
+                sql.append("\n");
+            }
+        }
+
+        if (!isNullorEmpty(filterString)) {
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+
+        sql.append(")");
+
+        String finalCteName = baseCte.getCteName();
+        if (params.getExportRestrictionConfig() != null) {
+            finalCteName = "exportUnrestrictedCte";
+            appendExportRestrictionSql(params, sql, finalCteName);
+        }
+
+        if (params.getAdditionalFilterApplier() != null) {
+            final String newCteName = "additionalFilteringCte";
+            sql.append(params.getAdditionalFilterApplier().apply(finalCteName, newCteName));
+            finalCteName = newCteName;
+        }
+        return finalCteName;
+    }
+
+    /**
+     * Picks which base CTE to use for the count half of a split pagination query. Returns
+     * {@code params.getCountBaseCte()} when set AND the assembled criteria/filter/saved-query
+     * joins do not reference any of {@code params.getCountBaseCteUnsafeFor()} substrings.
+     * Falls back to {@code params.getBaseCte()} otherwise. Substring matching is intentionally
+     * naive — callers pass aliases like {@code "SN_TRANS_CURR."} that are unique enough to
+     * appear only in references to the joins they want to skip.
+     */
+    CteQueryResponseDTO chooseCountBaseCte(PaginationQueryParams params, QueryOptionsDTO qOptions,
+                                           String filterString) {
+        CteQueryResponseDTO countCte = params.getCountBaseCte();
+        if (countCte == null) {
+            return params.getBaseCte();
+        }
+        List<String> unsafeFor = params.getCountBaseCteUnsafeFor();
+        if (unsafeFor != null && !unsafeFor.isEmpty()) {
+            StringBuilder scan = new StringBuilder();
+            if (filterString != null) {
+                scan.append(filterString);
+            }
+            if (qOptions != null) {
+                if (qOptions.getCriteria() != null) {
+                    for (String crit : qOptions.getCriteria()) {
+                        scan.append(crit);
+                    }
+                }
+                if (qOptions.getJoins() != null) {
+                    for (String join : qOptions.getJoins()) {
+                        scan.append(join);
+                    }
+                }
+            }
+            String haystack = scan.toString();
+            for (String needle : unsafeFor) {
+                if (needle != null && !needle.isEmpty() && haystack.contains(needle)) {
+                    return params.getBaseCte();
+                }
+            }
+        }
+        return countCte;
+    }
+
+    private void bindCommonParameters(NativeQuery<Object[]> query, QueryOptionsDTO qOptions,
+                                      Map<String, Object> filterParams, PaginationQueryParams params) {
+        if (qOptions != null && qOptions.getLists() != null) {
+            Map<String, List> vars = qOptions.getLists();
+            for (var entry : vars.entrySet()) {
+                query.setParameterList(entry.getKey(), entry.getValue());
+            }
+        }
+
+        if (qOptions != null && qOptions.getDates() != null) {
+            Map<String, Date> dates = qOptions.getDates();
+            for (var entry : dates.entrySet()) {
+                query.setParameter(entry.getKey(), entry.getValue());
+            }
+        }
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
+        }
+
+        if (params.getQueryParametersSetter() != null) {
+            params.getQueryParametersSetter().accept(query);
+        }
     }
 
     public void appendExportRestrictionSql(PaginationQueryParams params, StringBuilder sql, String finalCteName) {

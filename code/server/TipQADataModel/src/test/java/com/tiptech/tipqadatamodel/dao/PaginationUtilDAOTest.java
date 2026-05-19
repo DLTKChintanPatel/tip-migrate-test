@@ -1132,4 +1132,141 @@ class PaginationUtilDAOTest extends BaseDAOTest {
         assertThat(result).containsPattern(expectedPattern);
         assertThat(filterParameters).hasSize(1); // Each test case has exactly one parameter
     }
+
+    @Nested
+    @DisplayName("Choose Count Base CTE Tests")
+    class ChooseCountBaseCteTests {
+
+        private CteQueryResponseDTO baseCte;
+        private CteQueryResponseDTO leanCountCte;
+
+        @BeforeEach
+        void setUp() {
+            baseCte = new CteQueryResponseDTO("baseCte AS (SELECT 1 FROM T WHERE", "baseCte");
+            leanCountCte = new CteQueryResponseDTO("leanCte AS (SELECT 1 FROM T WHERE", "leanCte");
+        }
+
+        @Test
+        @DisplayName("returns baseCte when countBaseCte not set")
+        void returnsBaseCteWhenCountBaseCteNotSet() {
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .build();
+
+            CteQueryResponseDTO chosen = paginationUtilDAO.chooseCountBaseCte(params, new QueryOptionsDTO(), "");
+
+            assertThat(chosen).isSameAs(baseCte);
+        }
+
+        @Test
+        @DisplayName("returns countBaseCte when no unsafe substrings configured")
+        void returnsCountCteWhenNoUnsafeFor() {
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .countBaseCte(leanCountCte)
+                    .build();
+
+            CteQueryResponseDTO chosen = paginationUtilDAO.chooseCountBaseCte(params, new QueryOptionsDTO(), "");
+
+            assertThat(chosen).isSameAs(leanCountCte);
+        }
+
+        @Test
+        @DisplayName("returns countBaseCte when filter does not match any unsafe substring")
+        void returnsCountCteWhenFilterIsSafe() {
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .countBaseCte(leanCountCte)
+                    .countBaseCteUnsafeFor(Arrays.asList("SN_TRANS_CURR.", "onc.OPEN_COUNT"))
+                    .build();
+
+            CteQueryResponseDTO chosen = paginationUtilDAO.chooseCountBaseCte(
+                    params, new QueryOptionsDTO(), "G_WORK_ORDERS.PART_NUMBER = :p0");
+
+            assertThat(chosen).isSameAs(leanCountCte);
+        }
+
+        @Test
+        @DisplayName("falls back to baseCte when filterString matches an unsafe substring")
+        void fallsBackOnFilterMatch() {
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .countBaseCte(leanCountCte)
+                    .countBaseCteUnsafeFor(Arrays.asList("SN_TRANS_CURR.", "onc.OPEN_COUNT"))
+                    .build();
+
+            CteQueryResponseDTO chosen = paginationUtilDAO.chooseCountBaseCte(
+                    params, new QueryOptionsDTO(), "SN_TRANS_CURR.LAST_OPERATION = :p0");
+
+            assertThat(chosen).isSameAs(baseCte);
+        }
+
+        @Test
+        @DisplayName("falls back when qOptions.criteria references an unsafe substring")
+        void fallsBackOnCriteriaMatch() {
+            QueryOptionsDTO qOptions = new QueryOptionsDTO();
+            qOptions.setCriteria(Arrays.asList("AND onc.OPEN_COUNT > 0"));
+
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .countBaseCte(leanCountCte)
+                    .countBaseCteUnsafeFor(Arrays.asList("SN_TRANS_CURR.", "onc.OPEN_COUNT"))
+                    .build();
+
+            CteQueryResponseDTO chosen = paginationUtilDAO.chooseCountBaseCte(params, qOptions, "");
+
+            assertThat(chosen).isSameAs(baseCte);
+        }
+
+        @Test
+        @DisplayName("falls back when qOptions.joins references an unsafe substring")
+        void fallsBackOnJoinsMatch() {
+            QueryOptionsDTO qOptions = new QueryOptionsDTO();
+            qOptions.setJoins(Arrays.asList("INNER JOIN SN_TRANS_HIST ON SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER"));
+
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .countBaseCte(leanCountCte)
+                    .countBaseCteUnsafeFor(Arrays.asList("SN_TRANS_HIST."))
+                    .build();
+
+            CteQueryResponseDTO chosen = paginationUtilDAO.chooseCountBaseCte(params, qOptions, "");
+
+            assertThat(chosen).isSameAs(baseCte);
+        }
+
+        @Test
+        @DisplayName("substring scan matches partial token (e.g. SN_TRANS_CURR.) only when the alias is referenced")
+        void doesNotFalseMatchOnSimilarTableName() {
+            // SN_TRANS_CURR_AUDIT is a different table; SN_TRANS_CURR_AUDIT. should not match
+            // "SN_TRANS_CURR." because the underscore prevents the trailing period from aligning.
+            QueryOptionsDTO qOptions = new QueryOptionsDTO();
+            qOptions.setCriteria(Arrays.asList("AND SN_TRANS_CURR_AUDIT.AUDIT_ID = :p0"));
+
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .countBaseCte(leanCountCte)
+                    .countBaseCteUnsafeFor(Arrays.asList("SN_TRANS_CURR."))
+                    .build();
+
+            CteQueryResponseDTO chosen = paginationUtilDAO.chooseCountBaseCte(params, qOptions, "");
+
+            assertThat(chosen).isSameAs(leanCountCte);
+        }
+
+        @Test
+        @DisplayName("ignores null/empty unsafe substrings")
+        void ignoresNullAndEmptyUnsafeEntries() {
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .countBaseCte(leanCountCte)
+                    .countBaseCteUnsafeFor(Arrays.asList(null, "", "SN_TRANS_CURR."))
+                    .build();
+
+            CteQueryResponseDTO chosen = paginationUtilDAO.chooseCountBaseCte(
+                    params, new QueryOptionsDTO(), "G_WORK_ORDERS.PART_NUMBER = :p0");
+
+            assertThat(chosen).isSameAs(leanCountCte);
+        }
+    }
 }

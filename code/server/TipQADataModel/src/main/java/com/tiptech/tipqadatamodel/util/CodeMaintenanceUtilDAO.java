@@ -201,6 +201,7 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
           .append("                 THEN 1 ELSE 0 END) as OPEN_COUNT\n")
           .append("    FROM NONCONFORM\n")
           .append(lockString)
+          .append("    WHERE BUSINESS_UNIT IN (:buList)\n")
           .append("    GROUP BY \n")
           .append("        WORK_ORDER,\n")
           .append("        BUSINESS_UNIT");

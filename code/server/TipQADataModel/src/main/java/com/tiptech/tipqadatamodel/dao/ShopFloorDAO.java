@@ -140,14 +140,31 @@ public class ShopFloorDAO extends BaseDAO {
 
     public List<SFEWorkOrderDTO> getPaginatedSfeWorkOrders(QueryRequestDTO req, QueryOptionsDTO qOptions,
                                                            List<String> businessUnitList, String loginId, String customer) {
+        // Build the data CTE first — it mutates qOptions criteria (G_WORK_ORDER_OPERATION_STEPS
+        // rewriting and WO_OFFSET/WO_PRIORITY casts). The lean count CTE consumes the
+        // already-rewritten criteria.
         CteQueryResponseDTO baseCte = buildPaginatedSfeWorkOrderCte(
                 req, qOptions, customer, loginId, businessUnitList.get(0));
+
+        // The lean count CTE drops the OpenNcCounts join, so it can't honor the offline NC
+        // filter (which appends "AND onc.OPEN_COUNT > 0" inside the CTE body, beyond the
+        // substring scan's reach). Fall back to using baseCte for the count in that case.
+        boolean offlineNcFilterActive = qOptions != null
+                && qOptions.getOfflineNonDbFilter() != null
+                && qOptions.getOfflineNonDbFilter().get("OFFLINE_NC_COUNT_FILTER") != null;
+        CteQueryResponseDTO countCte = offlineNcFilterActive
+                ? null
+                : buildPaginatedSfeWorkOrderCountCte(req, qOptions, customer, loginId, businessUnitList.get(0));
 
         PaginationQueryParams params = PaginationQueryParams.builder()
                 .qOptions(qOptions)
                 .loadOptions(req.getLoadOptions())
                 .exportingData(req.getExportingData())
                 .baseCte(baseCte)
+                .splitCountQuery(true)
+                .countBaseCte(countCte)
+                .countBaseCteUnsafeFor(java.util.Arrays.asList(
+                        "SN_TRANS_CURR.", "SN_TRANS_HIST.", "sc.WO_SERIAL_COUNT", "onc.OPEN_COUNT"))
                 .defaultOrderByColumn(req.getIsInspectionQuery() ? "DATE_ADDED" : "G_WORK_ORDERS_PK")
                 .orderAscendingByDefault(req.getIsInspectionQuery())
                 .columnMapping(SfeWorkOrderRecordColumns.toMap())
@@ -179,52 +196,108 @@ public class ShopFloorDAO extends BaseDAO {
             String customer,
             String loginId,
             String businessUnit) {
-        String baseCteName = "baseSfeWoListCte";
+        return buildPaginatedSfeWorkOrderCte(req, qOptions, customer, loginId, businessUnit, false);
+    }
+
+    /**
+     * Lean variant of {@link #buildPaginatedSfeWorkOrderCte} for the count half of a split
+     * pagination query. Omits the aggregation CTEs/joins that only contribute SELECT-list values
+     * (SerialCounts, SNTransCurr, SNTransHist) so the optimizer doesn't need to evaluate them
+     * for a COUNT(*). OpenNcCounts is retained because the offline NC filter and the
+     * {@code openNcCount} column mapping can reference {@code onc.OPEN_COUNT} in the WHERE.
+     *
+     * <p>The caller is responsible for falling back to {@link #buildPaginatedSfeWorkOrderCte} —
+     * via {@code PaginationQueryParams.countBaseCteUnsafeFor} — when the assembled filter or
+     * saved-query joins reference {@code SN_TRANS_CURR.}, {@code SN_TRANS_HIST.}, or
+     * {@code sc.WO_SERIAL_COUNT}, since those would be unresolved against this CTE.
+     */
+    public CteQueryResponseDTO buildPaginatedSfeWorkOrderCountCte(
+            QueryRequestDTO req,
+            QueryOptionsDTO qOptions,
+            String customer,
+            String loginId,
+            String businessUnit) {
+        return buildPaginatedSfeWorkOrderCte(req, qOptions, customer, loginId, businessUnit, true);
+    }
+
+    private CteQueryResponseDTO buildPaginatedSfeWorkOrderCte(
+            QueryRequestDTO req,
+            QueryOptionsDTO qOptions,
+            String customer,
+            String loginId,
+            String businessUnit,
+            boolean forCountQuery) {
+        String baseCteName = forCountQuery ? "baseSfeWoListCountCte" : "baseSfeWoListCte";
         StringBuilder sb = new StringBuilder(4092);
-        sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(false, null));
-        sb.append(addSerialTransactionQuery(false));
-        sb.append(",SerialCounts AS (\n");
-        sb.append(" SELECT WORK_ORDER, BUSINESS_UNIT, COUNT(DISTINCT SERIALNUM) AS WO_SERIAL_COUNT \n");
-        sb.append(" FROM G_SERIAL_ASSIGN \n");
-        sb.append(" GROUP BY WORK_ORDER, BUSINESS_UNIT \n");
-        sb.append(")\n");
-        
+        // Aggregation CTEs (OpenNcCounts, SerialCounts, SNTransCurr, SNTransHist) only feed
+        // SELECT-list columns or the offline NC filter; they're dropped from the count CTE.
+        // The caller falls back to baseCte when those columns are filtered on.
+        if (!forCountQuery) {
+            sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(false, null));
+            sb.append(addSerialTransactionQuery(false));
+            sb.append(",SerialCounts AS (\n");
+            sb.append(" SELECT WORK_ORDER, BUSINESS_UNIT, COUNT(DISTINCT SERIALNUM) AS WO_SERIAL_COUNT \n");
+            sb.append(" FROM G_SERIAL_ASSIGN \n");
+            sb.append(" WHERE BUSINESS_UNIT IN (:buList) \n");
+            sb.append(" GROUP BY WORK_ORDER, BUSINESS_UNIT \n");
+            sb.append(")\n");
+        }
+
         // Detect if the saved query includes a GROUP_NUMBER filter requiring SFE_WORK_ORDER_GROUPS.
         // Pre-aggregate to WO level to avoid row duplication in baseSfeWoListCte.
         boolean hasGroupNumberFilter = qOptions != null && qOptions.getJoins() != null &&
             qOptions.getJoins().stream().anyMatch(j -> j.contains("SFE_WORK_ORDER_GROUPS"));
         if (hasGroupNumberFilter) {
-            sb.append(buildWoGroupInfoCte());
+            String woGroupInfo = buildWoGroupInfoCte();
+            // buildWoGroupInfoCte() prepends a comma; strip it when WoGroupInfo is the first CTE
+            // in the chain (happens in lean count-CTE mode with no preceding aggregation CTEs).
+            if (sb.length() == 0 && woGroupInfo.startsWith(",")) {
+                sb.append(woGroupInfo, 1, woGroupInfo.length());
+            } else {
+                sb.append(woGroupInfo);
+            }
         }
 
-        sb.append(",").append(baseCteName).append(" AS (\n");
+        if (sb.length() > 0) {
+            sb.append(",");
+        }
+        sb.append(baseCteName).append(" AS (\n");
 
         // Add the SELECT statement
         sb.append("SELECT \n");
-        sb.append(getCommonWorkOrderSelection(req.getIsInspectionQuery()));
-        sb.append(", \n");
-        sb.append("G_WORK_ORDERS.WORK_ORDER, \n");
-        sb.append("G_WORK_ORDERS.ORDER_QTY, \n");
-        sb.append("G_WORK_ORDERS.AUDIT_TRAIL_REVISION, \n");
-        sb.append("G_WORK_ORDERS.HOST_ORGANIZATION, \n");
-        sb.append("G_WORK_ORDERS.BUSINESS_UNIT, \n");
-        sb.append("G_WORK_ORDERS.PLAN_NUMBER, \n");
-        sb.append("G_WORK_ORDERS.PLAN_REVISION, \n");
-        sb.append("G_WORK_ORDERS.PLAN_APPROVAL_STATUS, \n");
-        sb.append("G_WORK_ORDERS.CHANGE_EVENT_NUM, \n");
-        sb.append("onc.OPEN_COUNT as OPEN_NC_COUNT,\n");
-        sb.append("SN_TRANS_CURR.NEXT_WORK_CENTER, \n");
-        sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK AS dynamicKey \n");
+        if (forCountQuery) {
+            // Count query only needs row cardinality; pick a single non-null column.
+            sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK AS dynamicKey \n");
+        } else {
+            sb.append(getCommonWorkOrderSelection(req.getIsInspectionQuery()));
+            sb.append(", \n");
+            sb.append("G_WORK_ORDERS.WORK_ORDER, \n");
+            sb.append("G_WORK_ORDERS.ORDER_QTY, \n");
+            sb.append("G_WORK_ORDERS.AUDIT_TRAIL_REVISION, \n");
+            sb.append("G_WORK_ORDERS.HOST_ORGANIZATION, \n");
+            sb.append("G_WORK_ORDERS.BUSINESS_UNIT, \n");
+            sb.append("G_WORK_ORDERS.PLAN_NUMBER, \n");
+            sb.append("G_WORK_ORDERS.PLAN_REVISION, \n");
+            sb.append("G_WORK_ORDERS.PLAN_APPROVAL_STATUS, \n");
+            sb.append("G_WORK_ORDERS.CHANGE_EVENT_NUM, \n");
+            sb.append("onc.OPEN_COUNT as OPEN_NC_COUNT,\n");
+            sb.append("SN_TRANS_CURR.NEXT_WORK_CENTER, \n");
+            sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK AS dynamicKey \n");
+        }
 
         sb.append("FROM G_WORK_ORDERS \n");
 
-        addSfeWorkOrderQueryJoins(sb, qOptions, req, hasGroupNumberFilter);
-        sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql(false, null)); // Add NC counts join
+        addSfeWorkOrderQueryJoins(sb, qOptions, req, hasGroupNumberFilter, !forCountQuery);
+        if (!forCountQuery) {
+            sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql(false, null)); // Add NC counts join
+        }
 
         // Rewrite any saved-query criteria that reference G_WORK_ORDER_OPERATION_STEPS columns
         // directly. Those joins are excluded above (row duplication risk), so the criteria must
-        // use a correlated EXISTS instead.
-        if (qOptions != null && qOptions.getCriteria() != null) {
+        // use a correlated EXISTS instead. The numeric-text rewrite (WO_OFFSET/WO_PRIORITY) is
+        // not idempotent, so skip both rewrites for the count-CTE pass — the data-CTE pass
+        // mutates qOptions in place and runs first.
+        if (!forCountQuery && qOptions != null && qOptions.getCriteria() != null) {
             List<String> rewrittenCriteria = new ArrayList<>();
             for (String crit : qOptions.getCriteria()) {
                 if (crit.contains("G_WORK_ORDER_OPERATION_STEPS.")) {
@@ -334,6 +407,15 @@ public class ShopFloorDAO extends BaseDAO {
             QueryOptionsDTO qOptions,
             QueryRequestDTO req,
             boolean hasGroupNumberFilter) {
+        addSfeWorkOrderQueryJoins(sb, qOptions, req, hasGroupNumberFilter, true);
+    }
+
+    private void addSfeWorkOrderQueryJoins(
+            StringBuilder sb,
+            QueryOptionsDTO qOptions,
+            QueryRequestDTO req,
+            boolean hasGroupNumberFilter,
+            boolean includeAggregationJoins) {
         sb.append("LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
         sb.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n");
         sb.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN (:buList) \n");
@@ -341,8 +423,10 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
         sb.append(" LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN (:buList) \n");
         sb.append("LEFT JOIN G_MANUFACTURING_PLAN ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
-        sb.append(" LEFT JOIN SerialCounts sc ON sc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND sc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
-        sb.append(addSerialTransactionQuery(true)); // Add serial transaction joins
+        if (includeAggregationJoins) {
+            sb.append(" LEFT JOIN SerialCounts sc ON sc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND sc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+            sb.append(addSerialTransactionQuery(true)); // Add serial transaction joins
+        }
 
         if (req.getIsFromDashboard()) {
             // Add dashboard-specific joins
@@ -784,6 +868,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(",SerialCounts AS (\n");
         sb.append(" SELECT WORK_ORDER, BUSINESS_UNIT, COUNT(DISTINCT SERIALNUM) AS WO_SERIAL_COUNT \n");
         sb.append(" FROM G_SERIAL_ASSIGN \n");
+        sb.append(" WHERE BUSINESS_UNIT IN (:buList) \n");
         sb.append(" GROUP BY WORK_ORDER, BUSINESS_UNIT \n");
         sb.append(")\n");
         // Detect if the saved query includes a GROUP_NUMBER filter requiring SFE_WORK_ORDER_GROUPS.
@@ -5220,6 +5305,7 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("NEXT_OPERATION_STEP_ORDER, NEXT_OPERATION_STEP_ORDER_SUB, NEXT_WORK_CENTER, NEXT_OPERATION, \n");
             sql.append("ROW_NUMBER() OVER (PARTITION BY WORK_ORDER, BUSINESS_UNIT ORDER BY OPDATETIME DESC) AS rn \n");
             sql.append("FROM SN_TRANS_CURR " + lockString + "\n");
+            sql.append("WHERE BUSINESS_UNIT IN (:buList) \n");
             sql.append(") t \n");
             sql.append("WHERE t.rn = 1 \n");
             sql.append(")\n");
@@ -5230,6 +5316,7 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("SELECT WORK_ORDER, BUSINESS_UNIT, NEXT_OPERATION, \n");
             sql.append("ROW_NUMBER() OVER (PARTITION BY WORK_ORDER, BUSINESS_UNIT ORDER BY OPDATETIME DESC) AS rn \n");
             sql.append("FROM SN_TRANS_HIST " + lockString + "\n");
+            sql.append("WHERE BUSINESS_UNIT IN (:buList) \n");
             sql.append(") t \n");
             sql.append("WHERE t.rn = 1 \n");
             sql.append(") \n");
