@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, effect, signal} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, effect, ChangeDetectionStrategy, signal} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -107,14 +107,8 @@ type keyValueType = {
         CommodityFindFormComponent,
         PartCriticalityFindFormComponent,
         DataSegmentFindFormComponent
-    ]
-    // Bug 2677959: OnPush was introduced by the 10.20 signal migration (commit 2c7bfb08b84)
-    // and broke change-detection propagation for sibling tip-qa-ui flag mutations — most
-    // visibly: Interval Control fieldset/checkboxes stop refreshing on the Trace by Serial
-    // Number toggle cycle (uncheck disables fine, re-check leaves it stuck disabled).
-    // The 10.19.11 reference branch (production/1019111-Release) ran this component with
-    // Default change detection. Reverting to Default here restores that working behavior
-    // while keeping the rest of the signal migration (signal<>() views, viewChild(), etc.).
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ItemMasterPartNumber extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;
@@ -152,13 +146,16 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     adminDrawerView = signal<TipQaUiElement[]>([]);
     fleetManagementView = signal<TipQaUiElement[]>([]);
 
-    // Bug 2677959: Tick bumped at the end of every updateIntervalControlEnabled run.
-    // Bound to the Interval Control tip-qa-ui's [refreshDataSource] input — because that input
-    // is a primitive that changes value every time, OnPush sees an @Input change and fires
-    // ngOnChanges, which calls cdr.markForCheck() inside tip-qa-ui (tip-qa-ui.component.ts:120).
-    // Without this, mutating intervalControl flags on the existing element reference doesn't
-    // mark the (OnPush) tip-qa-ui dirty when the trigger lives in a sibling component (Trace
-    // by Serial Number / Heat Code / etc.), so the fieldset's [disabled] binding stays stale.
+    // Bug 2677959: Tick bumped at the end of every updateIntervalControlEnabled run, bound
+    // to the Interval Control tip-qa-ui's [refreshDataSource] input. This follows checklist
+    // item #7 (DevExtreme component refresh) of the TIP signal-migration checklist: OnPush
+    // signal components do NOT auto-refresh when a sibling event mutates flags in place, so
+    // we drive refresh explicitly via a signal-backed [refreshDataSource]. Without this,
+    // mutating intervalControl flags (isReadOnly / isAvailableForMtbfReportingEnabled /
+    // isAddEnabled / isDeleteEnabled / isDisabled / isGridCanEdit) on the existing element
+    // reference does not mark the Interval Control tip-qa-ui dirty when the trigger lives
+    // in a sibling component (Trace by Serial Number / Heat Code / etc.), so the fieldset's
+    // [disabled] binding stays stale on the toggle cycle.
     intervalControlRefreshTick = signal<number>(0);
 
     isFromUIConfiguration: boolean;
