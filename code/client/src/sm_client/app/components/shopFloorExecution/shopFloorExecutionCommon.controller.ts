@@ -4475,8 +4475,29 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         });
                     }
                 } else {
-                    // Get Material from G_Lot_Transactions when Inventory Consumption is at Project Level
-                    if (result.gLotTransactMaterialGridDataList
+                   /*The original code here only processed gLotTransactMaterialGridDataList, silently
+                     dropping snTransactMaterialGridDataList for project-level BUs. This left serialized
+                     inventory invisible in the Transact Material modal even after the server fix at
+                     ShopFloorService.java:6876. Mirror the SN handling from the !checkCustomerCode
+                     branch so SN-traced lower-level records render their inventory; lot path preserved.*/
+                    if (filter.serialnum) {
+                        result.snTransactMaterialGridDataList = result.snTransactMaterialGridDataList.filter(material => material.serialnum === filter.serialnum);
+                    }
+                    if (filter.lotNumber) {
+                        result.gLotTransactMaterialGridDataList = result.gLotTransactMaterialGridDataList.filter(material => material.lotNumber === filter.lotNumber);
+                    }
+                    if (this.currentLowerRecord().traceBySerialNumber == "T"
+                        && result.snTransactMaterialGridDataList
+                        && result.snTransactMaterialGridDataList.length > 0) {
+                        result.snTransactMaterialGridDataList.forEach(element => {
+                            let newElement: TransactMaterialGridData;
+                            newElement = element as TransactMaterialGridData;
+                            newElement.isLotTransaction = false;
+                            newElement.transactionType = "P";
+                            this.lowerLevelTransactMaterialGridData.update(arr => [...arr, newElement]);
+                            this.currentLowerRecord().availableQuantity += element.transactionQuantity;
+                        });
+                    } else if (result.gLotTransactMaterialGridDataList
                         && result.gLotTransactMaterialGridDataList.length > 0 ) {
                         result.gLotTransactMaterialGridDataList.forEach(element => {
                             let newElement: TransactMaterialGridData;
