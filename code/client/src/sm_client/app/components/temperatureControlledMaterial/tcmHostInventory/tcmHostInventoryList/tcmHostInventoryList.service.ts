@@ -19,6 +19,18 @@ export class TcmHostInventoryListService {
         return  [
             {
                 "alignment": 'center',
+                "dataField": 'sourceType',
+                "dataType":  'string',
+                "caption":   lang['TYPE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'serialnum',
+                "dataType":  'string',
+                "caption":   lang['SERIAL_NUMBER']
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'commonStockFl',
                 "dataType":  'string',
                 "caption":   lang['COMMON_STOCK_FLAG']
