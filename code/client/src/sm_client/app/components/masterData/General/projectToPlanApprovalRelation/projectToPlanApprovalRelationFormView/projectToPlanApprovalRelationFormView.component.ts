@@ -92,12 +92,10 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     }
 
     refreshProjectToPlanApprovalRelGrid() {
-        this.loadProjectToApprovalRelation();
-        if (this.loginIdApprovalGridData && this.loginIdApprovalGridData.length > 0) {
-            this.selectedRelation = this.loginIdApprovalGridData[0];
-            this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
-        }
+        this.loginIdApprovalGridData = [];
+        this.selectedRelation = {};
         this.relationDataEdited = false;
+        this.loadProjectToApprovalRelation();
     }
 
     loadGridConfigAndData () {
@@ -122,6 +120,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
                 }
                 this.selectedRelation = {};
                 this.dataGrid.getGridInstance().clearSelection();
+                this.dataGrid.getGridInstance().refresh();
                 this.isCreatingNewRelation = false;
                 this.relationDataEdited = false;
                 this.selectMultipleRelation = false;
@@ -305,6 +304,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         this.selectedRelation = newRelation;
         let index = this.loginIdApprovalGridData.length - 1;
         let dataGrid = this.dataGrid.getGridInstance();
+        dataGrid.refresh();
         dataGrid.selectRowsByIndexes([index]);
     }
 
@@ -344,6 +344,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
                     this.selectedRelation = {};
                 }
             }
+            this.dataGrid.getGridInstance().refresh();
         }
     }
 
@@ -358,6 +359,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
             this.selectedRelation = this.selectedRelationOriginalData;
             this.loginIdApprovalGridData[index] = this.selectedRelationOriginalData;
         }
+        this.dataGrid.getGridInstance().refresh();
         this.isCreatingNewRelation = false;
         this.relationDataEdited = false;
         this.selectMultipleRelation = false;
