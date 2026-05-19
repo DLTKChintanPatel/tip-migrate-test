@@ -141,21 +141,25 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             conditionFormat.setupConditionFormat();
         }
         if (this.stateParams.data) {
-            const params = this.stateParams.data.params;
-            // Bug 2680598: dashboard nav with pre-built conditions bypasses
-            // qeQueryBegin (its param spread caused server rejection) and populates the top QE box.
-            if (params.queryType && params.conditions && !params.QEChoice) {
-                if (params.qeBoxChoice) {
-                    this.domain.QEChoice = params.qeBoxChoice;
+            // Bug 2677585: await sfSessionVarsPromise/clockStatePromise so domain.QEChoice
+            // is populated before qeQueryBegin runs (matches 101911 onQueryPopUpReady gating).
+            Promise.all([this.domain.sfSessionVarsPromise, this.domain.clockStatePromise]).then(() => {
+                const params = this.stateParams.data.params;
+                // Bug 2680598: dashboard nav with pre-built conditions bypasses
+                // qeQueryBegin (its param spread caused server rejection) and populates the top QE box.
+                if (params.queryType && params.conditions && !params.QEChoice) {
+                    if (params.qeBoxChoice) {
+                        this.domain.QEChoice = params.qeBoxChoice;
+                    }
+                    if (params.qeBoxValue && this.domain.parentScope?.QEValue) {
+                        this.domain.parentScope.QEValue.set(params.qeBoxValue);
+                    }
+                    this.setupCustomStoreForQuery(params);
+                    return;
                 }
-                if (params.qeBoxValue && this.domain.parentScope?.QEValue) {
-                    this.domain.parentScope.QEValue.set(params.qeBoxValue);
-                }
-                this.setupCustomStoreForQuery(params);
-                return;
-            }
-            this.domain.QEChoice = (params.QEChoice && params.QEChoice != "NO_COND") ? params.QEChoice : this.domain.QEChoice;
-            this.qeQueryBegin(true, params);
+                this.domain.QEChoice = (params.QEChoice && params.QEChoice != "NO_COND") ? params.QEChoice : this.domain.QEChoice;
+                this.qeQueryBegin(true, params);
+            });
         }
     }
 
