@@ -16,7 +16,7 @@
             <button id='gtMasterStockRoomLocationButton3' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button id='gtMasterStockRoomLocationButton4' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button id='gtMasterStockRoomLocationButton5' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button id='gtMasterStockRoomLocationButton6' class="btn" title="New" [disabled]="isGtMasterDisabled() || !domain.saveDataDisable() || relationDataEdited || tabViewOnly"
+            <button id='gtMasterStockRoomLocationButton6' class="btn" title="New" [disabled]="isGtMasterDisabled() || !domain.saveDataDisable() || relationDataEdited || domain.gtMaster.useAssetStockLocRel != 'T' || tabViewOnly"
                     [hidden]="domain.currentSelectedRecord().rstatus == 'I'" (click)="addStockRoomLocationRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
             <button id='gtMasterStockRoomLocationButton7' class="btn" title="Delete" [disabled]="isGtMasterDisabled() || !domain.saveDataDisable() || relationDataEdited || domain.gtMaster.useAssetStockLocRel != 'T' || currentStockLocationSelectedRecord == null || tabViewOnly"
                     [hidden]="domain.currentSelectedRecord().rstatus == 'I'" (click)="deleteStockRoomLocationRelWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
