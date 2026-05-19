@@ -516,7 +516,12 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                         } else {
                             this.updateDmWhereUsedList();
                             hideModal(this.eventDetails.nativeElement);
-                            this.domain.dispatchEvent('REQUEST_RELOAD_EVENT_HISTORY');
+                            this.domain.dispatchEvent('REQUEST_RELOAD_EVENT_HISTORY', {
+                                "partNumber":   this.record.partNumber,
+                                "serialNumber": this.record.serialNumber,
+                                "workOrder":    this.record.workOrder,
+                                "businessUnit": this.record.businessUnit
+                            });
                         }
                     });
                 }
@@ -564,16 +569,21 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             }
             for ( let key in this.customElementData ) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
+                    const elementKey = parseInt(key);
+                    const element = this.lookUpUIElementById.get(elementKey);
+                    if (!element) {
+                        continue;
+                    }
                     let data: LooseObject = {};
-                    data.elementId = key;
-                    data.carryForwardData = this.lookUpUIElementById.get(key).carryForwardData;
+                    data.elementId = elementKey;
+                    data.carryForwardData = element.carryForwardData;
                     if (!data.carryForwardData || data.carryForwardData == "F") {
                         data.carryForwardData = false;
                     } else if (data.carryForwardData == "T") {
                         data.carryForwardData = true;
                     }
-                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
-                    switch ( this.lookUpUIElementById.get(key).elementType ) {
+                    data.guiElementsFk = element.guiElementsPk;
+                    switch ( element.elementType ) {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
@@ -585,11 +595,11 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if ((data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) || this.saveCustomDataFromOtherModule ) {
+                            if ((data.memoText != element.memoTextOriginal) || this.saveCustomDataFromOtherModule ) {
                                 data.isMemoTextChanged = true;
                             }
-                            if ( this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp ) {
-                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            if ( element.attachmentSettings && element.attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = element.attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
