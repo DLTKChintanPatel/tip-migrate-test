@@ -133,20 +133,19 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     parentScope = signal<OperationCodeDetailsComponent>(null);
     moduleType = signal<string>("");
 
-    // COMPUTED SIGNALS (replacing methods)
-    disableCommonOperation = computed(() => {
+    disableCommonOperation() {
         let disableCO = this.screenIsViewOnly() || this.operationRecord?.planNumber || this.isPlanApproved();
         if (this.navigationService.getCurrentState().name.includes('/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode')) {
             return this.isNew || disableCO;
         } else {
             return disableCO;
         }
-    });
+    }
 
-    disableGroupOpCompletion = computed(() =>
-        this.screenIsViewOnly() || this.operationRecord?.launchExternalType != 'N'
-        || this.operationRecord?.commonOperation != 'T'
-    );
+    disableGroupOpCompletion() {
+        return this.screenIsViewOnly() || this.operationRecord?.launchExternalType != 'N'
+            || this.operationRecord?.commonOperation != 'T';
+    }
 
     disableSfeOpWitnessRequired() {
         return this.operationRecord?.launchExternalType != 'N'
