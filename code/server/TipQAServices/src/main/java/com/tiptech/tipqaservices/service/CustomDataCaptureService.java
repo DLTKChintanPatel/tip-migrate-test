@@ -1188,7 +1188,8 @@ public class CustomDataCaptureService {
                     null,
                     null,
                     null,
-                    null);
+                    null,
+                    null); // elementTypeList
 
             if(!customElements.isEmpty()) {
                 response.setMessage("DUPLICATE_ACTIVE_INACTIVE_DATA_SEGMENT_ALREADY_EXIST");
@@ -2756,7 +2757,7 @@ public class CustomDataCaptureService {
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
                 request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToCM(), request.getAppliesToSN(),
 		request.getAppliesToFleetManagement(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(),
-                request.getForEventType(), request.getForEventBusinessUnit(), request.getRStatus());
+                request.getForEventType(), request.getForEventBusinessUnit(), request.getRStatus(), request.getElementTypeList());
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiElements element : customElements){
             CustomElementDTO customElement = new CustomElementDTO();
