@@ -47,6 +47,7 @@ export class ChangePriorityQuery extends BaseComponentController {
         let params: ChangePriorityListRequestDTO = {
             changePriority: this.domain.queryData.changePriority,
             changePriorityDesc: this.domain.queryData.changePriorityDesc,
+            rStatus: this.domain.queryData.active ? 'A' : 'I',
             businessUnit: this.userData.businessUnit,
             queryLbu: this.domain.queryData.usingChildren
         };
