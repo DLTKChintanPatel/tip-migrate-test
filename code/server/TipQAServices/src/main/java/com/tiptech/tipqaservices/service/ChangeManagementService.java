@@ -613,7 +613,7 @@ public class ChangeManagementService {
     private Date getDateToConsiderForEscalationByStatus(CmRecord cmRecord) {
         final EnumTypes.CM_RECORD_STATUS status = EnumTypes.CM_RECORD_STATUS.from(cmRecord.getCmStatus());
         return switch (status) {
-            case WP -> cmRecord.getDueDate();
+            case WP -> cmRecord.getCmExtension() != null ? cmRecord.getCmExtension() : cmRecord.getDueDate();
             default -> dateUtils.getCurrentBuTimeZoneDate(cmRecord.getBusinessUnit());
         };
     }
