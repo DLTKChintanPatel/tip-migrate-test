@@ -2846,8 +2846,9 @@
                                     <label>{{lang().TOTAL_QTY_TO_ALLOCATE}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id="transactMaterialModalTransactionQuantity" type="number" [disabled]="disableToalQtyToAllocate()"
+                                    <input id="transactMaterialModalTransactionQuantity" type="number" min="0" [disabled]="disableToalQtyToAllocate()"
                                     class="form-control no-spin" name="none" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off"
+                                    (keydown)="$event.key === '-' || $event.key === 'Subtract' ? $event.preventDefault() : null"
                                     (ngModelChange)="updateTransactMaterialModalTransactionQuantity($event)"/>
                                 </div>
                             </div>
