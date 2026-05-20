@@ -884,5 +884,20 @@ class ShopFloorDAOSFEPaginationTest extends BaseDAOTest {
             assertThat(sql).contains("LEFT JOIN SNTransCurr SN_TRANS_CURR");
             assertThat(sql).contains("LEFT JOIN SNTransHist SN_TRANS_HIST");
         }
+
+        @Test
+        @DisplayName("lean count CTE selects PART_NUMBER (required by export-restriction wrapper)")
+        void leanCountCteSelectsPartNumber() {
+            QueryRequestDTO req = createQueryRequest("F", new HashMap<>(), false, "A");
+
+            String sql = shopFloorDAO.buildPaginatedSfeWorkOrderCountCte(
+                    req, qOptions, null, "tester", "BU001").getQueryString();
+
+            // exportRestrictionConfig("G_WORK_ORDERS", "PART_NUMBER", false) in
+            // getPaginatedSfeWorkOrders means the wrapper does
+            // `LEFT JOIN ItemMasterInfo IMI ON baseRecord.PART_NUMBER = IMI.PART_NUMBER`.
+            // The lean count CTE must expose PART_NUMBER so that reference resolves.
+            assertThat(sql).contains("G_WORK_ORDERS.PART_NUMBER");
+        }
     }
 }

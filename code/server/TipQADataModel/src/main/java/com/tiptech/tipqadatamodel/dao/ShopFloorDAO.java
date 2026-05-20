@@ -266,7 +266,11 @@ public class ShopFloorDAO extends BaseDAO {
         // Add the SELECT statement
         sb.append("SELECT \n");
         if (forCountQuery) {
-            // Count query only needs row cardinality; pick a single non-null column.
+            // Count query only needs row cardinality. PART_NUMBER is required by the
+            // export-restriction wrapper (LEFT JOIN ItemMasterInfo IMI ON baseRecord.PART_NUMBER
+            // = IMI.PART_NUMBER); without it the count query fails with "Invalid column name
+            // 'PART_NUMBER'" on SQL Server. dynamicKey is kept as the row-cardinality column.
+            sb.append("G_WORK_ORDERS.PART_NUMBER, \n");
             sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK AS dynamicKey \n");
         } else {
             sb.append(getCommonWorkOrderSelection(req.getIsInspectionQuery()));

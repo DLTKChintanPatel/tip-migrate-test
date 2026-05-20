@@ -896,8 +896,9 @@ public class PaginationUtilDAO extends BaseDAO {
 
         String finalCteName = baseCte.getCteName();
         if (params.getExportRestrictionConfig() != null) {
+            String wrappedCteName = finalCteName;
             finalCteName = "exportUnrestrictedCte";
-            appendExportRestrictionSql(params, sql, finalCteName);
+            appendExportRestrictionSql(params, sql, finalCteName, wrappedCteName);
         }
 
         if (params.getAdditionalFilterApplier() != null) {
@@ -975,6 +976,17 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
     public void appendExportRestrictionSql(PaginationQueryParams params, StringBuilder sql, String finalCteName) {
+        appendExportRestrictionSql(params, sql, finalCteName, params.getBaseCte().getCteName());
+    }
+
+    /**
+     * Emits the export-restriction CTE chain that wraps {@code wrappedCteName} into
+     * {@code finalCteName}. The split-count path needs to wrap the count-specific CTE
+     * (e.g. {@code baseSfeWoListCountCte}) rather than the data CTE that {@code params.getBaseCte()}
+     * returns; pass the actual CTE name that was emitted into the current WITH chain.
+     */
+    public void appendExportRestrictionSql(PaginationQueryParams params, StringBuilder sql, String finalCteName,
+                                           String wrappedCteName) {
         String pnSourceTable = params.getExportRestrictionConfig().getPnSourceTable();
         String pnColumn = params.getExportRestrictionConfig().getPnColumn();
         boolean useOrigBu = params.getExportRestrictionConfig().isUseOrigBu();
@@ -998,7 +1010,7 @@ public class PaginationUtilDAO extends BaseDAO {
                 .append(finalCteName)
                 .append(" AS ( \n")
                 .append("   SELECT baseRecord.* \n")
-                .append("   FROM ").append(params.getBaseCte().getCteName()).append(" baseRecord").append(getNolockString())
+                .append("   FROM ").append(wrappedCteName).append(" baseRecord").append(getNolockString())
                 .append("   LEFT JOIN ").append(itemMasterInfoCte.getCteName()).append(" IMI").append(getNolockString())
                 .append("   ON (baseRecord.").append(pnColumn).append(" = IMI.PART_NUMBER) \n")
                 .append("   CROSS JOIN ").append(exportControlActiveCte.getCteName()).append(" ECA")

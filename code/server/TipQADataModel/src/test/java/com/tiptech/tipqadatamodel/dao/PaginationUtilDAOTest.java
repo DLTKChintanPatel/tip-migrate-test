@@ -1269,4 +1269,94 @@ class PaginationUtilDAOTest extends BaseDAOTest {
             assertThat(chosen).isSameAs(leanCountCte);
         }
     }
+
+    @Nested
+    @DisplayName("Split-Count Export Restriction Wrapping Tests")
+    class SplitCountExportRestrictionTests {
+
+        @Test
+        @DisplayName("count SQL wraps lean count CTE, not the data CTE, when export restriction is set")
+        void countSqlWrapsCountCte() {
+            // Override default mock to return one row so we don't short-circuit
+            Object[] countRow = new Object[]{Long.valueOf(5)};
+            org.mockito.ArgumentCaptor<String> sqlCaptor = org.mockito.ArgumentCaptor.forClass(String.class);
+            lenient().when(session.createNativeQuery(sqlCaptor.capture(), any(Class.class))).thenReturn(nativeQuery);
+            lenient().when(nativeQuery.uniqueResult()).thenReturn(countRow);
+            lenient().when(nativeQuery.list()).thenReturn(new ArrayList<>());
+            lenient().when(exportLicenseDAO.filterExportUnrestrictedQueryString(
+                    anyString(), anyString(), anyString(), anyString(), anyString(), anyString()))
+                    .thenReturn("1 = 1");
+
+            CteQueryResponseDTO dataCte = new CteQueryResponseDTO(
+                    "dataCte AS (SELECT 1 AS PART_NUMBER FROM T WHERE", "dataCte");
+            CteQueryResponseDTO countOnlyCte = new CteQueryResponseDTO(
+                    "countOnlyCte AS (SELECT 1 AS PART_NUMBER FROM T WHERE", "countOnlyCte");
+
+            Map<String, String> loadOptions = new HashMap<>();
+            loadOptions.put("skip", "0");
+            loadOptions.put("take", "10");
+
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .qOptions(new QueryOptionsDTO())
+                    .baseCte(dataCte)
+                    .countBaseCte(countOnlyCte)
+                    .loadOptions(loadOptions)
+                    .defaultOrderByColumn("id")
+                    .splitCountQuery(true)
+                    .exportRestrictionConfig("T", "PART_NUMBER", false)
+                    .build();
+
+            paginationUtilDAO.executePaginationQuery(params);
+
+            List<String> sqls = sqlCaptor.getAllValues();
+            assertThat(sqls).hasSizeGreaterThanOrEqualTo(1);
+            String countSql = sqls.get(0);
+            // The export-restriction wrapper inside the count query must reference the count CTE,
+            // not the data CTE — that's what the production InvalidObjectName error caught.
+            assertThat(countSql).contains("SELECT COUNT(*) FROM exportUnrestrictedCte");
+            assertThat(countSql).contains("FROM countOnlyCte baseRecord");
+            assertThat(countSql).doesNotContain("FROM dataCte baseRecord");
+        }
+
+        @Test
+        @DisplayName("data SQL still wraps the data CTE")
+        void dataSqlWrapsDataCte() {
+            Object[] countRow = new Object[]{Long.valueOf(5)};
+            org.mockito.ArgumentCaptor<String> sqlCaptor = org.mockito.ArgumentCaptor.forClass(String.class);
+            lenient().when(session.createNativeQuery(sqlCaptor.capture(), any(Class.class))).thenReturn(nativeQuery);
+            lenient().when(nativeQuery.uniqueResult()).thenReturn(countRow);
+            lenient().when(nativeQuery.list()).thenReturn(new ArrayList<>());
+            lenient().when(exportLicenseDAO.filterExportUnrestrictedQueryString(
+                    anyString(), anyString(), anyString(), anyString(), anyString(), anyString()))
+                    .thenReturn("1 = 1");
+
+            CteQueryResponseDTO dataCte = new CteQueryResponseDTO(
+                    "dataCte AS (SELECT 1 AS PART_NUMBER FROM T WHERE", "dataCte");
+            CteQueryResponseDTO countOnlyCte = new CteQueryResponseDTO(
+                    "countOnlyCte AS (SELECT 1 AS PART_NUMBER FROM T WHERE", "countOnlyCte");
+
+            Map<String, String> loadOptions = new HashMap<>();
+            loadOptions.put("skip", "0");
+            loadOptions.put("take", "10");
+
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .qOptions(new QueryOptionsDTO())
+                    .baseCte(dataCte)
+                    .countBaseCte(countOnlyCte)
+                    .loadOptions(loadOptions)
+                    .defaultOrderByColumn("id")
+                    .splitCountQuery(true)
+                    .exportRestrictionConfig("T", "PART_NUMBER", false)
+                    .build();
+
+            paginationUtilDAO.executePaginationQuery(params);
+
+            List<String> sqls = sqlCaptor.getAllValues();
+            // Data query is the second createNativeQuery call (after the count query).
+            assertThat(sqls).hasSizeGreaterThanOrEqualTo(2);
+            String dataSql = sqls.get(1);
+            assertThat(dataSql).contains("FROM dataCte baseRecord");
+            assertThat(dataSql).doesNotContain("FROM countOnlyCte baseRecord");
+        }
+    }
 }
