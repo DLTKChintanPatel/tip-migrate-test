@@ -44,6 +44,7 @@ export class ChangeClassificationQuery extends BaseComponentController {
         let params: ChangeClassificationListRequestDTO = {
             changeClassification: this.domain.queryData.changeClassification,
             changeClassificationDesc: this.domain.queryData.changeClassificationDesc,
+            rStatus: this.domain.queryData.active ? 'A' : 'I',
             businessUnit: this.userData.businessUnit,
             queryLbu: this.domain.queryData.usingChildren
         };
