@@ -117,7 +117,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     personApprovalFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     personApprovalFindFormSignal = viewChild(ReassigneeFindFormComponent);
-    routeCodeFindFormComponent = viewChild(RouteCodeFindFormComponent);
+    routeCodeFindFormComponent = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
+    routeCodeFindFormSignal = viewChild(RouteCodeFindFormComponent);
     // @ViewChild(ReassigneeFindFormComponent) personApprovalFindFormComponent : ReassigneeFindFormComponent;
     notificationTemplateFindFormComponent = viewChild(NotificationTemplateFindFormComponent);
     tipOperationUpdateForm = viewChild(TipOperationUpdateFormComponent);
@@ -132,35 +133,34 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     parentScope = signal<OperationCodeDetailsComponent>(null);
     moduleType = signal<string>("");
 
-    // COMPUTED SIGNALS (replacing methods)
-    disableCommonOperation = computed(() => {
+    disableCommonOperation() {
         let disableCO = this.screenIsViewOnly() || this.operationRecord?.planNumber || this.isPlanApproved();
         if (this.navigationService.getCurrentState().name.includes('/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode')) {
             return this.isNew || disableCO;
         } else {
             return disableCO;
         }
-    });
+    }
 
-    disableGroupOpCompletion = computed(() =>
-        this.screenIsViewOnly() || this.operationRecord?.launchExternalType != 'N'
-        || this.operationRecord?.commonOperation != 'T'
-    );
+    disableGroupOpCompletion() {
+        return this.screenIsViewOnly() || this.operationRecord?.launchExternalType != 'N'
+            || this.operationRecord?.commonOperation != 'T';
+    }
 
-    disableSfeOpWitnessRequired = computed(() =>
-        this.operationRecord?.launchExternalType != 'N'
-        || this.isPlanApproved()
-        || this.operationRecord?.allowGroupOpCompletion === 'T'
-        || this.userData.businessUnitObj.activateOpWitness === 'F'
-    );
+    disableSfeOpWitnessRequired() {
+        return this.operationRecord?.launchExternalType != 'N'
+            || this.isPlanApproved()
+            || this.operationRecord?.allowGroupOpCompletion === 'T'
+            || this.userData.businessUnitObj.activateOpWitness === 'F';
+    }
 
-    disableInspectAssignmentGrpBox = computed(() =>
-        ![ 'I', 'S' ].includes(this.operationRecord?.launchExternalType)
-    );
+    disableInspectAssignmentGrpBox() {
+        return !['I', 'S'].includes(this.operationRecord?.launchExternalType);
+    }
 
-    disableAllowProcessActionItemField = computed(() =>
-        ![ 'I', 'S', 'N' ].includes(this.operationRecord?.launchExternalType)
-    );
+    disableAllowProcessActionItemField() {
+        return !['I', 'S', 'N'].includes(this.operationRecord?.launchExternalType);
+    }
 
     isFieldReadOnlyOnViewOnlyScreen = computed(() => {
         return (checkParentBu?: boolean) => {
@@ -275,6 +275,13 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             const element = this.personApprovalFindFormSignal();
             if (element) {
                 this.personApprovalFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.routeCodeFindFormSignal();
+            if (element) {
+                this.routeCodeFindFormComponent.componentSetter(element);
             }
         });
     }
@@ -997,11 +1004,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     openRouteCode () {
-        this.findFormLoaded.update(forms => ({...forms, tipRouteCodeFindForm: true}));
-        showModal("#routeCodeQuery");
-        this.routeCodeFindFormComponent()?.showFindForm();
-       // openRouteCodeFindForm( this );
-
+        this.routeCodeFindFormComponent.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
 
     routeCodeFindFormGridClickOK ( routeCodeSelectedRow ) {
@@ -1184,6 +1189,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                         resolve(false);
                     }
                 });
+            } else if (this.operationRecord.reqToolUsage == 'T' && Number(this.operationRecord.minToolsRequired) < 0) {
+                this.messageDialogBoxService.show(this.lang().INVALID_NUMERIC_RANGE_MIN?.replace('%1%', '0'), MESSAGE_DIALOG_BOX.OK);
+                resolve(false);
             }
             resolve(true);
         });

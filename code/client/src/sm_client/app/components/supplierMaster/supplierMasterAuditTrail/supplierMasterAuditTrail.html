@@ -65,10 +65,10 @@
                         </div>
                         <div *ngIf="currentActiveTab.hasMemoAndAttachment" class="col-sm-12 margin-btn-rows">
                             <label>{{lang().COMMENTS}}</label>
-                            <div contenteditable="false" style="height:83px;overflow-y: auto" readonly class="form-control" [innerHTML]="memoText"></div>
+                            <div contenteditable="false" style="height:83px;overflow-y: auto" readonly class="form-control" [innerHTML]="memoText()"></div>
                             <tip-attachment-bar
                                 [lang]="lang()"
-                                [(settings)]="attachmentSettings">
+                                [settings]="attachmentSettings()">
                             </tip-attachment-bar>
                         </div>
                     </div>

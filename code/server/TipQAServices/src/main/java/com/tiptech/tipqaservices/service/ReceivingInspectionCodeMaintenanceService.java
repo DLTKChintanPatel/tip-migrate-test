@@ -441,7 +441,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             if("F".equals(riSetup.getReqCritApproval())){
                 riCriteria.setDateApproved(now);
                 riCriteria.setCritStatus("A");
-                riCriteria.setApprovedBy("system");
+                riCriteria.setApprovedBy(userInfo.getLoginId());
                 riCriteria.setIsApprovedByModified("F");
             } else if(!isNull(riCriteria.getIsApprovedByModified()) && riCriteria.getIsApprovedByModified().equals("T")) {
                 riCriteria.setDateApproved(now);

@@ -4492,7 +4492,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 e.component.selectRowsByIndexes( [0] );
                 let BOMPartRevRowSelectedData = e.component.getSelectedRowsData()[0];
                 if ( BOMPartRevRowSelectedData ) {
-                    this.newTcRecord.update(n => ({...n, traceBomPartRev: BOMPartRevRowSelectedData.ulPartRev}));
+                    this.newTcRecord.update(n => ({
+                        ...n,
+                        traceBomPartRev: BOMPartRevRowSelectedData.ulPartRev,
+                        selectedBomUlsn: BOMPartRevRowSelectedData.ulsn
+                    }));
                 }
             }
         };
@@ -4500,7 +4504,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 let BOMPartRevRowSelectedData = e.data;
                 if ( BOMPartRevRowSelectedData ) {
-                    this.newTcRecord.update(n => ({...n, traceBomPartRev: BOMPartRevRowSelectedData.ulPartRev}));
+                    this.newTcRecord.update(n => ({
+                        ...n,
+                        traceBomPartRev: BOMPartRevRowSelectedData.ulPartRev,
+                        selectedBomUlsn: BOMPartRevRowSelectedData.ulsn
+                    }));
                 }
             }
         };
@@ -4508,12 +4516,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     cancelBomPartRevModal() {
-        this.newTcRecord.update(n => ({...n, traceBomPartRev: null}));
+        this.newTcRecord.update(n => ({...n, traceBomPartRev: null, selectedBomUlsn: 0}));
     }
 
     okBomPartRevModal() {
         if (this.newTcRecord().traceBomPartRev) {
 
+            hideModal('#bomPartRevModal');
             this.newTcRecord.update(n => ({...n, skipBomUpperLevelValidation: true}));
             this.createIndependentTc();
         } else {

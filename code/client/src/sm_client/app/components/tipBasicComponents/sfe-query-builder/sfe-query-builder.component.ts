@@ -282,14 +282,14 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         let column: TipQaUiElement = {
                 ...blankElement,
                 elementType:        "dropdownOper",
-                displayLabelID:     'BLANK',
+                displayLabelID:     'COLUMN_ELEMENT',
                 dropdownselection:  "columns",
                 ngChangeEvent:      this.columnChangeEvent.bind(this),
             };
         let operation: TipQaUiElement = {
                 ...blankElement,
                 elementType:        "dropdownOper",
-                displayLabelID:     'BLANK',
+                displayLabelID:     'OP_ELEMENT',
                 dataSourceName:     "opsrc",
                 width:              'col-xs-12 col-sm-6 col-md-4 com-sm-2',
                 ngChangeEvent:      this.operationChangeEvent.bind(this),

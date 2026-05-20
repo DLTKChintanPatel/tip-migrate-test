@@ -73,6 +73,7 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
             this.generalDataObj = lodash.cloneDeep(this.copyGeneralData);
             this.setIsCurrentScreenViewOnly();
+            this.refreshDataSource.update(val => val + 1);
         });
         
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {

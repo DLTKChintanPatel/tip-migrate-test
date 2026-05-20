@@ -206,7 +206,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     selectBOMPartRevContainer: string;
     readonly bomPartRevGridConfig = signal<TipGridConfig<any> | null>(null);
     inspectionData: IPInspectionResponseDTOExtended;
-    warningMessage = signal<string>('');
     specificCriteriaDTOList: InspectionCriteriaDTO[];
     readonly inspectorRemarksAttachSettings = signal<TipAttachmentSettings>(null);
     readonly traceHistoryAttachSettings = signal<TipAttachmentSettings>(null);

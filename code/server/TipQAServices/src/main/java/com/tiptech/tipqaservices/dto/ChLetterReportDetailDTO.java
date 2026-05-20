@@ -1,18 +1,14 @@
 // LINT_TAG 682EBD7512ECBE02E6C0968AE45DBBA23E244451CE225C70A3ACB637CB8F8188
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
-
-import java.util.List;
-
 public class ChLetterReportDetailDTO {
 
     private String chLetter;
     private String partNumber;
     private String lotNumber;
-    private List<MemoTextForReportDTO> investigationSummary;
+    private String investigationSummary;
     private String serialNumbers;
-    private List<MemoTextForReportDTO> productComments;
+    private String productComments;
 
     public ChLetterReportDetailDTO() {
     }
@@ -41,11 +37,11 @@ public class ChLetterReportDetailDTO {
         this.lotNumber = lotNumber;
     }
 
-    public List<MemoTextForReportDTO> getInvestigationSummary() {
+    public String getInvestigationSummary() {
         return investigationSummary;
     }
 
-    public void setInvestigationSummary(List<MemoTextForReportDTO> investigationSummary) {
+    public void setInvestigationSummary(String investigationSummary) {
         this.investigationSummary = investigationSummary;
     }
 
@@ -57,11 +53,11 @@ public class ChLetterReportDetailDTO {
         this.serialNumbers = serialNumbers;
     }
 
-    public List<MemoTextForReportDTO> getProductComments() {
+    public String getProductComments() {
         return productComments;
     }
 
-    public void setProductComments(List<MemoTextForReportDTO> productComments) {
+    public void setProductComments(String productComments) {
         this.productComments = productComments;
     }
 }
