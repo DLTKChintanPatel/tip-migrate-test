@@ -422,7 +422,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                  || (this.domain.wiSpecInstLockState.lockedSn > 0 && !this.domain.wiSpecInstLockState.lockedByOther)
                  || this.domain.accessType() != 'E'
                  || (wi.selectedOperationStep && (wi.selectedOperationStep.operationStatus != 'W' && wi.selectedOperationStep.operationStatus != null && wi.selectedOperationStep.operationStatus != 'A'))
-                 || (wi.selectedWo && (wi.selectedWo.manufacturingPlanRequired == 'T' && wi.selectedWo.planApprovalStatus == 'APPROVED'))
+                 || (wi.selectedWo && wi.selectedWo.planApprovalStatus == 'APPROVED')
                  || (wi.specificInstructionsHeader && wi.header && (wi.specificInstructionsHeader.workOrder && wi.specificInstructionsHeader.workOrder === wi.header.workOrder && wi.queryType != 'routing'))
                  || (wi.queryType == 'routing' && wi.selectedRouting && wi.selectedRouting.planNumber !== 0)
                  || this.hasChangeEventParent()
