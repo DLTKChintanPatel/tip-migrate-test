@@ -780,6 +780,11 @@ public class AdvProductQualityService extends BaseDAO {
         ResultDTO response = new ResultDTO();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(req.getBusinessUnit());
+        if (req.getBusinessUnit() == null || !req.getBusinessUnit().equals(userInfo.getBusinessUnit())) {
+            response.setSuccess(false);
+            response.setMessage("NOT_AUTHORIZED");
+            return response;
+        }
 
         RecordLockingResponseDTO lock = recordLockingService.lockRecord(req.getApqsn(), "APQ", userInfo.getLoginId(), req.getBusinessUnit(), false);
         if (!lock.isSuccess()) {
