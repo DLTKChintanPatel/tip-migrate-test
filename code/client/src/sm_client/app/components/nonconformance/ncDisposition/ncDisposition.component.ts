@@ -3560,9 +3560,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     /**Set screen in view only mode */
     setScreenViewOnly(canEditThisStatus: boolean): void {
         this.setIsStatusViewOnly(true, canEditThisStatus);
-        this.dispositionAttachSettings.isViewOnly = true;
-        this.standardDispoAttachSettings.isViewOnly = true;
-        this.investigationAttachSettings.isViewOnly = true;
+        this.dispositionAttachSettings = { ...this.dispositionAttachSettings, isViewOnly: true };
+        this.standardDispoAttachSettings = { ...this.standardDispoAttachSettings, isViewOnly: true };
+        this.investigationAttachSettings = { ...this.investigationAttachSettings, isViewOnly: true };
         this.combinedArrayOfAllSection.set([ this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView(), this.childView(), this.popupView() ]);
         uiLayoutUtils.setScreenViewOnly(this.combinedArrayOfAllSection());
         this.isQtyReadOnly.set(true);
