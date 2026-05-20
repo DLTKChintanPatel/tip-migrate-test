@@ -1,5 +1,5 @@
 import $log from 'hlog';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef, input } from "@angular/core";
+import { ChangeDetectorRef, Component, EventEmitter, inject, Input, OnInit, Output, ViewChild, ElementRef, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -95,6 +95,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     disableSecondary: boolean;
     openedReassignModal: boolean = false;
     newWhoRespName: string;
+    private cdr = inject(ChangeDetectorRef);
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.assigneeFindForm = {}
@@ -848,6 +849,9 @@ export class ReassigneeFindFormComponent implements OnInit {
                         this.setNewWhoRespName(assigneeRowData);
                         this.isNewAssigneeValid = true;
                     }
+                    // Bug 2673315: flush pending bindings before jQuery shows the modal, otherwise the
+                    // OK button renders with its stale [disabled]=true from when isNewAssigneeValid was false.
+                    this.cdr.detectChanges();
                     ($(this.reassignModel.nativeElement) as any).modal('show');
                     this.isFromCC = false;
                 }
