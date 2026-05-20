@@ -147,7 +147,9 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
                 let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.clear();
+                this.domain.dataChanged = false;
+                this.domain.newRecord = false;
+                this.domain.originalRecord = {};
                 this.domain.originalGridData = data.gageRRAnalysisList;
                 this.domain.currentGridResults = data.gageRRAnalysisList;
                 this.domain.currentSelectedRecord = {};

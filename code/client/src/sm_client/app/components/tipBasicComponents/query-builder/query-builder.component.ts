@@ -1103,7 +1103,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     getSavedQueryByName(name: string): QueryRecord|null {
-        return this.savedQueries.find((q) => q.name === name);
+        let trimmedName = name ? name.trim() : name;
+        return this.savedQueries.find((q) => (q.name ? q.name.trim() : q.name) === trimmedName);
     }
 
     applyMenuItemAccess() {
@@ -1645,6 +1646,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     saveQuery(): void {
+        this.newQuery.name = this.newQuery.name ? this.newQuery.name.trim() : this.newQuery.name;
+
         if (!this.newQuery.name) {
 			this.showWarningMessage("QUERY_NAME_IS_BLANK");
             return;
