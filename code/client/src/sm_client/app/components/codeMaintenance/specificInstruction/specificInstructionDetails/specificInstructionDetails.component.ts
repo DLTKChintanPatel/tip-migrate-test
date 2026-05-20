@@ -83,6 +83,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     isSpecificInstructionCommentUpdated = signal<boolean>(false);
     originalRStatus = signal<string>('');
     readonly refreshDataSource = signal<number>(0);
+    private loadSpecificInstrucionGeneration = 0;
     visibleAttachmentSettings: any = null;
     specificInstructionAttachmentSettings: any = null;
     specificInstructionAuditTrailListGridContainer: string;
@@ -664,6 +665,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 isViewOnly: this.domain.screenIsViewOnly() || this.domain.isSpecficInstructionAddToPlan() || this.specificInstructionRecord.businessUnit != this.userData.businessUnit
             };
         }
+        this.refreshDataSource.update(v => v + 1);
         if (this.domain.screenIsViewOnly() || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
             setTimeout(() => {
                 this.tinyMceEditor()?.editor.getBody()?.setAttribute('contenteditable', 'false');
@@ -1006,8 +1008,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     loadSpecificInstrucion(instruction?: any): Promise<void> {
+        const currentGen = ++this.loadSpecificInstrucionGeneration;
         let promise = Promise.resolve();
-        this.specificInstructionRecord.specificInstruction = "";
+        this.specificInstructionRecord = { ...this.specificInstructionRecord, specificInstruction: "" };
+        this.domain.currentSelectedSpecificInstructionRecord.set(this.specificInstructionRecord);
         instruction = instruction ? instruction : this.specificInstructionRecord;
         if (instruction) {
             let specificInstrucionRequestDto = {
@@ -1020,18 +1024,24 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 cleanTinyMCEEditor(this.tinyMceEditor());
                 promise = firstValueFrom(this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto ))
                     .then( data => {
+                        if (currentGen !== this.loadSpecificInstrucionGeneration) {
+                            return;
+                        }
                         this.isSpecificInstructionCommentUpdated.set(false);
                         data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
                         this.firstLoad.set(true);
-                        this.specificInstructionRecord.specificInstruction = '';
+                        this.specificInstructionRecord = { ...this.specificInstructionRecord, specificInstruction: '' };
+                        this.domain.currentSelectedSpecificInstructionRecord.set(this.specificInstructionRecord);
                         this.partitionedHtmlStringsAndSpanIds.set(divideHtmlStringIntoSegmentsBySpan(data.memoHtml));
+                        this.refreshDataSource.update(v => v + 1);
                         this.domain.cancelDataModified(this);
                         cleanTinyMCEEditor(this.tinyMceEditor());
                         return this.loadElements(instruction);
                     } );
             } else {
                 cleanTinyMCEEditor(this.tinyMceEditor());
-                this.specificInstructionRecord.specificInstruction = '';
+                this.specificInstructionRecord = { ...this.specificInstructionRecord, specificInstruction: '' };
+                this.domain.currentSelectedSpecificInstructionRecord.set(this.specificInstructionRecord);
                 this.domain.cancelDataModified(this);
             }
             this.domain.isDataModified.set(false);
@@ -1108,7 +1118,13 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.domain.saveDataDisable.set(true);
                         this.domain.auditTrailDisable.set(false);
                         this.domain.isCopyHeaderDisable.set(true);
-                        data.snSpecificInstruction.specificInstruction = this.updateHtml5ToSave();
+                        // Preserve the editor's full-UI HTML (with rendered data-segment widgets) in the local record
+                        // so the [(ngModel)] two-way binding doesn't push stripped placeholder-only HTML back into
+                        // the editor and visually wipe the data segments. The server already received the stripped
+                        // HTML via the `specificInstructionCommentText` param. Reading directly from the editor
+                        // avoids relying on a potentially-stale specificInstructionRecord under OnPush.
+                        const editorFullUiHtml = this.tinyMceEditor()?.editor?.getContent();
+                        data.snSpecificInstruction.specificInstruction = editorFullUiHtml ?? this.specificInstructionRecord.specificInstruction ?? '';
                         this.specificInstructionRecord = data.snSpecificInstruction;
                         if (this.currentInstOpPk()) {
                             this.specificInstructionRecord.goperationPk = this.currentInstOpPk();
@@ -1129,6 +1145,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.domain.currentSelectedSpecificInstructionRecord.set(this.specificInstructionRecord);
                         this.domain.currentRecordIndex.set(this.domain.currentSpecificInstructionGridResults().findIndex(item => item.snSpecInstructionsPk === this.specificInstructionRecord.snSpecInstructionsPk));
                         this.originalSpecificInstruction.set(lodash.cloneDeep( this.specificInstructionRecord ));
+                        // Keep partitionedHtmlStringsAndSpanIds in sync with the canonical stripped HTML
+                        // that was sent to the server (not the editor's full-UI HTML now held in the record).
+                        this.partitionedHtmlStringsAndSpanIds.set(divideHtmlStringIntoSegmentsBySpan(this.updateHtml5ToSave() || ''));
+                        this.refreshDataSource.update(v => v + 1);
                         //this.loadSpecificInstrucion();
                         this.checkForEditable();
                         this.domain.isSpecficInstructionAddToPlan.set(false);
