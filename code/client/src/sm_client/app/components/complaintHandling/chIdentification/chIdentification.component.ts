@@ -1617,6 +1617,7 @@ constructor(
             "bindValue":               "chSummary",
             "ngChangeEvent":           this.dataModified.bind(this),
             "zoomMemoEvent":           this.zoomMemoEvent.bind(this),
+            "onZoomClose":             () => this.refreshDataSource.update(v => v + 1),
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,

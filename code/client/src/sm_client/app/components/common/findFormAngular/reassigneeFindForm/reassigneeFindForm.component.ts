@@ -52,7 +52,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     @Input() showCCLoginFld: boolean;
     @Input() parentType: any;
     @Input() includeInactive: boolean;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<any>();
     @Output() onReassign= new EventEmitter<ReassignParams>();
     multiSelect: boolean = false;
     assigneeFindForm: PersonApprGrpFindFormDataType;
@@ -754,7 +754,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                     // let dataGridApp = getGridInstance(this.assigneeListGridContainer);
                     // let selectedRows = dataGridApp.getSelectedRowsData();
                     this.parentScope.approvalGroupFindFormGridClickOK(rows);
-                } else if (this.parentScope.isCreateApprovalGroup) {
+                } else if (typeof this.parentScope.isCreateApprovalGroup === 'function' ? this.parentScope.isCreateApprovalGroup() : this.parentScope.isCreateApprovalGroup) {
                     if (this.fromModuleScreen == "CA_APPROVALS" || this.fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") {
                         if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
                             this.getAppIds();
@@ -780,7 +780,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                             this.parentScope.createCMApprovalGroup(this.newWhoResp, this.newWhoResp);
                         }
                     }
-                } else if (this.parentScope.addApprovalGrp) {
+                } else if (typeof this.parentScope.addApprovalGrp === 'function' ? this.parentScope.addApprovalGrp() : this.parentScope.addApprovalGrp) {
                     if (this.fromModuleScreen == "CA_APPROVALS" || this.fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") {
                         this.parentScope.createCAApprovalGroup(this.newWhoResp);
                     } else if (this.fromModuleScreen == "NC_APPROVALS" || this.fromModuleScreen == "NC_APPROVALS_NO_DEFAULT") {
@@ -815,7 +815,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                     this.parentScope.approvalGroupClickOk(this.newWhoResp);
                 } else if (this.fromModuleScreen == "APPROVAL_FIND_FORM") {
                     // angular.element('#findAssigneeModel').modal('hide');
-                    this.parentScope.approvalGroupClickOk(assigneeRowData);
+                    this.onOkClicked.emit(assigneeRowData);
                 } else if (this.fromModuleScreen == 'RI') {
                     this.parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
                     // angular.element('#findAssigneeModel').modal('hide');
@@ -1067,18 +1067,18 @@ export class ReassigneeFindFormComponent implements OnInit {
             switch (this.fromModuleScreen) {
                 case "NC_APPROVALS":
                 case "NC_APPROVALS_NO_DEFAULT":
-                    if (this.parentScope.addApprovalGrp || this.parentScope.isCreateApprovalGroup) {
+                    if ((typeof this.parentScope.addApprovalGrp === 'function' ? this.parentScope.addApprovalGrp() : this.parentScope.addApprovalGrp) || (typeof this.parentScope.isCreateApprovalGroup === 'function' ? this.parentScope.isCreateApprovalGroup() : this.parentScope.isCreateApprovalGroup)) {
                         this.parentScope.createNCApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
                     }
                     break;
                 case "CH_APPROVALS":
-                    if (this.parentScope.addApprovalGrp || this.parentScope.isCreateApprovalGroup) {
+                    if ((typeof this.parentScope.addApprovalGrp === 'function' ? this.parentScope.addApprovalGrp() : this.parentScope.addApprovalGrp) || (typeof this.parentScope.isCreateApprovalGroup === 'function' ? this.parentScope.isCreateApprovalGroup() : this.parentScope.isCreateApprovalGroup)) {
                         this.parentScope.createCHApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
                     }
                     break;
                 case "CA_APPROVALS":
                 case "CA_APPROVALS_NO_DEFAULT":
-                    if (this.parentScope.addApprovalGrp || this.parentScope.isCreateApprovalGroup) {
+                    if ((typeof this.parentScope.addApprovalGrp === 'function' ? this.parentScope.addApprovalGrp() : this.parentScope.addApprovalGrp) || (typeof this.parentScope.isCreateApprovalGroup === 'function' ? this.parentScope.isCreateApprovalGroup() : this.parentScope.isCreateApprovalGroup)) {
                         this.parentScope.createCAApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
                     }
                     break;
@@ -1089,7 +1089,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                     this.parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
                     break;
                 case "CM_APPROVAL":
-                    if (this.parentScope.addApprovalGrp || this.parentScope.isCreateApprovalGroup) {
+                    if ((typeof this.parentScope.addApprovalGrp === 'function' ? this.parentScope.addApprovalGrp() : this.parentScope.addApprovalGrp) || (typeof this.parentScope.isCreateApprovalGroup === 'function' ? this.parentScope.isCreateApprovalGroup() : this.parentScope.isCreateApprovalGroup)) {
                         this.parentScope.createCMApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
                     }
                     break;

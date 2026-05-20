@@ -2942,6 +2942,19 @@ export class TcDetailService {
                 "dataField":          'workOrder',
                 "caption":            lang['WORK_ORDER'],
                 "calculateCellValue": (data) => data?.workOrder ? data?.workOrder : substWorkOrder
+            },
+            {
+				"id":	'tcDetailGrid104',
+                "alignment": "center",
+                "dataField": 'ulRev',
+                "caption":   lang['BOM_REVISION']
+            },
+            {
+				"id":	'tcDetailGrid105',
+                "alignment": "center",
+                "dataField": 'dateModified',
+                "caption":   lang['DATE_MODIFIED'],
+                "dataType":  'datetime'
             }
 
         ];

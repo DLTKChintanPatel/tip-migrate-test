@@ -1,5 +1,6 @@
 import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, signal, viewChild, effect } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxNumberBoxModule } from 'devextreme-angular/ui/number-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -62,6 +63,7 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
         CommonModule,
         FormsModule,
         DxHtmlEditorModule,
+        DxNumberBoxModule,
         GridComponent,
         TipAttachmentBarComponent,
         ReassigneeFindFormComponent,
@@ -668,7 +670,12 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             this.lockApqRecord(this.apqRecord.apqsn);
             row.taskReopening = row.taskComplete;
             row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
-            this.triggerTaskPlanSave();
+            this.triggerTaskPlanSave().then(() => {
+                const grid = this.apqTaskPlanGrid().getGridInstance();
+                grid.cancelEditData();
+                grid.option('dataSource', this.apqTaskPlanGridData);
+                this.cdr.detectChanges();
+            });
         }
     }
 
@@ -1517,6 +1524,12 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 dataGrid.editCell(rowIndex, "taskSequence");
             });
             return false;
+        }
+        let dataGrid = this.apqTaskPlanGrid().getGridInstance();
+        let key = dataGrid.getKeyByRowIndex(options.rowIndex);
+        let index = this.apqTaskPlanGridData.findIndex(row => row.apqTaskPlanPk === key.apqTaskPlanPk);
+        if (index > -1) {
+            this.apqTaskPlanGridData[index].taskSequence = e.value;
         }
         options.setValue(e.value);
         if (this.domain.lockedSnInCurrentSession() != this.apqRecord.apqsn) {

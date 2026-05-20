@@ -315,7 +315,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     assignGridDataIndexMap: string[] = [];
     associatedWoListGridData: WritableSignal<NcAssocWorkOrder[]> = signal([]);
     associatedWoListGridConfig: WritableSignal<TipGridConfig<NcAssocWorkOrder>> = signal(null);
-    isPrimaryReceiverSelected: boolean = false;
+    isPrimaryReceiverSelected = signal<boolean>(false);
     associatedReceiversGridCanEdit: boolean = false;
     traceByLotGridCanEdit = signal<boolean>(true);
     addNewReceiversFlag: boolean = false;
@@ -2957,10 +2957,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.setElementState("unitOfMeasure", "T", this.ncType.unitOfMeasureValidate, "F");
         this.setElementState("workCenter", this.ncType.lockWorkCntrFld, this.ncType.wcValidate, "F");
         this.setElementState("workSupervisor", this.ncType.lockWorkSupervisorFld, this.ncType.workSupervisorValidate, "F");
-        if (!listNullOrEmpty(this.associatedReceiversGridData()) || (this.ncRecord.ncRecNum && !this.domain.isNcCreating)) {
+        if (!listNullOrEmpty(this.associatedReceiversGridData()) || (this.ncRecord.ncRecNum && !this.domain.isNcCreating())) {
             this.lookUpUIElementById.get("ncRecNum").isReadOnly = true;
         }
-        this.lookUpUIElementById.get("ncRecNum").isAddButtonEnable = this.ncType.allowMultipleReceivers == "T" && !this.domain.isNcCreating ? true : false;
+        this.lookUpUIElementById.get("ncRecNum").isAddButtonEnable = this.ncType.allowMultipleReceivers == "T" && !this.domain.isNcCreating() ? true : false;
         if (this.lookUpUIElementById.get("ncRecNum").isAddButtonEnable) {
             this.lookUpUIElementById.get("ncRecNum").isAssociatedAddDeleteEnable = true;
             if (!this.ncRecord || (this.ncRecord && (
@@ -6619,8 +6619,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
                 this.injectPrimaryReceiverAndSort();
 
-                this.currentAssocReceiver = this.associatedReceiversGridData[0];
-                this.isPrimaryReceiverSelected = (this.currentAssocReceiver?.receiverNum === this.ncRecord?.ncRecNum);
+                this.currentAssocReceiver = this.associatedReceiversGridData()[0];
+                this.isPrimaryReceiverSelected.set(this.currentAssocReceiver?.receiverNum === this.ncRecord?.ncRecNum);
             }
         });
     }
@@ -6644,7 +6644,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         gridConfig.onRowClick = (e) => {
             this.currentAssocReceiver = e.data;
-            this.isPrimaryReceiverSelected = (this.currentAssocReceiver?.receiverNum === this.ncRecord?.ncRecNum);
+            this.isPrimaryReceiverSelected.set(this.currentAssocReceiver?.receiverNum === this.ncRecord?.ncRecNum);
         };
 
         return gridConfig;
@@ -6752,8 +6752,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let ncMultipleReceiverList = [];
         for (let i = 0; i < this.associatedReceiversGridData().length; i++) {
             // Skip the primary receiver — it's the main NC record's receiver, stored on NONCONFORM.RECEIVER_NUM, NOT in NC_MULTIPLE_RECEIVERS
-            if (this.associatedReceiversGridData[i].receiverNum === this.ncRecord.ncRecNum
-                && this.associatedReceiversGridData[i].ncMultipleReceiversPk === 0) {
+            if (this.associatedReceiversGridData()[i].receiverNum === this.ncRecord.ncRecNum
+                && this.associatedReceiversGridData()[i].ncMultipleReceiversPk === 0) {
                 continue;
             }
             let ncMutipleReceivers: NcMultipleReceivers = {

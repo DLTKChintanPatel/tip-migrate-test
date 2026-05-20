@@ -11,6 +11,7 @@ import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { DxTextBoxModule } from "devextreme-angular";
 import { getRestrictSupplierParamInfoObj, getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -37,7 +38,8 @@ export type SubscriptionParentInfo = {
         CommonModule,
         FormsModule,
         GridComponent,
-        LoginIdFindFormComponent
+        LoginIdFindFormComponent,
+        DxTextBoxModule
     ]
 })
 export class TipProcessSubscriptionComponent implements OnInit {

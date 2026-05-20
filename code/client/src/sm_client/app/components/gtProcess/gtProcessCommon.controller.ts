@@ -606,6 +606,8 @@ export class GtProcessCommonController extends BaseComponentController {
                 this.dynamicPrefixType.set(this.calibrationTypeList().find(x => x.id === 'I'));
                 this.initModalLabel.set(this.lang().SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc : "" ));
                 this.typeLabel.set((this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc + " " : "") + this.lang().TYPE);
+                this.temperature.set(null);
+                this.humidity.set(null);
                 showModal('#initCalModal');
             } else {
                 this.runPreviewCrit();

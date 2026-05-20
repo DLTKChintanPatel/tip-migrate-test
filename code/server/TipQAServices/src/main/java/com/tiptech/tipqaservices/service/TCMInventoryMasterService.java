@@ -1716,6 +1716,7 @@ public class TCMInventoryMasterService {
             tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
 
             TcmInventoryRequalification requalification = request.getRequalificationRecord();
+            stampRequalificationTimeOfDay(requalification);
             if(request.isCommentUpdated()) {
                 requalification.setCommentMtsn(memoService.saveMemo("TCM", request.getBusinessUnit(), request.getCommentText(), 0L));;
             }
@@ -3260,6 +3261,28 @@ public class TCMInventoryMasterService {
         }
 
         return response;
+    }
+
+    // Bug 2664217: stamp current time-of-day on dateOfRequalification so audit trail shows real save moment while preserving back-dating
+    private void stampRequalificationTimeOfDay(TcmInventoryRequalification requalification) {
+        if (requalification == null) {
+            return;
+        }
+        Calendar now = Calendar.getInstance();
+        requalification.setDateOfRequalification(combineWithCurrentTimeOfDay(requalification.getDateOfRequalification(), now));
+    }
+
+    private Date combineWithCurrentTimeOfDay(Date pickedDate, Calendar now) {
+        if (pickedDate == null) {
+            return null;
+        }
+        Calendar picked = Calendar.getInstance();
+        picked.setTime(pickedDate);
+        picked.set(Calendar.HOUR_OF_DAY, now.get(Calendar.HOUR_OF_DAY));
+        picked.set(Calendar.MINUTE, now.get(Calendar.MINUTE));
+        picked.set(Calendar.SECOND, now.get(Calendar.SECOND));
+        picked.set(Calendar.MILLISECOND, now.get(Calendar.MILLISECOND));
+        return picked.getTime();
     }
 
     private void populateEnhancedRequalificationFields(TcmInventoryRequalification requalificationRec, TcmInventoryRequalification enhancedFields) {

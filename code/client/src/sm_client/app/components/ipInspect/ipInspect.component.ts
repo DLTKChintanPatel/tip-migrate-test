@@ -1109,7 +1109,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             };
 
             this.ipInspectService.getNotCompleteSnOperations( openParams ).subscribe( data =>{
-                this.warningMessage = "";
+                this.warningMessage.set("");
                 this.additionalDataMessage = "";
                 if ( data.snOperationList.length > 0 ) {
                     let snOpList = sortSerialNum( data.snOperationList );
@@ -1140,7 +1140,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                         }
                     }
                     if ( this.additionalDataMessage != "" ) {
-                        this.warningMessage += this.lang().SN_OPERATIONS_NOT_COMPLETED;
+                        this.warningMessage.set(this.warningMessage() + this.lang().SN_OPERATIONS_NOT_COMPLETED);
                         showModal("notCompleteSnOperations");
                     }
                 } else {
@@ -1666,9 +1666,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.disOkRemoveSerialBtn.set(this.numberOfSn() == 0);
             getGridInstance(this.traceBySerialGridContainer).refresh();
         } else {
-            this.warningMessage = this.lang().PLEASE_SELECT_THE_SERIAL_NUMBER;
+            this.warningMessage.set(this.lang().PLEASE_SELECT_THE_SERIAL_NUMBER);
             // angular.element('#warningMessNcIdent').modal('show');
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -1925,9 +1925,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 return firstValueFrom(this.ipInspectService.saveCustomElementDataForIp(params)).then(data => {
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.getVariMessage(message);
+                        this.warningMessage.set(this.getVariMessage(message));
                         // this.displayErrorMessage(this.warningMessage);
-                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     return Promise.resolve([]);;
                 });

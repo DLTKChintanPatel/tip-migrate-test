@@ -61,7 +61,7 @@ public class GtToolCriteriaDAO extends BaseDAO{
         sql.append(" cal.CRIT_DESC, \n");
         sql.append(" cal.BLANK_INST_MTSN, \n");
         sql.append(" num.NUM_RESULT_SN, num.MEASURE, num.R_STATUS, num.PIECE, num.ATTRIBUTE, num.MEASUREMENT_TYPE, \n");
-        sql.append(" num.WHO_MODIFIED, num.DATE_MODIFIED, num.ACTION_CODE, num.FINDING_CODE, num.GT_NUM_RESULT_PK, num.DISPLAY_NUMBER, \n");
+        sql.append(" COALESCE(num.WHO_MODIFIED, cal.LOGIN_ID), COALESCE(num.DATE_MODIFIED, cal.REVISION_DATE), num.ACTION_CODE, num.FINDING_CODE, num.GT_NUM_RESULT_PK, num.DISPLAY_NUMBER, \n");
         sql.append(" crit.TOLERANCE_TYPE, \n");
         sql.append(" spec.TOLERANCE_TYPE as SPEC_TOL_TYPE, \n");
         sql.append(" cal.TARGET, \n");
