@@ -69,6 +69,8 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     gtLocationList: GtLocationResponseDTO[];
     assetToStockRoomLocationGridHelper: GridHelper;
     tabViewOnly: boolean;
+    private checkboxEditPending: boolean = false;
+    private domainWasEditedBeforeCheckboxChange: boolean = false;
 
     assetToStockRoomLocationGridComponent = viewChild.required<GridComponent>(GridComponent);
     readonly refreshDataSource = signal<number>(0);
@@ -115,6 +117,8 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         });
 
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
+            this.checkboxEditPending = false;
+            this.domainWasEditedBeforeCheckboxChange = false;
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
         });
         this.firstLoad = true;
@@ -137,12 +141,28 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
 
     useAssetToStockLocRelCheckBoxClick() {
         if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
-            this.domain.recordIsEdited();
-            this.lockGtMasterRecord(this.domain.currentSelectedRecord().toolNum);
+            const originalValue = this.domain.currentSelectedRecord().useAssetStockLocRel;
+            const newValue = this.domain.gtMaster.useAssetStockLocRel;
+            if (newValue !== originalValue) {
+                if (!this.checkboxEditPending) {
+                    this.checkboxEditPending = true;
+                    this.domainWasEditedBeforeCheckboxChange = this.domain.recordEdited();
+                }
+                this.domain.recordIsEdited();
+                this.lockGtMasterRecord(this.domain.currentSelectedRecord().toolNum);
+            } else if (this.checkboxEditPending) {
+                this.checkboxEditPending = false;
+                if (!this.domainWasEditedBeforeCheckboxChange) {
+                    this.domain.saveCancel();
+                    this.unlockGtMaster(this.domain.gtMaster.toolNum);
+                }
+            }
         }
     }
 
     loadData() {
+        this.checkboxEditPending = false;
+        this.domainWasEditedBeforeCheckboxChange = false;
         this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
         this.getAssetToStockRoomLocationRelList();
     }
