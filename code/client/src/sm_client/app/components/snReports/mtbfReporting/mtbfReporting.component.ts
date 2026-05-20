@@ -286,7 +286,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
 
     openPartFind () {
         let params = {
-            "forceAvailableForMtbf": true
+            "forceAvailableForMtbf": 'T'
         };
         this.partNumberFindFormComponent.loadComponent()
         .then(component => {
