@@ -223,6 +223,10 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
                 return false;
         }
     });
+    isDifferentBusinessUnit = computed(() => {
+        const currentRecord = this.domain.currentSelectedRecord();
+        return !!(currentRecord?.businessUnit && currentRecord.businessUnit !== this.userData?.businessUnit);
+    });
 
     constructor(apqVoidFormService: ApqVoidFormService, apqVoidDomain: ApqVoidDomain, tipSharedService: TipSharedService, router: Router) {
         super("apqVoidForm", apqVoidDomain, tipSharedService, router);
@@ -344,9 +348,12 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
     }
 
     removeCurrentRecord() {
+        const removedRecord = this.domain.currentSelectedRecord();
         const gridData = [...this.domain.originalGridData()];
         gridData.splice(this.domain.currentRecordIndex(), 1);
         this.domain.originalGridData.set(gridData);
+        const updatedResults = this.domain.currentGridResults().filter(item => item !== removedRecord);
+        this.domain.currentGridResults.set(updatedResults);
 
         if ( gridData.length > 0 ) {
             this.domain.currentRecordIndex.set(0);
