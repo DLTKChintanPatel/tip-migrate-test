@@ -36,7 +36,6 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
     constructor(cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, router: Router) {
         super("cmType", cmTypeDomain, cmTypeService, tipSharedService, router);
         this.domain = cmTypeDomain;
-        this.domain.isStyleEngineering = false;
     }
 
     ngOnInit(): void {
