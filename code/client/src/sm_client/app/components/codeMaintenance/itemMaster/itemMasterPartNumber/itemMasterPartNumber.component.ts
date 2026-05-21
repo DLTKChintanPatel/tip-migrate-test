@@ -146,6 +146,18 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     adminDrawerView = signal<TipQaUiElement[]>([]);
     fleetManagementView = signal<TipQaUiElement[]>([]);
 
+    // Bug 2677959: Tick bumped at the end of every updateIntervalControlEnabled run, bound
+    // to the Interval Control tip-qa-ui's [refreshDataSource] input. This follows checklist
+    // item #7 (DevExtreme component refresh) of the TIP signal-migration checklist: OnPush
+    // signal components do NOT auto-refresh when a sibling event mutates flags in place, so
+    // we drive refresh explicitly via a signal-backed [refreshDataSource]. Without this,
+    // mutating intervalControl flags (isReadOnly / isAvailableForMtbfReportingEnabled /
+    // isAddEnabled / isDeleteEnabled / isDisabled / isGridCanEdit) on the existing element
+    // reference does not mark the Interval Control tip-qa-ui dirty when the trigger lives
+    // in a sibling component (Trace by Serial Number / Heat Code / etc.), so the fieldset's
+    // [disabled] binding stays stale on the toggle cycle.
+    intervalControlRefreshTick = signal<number>(0);
+
     isFromUIConfiguration: boolean;
     isDataModified: boolean;
     itemMasterRecord: GetItemMasterQueryResponseObject;
@@ -3304,6 +3316,12 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                     let data = dataGrid.getSelectedRowsData();
                     this.lookUpUIElementById.get("intervalControl").isDeleteEnabled = this.itemMasterRecord.intervalControlledItem == 'T' && data && data.length > 0;
                 }
+                // Bug 2677959: bump the tick AFTER mutations so the Interval Control tip-qa-ui
+                // (OnPush) sees its [refreshDataSource] @Input change and re-runs ngOnChanges →
+                // cdr.markForCheck(), re-evaluating [disabled]="element.isReadOnly". Required for
+                // sibling-triggered toggles (Trace by Serial Number) where the event source is a
+                // different tip-qa-ui and CD would otherwise skip the Interval Control view.
+                this.intervalControlRefreshTick.update(v => v + 1);
             }
         }, 0);
     }
