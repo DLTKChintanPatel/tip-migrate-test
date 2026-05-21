@@ -3466,6 +3466,12 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     criteriaClickOk() {
         if (this.critRecordEdited) {
+            this.currentCritRecord = {
+                ...this.currentCritRecord,
+                ...(this.currentCriteriaModalScope as any).domain.record(),
+                requiredToolsList: (this.currentCriteriaModalScope as any).domain.requiredToolsList(),
+                charDimensionProperties: JSON.stringify((this.currentCriteriaModalScope as any).domain.charDimProperties())
+            };
             this.critRecordList[this.currentBubbleRowIndex] = this.currentCritRecord;
             this.updateBubbleCritRecordList(this.currentBubbleRecord, this.critRecordList);
             this.currentCriteriaModalScope.clearFlags();
