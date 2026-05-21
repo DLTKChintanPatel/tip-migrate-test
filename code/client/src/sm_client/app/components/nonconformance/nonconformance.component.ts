@@ -711,7 +711,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
         let selectedNcType = [];
         if (this.processReport.reportOption == "selectedCurNc") {
-            selectedNcType.push(this.domain.getNcData().ncType);
+            selectedNcType.push(this.domain.getNcData()?.ncType ?? this.domain.headerInfo()?.ncType);
         } else if (this.processReport.reportOption == "selectedNc") {
             selectedNcType = allSelectedListRows.map(item => item.ncType);
         } else {

@@ -1586,7 +1586,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	forceLoginIdOpen(loginList) {
         this.loginIdContainer = 'loginIdContainer';
         this.loginIdGridConfig = this.getLoginIdGridConfig( this.loginIdContainer, this.forceLoginIdListGrid());
-        this.loginIdGridData = loginList;
+        this.loginIdGridData.set(loginList);
         showModal('#forceLoginIdModal');
     }
 

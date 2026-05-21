@@ -3792,16 +3792,16 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
     showWarningForPassFail(e, value, self, key) {
         if (this.ipType().alwPfEdAftMeas == 'P') {
-            this.warningMessage = this.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE_SOFT_WARNING");
-            this.warningMessage = this.warningMessage.replace("%1%", e.row.data.critCode);
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+            const warningMsg = this.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE_SOFT_WARNING").replace("%1%", e.row.data.critCode);
+            this.warningMessage.set(warningMsg);
+            this.tipSharedService.messageDialogBoxService.show(warningMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 e.component.cancelEditData();
                 this.isUpDownOrEnterKeyPressed = false;
             });
         } else if (this.ipType().alwPfEdAftMeas == 'M') {
-            this.warningMessage = this.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE");
-            this.warningMessage = this.warningMessage.replace("%1%", e.row.data.critCode);
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            const warningMsg = this.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE").replace("%1%", e.row.data.critCode);
+            this.warningMessage.set(warningMsg);
+            this.tipSharedService.messageDialogBoxService.show(warningMsg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.updateValue(e, value, self, key);
                 } else {

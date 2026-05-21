@@ -14,7 +14,7 @@
                         <i class="glyphicon glyphicon-forward noMargin"></i></button>
                     <button id='outByEmployeeButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
                         <i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button id='outByEmployeeButton5' class="btn" title="Delete" [disabled]="!canDeleteTransaction() || userData.gtData.gtPwadmin.allowSubToolDeletion === 'F'"
+                    <button id='outByEmployeeButton5' class="btn" title="Delete" [disabled]="!canDeleteTransaction()"
                         (click)="removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 </div>
             </div>

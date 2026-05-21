@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { Router } from '@angular/router';
@@ -49,7 +49,8 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
     }
 
     constructor(gageRRAppraiserService: GageRRAppraiserService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router,
+                private cdr: ChangeDetectorRef) {
         super("gageRRAppraiser", angularDataService, navigationService, gageRRDomain, tipSharedService, router);
         this.gageRRAppraiserService = gageRRAppraiserService;
         this.angularDataService = angularDataService;
@@ -58,6 +59,14 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
         this.navigationService = navigationService;
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, (event) => {
             this.loadDetails();
+        });
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, (event) => {
+            this.cdr.detectChanges();
+        });
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, (event) => {
+            this.cdr.detectChanges();
         });
 
         $(document).on('wheel', 'input[type=number]', function (e) {
@@ -95,6 +104,7 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
             } else {
                 self.domain.details = data.details;
                 self.domain.origDetails = lodash.cloneDeep(self.domain.details);
+                self.cdr.detectChanges();
             }
         });
     }

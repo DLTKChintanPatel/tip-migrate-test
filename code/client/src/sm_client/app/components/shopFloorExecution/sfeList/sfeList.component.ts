@@ -141,9 +141,25 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             conditionFormat.setupConditionFormat();
         }
         if (this.stateParams.data) {
-            const params = this.stateParams.data.params;
-            this.domain.QEChoice = (params.QEChoice && params.QEChoice != "NO_COND") ? params.QEChoice : this.domain.QEChoice;
-            this.qeQueryBegin(true, params);
+            // Bug 2677585: await sfSessionVarsPromise/clockStatePromise so domain.QEChoice
+            // is populated before qeQueryBegin runs (matches 101911 onQueryPopUpReady gating).
+            Promise.all([this.domain.sfSessionVarsPromise, this.domain.clockStatePromise]).then(() => {
+                const params = this.stateParams.data.params;
+                // Bug 2680598: dashboard nav with pre-built conditions bypasses
+                // qeQueryBegin (its param spread caused server rejection) and populates the top QE box.
+                if (params.queryType && params.conditions && !params.QEChoice) {
+                    if (params.qeBoxChoice) {
+                        this.domain.QEChoice = params.qeBoxChoice;
+                    }
+                    if (params.qeBoxValue && this.domain.parentScope?.QEValue) {
+                        this.domain.parentScope.QEValue.set(params.qeBoxValue);
+                    }
+                    this.setupCustomStoreForQuery(params);
+                    return;
+                }
+                this.domain.QEChoice = (params.QEChoice && params.QEChoice != "NO_COND") ? params.QEChoice : this.domain.QEChoice;
+                this.qeQueryBegin(true, params);
+            });
         }
     }
 
@@ -840,7 +856,20 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         Promise.all([this.domain.sfSessionVarsPromise, this.domain.clockStatePromise]).then(() => {
             let runDefault: TipBooleanType = 'F';
             if (this.stateParams.data) {
-                // do nothing, dashboard query is handled in ngAfterViewInit
+                // Bug 2680598: populate query builder UI from dashboard-supplied conditions
+                // dashboard callers go through the original path unchanged.
+                const dashParams = this.stateParams.data.params;
+                if (dashParams?.queryType && dashParams?.conditions && !dashParams?.QEChoice) {
+                    const queryBuilder = this.sfeQueryBuilderComponet();
+                    if (queryBuilder) {
+                        queryBuilder.setCurrentQuery({
+                            conditions: dashParams.conditions,
+                            showGroupOp: dashParams.showGroupOp
+                        } as any);
+                        queryBuilder.prepareUIFields();
+                    }
+                }
+                return;
             } else if (!objectIsEmpty(this.domain.current.lastQuery)) {
                 this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = this.domain.gridStateInfo.selectedHeaderRowIndex != null;
 

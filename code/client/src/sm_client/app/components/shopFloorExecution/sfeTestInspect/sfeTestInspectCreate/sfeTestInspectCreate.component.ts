@@ -813,6 +813,10 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     navigateToCreateNC(ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState): void {
         let params = { "ncCreateObj": ncCreateObj, "nonconformanceListDto": nonconformanceListDto, "ncSerial": ncSerial, "ipStateData": ipStateData, fromState };
+
+        // Store params in sessionStorage to preserve data during navigation
+        sessionStorage.setItem('ncCreateParams', JSON.stringify(params));
+
         //save current state
         this.saveCurrentState();
         this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate'], { "data": params });

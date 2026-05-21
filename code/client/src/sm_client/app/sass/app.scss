@@ -4905,6 +4905,58 @@ div.camera-modal > div.modal-dialog {
     }
 }
 
+/*
+ * Bug 2668148 — "Select/Unselect All checkbox is mixed with Asset Number column".
+ *
+ * Two problems combined caused the visual collision:
+ *
+ * 1. Unlike dxDataGrid, dxTreeList renders multi-select row checkboxes and the
+ *    select-all checkbox INSIDE the first data column (same <td> as the column
+ *    value/caption), as siblings of .dx-treelist-text-content.
+ *
+ * 2. DevExtreme's bundled theme (devExTheme.css) sets `position: absolute` on
+ *    .dx-treelist-cell-expandable .dx-select-checkbox and on
+ *    .dx-treelist-select-all .dx-select-checkbox.  Absolute positioning removes
+ *    the checkbox from normal flow — its siblings lay out as if it weren't there,
+ *    so the checkbox visually overlays the asset-number text and any `margin-*`
+ *    on the checkbox is ignored (no sibling to push).
+ *
+ * Fix: override `position` back to `static` so the checkbox flows inline with
+ * the text/caption, then use `margin-right` to create explicit visual separation.
+ *
+ * Scoped to .dx-treelist selectors only — dxDataGrid uses a dedicated
+ * .dx-command-select column and is structurally unaffected.
+ */
+/* BODY ROWS: drop the inline checkbox out of absolute positioning back into
+ * normal flow, then force inline-block so it sits horizontally next to the
+ * text-content sibling (not stacked above it). */
+.dx-treelist-rowsview .dx-treelist-cell-expandable .dx-select-checkbox {
+    position: static !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    margin-right: 10px !important;
+}
+.dx-treelist-rowsview .dx-treelist-select-checkbox-container,
+.dx-treelist-rowsview .dx-treelist-icon-container.dx-editor-inline-block {
+    margin-right: 10px !important;
+}
+
+/* HEADER: keep DevExtreme's `position: absolute` (which is what their layout
+ * expects), but pad the cell on the left so the absolutely-positioned
+ * select-all checkbox has its own space without overlapping the column caption.
+ * Cell needs `position: relative` so the absolute checkbox is positioned
+ * relative to the cell (its padding area), not the table/body.
+ *
+ * `white-space: nowrap` prevents the "Asset Number" caption from wrapping to
+ * "Asset" / "Number" when the tree list is empty and DevExtreme auto-shrinks
+ * the column based on caption width.  With nowrap, DevExtreme auto-sizes the
+ * column wide enough to fit the full caption + padding on a single line. */
+.dx-treelist-headers td.dx-treelist-select-all {
+    position: relative !important;
+    padding-left: 40px !important;
+    white-space: nowrap !important;
+}
+
 .red-bg {
   background: red;
   color: black;
@@ -5121,6 +5173,60 @@ a.title, a > span.title {
       background-color: $theme-blue-color;
       border-radius: 0px !important;
     }
+  }
+}
+
+.dx-gantt {
+  // devExTheme.css sets visibility:hidden on .dx-treelist-empty-space::before (DevExtreme 22.x spacer).
+  // In DevExtreme 24.x dx-treelist-expanded/collapsed are the SAME div, so visibility:hidden hides the icon.
+  .dx-treelist-rowsview .dx-treelist-expanded::before,
+  .dx-treelist-rowsview .dx-treelist-collapsed::before {
+    visibility: visible !important;
+    color: #3178b9 !important;
+  }
+  // Color on the element itself (inherited by ::before for robustness).
+  .dx-treelist-rowsview .dx-treelist-expanded,
+  .dx-treelist-rowsview .dx-treelist-collapsed {
+    color: #3178b9 !important;
+  }
+  // Replace the DXIcons font character with CSS border triangles so the arrow shape is
+  // pixel-accurate regardless of font rendering or transform matrix issues.
+  // Collapsed state → filled DOWN triangle ▼ (task has hidden children, click to expand).
+  .dx-treelist-rowsview .dx-treelist-collapsed::before {
+    content: "" !important;
+    font-size: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    border-left: 5px solid transparent !important;
+    border-right: 5px solid transparent !important;
+    border-top: 7px solid #3178b9 !important;
+    border-bottom: none !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    position: absolute !important;
+  }
+  // Expanded state → filled UP triangle ▲ (children are visible, click to collapse).
+  .dx-treelist-rowsview .dx-treelist-expanded::before {
+    content: "" !important;
+    font-size: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    border-left: 5px solid transparent !important;
+    border-right: 5px solid transparent !important;
+    border-bottom: 7px solid #3178b9 !important;
+    border-top: none !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    position: absolute !important;
+  }
+  // devExTheme.css overrides inline-flex → inline-block on the icon container, breaking DevExtreme 24.x
+  // align-items:center. Without it the ::before at top:0/translateY(-50%) sits above the td boundary
+  // and is clipped by overflow:hidden. Restore flex centering with explicit height.
+  .dx-treelist-rowsview .dx-treelist-icon-container {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 24px !important;
+    max-height: 24px !important;
   }
 }
 

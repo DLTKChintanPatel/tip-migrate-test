@@ -470,8 +470,22 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                 this.domain.recordEdited = false;
                 this.domain.saveDataDisable = true;
                 this.newlyCreatedTmClassSchedulingListData = [];
-                this.memoText = this.selectedRelationKey.memoText;
+                // Re-point selectedRelationKey to the restored row so fields that were
+                // mutated in-place during the edit (notably attachmentGrp, which
+                // tmSchedulingAttachmentSaveEvent writes back onto the row reference)
+                // revert to their pre-edit values. For a cancelled new relation the row
+                // is gone from the restored list, so fall back to an empty key.
+                const previousKey = this.selectedRelationKey?.tmClassSchedulePk;
+                this.selectedRelationKey = previousKey
+                    ? this.tmClassSchedulingListData.find(r => r.tmClassSchedulePk === previousKey) ?? {}
+                    : {};
                 this.newRelation = false;
+                // Rebuild the bar's settings reference against the restored row.
+                // cancelAttachmentBars() (now) clears the core's in-memory attachments
+                // signal and resets its loaded-core marker, so this call drives the next
+                // server reload through the signal-effect chain — re-fetching the row's
+                // genuinely persisted attachments (if any) and keeping it empty otherwise.
+                this.setMemoAndAttachment();
                 let dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
                 dataGrid.refresh();
             });
@@ -592,6 +606,19 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         this.selectedRelationKey.attachmentGrp = event;
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
+        // Mirror the new attachmentGrp into the bound settings reference.
+        // Without this, the parent settings still carries the pre-save attachmentGrp
+        // (typically 0 for a new relation), while the core component has already
+        // recorded the freshly created group in loadedAttachmentCoreSettings.
+        // When the user later downloads the attachment, the wrapper's updateViewingDoc
+        // emits a spread of the (stale) parent settings via [(settings)] two-way
+        // binding; the core then sees attachmentGrp(0) != loaded(grp), reloads with
+        // attachmentGrp=0, and wipes the in-memory attachments — making the just-added
+        // attachment vanish from the Remove popover before save.
+        this.tmSchedulingAttachmentSettings = {
+            ...this.tmSchedulingAttachmentSettings,
+            attachmentGrp: event,
+        };
     }
 
     memoTextModified() {

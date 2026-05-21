@@ -1816,7 +1816,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	forceLoginIdOpen(loginList): void {
         this.loginIdContainer = 'loginIdContainer';
         this.loginIdGridConfig = this.getLoginIdGridConfig( this.loginIdContainer, this.forceLoginIdListGrid());
-        this.loginIdGridData = loginList;
+        this.loginIdGridData.set(loginList);
         showModal('#forceLoginIdModal');
     }
 
