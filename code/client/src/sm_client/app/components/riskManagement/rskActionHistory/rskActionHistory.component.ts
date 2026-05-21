@@ -47,7 +47,7 @@ export class RskActionHistoryComponent extends RiskManagementCommonController im
     rskRecord: ExtendedRskRecord;
     commentsAttachSettings: TipAttachmentSettings;
     currentActionHistoryComments: string;
-    departmentMap: Map<string, string>;
+    departmentMap: Map<string, string> = new Map();
 
     @ViewChild(GridComponent) rskActionHistoryGrid: GridComponent;
     @ViewChild(DxHtmlEditorComponent) commentHtmlEditor: DxHtmlEditorComponent;
