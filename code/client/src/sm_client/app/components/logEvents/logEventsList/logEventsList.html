@@ -8,7 +8,7 @@
 <ng-template #plannerViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.data" class="glyphicon glyphicon-info-sign"
-           (click)="drilldownPlanner(options.data.partPlanner)"></i>
+        <i *ngIf="options.data?.partPlanner" class="glyphicon glyphicon-info-sign show-pointer"
+           (click)="drilldownPlanner(options.data)"></i>
     </div>
 </ng-template>
