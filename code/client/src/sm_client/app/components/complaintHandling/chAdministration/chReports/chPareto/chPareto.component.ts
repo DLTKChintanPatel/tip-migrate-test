@@ -22,24 +22,21 @@ import { ChListingReportRequestDTO } from "src/sm_client/app/common/dataservice/
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
-import { PartNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
-import { CustomerFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module';
-import { DepartmentFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.module';
 
 @Component({
-    selector: 'ch-pareto',
-    templateUrl: './chPareto.html',
+	selector: 'ch-pareto',
+	templateUrl: './chPareto.html',
     standalone: true,
     imports: [
         CommonModule,
         TipDownloadFileComponent,
         TipDateFieldModule,
         FormsModule,
-        LoginIdFindFormModule,
-        PartNumberFindFormModule,
-        CustomerFindFormModule,
-        DepartmentFindFormModule
-    ],    
+        LoginIdFindFormComponent,
+        PartNumberFindFormComponent,
+        CustomerFindFormComponent,
+        DepartmentFindFormComponent
+    ],
 })
 export class ChPareto extends ChReportsCommonController implements OnInit, OnDestroy {
 
