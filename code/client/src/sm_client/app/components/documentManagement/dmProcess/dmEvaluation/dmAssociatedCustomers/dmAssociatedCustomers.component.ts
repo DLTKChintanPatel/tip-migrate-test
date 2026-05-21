@@ -395,10 +395,11 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
 
     deleteRelation(): void {
         const dmData = this.domain.dmData();
+        const row = this._gridData()[this._selectedRelationIndex()] as any;
         let params: GDmCustomerRel = {
             "dmDocumentPk":     dmData.dmRecord.dmDocumentPk,
-            "gCustomerPk":      this._gridData()[this._selectedRelationIndex()].gcustomerPk,
-            "siteId":           this._gridData()[this._selectedRelationIndex()].siteId,
+            "gCustomerPk":      row.gCustomerPk ?? row.gcustomerPk ?? row.GCustomerPk,
+            "siteId":           row.siteId,
             "businessUnit":     this.userData.businessUnit,
             "whoModified":      this.userData.loginId,
             "dateModified":     dateToFrmtDate(this.todayDate()),
