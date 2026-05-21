@@ -6873,7 +6873,8 @@ public class ShopFloorService {
                 request.getBusinessUnit(),
                 temperatureControlledMaterialDAO.getMaxImSetupRevision(request.getBusinessUnit())));
         List <GSnTransactions> gSnTransactionsList = new ArrayList<>();
-        if(isSerialFromHost) {
+        // Bug 2650789: broaden the SN-query gate for Deltek-integrated BUs.
+        if(isSerialFromHost || isUsingDeltekInterface) {
             gSnTransactionsList = shopFloorDAO.getSnTransactionRecords(request, commonStockPlanningGroup, isUsingDeltekInterface);
         }
         List <GLotTransactions> gLotTransactionList = shopFloorDAO.getLotTransactionRecords(request, commonStockPlanningGroup, isUsingDeltekInterface);
