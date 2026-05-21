@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.enums.DataSegmentColumns;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.Pair;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.ListUtils;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -1211,12 +1212,12 @@ public class CustomElementDAO extends BaseDAO {
             Session session, String label, String defaultSegmentLabel, String elementType, String businessUnit, String appliesToOperation,
             String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus) {
         return findCustomElements(session, label, defaultSegmentLabel, elementType, Arrays.asList(businessUnit), appliesToOperation,
-                appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq, appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, RStatus);
+                appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq, appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, RStatus, null);
     }
 
     public List<GUiElements> findCustomElements(
             Session session, String label, String defaultSegmentLabel, String elementType, List<String> businessUnits, String appliesToOperation,
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus) {
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus, List<String> elementTypeList) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                     "FROM G_UI_ELEMENTS A\n");
@@ -1324,6 +1325,8 @@ public class CustomElementDAO extends BaseDAO {
         }
         if(!isNullorEmpty(elementType)){
             sql.append(" AND X.ELEMENT_TYPE = :elementType \n");
+        } else if(CollectionUtils.isNotEmpty(elementTypeList)){
+            sql.append(" AND X.ELEMENT_TYPE IN (:elementTypeList) \n");
         }
         if(!isNullorEmpty(machineCapable)) {
             if("T".equals(machineCapable)) {
@@ -1365,6 +1368,8 @@ public class CustomElementDAO extends BaseDAO {
         }
         if(!isNullorEmpty(elementType)){
             query.setParameter("elementType", elementType);
+        } else if(CollectionUtils.isNotEmpty(elementTypeList)){
+            query.setParameterList("elementTypeList", elementTypeList);
         }
         if(!isNullorEmpty(appliesToOperation)){
             query.setParameter("appliesToOperation", appliesToOperation);
