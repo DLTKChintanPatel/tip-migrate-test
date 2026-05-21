@@ -4015,7 +4015,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append("left join g_item_master prt on prt.part_number = fr.part_number and prt.BUSINESS_UNIT in ( :buList ) \n");
         sql.append("left join ac_ids usr1 on usr1.LOGINID = fr.COMPLETED_BY \n");
         sql.append("left join ac_ids usr2 on usr2.LOGINID = fr.REVIEWED_BY \n");
-        sql.append("left join ip_transact ipt on ipt.WORK_ORDER = rec.WORK_ORDER and ipt.BUSINESS_UNIT = rec.BUSINESS_UNIT and ipt.PART_NUMBER = rec.PART_NUMBER \n");
+        sql.append("left join ip_transact ipt on ipt.IPSN = rec.IPSN and ipt.BUSINESS_UNIT = rec.BUSINESS_UNIT \n");
         sql.append("where fr.business_unit in ( :buList ) \n");
 
         if ( controlInspectionsAtMbu ) {
