@@ -44,13 +44,17 @@
         </div>
         <div class="row">
             <!-- left column-->
-            @if (domain.selectedCriteria()?.attachment) {
+            @if (domain.selectedCriteria()?.attachmentGrpViewable) {
                 <div class="col-xs-12 col-sm-12 col-md-6">
-                    <tip-zoom-zoom-image [fieldName]="domain.selectedCriteria()?.pk" [visibleImage]="inspectionImage()" [lang]="lang()"></tip-zoom-zoom-image>
+                    <div style="height:400px;">
+                        <div id="ipImageDiv" [ngStyle]="{'height':'390px','overflow': 'hidden', 'width':'100%'}">
+                            <img [src]="image" style="height:inherit;display: block; margin-left: auto; margin-right: auto; height: 300px;" />
+                        </div>
+                    </div>
                 </div>
             }
             <!-- right column-->
-            <div class="col-xs-12 col-sm-12 col-md-12" [ngClass]="{'col-md-6': domain.selectedCriteria()?.attachment }">
+            <div class="col-xs-12 col-sm-12 col-md-12" [ngClass]="{'col-md-6': domain.selectedCriteria()?.attachmentGrpViewable }">
                 <div class="row pull-right" [hidden]="resultRemarksExpanded()">
                     <button id='ipInspectInspectButton16' type="button" class="btn btn-default" [hidden]="instructionsExpanded()" (click)="expandInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
                     <button id='ipInspectInspectButton17' type="button" class="btn btn-primary" [hidden]="!instructionsExpanded()" (click)="contractInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
