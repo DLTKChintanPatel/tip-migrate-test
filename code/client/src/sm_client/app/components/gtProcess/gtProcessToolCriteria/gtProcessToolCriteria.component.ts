@@ -228,7 +228,10 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     ngAfterViewInit() : void {
         this.gtToolCriteriaGridDataGridHelper.set(new GridHelper(this.angularDataService, this.gtToolCriteriaGridContainer,
             this.gtToolCriteriaGenericName, this.gtToolCriteriaGrid().getGridInstance()));
-        this.gtToolCriteriaGridConfig.set(this.getGridConfig(this.lang()));
+        const lAfterView = this.lang();
+        if (lAfterView && lAfterView['ATTRIBUTE'] && lAfterView['CRITERIA_STATUS']) {
+            this.gtToolCriteriaGridConfig.set(this.getGridConfig(lAfterView));
+        }
         this.activateCal(this);
         this.loadFindings();
         this.loadActionCodes();
@@ -350,7 +353,10 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             this.cdr.detectChanges();
         }
         $('#resultRemarks').attr('contenteditable', ((!this.screenViewOnly()) ? 'true' : 'false'));
-        this.gtToolCriteriaGridConfig.set(this.getGridConfig(this.lang()));
+        const lAccess = this.lang();
+        if (lAccess && lAccess['ATTRIBUTE'] && lAccess['CRITERIA_STATUS']) {
+            this.gtToolCriteriaGridConfig.set(this.getGridConfig(lAccess));
+        }
         this.gtToolCriteriagridCanEdit.set(!this.screenViewOnly());
     }
 

@@ -21,7 +21,7 @@
                 <button id='caDiscrepancyButton6' class="btn btn-default" [disabled]="isStatusViewOnly || caRecord()?.caStatus != 'NEW'" (click)="clickDelete()" attr.title="{{lang().DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <button id='caDiscrepancyButton7' class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly" attr.title="{{lang().CANCEL}}">
+                <button id='caDiscrepancyButton7' class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly || !domain.getIsCaUpdating()" attr.title="{{lang().CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>

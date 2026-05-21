@@ -310,6 +310,7 @@
           lazy-init="false"
           depends-on="byokConfigurationService">
         <property name="config" ref="delaConfiguration"/>
+        <property name="byokConfigurationService" ref="byokConfigurationService"/>
         <property name="openAIProvider" ref="openAIProvider"/>
         <property name="azureOpenAIProvider" ref="azureOpenAIProvider"/>
         <property name="bedrockProvider" ref="bedrockProvider"/>

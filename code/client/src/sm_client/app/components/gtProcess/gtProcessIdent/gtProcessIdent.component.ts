@@ -77,16 +77,9 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
             $log.info('GT_PROCESS_CHANGED event received - updating UI');
-            // Data loading is now handled by common controller, just update UI
             if (self.criticalView() && self.criticalView().length > 0) {
-                // Update dataSource references to point to the new gtProcessIdent object
-                self.criticalView().forEach(element => {
-                    element.dataSource = self.domain.gtProcessIdent;
-                });
-                self.commentsView().forEach(element => {
-                    element.dataSource = self.domain.gtProcessIdent;
-                });
-                // Update views with the loaded data
+                self.criticalView.update(views => views.map(el => ({ ...el, dataSource: self.domain.gtProcessIdent })));
+                self.commentsView.update(views => views.map(el => ({ ...el, dataSource: self.domain.gtProcessIdent })));
                 self.updateViews(self);
             }
         } );

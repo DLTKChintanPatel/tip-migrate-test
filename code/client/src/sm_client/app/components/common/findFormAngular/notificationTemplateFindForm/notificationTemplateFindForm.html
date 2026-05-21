@@ -20,7 +20,7 @@
                             <a class="list-group-item {{currentSelectedTemplate?.description == template.description ? 'active': ''}}"
                                 style="padding-top:5px; padding-bottom:5px;line-height: 30px;" class="form-group"
                                 (click)="clickOnTemplate(template)"
-                                *ngFor='let template of templateList;trackBy: trackTabBy'>
+                                *ngFor='let template of templateList();trackBy: trackTabBy'>
                                 <div class="row">
                                     <div class="col-xs-12 col-md-12">
                                         {{template.description}}

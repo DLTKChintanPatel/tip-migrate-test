@@ -12,7 +12,7 @@
                            [(ngModel)]="generalDataObj.customerNumber" name="none" autocomplete="off"
                            (focus)="helpModalListener(lang().CUSTOMER, 'Customer', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:0')">
                     <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                          class="form-control-feedback" *ngIf="!currentScreenViewOnly || generalDataObj.gcustomerPk == 0">
+                          class="form-control-feedback" *ngIf="!currentScreenViewOnly && generalDataObj.gcustomerPk == 0">
                             <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>

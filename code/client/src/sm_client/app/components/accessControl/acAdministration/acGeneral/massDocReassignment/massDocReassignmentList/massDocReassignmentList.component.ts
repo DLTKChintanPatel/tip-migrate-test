@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MassDocReassignmentListService } from './massDocReassignmentList.service';
@@ -32,8 +32,9 @@ export class MassDocReassignmentList extends BaseComponentController implements 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(massDocReassignmentListService: MassDocReassignmentListService, angularDataService: AngularDataService,
-        massDocReassignmentDomain: MassDocReassignmentDomain, 
-        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        massDocReassignmentDomain: MassDocReassignmentDomain,
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router,
+        private cdr: ChangeDetectorRef) {
         super("massDocReassignmentList", angularDataService, navigationService, massDocReassignmentDomain, tipSharedService, router);
 
         this.massDocReassignmentListService = massDocReassignmentListService;
@@ -77,13 +78,18 @@ export class MassDocReassignmentList extends BaseComponentController implements 
         if ((selectedRowDataList && selectedRowDataList.length > 0) && (this.domain.newAssignedTo || this.domain.newAuthor || this.domain.newSupervisor)) {
             this.warningMessageYesNo = this.domain.newSupervisor ? this.lang().REASSIGN_SUPERVISOR_WANING_MESSAGE : this.lang().REASSIGN_WANING_MESSAGE;
             this.listWarningMessageClickYes = this.performMassRecReassignment;
+            // Bug 2665686: flush the message binding to the DOM before jQuery showModal() runs synchronously,
+            // otherwise the first invocation opens the modal with an empty body (Angular CD has not yet ticked).
+            this.cdr.detectChanges();
             showModal("#massDocReassignmentListWarningYesNoModal");
         } else {
             if (!selectedRowDataList || selectedRowDataList.length == 0) {
                 this.warningMessage = this.lang().PLEASE_SELECT_ONE_OR_MORE_RECORDS_TO_PERFORM_AN_UPDATE;
+                this.cdr.detectChanges();
                 showModal("#massDocReassignmentListWarningModal");
             } else if (!this.domain.newAssignedTo && !this.domain.newAuthor && !this.domain.newSupervisor) {
                 this.warningMessage = this.lang().CANNOT_REASSIGN_TO_A_BLANK_LOGINID_APPROVAL_GRP;
+                this.cdr.detectChanges();
                 showModal("#massDocReassignmentListWarningModal");
             }
         }

@@ -3792,6 +3792,19 @@ public class TraceableConfigurationListService {
             if (bomUpperLevel == null || bomUpperLevel.isEmpty()) {
                 bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), snSetup.getSubstWorkOrder(), substPartRev, requestDTO.getBusinessUnit());
             }
+            // Bug 2664284: when the user picked a specific BOM from the Multiple BOM Part Revisions
+            // modal, narrow to that ULSN so the lower-level fetch and SnUpperLevel population use
+            // the chosen BOM instead of an arbitrary get(0). If the selected ULSN no longer matches
+            // any row (stale selection, BOM removed between modal display and OK), fall back to
+            // the unfiltered list rather than creating an empty MBOM.
+            if (bomUpperLevel != null && !bomUpperLevel.isEmpty() && requestDTO.getSelectedBomUlsn() > 0) {
+                List<SnBomUpper> filteredBomUpperLevel = bomUpperLevel.stream()
+                        .filter(b -> b.getUlsn() == requestDTO.getSelectedBomUlsn())
+                        .collect(Collectors.toList());
+                if (!filteredBomUpperLevel.isEmpty()) {
+                    bomUpperLevel = filteredBomUpperLevel;
+                }
+            }
             if (bomUpperLevel != null && !bomUpperLevel.isEmpty()) {
                 bomLowerList = itemDAO.getsnBomLowerList(requestDTO.getBusinessUnit(), bomUpperLevel.get(0).getUlsn(), bomUpperLevel.get(0).getUlRev());
             }

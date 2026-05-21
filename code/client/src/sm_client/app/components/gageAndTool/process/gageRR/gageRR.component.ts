@@ -285,12 +285,13 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
                 let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-                this.domain.originalGridData = this.domain.originalGridData.filter(item => item.gtrrsn != this.domain.currentSelectedRecord.gtrrsn);
-                this.domain.currentSelectedRecord = null;
-                this.domain.originalRecord = null;
-                this.domain.details = null;
-                this.domain.origDetails = null;
+                let deletedGtrrsn = this.domain.currentSelectedRecord.gtrrsn;
+                this.domain.originalGridData = this.domain.originalGridData.filter(item => item.gtrrsn != deletedGtrrsn);
+                this.domain.currentGridResults = this.domain.currentGridResults.filter(item => item.gtrrsn != deletedGtrrsn);
+                this.domain.currentSelectedRecord = {};
+                this.domain.originalRecord = {};
+                this.domain.details = [];
+                this.domain.origDetails = [];
                 if (this.domain.currentGridResults.length > 0) {
                     this.domain.currentRecordIndex = 0;
                     this.setRecord( this.domain.currentGridResults[this.domain.currentRecordIndex], "delete" );
@@ -328,9 +329,20 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
                 this.domain.origDetails = lodash.cloneDeep(this.domain.details);
                 if (isNew) {
                     this.domain.currentGridResults.push(data.header);
+                    if (this.domain.originalGridData) {
+                        this.domain.originalGridData.push(data.header);
+                    } else {
+                        this.domain.originalGridData = [data.header];
+                    }
                     this.lastRecord( "save" );
                 } else {
                     this.domain.currentGridResults[this.domain.currentRecordIndex] = data.header;
+                    if (this.domain.originalGridData) {
+                        let idx = this.domain.originalGridData.findIndex(item => item.gtrrsn === data.header.gtrrsn);
+                        if (idx >= 0) {
+                            this.domain.originalGridData[idx] = data.header;
+                        }
+                    }
                     this.setRecord( this.domain.currentGridResults[this.domain.currentRecordIndex], "save" );
                 }
             }
@@ -348,7 +360,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
     lastRecord ( flag ) {
         // TODO: Fix hlog usage - $log.info( 'lastRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length >= 1 ) {
                 this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                 this.setRecord( this.domain.currentGridResults[this.domain.currentRecordIndex], flag );
             }

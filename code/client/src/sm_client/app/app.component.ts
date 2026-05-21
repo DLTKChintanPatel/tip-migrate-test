@@ -5313,6 +5313,15 @@ export default class AppComponent extends BaseComponentController implements OnI
                                 "moduleAccess": 'GTfrmViewToolGTTransactions233'
                             },
                             {
+                                "isVisible":    this.userCanViewPageForGt('GTfrmConsumableTransaction1156') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                "name":         lang.CONSUMABLE_TRANSACTION,
+                                "url":          "app.consumabletransaction.outtransaction",
+                                "parentName":   "app.consumabletransaction",
+                                "accessType":   this.userData && this.userData.menuAccessMap.GTfrmConsumableTransaction1156 ? this.userData.menuAccessMap.GTfrmConsumableTransaction1156.accessType : "N",
+                                "moduleName":   "GT",
+                                "moduleAccess": 'GTfrmConsumableTransaction1156'
+                            },
+                            {
                                 "isVisible":    this.userCanViewPageForGt('GTfrmGageRRAnalysis231'),
                                 "name":         lang.GAGE_R_R_ANALYSIS,
                                 "url":          "app.gagerr.gagerrquery",
@@ -5501,15 +5510,6 @@ export default class AppComponent extends BaseComponentController implements OnI
                                 "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmReorderPoint1156 ? this.userData.gtData.gtAccessMap.GTfrmReorderPoint1156.accessType : "N",
                                 "moduleName":   "GT",
                                 "moduleAccess": 'GTfrmReorderPoint1156'
-                            },
-                            {
-                                "isVisible":    this.userCanViewPageForGt('GTfrmConsumableTransaction1156') && this.userData.businessUnitObj.buIsMasterBu == 'F',
-                                "name":         lang.CONSUMABLE_TRANSACTION,
-                                "url":          "app.consumabletransaction.outtransaction",
-                                "parentName":   "app.consumabletransaction",
-                                "accessType":   this.userData && this.userData.menuAccessMap.GTfrmConsumableTransaction1156 ? this.userData.menuAccessMap.GTfrmConsumableTransaction1156.accessType : "N",
-                                "moduleName":   "GT",
-                                "moduleAccess": 'GTfrmConsumableTransaction1156'
                             }
                         ]
                     }

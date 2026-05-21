@@ -419,19 +419,21 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     updateChangeCommentsAttachSettings(attachGrp: number) {
-        this.domain.changeCommentsAttachSettings.update(settings => {
-            settings.attachmentGrp = attachGrp ? attachGrp : 0;
-            return settings;
-        });
+        // Return a new object reference so child input signals re-evaluate.
+        this.domain.changeCommentsAttachSettings.update(settings => ({
+            ...settings,
+            attachmentGrp: attachGrp ? attachGrp : 0
+        }));
     }
 
     updateChangeCommentsViewOnlyState() {
         if(this.domain.changeCommentsAttachSettings()) {
             const isDisabled = this.domain.screenIsViewOnly() || this.domain.workInstructions().selectedWo.planApprovalStatus !== "NEW";
-            this.domain.changeCommentsAttachSettings.update(settings => {
-                settings.isViewOnly = isDisabled;
-                return settings;
-            });
+            // Return a new object reference so child input signals re-evaluate.
+            this.domain.changeCommentsAttachSettings.update(settings => ({
+                ...settings,
+                isViewOnly: isDisabled
+            }));
         }
     }
 

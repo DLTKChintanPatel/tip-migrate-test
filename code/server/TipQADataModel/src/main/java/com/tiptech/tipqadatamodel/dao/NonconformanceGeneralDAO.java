@@ -647,7 +647,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
     }
 
-    public List<NcGeneralFactoryDataDTO> getFactoryList(String factoryCode, String factoryDesc, List<String> businessUnits) {
+    public List<NcGeneralFactoryDataDTO> getFactoryList(String factoryCode, String factoryDesc, List<String> businessUnits, String locateCode) {
         List<NcGeneralFactoryDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT FACTORY_CODE, FACTORY_DESC, BUSINESS_UNIT \n");
@@ -668,6 +668,15 @@ public class NonconformanceGeneralDAO extends BaseDAO {
                 sql.append(" AND UPPER(FACTORY_DESC) = UPPER(:factoryDesc) \n");
             }
         }
+        if (!StringHelper.isNullorEmpty(locateCode)) {
+            sql.append(" AND EXISTS ( \n");
+            sql.append("     SELECT 1 FROM G_LOCATION_FACTORY_REL lfr \n");
+            sql.append("     WHERE lfr.FACTORY_CODE = G_FACTORY_CODE.FACTORY_CODE \n");
+            sql.append("     AND lfr.ORIG_BUSINESS_UNIT = G_FACTORY_CODE.BUSINESS_UNIT \n");
+            sql.append("     AND lfr.LOCATE_CODE = :locateCode \n");
+            sql.append("     AND lfr.BUSINESS_UNIT IN (:businessUnit) \n");
+            sql.append(" ) \n");
+        }
         sql.append(" AND (BUSINESS_UNIT IN (:businessUnit)) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" ORDER BY FACTORY_CODE \n");
@@ -675,6 +684,9 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnits);
+        if (!StringHelper.isNullorEmpty(locateCode)) {
+            query.setParameter("locateCode", locateCode);
+        }
         if (!StringHelper.isNullorEmpty(factoryCode)) {
             query.setParameter("factoryCode", factoryCode);
         }

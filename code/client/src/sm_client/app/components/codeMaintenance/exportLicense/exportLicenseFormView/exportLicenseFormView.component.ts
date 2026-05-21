@@ -131,7 +131,9 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
-            this.changeRecordTo(this.domain.getNewRecord(this.userData));
+            const blank = this.domain.getNewRecord(this.userData);
+            this.changeRecordTo(blank);
+            this.codeMaintenanceFormViewComponent?.changeRecordTo(blank);
             this.createNewComment();
             this.setMemoAndAttachment();
         });
@@ -154,7 +156,9 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
             TipAttachmentBarComponent.cancelAttachmentBars([this.commentAttachment])
                 .then(() => {
-                    this.changeRecordTo(this.domain.getCurrentSelectedRecord());
+                    const current = this.domain.getCurrentSelectedRecord();
+                    this.changeRecordTo(current);
+                    this.codeMaintenanceFormViewComponent?.changeRecordTo(current);
                     this.setMemoAndAttachment();
                 });
         });

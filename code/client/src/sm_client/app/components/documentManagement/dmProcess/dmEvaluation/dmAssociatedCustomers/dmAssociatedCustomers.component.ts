@@ -365,6 +365,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                                 };
                                 return newGrid;
                             });
+                            this._selectedRelation.set(this._gridData()[this._selectedRelationIndex()]);
                             this._isCreatingNewRelation.set(false);
                             this.domain.updateRelationDataEditFlag(false);
                             this.domain.dmData.update(dmData => {
