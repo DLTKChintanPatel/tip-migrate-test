@@ -438,6 +438,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.textLoadedSet.clear();
                 this.investTextLoadedSet.clear();
                 this.updateViews();
+                this.determineCanEditThisStatus();
+                this.checkModifyNclineD();
+                this.applyDataSegmentEditLogic();
                 setTimeout(() => {
                     this.dataLoading.set(false);
                 }, 250);
