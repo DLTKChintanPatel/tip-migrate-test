@@ -539,8 +539,17 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
             if (e.parentType === "dataRow" && (e.dataField === "associationType" || e.dataField === "association")) {
                 let currentRow = e.row.data;
                 e.editorOptions.readOnly = !!currentRow?.acIdAssociationPk;
+                if (e.dataField === "association") {
+                    e.editorOptions.valueChangeEvent = 'input';
+                }
                 const valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged = (args) => {
+                    // Write the typed value straight into the row data on every keystroke
+                    // so validation never sees a stale lastRow.association, regardless of
+                    // when DX gets around to running its own commit machinery.
+                    if (e.dataField === "association" && currentRow) {
+                        currentRow.association = args.value ? String(args.value).toUpperCase() : args.value;
+                    }
                     this.associationDataChanged();
                     valueChangedSuper(args);
                 };
@@ -558,6 +567,14 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         gridConfig.stateStoring = this.loginIdAssociationListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.loginIdAssociationListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    override validateAssociationData() {
+        const grid = this.loginIdAssociationDataGrid()?.getGridInstance();
+        if (grid) {
+            grid.closeEditCell();
+        }
+        return super.validateAssociationData();
     }
 
     createNewAssociation() {
