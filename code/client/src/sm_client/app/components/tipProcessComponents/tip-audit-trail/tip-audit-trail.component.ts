@@ -440,8 +440,11 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 
   private setupAttachment(data, attachment, businessUnit) {
     let value = (data.hasOwnProperty(attachment.attachmentGrp)) ? data[attachment.attachmentGrp] : 0;
-    attachment.attachmentSettings.attachmentGrp = value;
-    attachment.attachmentSettings.businessUnit = businessUnit;
+    attachment.attachmentSettings = {
+      ...attachment.attachmentSettings,
+      attachmentGrp: value,
+      businessUnit:  businessUnit
+    };
   }
 
   private loadMemoText(data, attachment, businessUnit) {
