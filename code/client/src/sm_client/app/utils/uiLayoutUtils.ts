@@ -18,7 +18,7 @@ class UiLayoutUtils {
                         temp[i].savedReadOnly = temp[i].isReadOnly ? true : false;
                         temp[i].isReadOnly = true;
                         if (temp[i].attachmentSettings) {
-                            temp[i].attachmentSettings.isViewOnly = true;
+                            temp[i].attachmentSettings = { ...temp[i].attachmentSettings, isViewOnly: true };
                         }
                     }
                 }
