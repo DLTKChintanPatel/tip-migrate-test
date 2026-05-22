@@ -155,7 +155,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
         if (this.fmeRecord) {
             this.loadFmeApprovalsGrid();
             this.initializeAttachmentBars();
-            this.commentsAttachSettings.attachmentGrp = this.fmeRecord.attachGrpAppr;
+            this.commentsAttachSettings = { ...this.commentsAttachSettings, attachmentGrp: this.fmeRecord.attachGrpAppr };
 
             // TODO: Check locked by properly
             this.checkRecordLockStatus(this.fmeRecord.fmesn, false).then(data => {
@@ -312,7 +312,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
         this.lockFme(this.fmeRecord.fmesn);
         this.previousDescriptionText = this.fmeData.descriptionText;
         this.previousAttachmentGrp = this.fmeRecord.attachGrpAppr;
-        this.updateCommentsAttachSettings.attachmentGrp = this.fmeRecord.attachGrpAppr;
+        this.updateCommentsAttachSettings = { ...this.updateCommentsAttachSettings, attachmentGrp: this.fmeRecord.attachGrpAppr };
         showModal('#approvalCommentsModal');
     }
 
@@ -333,7 +333,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
                 this.fmeApprovalsService.updateFmeApprovalCommentsAndAttach(params).subscribe(data => {
                     this.setFmeRecordAndHeader(data.fmeRecord);
                     this.unlockFme(this.fmeRecord.fmesn);
-                    this.commentsAttachSettings.attachmentGrp = this.fmeRecord.attachGrpAppr;
+                    this.commentsAttachSettings = { ...this.commentsAttachSettings, attachmentGrp: this.fmeRecord.attachGrpAppr };
                     hideModal('#approvalCommentsModal');
                     this.updateDmWhereUsedList();
                 });
