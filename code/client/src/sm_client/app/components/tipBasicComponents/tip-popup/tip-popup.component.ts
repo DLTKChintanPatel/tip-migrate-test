@@ -57,6 +57,8 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
         DefectCodeFindFormComponent,
         CauseCodeFindFormComponent,
         PartNumberFindFormComponent,
+        PersonnelIdFindFormComponent,
+        JobCodeFindFormComponent,
         TipInfoDrilldownComponent,
         TipPopupUiElements,
         TipAttributeDirectivesModule,
