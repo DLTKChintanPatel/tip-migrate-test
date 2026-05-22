@@ -14,7 +14,7 @@ import { showModal } from '../../../utils/htmlComponentUtils';
 import { AssetTransactionCommonController } from './assetTransactionCommon.controller';
 import { AssetTransactionDomain } from './assetTransaction.domain';
 import { AssetTransactionService } from './assetTransaction.service';
-import { TipNavigationEvent } from '../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
+import { TipNavigationBarComponent, TipNavigationEvent } from '../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 
 
 @Component({
@@ -24,7 +24,8 @@ import { TipNavigationEvent } from '../../tipBasicComponents/tip-nav-bar/tip-nav
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipNavigationBarComponent
     ]
 })
 export class AssetTransactionComponent extends AssetTransactionCommonController implements OnInit, OnDestroy {
@@ -135,52 +136,6 @@ export class AssetTransactionComponent extends AssetTransactionCommonController 
         this.domain.dispatchEvent('CREATE_DATA');
     }
 
-    triggerDelete() {
-        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
-        showModal('#cmWarningDelete');
-    }
-
-    deleteSegment() {
-        let params = {
-            "isNew":        false,
-            "businessUnit": this.userData.businessUnit,
-            "category":     this.domain.currentSelectedRecord.category,
-            "categoryDesc": this.domain.currentSelectedRecord.categoryDesc,
-            "status":       "I"
-        };
-
-        this.deleteAssetTransaction(params)
-            .then(data => {
-                $log.info('deleteAssetTransaction: ', data);
-                if (data) {
-                    if (data.message) {
-                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
-                        showModal('#warningMessAssetTransactionFormView');
-                    } else {
-                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                        if (index != -1) {
-                            this.domain.originalGridData.splice(index, 1);
-                        }
-                        if (this.domain.currentGridResults.length > 0) {
-                            this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-                            if (this.domain.currentRecordIndex == 0) {
-                                this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                            } else {
-                                this.domain.currentRecordIndex--;
-                                this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                            }
-                            this.domain.saveCancel();
-                            this.domain.dispatchEvent('DELETE_DATA');
-                        } else {
-                            this.domain.currentSelectedRecord = {};
-                            this.domain.saveCancel();
-                            this.navToQueryTab();
-                        }
-                    }
-                }
-            });
-    }
-
     reactivateSegment() {
         let params = {
             "isNew":        false,
@@ -253,10 +208,6 @@ export class AssetTransactionComponent extends AssetTransactionCommonController 
 
     allowNext() {
         return this.domain.saveDataDisable;
-    }
-
-    isDeleteDisabled() {
-        return this.domain.recordEdited || this.domain.viewOnly || this.domain.currentSelectedRecord == null || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 
     isSaveCancelDisabled() {
