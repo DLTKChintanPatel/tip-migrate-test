@@ -1531,21 +1531,37 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         }
     }
 
+    getAttachmentImage(attachmentGrpViewable: number) {
+        if (attachmentGrpViewable) {
+            const params: AttachmentRequestDTO = {
+                moduleType:    'IP',
+                rStatus:       'A',
+                businessUnit:  this.domain.selectedCriteria().originatingBusinessUnit,
+                atSn:          0,
+                atRev:         0,
+                attachmentGrp: attachmentGrpViewable
+            };
+            this.ipInspectInspectService.getAdhocAttachment(params).subscribe(result => {
+                if (result.attachment) {
+                    this.inspectionImage.set(result.attachment);
+                } else {
+                    this.inspectionImage.set(this.transparentImage);
+                }
+                this.image = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, ' + this.inspectionImage());
+            });
+        } else {
+            this.inspectionImage.set(this.transparentImage);
+            this.image = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, ' + this.transparentImage);
+        }
+    }
+
     loadInspectionData () {
         this.zoom = 1;
         if (this.isCriteriaChanged()) {
             this.loadMemoTexts();
             this.resultRemarksAttachSettings.update(settings => ({...settings, attachmentGrp: this.domain.selectedCriteria().resultAttachmentGrp}));
             this.instructionAttachSettings.update(settings => ({...settings, attachmentGrp: this.domain.selectedCriteria().attachmentGrp}));
-            if ( this.domain.selectedCriteria().attachment != null ) {
-                this.inspectionImage.set(this.domain.selectedCriteria().attachment);
-                let objectURL = 'data:image/png;base64,' + this.inspectionImage();
-                this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
-            } else {
-                this.inspectionImage.set(this.transparentImage);
-                let objectURL = 'data:image/png;base64,' + this.inspectionImage();
-                this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
-            }
+            this.getAttachmentImage(this.domain.selectedCriteria().attachmentGrpViewable);
             this.tryAutoExpandInstructions();
         }
         const current: InspectionSaveCritDTO = this.domain.selectedCriteria();
