@@ -326,6 +326,9 @@ public class InterfaceCronsService extends InterfaceERPService {
 
         try {
 //            interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "[BUG-2326723] processAgentEscalation START BU=" + agentInfo.getBusinessUnit()
+                            + " agentType=" + agentInfo.getAgentType() + " logId=" + logId, logs);
             logger.debug("processAgentEscalationForNc");
             processAgentEscalationForNc(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForNcTaskPlanning");
@@ -339,7 +342,11 @@ public class InterfaceCronsService extends InterfaceERPService {
             logger.debug("processAgentEscalationForDm");
             processAgentEscalationForDm(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForAm");
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "[BUG-2326723] --> calling processAgentEscalationForAm", logs);
             processAgentEscalationForAm(agentInfo, logId, logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "[BUG-2326723] <-- returned from processAgentEscalationForAm", logs);
             logger.debug("processAgentEscalationForGt");
             processAgentEscalationForGt(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForTm");
@@ -349,7 +356,11 @@ public class InterfaceCronsService extends InterfaceERPService {
             logger.debug("processAgentEscalationForApqTaskPlanning");
             processAgentEscalationForApqTaskPlanning(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForFme");
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "[BUG-2326723] --> calling processAgentEscalationForFme", logs);
             processAgentEscalationForFme(agentInfo, logId, logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "[BUG-2326723] <-- returned from processAgentEscalationForFme", logs);
             logger.debug("processAgentEscalationForFmeTaskPlanning");
             processAgentEscalationForFmeTaskPlanning(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForCm");
@@ -938,15 +949,43 @@ public class InterfaceCronsService extends InterfaceERPService {
                                                 AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
 
         try {
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "[BUG-2326723][AM-Notif] ENTRY amsn=" + record.getAmsn()
+                            + " assigneeNotified=" + record.getAssigneeNotified()
+                            + " auditedNotified=" + record.getAuditedNotified()
+                            + " assignedTo=" + record.getAssignedTo()
+                            + " toBeAudited=" + record.getToBeAudited(), logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "[BUG-2326723][AM-Notif] amsn=" + record.getAmsn()
+                            + " assigneeDelay=" + (amType != null ? amType.getAssigneeDelay() : "null")
+                            + " auditedDelay=" + (amType != null ? amType.getAuditedDelay() : "null"), logs);
             String assigneeNotified = record.getAssigneeNotified();
             String auditedNotified = record.getAuditedNotified();
             GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "[BUG-2326723][AM-Notif] amsn=" + record.getAmsn()
+                            + " enableEmailAgent=" + (businessUnitRecord != null && businessUnitRecord.getgBusinessUnitExt() != null
+                                                       ? businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent() : "null"), logs);
 
             EmailResponseDTO emailResponseAssigned = null;
             EmailResponseDTO emailResponseAudited = null;
             if ("T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
                 emailResponseAssigned = processNotificationToAssignedForAmRecord(record, amType, amTypeExt, currentDate, agentInfo, logId, logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "[BUG-2326723][AM-Notif] amsn=" + record.getAmsn()
+                                + " assignedEmailResult: "
+                                + (emailResponseAssigned != null
+                                    ? "sentSuccess=" + emailResponseAssigned.isSentSuccess()
+                                            + " supNotFound=" + emailResponseAssigned.isSupervisorNotFound()
+                                    : "null"), logs);
                 emailResponseAudited = processNotificationToAuditedForAmRecord(record, amType, amTypeExt, currentDate, agentInfo, logId, logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "[BUG-2326723][AM-Notif] amsn=" + record.getAmsn()
+                                + " auditedEmailResult: "
+                                + (emailResponseAudited != null
+                                    ? "sentSuccess=" + emailResponseAudited.isSentSuccess()
+                                            + " supNotFound=" + emailResponseAudited.isSupervisorNotFound()
+                                    : "null"), logs);
             } else {
                 emailResponseAssigned = mockingEmailSent();
                 emailResponseAudited = mockingEmailSent();
@@ -983,12 +1022,29 @@ public class InterfaceCronsService extends InterfaceERPService {
                                               AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
 
         try {
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "[BUG-2326723][AM-Esc] ENTRY amsn=" + record.getAmsn()
+                            + " auditType=" + record.getAuditType()
+                            + " auditStatus=" + record.getAuditStatus()
+                            + " BU=" + record.getBusinessUnit()
+                            + " escOverdue=" + (amType != null ? amType.getEscOverdue() : "null"), logs);
             GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
             AmRecord recordEsc = auditDAO.getAmRecordEscalation(record.getAuditType(), record.getAuditStatus(), record.getBusinessUnit(), record.getAmsn());
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "[BUG-2326723][AM-Esc] getAmRecordEscalation result for amsn=" + record.getAmsn() + ": "
+                            + (recordEsc != null
+                                ? "FOUND nextEscDate=" + recordEsc.getNextEscDate()
+                                        + " lastEscLoginid=" + recordEsc.getLastEscLoginid()
+                                : "NULL"), logs);
             if (recordEsc != null && recordEsc.getNextEscDate() != null && recordEsc.getNextEscDate().compareTo(currentDate) < 1) {
                 String templateDescription = StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid()) ?
                         amTypeExt.getNotiTempltWarnUser() : amTypeExt.getNotiTempltEscalation();
                 boolean sendToSupervisor = !StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid());
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "[BUG-2326723][AM-Esc] amsn=" + record.getAmsn()
+                                + " sendToSupervisor=" + sendToSupervisor
+                                + " template=" + templateDescription
+                                + " (lastEscLoginid=" + recordEsc.getLastEscLoginid() + ")", logs);
                 EmailResponseDTO emailResponse = null;
                 if ("T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
                     agentLog.addNextAgentLog(agentInfo, logId,
@@ -1004,6 +1060,12 @@ public class InterfaceCronsService extends InterfaceERPService {
                 } else {
                     emailResponse = mockingEmailSent();
                 }
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "[BUG-2326723][AM-Esc] writeEmailRecordForAm result amsn=" + record.getAmsn()
+                                + " sentSuccess=" + (emailResponse != null ? emailResponse.isSentSuccess() : "null")
+                                + " supNotFound=" + (emailResponse != null ? emailResponse.isSupervisorNotFound() : "null")
+                                + " lastSuccessfulSentId=" + (emailResponse != null && emailResponse.getLastSuccessfulSentId() != null
+                                                              ? emailResponse.getLastSuccessfulSentId().getLoginid() : "null"), logs);
                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                     if (amType.getEscOverdue() == null
                             || (sendToSupervisor && emailResponse.isSupervisorNotFound())
@@ -1012,6 +1074,12 @@ public class InterfaceCronsService extends InterfaceERPService {
                     } else {
                         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(),
                                 recordEsc.getBusinessUnit());
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "[BUG-2326723][AM-Esc] getAcIdsBum result for loginid=" + emailResponse.getLastSuccessfulSentId().getLoginid()
+                                        + " BU=" + recordEsc.getBusinessUnit() + ": "
+                                        + (acIdsBum != null
+                                            ? "FOUND supervisor=" + acIdsBum.getSupervisor()
+                                            : "NULL"), logs);
                                           if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                             clearEscFieldsForAM(recordEsc);
                         } else {
@@ -1061,18 +1129,92 @@ public class InterfaceCronsService extends InterfaceERPService {
         for (String amStatus : amStatusList) {
             List<AmRecord> amRecordList = auditDAO.getAmRecordList(amStatus, agentInfo.getBusinessUnit());
             Date currentDate = dateUtils.getCurrentUTCDate();
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "[BUG-2326723][AM] BU=" + agentInfo.getBusinessUnit()
+                            + " status=" + amStatus
+                            + " records found=" + (amRecordList != null ? amRecordList.size() : 0)
+                            + " currentDate=" + currentDate, logs);
             if (amRecordList != null && amRecordList.size() > 0) {
                 for (AmRecord record : amRecordList) {
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "[BUG-2326723][AM] === Processing amsn=" + record.getAmsn()
+                                    + " auditType=" + record.getAuditType()
+                                    + " auditTypeRev=" + record.getAuditTypeRev()
+                                    + " BU=" + record.getBusinessUnit()
+                                    + " status=" + record.getAuditStatus(), logs);
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "[BUG-2326723][AM] amsn=" + record.getAmsn()
+                                    + " assignedTo=" + record.getAssignedTo()
+                                    + " toBeAudited=" + record.getToBeAudited()
+                                    + " scheduledDate=" + record.getScheduledDate()
+                                    + " nextEscDate=" + record.getNextEscDate()
+                                    + " lastEscLoginid=" + record.getLastEscLoginid(), logs);
+
                     List<String> buList = businessUnitService.getBusinessUnitList(record.getBusinessUnit());
-                    AmType amType = auditDAO.getAmType(record.getAuditType(), record.getAuditTypeRev() != null ? record.getAuditTypeRev() : 0, buList);
-                    AmTypeExt amTypeExt = auditDAO.getAmTypeExt(amType.getAmTypePk());
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "[BUG-2326723][AM] *** Expanded buList for amsn=" + record.getAmsn()
+                                    + " from BU=" + record.getBusinessUnit()
+                                    + " --> " + buList, logs);
+
+                    AmType amType = null;
+                    AmTypeExt amTypeExt = null;
+                    try {
+                        long resolvedTypeRev = record.getAuditTypeRev() != null ? record.getAuditTypeRev() : 0;
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "[BUG-2326723][AM] >>> Calling getAmType(auditType=" + record.getAuditType()
+                                        + ", typeRev=" + resolvedTypeRev
+                                        + ", buList=" + buList + ")", logs);
+                        amType = auditDAO.getAmType(record.getAuditType(), resolvedTypeRev, buList);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "[BUG-2326723][AM] <<< getAmType result for amsn=" + record.getAmsn() + ": "
+                                        + (amType != null
+                                            ? "FOUND amTypePk=" + amType.getAmTypePk()
+                                                    + " BU=" + amType.getBusinessUnit()
+                                                    + " typeRev=" + amType.getTypeRev()
+                                                    + " RStatus=" + amType.getRStatus()
+                                            : "NULL"), logs);
+
+                        if (amType != null) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                    "[BUG-2326723][AM] >>> Calling getAmTypeExt(amTypePk=" + amType.getAmTypePk() + ")", logs);
+                            amTypeExt = auditDAO.getAmTypeExt(amType.getAmTypePk());
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                    "[BUG-2326723][AM] <<< getAmTypeExt result: "
+                                            + (amTypeExt != null ? "FOUND" : "NULL"), logs);
+                        }
+                    } catch (Exception ex) {
+                        String stackTrace = AgentUtil.getStackTraceMessage(ex);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                "[BUG-2326723][AM] !!! EXCEPTION fetching AmType/AmTypeExt for amsn=" + record.getAmsn()
+                                        + " auditType=" + record.getAuditType()
+                                        + " auditTypeRev=" + record.getAuditTypeRev()
+                                        + " buList=" + buList
+                                        + " : " + ex.getMessage(), logs, stackTrace);
+                        java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+                        continue;
+                    }
+
+                    if (amType == null) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "[BUG-2326723][AM] SKIPPING amsn=" + record.getAmsn() + " — amType is NULL", logs);
+                        continue;
+                    }
+
                     if (amTypeExt == null) {
                         amTypeExt = new AmTypeExt();
                     }
 
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "[BUG-2326723][AM] >>> Calling processNotificationForAmRecord amsn=" + record.getAmsn(), logs);
                     processNotificationForAmRecord(record, amType, amTypeExt, currentDate, agentInfo, logId, logs);
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "[BUG-2326723][AM] <<< Returned from processNotificationForAmRecord amsn=" + record.getAmsn(), logs);
 
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "[BUG-2326723][AM] >>> Calling processEscalationEmailForAmRecord amsn=" + record.getAmsn(), logs);
                     processEscalationEmailForAmRecord(record, amType, amTypeExt, currentDate, agentInfo, logId, logs);
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "[BUG-2326723][AM] <<< Returned from processEscalationEmailForAmRecord amsn=" + record.getAmsn(), logs);
                 }
             }
         }
@@ -2642,16 +2784,67 @@ public class InterfaceCronsService extends InterfaceERPService {
                 logs);
 
         List<FmeRecord> fmeRecordList = failureModeEffectsDAO.getFmeRecordListForEscalation(agentInfo.getBusinessUnit());
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "[BUG-2326723][FME] BU=" + agentInfo.getBusinessUnit()
+                        + " FME records eligible=" + (fmeRecordList != null ? fmeRecordList.size() : 0), logs);
+
         Date currentDate = dateUtils.getCurrentUTCDate();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(agentInfo.getBusinessUnit());
 
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "[BUG-2326723][FME] businessUnitList for FmeTypeHist lookup=" + businessUnitList
+                        + " currentDate=" + currentDate, logs);
+
         if (fmeRecordList != null && fmeRecordList.size() > 0) {
             for (FmeRecord record : fmeRecordList) {
-                FmeTypeHist typeHist = fmeTypeDAO.getFmeTypeHist(record.getFmeType() , record.getTypeRev() != null ?
-                        record.getTypeRev() : 0, businessUnitList);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "[BUG-2326723][FME] === Processing fmesn=" + record.getFmesn()
+                                + " fmeType=" + record.getFmeType()
+                                + " typeRev=" + record.getTypeRev()
+                                + " BU=" + record.getBusinessUnit(), logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "[BUG-2326723][FME] fmesn=" + record.getFmesn()
+                                + " fmeStatus=" + record.getFmeStatus()
+                                + " nextEscDate=" + record.getNextEscDate()
+                                + " lastEscLoginid=" + record.getLastEscLoginid()
+                                + " whoResp=" + record.getFmeWhoResp(), logs);
+
+                FmeTypeHist typeHist = null;
+                try {
+                    long resolvedTypeRev = record.getTypeRev() != null ? record.getTypeRev() : 0;
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "[BUG-2326723][FME] >>> Calling getFmeTypeHist(type=" + record.getFmeType()
+                                    + ", typeRev=" + resolvedTypeRev
+                                    + ", buList=" + businessUnitList + ")", logs);
+                    typeHist = fmeTypeDAO.getFmeTypeHist(record.getFmeType(), resolvedTypeRev, businessUnitList);
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "[BUG-2326723][FME] <<< getFmeTypeHist result: "
+                                    + (typeHist != null
+                                        ? "FOUND fmeTypeHistPk=" + typeHist.getFmeTypeHistPk()
+                                                + " BU=" + typeHist.getBusinessUnit()
+                                        : "NULL"), logs);
+                } catch (Exception ex) {
+                    String stackTrace = AgentUtil.getStackTraceMessage(ex);
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "[BUG-2326723][FME] !!! EXCEPTION in getFmeTypeHist for fmesn=" + record.getFmesn()
+                                    + " fmeType=" + record.getFmeType()
+                                    + " typeRev=" + record.getTypeRev()
+                                    + " buList=" + businessUnitList
+                                    + " : " + ex.getMessage(), logs, stackTrace);
+                    java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+                    continue;
+                }
+
                 if(typeHist != null) {
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "[BUG-2326723][FME] >>> Calling processEscalationEmailForFmeRecord for fmesn=" + record.getFmesn(), logs);
                     processEscalationEmailForFmeRecord(record, typeHist, currentDate, agentInfo, logId, logs);
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "[BUG-2326723][FME] <<< Returned from processEscalationEmailForFmeRecord for fmesn=" + record.getFmesn(), logs);
+                } else {
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "[BUG-2326723][FME] SKIPPING fmesn=" + record.getFmesn() + " — typeHist is NULL", logs);
                 }
             }
         }
@@ -2665,10 +2858,21 @@ public class InterfaceCronsService extends InterfaceERPService {
     private void processEscalationEmailForFmeRecord(FmeRecord recordEsc, FmeTypeHist typeHist, Date currentDate,
                                                     AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
         try {
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "[BUG-2326723][FME-Email] ENTRY fmesn=" + (recordEsc != null ? recordEsc.getFmesn() : "null")
+                            + " nextEscDate=" + (recordEsc != null ? recordEsc.getNextEscDate() : "null")
+                            + " currentDate=" + currentDate
+                            + " due=" + (recordEsc != null && recordEsc.getNextEscDate() != null
+                                          && recordEsc.getNextEscDate().compareTo(currentDate) < 1), logs);
             if (recordEsc != null && recordEsc.getNextEscDate().compareTo(currentDate) < 1) {
                 String templateDescription = StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid()) ?
                         typeHist.getNotifiTempltWarnUser() : typeHist.getNotifiTempltEscalation();
                 boolean sendToSupervisor = !StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid());
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "[BUG-2326723][FME-Email] fmesn=" + recordEsc.getFmesn()
+                                + " template=" + templateDescription
+                                + " sendToSupervisor=" + sendToSupervisor
+                                + " (lastEscLoginid=" + recordEsc.getLastEscLoginid() + ")", logs);
                 GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
                 EmailResponseDTO emailResponse = null;
                 if ("T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
@@ -2685,6 +2889,12 @@ public class InterfaceCronsService extends InterfaceERPService {
                 } else {
                     emailResponse = mockingEmailSent();
                 }
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "[BUG-2326723][FME-Email] writeEmailRecordForFmeEscalation result fmesn=" + recordEsc.getFmesn()
+                                + " sentSuccess=" + (emailResponse != null ? emailResponse.isSentSuccess() : "null")
+                                + " supNotFound=" + (emailResponse != null ? emailResponse.isSupervisorNotFound() : "null")
+                                + " lastSuccessfulSentId=" + (emailResponse != null && emailResponse.getLastSuccessfulSentId() != null
+                                                              ? emailResponse.getLastSuccessfulSentId().getLoginid() : "null"), logs);
 
                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                     Long escOverdue = getEscOverdueByFmeStatus(typeHist, recordEsc.getFmeStatus());
