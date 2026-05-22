@@ -1,6 +1,6 @@
 'use strict';
 
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, OnDestroy, Inject, viewChild, signal} from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, OnDestroy, Inject, viewChild, signal } from '@angular/core';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -8,9 +8,9 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { CaVoidQueryService } from './caVoidQuery.service';
-import {CaVoidDomain} from '../caVoid.domain';
+import { CaVoidDomain } from '../caVoid.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../components/common/enums-angular';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../components/common/enums-angular';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -26,8 +26,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
 @Component({
-	selector: 'ca-void-query',
-	templateUrl: './caVoidQuery.html',
+    selector: 'ca-void-query',
+    templateUrl: './caVoidQuery.html',
     standalone: true,
     imports: [
         CommonModule,
@@ -43,11 +43,11 @@ import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
         GenericCodeMaintenanceQueryButtonRowComponent
     ],
     changeDetection: ChangeDetectionStrategy.OnPush
-  })
+})
 export class CaVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     caVoidQueryService: CaVoidQueryService;
     angularDataService: AngularDataService;
-    domain : CaVoidDomain;
+    domain: CaVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
@@ -60,9 +60,9 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     correctiveActionFindForm = viewChild(CorrectiveActionFindFormComponent);
     reassigneeFindForm = viewChild(ReassigneeFindFormComponent);
 
-    criticalView = signal<TipQaUiElement[]>([]);
+    criticalView?: TipQaUiElement[];
     constructor(caVoidQueryService: CaVoidQueryService, angularDataService: AngularDataService,
-        caVoidDomain: CaVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef) {
+        caVoidDomain: CaVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("caVoidQuery", angularDataService, navigationService, caVoidDomain, tipSharedService, router);
 
         this.caVoidQueryService = caVoidQueryService;
@@ -80,7 +80,6 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
         this.domain.queryData.modLinkFromList = this.buildLinkedModuleList();
         this.domain.queryData.modLinkFrom = this.domain.queryData.modLinkFromList[0].id;
         this.defaultUiFields();
-        this.cdr.markForCheck();
 
         this.subscribeToEventQueueService(this.domain, "QUERY_TAB_CLEAR_CLICKED", () => {
             this.domain.queryData.statusList = this.buildStatusList();
@@ -88,7 +87,6 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
             this.domain.queryData.modLinkFromList = this.buildLinkedModuleList();
             this.domain.queryData.modLinkFrom = this.domain.queryData.modLinkFromList[0].id;
             this.defaultUiFields();
-            this.cdr.markForCheck();
         });
     }
 
@@ -96,13 +94,13 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
         super.onDestroy();
     }
 
-    queryData(){
+    queryData() {
         let params = Object.assign({}, this.domain.queryData, { "statusList": undefined });
         if (this.domain.queryData.caStatus) {
-            if ( Array.isArray(this.domain.queryData.caStatus) ) {
+            if (Array.isArray(this.domain.queryData.caStatus)) {
                 params.caStatus = this.domain.queryData.caStatus;
             } else {
-                params.caStatus = [ this.domain.queryData.caStatus ];
+                params.caStatus = [this.domain.queryData.caStatus];
             }
         } else {
             this.warningMessage = this.lang().MUST_SELECT_STATUS;
@@ -122,7 +120,6 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 this.domain.currentSelectedRecord = {};
                 this.queryComponent()?.navToTab(CODE_MAINTENANCE_TABS.LIST);
             }
-            this.cdr.markForCheck();
         });
     }
 
@@ -130,7 +127,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
         let list = [
             { "id": "NEW", "name": this.getVariMessage('NEW') },
             { "id": "WCA", "name": this.getVariMessage('WCA') },
-            { "id": "WA", "name":  this.getVariMessage('WA')},
+            { "id": "WA", "name": this.getVariMessage('WA') },
             { "id": "WFL", "name": this.getVariMessage('WFL') },
             { "id": "WCL", "name": this.getVariMessage('WCL') },
             { "id": "CLS", "name": this.getVariMessage('CLS') }
@@ -152,195 +149,195 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
 
     buildLinkedModuleList() {
         let list = [
-            {"id": "", "name": ""},
-            {"id": "AM", "name": "AM"},
-            {"id": "CH", "name": "CH"},
-            {"id": "CM", "name": "CM"},
-            {"id": "FME", "name": "FME"},
-            {"id": "NC", "name": "NC"},
-            {"id": "RSK", "name": "RSK"},
-            {"id": "SPC", "name": "SPC"}
-    ];
+            { "id": "", "name": "" },
+            { "id": "AM", "name": "AM" },
+            { "id": "CH", "name": "CH" },
+            { "id": "CM", "name": "CM" },
+            { "id": "FME", "name": "FME" },
+            { "id": "NC", "name": "NC" },
+            { "id": "RSK", "name": "RSK" },
+            { "id": "SPC", "name": "SPC" }
+        ];
         return list;
     }
 
     defaultUiFields() {
-        this.criticalView.set([
+        this.criticalView = [
             {
-                "id":               "canumber",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "CA_NUMBER",
-                "showLabel":        true,
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.domain.queryData,
-                "bindValue":        "canumber",
-                "maxlength":        10,
-                "ngClickEvent":     this.openCaNumberFindForm.bind(this),
-                "helpdoc_key":      "CA_NUMBER"
+                "id": "canumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "CA_NUMBER",
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.queryData,
+                "bindValue": "canumber",
+                "maxlength": 10,
+                "ngClickEvent": this.openCaNumberFindForm.bind(this),
+                "helpdoc_key": "CA_NUMBER"
             },
             {
-                "id":                "caStatus",
-                "elementType":       "dropdownMultiButtons",
-                "displayLabelID":    "CA_STATUS",
-                "showLabel":         true,
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.queryData,
+                "id": "caStatus",
+                "elementType": "dropdownMultiButtons",
+                "displayLabelID": "CA_STATUS",
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.queryData,
                 "dropdownselection": "statusList",
-                "bindValue":         "caStatus",
-                "allOpenEvent":      this.allOpenCaStatus.bind(this),
-                "maxlength":         3,
-                "clearEvent":        this.clearCaStatus.bind(this),
-                "helpdoc_key":       "CA_STATUS"
+                "bindValue": "caStatus",
+                "allOpenEvent": this.allOpenCaStatus.bind(this),
+                "maxlength": 3,
+                "clearEvent": this.clearCaStatus.bind(this),
+                "helpdoc_key": "CA_STATUS"
             },
             {
-                "id":               "caPn",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PART_NUMBER",
-                "showLabel":        true,
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.domain.queryData,
-                "bindValue":        "caPn",
-                "maxlength":        50,
-                "ngClickEvent":     this.lookupPartNumber.bind(this),
-                "helpdoc_key":      "PART_NUMBER"
+                "id": "caPn",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.queryData,
+                "bindValue": "caPn",
+                "maxlength": 50,
+                "ngClickEvent": this.lookupPartNumber.bind(this),
+                "helpdoc_key": "PART_NUMBER"
             },
             {
-                "id":               "caCommodity",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "COMMODITY_CODE",
-                "showLabel":        true,
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.domain.queryData,
-                "bindValue":        "caCommodity",
-                "maxlength":        81,
-                "ngClickEvent":     this.lookupCommodity.bind(this),
-                "helpdoc_key":      "COMMODITY_CODE"
+                "id": "caCommodity",
+                "elementType": "searchableinput",
+                "displayLabelID": "COMMODITY_CODE",
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.queryData,
+                "bindValue": "caCommodity",
+                "maxlength": 81,
+                "ngClickEvent": this.lookupCommodity.bind(this),
+                "helpdoc_key": "COMMODITY_CODE"
             },
             {
-                "id":               "caWhoResp",
-                "elementType":      "mixedcasesearchableinput",
-                "displayLabelID":   "ASSIGNED_TO",
-                "showLabel":        true,
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.domain.queryData,
-                "bindValue":        "caWhoResp",
-                "maxlength":        10,
-                "ngClickEvent":     this.openPersonApprovalGroupFindForm.bind(this),
-                "helpdoc_key":      "ASSIGNED_TO"
+                "id": "caWhoResp",
+                "elementType": "mixedcasesearchableinput",
+                "displayLabelID": "ASSIGNED_TO",
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.queryData,
+                "bindValue": "caWhoResp",
+                "maxlength": 10,
+                "ngClickEvent": this.openPersonApprovalGroupFindForm.bind(this),
+                "helpdoc_key": "ASSIGNED_TO"
             },
             {
-                "id":             "caPo",
-                "elementType":    "input",
+                "id": "caPo",
+                "elementType": "input",
                 "displayLabelID": "PO_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
-                "maxlength":      20,
-                "bindValue":      "caPo",
-                "helpdoc_key":    "PO_NUMBER"
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.queryData,
+                "maxlength": 20,
+                "bindValue": "caPo",
+                "helpdoc_key": "PO_NUMBER"
             },
             {
-                "id":             "caLn",
-                "elementType":    "number",
+                "id": "caLn",
+                "elementType": "number",
                 "displayLabelID": "PO_LINE_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
-                "bindValue":      "caLn",
-                "helpdoc_key":    "PO_LINE_NUMBER"
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.queryData,
+                "bindValue": "caLn",
+                "helpdoc_key": "PO_LINE_NUMBER"
             },
             {
-                "id":               "caSupplier",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "SUPPLIER",
-                "showLabel":        true,
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.domain.queryData,
-                "bindValue":        "caSupplier",
-                "maxlength":        30,
-                "ngClickEvent":     this.lookupSupplier.bind(this),
-                "helpdoc_key":      "CA_SUPPLIER"
+                "id": "caSupplier",
+                "elementType": "searchableinput",
+                "displayLabelID": "SUPPLIER",
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.queryData,
+                "bindValue": "caSupplier",
+                "maxlength": 30,
+                "ngClickEvent": this.lookupSupplier.bind(this),
+                "helpdoc_key": "CA_SUPPLIER"
             },
             {
-                "id":             "caSupPn",
-                "elementType":    "input",
+                "id": "caSupPn",
+                "elementType": "input",
                 "displayLabelID": "SUPPLIER_PART_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
-                "maxlength":      50,
-                "bindValue":      "caSupPn",
-                "helpdoc_key":    "SUPPLIER_PART_NUMBER"
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.queryData,
+                "maxlength": 50,
+                "bindValue": "caSupPn",
+                "helpdoc_key": "SUPPLIER_PART_NUMBER"
             },
             {
-                "id":                "modLinkFrom",
-                "elementType":       "dropdown",
-                "displayLabelID":    "LINKED_MODULE",
+                "id": "modLinkFrom",
+                "elementType": "dropdown",
+                "displayLabelID": "LINKED_MODULE",
                 "dropdownselection": "modLinkFromList",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.queryData,
-                "bindValue":         "modLinkFrom",
-                "helpdoc_key":       "LINKED_MODULE"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.queryData,
+                "bindValue": "modLinkFrom",
+                "helpdoc_key": "LINKED_MODULE"
             },
             {
-                "id":             "modLinkSn",
-                "elementType":    "number",
+                "id": "modLinkSn",
+                "elementType": "number",
                 "displayLabelID": "SEQUENCE_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
-                "bindValue":      "modLinkSn",
-                "helpdoc_key":    "SEQUENCE_NUMBER"
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.queryData,
+                "bindValue": "modLinkSn",
+                "helpdoc_key": "SEQUENCE_NUMBER"
             },
             {
-                "id":               "workOrder",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "WORK_ORDER",
-                "showLabel":        true,
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.domain.queryData,
-                "bindValue":        "workOrder",
-                "maxlength":        50,
-                "ngClickEvent":     this.lookupWorkOrder.bind(this),
-                "helpdoc_key":      "WORK_ORDER"
+                "id": "workOrder",
+                "elementType": "searchableinput",
+                "displayLabelID": "WORK_ORDER",
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.queryData,
+                "bindValue": "workOrder",
+                "maxlength": 50,
+                "ngClickEvent": this.lookupWorkOrder.bind(this),
+                "helpdoc_key": "WORK_ORDER"
             }
-        ]);
+        ];
     }
 
     openCaNumberFindForm() {
@@ -348,7 +345,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     correctiveActionFindFormClickOk(data) {
-        if ( data && data[0].canumber) {
+        if (data && data[0].canumber) {
             this.domain.queryData.canumber = data[0].canumber;
         }
     }
@@ -390,7 +387,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     commodityFindFormClickOk(data) {
         this.domain.queryData.caCommodity = data[0].commRefNum;
     }
-    
+
     lookupPartNumber() {
         this.partNumberFindForm()?.showFindForm();
     }
@@ -400,9 +397,9 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     allOpenCaStatus(element?: any) {
-        this.domain.queryData.caStatus = this.domain.queryData.statusList.map(item => item.id);
-        let index = this.domain.queryData.caStatus.indexOf('CLS');
-        this.domain.queryData.caStatus.splice(index, 1);
+        this.domain.queryData.caStatus = this.domain.queryData.statusList
+            .map(item => item.id)
+            .filter(status => status !== 'CLS');
     }
 
     clearCaStatus(element?: any) {
