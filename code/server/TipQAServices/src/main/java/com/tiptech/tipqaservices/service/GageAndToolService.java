@@ -1431,6 +1431,7 @@ public class GageAndToolService {
                     names.add("toolNumRev");
                     String[] propertiesToIgnore = names.toArray(new String[0]);
                     copyProperties(req, gtMaster, propertiesToIgnore);
+                    this.initializeGtMaster(gtMaster);
                     gtMaster.setWhoModified(loginid);
                     gtMaster.setDateModified(now);
                     gtMaster.setToolNumRev(((gtMaster.getToolNumRev() != null) ? (gtMaster.getToolNumRev() + 1L) : 1L));
