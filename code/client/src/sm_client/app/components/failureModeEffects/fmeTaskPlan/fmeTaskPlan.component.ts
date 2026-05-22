@@ -30,7 +30,6 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { FmeDetectionControl } from 'src/sm_client/app/common/dataservice/domain/fmeDetectionControl.model';
 import { FmePreventionControl } from 'src/sm_client/app/common/dataservice/domain/fmePreventionControl.model';
-import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { FmeTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTaskPlanListRequestDTO.model';
 import { FmeFailureMode } from 'src/sm_client/app/common/dataservice/domain/fmeFailureMode.model';
 import { FmeTaskPlanSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTaskPlanSaveRequestDTO.model';
@@ -40,7 +39,6 @@ import { TaskPlanEmailRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 import { FmeTypeHist } from 'src/sm_client/app/common/dataservice/domain/fmeTypeHist.model';
 import { FmeSaveMemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSaveMemoRequestDTO.model';
-import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
@@ -1584,41 +1582,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
         gridConfig.onCellClick = (e) => {
             e.component.selectRowsByIndexes([e.rowIndex]);
-        };
-
-        gridConfig.onRowUpdating = (e) => {
-            $log.info('onRowUpdating', e);
-            if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
-                let params: NcBaseDTO = {
-                    "loginId": e.newData.assignTo,
-                    "businessUnit": this.userData.businessUnit
-                };
-                e.cancel = firstValueFrom(this.tipSharedService.angularDataService.validateAssignToData(params))
-                    .then(data => {
-                        if (data.message) {
-                            if (data.message.includes("INVALID")) {
-                                e.component.cancelEditData();
-                                this.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    this.focusCellByTaskPlan("assignTo", e.key);
-                                });
-                                return Promise.resolve(true);
-                            } else {
-                                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                return  Promise.resolve(true);
-                            }
-                        } else {
-                            e.key.assignTo = e.newData.assignTo;
-                            this.isModified = true;
-                            this.lockFmeRecord(this.fmeRecord.fmesn);
-                            return Promise.resolve(false);
-                        }
-                    }).catch(() => {
-                        return Promise.resolve(true);
-                    })
-            } else {
-                this.isModified = true;
-                this.lockFmeRecord(this.fmeRecord.fmesn);
-            }
         };
 
         gridConfig.onCellPrepared = (e) => {
@@ -3312,40 +3275,11 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         });
     }
 
-    validateAssignTo(value: string, data: any, rowIndex: number, cellElement: HTMLElement) {
-        let fmeType = this.domain.getFmeType();
-        if (fmeType && fmeType.reqTaskActionDueDate == 'T' && isNullOrEmpty(data.dateActionDue) && !isNullOrEmpty(value)) {
-            this.showMessageBox('INVALID_DATE_ACTION_DUE', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                setTimeout(() => {
-                    let dataGrid = this.fmeTaskPlanGridComponent.getGridInstance();
-                    dataGrid.focus(cellElement);
-                    dataGrid.editCell(rowIndex, "dateActionDue");
-                }, 100);
-            });
-            return false;
-        } else {
-            return true;
-        }
-    }
-
     clearEscalation(taskPlan: FmeTaskPlanDTO) {
         taskPlan.nextEscDate = null;
         taskPlan.lastEscLoginid = null;
         taskPlan.escsn = null;
         this.isModified = true;
-    }
-
-    onAssignToValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData) {
-        let cellElement: HTMLElement = GridComponent.getCellElement(options);
-        if (this.validateAssignTo(e.value, options.data, options.rowIndex, cellElement)) {
-            if (options.data.assignTo && (e.value != options.data.assignTo))  {
-                this.clearEscalation(options.data);
-            }
-            options.setValue(e.value);
-            this.isModified = true;
-            this.lockFmeRecord(this.fmeRecord.fmesn);
-        }
-
     }
 
     taskPlanDrilldownAssignedTo(drilldownValue: string): void {
@@ -3508,10 +3442,88 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.isModified = true;
     }
 
+    /**
+     * Validate the Assign To cell
+     *   - Date Action Due must be set first when FME Type requires it
+     *   - The Login ID / Approval Group must exist and be active per the server
+     * On any failure, the cell is reverted to its previous value and re-focused.
+     */
+    handleAssignToCellValueChanged(event: any) {
+        const rowData = event.data;
+        const rowNode = event.node;
+        const rowIndex = rowNode?.rowIndex ?? this.fmeTaskPlanGridData.indexOf(rowData);
+        const oldValue = event.oldValue;
+        const newValue = event.newValue;
+        const gridApi = event.api || this.fmeTaskPlanGridComponent?.getGridInstance()?.api;
+
+        const revert = () => {
+            rowData.assignTo = oldValue ?? null;
+            gridApi?.refreshCells({ rowNodes: [rowNode], columns: ['assignTo'], force: true });
+        };
+
+        const refocus = (field: string) => {
+            setTimeout(() => {
+                if (gridApi && rowIndex >= 0) {
+                    gridApi.setFocusedCell(rowIndex, field);
+                    gridApi.startEditingCell({ rowIndex, colKey: field });
+                }
+            }, 100);
+        };
+
+        const commit = () => {
+            if (!isNullOrEmpty(oldValue)) {
+                this.clearEscalation(rowData);
+            }
+            this.isModified = true;
+            this.lockFmeRecord(this.fmeRecord.fmesn);
+        };
+
+        if (newValue === oldValue) {
+            return;
+        }
+
+        // Date Action Due is required first when FME Type opts into it
+        const fmeType = this.domain.getFmeType();
+        if (fmeType?.reqTaskActionDueDate === 'T'
+            && isNullOrEmpty(rowData.dateActionDue) && !isNullOrEmpty(newValue)) {
+            revert();
+            this.showMessageBox('INVALID_DATE_ACTION_DUE', this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => refocus('dateActionDue'));
+            return;
+        }
+
+        if (isNullOrEmpty(newValue)) {
+            commit();
+            return;
+        }
+
+        const params: NcBaseDTO = {
+            loginId: newValue,
+            businessUnit: this.userData.businessUnit
+        };
+        this.tipSharedService.angularDataService.validateAssignToData(params).subscribe({
+            next: (data) => {
+                if (data?.message) {
+                    revert();
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(() => refocus('assignTo'));
+                } else {
+                    commit();
+                }
+            },
+            error: () => revert()
+        });
+    }
+
     onCellValueChanged(event: any) {
         const changedField = event.colDef.field;
         const newValue = event.newValue;
         const oldValue = event.oldValue;
+
+        if (changedField === 'assignTo') {
+            this.handleAssignToCellValueChanged(event);
+            return;
+        }
 
         // Handle Date Extended changes - mark for validation
         if (changedField === 'dateExtended') {
