@@ -3344,13 +3344,27 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             if (data) {
                                 this.customElementData()[dataFromDb.elementId] = data.text;
                                 customElement.memoTextOriginal = lodash.clone(this.customElementData()[dataFromDb.elementId]);
+                                // Bug 2661733: updateView() already bumped refreshDataSource and copied
+                                // customElementData → element.dataSource before this promise resolved.
+                                // The resolved memo text lands as a plain property mutation on an existing
+                                // object, so OnPush in tip-qa-ui-signal never re-evaluates [value] and the
+                                // field reads as empty until the user clicks/focuses it. Bump the signal
+                                // again here so the deferred value reaches the template on its own.
+                                this.refreshDataSource.update(v => v + 1);
                             }
                         });
                     } else {
                         this.customElementData()[dataFromDb.elementId] = "";
                     }
                     if (dataFromDb.attachmentGrp) {
-                        customElement.attachmentSettings.attachmentGrp = dataFromDb.attachmentGrp;
+                        // Bug 2661733: replace the object reference (don't just mutate the property)
+                        // so tip-attachment-bar's settings input signal sees a new value and re-runs its
+                        // effect → refreshCount → getFile(). Property-only mutation leaves the signal
+                        // reference unchanged and the attachment never renders until interaction.
+                        customElement.attachmentSettings = {
+                            ...customElement.attachmentSettings,
+                            attachmentGrp: dataFromDb.attachmentGrp
+                        };
                     }
                     break;
                 }
@@ -3365,7 +3379,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 let fields = JSON.parse(data.text);
                                 customElement.showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
                                 customElement.spcDataEntryList = fields.spcDataEntryList || [];
-
+                                // Bug 2661733: see textarea/attachmentbarWithTextarea above.
+                                this.refreshDataSource.update(v => v + 1);
                             }
                         });
                     }
@@ -7086,13 +7101,22 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                         if (data) {
                                             this.customElementData()[dataFromDb[i].elementId] = data.text;
                                             this.customDataCaptureInstView()[j].memoTextOriginal = lodash.cloneDeep(this.customElementData()[dataFromDb[i].elementId]);
+                                            // Bug 2661733: see updateElementAssign — async memo text resolves after
+                                            // OnPush already evaluated [value], so bump the refresh signal so the
+                                            // hydrated value reaches the template without requiring user interaction.
+                                            this.refreshDataSource.update(v => v + 1);
                                         }
                                     });
                                 } else {
                                     this.customElementData()[dataFromDb[i].elementId] = "";
                                 }
                                 if (dataFromDb[i].attachmentGrp) {
-                                    this.customDataCaptureInstView()[j].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    // Bug 2661733: replace settings object reference so tip-attachment-bar's
+                                    // settings input signal fires its effect → refreshCount → getFile().
+                                    this.customDataCaptureInstView()[j].attachmentSettings = {
+                                        ...this.customDataCaptureInstView()[j].attachmentSettings,
+                                        attachmentGrp: dataFromDb[i].attachmentGrp
+                                    };
                                 }
                                 break;
                             }
@@ -7106,6 +7130,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                             let fields = JSON.parse(data.text);
                                             this.customDataCaptureInstView()[j].showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
                                             this.customDataCaptureInstView()[j].spcDataEntryList = fields.spcDataEntryList || [];
+                                            // Bug 2661733: see textarea/attachmentbarWithTextarea above.
+                                            this.refreshDataSource.update(v => v + 1);
                                         }
                                     });
                                 }

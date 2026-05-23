@@ -2098,7 +2098,12 @@ public class CustomDataCaptureService {
             snCustomData.setTextValue(elementData.getTextValue());
             snCustomData.setNumberValue(elementData.getNumberValue());
             snCustomData.setDateValue(elementData.getDateValue());
-            snCustomData.setAttachmentGrp(elementData.getAttachmentGrp());
+            // Bug 2661733: the UI attachment bar maintains a separate transient model;
+            // an incoming 0 means "not committed" rather than "user cleared", so preserve
+            // the BeanUtils-copied prior value instead of zeroing the FK.
+            if (elementData.getAttachmentGrp() != 0) {
+                snCustomData.setAttachmentGrp(elementData.getAttachmentGrp());
+            }
             snCustomData.setStartTime(elementData.getStartTime());
             snCustomData.setEndTime(elementData.getEndTime());
             snCustomData.setElapsedTime(elementData.getElapsedTime());
