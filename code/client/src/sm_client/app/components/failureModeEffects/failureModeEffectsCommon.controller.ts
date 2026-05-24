@@ -407,6 +407,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     getAllDateFieldsOfFmeRecord(): string[] {
         return [ 'fmeDateCreat', 'dateModified', 'dueDate', 'fmeExtension', 'dateRiskCompleted',
+            'taskPlanDateCompleted',
             'processDateWp', 'processDateAppr', 'processDateWcl', 'processDateCls', 'nextEscDate' ];
     }
 
