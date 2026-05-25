@@ -92,6 +92,8 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                 } else {
+                    this.domain.setCurrentGridResults([]);
+                    this.domain.setOriginalGridData([]);
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = {};
                 }
