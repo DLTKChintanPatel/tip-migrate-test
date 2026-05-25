@@ -68,6 +68,8 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
      private Long percentQty;
      private String appliesToCertify;
      private String sourceInsp;
+    @JsonProperty("rstatus")
+    @JsonAlias({"rStatus", "RStatus"})
      private String RStatus;
      private Long spcCritSn;
      private long attachmentGrp;

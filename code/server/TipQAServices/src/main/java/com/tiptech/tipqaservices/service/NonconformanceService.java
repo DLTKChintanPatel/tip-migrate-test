@@ -10041,9 +10041,22 @@ public class NonconformanceService {
         }
 
         // update w/o using method that accepts separated serial counts
+        String woUpdateOperationCode;
+        long woUpdateStepOrder;
+        long woUpdateStepOrderSub;
+        if (snTransCurrList != null && !snTransCurrList.isEmpty()) {
+            woUpdateOperationCode = snTransCurrList.get(0).getLastOperation();
+            woUpdateStepOrder     = snTransCurrList.get(0).getStepOrder();
+            woUpdateStepOrderSub  = snTransCurrList.get(0).getStepOrderSub();
+        } else {
+            // Fall back to the NC's own operation/step when no SnTransCurr rows are linked to this NC.
+            woUpdateOperationCode = ncRec.getOperationCode();
+            woUpdateStepOrder     = ncRec.getStepOrder()    != null ? ncRec.getStepOrder()    : 0L;
+            woUpdateStepOrderSub  = ncRec.getStepOrderSub() != null ? ncRec.getStepOrderSub() : 0L;
+        }
         woCloseUtilService.updateWOAndWOOperationStepRecordsWithSeparatedCounts(ncRec.getWorkOrder(), ncRec.getBusinessUnit(),
-                "", snTransCurrList.get(0).getLastOperation(), snTransCurrList.get(0).getStepOrder(),
-                snTransCurrList.get(0).getStepOrderSub(), true, accQty, scrapQty, ncrQty, utilService.getCurrentLoginId(),
+                "", woUpdateOperationCode, woUpdateStepOrder,
+                woUpdateStepOrderSub, true, accQty, scrapQty, ncrQty, utilService.getCurrentLoginId(),
                 dateUtils.getCurrentUTCDate(), isFromInterface, false, ncRec.getNcsn(), newlyAddedSerials.size());
 
         return response;
