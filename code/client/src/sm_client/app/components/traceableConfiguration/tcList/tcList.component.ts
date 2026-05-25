@@ -112,18 +112,21 @@ export class TcList extends TraceableConfigurationCommonController  implements O
        this.tcListConfigGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_GENERIC_NAME;
        this.tcCompletionApprovalGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_CONTAINER;
        this.tcCompletionApprovalGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_GENERIC_NAME;
+       this.tcListGridConfig.set(GridComponent.getGridDefaultConfig(this.tcListGridContainer));
        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
        let stateParams = this.tipSharedService.navigationService.getCurrentParams();
-       if (stateParams && stateParams.accessType) {
-           this.domain.accessType = stateParams.accessType;
-       }
+       this.domain.accessType.set(
+           stateParams?.accessType
+           ?? this.userData?.menuAccessMap?.SNfrmSnConfiguration5?.accessType
+           ?? 'V'
+       );
 
        // Store stateToReturn for Done button (Test/Inspection, Receiving Inspection, IP Inspection)
        if (stateParams && stateParams.stateToReturn) {
            this.domain.stateToReturn = stateParams.stateToReturn;
        }
 
-       this.isScreenViewOnly.set(this.domain.accessType != "E" || this.isDisabledFromSFE());
+       this.isScreenViewOnly.set(this.domain.accessType() != "E" || this.isDisabledFromSFE());
 
        this.needListRefresh = false;
 
