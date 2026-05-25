@@ -5709,15 +5709,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     canCreateConfiguration(selectedRows: AssignedSerialNumberForWorkOrderDTO[]): boolean{
-        let canUpdate = false;
-        let canCreate = false;
-        if (selectedRows.length > 1) {
-            canCreate = (!this.domain.sfeViewOnly() && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration(selectedRows));
-        } else if (selectedRows.length == 1) {
-            canCreate = (!this.domain.sfeViewOnly() && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration(selectedRows));
-            canUpdate = (selectedRows[0].configCreated === 'T' && this.snPwadmin.allowConfigUpdate === 'T' && this.snSetup.enableConfigUpdate === 'T') ? true : false;
+        if (selectedRows.length === 0) {
+            return false;
         }
-        return canCreate || canUpdate;
+        return !this.domain.sfeViewOnly()
+            && this.isConfigurationRequired()
+            && this.hasAllSerialsWithoutConfiguration(selectedRows);
     }
 
     hasAllSerialsWithoutConfiguration(selectedRows: AssignedSerialNumberForWorkOrderDTO[]): boolean {
@@ -5989,6 +5986,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         }
                     }
                 }
+                this.serialNumbersDataGrid().getGridInstance().clearSelection();
+                this.canCreateConfig.set(false);
             }
         });
     }
@@ -8489,8 +8488,17 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     serialNumbersModalClickOk(): void {
+        const dataGrid = this.serialNumbersDataGrid().getGridInstance();
+        const selectedRows = dataGrid.getSelectedRowsData();
         hideModal("#serialNumbersModal");
-        this.focusElementById("barCodeInput");
+        if (selectedRows.length === 1
+            && selectedRows[0].configCreated === 'T'
+            && this.snPwadmin.allowConfigUpdate === 'T'
+            && this.snSetup.enableConfigUpdate === 'T') {
+            this.navigateToTc(selectedRows[0]);
+        } else {
+            this.focusElementById("barCodeInput");
+        }
     }
 
     viewTimeModalClickOk(): void {
