@@ -734,7 +734,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                 riCriteria.setInstMtsn(instMtsn);
             }
 
-            if( request.isIsCreating() || request.isIsUpdating() ) {
+            if( request.isIsCreating() ) {
                 setRiCriteriaDefaults(riCriteria);
             }
 
