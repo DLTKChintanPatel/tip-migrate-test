@@ -1771,7 +1771,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     //Put in place to check skill level when user navigates to instruction tab or operation tab instead of warning them when they are still on the list tab.
     checkNavigationSkillLevel() {
-        if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.userHasSkill != null && !this.domain.userHasSkill) {
+        if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && !this.domain.userHasSkill()) {
             this.performValidationForSelectedRow(this.domain.currentOperationInfo.woOperationStepRecord);
         }
     }
@@ -1993,7 +1993,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             this.domain.currentOperationInfo.hasBeenOverridden = true;
                             this.domain.currentOperationInfo.overrideComments = self.overrideComments();
                             this.domain.currentOperationInfo.overrideAttachmentGrp = self.skillLevelResultsAttachSettings.attachmentGrp;
-                            this.domain.userHasSkill = true;
+                            this.domain.userHasSkill.set(true);
                             this.drawRedBorder.set(false);
                             this.enableDisableSubmenuElementsBasedOnSelectedRow(this.domain.currentOperationInfo.woOperationStepRecord);
                             hideModal("#supervisorOverride");
@@ -13098,11 +13098,4 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         });
     }
 
-    navigateToSfeTcListWithState() {
-        this.showFirstPane();
-        this.navigate(
-            ['/app/shopfloorexecution/sfetraceableconfiguration/sfetclist'],
-            { state: { accessType: this.domain.sfeViewOnly() ? 'V' : 'E' } }
-        );
-  }
 }
