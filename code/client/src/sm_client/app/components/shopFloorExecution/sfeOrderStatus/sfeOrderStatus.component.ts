@@ -337,7 +337,7 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
     }
 
     clickTestInspectRecordDetail(row: WOTIRecordsExtendedDTO): void {
-        this.warningMessage = "Test/Inspection display is not implemented.";
+        this.warningMessage.set("Test/Inspection display is not implemented.");
         showModal("#warningMessWOStatus");
     }
 
