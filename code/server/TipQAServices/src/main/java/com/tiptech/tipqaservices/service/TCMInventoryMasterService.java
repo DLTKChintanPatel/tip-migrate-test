@@ -182,9 +182,11 @@ import java.util.Calendar;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.StringJoiner;
 import java.util.stream.Collectors;
 
@@ -621,6 +623,13 @@ public class TCMInventoryMasterService {
         }
 
         String[] exclude = { "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision", "remainingContainerQty" };
+        if (!req.isIsNew()) {
+            // On update, treat null fields in the request payload as "not provided" so they don't
+            // overwrite server-managed values (shelf-life dates, life-minute counters, transactionSn, etc.).
+            Set<String> mergedExclude = new HashSet<>(Arrays.asList(exclude));
+            mergedExclude.addAll(PropertyHelper.getNullPropertyNamesSet(reqInventory));
+            exclude = mergedExclude.toArray(new String[0]);
+        }
         PropertyHelper.copyProperties(reqInventory, inventory, exclude);
 
         if (isNullorEmpty(inventory.getContainerOpened())) {
