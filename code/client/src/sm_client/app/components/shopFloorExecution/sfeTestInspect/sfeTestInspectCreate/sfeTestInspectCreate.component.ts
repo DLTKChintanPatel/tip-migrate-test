@@ -1295,7 +1295,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             "masterBusinessUnit": this.userData.masterBusinessUnit
         };
         this.sfeTestInspectCreateService.getSupplierSiteCodes(parms).subscribe((results) => {
-            this.siteCodesList = results.siteCodes;
+            this.siteCodesList.set(results.siteCodes);
             if (results.message) {
                 if (results.message == "Invalid Supplier") {
                     if (this.dataObject.snSetup.supplierValidate === 'V' || this.dataObject.snSetup.supplierValidate === 'N') {
