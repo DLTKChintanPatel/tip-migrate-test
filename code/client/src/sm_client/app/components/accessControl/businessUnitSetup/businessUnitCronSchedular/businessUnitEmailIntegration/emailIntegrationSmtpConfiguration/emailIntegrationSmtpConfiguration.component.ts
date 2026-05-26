@@ -114,6 +114,12 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     }
 
     async saveScheduleData() {
+        if (this.selectedAuthMethod === 'OAUTH') {
+            if (!this.TEmailOptions.OAuthClientId || !this.TEmailOptions.OAuthClientSecret || !this.TEmailOptions.OAuthTenantId) {
+                this.showWarningMessage('OAUTH_REQUIRED_FIELDS_MISSING');
+                return;
+            }
+        }
         if (await this.validateLoginId()) {
             let agentOptionsJson = {};
             this.TEmailOptions.SMTPUseTLS = this.TFToStringForm(this.TEmailOptions.SMTPUseTLS);
