@@ -65,7 +65,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
 
     isDisabledFromSFE() {
-        return (this.domain.isShopFloorTc() && ((this.domain.externalDomain?.sfeViewOnly() ?? true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
+        return (this.domain.isShopFloorTc() && ((this.domain.externalDomain?.sfeViewOnly?.() ?? true) || !(this.domain.externalDomain?.userHasSkill?.() ?? false)));
     }
 
     getSnSetup () {

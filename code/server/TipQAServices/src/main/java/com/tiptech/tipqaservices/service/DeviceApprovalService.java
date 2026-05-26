@@ -2,12 +2,14 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -99,6 +101,8 @@ public class DeviceApprovalService {
     private BusinessUnitService businessUnitService;
     @Autowired
     private TcmInventoryDAO tcmInventoryDAO;
+    @Autowired
+    private CustomElementDAO customElementDAO;
 
     final static Logger logger = LogManager.getLogger(DeviceApprovalService.class);
 
@@ -225,6 +229,25 @@ public class DeviceApprovalService {
                             (imMaterialAllocation != null && imMaterialAllocation.getTransactionSn() != 0) ? imMaterialAllocation.getTransactionSn() : null,
                             null,0, null, null);
                 }
+            }
+
+            // Copy upper-level custom element data forward to the new ulRev.
+            // Without this, custom fields (sn_textField, sn_textbox, custom
+            // textareas, etc.) come back empty on the next load because
+            // TRACEABLE_CUSTOM_DATA is keyed by (ulsn, ulRev, elementId) and
+            // approval just bumped ulRev. Mirrors the pattern in
+            // TraceableConfigurationListService.updateLowerLevel (~line 1944).
+            List<TraceableCustomData> upperLevelCustomData = customElementDAO.getTraceableConfigCustomData(
+                    newSnUpperLevel.getUlsn(),
+                    oldSnUpperLevel.getUlRev(), // OLD ulRev
+                    newSnUpperLevel.getBusinessUnit(),
+                    null,
+                    true
+            );
+            for (TraceableCustomData customData : upperLevelCustomData) {
+                customData.setTraceableCustomDataPk(0);
+                customData.setUlRev(newULRev);
+                customElementDAO.saveOrUpdateCustomData(customData);
             }
 
             if(aRequest.getApproved()) {

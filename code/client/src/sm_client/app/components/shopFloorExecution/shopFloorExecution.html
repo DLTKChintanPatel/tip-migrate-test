@@ -316,7 +316,7 @@
             @if (domain.currentOperationInfo?.woOperationStepRecord != undefined && domain.currentOperationInfo?.woOperationStepRecord?.workOrder != undefined && snTcAccess()) {
                 <li id="sfeTraceableConfig" role="presentation" routerLinkActive="active" style="max-width:12em">
                     <span [routerLink]="['/app/shopfloorexecution/sfetraceableconfiguration']" style="display: none"></span>
-                    <a id="traceableConfig" (click)="navigateToSfeTcListWithState()" attr.title="{{lang().CONFIGURATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfetraceableconfiguration/sfetclist']"
+                    <a id="traceableConfig" (click)="showFirstPane()" attr.title="{{lang().CONFIGURATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfetraceableconfiguration/sfetclist']"
                         aria-controls="tab_disposition" role="tab">
                             {{lang().CONFIGURATION}}
                     </a>
@@ -353,17 +353,17 @@
                 @if (!domain.sfeViewOnly()) {
                     <button id="multiTimeClockOnButton" class="btn btn-md btn-sm"
                         [ngClass]="domain.sfeClockState && domain.sfeClockState.transactType == 'I' ? 'btn-primary' : 'btn-default'"
-                        [disabled]="domain.originalOperationGridData().length < 1 || domain.disableWOButtons() || !domain.userHasSkill
+                        [disabled]="domain.originalOperationGridData().length < 1 || domain.disableWOButtons() || !domain.userHasSkill()
                         || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected()"
                         [hidden]="userData.businessUnitObj.activateTimeCharging == 'F' || (userData.businessUnitObj.allowMultiTime != 'T' && userData.businessUnitObj.allowClockMultipleOp != 'T')"
                         attr.title="{{domain.sfeClockState && domain.sfeClockState.transactType == 'I' ? lang().CLOCK_OFF : lang().CLOCK_ON}}"
                         (click)="initiateMultiClock()"> <span class="glyphicon glyphicon-time"></span></button>
                 }
                 @if (!domain.sfeViewOnly()) {
-                    <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || !domain.sfeClockState || domain.sfeClockState.transactType == 'O'" attr.title="{{lang().CLOCK_OFF}}" (click)="initiateClockOff()" [disabled]="!domain.userHasSkill || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected()"> <span class="glyphicon glyphicon-time"></span></button>
+                    <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || !domain.sfeClockState || domain.sfeClockState.transactType == 'O'" attr.title="{{lang().CLOCK_OFF}}" (click)="initiateClockOff()" [disabled]="!domain.userHasSkill() || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected()"> <span class="glyphicon glyphicon-time"></span></button>
                 }
                 @if (!domain.sfeViewOnly()) {
-                    <button id="clockOnButton" class="btn btn-md btn-sm btn-default " [disabled]="domain.originalOperationGridData().length < 1 || domain.disableWOButtons() || !domain.userHasSkill || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected()" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || (domain.sfeClockState && domain.sfeClockState.transactType != 'O')" attr.title="{{lang().CLOCK_ON}}" (click)="initiateClockOn()"> <span class="glyphicon glyphicon-time"></span></button>
+                    <button id="clockOnButton" class="btn btn-md btn-sm btn-default " [disabled]="domain.originalOperationGridData().length < 1 || domain.disableWOButtons() || !domain.userHasSkill() || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected()" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || (domain.sfeClockState && domain.sfeClockState.transactType != 'O')" attr.title="{{lang().CLOCK_ON}}" (click)="initiateClockOn()"> <span class="glyphicon glyphicon-time"></span></button>
                 }
                 <button id="viewTimeButton" class="btn btn-md btn-sm btn-primary" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'" [disabled]="domain.viewTimeDisabled || domain.isMultipleOperationStepSelected()" (click)="getViewTimeData()"> {{ lang().VIEW_TIME }}</button>
                 <button id='shopFloorExecutionButton15' class="btn btn-md btn-sm btn-default" attr.title="{{lang().LEGEND}}" (click)="openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
