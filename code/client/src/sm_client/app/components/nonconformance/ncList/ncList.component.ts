@@ -489,7 +489,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     listGetGridConfig() {
         let gridConfig = this.ncListGrid().getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
-        gridConfig.groupPanel = { visible: false };
         gridConfig.columns = this.ncListService.getListGridColumns(this.lang());
 
         gridConfig.export = {
