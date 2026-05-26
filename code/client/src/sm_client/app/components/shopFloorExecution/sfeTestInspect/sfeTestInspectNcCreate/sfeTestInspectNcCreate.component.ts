@@ -435,7 +435,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         if ( message.indexOf( "exception" ) >= 0 || !isJson ) {
             this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.warningMessage = '' ;
+            this.warningMessage.set('') ;
             this.domain.focusId = "";
             this.validData = true;
             this.domain.savedDataWarningMsgs = [];
@@ -523,7 +523,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     }
 
     softWarningMessageClickNo(): void {
-        switch ( this.warningMessage ) {
+        switch ( this.warningMessage() ) {
             case this.lang().NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 break;
             default:
