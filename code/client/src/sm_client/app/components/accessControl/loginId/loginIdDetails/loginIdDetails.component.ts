@@ -539,14 +539,11 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
             if (e.parentType === "dataRow" && (e.dataField === "associationType" || e.dataField === "association")) {
                 let currentRow = e.row.data;
                 e.editorOptions.readOnly = !!currentRow?.acIdAssociationPk;
-                if (e.dataField === "association") {
-                    e.editorOptions.valueChangeEvent = 'input';
-                }
                 const valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged = (args) => {
-                    // Write the typed value straight into the row data on every keystroke
-                    // so validation never sees a stale lastRow.association, regardless of
-                    // when DX gets around to running its own commit machinery.
+                    // Mutate row data directly here (in addition to DX's own setCellValue path)
+                    // so that by the time save-button click runs validation, lastRow.association
+                    // is already set — blur fires synchronously before click, so this lands first.
                     if (e.dataField === "association" && currentRow) {
                         currentRow.association = args.value ? String(args.value).toUpperCase() : args.value;
                     }
@@ -599,12 +596,16 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         let grid = this.loginIdAssociationDataGrid().getGridInstance();
         let selectedRow = grid.getSelectedRowsData() && grid.getSelectedRowsData()[0];
         if (selectedRow) {
-            let index = this.domain.addedAssociationList
-                .findIndex(x => x.association == selectedRow.association
-                                && x.associationType == selectedRow.associationType);
-
-            if (index > -1) {
-                this.domain.addedAssociationList.splice(index, 1);
+            if (!selectedRow.acIdAssociationPk) {
+                // New (in-memory) row — drop from addedAssociationList; do NOT send to
+                // backend as a delete (it was never saved, so getLoginAssociation would
+                // return null and the server would NPE on setDateModified).
+                const index = this.domain.addedAssociationList.findIndex(x =>
+                    x === selectedRow ||
+                    (x.association == selectedRow.association && x.associationType == selectedRow.associationType));
+                if (index > -1) {
+                    this.domain.addedAssociationList.splice(index, 1);
+                }
             } else {
                 this.domain.deletedAssociationList.push(selectedRow);
             }
