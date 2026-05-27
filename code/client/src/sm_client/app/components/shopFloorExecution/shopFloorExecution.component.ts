@@ -4757,6 +4757,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     saveOperationNotesAttachments(attachmentGrp: number): void {
         this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp = attachmentGrp;
+        this.domain.operationAttachSettings = {
+            ...this.domain.operationAttachSettings,
+            attachmentGrp: attachmentGrp,
+        };
         this.isOperationNotesEdited.set(true);
     }
 
