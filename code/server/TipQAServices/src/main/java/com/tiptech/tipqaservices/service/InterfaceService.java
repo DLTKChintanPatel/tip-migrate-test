@@ -707,12 +707,27 @@ public class InterfaceService {
                 ObjectMapper mapper = new ObjectMapper();
                 AgentTEmailOptions res = mapper.readValue((String)request.getAgentOptions(),  AgentTEmailOptions.class);
                 res.tEmailOptions.smtpPwd = res.tEmailOptions.encryptPassword(res.tEmailOptions.smtpPwd);
+                AgentOptions existingOptions = agentStatus.getAgentOptions();
+                TEmailOptions existingEmail = (existingOptions != null) ? existingOptions.tEmailOptions : null;
+
+                // Bug 2647011: when OAuth fields change on save, validate against Azure AD
+                // before persisting so invalid creds can't be saved by clicking Save without
+                // first clicking Test Connection. Uses the same cache-bypassing token fetch
+                // as Test Connection so behavior is consistent.
+                if ("OAUTH".equals(res.tEmailOptions.authMethod)
+                        && oauthFieldsChanged(res.tEmailOptions, existingEmail)) {
+                    String validationError = validateOAuthCredentials(res.tEmailOptions, existingEmail);
+                    if (validationError != null) {
+                        UpdateAgentStatusViewResponseDTO failResponse = new UpdateAgentStatusViewResponseDTO();
+                        failResponse.setMessage(validationError);
+                        return failResponse;
+                    }
+                }
+
                 if (res.tEmailOptions.oauthClientSecret == null || res.tEmailOptions.oauthClientSecret.isEmpty()) {
                     // Secret not sent — preserve existing value from DB
-                    AgentOptions existingOptions = agentStatus.getAgentOptions();
-                    if (existingOptions != null && existingOptions.tEmailOptions != null
-                            && existingOptions.tEmailOptions.oauthClientSecret != null) {
-                        res.tEmailOptions.oauthClientSecret = existingOptions.tEmailOptions.oauthClientSecret;
+                    if (existingEmail != null && existingEmail.oauthClientSecret != null) {
+                        res.tEmailOptions.oauthClientSecret = existingEmail.oauthClientSecret;
                     }
                 }
                 // If non-empty: the frontend sent the AES-encrypted secret — store it directly in DB.
@@ -789,6 +804,73 @@ public class InterfaceService {
         agentInfoDTO.setAgentType(agentType);
         agentInfoDTO.setAgentOptions(agentInfoDTO.jsonToTypeOptions(AgentOptions.class, agentOptionsString));
         return  agentInfoDTO;
+    }
+
+    /**
+     * Returns true if any OAuth credential field (clientId, tenantId, or the
+     * plain-text client secret) differs from the existing DB value. When existing
+     * is null (e.g. first-time OAuth save), any non-empty incoming value counts as
+     * a change. An empty incoming secret means "preserve existing" and does NOT
+     * count as a secret change.
+     */
+    private boolean oauthFieldsChanged(TEmailOptions incoming, TEmailOptions existing) {
+        String existingClientId = (existing != null) ? existing.oauthClientId : null;
+        String existingTenantId = (existing != null) ? existing.oauthTenantId : null;
+        if (!java.util.Objects.equals(incoming.oauthClientId, existingClientId)) {
+            return true;
+        }
+        if (!java.util.Objects.equals(incoming.oauthTenantId, existingTenantId)) {
+            return true;
+        }
+        if (incoming.oauthClientSecret != null && !incoming.oauthClientSecret.isEmpty()) {
+            // Frontend sends a non-empty AES-encrypted secret only when present in the form.
+            // Compare plain text against existing (which may be AES or legacy bit-shift encrypted).
+            String incomingPlain = new AESUtil().decrypt("passphrase", incoming.oauthClientSecret);
+            String existingPlain = null;
+            if (existing != null && existing.oauthClientSecret != null && !existing.oauthClientSecret.isEmpty()) {
+                if (existing.oauthClientSecret.chars().anyMatch(c -> c > 127)) {
+                    existingPlain = existing.decryptPassword(existing.oauthClientSecret);
+                } else {
+                    existingPlain = new AESUtil().decrypt("passphrase", existing.oauthClientSecret);
+                }
+            }
+            if (!java.util.Objects.equals(incomingPlain, existingPlain)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Validates OAuth credentials by acquiring a fresh token from Azure AD.
+     * Returns null on success or a user-facing error message on failure.
+     *
+     * Uses fetchTokenForTest() so the call bypasses the shared token cache —
+     * identical behavior to Test Connection, ensuring a wrong secret can't be
+     * masked by a valid token sitting in the cache.
+     */
+    private String validateOAuthCredentials(TEmailOptions incoming, TEmailOptions existing) {
+        TEmailOptions validateOptions = new TEmailOptions();
+        validateOptions.oauthClientId = incoming.oauthClientId;
+        validateOptions.oauthTenantId = incoming.oauthTenantId;
+        validateOptions.smtpUserName  = incoming.smtpUserName;
+        if (incoming.oauthClientSecret != null && !incoming.oauthClientSecret.isEmpty()) {
+            validateOptions.oauthClientSecret = incoming.oauthClientSecret;
+        } else if (existing != null) {
+            validateOptions.oauthClientSecret = existing.oauthClientSecret;
+        }
+        if (validateOptions.oauthClientSecret == null || validateOptions.oauthClientSecret.isEmpty()) {
+            return "OAUTH_REQUIRED_FIELDS_MISSING";
+        }
+        try {
+            oAuthTokenService.fetchTokenForTest(validateOptions);
+            return null;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return e.getMessage();
+        } catch (Exception e) {
+            return e.getMessage();
+        }
     }
 
     public GetAgentOverwriteSettingsResponseDTO getAgentOverwriteSettings(GetAgentOverwriteSettingsRequestDTO req) {
