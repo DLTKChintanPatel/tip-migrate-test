@@ -107,6 +107,12 @@ import { QSavedQueryAcIdRelDTO } from 'src/sm_client/app/common/dataservice/dto/
         KeywordFindFormComponent,
         ContractFindFormComponent,
         WorkShiftFindFormComponent,
+        ReassigneeFindFormComponent,
+        DmCategoryFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        AssetNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        OperationFindFormComponent,
         TipQaUiComponent
     ]
 })
