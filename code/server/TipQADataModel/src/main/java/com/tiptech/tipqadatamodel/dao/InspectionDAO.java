@@ -3980,7 +3980,7 @@ public class InspectionDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");
-        sql.append("COALESCE(ipt.BEGINNING_SN, fr.SERIAL_NUM) as SERIAL_NUM,  \n");  // Get serial from IP_TRANSACT first, fallback to IP_FIRST_RECEIPT
+        sql.append("COALESCE(ipt.SERIAL_NUM, fr.SERIAL_NUM) as SERIAL_NUM,  \n");  // IP_TRANSACT.SERIAL_NUM (not BEGINNING_SN — that column exists only on RI_TRANSACT), fallback to IP_FIRST_RECEIPT
         sql.append("fr.ipsn,  \n");
         sql.append("fr.PART_REVISION,  \n");
         sql.append("rec.DRAWING_NUMBER,  \n");   // 5

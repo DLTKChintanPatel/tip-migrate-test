@@ -49,7 +49,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
     stateName: string;
     gridCanEdit: boolean;
     userCanEdit: boolean;
-    private _insertValidationInProgress = false;
     isSmCommodityViewOnly = signal<boolean>(false);
     gridCancelDisable = signal<boolean>(true);
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -273,23 +272,9 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             e.data.siteCode = this.domain.currentSiteCode;
         };
         gridConfig.onRowInserting = (e: RowInsertingEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
-            if (!this.validateNewCommodity(e.data)) {
-                e.cancel = true;
-                if (!this._insertValidationInProgress) {
-                    this._insertValidationInProgress = true;
-                    this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                        setTimeout(() => {
-                            this._insertValidationInProgress = false;
-                            const dataGrid = this.smCommodityGrid().getGridInstance();
-                            const visibleRows = dataGrid.getVisibleRows();
-                            const newRowIndex = visibleRows.findIndex(row => row.isNewRow);
-                            if (newRowIndex !== -1) {
-                                dataGrid.editCell(newRowIndex, !e.data.commRefNum ? 'commRefNum' : 'supplierStatus');
-                            }
-                        }, 500);
-                    });
-                }
-            }
+            let defer: any = $.Deferred();
+            this.validateNewCommodity(e.data, defer);
+            e.cancel = defer.promise();
         };
         gridConfig.onRowInserted = (e: RowInsertedEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
             this.domain.dataEdited = true;
@@ -344,14 +329,20 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         }
     }
 
-    validateNewCommodity(rowData: SrCommodityStatusResponseDTO): boolean {
+    validateNewCommodity(rowData: SrCommodityStatusResponseDTO, defer: any) {
         this.warningMessage = '';
         if (!rowData.commRefNum) {
             this.warningMessage = this.getVariMessage('ENTER_COMM_CODE');
         } else if (!rowData.supplierStatus) {
             this.warningMessage = this.getVariMessage('ENTER_SUPPLIER_STATUS');
         }
-        return !this.warningMessage;
+        if (this.warningMessage) {
+            this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                setTimeout(() => defer.reject(this.warningMessage), 0);
+            });
+        } else {
+            defer.resolve();
+        }
     }
 
     clickAdd(): void {

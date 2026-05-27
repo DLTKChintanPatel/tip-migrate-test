@@ -2957,7 +2957,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     doesUserHaveSkill(): boolean {
-        return this.domain.userHasSkill;
+        return this.domain.userHasSkill();
     }
 
     getSavedElementsData(snTransHistSn?: number, groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
@@ -6316,7 +6316,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.userHasSkill = data.hasSkills;
+                this.domain.userHasSkill.set(data.hasSkills);
             }
             return data;
         });
@@ -6380,7 +6380,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.domain.currentOperationInfo.isOperationReadOnly = false;
                     this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
                     this.domain.currentOperationInfo.isActionItemsReadOnly = false;
-                    this.domain.userHasSkill = false;
+                    this.domain.userHasSkill.set(false);
                     this.disableSubMenu(true);
                     if (!this.tipSharedService.stateInfoService.getCurrentState().includes('sfelist')) {
                         if (this.userData.samlUser != true) {
@@ -6421,7 +6421,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                             this.domain.currentOperationInfo.hasBeenOverridden = true;
                                             this.domain.currentOperationInfo.overrideComments = overrideComments;
                                             this.domain.currentOperationInfo.overrideAttachmentGrp = this.skillLevelOverrideListData[0].overrideAttachmentGrp;
-                                            this.domain.userHasSkill = true;
+                                            this.domain.userHasSkill.set(true);
                                             this.enableDisableSubmenuElementsBasedOnSelectedRow(this.domain.currentOperationInfo.woOperationStepRecord);
                                         }, 300);
                                     } else {

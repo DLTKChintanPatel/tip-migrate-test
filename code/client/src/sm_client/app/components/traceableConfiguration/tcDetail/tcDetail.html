@@ -24,7 +24,7 @@
         <div>
             <div>
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="massDataEntry" (click)="selectMassDataEntry()"
-                [disabled]="(domain.externalDomain == null && domain.accessType != 'E' && snUpperLevel().workOrder == null)
+                [disabled]="(domain.externalDomain == null && domain.accessType() != 'E' && snUpperLevel().workOrder == null)
                 || isFromUIConfig || isScreenViewOnly()"[hidden]="userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.usePickListCreateConfig == 'T'"
 
                         id="massDataEntry">{{lang().MASS_DATA_ENTRY}}</button>
@@ -55,25 +55,25 @@
                     </div>
                 </div>
                 <button id='tcDetailButton4' class="btn btn-primary btn-sm" type="button" [disabled]="snUpperLevel().ulOperation == domain.snSetup.dfltScrapOpCode || !allowComplete() || isFromUIConfig || snUpperLevel().rstatus == 'D'" (click)="completeTc()">{{lang().COMPLETE}}</button>
-                <button id='tcDetailButton5' class="btn btn-primary btn-sm" type="button" [disabled]=" snUpperLevel().ulOperation == domain.snSetup.dfltScrapOpCode || snPwadmin.allowDeviceApprConfig == 'F' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly() || isFromUIConfig || snUpperLevel().rstatus == 'D'" (click)="deviceApproveClick()">{{lang().APPROVE}}</button>
+                <button id='tcDetailButton5' class="btn btn-primary btn-sm" type="button" [disabled]=" snUpperLevel().ulOperation == domain.snSetup.dfltScrapOpCode || snPwadmin.allowDeviceApprConfig == 'F' || (domain.externalDomain == null && domain.accessType() != 'E') || isScreenViewOnly() || isFromUIConfig || snUpperLevel().rstatus == 'D' || snUpperLevel().deviceApproved == 'T' || hasEditData() || isTcDetailFromChange()" (click)="deviceApproveClick()">{{lang().APPROVE}}</button>
                 <button id='tcDetailButton6' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther()" [disabled]="!domain.lockedByOther()"><i class="fa fa-lock fa-lg"></i></button>
                 <button id='tcDetailButton7' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}"  [hidden]="domain.lockedSn != 0 || domain.lockedByOther()"><i class="fa fa-unlock fa-lg"></i></button>
-                <button id='tcDetailButton8' class="btn btn-default btn-sm" (click)="firstRecord()" [disabled]="isTcDetailFromChange()">
+                <button id='tcDetailButton8' class="btn btn-default btn-sm" (click)="firstRecord()" [disabled]="isTcDetailFromChange() || !(domain.currentGridResults?.length > 1 && domain.currentRecordIndex > 0)">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button id='tcDetailButton9' class="btn btn-default btn-sm" (click)="prevRecord()" [disabled]="isTcDetailFromChange()">
+                <button id='tcDetailButton9' class="btn btn-default btn-sm" (click)="prevRecord()" [disabled]="isTcDetailFromChange() || !(domain.currentGridResults?.length > 1 && domain.currentRecordIndex > 0)">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button id='tcDetailButton10' class="btn btn-default btn-sm" (click)="nextRecord()" [disabled]="isTcDetailFromChange()">
+                <button id='tcDetailButton10' class="btn btn-default btn-sm" (click)="nextRecord()" [disabled]="isTcDetailFromChange() || !(domain.currentGridResults?.length > 1 && domain.currentRecordIndex < domain.currentGridResults.length - 1)">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button id='tcDetailButton11' class="btn btn-default btn-sm" (click)="lastRecord()" [disabled]="isTcDetailFromChange()">
+                <button id='tcDetailButton11' class="btn btn-default btn-sm" (click)="lastRecord()" [disabled]="isTcDetailFromChange() || !(domain.currentGridResults?.length > 1 && domain.currentRecordIndex < domain.currentGridResults.length - 1)">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='tcDetailButton12' class="btn btn-default btn-sm" [hidden]="domain.isShopFloorTc() || domain.snPwadmin.allowCreateNewConfig == 'F' || snUpperLevel().rstatus == 'D'" [disabled]=" isTcDetailFromChange() || domain.accessType != 'E'" (click)="openCreateIndependentTcModal()">
+                <button id='tcDetailButton12' class="btn btn-default btn-sm" [hidden]="domain.isShopFloorTc() || domain.snPwadmin.allowCreateNewConfig == 'F' || snUpperLevel().rstatus == 'D'" [disabled]=" isTcDetailFromChange() || domain.accessType() != 'E'" (click)="openCreateIndependentTcModal()">
                     <span class="glyphicon glyphicon-plus "></span>
                 </button>
-                <button id='tcDetailButton13' class="btn btn-default btn-sm" [hidden]="domain.isShopFloorTc() || domain.snPwadmin.upperConfigDel == 'F' || snUpperLevel().rstatus == 'D'" [disabled]=" isTcDetailFromChange() || !domain.tcSelectedRow || domain.tcSelectedRow.isConfigComplete == 'T' || domain.accessType != 'E' || isScreenViewOnly()" (click)="promptForDeleteRecord()">
+                <button id='tcDetailButton13' class="btn btn-default btn-sm" [hidden]="domain.isShopFloorTc() || domain.snPwadmin.upperConfigDel == 'F' || snUpperLevel().rstatus == 'D'" [disabled]=" isTcDetailFromChange() || !domain.tcSelectedRow || domain.tcSelectedRow.isConfigComplete == 'T' || domain.accessType() != 'E' || isScreenViewOnly()" (click)="promptForDeleteRecord()">
                     <span class="glyphicon glyphicon-minus "></span>
                 </button>
                 <button id="saveSFETcDetailFrom" [hidden]="snUpperLevel().rstatus == 'D'" name="saveSFETcDetailFrom" class="btn btn-default btn-sm" [disabled]="!isTcDetailFromChange()" (click)="clickSave(snUpperLevel(),sfeTcDetailFrom)">
@@ -175,7 +175,7 @@
             <div class='col-md-4 col-sm-6 col-xs-12' [hidden]="!domain.externalDomain">
                 <div>
                     <label class="switch">
-                        <input id="opStepSub" type="checkbox" (change)="filterChange()" [(ngModel)]="opStepSub" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"/>
+                        <input id="opStepSub" type="checkbox" (change)="filterChange()" [(ngModel)]="opStepSub" [disabled]="domain.externalDomain == null && domain.accessType() != 'E'"/>
                         <span class="slider round"></span>
                       </label>
                       <label>{{lang().CURRENT_STEP_ORDER_ONLY}}</label>
@@ -184,7 +184,7 @@
             <div class='col-md-3 col-sm-6 col-xs-12'>
                 <div>
                     <label class="switch">
-                        <input id="tiOnly" type="checkbox" (change)="filterChange()" [(ngModel)]="tiOnly" [disabled]="domain.externalDomain == null && domain.accessType != 'E'" (focus)="helpModalListener(lang().TRACEABLE_ITEMS_ONLY, 'TRACEABLE_ITEMS_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:20')" />
+                        <input id="tiOnly" type="checkbox" (change)="filterChange()" [(ngModel)]="tiOnly" [disabled]="domain.externalDomain == null && domain.accessType() != 'E'" (focus)="helpModalListener(lang().TRACEABLE_ITEMS_ONLY, 'TRACEABLE_ITEMS_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:20')" />
                         <span class="slider round"></span>
                     </label>
                     <label>{{lang().TRACEABLE_ITEMS_ONLY}}</label>
@@ -193,7 +193,7 @@
             <div class='col-md-3 col-sm-6 col-xs-12'>
                 <div>
                     <label class="switch">
-                        <input id="tiMissing" type="checkbox" (change)="filterChange()" [(ngModel)]="tiMissing" [disabled]="domain.externalDomain == null && domain.accessType != 'E'" (focus)="helpModalListener(lang().MISSING_TRACEABILITY_ONLY, 'MISSING_TRACEABILITY_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:21')" />
+                        <input id="tiMissing" type="checkbox" (change)="filterChange()" [(ngModel)]="tiMissing" [disabled]="domain.externalDomain == null && domain.accessType() != 'E'" (focus)="helpModalListener(lang().MISSING_TRACEABILITY_ONLY, 'MISSING_TRACEABILITY_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:21')" />
                         <span class="slider round"></span>
                     </label>
                     <label>{{lang().MISSING_TRACEABILITY_ONLY}}</label>
@@ -269,13 +269,13 @@
                         <label for="user_title" >{{lang().PART_NUMBER_FILTER}}</label>
                     </div>
                     <div>
-                        <input id='tcDetail3' class="form-control" [(ngModel)]="partNumFilter" type="text" (change)="filterChange()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER_FILTER, 'Part_Number_Filter', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:22')"/>
+                        <input id='tcDetail3' class="form-control" [(ngModel)]="partNumFilter" type="text" (change)="filterChange()" [disabled]="domain.externalDomain == null && domain.accessType() != 'E'" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER_FILTER, 'Part_Number_Filter', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:22')"/>
                     </div>
                 </div>
                 @if (massDataEntry()) {
                 <div class="col-sm-5 col-md-4"  style="top: 30px;right: 0;">
-                    <label ><input id="tiOnly" type="checkbox" (change)="filterChange()" [(ngModel)]="tiOnly" [disabled]="domain.externalDomain == null && domain.accessType != 'E'" (focus)="helpModalListener(lang().TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:23')"/>{{lang().TRACEABLE_ITEMS_ONLY}}</label>
-                    <label><input id="tiMissing" type="checkbox" (change)="filterChange()" [(ngModel)]="tiMissing" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"
+                    <label ><input id="tiOnly" type="checkbox" (change)="filterChange()" [(ngModel)]="tiOnly" [disabled]="domain.externalDomain == null && domain.accessType() != 'E'" (focus)="helpModalListener(lang().TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:23')"/>{{lang().TRACEABLE_ITEMS_ONLY}}</label>
+                    <label><input id="tiMissing" type="checkbox" (change)="filterChange()" [(ngModel)]="tiMissing" [disabled]="domain.externalDomain == null && domain.accessType() != 'E'"
                         (focus)="helpModalListener(lang().MISSING_TRACEABILITY_ONLY, 'MISSING_TRACEABILITY_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:24')" />{{lang().MISSING_TRACEABILITY_ONLY}}</label>
                 </div>
                 }
@@ -287,31 +287,31 @@
                         }
                         @if (!massDataEntry()) {
                         <div>
-                            <button id='tcDetailButton21' class="btn btn-primary btn-sm btn-inline" type="button" (click)="getDrillUpData()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'">{{lang().DRILL_UP}}</button>
+                            <button id='tcDetailButton21' class="btn btn-primary btn-sm btn-inline" type="button" (click)="getDrillUpData()" [disabled]="domain.externalDomain == null && domain.accessType() != 'E'">{{lang().DRILL_UP}}</button>
                         </div>
                         }
                         @if (!massDataEntry()) {
                         <div>
-                            <button id='tcDetailButton22' class="btn btn-primary btn-sm btn-inline" type="button" (click)="getDrillDownData()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'">{{lang().DRILL_DOWN}}</button>
+                            <button id='tcDetailButton22' class="btn btn-primary btn-sm btn-inline" type="button" (click)="getDrillDownData()" [disabled]="domain.externalDomain == null && domain.accessType() != 'E'">{{lang().DRILL_DOWN}}</button>
                         </div>
                         }
                         @if (!massDataEntry()) {
                         <div>
                             @if (showConfirmRow()) {
-                            <button id='tcDetailButton23' class="btn btn-primary btn-sm btn-inline" type="button" (click)="confirmRow()" [disabled]="!enableConfirmRow() || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly()">{{lang().CONFIRM_ROW}}</button>
+                            <button id='tcDetailButton23' class="btn btn-primary btn-sm btn-inline" type="button" (click)="confirmRow()" [disabled]="!enableConfirmRow() || (domain.externalDomain == null && domain.accessType() != 'E') || isScreenViewOnly()">{{lang().CONFIRM_ROW}}</button>
                             }
                             @if (showUnconfirmRow()) {
-                            <button id='tcDetailButton24' class="btn btn-primary btn-sm btn-inline" type="button" (click)="unconfirmRow()" [disabled]="!enableConfirmRow() || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly()">{{lang().UNCONFIRM_ROW}}</button>
+                            <button id='tcDetailButton24' class="btn btn-primary btn-sm btn-inline" type="button" (click)="unconfirmRow()" [disabled]="!enableConfirmRow() || (domain.externalDomain == null && domain.accessType() != 'E') || isScreenViewOnly()">{{lang().UNCONFIRM_ROW}}</button>
                             }
                         </div>
                         }
                         @if (massDataEntry()) {
                         <div>
                             <button id='tcDetailButton25' class="btn btn-primary btn-sm btn-inline" type="button"
-                                [disabled]="snPwadmin.allowDeviceApprConfig == 'F' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly()"
+                                [disabled]="snPwadmin.allowDeviceApprConfig == 'F' || (domain.externalDomain == null && domain.accessType() != 'E') || isScreenViewOnly()"
                                 (click)="deviceApproveClick()">{{lang().APPROVE}}</button>
                             <button id='tcDetailButton26' class="btn btn-primary btn-sm btn-inline" type="button"
-                                [disabled]="domain.snPwadmin.allowConfigComplete != 'T' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly()"
+                                [disabled]="domain.snPwadmin.allowConfigComplete != 'T' || (domain.externalDomain == null && domain.accessType() != 'E') || isScreenViewOnly()"
                                 (click)="completeTc()">{{lang().COMPLETE}}</button>
                         </div>
                         }

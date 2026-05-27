@@ -184,7 +184,7 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     customInstViewNBatchInfoDeferredForSingleQtyWo: (elementList: SfeTipQaUiElement[]) => void;
     completionsStepSnFetchPromises: Map<string, Promise<number>>;
     operationNotes: any;
-    userHasSkill: boolean;
+    userHasSkill = signal<boolean>(false);
     ncData: any;
     workOrderSerialNumbers: GSerialAssign[];
     preventionMessageForLessSerialInWoThenRequired: string;
@@ -574,7 +574,7 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     clearDomainForClearScreen(): void {
         this.sfeInstructionData = null;
         this.sfeOperationNotesData = null;
-        this.userHasSkill = false;
+        this.userHasSkill.set(false);
         // Update gridData via signal to maintain reactivity
         this.updateCurrentInfo(info => {
             info.gridData = [];

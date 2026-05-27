@@ -1171,7 +1171,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     isDisabledFromSFE() {
-        return (this.domain.isShopFloorNc() && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
+        return (this.domain.isShopFloorNc() && ((this.domain.externalDomain?.sfeViewOnly() ?? true) || !(this.domain.externalDomain?.userHasSkill() ?? false)));
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
