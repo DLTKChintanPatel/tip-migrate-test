@@ -242,7 +242,9 @@ public class DatabaseConnection {
                     }
                 }
 
-                if ((file.getName().contains("250318a") && "Update".equals(directoryName))) {
+                // Bug 2690104: re-sequenced from 250318a to 260226a so the migration fires
+                // after m260225a / o260225a adds REQUIRE_REF_DESIG to NC_TYPE and NC_TYPE_HIST.
+                if ((file.getName().contains("260226a") && "Update".equals(directoryName))) {
                     try {
                         if (!isFileAlreadyExecuted(file.getName().substring(0, file.getName().length() - 4), connectionSettings)) {
                             migrateMbuNcTypesToCbu(connectionSettings);
