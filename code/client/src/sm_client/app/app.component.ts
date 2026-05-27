@@ -1241,7 +1241,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 if (response && response.enabled !== undefined && response.enabled !== null) {
                     this.delaEnabled = response.enabled === true || response.enabled === 1 || response.enabled === '1';
                     // JMW-0001.01/0001.02: Suppress Dela icon for supplier/customer restricted users
-                    if (this.delaEnabled && (this.userData.restrictSupplier || this.userData.restrictCustomer)) {
+                    if (this.delaEnabled && this.userData && (this.userData.restrictSupplier || this.userData.restrictCustomer)) {
                         this.delaEnabled = false;
                     }
                     $log.info('[App] ✅ DELA enabled status loaded successfully:', this.delaEnabled);
