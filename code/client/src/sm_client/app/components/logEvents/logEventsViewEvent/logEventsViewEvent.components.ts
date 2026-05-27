@@ -284,10 +284,10 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         this.manageAccess();
         this.setEditorAndAttachment();
         this.loadDataOnScreen();
+        this.initUISortingOptions();
         if(this.isFromUIConfig) {
             let displayAdminPane = false;
             this.adminUiDrawer.handleAdminUIPaneOpenClose("LogEventsViewEventParentId", displayAdminPane);
-            this.initUISortingOptions();
         }
         if (!newRecord) {
             this.commentsAttachSettings.attachmentGrp = this.record.attachmentGrp;
@@ -867,7 +867,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             let params : CustomElementGetSaveDataRequestDTO = {
                 "elementId":     elementIdList,
                 "moduleSn":      this.record.snLogEventPk,
-                "screenName":    this.name,
+                "screenName":    "logEvents",
                 "snTransHistSn": 0,
                 "businessUnit":  this.record.businessUnit
             };
