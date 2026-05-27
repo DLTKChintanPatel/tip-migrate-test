@@ -172,11 +172,11 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
                     if (!this.userHasSkillLevel()
                         && !this.domain.currentOperationInfo.hasBeenOverridden
                         && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != "C") {
-                        this.warningMessage = this.lang().SKILL_REQ_1 + this.selectedOperationCode + this.lang().SKILL_REQ_2 + this.selectedStepOrder + this.lang().SKILL_REQ_3 + this.selectedStepOrderSub + this.lang().SKILL_REQ_4;
-						this.showWarningMessageOk(this.warningMessage);
+                        this.warningMessage.set(this.lang().SKILL_REQ_1 + this.selectedOperationCode + this.lang().SKILL_REQ_2 + this.selectedStepOrder + this.lang().SKILL_REQ_3 + this.selectedStepOrderSub + this.lang().SKILL_REQ_4);
+						this.showWarningMessageOk(this.warningMessage());
                     } else if (this.selectedPartOnHold()) {
-                        this.warningMessage = this.lang().PART_ON_HOLD_ITEM_MASTER;
-						this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                        this.warningMessage.set(this.lang().PART_ON_HOLD_ITEM_MASTER);
+						this.messageDialogBoxService.show(this.warningMessage(), MESSAGE_DIALOG_BOX.YESNO).then(res => {
 							if(res == MESSAGE_DIALOG_BOX.YES) {
                                 // Allow user to click & view current Part Hold details
 								this.domain.itemMasterControlFindFormComponent.loadComponent().then(element => {
