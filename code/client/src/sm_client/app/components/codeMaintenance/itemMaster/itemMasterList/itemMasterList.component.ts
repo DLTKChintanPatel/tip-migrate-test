@@ -718,15 +718,16 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
     changeSelectedRow(shouldUpdateDatagrid: boolean = false, navigateToPage?): void {
-        let dataGrid = this.dataGrid().getGridInstance();
-		const allSelectedListRows = this.domain.getAllSelectedListRows();
+        const gridComponent = this.dataGrid();
+        const dataGrid = gridComponent?.getGridInstance();
         if (dataGrid && shouldUpdateDatagrid) {
-            if (allSelectedListRows && allSelectedListRows.length > 1) {
-                dataGrid.selectRows(allSelectedListRows, false);
-            } else {
-                dataGrid.selectRows([this.domain.getCurrentSelectedRecord()], false);
+            const selectedRows = this.domain.gridStateInfo.allSelectedRows || [];
+            if (selectedRows.length > 0) {
+                // Use selectGridPageRows to avoid re-entrant selectionChanged cascade.
+                gridComponent.selectGridPageRows(selectedRows, false, false, false);
+                const focusKey = this.domain.gridStateInfo.selectedHeaderRow?.rowKey ?? selectedRows[selectedRows.length - 1].rowKey;
+                dataGrid.navigateToRow(focusKey);
             }
-            this.scrollToSelectedListRow(dataGrid, this.domain.gridStateInfo.currentPageIndex);
         }
         let itemMasterRecord = this.domain.getCurrentSelectedRecord();
         if (!isNullOrUndefined(itemMasterRecord)) {
