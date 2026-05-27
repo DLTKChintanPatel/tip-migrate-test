@@ -871,6 +871,18 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
 
     public void setRiCriteriaDefaults( RiCriteria rec ) {
+        if(rec.getMeasurementReq() == null){
+            rec.setMeasurementReq("F");
+        }
+        if(rec.getFirstarticle() == null){
+            rec.setFirstarticle("F");
+        }
+        if(rec.getEngineering() == null){
+            rec.setEngineering("F");
+        }
+        if(rec.getLotByLot() == null){
+            rec.setLotByLot("F");
+        }
         if(rec.getPeriodicInsp() == null){
             rec.setPeriodicInsp("F");
         }
@@ -882,6 +894,21 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
         if(rec.getRStatus() == null){
             rec.setRStatus("A");
+        }
+        if(rec.getAccountability() == null){
+            rec.setAccountability("C");
+        }
+        if(rec.getMeasurementType() == null){
+            rec.setMeasurementType("A");
+        }
+        if(rec.getToleranceType() == null){
+            rec.setToleranceType("D");
+        }
+        if(rec.getToolNumbersRequired() == null){
+            rec.setToolNumbersRequired("F");
+        }
+        if(rec.getAllowAttributeSpecs() == null){
+            rec.setAllowAttributeSpecs("F");
         }
     }
 
