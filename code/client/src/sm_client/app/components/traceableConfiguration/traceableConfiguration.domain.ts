@@ -85,7 +85,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     sfeClockState: any;
     test: any;
     currentRecordIndex: number;
-    accessType: string;
+    accessType = signal<string>('V');
     traceableConfigList: any[];
     lastQuery: any;
     listGridSettings: any;

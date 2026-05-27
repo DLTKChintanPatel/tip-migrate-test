@@ -1754,6 +1754,14 @@ public class IPInspectionController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            // Tomcat rejects HTTP header values containing CR, LF, or other control characters.
+            // If we let an unsanitized exception message reach headers.add(), it throws IllegalArgumentException,
+            // which escapes this catch block and gets serialized as application/json by RestExceptionHandler,
+            // causing the browser to download "unnamed.json" instead of showing the warning dialog.
+            message = message.replaceAll("\\p{Cntrl}", " ").trim();
+            if (message.isEmpty()) {
+                message = e.getClass().getName();
+            }
             HttpHeaders headers = new HttpHeaders();
             headers.add("Warning", message);
             headers.add("Access-Control-Expose-Headers", "Warning");

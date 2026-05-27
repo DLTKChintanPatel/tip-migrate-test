@@ -1131,6 +1131,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 if (element.gridPopup.enableNavigation) {
                     element.gridPopup.selectedIndex = gridData.length > 0 ? 0 : -1;
                 }
+                // Force dx-data-grid to refresh when the popup is reopened — the grid
+                // component instance is reused (trackByIndex) and caches its previous
+                // data view; without this, stale rows from the previous CA record show
+                // until user triggers a refresh (e.g., by clicking Add).
+                element.dataGrid?.getGridInstance()?.refresh();
             }
         });
     }
