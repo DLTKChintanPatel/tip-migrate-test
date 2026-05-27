@@ -109,7 +109,11 @@ public class CustomElementDTO extends BaseDTO{
     public String getEffectiveSegmentLabel() {
         if (segmentLabel != null && !segmentLabel.trim().isEmpty()) return segmentLabel;
         if (defaultSegmentLabel != null && !defaultSegmentLabel.trim().isEmpty()) return defaultSegmentLabel;
-        return label;
+        // Bug 2661733: third fallback used to return label unchecked, so a row with all three
+        // label sources null (or empty) leaked null into the jasper field expression and rendered
+        // a blank heading in the Data Segment report. Guard the same way as the prior branches.
+        if (label != null && !label.trim().isEmpty()) return label;
+        return "";
     }
 
     public String getElementType() {
