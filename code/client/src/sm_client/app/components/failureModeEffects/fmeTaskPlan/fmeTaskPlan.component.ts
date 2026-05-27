@@ -829,6 +829,27 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                             textSpan.textContent = value;
                             textSpan.style.cssText = 'flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 30px;';
                             container.appendChild(textSpan);
+                            
+                            // Show Info Icon when there's an assignee
+                            if (value) {
+                                const infoLink = document.createElement('a');
+                                infoLink.className = 'open-assignTo';
+                                infoLink.style.cssText = 'position: absolute; right: 22px; top: 50%; transform: translateY(-50%); cursor: pointer;';
+
+                                const infoIcon = document.createElement('i');
+                                infoIcon.className = 'glyphicon glyphicon-info-sign';
+                                infoIcon.style.cssText = 'font-size: 12px;';
+
+                                infoLink.appendChild(infoIcon);
+
+                                infoLink.addEventListener('click', (e) => {
+                                    e.stopPropagation();
+                                    this.taskPlanDrilldownAssignedTo(value);
+                                 });
+
+                                container.appendChild(infoLink);
+
+                            }
 
                             // Only show find form icon if assignTo is editable
                             if (this.isAssignToEditable(rowData)) {
