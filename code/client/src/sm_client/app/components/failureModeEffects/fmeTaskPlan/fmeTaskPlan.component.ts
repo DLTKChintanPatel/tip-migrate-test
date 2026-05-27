@@ -180,8 +180,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     gridApi.stopEditing();
                 }
                 setTimeout(() => {
-                    this.saveTaskPlans({}, true).then(() => {
-                        this.isModified = false;
+                    this.saveTaskPlans({}, true).then((success) => {
+                        if (success) {
+                            this.isModified = false;
+                        }
                     });
                 }, 100);
             }
@@ -2447,9 +2449,14 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         }
     }
 
-    saveTaskPlans(options?: { taskPlanReopening?: string }, isSaveButtonClicked?: boolean): Promise<boolean> {
+    async saveTaskPlans(options?: { taskPlanReopening?: string }, isSaveButtonClicked?: boolean): Promise<boolean> {
+        const dateActionDueOk = await this.validateDateActionDue();
+        if (!dateActionDueOk) {
+            return false;
+        }
+
         if(!this.dateExtendedValidation()) {
-            return Promise.resolve(false);
+            return false;
         }
 
         const fmeType = this.domain.getFmeType();
@@ -2717,11 +2724,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
         let dataGrid = this.fmeTaskPlanGridComponent.getGridInstance();
         dataGrid.saveEditData().then(() => {
-            this.validateDateActionDue().then(success => {
-                if (success) {
-                    this.saveTaskPlans({}, true); // {} = no reopening, true = send emails
-                }
-            });
+            this.saveTaskPlans({}, true); // {} = no reopening, true = send emails
         });
     }
 
@@ -3256,6 +3259,18 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         }
     }
 
+    commitPendingTaskPlanEdits(): void {
+        this.fmeTaskPlanGrid?.agGrid?.api?.stopEditing();
+    }
+
+    hasInvalidActionDueDate(): boolean {
+        const fmeType = this.domain.getFmeType();
+        if (!fmeType || fmeType.reqTaskActionDueDate !== 'T') {
+            return false;
+        }
+        return (this.fmeTaskPlanGridData || []).some(item => item.assignTo && !item.dateActionDue);
+    }
+
     validateDateActionDue () {
         return new Promise((resolve, reject) => {
             let fmeType = this.domain.getFmeType();
@@ -3538,24 +3553,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             this.lockFmeRecord(this.fmeRecord.fmesn);
         }
 
-        // Handle Date Action Due changes - clear assignTo if required
-        if (changedField === 'dateActionDue') {
-            const fmeType = this.domain.getFmeType();
-            // If dateActionDue is being cleared and reqTaskActionDueDate is enabled, clear assignTo and escalation
-            if (fmeType && fmeType.reqTaskActionDueDate === 'T' &&
-                (newValue === null || newValue === undefined || newValue === '')) {
-                event.data.assignTo = null;
-                this.clearEscalation(event.data);
-                // Refresh the assignTo cell to reflect the cleared value
-                setTimeout(() => {
-                    this.fmeTaskPlanGridComponent.getGridInstance().api.refreshCells({
-                        rowNodes: [event.node],
-                        columns: ['assignTo'],
-                        force: true
-                    });
-                }, 0);
-            }
-        }
 
         const getActualValue = (value: any) => {
             if (typeof value === 'string' && value.includes('###')) {
