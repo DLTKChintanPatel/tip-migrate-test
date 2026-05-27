@@ -1201,6 +1201,7 @@ public class ShopFloorService {
                     && (Objects.equals(ins.getRouteNumber(), headerParams.getRouteNumber()))
                     && (Objects.equals(ins.getPlanNumber(), TipUtils.denull(headerParams.getPlanNumber())))
                     && (Objects.equals(ins.getPlanRevision(), TipUtils.denull(headerParams.getPlanRevision())))
+                    && (TipUtils.denull(ins.getSpecInstOrder(), 1L) == TipUtils.denull(headerParams.getSpecInstOrder(), 1L))
                     && "A".equals(ins.getRStatus())
             ) {
                 filteredSpecificInstruction.add(ins);
@@ -1328,6 +1329,9 @@ public class ShopFloorService {
 
         if(isNullorEmpty(apiInstruction.getWorkOrder())) {
             apiInstruction.setWorkOrder(snSetup.getSubstWorkOrder());
+        }
+        if(apiInstruction.getSpecInstOrder() == null || apiInstruction.getSpecInstOrder() <= 0L) {
+            apiInstruction.setSpecInstOrder(1L);
         }
         if(!skipAttachment) {
             if (apiInstruction.getAttachmentList() != null && !apiInstruction.getAttachmentList().isEmpty()) {
@@ -1534,6 +1538,7 @@ public class ShopFloorService {
                             && (Objects.equals(ins.getRouteNumber(), specificInstructionToSave.getRouteNumber()))
                             && (Objects.equals(ins.getPlanNumber(), TipUtils.denull(specificInstructionToSave.getPlanNumber())))
                             && (Objects.equals(ins.getPlanRevision(), TipUtils.denull(specificInstructionToSave.getPlanRevision())))
+                            && (TipUtils.denull(ins.getSpecInstOrder(), 1L) == TipUtils.denull(specificInstructionToSave.getSpecInstOrder(), 1L))
                             && "A".equals(ins.getRStatus())
                             ) {
                         filteredSpecificInstruction.add(ins);
