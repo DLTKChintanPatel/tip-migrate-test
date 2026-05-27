@@ -255,7 +255,7 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     hasCustomDataCapure: boolean;
     workOrderActionItemList: ActionItem[];
     timeLapseGridFetchInfo: TimeLapseGridFetchInfo;
-    warningMessage: string;
+    warningMessage = signal<string>('');
     selectedGroupManagementWoTabListingRow: OperationStepBatchDTO;
     submitData: any;
     partNumberRecordWithExtention: ItemMasterDTO;
