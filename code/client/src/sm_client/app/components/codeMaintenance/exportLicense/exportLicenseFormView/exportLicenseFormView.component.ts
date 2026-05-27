@@ -196,23 +196,40 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     getMemo() {
         if (this.domain.record) {
             if (this.domain.record.exportCommentMtsn > 0) {
+                const requestedMtsn = this.domain.record.exportCommentMtsn;
                 let params: MemoRequestDTO = {
                     moduleType:     "AC",
                     businessUnit:   this.domain.record.businessUnit,
                     rStatus:        "A",
-                    mtsn:           this.domain.record.exportCommentMtsn,
+                    mtsn: requestedMtsn,
                 };
                 this.exportLicenseFormViewService.getStandardRemarkMemo(params).subscribe(data => {
+                    // Discard the response if the user clicked + to create a new record while this
+                    if (this.domain.isNewRecord() || this.domain.record?.exportCommentMtsn !== requestedMtsn) {
+                        return;
+                    }
                     if (data.message) {
-                        this.domain.memoText = "";
+                        this.setCommentsElement("");
                     } else {
-                        this.domain.memoText = data.text;
+                        this.setCommentsElement(data.text);
                     }
                 });
             } else {
-                this.domain.memoText = "";
+                this.setCommentsElement("");
             }
         }
+    }
+
+    setCommentsElement(memoHtml: string) {
+        this.memoLoading = true;
+        this.domain.memoText = memoHtml;
+        // The [(value)] two-way binding does not reliably push the new HTML into the underlying Quill
+        if (this.commentHtmlEditorComponent?.instance) {
+            this.commentHtmlEditorComponent.instance.option('value', memoHtml || '');
+        }
+        setTimeout(() => {
+            this.memoLoading = false;
+        }, 300);
     }
 
     getAuditMemoText() {
