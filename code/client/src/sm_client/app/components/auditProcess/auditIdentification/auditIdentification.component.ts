@@ -2448,13 +2448,17 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 approvalOnly: false,
                 supplierRestObj
             }
-            this.reassignFindFormVisible.set(true);
-            // Wait for next change detection cycle to render the component
+            // Bug 2673315 reopen: force-destroy any prior instance so the child re-mounts fresh
+            // and cannot leak grid/query/MRU/default-contact state across reassign cycles.
+            this.reassignFindFormVisible.set(false);
             setTimeout(() => {
-                const component = this.reassigneeFindFormComponent();
-                if (component) {
-                    component.showPersonApprovalFindForm(false, supplierRestObj);
-                }
+                this.reassignFindFormVisible.set(true);
+                setTimeout(() => {
+                    const component = this.reassigneeFindFormComponent();
+                    if (component) {
+                        component.showPersonApprovalFindForm(false, supplierRestObj);
+                    }
+                });
             });
         }
     }
@@ -2468,13 +2472,16 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 approvalOnly: false,
                 supplierRestObj
             }
-            this.reassignFindFormVisible.set(true);
-            // Wait for next change detection cycle to render the component
+            // Bug 2673315 reopen: force-destroy any prior instance so the child re-mounts fresh.
+            this.reassignFindFormVisible.set(false);
             setTimeout(() => {
-                const component = this.reassigneeFindFormComponent();
-                if (component) {
-                    component.showPersonApprovalFindForm(false, supplierRestObj);
-                }
+                this.reassignFindFormVisible.set(true);
+                setTimeout(() => {
+                    const component = this.reassigneeFindFormComponent();
+                    if (component) {
+                        component.showPersonApprovalFindForm(false, supplierRestObj);
+                    }
+                });
             });
         }
     }
@@ -2606,13 +2613,16 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     parentType: this.amRecord().auditType,
                     showCCLoginFld: false
                 }
-                this.reassignFindFormVisible.set(true);
-                // Wait for next change detection cycle to render the component
+                // Bug 2673315 reopen: force-destroy any prior instance so the child re-mounts fresh.
+                this.reassignFindFormVisible.set(false);
                 setTimeout(() => {
-                    const component = this.reassigneeFindFormComponent();
-                    if (component) {
-                        component.openReassignModal(false, supplierRestObj);
-                    }
+                    this.reassignFindFormVisible.set(true);
+                    setTimeout(() => {
+                        const component = this.reassigneeFindFormComponent();
+                        if (component) {
+                            component.openReassignModal(false, supplierRestObj);
+                        }
+                    });
                 });
             } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2621,6 +2631,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     cancelReassignModal() {
+        this.reassignFindFormVisible.set(false);
         this.unlockAudit();
     }
 
@@ -2628,6 +2639,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         let toWho = event.newWhoResp;
         if (!this.isNullOrEmpty(this.amRecord().assignedTo) && this.amRecord().assignedTo == toWho) {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAME_WHO_RESP_REASSIGN_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.reassignFindFormVisible.set(false);
             this.unlockAudit();
         } else if (!this.isNullOrEmpty(this.amRecord().amsn) && this.amRecord().amsn != 0) {
             if (!this.isNullOrEmpty(this.amRecord().supplier)) {
@@ -2639,6 +2651,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.angularDataService.validateAssignToData(params, true).subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.reassignFindFormVisible.set(false);
                     } else {
                         this.validateDocumentReassignment(toWho);
                     }
@@ -2648,6 +2661,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             }
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_BEFORE_REASSIGN"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.reassignFindFormVisible.set(false);
             this.unlockAudit();
         }
     }
@@ -2664,10 +2678,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             if ( data.message ) {
                 this.warningMessage = data.message;
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.reassignFindFormVisible.set(false);
                 this.unlockAudit();
             } else if (!data.valid) {
                 this.warningMessage = this.lang().INVALID_REASSIGNMENT;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.reassignFindFormVisible.set(false);
                 this.unlockAudit();
             } else {
                 let params = {
@@ -2686,6 +2702,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         this.warningMessage = this.lang().RECORD_REASSIGNED + " " + data.assignedTo;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
+                    this.reassignFindFormVisible.set(false);
                     this.unlockAudit();
                 });
             }
