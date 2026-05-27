@@ -25,6 +25,24 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
+
+interface CaVoidQueryData {
+    canumber?: string;
+    caStatus?: string[];
+    caPn?: string;
+    caCommodity?: string;
+    caWhoResp?: string;
+    caPo?: string;
+    caLn?: number;
+    caSupplier?: string;
+    caSupPn?: string;
+    modLinkFrom?: string;
+    modLinkSn?: number;
+    workOrder?: string;
+    statusList?: Array<{id: string, name: string}>;
+    modLinkFromList?: Array<{id: string, name: string}>;
+}
+
 @Component({
 	selector: 'ca-void-query',
 	templateUrl: './caVoidQuery.html',
@@ -60,7 +78,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     correctiveActionFindForm = viewChild(CorrectiveActionFindFormComponent);
     reassigneeFindForm = viewChild(ReassigneeFindFormComponent);
 
-    query = signal<any>({});
+    query = signal<CaVoidQueryData>({});
     criticalView = computed<TipQaUiElement[]>(() => {
         const queryData = this.query();
         return this._buildCriticalView(queryData);
@@ -106,12 +124,8 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
 
     queryData(){
         let params = Object.assign({}, this.query(), { "statusList": undefined, "modLinkFromList": undefined });
-        if (this.query().caStatus) {
-            if ( Array.isArray(this.query().caStatus) ) {
-                params.caStatus = this.query().caStatus;
-            } else {
-                params.caStatus = [ this.query().caStatus ];
-            }
+        if (this.query().caStatus && this.query().caStatus.length > 0) {
+            params.caStatus = this.query().caStatus;
         } else {
             this.warningMessage = this.lang().MUST_SELECT_STATUS;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -172,7 +186,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
         return list;
     }
 
-    _buildCriticalView(queryData: any): TipQaUiElement[] {
+    _buildCriticalView(queryData: CaVoidQueryData): TipQaUiElement[] {
         return [
             {
                 "id":               "canumber",
