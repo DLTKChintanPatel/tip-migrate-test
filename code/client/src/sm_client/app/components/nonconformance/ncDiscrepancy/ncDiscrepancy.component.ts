@@ -108,6 +108,7 @@ interface NcSerialDiscrepancy extends NcSerialMaster {
         TipUiSortableComponent,
         PartNumberFindFormComponent,
         DataSegmentFindFormComponent,
+        LoginIdFindFormComponent,
         TipZoomMemoFormComponent,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
