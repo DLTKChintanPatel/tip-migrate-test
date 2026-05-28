@@ -167,7 +167,9 @@ export class GtMasterCommonController extends BaseComponentController  {
             if (notAllowdedTransaction.indexOf(this.domain.gtMaster.gtStatusCode) >= 0) {
                 this.warningMessage = this.lang().ASSET_TRANSACTION_IS_NOT_ALLOWED_IN_THIS_SCREEN;
                 this.focusId = 'gtStatusCode';
-                showModal('#warningMessGTMasterIdentification');
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.doFocus();
+                });
                 return;
             }
         }
