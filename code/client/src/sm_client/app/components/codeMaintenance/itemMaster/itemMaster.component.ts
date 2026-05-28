@@ -350,6 +350,9 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                                 message = message.replace("%1%", "Inactive");
                             }
                             this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if (data.message === "CANNOT_SAVE_PROPRIETARY_RESTRICTED_PART_NO_ACCESS") {
+                            // Bug 2690710: show translated message for proprietary-restricted save block
+                            this.showMessageBox(this.lang()[data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.showWarningMessage(data.message)
                         }
