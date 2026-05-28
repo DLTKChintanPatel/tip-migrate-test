@@ -458,7 +458,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     selectStepRowByIndexOfOpStepListGridData(index, dataGrid) {
-        let record = lodash.get(this, 'opStepListGridData', [])[index];
+        let record = this.opStepListGridData()[index];
         if (!dataGrid) {
             dataGrid = this.opStepListGridComponent()?.getGridInstance();
         }
