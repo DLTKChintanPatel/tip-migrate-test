@@ -28,6 +28,12 @@ public class Log {
 
     private Log() {}
 
+    public static void initForHeadless() {
+        if (styledDocument == null) {
+            styledDocument = new JTextPane().getStyledDocument();
+        }
+    }
+
     public static JTextPane getInstance() {
         if(log == null) {
             createTextPane();
@@ -67,7 +73,7 @@ public class Log {
                 }
                 File logFolder = new File(logFolderPath);
                 if(!logFolder.exists()) {
-                    logFolder.mkdir();
+                    logFolder.mkdirs();
                 }
                 String logFilePath = logFolderPath+"\\"+ currentDate+".txt";
                 if(Settings.os.toLowerCase().contains("linux")) {

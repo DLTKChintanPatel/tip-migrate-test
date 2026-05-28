@@ -426,7 +426,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 JOptionPane.ERROR_MESSAGE);
     }
 
-    private void createDatabaseTablesFromHibernateFiles(ConnectionSettings connectionSettings) {
+    public static void createDatabaseTablesFromHibernateFiles(ConnectionSettings connectionSettings) {
         StandardServiceRegistry registry = null;
         try {
             Log.appendLog("Creating database tables from hibernate file...\n");

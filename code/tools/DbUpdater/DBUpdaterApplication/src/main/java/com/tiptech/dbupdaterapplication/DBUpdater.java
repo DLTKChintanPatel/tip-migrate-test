@@ -12,10 +12,14 @@ package com.tiptech.dbupdaterapplication;
  */
 public class DBUpdater {
      public static void main(String[] args) {
+         if (args.length > 0) {
+             com.tiptech.dbupdatercli.Main.main(args);
+             return;
+         }
          try {
              new ChooseDirectory();
         }catch(Exception ex) {
             ex.printStackTrace();
-        } 
+        }
     }
 }

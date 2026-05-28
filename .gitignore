@@ -134,3 +134,6 @@ CLAUDE.md
 # powershell and bash scripts
 *.ps1
 *.sh
+
+# CLI runtime logs
+logs/

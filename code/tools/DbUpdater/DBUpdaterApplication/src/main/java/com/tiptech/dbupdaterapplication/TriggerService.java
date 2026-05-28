@@ -5,6 +5,7 @@ import com.tiptech.dbupdaterapplication.entities.TriggerDTO;
 import com.tiptech.dbupdaterapplication.util.SqlSecurityUtil;
 import com.tiptech.dbupdaterapplication.utils.Enums;
 import com.tiptech.dto.SqlValidationResult;
+import com.tiptech.tipqadatamodel.domain.DomainBase;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.w3c.dom.Document;
@@ -17,7 +18,11 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.net.URL;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -27,8 +32,13 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Enumeration;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -126,6 +136,58 @@ public class TriggerService {
         }
 
         DatabaseConnection.runAndCloseSql(connection, sqlValidationResult.getSanitizedQuery());
+    }
+
+    public static Set<String> readTipqaTriggersFromClasspath() throws Exception {
+        Set<String> triggers = new HashSet<>();
+        Set<String> excluded = new HashSet<>(Arrays.asList(
+                "DmTaskCode.hbm.xml",
+                "GEscalationDocument.hbm.xml",
+                "GEscalationDocumentHist.hbm.xml",
+                "GEscalationDocumentToKeyword.hbm.xml"));
+
+        URL classUrl = DomainBase.class.getClassLoader()
+                .getResource(DomainBase.class.getName().replace('.', '/') + ".class");
+        if (classUrl == null || !"jar".equals(classUrl.getProtocol())) {
+            return triggers;
+        }
+        String jarPath = classUrl.getPath().substring(5, classUrl.getPath().indexOf('!'));
+        jarPath = URLDecoder.decode(jarPath, StandardCharsets.UTF_8);
+
+        Pattern triggerNamePattern = Pattern.compile("\"([^\"]*)\"");
+        Pattern createTriggerPattern = Pattern.compile("CREATE OR REPLACE TRIGGER", Pattern.CASE_INSENSITIVE);
+
+        try (JarFile jar = new JarFile(jarPath)) {
+            Enumeration<JarEntry> entries = jar.entries();
+            while (entries.hasMoreElements()) {
+                JarEntry entry = entries.nextElement();
+                String name = entry.getName();
+                if (!name.startsWith("com/tiptech/tipqadatamodel/domain/") || !name.endsWith(".hbm.xml")) {
+                    continue;
+                }
+                String fileName = name.substring(name.lastIndexOf('/') + 1);
+                if (excluded.contains(fileName)) continue;
+
+                try (InputStream is = jar.getInputStream(entry)) {
+                    String xml = new String(is.readAllBytes(), StandardCharsets.UTF_8)
+                            .replaceFirst("<!DOCTYPE[^>]*>", "");
+                    DocumentBuilder builder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
+                    Document doc = builder.parse(new java.io.ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
+                    doc.getDocumentElement().normalize();
+                    NodeList nodes = doc.getElementsByTagName("database-object");
+                    for (int i = 0; i < nodes.getLength(); i++) {
+                        String text = nodes.item(i).getTextContent();
+                        if (createTriggerPattern.matcher(text).find()) {
+                            Matcher m = triggerNamePattern.matcher(text);
+                            if (m.find()) {
+                                triggers.add(m.group().replace("\"", ""));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return triggers;
     }
 
     private List<String> getIgnoredTriggerList() {

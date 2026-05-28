@@ -210,7 +210,13 @@ public class MainMenu extends JFrame {
         leftPanel.add(logScrollPane);
         return leftPanel;
     }
-    
+
+    public static void initForHeadless() {
+        if (progressBar == null) {
+            progressBar = new JProgressBar();
+        }
+    }
+
     public static void initiateProgressBar(int max){
         progressBar.setValue(0);
         progressBar.setMaximum(max);
