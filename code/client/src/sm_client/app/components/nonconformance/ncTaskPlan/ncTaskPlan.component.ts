@@ -1000,16 +1000,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
         }
     }
-    console.log('[NCTP-3] isDateExtendedUpdated =', isDateExtendedUpdated, 'index =', index);
     if (isDateExtendedUpdated) {
         this.dateExtendedRecordIndex.set(index);
 
         this.taskPlanCommonComponent.loadComponent().then((element) => {
-            console.log('[NCTP-4] loadComponent resolved, element =', element);
             element.showReasonDateExtendedCommentModal();
-            console.log('[NCTP-4] showReasonDateExtendedCommentModal returned');
-        }).catch(err => {
-            console.error('[NCTP-4] loadComponent REJECTED:', err); 
         });
 
         return false;
@@ -1038,10 +1033,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
         if (this.validFail()) {
         return Promise.resolve();
-        }
-        console.log('[NCTP-1] requireCommentOnDateExtended =', this.ncType.requireCommentOnDateExtended);
-        console.log('[NCTP-1] ncType keys:', Object.keys(this.ncType));
-        if (this.ncType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
+        } else if (this.ncType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
         return Promise.resolve();
         }
 
