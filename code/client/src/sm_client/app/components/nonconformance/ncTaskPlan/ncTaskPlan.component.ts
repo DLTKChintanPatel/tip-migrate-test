@@ -978,14 +978,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     dateExtendedValidation () {
-    console.log('[NCTP-2] entering dateExtendedValidation');
-    console.log('[NCTP-2] grid rows:', this.ncTaskPlanGridData().map(r => ({
-        pk: r.ncTaskPlanPk, de: r.dateExtended, flag: r.isDateExtendedUpdated
-    })));
-    console.log('[NCTP-2] copy rows:', this.taskPlanGridDataCopy().map(r => ({
-        pk: r.ncTaskPlanPk, de: r.dateExtended
-    })));
-
     let isDateExtendedUpdated = false;
     let index = -1;
     for (let i = 0;i < this.ncTaskPlanGridData().length;i++) {
