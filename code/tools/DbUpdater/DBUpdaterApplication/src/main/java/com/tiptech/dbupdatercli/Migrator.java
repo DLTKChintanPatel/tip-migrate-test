@@ -68,6 +68,12 @@ public class Migrator {
             Path preDir = updateDir.resolve("pre_update_sql");
             if (Files.isDirectory(preDir)) {
                 for (Path script : listSqlFiles(preDir)) {
+                    String fileName = script.getFileName().toString();
+                    if (("m220722b.sql".equals(fileName) || "o220722b.sql".equals(fileName))
+                            && tracker.isAlreadyExecuted(stripSqlExt(fileName))) {
+                        log.info("Skipped: {}", fileName);
+                        continue;
+                    }
                     runScript(script);
                 }
             }
@@ -83,7 +89,7 @@ public class Migrator {
                 try {
                     if ("m220722b.sql".equals(fileName) || "o220722b.sql".equals(fileName)) {
                         if (tracker.isAlreadyExecuted(baseName)) {
-                            log.info("Skipped (already executed)");
+                            log.info("Skipped: {}", fileName);
                             continue;
                         }
                     }
@@ -176,7 +182,7 @@ public class Migrator {
 
     private boolean handle240619b(MigrateSrAttachmentUtil srAttachUtil) throws Exception {
         if (tracker.isAlreadyExecuted("o240619b")) {
-            log.info("Skipped (already executed)");
+            log.info("Skipped: o240619b.sql");
             return true;
         }
         try {

@@ -10,7 +10,7 @@ package com.tiptech.dbupdaterapplication;
  *
  * @author toha
  */
-public class DBUpdater {
+public class DBUpdater {c
      public static void main(String[] args) {
          if (args.length > 0) {
              com.tiptech.dbupdatercli.Main.main(args);
