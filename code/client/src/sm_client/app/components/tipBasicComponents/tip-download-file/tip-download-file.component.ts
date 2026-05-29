@@ -323,9 +323,7 @@ export class TipDownloadFileComponent implements OnInit {
         let dllink = document.createElement('a');
         dllink.href = window.URL.createObjectURL(resp.body);
         dllink.setAttribute("download", filename);
-        document.body.appendChild(dllink);
         dllink.click();
-        document.body.removeChild(dllink);
         return true;
       }
     }).catch((error) => {
