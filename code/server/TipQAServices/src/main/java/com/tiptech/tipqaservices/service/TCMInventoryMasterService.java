@@ -182,9 +182,11 @@ import java.util.Calendar;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.StringJoiner;
 import java.util.stream.Collectors;
 
@@ -620,7 +622,11 @@ public class TCMInventoryMasterService {
             calculateRemainingContainerQtyForExistingInventory(req, inventory);
         }
 
-        String[] exclude = { "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision", "remainingContainerQty" };
+        // Partial update: ignore key/audit fields and any field not present in the request JSON (on update path).
+        Set<String> presentFields = req.isIsNew() ? null : req.getInventoryPresentFields();
+        String[] exclude = PropertyHelper.computeIgnoredProperties(
+                reqInventory, presentFields,
+                "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision", "remainingContainerQty");
         PropertyHelper.copyProperties(reqInventory, inventory, exclude);
 
         if (isNullorEmpty(inventory.getContainerOpened())) {
