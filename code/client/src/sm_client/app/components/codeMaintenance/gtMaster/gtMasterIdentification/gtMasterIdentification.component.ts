@@ -529,7 +529,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     /**Set screen in view only mode */
     setScreenViewOnly() {
         this.setIsStatusViewOnly(true);
-        let combinedArrayOfAllSection = [ this.criticalView, this.poDetailView, this.contractView, this.inventoryView, this.GTDrawerView, this.commentsView, this.revisionHistoryView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.poDetailView(), this.contractView(), this.inventoryView(), this.GTDrawerView, this.commentsView(), this.revisionHistoryView() ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         this.commentAttachSettings.isViewOnly = true;
         if (this.domain.gtMaster.message) {
@@ -1006,7 +1006,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the gtType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.poDetailView, this.contractView, this.inventoryView, this.GTDrawerView, this.commentsView, this.revisionHistoryView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.poDetailView(), this.contractView(), this.inventoryView(), this.GTDrawerView, this.commentsView(), this.revisionHistoryView() ];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateGtType.bind(this));
     }
 
