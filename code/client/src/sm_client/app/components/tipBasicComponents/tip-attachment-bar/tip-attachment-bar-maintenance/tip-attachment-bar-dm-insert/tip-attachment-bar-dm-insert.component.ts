@@ -79,7 +79,7 @@ export class TipAttachmentBarDmInsertComponent implements OnDestroy {
             "attachmentGrp": currentSettings.attachmentGrp,
             "reuseAttachGrp": currentSettings.reuseAttachGrp ? currentSettings.reuseAttachGrp : false,
             "page": currentPageNumber,
-            "storeFile": currentLinkingDmTemplate && !currentSettings.useDmTemplate ? "T" : "F"
+            "storeFile": "F"
         };
         this.attachmentService.doProprietaryCheck(currentSettings, this.lang())
             .then(proprietary => {
