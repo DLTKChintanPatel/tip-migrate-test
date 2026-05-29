@@ -3026,6 +3026,17 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return opStep.workOrder + '#' + opStep.stepOrder + '#' +  opStep.stepOrderSub + '#' + opStep.businessUnit;
     }
 
+    // Bug 2641233: record the just-saved batch's List dynamicKey (STEP_SN|BU|BATCH) from the step being edited, for the List tab to highlight on return.
+    markBatchForListHighlight(savedBatchNumber?: string): void {
+        if (this.domain.getQueryType() !== 'SFE_WO_ROUTE' || !savedBatchNumber) { return; }
+        const step = this.domain.currentOperationInfo?.woOperationStepRecord;
+        const stepSn = step?.stepSn;
+        if (stepSn) {
+            const businessUnit = step.businessUnit ?? this.userData.businessUnit;
+            this.domain.pendingHighlightRowKey = `${stepSn}|${businessUnit}|${savedBatchNumber}`;
+        }
+    }
+
     getMinStepSnFetchPromise(stepSn: number, businessUnit: string, keyForOpStep: string): Promise<number> {
         let params: MinStepSnRequestDTO = {
             "businessUnit": businessUnit,
@@ -8727,18 +8738,22 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
                 this.domain.firstPaneVisible = true;
                 let dataGrid = this.domain.sfeOperationQuickDataGrid.getGridInstance();
-                if (dataGrid && this.domain.currentOperationInfo.woOperationStepRecord) {
-                    setTimeout(() => {
-                        const scrollable = dataGrid.getScrollable();
-                        if (scrollable) {
-                            scrollable.scrollTo(0);
-                        }
-                        dataGrid.selectRows([this.domain.currentOperationInfo.woOperationStepRecord.stepSn], false);
-                        dataGrid.refresh();
-                    }, 1000);
-                } else if (dataGrid) {
-                    dataGrid.selectRowsByIndexes([0]);
-                }
+                // Bug 2641233: await in-flight ops list so step selection isn't lost to a row-0 fallback when currentOperationInfo hasn't populated yet.
+                let operationsListPromise = (!this.domain.currentOperationInfo?.woOperationStepRecord && this.domain.opListResPromise) ? this.domain.opListResPromise : Promise.resolve();
+                Promise.resolve(operationsListPromise).catch(() => {}).then(() => {
+                    if (dataGrid && this.domain.currentOperationInfo?.woOperationStepRecord) {
+                        setTimeout(() => {
+                            const scrollable = dataGrid.getScrollable();
+                            if (scrollable) {
+                                scrollable.scrollTo(0);
+                            }
+                            dataGrid.selectRows([this.domain.currentOperationInfo.woOperationStepRecord.stepSn], false);
+                            dataGrid.refresh();
+                        }, 1000);
+                    } else if (dataGrid) {
+                        dataGrid.selectRowsByIndexes([0]);
+                    }
+                });
 
 
             }
