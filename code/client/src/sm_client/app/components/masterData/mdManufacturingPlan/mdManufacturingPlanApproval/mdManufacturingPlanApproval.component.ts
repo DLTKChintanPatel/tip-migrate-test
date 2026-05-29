@@ -309,8 +309,6 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                         this.isAllApproved.set(this.doOtherApprovalsHasStatus());
 
                         // Auto-select all filtered rows when Authority to Approve is on.
-                        // Guard against re-firing when rows are already selected (e.g., user clicked
-                        // SELECT ALL before this setTimeout ran), which would otherwise toggle off.
                         if (this.authorizedOnly() === true && gridData.length > 0) {
                             setTimeout(() => {
                                 let grid = this.gaApprovalsGridComponent()?.getGridInstance();
@@ -358,10 +356,6 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         };
         
         gridConfig.onCellClick = (e) => {
-            // Body-cell click → replace selection (navigate to single row).
-            // Selection-checkbox cell click → skip; DevExtreme natively toggles the row,
-            // preserving other selections. Detected via the dx-command-select CSS class
-            // that DevExtreme applies to the selection column's cells.
             const cellEl = e.cellElement as HTMLElement | undefined;
             const isSelectionCell = cellEl?.classList?.contains('dx-command-select');
             if (e.data && e.rowType === 'data' && !isSelectionCell) {
