@@ -3952,6 +3952,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     updateFaiResultTrace(value: string): void {
         this.domain.selectedCriteria.update(criteria => ({...criteria, faiResultTrace: value}));
         this.domain.ipInspectInspectionGridData()[this.domain.selectedRowIndex].faiResultTrace = value;
+        this.dataModified();
     }
 
     updateInstructions(value: string): void {
