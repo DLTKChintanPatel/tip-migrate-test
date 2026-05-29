@@ -1424,12 +1424,10 @@ public class GageAndToolService {
                     return response;
                 } else {
 //                    Set<String> names = PropertyHelper.getNullPropertyNamesSet(req);
-                    Set<String> names = new HashSet<>();
-                    names.add("gtMasterPk");
-                    names.add("toolNum");
-                    names.add("businessUnit");
-                    names.add("toolNumRev");
-                    String[] propertiesToIgnore = names.toArray(new String[0]);
+                    // Partial update: ignore key/audit fields and any field not present in the request JSON.
+                    String[] propertiesToIgnore = PropertyHelper.computeIgnoredProperties(
+                            req, req.getPresentFields(),
+                            "gtMasterPk", "toolNum", "businessUnit", "toolNumRev");
                     copyProperties(req, gtMaster, propertiesToIgnore);
                     this.initializeGtMaster(gtMaster);
                     gtMaster.setWhoModified(loginid);
