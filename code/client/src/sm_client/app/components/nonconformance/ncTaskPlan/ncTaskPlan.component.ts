@@ -51,7 +51,8 @@ import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dt
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
-        ReassigneeFindFormComponent,        
+        ReassigneeFindFormComponent,
+        TipTaskPlanCommonComponent, 
         TipZoomMemoFormComponent,        
         TipAttachmentBarComponent,        
         DxHtmlEditorModule,        
@@ -977,38 +978,38 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     dateExtendedValidation () {
-        let isDateExtendedUpdated = false;
-        let index = -1;
-        for (let i = 0;i < this.ncTaskPlanGridData().length;i++) {
-            if (isNullOrUndefined(this.ncTaskPlanGridData()[i].ncTaskPlanPk)) {
-                if (this.ncTaskPlanGridData()[i].dateExtended && !!this.ncTaskPlanGridData()[i].isDateExtendedUpdated) {
-                    isDateExtendedUpdated = true;
-                    index = i;
-                }
-            } else {
-                let ncTaskPlanPk = this.ncTaskPlanGridData()[i].ncTaskPlanPk;
-                index = this.taskPlanGridDataCopy().findIndex(taskPlan => taskPlan.ncTaskPlanPk == ncTaskPlanPk);
-                if (index == -1 || !this.ncTaskPlanGridData()[i].isDateExtendedUpdated) {
-                    continue;
-                }
-                let dateExtendedValue = this.taskPlanGridDataCopy()[index].dateExtended ? dateToFrmtDate(new Date(this.taskPlanGridDataCopy()[index].dateExtended)) : null;
-                let updatedDateExtendedValue = this.ncTaskPlanGridData()[i].dateExtended ? dateToFrmtDate(new Date(this.ncTaskPlanGridData()[i].dateExtended)) : null;
-                if (updatedDateExtendedValue && (dateExtendedValue != updatedDateExtendedValue)) {
-                    isDateExtendedUpdated = true;
-                    break;
-                }
+    let isDateExtendedUpdated = false;
+    let index = -1;
+    for (let i = 0;i < this.ncTaskPlanGridData().length;i++) {
+        if (isNullOrUndefined(this.ncTaskPlanGridData()[i].ncTaskPlanPk)) {
+            if (this.ncTaskPlanGridData()[i].dateExtended && !!this.ncTaskPlanGridData()[i].isDateExtendedUpdated) {
+                isDateExtendedUpdated = true;
+                index = i;
+            }
+        } else {
+            let ncTaskPlanPk = this.ncTaskPlanGridData()[i].ncTaskPlanPk;
+            index = this.taskPlanGridDataCopy().findIndex(taskPlan => taskPlan.ncTaskPlanPk == ncTaskPlanPk);
+            if (index == -1 || !this.ncTaskPlanGridData()[i].isDateExtendedUpdated) {
+                continue;
+            }
+            let dateExtendedValue = this.taskPlanGridDataCopy()[index].dateExtended ? dateToFrmtDate(new Date(this.taskPlanGridDataCopy()[index].dateExtended)) : null;
+            let updatedDateExtendedValue = this.ncTaskPlanGridData()[i].dateExtended ? dateToFrmtDate(new Date(this.ncTaskPlanGridData()[i].dateExtended)) : null;
+            if (updatedDateExtendedValue && (dateExtendedValue != updatedDateExtendedValue)) {
+                isDateExtendedUpdated = true;
+                break;
             }
         }
-        if (isDateExtendedUpdated) {
-            this.dateExtendedRecordIndex.set(index);
+    }
+    if (isDateExtendedUpdated) {
+        this.dateExtendedRecordIndex.set(index);
 
-            this.taskPlanCommonComponent.loadComponent().then((element) => {
-                element.showReasonDateExtendedCommentModal();
-            });
+        this.taskPlanCommonComponent.loadComponent().then((element) => {
+            element.showReasonDateExtendedCommentModal();
+        });
 
-            return false;
-        }
-        return true;
+        return false;
+    }
+    return true;
     }
 
     reasonDateExtendedModalClosed({ okClicked, reason }: ReasonDateExtendedModalClosedEvent) {
@@ -1031,9 +1032,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.validateTaskPlans(continueWithoutResultComment, continueWithoutAssignTo, skipDateActionDueValidation);
         }
         if (this.validFail()) {
-            return Promise.resolve();
+        return Promise.resolve();
         } else if (this.ncType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
-            return Promise.resolve();
+        return Promise.resolve();
         }
 
         let ncLettersList;

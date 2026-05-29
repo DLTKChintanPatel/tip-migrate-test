@@ -237,12 +237,9 @@ export default class IpDefaultCriteria extends BaseComponentController implement
     }
 
     menuAccess() {
-        this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-        this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-        this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
-        this.dmTemplateAttachmentSettings.canInsertAttachment = !this.isScreenReadOnly;
-        this.visibleAttachmentSettings.canInsertAttachment = !this.isScreenReadOnly;
-        this.instructionAttachSettings.canInsertAttachment = !this.isScreenReadOnly;
+        this.dmTemplateAttachmentSettings = { ...this.dmTemplateAttachmentSettings, isViewOnly: this.isScreenReadOnly,  canInsertAttachment: !this.isScreenReadOnly };
+        this.visibleAttachmentSettings    = { ...this.visibleAttachmentSettings,    isViewOnly: this.isScreenReadOnly,  canInsertAttachment: !this.isScreenReadOnly };
+        this.instructionAttachSettings    = { ...this.instructionAttachSettings,    isViewOnly: this.isScreenReadOnly,  canInsertAttachment: !this.isScreenReadOnly };
     }
 
     initAttachmentBars() {
@@ -305,9 +302,9 @@ export default class IpDefaultCriteria extends BaseComponentController implement
             this.critDate = frmtDateToDate(this.critRecord.critDate);
             this.dateExpires = this.critRecord.dateExpires ? frmtDateToDate(this.critRecord.dateExpires) : null;
 
-            this.dmTemplateAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
-            this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
-            this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
+            this.dmTemplateAttachmentSettings = { ...this.dmTemplateAttachmentSettings, attachmentGrp: this.critRecord.attachmentGrpTemplate };
+            this.instructionAttachSettings    = { ...this.instructionAttachSettings,    attachmentGrp: this.critRecord.attachmentGrp };
+            this.visibleAttachmentSettings    = { ...this.visibleAttachmentSettings,    attachmentGrp: this.critRecord.attachmentGrpViewable };
       
             this.classCodeChanged();
             this.skillLevelChanged();

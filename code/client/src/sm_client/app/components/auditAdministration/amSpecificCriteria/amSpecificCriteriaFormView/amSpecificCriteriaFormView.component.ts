@@ -92,11 +92,28 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         this.skillLevelDesc = "";
         this.expanded = false;
         this.dxTextBoxHeight = 250;
+        // Bug 2674600: initialize to [] so dxDataGrid's [dataSource] starts as an empty array, not
+        // undefined. If we leave it undefined on first render, dxDataGrid latches "no data source"
+        // and the [dataSource] update on first View History click is ignored — grid stays blank.
+        this.amSpecificCriteriaHistoryList = [];
     }
 
     ngOnInit(): void {
         super.onInit();
         this.loadDescriptionListsData();
+        // Bug 2674600: create the history gridHelper and set its gridConfig BEFORE the view renders.
+        // If we wait for ngAfterViewInit, the hidden <tip-grid> inside the audit-trail modal will have
+        // already rendered with a null gridConfig, causing dxDataGrid to initialize without stateStoring.
+        // From that point, customLoad never fires (no getGridLayout API call) and the grid renders blank
+        // on first open. By setting gridConfig here, tip-grid's first render uses the real config with
+        // stateStoring present, so dxDataGrid registers customLoad during its initial creation.
+        //
+        // GridHelper's customLoad only uses angularDataService + genericConfigName (not the dxDataGrid
+        // instance), so it's safe to construct with null here; we patch in the real instance during
+        // ngAfterViewInit when the viewChild is available, in case toolbar handlers need it later.
+        this.amSpecificCriteriaHistoryListGridHelper = new GridHelper(this.angularDataService, this.gridHistoryContainer,
+            this.gridHistoryGenericName, null as any);
+        this.amSpecificCriteriaHistoryListGridConfig = this.listGetGridConfig();
     }
 
     ngOnDestroy(): void {
@@ -108,8 +125,10 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             this.domain.recordEdited = true;
             this.domain.memoTextEdited = false;
         }
-        this.amSpecificCriteriaHistoryListGridHelper = new GridHelper(this.angularDataService, this.gridHistoryContainer, 
-            this.gridHistoryGenericName, this.dataGrid.getGridInstance());
+        // Bug 2674600: helper was already constructed in ngOnInit so dxDataGrid would see stateStoring
+        // on first render. Patch the real dxDataGrid instance in now that the viewChild is available —
+        // toolbar handlers and other GridHelper methods that operate on the grid need this.
+        this.amSpecificCriteriaHistoryListGridHelper.instance = this.dataGrid.getGridInstance();
         this.setEditorConfig();
     }
 
@@ -331,10 +350,22 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
                         let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        showModal('#amSpecificCriteriaAuditTrailModal');
                         this.auditMemoText = "";
-                        this.amSpecificCriteriaHistoryList = data.amCriteriaList ? data.amCriteriaList : [];
-                        this.amSpecificCriteriaHistoryListGridConfig = this.listGetGridConfig();
+                        this.amSpecificCriteriaHistoryList = [];
+                        if (data.amCriteriaList) {
+                            this.amSpecificCriteriaHistoryList = data.amCriteriaList;
+                        }
+                        // Bug 2674600: dxDataGrid inside a hidden Bootstrap modal renders with 0
+                        // size and never paints rows; the populated [dataSource] is applied but
+                        // ignored until something (a click on the html-editor, a resize) forces
+                        // a measure + repaint — that's why data only showed on the second click.
+                        // Hook the one-time shown.bs.modal event so we refresh the grid *after*
+                        // the modal animation finishes and the grid container has real width/
+                        // height. Same pattern as amCommonCriteriaFormView.openAuditTrail.
+                        $('#amSpecificCriteriaAuditTrailModal').one('shown.bs.modal', () => {
+                            this.dataGrid?.getGridInstance()?.refresh();
+                        });
+                        showModal('#amSpecificCriteriaAuditTrailModal');
                     }
                 });
         }

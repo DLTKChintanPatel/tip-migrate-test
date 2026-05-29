@@ -167,7 +167,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     isDisabledFromSFE() {
-        return (this.domain.isShopFloorIP() && ((this.domain.externalDomain?.sfeViewOnly() ?? true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
+        return (this.domain.isShopFloorIP() && ((this.domain.externalDomain?.sfeViewOnly() ?? true) || !(this.domain.externalDomain?.userHasSkill() ?? false)));
     }
 
     setConditionalAttributes ( rec, luobj ) {

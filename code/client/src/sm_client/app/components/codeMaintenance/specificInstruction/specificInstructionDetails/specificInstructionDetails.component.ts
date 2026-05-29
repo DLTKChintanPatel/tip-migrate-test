@@ -1057,6 +1057,13 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     saveData () {
+        // Parent header fields (Operation Code, Work Order, etc.) are bound to the domain signal
+        // and update it immutably (new object each change). The local specificInstructionRecord
+        // can hold a stale reference, so sync from the domain before validating/saving.
+        const domainRecord = this.domain.currentSelectedSpecificInstructionRecord();
+        if (this.specificInstructionRecord && domainRecord && !objectIsEmpty(domainRecord)) {
+            Object.assign(this.specificInstructionRecord, domainRecord);
+        }
         if ( this.specificInstructionRecord && this.specificInstructionRecord.operationCode ) {
             if ( this.domain.isDataModified() || this.domain.isNew() ) {
                 let elementSpecs = this.updateRecordsToElementsRelation();
@@ -1072,10 +1079,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         "specificInstructionCommentText":           this.updateHtml5ToSave(),
                     };
                 } else {
-                    const domainRecord = this.domain.currentSelectedSpecificInstructionRecord();
-                    if (domainRecord && !objectIsEmpty(domainRecord)) {
-                        Object.assign(this.specificInstructionRecord, domainRecord);
-                    }
                     if (this.isSpecificInstructionCommentUpdated()) {
                         this.updateRecordChangedField();
                     } else {

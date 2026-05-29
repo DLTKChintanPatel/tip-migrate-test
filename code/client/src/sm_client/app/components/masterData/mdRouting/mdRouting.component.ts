@@ -25,6 +25,7 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { MdRoutingCommonController } from './mdRoutingCommon.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipNavigationBarComponent } from '../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 
 @Component({
     selector: 'md-routing',
@@ -35,7 +36,8 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         RouterModule,
         GridComponent,
         FormsModule,
-        CapitalizeDirective
+        CapitalizeDirective,
+        TipNavigationBarComponent
     ]
 })
 export class MdRoutingComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
@@ -148,7 +150,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     }
 
     isHidden() {
-        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/masterdata/mdrouting/mdroutingquery' || this.tipSharedService.stateInfoService.getCurrentState() == '/app/masterdata/mdrouting/mdroutinglist') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/masterdata/mdrouting/mdroutingquery') {
             return true;
         } else {
             return false;

@@ -1852,6 +1852,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     supplierUpdated() {
         this.charManagementRecord.siteCodeList = [];
+        if (!this.charManagementRecord.supplier) {
+            this.charManagementRecord.siteCode = null;
+        }
         if (this.userData.restrictSupplier) {
             this.charManagementRecord.siteCodeList = this.charManagementRecord.supplier ? this.charManagementRecord.supplier : [];
             this.charManagementRecord.siteCodeList.sort();

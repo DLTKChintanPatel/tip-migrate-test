@@ -480,7 +480,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     isFormViewDetailsEditable() {
-        return !(this.readOnly || this.domain.relationDataEdited || (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().businessUnit !== this.userData.businessUnit));
+        return !(this.readOnly || this.domain.relationDataEdited || (!this.domain.isNewRecord() && this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().businessUnit !== this.userData.businessUnit));
     }
 
     setRelationRecord(record: DmCatToAprovals) {

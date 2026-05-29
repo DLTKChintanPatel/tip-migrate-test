@@ -463,9 +463,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.saveResultAttachments(data.resultAttachmentGrp);
         if (this.dataObject.ncsn != null) { 
             if (this.dataObject.ncsn == 0 && (!this.isMultiple)) {
-                this.warningMessage = `The Test/Inspection record requires that a Nonconformance be created. \n 
-                                       Please create a Nonconformance for this Test/Inspection.`;
-               this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                this.warningMessage.set(`The Test/Inspection record requires that a Nonconformance be created. \n
+                                       Please create a Nonconformance for this Test/Inspection.`);
+               this.showOkWarningMessageForTestInspCret(this.warningMessage());
             }
             if (this.dataObject.ncsn > 0) {
                 this.doTestInspectComplete();
@@ -916,29 +916,29 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
         this.sfeTestInspectCreateService.validateTestInspect(params).subscribe(validRtn => {
             if (validRtn.askToContinue) {
-                this.warningMessage = this.getVariMessage(validRtn.message) + "\rDo you wish to continue?";
+                this.warningMessage.set(this.getVariMessage(validRtn.message) + "\rDo you wish to continue?");
                 if (validRtn.validated) {
-                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this));
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage(), this.doCreateNC.bind(this));
                 } else if (validRtn.message == "RETEST_INSPECTION_WARNING") {
-                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.allowRetestInspToCreateNC.bind(this));
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage(), this.allowRetestInspToCreateNC.bind(this));
                 }
             } else if (!validRtn.validated) {
-                this.warningMessage = validRtn.message;
+                this.warningMessage.set(validRtn.message);
                 if  (validRtn.failedFields?.length > 0) {
                     let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
                     for (let i = 1; i < validRtn.failedFields.length; i++) {
                         stringOfFailedFields += ", " + this.getVariMessage(validRtn.failedFields[i]);
                     }
-                    this.warningMessage = this.getVariMessage(this.warningMessage).replace("%1%", stringOfFailedFields);
+                    this.warningMessage.set(this.getVariMessage(this.warningMessage()).replace("%1%", stringOfFailedFields));
                 }
                 if (validRtn.message.includes("YES_NO")) {
-                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this));
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage(), this.doCreateNC.bind(this));
                 } else {
-                    this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                    this.showOkWarningMessageForTestInspCret(this.warningMessage());
                 }
             }  else if (validRtn.message && validRtn.messageType == 'ERROR') {
-                this.warningMessage = validRtn.message;
-                this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                this.warningMessage.set(validRtn.message);
+                this.showOkWarningMessageForTestInspCret(this.warningMessage());
             } else {
                 this.doCreateNC();
             }
@@ -1147,20 +1147,20 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             } else {
                 this.ignoreActionItemValidationWhenCompleting = false;
             }
-            this.warningMessage = null;
+            this.warningMessage.set(null);
             if (this.isMissingCompSNPNForFailChain()) {
-                this.warningMessage = 'The selected defect code requires a fail chain.  Component serial or part numbers are missing and are required to continue.';
+                this.warningMessage.set('The selected defect code requires a fail chain.  Component serial or part numbers are missing and are required to continue.');
             } else if (this.warnAboutMultipleSerialsForFailChain()) {
-                this.warningMessage = 'The defect code selected requires that a fail chain be generated, \
+                this.warningMessage.set('The defect code selected requires that a fail chain be generated, \
                 however, a fail chain transaction cannot be generated on more than one serial number. \
-                If a failure chain is needed, then perform this operation on a single serial number.';
+                If a failure chain is needed, then perform this operation on a single serial number.');
             } else if (!this.dataObject.inspQty) {
-                this.warningMessage = this.lang().INSP_QTY_CAN_NOT_BE_BLANK_OR_ZERO;
+                this.warningMessage.set(this.lang().INSP_QTY_CAN_NOT_BE_BLANK_OR_ZERO);
             } else {
                 this.preDoTestInspectComplete();
             }
-            if(this.warningMessage) {
-                this.showOkWarningMessageForTestInspCret(this.warningMessage);
+            if(this.warningMessage()) {
+                this.showOkWarningMessageForTestInspCret(this.warningMessage());
             }
         });
     }
@@ -1175,29 +1175,28 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 for (let i = 0; i < validRtn.failedSerialNumList.length; i++) {
                     stringOfFailedSerials = stringOfFailedSerials + " " + validRtn.failedSerialNumList[i];
                 }
-                this.warningMessage = this.lang().SERIAL_NUM_CANNOT_BE_TRANSACTED;
-                this.warningMessage = this.warningMessage.replace("%1%", stringOfFailedSerials);
+                this.warningMessage.set(this.lang().SERIAL_NUM_CANNOT_BE_TRANSACTED.replace("%1%", stringOfFailedSerials));
 
-                this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                this.showOkWarningMessageForTestInspCret(this.warningMessage());
             } else if (validRtn.askToContinue) {
-                this.warningMessage = this.getVariMessage(validRtn.message) + "\rDo you wish to continue?";
+                this.warningMessage.set(this.getVariMessage(validRtn.message) + "\rDo you wish to continue?");
                 if (validRtn.validated) {
-                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.pre2DoTestInspectComplete.bind(this));
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage(), this.pre2DoTestInspectComplete.bind(this));
                 } else if (validRtn.message == "RETEST_INSPECTION_WARNING") {
-                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.allowRetestInspToComplete.bind(this));
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage(), this.allowRetestInspToComplete.bind(this));
                 }
             } else if (validRtn.failedFields?.length > 0) {
                 this.handleComponentDetailsValidation(validRtn);
             } else if (!validRtn.validated && validRtn.message) {
-                this.warningMessage = validRtn.message.includes("YES_NO") ? this.lang()[validRtn.message] : validRtn.message;
-                if (this.warningMessage.includes("?")) {
-                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.pre2DoTestInspectComplete.bind(this));
+                this.warningMessage.set(validRtn.message.includes("YES_NO") ? this.lang()[validRtn.message] : validRtn.message);
+                if (this.warningMessage().includes("?")) {
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage(), this.pre2DoTestInspectComplete.bind(this));
                 } else {
-                    this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                    this.showOkWarningMessageForTestInspCret(this.warningMessage());
                 }
             } else if (validRtn.message && validRtn.messageType == 'ERROR') {
-                this.warningMessage = validRtn.message;
-                this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                this.warningMessage.set(validRtn.message);
+                this.showOkWarningMessageForTestInspCret(this.warningMessage());
             } else {
                 this.pre2DoTestInspectComplete();
             }
@@ -1210,12 +1209,11 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     handleComponentDetailsValidation(validRtn: TestInspectValidationResponseDTO): void {
-        this.warningMessage = this.getVariMessage(validRtn.message);
         let failedField: string = validRtn.failedFields[0];
-        this.warningMessage = this.warningMessage.replace("%1%", this.getVariMessage(failedField));
+        this.warningMessage.set(this.getVariMessage(validRtn.message).replace("%1%", this.getVariMessage(failedField)));
         if (validRtn.validationTypeOfFailure == "L") {
             this.messageDialogBoxService
-                .show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+                .show(this.warningMessage(), MESSAGE_DIALOG_BOX.YESNO)
                 .then(clickedButton => {
                     if (clickedButton == MESSAGE_DIALOG_BOX.YES) {
                         if (failedField == "PART_NUMBER") {
@@ -1230,7 +1228,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 });
         } else {
             this.messageDialogBoxService
-                .show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
+                .show(this.warningMessage(), MESSAGE_DIALOG_BOX.OK)
                 .then(() => this.focusFailedField(failedField));
         }
     }
@@ -1248,8 +1246,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         TipAttachmentBarComponent.saveAttachmentBars(attachmentBars).then(() => { 
             if ((this.validRtn.createNc || this.getDefectsForceNC()) && !this.ncCreationDone) {
                 if (this.validRtn.message && !this.validRtn.askToContinue) { //A message about Class K / Excessive Rework / Delidding Nonconformance needed.
-                    this.warningMessage = this.validRtn.message;
-                    this.showOkWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC);
+                    this.warningMessage.set(this.validRtn.message);
+                    this.showOkWarningMessageForTestInspCret(this.warningMessage(), this.doCreateNC);
                 } else {
                     this.doCreateNC();
                 }
@@ -1280,7 +1278,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 this.setSiteCodes(results.siteCode);
             });
         } else {
-            this.warningMessage = "You must enter both a Component Part Number and Component Serial Number to be able to pull in a Supplier and Supplier Site from a matching Receiver Number.";
+            this.warningMessage.set("You must enter both a Component Part Number and Component Serial Number to be able to pull in a Supplier and Supplier Site from a matching Receiver Number.");
             $('#warningMess').on('hidden.bs.modal', (e) => {
                 this.setPartNumberSerialFocus(); 
             });
@@ -1295,7 +1293,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             "masterBusinessUnit": this.userData.masterBusinessUnit
         };
         this.sfeTestInspectCreateService.getSupplierSiteCodes(parms).subscribe((results) => {
-            this.siteCodesList = results.siteCodes;
+            this.siteCodesList.set(results.siteCodes);
             if (results.message) {
                 if (results.message == "Invalid Supplier") {
                     if (this.dataObject.snSetup.supplierValidate === 'V' || this.dataObject.snSetup.supplierValidate === 'N') {
@@ -1635,8 +1633,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
         this.shopFloorExecutionService.getGSerialAssignRecords(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = data.message;
-                this.showWarningMessageOk(this.warningMessage);
+                this.warningMessage.set(data.message);
+                this.showWarningMessageOk(this.warningMessage());
             } else {
                 this.hasDestroyedSerial.set(false);
                 if (data.serializedWorkOrder == true) {
@@ -1821,8 +1819,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 } else {
                     //if warn is true and allowOpen is true, display warning modal to decide if they proceed.
                     if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" && !allowOpenNc) {
-                        this.warningMessage = this.lang().WARN_MSG_WHEN_OPEN_NC.replace("%1%", this.openNcSnList.toString());
-                        this.showYesNoWarningMessageForTestInspCret(this.warningMessage,
+                        this.warningMessage.set(this.lang().WARN_MSG_WHEN_OPEN_NC.replace("%1%", this.openNcSnList.toString()));
+                        this.showYesNoWarningMessageForTestInspCret(this.warningMessage(),
                             () => {
                                 // Yes clicked - resolve the original promise by recursively calling clickSubmitSN
                                 this.clickSubmitSN(true).then(resolve).catch(reject);
@@ -1835,14 +1833,14 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     }   // eslint-disable-line
                     //if warn is true allowOpen is false, show "not allowed" modal
                     else if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F") {
-                        this.warningMessage = this.lang().PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", (this.openNcSnList || []).toString());
-                        this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                        this.warningMessage.set(this.lang().PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", (this.openNcSnList || []).toString()));
+                        this.showOkWarningMessageForTestInspCret(this.warningMessage());
                         reject('Operation not allowed with open NC');
                     }  // eslint-disable-line
                     //if allowOpen is still false show "not allowed" modal
                     else if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F") {
-                        this.warningMessage = this.lang().PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", (this.openNcSnList || []).toString());
-                        this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                        this.warningMessage.set(this.lang().PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", (this.openNcSnList || []).toString()));
+                        this.showOkWarningMessageForTestInspCret(this.warningMessage());
                         reject('Operation not allowed with open NC');
                     }  // eslint-disable-line
                     //if warn is false, and allow is true, just do it.
@@ -1874,7 +1872,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             };
 
             this.sfeTestInspectCreateService.getNotCompleteSnOperations(openParams).subscribe(result => {
-                this.warningMessage = "";
+                this.warningMessage.set("");
                 this.additionalDataMessage = "";
                 if (result.snOperationList.length > 0) {
                     let snOpList: WorkOrderSnOperationsDTO[] = this.sortSerialNum(result.snOperationList);
@@ -1905,8 +1903,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                         }
                     }
                     if (this.additionalDataMessage != "") {
-                        this.warningMessage += this.lang().SN_OPERATIONS_NOT_COMPLETED;
-                        this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                        this.warningMessage.update(v => v + this.lang().SN_OPERATIONS_NOT_COMPLETED);
+                        this.showOkWarningMessageForTestInspCret(this.warningMessage());
                     }
                     this.selectedSerialNumberListUpdate(serialNumberList);
                 } else {
@@ -2226,11 +2224,11 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
-                this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.lang().TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
+                this.warningMessage.set(this.getVariMessage(validation.message).replace('%1%', this.lang().TOOL_NUMBER + " " + this.toolNumEntry.toolNum));
                 if (validation.askToContinue) {
-                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, () => this.saveToolNumEntered(this.toolNumEntry));
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage(), () => this.saveToolNumEntered(this.toolNumEntry));
                 } else {
-                    this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                    this.showOkWarningMessageForTestInspCret(this.warningMessage());
                     this.toolNumEntry.toolNum = "";
                     this.toolNumEntry.toolNumDesc = "";
                 }
@@ -2304,7 +2302,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         };
         this.shopFloorExecutionService.snDeleteToolList(params).subscribe((data) => {
             if (data.message) {
-                this.warningMessage = data.message;
+                this.warningMessage.set(data.message);
                 showModal("#warningMess");
             }
         });
@@ -2338,24 +2336,24 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 "password": this.dataObject.password
             };
             this.shopFloorExecutionService.supervisorAuthenticate(params).subscribe(data => {
-                this.warningMessage = null;
+                this.warningMessage.set(null);
                 if (data.message == "INVALID_LOGIN_PASS") {
-                    this.warningMessage = this.lang().INVALID_LOGIN_PASS;
+                    this.warningMessage.set(this.lang().INVALID_LOGIN_PASS);
                 } else if (data.message == "CONTACT_SYSTEM_ADMIN") {
-                    this.warningMessage = this.lang().CONTACT_SYSTEM_ADMIN;
+                    this.warningMessage.set(this.lang().CONTACT_SYSTEM_ADMIN);
                 } else if (data.message) {
-                    this.warningMessage = data.message;
+                    this.warningMessage.set(data.message);
                 } else {
                     this.readOnlyPasswordField.set(true);
                 }
-                if(this.warningMessage) {
-                    this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                if(this.warningMessage()) {
+                    this.showOkWarningMessageForTestInspCret(this.warningMessage());
                 }
             });
         } else {
             if (!this.readOnlyPasswordField()) {
-                this.warningMessage = this.lang().INVALID_LOGIN_PASS;
-                this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                this.warningMessage.set(this.lang().INVALID_LOGIN_PASS);
+                this.showOkWarningMessageForTestInspCret(this.warningMessage());
             }
         }
     }
@@ -2373,8 +2371,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.shopFloorExecutionService.getShopRecordToolsData(params)
                 .subscribe(data => {
                     if (data.message) {
-                        this.warningMessage = data.message;
-                        this.showWarningMessageOk(this.warningMessage);
+                        this.warningMessage.set(data.message);
+                        this.showWarningMessageOk(this.warningMessage());
                     } else {
                         showModal("#shopDataModal");
                         if (data.sfeToolUsage) {
@@ -2450,8 +2448,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             return;
         }
         if (this.dataObject.inspQty > this.workOrderQty) {
-            this.warningMessage = this.lang().INSP_QTY_GREATER_THAN_WO_QTY;
-            this.showOkWarningMessageForTestInspCret(this.warningMessage);
+            this.warningMessage.set(this.lang().INSP_QTY_GREATER_THAN_WO_QTY);
+            this.showOkWarningMessageForTestInspCret(this.warningMessage());
             this.dataObject.inspQty = this.workOrderQty;
         }
     }

@@ -316,7 +316,7 @@
             @if (domain.currentOperationInfo?.woOperationStepRecord != undefined && domain.currentOperationInfo?.woOperationStepRecord?.workOrder != undefined && snTcAccess()) {
                 <li id="sfeTraceableConfig" role="presentation" routerLinkActive="active" style="max-width:12em">
                     <span [routerLink]="['/app/shopfloorexecution/sfetraceableconfiguration']" style="display: none"></span>
-                    <a id="traceableConfig" (click)="navigateToSfeTcListWithState()" attr.title="{{lang().CONFIGURATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfetraceableconfiguration/sfetclist']"
+                    <a id="traceableConfig" (click)="showFirstPane()" attr.title="{{lang().CONFIGURATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfetraceableconfiguration/sfetclist']"
                         aria-controls="tab_disposition" role="tab">
                             {{lang().CONFIGURATION}}
                     </a>
@@ -353,17 +353,17 @@
                 @if (!domain.sfeViewOnly()) {
                     <button id="multiTimeClockOnButton" class="btn btn-md btn-sm"
                         [ngClass]="domain.sfeClockState && domain.sfeClockState.transactType == 'I' ? 'btn-primary' : 'btn-default'"
-                        [disabled]="domain.originalOperationGridData().length < 1 || domain.disableWOButtons() || !domain.userHasSkill
+                        [disabled]="domain.originalOperationGridData().length < 1 || domain.disableWOButtons() || !domain.userHasSkill()
                         || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected()"
                         [hidden]="userData.businessUnitObj.activateTimeCharging == 'F' || (userData.businessUnitObj.allowMultiTime != 'T' && userData.businessUnitObj.allowClockMultipleOp != 'T')"
                         attr.title="{{domain.sfeClockState && domain.sfeClockState.transactType == 'I' ? lang().CLOCK_OFF : lang().CLOCK_ON}}"
                         (click)="initiateMultiClock()"> <span class="glyphicon glyphicon-time"></span></button>
                 }
                 @if (!domain.sfeViewOnly()) {
-                    <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || !domain.sfeClockState || domain.sfeClockState.transactType == 'O'" attr.title="{{lang().CLOCK_OFF}}" (click)="initiateClockOff()" [disabled]="!domain.userHasSkill || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected()"> <span class="glyphicon glyphicon-time"></span></button>
+                    <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || !domain.sfeClockState || domain.sfeClockState.transactType == 'O'" attr.title="{{lang().CLOCK_OFF}}" (click)="initiateClockOff()" [disabled]="!domain.userHasSkill() || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected()"> <span class="glyphicon glyphicon-time"></span></button>
                 }
                 @if (!domain.sfeViewOnly()) {
-                    <button id="clockOnButton" class="btn btn-md btn-sm btn-default " [disabled]="domain.originalOperationGridData().length < 1 || domain.disableWOButtons() || !domain.userHasSkill || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected()" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || (domain.sfeClockState && domain.sfeClockState.transactType != 'O')" attr.title="{{lang().CLOCK_ON}}" (click)="initiateClockOn()"> <span class="glyphicon glyphicon-time"></span></button>
+                    <button id="clockOnButton" class="btn btn-md btn-sm btn-default " [disabled]="domain.originalOperationGridData().length < 1 || domain.disableWOButtons() || !domain.userHasSkill() || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected()" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || (domain.sfeClockState && domain.sfeClockState.transactType != 'O')" attr.title="{{lang().CLOCK_ON}}" (click)="initiateClockOn()"> <span class="glyphicon glyphicon-time"></span></button>
                 }
                 <button id="viewTimeButton" class="btn btn-md btn-sm btn-primary" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'" [disabled]="domain.viewTimeDisabled || domain.isMultipleOperationStepSelected()" (click)="getViewTimeData()"> {{ lang().VIEW_TIME }}</button>
                 <button id='shopFloorExecutionButton15' class="btn btn-md btn-sm btn-default" attr.title="{{lang().LEGEND}}" (click)="openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
@@ -1599,7 +1599,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
-                    {{warningMessage}}
+                    {{warningMessage()}}
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton92' type="button" class="btn btn-primary" (click)="clickHideWarning()">{{lang().OK}}</button>
@@ -1612,7 +1612,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
-                    {{domain.warningMessage}}
+                    {{domain.warningMessage()}}
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton93' type="button" class="btn btn-primary" (click)="clickHideDomainWarning()">{{lang().OK}}</button>
@@ -1625,7 +1625,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body">
-                    {{domain.warningMessage}}
+                    {{domain.warningMessage()}}
                     <br><br>
                     <label><u>{{lang().INCOMPLETE_OPERATIONS}}</u></label>
                     <br>
@@ -1649,7 +1649,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
-                    {{warningMessage}}
+                    {{warningMessage()}}
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton95' type="button" class="btn btn-primary" (click)="modalContinue()">{{lang().YES}}</button>
@@ -1990,7 +1990,7 @@
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-body">
-                    <span>{{ warningMessage  }}</span>
+                    <span>{{ warningMessage()  }}</span>
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton117' type="button" class="btn btn-sm btn-primary" (click)="witnessPreviousClockOnModalClickNO()">{{lang().NO}}</button>
@@ -2069,7 +2069,7 @@
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-body">
-                    <span>{{ warningMessage  }}</span>
+                    <span>{{ warningMessage()  }}</span>
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton125' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
@@ -2083,7 +2083,7 @@
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
                     <div>
-                        {{warningMessage}}
+                        {{warningMessage()}}
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -2099,7 +2099,7 @@
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
                     <div>
-                        {{warningMessage}}
+                        {{warningMessage()}}
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -2114,7 +2114,7 @@
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
                     <div>
-                        {{warningMessage}}
+                        {{warningMessage()}}
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -2130,7 +2130,7 @@
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
                     <div>
-                        {{warningMessage}}
+                        {{warningMessage()}}
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -2145,7 +2145,7 @@
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
                     <div>
-                        {{warningMessage}}
+                        {{warningMessage()}}
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -2159,7 +2159,7 @@
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
-                    {{warningMessage}}
+                    {{warningMessage()}}
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton133' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}" ><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
@@ -2173,7 +2173,7 @@
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-body">
-                    <span>{{ warningMessage  }}</span>
+                    <span>{{ warningMessage()  }}</span>
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton134' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="serialValidateNoClick()">{{lang().NO}}</button>
@@ -2438,7 +2438,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
-                    {{warningMessage}}
+                    {{warningMessage()}}
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton145' type="button" class="btn btn-default"  attr.title="{{lang().YES}}" (click)="useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ lang().YES}}</div></button>
@@ -3109,7 +3109,7 @@
                             <form class="form-inline">
                                 <div class="row">
                                     <div class="form-group">
-                                        <label>{{warningMessage}} </label>
+                                        <label>{{warningMessage()}} </label>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -3596,7 +3596,7 @@
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
-                    {{warningMessage}}
+                    {{warningMessage()}}
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton195' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
@@ -3974,7 +3974,7 @@
                 <div class="modal-body">
                     <div class="row">
                         <div style="margin-left: 20px;">
-                            <span>{{ warningMessage }}</span>
+                            <span>{{ warningMessage() }}</span>
                         </div>
                     </div>
                     <div class="row">

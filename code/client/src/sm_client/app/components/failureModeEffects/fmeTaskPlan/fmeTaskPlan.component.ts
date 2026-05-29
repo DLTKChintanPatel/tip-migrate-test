@@ -180,8 +180,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     gridApi.stopEditing();
                 }
                 setTimeout(() => {
-                    this.saveTaskPlans({}, true).then(() => {
-                        this.isModified = false;
+                    this.saveTaskPlans({}, true).then((success) => {
+                        if (success) {
+                            this.isModified = false;
+                        }
                     });
                 }, 100);
             }
@@ -773,7 +775,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         return {};
                     }
                     const calculatedRpn = this.calculateGroupRPN(params.data);
-                    if (!isFinite(calculatedRpn) || isNaN(calculatedRpn) || calculatedRpn === null || calculatedRpn === undefined) {
+                    if (!isFinite(calculatedRpn) || isNaN(calculatedRpn) || calculatedRpn === null || calculatedRpn === undefined || calculatedRpn === 0) {
                         return {};
                     }
                     const backgroundColor = this.getRpnColor(calculatedRpn);
@@ -786,7 +788,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         return '';
                     }
                     const calculatedRpn = this.calculateGroupRPN(params.data);
-                    if (!isFinite(calculatedRpn) || isNaN(calculatedRpn) || calculatedRpn === null || calculatedRpn === undefined) {
+                    if (!isFinite(calculatedRpn) || isNaN(calculatedRpn) || calculatedRpn === null || calculatedRpn === undefined || calculatedRpn === 0) {
                         return '';
                     }
                     const currentRow = params.data;
@@ -829,6 +831,27 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                             textSpan.textContent = value;
                             textSpan.style.cssText = 'flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 30px;';
                             container.appendChild(textSpan);
+                            
+                            // Show Info Icon when there's an assignee
+                            if (value) {
+                                const infoLink = document.createElement('a');
+                                infoLink.className = 'open-assignTo';
+                                infoLink.style.cssText = 'position: absolute; right: 22px; top: 50%; transform: translateY(-50%); cursor: pointer;';
+
+                                const infoIcon = document.createElement('i');
+                                infoIcon.className = 'glyphicon glyphicon-info-sign';
+                                infoIcon.style.cssText = 'font-size: 12px;';
+
+                                infoLink.appendChild(infoIcon);
+
+                                infoLink.addEventListener('click', (e) => {
+                                    e.stopPropagation();
+                                    this.taskPlanDrilldownAssignedTo(value);
+                                 });
+
+                                container.appendChild(infoLink);
+
+                            }
 
                             // Only show find form icon if assignTo is editable
                             if (this.isAssignToEditable(rowData)) {
@@ -1053,7 +1076,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                                 return {};
                             }
                             const calculatedReEvalRpn = this.calculateGroupReEvalRPN(params.data);
-                            if (!isFinite(calculatedReEvalRpn) || isNaN(calculatedReEvalRpn) || calculatedReEvalRpn === null || calculatedReEvalRpn === undefined) {
+                            if (!isFinite(calculatedReEvalRpn) || isNaN(calculatedReEvalRpn) || calculatedReEvalRpn === null || calculatedReEvalRpn === undefined || calculatedReEvalRpn === 0) {
                                 return {};
                             }
                             const backgroundColor = this.getRpnColor(calculatedReEvalRpn);
@@ -1063,7 +1086,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                             };
                         },
                         valueFormatter: (params: any) => {
-                            if (!isFinite(params.value) || isNaN(params.value) || params.value === null || params.value === undefined) {
+                            if (!isFinite(params.value) || isNaN(params.value) || params.value === null || params.value === undefined || params.value === 0) {
                                 return '';
                             }
                             return params.value.toString();
@@ -2447,9 +2470,14 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         }
     }
 
-    saveTaskPlans(options?: { taskPlanReopening?: string }, isSaveButtonClicked?: boolean): Promise<boolean> {
+    async saveTaskPlans(options?: { taskPlanReopening?: string }, isSaveButtonClicked?: boolean): Promise<boolean> {
+        const dateActionDueOk = await this.validateDateActionDue();
+        if (!dateActionDueOk) {
+            return false;
+        }
+
         if(!this.dateExtendedValidation()) {
-            return Promise.resolve(false);
+            return false;
         }
 
         const fmeType = this.domain.getFmeType();
@@ -2717,11 +2745,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
         let dataGrid = this.fmeTaskPlanGridComponent.getGridInstance();
         dataGrid.saveEditData().then(() => {
-            this.validateDateActionDue().then(success => {
-                if (success) {
-                    this.saveTaskPlans({}, true); // {} = no reopening, true = send emails
-                }
-            });
+            this.saveTaskPlans({}, true); // {} = no reopening, true = send emails
         });
     }
 
@@ -3256,6 +3280,18 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         }
     }
 
+    commitPendingTaskPlanEdits(): void {
+        this.fmeTaskPlanGrid?.agGrid?.api?.stopEditing();
+    }
+
+    hasInvalidActionDueDate(): boolean {
+        const fmeType = this.domain.getFmeType();
+        if (!fmeType || fmeType.reqTaskActionDueDate !== 'T') {
+            return false;
+        }
+        return (this.fmeTaskPlanGridData || []).some(item => item.assignTo && !item.dateActionDue);
+    }
+
     validateDateActionDue () {
         return new Promise((resolve, reject) => {
             let fmeType = this.domain.getFmeType();
@@ -3538,24 +3574,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             this.lockFmeRecord(this.fmeRecord.fmesn);
         }
 
-        // Handle Date Action Due changes - clear assignTo if required
-        if (changedField === 'dateActionDue') {
-            const fmeType = this.domain.getFmeType();
-            // If dateActionDue is being cleared and reqTaskActionDueDate is enabled, clear assignTo and escalation
-            if (fmeType && fmeType.reqTaskActionDueDate === 'T' &&
-                (newValue === null || newValue === undefined || newValue === '')) {
-                event.data.assignTo = null;
-                this.clearEscalation(event.data);
-                // Refresh the assignTo cell to reflect the cleared value
-                setTimeout(() => {
-                    this.fmeTaskPlanGridComponent.getGridInstance().api.refreshCells({
-                        rowNodes: [event.node],
-                        columns: ['assignTo'],
-                        force: true
-                    });
-                }, 0);
-            }
-        }
 
         const getActualValue = (value: any) => {
             if (typeof value === 'string' && value.includes('###')) {
@@ -3630,11 +3648,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             if (changedField === 'detection') {
                 this.updateCaRequiredForDetectionChange(event.data);
             }
-
-            this.fmeTaskPlanGridComponent.getGridInstance().api.refreshCells({
-                columns: ['rpn', 'detection', 'reEvalRpn', 'reEvalDetection', 'caRequired'],
-                force: true,
-            });
+            this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
         } else if (propagationRules[changedField]) {
             // Save current scroll position
             const viewport = document.querySelector('.ag-body-viewport');
@@ -3681,24 +3695,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 }, 0);
             }
 
-            // Update CA Required for affected rows when severity or occurrence changes
             if (changedField === 'severity') {
                 this.updateCaRequiredForSeverityChange(event.data);
-                // Refresh RPN and CA Required columns
-                setTimeout(() => {
-                    this.fmeTaskPlanGridComponent.getGridInstance().api.refreshCells({
-                        columns: ['rpn', 'caRequired'],
-                        force: true,
-                    });
-                }, 0);
             } else if (changedField === 'occurrence') {
                 this.updateCaRequiredForOccurrenceChange(event.data);
-                setTimeout(() => {
-                    this.fmeTaskPlanGridComponent.getGridInstance().api.refreshCells({
-                        columns: ['rpn', 'caRequired'],
-                        force: true,
-                    });
-                }, 0);
             }
 
             setTimeout(() => {
@@ -3913,6 +3913,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     calculateGroupRPN(currentRowData: any): number {
         if (!currentRowData) return 0;
+        if (!this.hasAllRpnInputs(currentRowData, 'severity', 'occurrence', 'detection')) {
+            return 0;
+        }
 
         const allCurrentData = this.fmeTaskPlanGridData;
         if (!allCurrentData || allCurrentData.length === 0) return 0;
@@ -3931,12 +3934,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 row.functions === processFunction &&
                 row.failureMode === potentialFailureMode
         );
-        if (sameFailureModeRows.length === 0) return 0;
-
-        const severityValues = sameFailureModeRows.map(
-            (row) => Number(row.severity) || 1
-        );
-        const maxSeverityFromFailureMode = Math.max(...severityValues);
+        const maxSeverityFromFailureMode = this.maxNumeric(sameFailureModeRows, 'severity');
+        if (maxSeverityFromFailureMode === 0) return 0;
 
         // Step 2: Find highest Occurrence for the Potential Cause group
         // Must match: same step, same process function, same failure mode, same effect, same cause
@@ -3948,16 +3947,12 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 row.effects === potentialEffect &&
                 row.causes === potentialCause
         );
-        if (sameCauseRows.length === 0) return 0;
-
-        const occurrenceValues = sameCauseRows.map(
-            (row) => Number(row.occurrence) || 1
-        );
-        const maxOccurrenceFromCause = Math.max(...occurrenceValues);
+        const maxOccurrenceFromCause = this.maxNumeric(sameCauseRows, 'occurrence');
+        if (maxOccurrenceFromCause === 0) return 0;
 
         // Step 3: Find lowest Detection for rows with the same occurrence value
         // Must match: same step, same process function, same failure mode, same cause, same occurrence
-        const currentOccurrence = Number(currentRowData.occurrence) || 1;
+        const currentOccurrence = Number(currentRowData.occurrence);
         const sameCauseOccurrenceRows = allCurrentData.filter(
             (row) =>
                 row.item === step &&
@@ -3966,19 +3961,35 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 row.causes === potentialCause &&
                 Number(row.occurrence) === currentOccurrence
         );
-
-        const detectionValues = sameCauseOccurrenceRows.map(
-            (row) => Number(row.detection) || 1
-        );
-        const minDetectionFromCause = Math.min(...detectionValues);
+        const minDetectionFromCause = this.minNumeric(sameCauseOccurrenceRows, 'detection');
+        if (minDetectionFromCause === 0) return 0;
 
         // Step 4: Calculate RPN = Max Severity × Max Occurrence × Min Detection
-        const groupRPN =
-            maxSeverityFromFailureMode *
-            maxOccurrenceFromCause *
-            minDetectionFromCause;
+        return maxSeverityFromFailureMode * maxOccurrenceFromCause * minDetectionFromCause;
+    }
 
-        return groupRPN;
+    /** True only when every named field on the row holds a positive numeric value. */
+    private hasAllRpnInputs(row: any, ...fields: string[]): boolean {
+        return fields.every((f) => {
+            const n = Number(row?.[f]);
+            return !isNaN(n) && n > 0;
+        });
+    }
+
+    /** Max of `field` across rows, ignoring missing/non-positive values. Returns 0 when no row has a value. */
+    private maxNumeric(rows: any[], field: string): number {
+        const values = rows
+            .map((row) => Number(row?.[field]))
+            .filter((n) => !isNaN(n) && n > 0);
+        return values.length ? Math.max(...values) : 0;
+    }
+
+    /** Min of `field` across rows, ignoring missing/non-positive values. Returns 0 when no row has a value. */
+    private minNumeric(rows: any[], field: string): number {
+        const values = rows
+            .map((row) => Number(row?.[field]))
+            .filter((n) => !isNaN(n) && n > 0);
+        return values.length ? Math.min(...values) : 0;
     }
 
     /**
@@ -3987,6 +3998,12 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
      */
     calculateGroupReEvalRPN(currentRowData: any): number {
         if (!currentRowData) return 0;
+
+        // Re-Eval RPN, like the base RPN, only computes when all three
+        // re-evaluation inputs are entered on the current row.
+        if (!this.hasAllRpnInputs(currentRowData, 'reEvalSeverity', 'reEvalOccurrence', 'reEvalDetection')) {
+            return 0;
+        }
 
         const allCurrentData = this.fmeTaskPlanGridData;
         if (!allCurrentData || allCurrentData.length === 0) return 0;
@@ -4004,12 +4021,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 row.functions === processFunction &&
                 row.failureMode === potentialFailureMode
         );
-        if (sameFailureModeRows.length === 0) return 0;
-
-        const severityValues = sameFailureModeRows.map(
-            (row) => Number(row.reEvalSeverity) || 1
-        );
-        const maxSeverityFromFailureMode = Math.max(...severityValues);
+        const maxSeverityFromFailureMode = this.maxNumeric(sameFailureModeRows, 'reEvalSeverity');
+        if (maxSeverityFromFailureMode === 0) return 0;
 
         // Step 2: Find highest Re-Eval Occurrence for the Potential Cause group
         const sameCauseRows = allCurrentData.filter(
@@ -4020,15 +4033,11 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 row.effects === potentialEffect &&
                 row.causes === potentialCause
         );
-        if (sameCauseRows.length === 0) return 0;
-
-        const occurrenceValues = sameCauseRows.map(
-            (row) => Number(row.reEvalOccurrence) || 1
-        );
-        const maxOccurrenceFromCause = Math.max(...occurrenceValues);
+        const maxOccurrenceFromCause = this.maxNumeric(sameCauseRows, 'reEvalOccurrence');
+        if (maxOccurrenceFromCause === 0) return 0;
 
         // Step 3: Find lowest Re-Eval Detection for rows with the same occurrence value
-        const currentOccurrence = Number(currentRowData.reEvalOccurrence) || 1;
+        const currentOccurrence = Number(currentRowData.reEvalOccurrence);
         const sameCauseOccurrenceRows = allCurrentData.filter(
             (row) =>
                 row.item === step &&
@@ -4037,19 +4046,11 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 row.causes === potentialCause &&
                 Number(row.reEvalOccurrence) === currentOccurrence
         );
-
-        const detectionValues = sameCauseOccurrenceRows.map(
-            (row) => Number(row.reEvalDetection) || 1
-        );
-        const minDetectionFromCause = Math.min(...detectionValues);
+        const minDetectionFromCause = this.minNumeric(sameCauseOccurrenceRows, 'reEvalDetection');
+        if (minDetectionFromCause === 0) return 0;
 
         // Step 4: Calculate Re-Eval RPN = Max Re-Eval Severity × Max Re-Eval Occurrence × Min Re-Eval Detection
-        const groupReEvalRPN =
-            maxSeverityFromFailureMode *
-            maxOccurrenceFromCause *
-            minDetectionFromCause;
-
-        return groupReEvalRPN;
+        return maxSeverityFromFailureMode * maxOccurrenceFromCause * minDetectionFromCause;
     }
 
     /**

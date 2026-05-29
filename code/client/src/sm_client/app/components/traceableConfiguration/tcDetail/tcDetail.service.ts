@@ -2440,12 +2440,12 @@ export class TcDetailService {
         if (dupCheckResponse.ulSerialNumber || dupCheckResponse.ulPartNumber) {
             thisScope.warningMessage = thisScope.getVariMessage('WARN_PART_NUMBER_SERIAL_NUMBER_REVISION_EXIST');
             thisScope.warningMessage = thisScope.warningMessage.replace("(%1%)", dupCheckResponse.ulSerialNumber)
-                .replace("(%2%)", dupCheckResponse.ulPartNumber).replace("(%3%)", dupCheckResponse.ulRev).concat(".\n");
+                .replace("(%2%)", dupCheckResponse.ulPartNumber).replace("(%3%)", String(dupCheckResponse.ulRev)).concat(".\n");
         }
         if (thisScope.snSetupObj.allowDupLl == 'T') {
             thisScope.warningMessage = thisScope.warningMessage.concat("This serial number ")
                 .concat(rowdData.llSerialNumber).concat(" / part number ").concat(rowdData.llPartNumber)
-                .concat(" combination exceeded the maximum allowed of ").concat(allowedMaxDuplicates).concat(".\n");
+                .concat(" combination exceeded the maximum allowed of ").concat(String(allowedMaxDuplicates)).concat(".\n");
         }
         thisScope.warningMessage = thisScope.warningMessage.concat("Please re-enter the correct data on the selected row.");
         
