@@ -41,6 +41,7 @@ interface CaVoidQueryData {
     workOrder?: string;
     statusList?: Array<{id: string, name: string}>;
     modLinkFromList?: Array<{id: string, name: string}>;
+    supplierSiteCodeMap?: { [key: string]: string[] };
 }
 
 @Component({
