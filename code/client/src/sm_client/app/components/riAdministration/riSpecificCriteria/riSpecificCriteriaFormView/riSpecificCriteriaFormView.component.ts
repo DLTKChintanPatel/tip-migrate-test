@@ -1,6 +1,6 @@
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { Router } from '@angular/router';
-import { AfterViewInit, Component, OnDestroy, OnInit, output, viewChild, ChangeDetectionStrategy, effect } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, output, signal, viewChild, ChangeDetectionStrategy, effect } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiSpecificCriteriaFormViewService } from './riSpecificCriteriaFormView.service';
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
@@ -123,8 +123,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     levelList: GSampleLevels[];
     aqlArrayList: {aql: number[], order: number}[];
     auditMemoText: string;
-    riSpecificCriteriaHistoryList: RiCriteria[];
-    riSpecificCriteriaHistoryListGridConfig: TipGridConfig<RiCriteria>;
+    riSpecificCriteriaHistoryList = signal<RiCriteria[]>([]);
+    riSpecificCriteriaHistoryListGridConfig = signal<TipGridConfig<RiCriteria>>(null);
     requiredToolsGridHelper: GridHelper;
     customDataCaptureView: CustomElementDTO;
     customDataCalcGridData: any[];
@@ -190,7 +190,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         this.requiredToolsGenericName = GRID_CONTAINERS_GENERIC_NAMES.REQUIRED_TOOLS_GENERIC_NAME;
         this.customDataCalcGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_CONTAINER;
         this.customDataCalcGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_GENERIC_NAME;
-        this.riSpecificCriteriaHistoryList = [];
+        this.riSpecificCriteriaHistoryList.set([]);
         this.retrievalMethods = [
             {
                 method: "Entry"
@@ -1204,10 +1204,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 } else {
                     showModal('#criteriaAuditTrailModal');
                     this.auditMemoText = "";
-                    this.riSpecificCriteriaHistoryListGridConfig = this.getRiSpecificCriteriaHistoryGridConfig();
-                    this.riSpecificCriteriaHistoryList = [];
+                    this.riSpecificCriteriaHistoryListGridConfig.set(this.getRiSpecificCriteriaHistoryGridConfig());
                     if (data.riCriteriaRecords) {
-                        this.riSpecificCriteriaHistoryList = data.riCriteriaRecords;
+                        this.riSpecificCriteriaHistoryList.set(data.riCriteriaRecords);
+                    } else {
+                        this.riSpecificCriteriaHistoryList.set([]);
                     }
                 }
             });
@@ -1221,7 +1222,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         gridConfig.onContentReady = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             let keys = e.component.getSelectedRowKeys();
-            if ( keys.length == 0 && this.riSpecificCriteriaHistoryList && this.riSpecificCriteriaHistoryList.length > 0 ) {
+            if ( keys.length == 0 && this.riSpecificCriteriaHistoryList() && this.riSpecificCriteriaHistoryList().length > 0 ) {
                 e.component.selectRowsByIndexes( [0] );
                 let rowdata = e.component.getSelectedRowsData()[0];
                 if (rowdata) {

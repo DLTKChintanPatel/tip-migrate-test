@@ -228,12 +228,12 @@ public class GlobalProductSetupService {
 
         // CRITICAL FIX: DELA DMS Indexing Options Configuration
         // Task: Auto-set INDEX_START_DATE based on INDEXING_OPTION
-        // Format: DD/MM/YYYY (string) → parsed by DMSDocumentReader → converted to Timestamp for SQL
+        // Format: MM/dd/yyyy — TIP standard; matches DMSDocumentReader fromDate parser and UI display
         // DEFENSIVE: Only applies if INDEXING_OPTION field is set (DELA feature)
         if (newSetup.getIndexingOption() != null && !newSetup.getIndexingOption().isEmpty()) {
             if ("newOnly".equals(newSetup.getIndexingOption())) {
                 // "Index Only New Documents" → Set INDEX_START_DATE to current date
-                java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+                java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("MM/dd/yyyy");
                 newSetup.setIndexStartDate(sdf.format(now));
                 org.apache.logging.log4j.LogManager.getLogger(this.getClass())
                     .info("[DELA] Auto-set INDEX_START_DATE for 'newOnly': {}", newSetup.getIndexStartDate());

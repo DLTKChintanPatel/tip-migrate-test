@@ -7,7 +7,9 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Session;
@@ -96,8 +98,41 @@ public class SFEToolUsageDAO extends BaseDAO{
             dto.setPartNumber((String)queryResponse[7]);
             dto.setBusinessUnit((String)queryResponse[8]);
             response.add(dto);
-        }            
+        }
+
+        // Bug 2669523: Append rows from GT_MASTER_USAGE (assets recorded via the
+        // GT > Record Tool Usage menu) so they're visible in the SFE Asset Usage
+        // Entry modal for the same WO + Operation + Step + SubStep + BU. Both
+        // screens share the same logical key but historically wrote to different
+        // tables (SFE_TOOL_USAGE vs GT_MASTER_USAGE) — Product (James Wright)
+        // confirmed 2026-05-21 that cross-screen visibility is required. Reuses
+        // the existing getSFEToolUsage() method (already in production for the
+        // /sf/shopRecordTools endpoint) so no new SQL is introduced. Dedup by
+        // composite key in case the same usage exists in both tables.
+        List<SFEToolUsageDTO> gtUsageRows = getSFEToolUsage(req);
+        if (gtUsageRows != null && !gtUsageRows.isEmpty()) {
+            Set<String> existingKeys = new HashSet<>();
+            for (SFEToolUsageDTO existing : response) {
+                existingKeys.add(buildAssetUsageDedupKey(existing));
+            }
+            for (SFEToolUsageDTO gtRow : gtUsageRows) {
+                if (!existingKeys.contains(buildAssetUsageDedupKey(gtRow))) {
+                    response.add(gtRow);
+                }
+            }
+        }
         return response;
+    }
+
+    private static String buildAssetUsageDedupKey(SFEToolUsageDTO dto) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(dto.getToolNum() == null ? "" : dto.getToolNum()).append('|');
+        sb.append(dto.getOperation() == null ? "" : dto.getOperation()).append('|');
+        sb.append(dto.getStepOrder() == null ? "" : dto.getStepOrder().toString()).append('|');
+        sb.append(dto.getStepOrderSub() == null ? "" : dto.getStepOrderSub().toString()).append('|');
+        sb.append(dto.getWorkOrder() == null ? "" : dto.getWorkOrder()).append('|');
+        sb.append(dto.getBusinessUnit() == null ? "" : dto.getBusinessUnit());
+        return sb.toString();
     }
 
     public List<SFEToolUsageDTO> getSFEToolUsage(SFEToolUsageRequestDTO req) throws Exception{

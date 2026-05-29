@@ -1475,7 +1475,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     setSfeDomain(domain) {
         this.sfeDomain = domain;
-        this.sfeMultiClockScreenViewOnly.set(domain && ('userHasSkill' in domain) && !domain.userHasSkill);
+        this.sfeMultiClockScreenViewOnly.set(domain && ('userHasSkill' in domain) && !domain.userHasSkill());
     }
 
     setUserId(id) {

@@ -3563,7 +3563,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
 	areNavigationButtonsHidden(): boolean {
-		return this.siState == '/app/nonconformance/nclist';
+		return this.tipSharedService.stateInfoService.getCurrentState() == '/app/nonconformance/nclist';
 	}
 
     async loadListForNcReportDownload(params: QueryBuilderQueryType, qsource?: QuerySourceType, downloadReport?: boolean) {

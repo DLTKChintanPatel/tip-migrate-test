@@ -2969,7 +2969,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             } else if (this.caData().caTypes.typeCaPopup == 82) {
 				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltCaPop === 'T') ? true : false, this.caLineItem().caLetter);
 			} else {
-                this.openCaPopup(this.caData().caTypes.typeCaPopup, !this.isPopupEditable("WCA", this.caData().caTypes.editPopupWoReverseWca), this.caRecord, this.caData().caTypes.frcCmpltCaPop == 'T', this.caLineItem().caLetter);
+                this.openCaPopup(this.caData().caTypes.typeCaPopup, !this.isPopupEditable("WCA", this.caData().caTypes.editPopupWoReverseWca), this.caRecord(), this.caData().caTypes.frcCmpltCaPop == 'T', this.caLineItem().caLetter);
             }
         }
     }

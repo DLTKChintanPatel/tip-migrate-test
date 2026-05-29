@@ -8802,6 +8802,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
+    /**
+     * Bug 2668145: NC records generated from GT Process do not carry an item-master tie
+     * (tool/gage records aren't part numbers), so the item-master traceability check would
+     * always fail and block the user from returning to GT or completing calibration.
+     */
+    private isFromGtProcess(): boolean {
+        return this.stateParams.fromModule === 'GT_PROCESS';
+    }
+
     checkWoPnMatchedWithNCTraceability(): Promise<void> {
         if (this.domain.getNcType().invokeTraceControl == 'N') {
             return Promise.resolve();
@@ -8817,7 +8826,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     return this.handleTraceabilityMismatch("receiver's");
                 }
 
-                if (!this.itemMasterMatchedWithNCTraceability()) {
+                if (!this.isFromGtProcess() && !this.itemMasterMatchedWithNCTraceability()) {
                     return this.handleTraceabilityMismatch("item master's");
                 }
 

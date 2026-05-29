@@ -886,6 +886,18 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
 
     public void setRiCriteriaDefaults( RiCriteria rec ) {
+        if(rec.getMeasurementReq() == null){
+            rec.setMeasurementReq("F");
+        }
+        if(rec.getFirstarticle() == null){
+            rec.setFirstarticle("F");
+        }
+        if(rec.getEngineering() == null){
+            rec.setEngineering("F");
+        }
+        if(rec.getLotByLot() == null){
+            rec.setLotByLot("F");
+        }
         if(rec.getPeriodicInsp() == null){
             rec.setPeriodicInsp("F");
         }
@@ -897,6 +909,21 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
         if(rec.getRStatus() == null){
             rec.setRStatus("A");
+        }
+        if(rec.getAccountability() == null){
+            rec.setAccountability("C");
+        }
+        if(rec.getMeasurementType() == null){
+            rec.setMeasurementType("A");
+        }
+        if(rec.getToleranceType() == null){
+            rec.setToleranceType("D");
+        }
+        if(rec.getToolNumbersRequired() == null){
+            rec.setToolNumbersRequired("F");
+        }
+        if(rec.getAllowAttributeSpecs() == null){
+            rec.setAllowAttributeSpecs("F");
         }
     }
 
@@ -2182,10 +2209,12 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
 
         if("T".equalsIgnoreCase(riSetup.getAddPageHeader()) && !isNull(riSetup.getPageHeaderMtsn())) {
-            parameters.put("reportSetupHeaderText", reportService.getPrintableTextFromMtsn("RI", request.getBusinessUnit(), riSetup.getPageHeaderMtsn()));
+            String headerText = reportService.getPrintableTextFromMtsn("RI", request.getBusinessUnit(), riSetup.getPageHeaderMtsn());
+            parameters.put("reportSetupHeaderText", capReportHeaderFooterText(headerText));
         }
         if("T".equalsIgnoreCase(riSetup.getAddPageFooter()) && !isNull(riSetup.getPageFooterMtsn())) {
-            parameters.put("reportSetupFooterText", reportService.getPrintableTextFromMtsn("RI", request.getBusinessUnit(), riSetup.getPageFooterMtsn()));
+            String footerText = reportService.getPrintableTextFromMtsn("RI", request.getBusinessUnit(), riSetup.getPageFooterMtsn());
+            parameters.put("reportSetupFooterText", capReportHeaderFooterText(footerText));
         }
 
         parameters.put("reportHeader", "Receiving Inspection");
@@ -2218,6 +2247,28 @@ public class ReceivingInspectionCodeMaintenanceService {
         reportService.exportToPdf(jasperPrint, response, fileName + ".pdf");
 
         return response;
+    }
+
+    /**
+     * Caps the report setup header/footer text so it cannot stretch the columnHeader
+     * band beyond the page height. Strips HTML tags (which JasperReports may otherwise
+     * use to grow a textField regardless of textAdjust=CutText) and truncates to a
+     * conservative length. Prevents the "Infinite loop creating new page due to column
+     * header overflow" exception when the configured page-header/footer memo is large.
+     */
+    private String capReportHeaderFooterText(String html) {
+        if (html == null || html.isEmpty()) {
+            return html;
+        }
+        String plain = html.replaceAll("(?is)<[^>]+>", " ")
+                           .replaceAll("&nbsp;", " ")
+                           .replaceAll("\\s+", " ")
+                           .trim();
+        int maxLen = 200;
+        if (plain.length() > maxLen) {
+            plain = plain.substring(0, maxLen) + "...";
+        }
+        return plain;
     }
 
     private List<MemoTextForReportDTO> getMemoHtmlForRiInstruction(long mtsn, String businessUnit, String critCode, long critRev, Long critSn, String critType, String reqCriteriaApproval) {

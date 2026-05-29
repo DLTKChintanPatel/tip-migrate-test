@@ -3980,7 +3980,7 @@ public class InspectionDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");
-        sql.append("COALESCE(ipt.BEGINNING_SN, fr.SERIAL_NUM) as SERIAL_NUM,  \n");  // Get serial from IP_TRANSACT first, fallback to IP_FIRST_RECEIPT
+        sql.append("COALESCE(ipt.SERIAL_NUM, fr.SERIAL_NUM) as SERIAL_NUM,  \n");  // IP_TRANSACT.SERIAL_NUM (not BEGINNING_SN — that column exists only on RI_TRANSACT), fallback to IP_FIRST_RECEIPT
         sql.append("fr.ipsn,  \n");
         sql.append("fr.PART_REVISION,  \n");
         sql.append("rec.DRAWING_NUMBER,  \n");   // 5
@@ -4108,7 +4108,9 @@ public class InspectionDAO extends BaseDAO {
                 dto.setMfgProcessRef((String) item[8]);
                 dto.setvNumber((String) item[9]);
                 dto.setPoNumber((String) item[10]);
-                String ptype = (String) item[11];
+                // Oracle JDBC returns CHAR(1) columns as java.lang.Character while SQL Server returns String.
+                // Use Objects.toString so the same code works on both drivers (bug 2688558 QE retest on Oracle).
+                String ptype = java.util.Objects.toString(item[11], null);
                 if ("D".equals(ptype)) {
                     dto.setDetailFAI("X");
                     dto.setAssemblyFAI(" ");
@@ -4116,7 +4118,7 @@ public class InspectionDAO extends BaseDAO {
                     dto.setDetailFAI(" ");
                     dto.setAssemblyFAI("X");
                 }
-                String ftype = (String) item[12];
+                String ftype = java.util.Objects.toString(item[12], null);
                 if ("F".equals(ftype)) {
                     dto.setFullFAI("X");
                     dto.setPartialFAI(" ");
@@ -4125,7 +4127,8 @@ public class InspectionDAO extends BaseDAO {
                     dto.setPartialFAI("X");
                 }
                 dto.setReason((String) item[13]);
-                String complete = (String) item[14];
+                // CASE expression literal 'T'/'F' is CHAR(1) on Oracle and comes back as Character.
+                String complete = java.util.Objects.toString(item[14], null);
                 // Bug 2534482: item[14] is now derived from IP_RESULT.FAI_COMPLETE (per-criteria Criteria Tab checkboxes).
                 // 'T' = ALL criteria marked FAI Complete → Section 19 = No (no documented nonconformance)
                 // 'F' = ANY criteria NOT marked FAI Complete → Section 19 = Yes (documented nonconformance exists)

@@ -45,8 +45,10 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 
         const dmData = this.domain.dmData();
+        // DM_STATUS is CHAR(3) so Oracle returns padded values ("WE " instead of "WE") while SQL Server returns "WE".
+        // Strict === "WE" was failing on Oracle and disabling the Insert button. Trim before comparing.
         if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' &&
-            dmData && dmData.dmRecord && dmData.dmRecord.dmStatus === "WE" &&
+            dmData && dmData.dmRecord && dmData.dmRecord.dmStatus?.trim() === "WE" &&
             dmData.dmType.activateSecdDocManagement === "T" && this.domain.screenViewOnly() == false && this.hasTypeEditAccess()) {
             this.relationIsScreenReadOnly.set(false);
         } else {
@@ -116,10 +118,13 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
                         if (data.message) {
 							this.showWarningMessage(data.message);
                         } else if (data.dmDocument) {
-                            this.domain.dmData.update(dmData => {
-                                dmData.dmRecord = data.dmDocument;
-                                return dmData;
-                            });
+                            // OnPush + signals: must return a NEW object reference so the signal fires.
+                            // The old mutation pattern (return same ref) left the UI showing stale fields
+                            // until another click triggered change detection.
+                            this.domain.dmData.update(dmData => ({
+                                ...dmData,
+                                dmRecord: data.dmDocument
+                            }));
                             this.domain.makeDmCopy();
                         }
                     });
@@ -163,10 +168,10 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
                         if (data.message) {
 							this.showWarningMessage(data.message);
                         } else if (data.dmDocument) {
-                            this.domain.dmData.update(dmData => {
-                                dmData.dmRecord = data.dmDocument;
-                                return dmData;
-                            });
+                            this.domain.dmData.update(dmData => ({
+                                ...dmData,
+                                dmRecord: data.dmDocument
+                            }));
                             this.domain.makeDmCopy();
                         }
                     });
