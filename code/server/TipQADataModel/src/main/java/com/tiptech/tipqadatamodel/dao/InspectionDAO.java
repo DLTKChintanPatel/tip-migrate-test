@@ -3995,7 +3995,7 @@ public class InspectionDAO extends BaseDAO {
         // Bug 2534482: Section 19 must reflect the per-criteria FAI Completed Checkbox (IP_RESULT.FAI_COMPLETE)
         // from the Criteria Tab, NOT the header-level IP_FIRST_RECEIPT.FAI_COMPLETE.
         // Derived: 'T' if ALL criteria for this IPSN have FAI_COMPLETE='T', else 'F'.
-        sql.append("(CASE WHEN (SELECT COUNT(*) FROM IP_RESULT ir WHERE ir.IPSN = fr.IPSN AND ir.BUSINESS_UNIT = fr.BUSINESS_UNIT AND COALESCE(ir.FAI_COMPLETE, 'F') != 'T') = 0 THEN 'T' ELSE 'F' END) AS FAI_COMPLETE, \n");
+        sql.append("CAST((CASE WHEN (SELECT COUNT(*) FROM IP_RESULT ir WHERE ir.IPSN = fr.IPSN AND ir.BUSINESS_UNIT = fr.BUSINESS_UNIT AND COALESCE(ir.FAI_COMPLETE, 'F') != 'T') = 0 THEN 'T' ELSE 'F' END) AS VARCHAR2(1)) AS FAI_COMPLETE, \n");
         sql.append("fr.completed_by,  \n");   // 15
         sql.append("usr1.firstname,  \n");
         sql.append("usr1.lastname,  \n");
