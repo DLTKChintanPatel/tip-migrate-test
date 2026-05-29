@@ -8739,7 +8739,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.domain.firstPaneVisible = true;
                 let dataGrid = this.domain.sfeOperationQuickDataGrid.getGridInstance();
                 // Bug 2641233: await in-flight ops list so step selection isn't lost to a row-0 fallback when currentOperationInfo hasn't populated yet.
-                let operationsListPromise = (!this.domain.currentOperationInfo?.woOperationStepRecord && this.domain.opListResPromise) ? this.domain.opListResPromise : Promise.resolve();
+                const operationsListPromise = (!this.domain.currentOperationInfo?.woOperationStepRecord && this.domain.opListResPromise) ? this.domain.opListResPromise : Promise.resolve();
                 Promise.resolve(operationsListPromise).catch(() => {}).then(() => {
                     if (dataGrid && this.domain.currentOperationInfo?.woOperationStepRecord) {
                         setTimeout(() => {
