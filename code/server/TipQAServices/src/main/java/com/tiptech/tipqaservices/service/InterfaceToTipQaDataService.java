@@ -5094,8 +5094,13 @@ public class InterfaceToTipQaDataService {
                             stgVendorDAO.saveVendorSites(stgSites, false, logId, agentInfo, logs);
                             continue;
                         }
-                        GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgSites.getvNumber(),
-                                stgSites.getSiteCode(), false);
+                        // Bug 2688761: match the existing G row by hostSiteId (Oracle's stable
+                        // VENDOR_SITE_ID), not by siteCode. siteCode is what gets edited on the
+                        // Oracle "Address Name" field, so matching on it missed the existing G
+                        // row when SITE_CODE changed and the promotion inserted a duplicate.
+                        GVendorSites vendorSites = stgVendorDAO.getGVendorSitesByHostSiteId(
+                                businessUnit, stgSites.getvNumber(),
+                                stgSites.getSiteCode(), stgSites.getHostSiteId());
 
                         String supStatus = gVendor.getVStatus();
                         String origStatus = gVendor.getVStatus();
