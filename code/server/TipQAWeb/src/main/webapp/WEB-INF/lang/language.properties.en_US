@@ -1475,6 +1475,7 @@ CANNOT_PERFORM_CALIBRATION_NOT_IN_STATUS=Calibrations can only be performed on A
 CANNOT_REACTIVATE_MFG_PLAN=Can not reactivate plan. A duplicate active Manufacturing Plan record exists matching the header values.
 CANNOT_REASSIGN_TO_A_BLANK_LOGINID_APPROVAL_GRP=Cannot reassign to a blank Login ID / Approval Group
 CANNOT_SAVE_DIMENSION=Cannot Save Dimension\: %1%
+CANNOT_SAVE_PROPRIETARY_RESTRICTED_PART_NO_ACCESS=You cannot save this part with Proprietary Export Restricted = Yes because your security group does not have "Allow Proprietary Attachments" access. Either uncheck Proprietary Export Restricted, or contact your administrator to grant access.
 CANNOT_SERIALIZE_LOT_CONTROLLED_A=Cannot Serialize a Non conformance that is already Lot Controlled
 CANNOT_SERIALIZE_LOT_CONTROLLED_B=1) You must first delete the Lot Control record
 CANNOT_SERIALIZE_LOT_CONTROLLED_C=2) Then return to this screen and add Serial Numbers.
