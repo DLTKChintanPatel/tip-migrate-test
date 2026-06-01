@@ -70,6 +70,7 @@
     "node_modules",
     "product",
     "*.json",
-    "**/*.json"
+    "**/*.json",
+    "src/testing/**"
   ]
 }
