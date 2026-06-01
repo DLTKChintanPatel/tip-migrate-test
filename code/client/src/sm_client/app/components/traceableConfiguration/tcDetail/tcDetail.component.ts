@@ -1981,7 +1981,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 this.addCustomElementDataToLowerLevelRecords();
                 this.addCustomElementColumnsToLowerLevelGrid();
 
-                setTimeout( this.filterChange, 1000, this );
+                setTimeout( () => this.filterChange(), 1000 );
 
                 return Promise.resolve();
             }
@@ -3201,7 +3201,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                     this.userCanEditLower.set(!self.isScreenViewOnly() && !this.configurationComplete());
                                     // self.isScreenViewOnly = true;
                                     // wait to apply filter so all is prepped before we do
-                                   setTimeout( self.filterChange, 1000, self );
+                                   setTimeout( () => self.filterChange(), 1000 );
                                     // this.deviceApproveClick();
                                     if (!isNullOrEmpty(this.snUpperLevel().inventoryItemNumber) &&
                                         !isNullOrEmpty(this.snUpperLevel().ulPartNumber)) {
@@ -3255,7 +3255,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             this.domain.listRefreshForDetail = true;
                             let completedUpperLevels = this.domain.attemptedUpperLevels.filter(upperLevel => upperLevel.completeSuccess == true).map(upperLevel => upperLevel.snUpperLevel);
                             this.getTcLowerLevelListForMassDataEntry().then(() => {
-                               setTimeout( self.filterChange, 1000, self );
+                               setTimeout( () => self.filterChange(), 1000 );
                                 this.deviceApproveClick(completedUpperLevels);
                             });
                         });
