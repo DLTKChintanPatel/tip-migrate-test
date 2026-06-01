@@ -1760,6 +1760,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.customDataCaptureInstView()[i].isRequired = this.customDataCaptureInstView()[i].isRequired === "T" ? true : false;
             }
         }
+        // Bug 2659676: sync enable flag with loaded view so it isn't stale-false when the view has elements
+        this.domain.sfeInstEnableCustomDataCapture = this.customDataCaptureInstView().length > 0;
     }
 
     loadInstCustomElements(groupManagementInfo): Promise<void> {
@@ -4926,8 +4928,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
 
         this.deactivateCustomDataValueForCurrentBatch(serialNumberList);
+        // Bug 2659676: in the Instructions tab always allocate (set working qty); gate on fromSfeInstruction, not the stale-prone flag
         if (this.enableCustomDataCapture() || !objectIsEmpty(groupManagementInfo)
-            || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
+            || this.domain.fromSfeInstruction) {
             if (!isNullOrEmpty(this.domain.currentSelectedBatch().batchNumber)) {
                 this.domain.currentSelectedBatch.update(b => ({ ...b, quantity: serialNumberList.length }));
                 if (groupManagementInfo) {
@@ -4940,7 +4943,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
         }
 
-        if (!this.enableCustomDataCapture() && (!this.domain.fromSfeInstruction || !this.domain.sfeInstEnableCustomDataCapture)) {
+        if (!this.enableCustomDataCapture() && !this.domain.fromSfeInstruction) {
             this.completionQty.set(serialNumberList.length);
             if (!this.domain.isFromPartialComplete || (this.updatePctCmplt() == 100)) {
                 this.initiateCompletionSerialNumberValidation(serialNumberList, false, groupManagementInfo, this.isStepAlreadyReversedFromComplete);
