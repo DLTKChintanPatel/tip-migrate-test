@@ -2356,7 +2356,17 @@ public class TraceableConfigurationListService {
     }
 
     public TraceableIndenturedViewResponseDTO traceableConfigurationViews(SnUpperLevel req) throws IllegalAccessException, InvocationTargetException {
+        return traceableConfigurationViews(req, new HashSet<Long>());
+    }
+
+    // Bug 2658766: A cyclic indenture (e.g. a lower level whose part/serial resolves back to its own upper level when
+    // the upper-level serial equals the lower-level serial) previously caused infinite recursion -> StackOverflowError
+    // on View Indenture / Print. ancestorUlsns tracks the current parent chain so an upper level that is already an
+    // ancestor is rendered as a leaf instead of being expanded again. The check is only ever true for self-referential
+    // data, so valid (acyclic) indentures are unaffected.
+    private TraceableIndenturedViewResponseDTO traceableConfigurationViews(SnUpperLevel req, Set<Long> ancestorUlsns) throws IllegalAccessException, InvocationTargetException {
         TraceableIndenturedViewResponseDTO response = new TraceableIndenturedViewResponseDTO();
+        ancestorUlsns.add(req.getUlsn());
 
         TraceableIndenturedChartView responseChart = new TraceableIndenturedChartView();
         TraceableIndenturedChartView childChart = new TraceableIndenturedChartView();
@@ -2480,10 +2490,10 @@ public class TraceableConfigurationListService {
             tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(), lowerList1.getPartDesc(), null, tempChart.getNcCount(), tempChart.getIpCount(), tempChart.getRiCount(), tempChart.getTiCount(), null, lowerList1.getLotCode(), lowerList1.getDateCode(), lowerList1.getHeatCode(), lowerList1.getTraceCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen, lowerList1.getInventoryItemNumber()));
             tempChart.setTraceableItem(isTraceableItem(lowerList1));
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevelTraceableConfiguration(lowerList1, snSetup.getSubstWorkOrder());
-            if(upperLevel != null) {
+            if(upperLevel != null && !ancestorUlsns.contains(upperLevel.getUlsn())) {
                 TraceableIndenturedViewResponseDTO responseTemp = new TraceableIndenturedViewResponseDTO();
 
-                responseTemp = traceableConfigurationViews(upperLevel);
+                responseTemp = traceableConfigurationViews(upperLevel, ancestorUlsns);
                 childChart = responseTemp.getTraceableIndenturedChartView();
                 childChart.setTraceableItem(tempChart.isTraceableItem());
                 chartChildren.add(childChart);
@@ -2594,6 +2604,7 @@ public class TraceableConfigurationListService {
 
         response.setTraceableIndenturedChartView(responseChart);
 
+        ancestorUlsns.remove(req.getUlsn());
         return response;
     }
 
