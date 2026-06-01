@@ -1463,7 +1463,7 @@ public class InspectionDAO extends BaseDAO {
         final List<Predicate> predicates = new ArrayList<>(2);
 
         predicates.add(builder.equal(root.get("businessUnit"), busUnit));
-        predicates.add(builder.equal(root.get("riTransactSn"), transSn));
+        predicates.add(builder.equal(root.get("ipTransactSn"), transSn));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
