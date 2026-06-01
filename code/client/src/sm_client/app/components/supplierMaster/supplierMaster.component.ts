@@ -15,7 +15,7 @@ import { SupplierMasterAuditTrailComponent } from "./supplierMasterAuditTrail/su
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
 import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
-import { TipNavigationEvent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
+import { TipNavigationBarComponent, TipNavigationEvent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
@@ -44,7 +44,8 @@ enum reportOptionEnum {
         RouterModule,
         FormsModule,
         TipDownloadFileComponent,
-        SupplierMasterAuditTrailComponent
+        SupplierMasterAuditTrailComponent,
+        TipNavigationBarComponent
     ],
 })
 export class SupplierMasterComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

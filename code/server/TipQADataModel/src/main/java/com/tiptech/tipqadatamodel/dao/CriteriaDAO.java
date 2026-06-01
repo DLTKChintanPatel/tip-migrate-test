@@ -785,6 +785,12 @@ public class CriteriaDAO extends BaseDAO{
        return queryList(RiCommToCrit.class, conditions);
     }
 
+    public RiCommToCrit getRiCommToCritByPk(long riCommToCritPk){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "riCommToCritPk", riCommToCritPk));
+        return querySingle(RiCommToCrit.class, conditions);
+    }
+
     public List<RiPgrpToCrit> getRiPartGroupToCritList(String partGroup, List<String> businessUnits){
         List<QueryCondition> conditions = new ArrayList<>();
        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));

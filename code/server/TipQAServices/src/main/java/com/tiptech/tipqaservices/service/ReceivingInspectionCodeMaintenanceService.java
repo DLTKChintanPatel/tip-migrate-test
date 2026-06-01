@@ -182,6 +182,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
 
@@ -414,7 +415,14 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
 
         if(riCriteria != null && isNullorEmpty(request.getMessage()) && !request.isIsDeleting()){
-            org.springframework.beans.BeanUtils.copyProperties(requestData, riCriteria);
+            if (request.isIsUpdating() && request.getCritRecordPresentFields() != null
+                    && !request.getCritRecordPresentFields().isEmpty()) {
+                // Partial update: copy only fields present in the request JSON; absent fields keep their DB value.
+                PropertyHelper.copyProperties(requestData, riCriteria,
+                        PropertyHelper.computeIgnoredProperties(requestData, request.getCritRecordPresentFields()));
+            } else {
+                org.springframework.beans.BeanUtils.copyProperties(requestData, riCriteria);
+            }
 
             if(riCriteriaPk != 0){
                 riCriteria.setRiCommCritPk(riCriteriaPk);
@@ -703,7 +711,14 @@ public class ReceivingInspectionCodeMaintenanceService {
 
         if(riCriteria != null && isNullorEmpty(request.getMessage()) && !request.isIsDeleting() && !request.isIsReactivating()){
             // TODO: Validate the data based on requirements
-            org.springframework.beans.BeanUtils.copyProperties(requestData, riCriteria);
+            if (request.isIsUpdating() && request.getCritRecordPresentFields() != null
+                    && !request.getCritRecordPresentFields().isEmpty()) {
+                // Partial update: copy only fields present in the request JSON; absent fields keep their DB value.
+                PropertyHelper.copyProperties(requestData, riCriteria,
+                        PropertyHelper.computeIgnoredProperties(requestData, request.getCritRecordPresentFields()));
+            } else {
+                org.springframework.beans.BeanUtils.copyProperties(requestData, riCriteria);
+            }
 
             if ( request.isIsCreating() ) {
                 // perform validations
@@ -1362,11 +1377,28 @@ public class ReceivingInspectionCodeMaintenanceService {
     public GetRiCommodityToCommonCritListResponseDTO riCommodityToCommonCritSaveOrUpdate(RiCommodityToCritSaveOrUpdateRequestDTO request) throws SQLException{
         GetRiCommodityToCommonCritListResponseDTO response = new GetRiCommodityToCommonCritListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<Set<String>> perItemPresentFields = request.getRiCommodityToCommListPresentFields();
         for (int i = 0; i < request.getRiCommodityToCommList().size(); i++) {
-            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, request.getRiCommodityToCommList().get(i).getCritCode());
+            RiCommodityToCommonDTO requestItem = request.getRiCommodityToCommList().get(i);
+            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, requestItem.getCritCode());
             if (!isNull(comCrit)) {
-                RiCommToCrit critRelRecord = new RiCommToCrit();
-                copyProperties(request.getRiCommodityToCommList().get(i), critRelRecord);
+                RiCommToCrit critRelRecord = null;
+                Set<String> itemPresentFields = (perItemPresentFields != null && i < perItemPresentFields.size())
+                        ? perItemPresentFields.get(i) : null;
+                // Partial update: load existing entity by PK so absent fields keep their DB value.
+                if (!requestItem.isIsCreating() && !requestItem.isIsDeleting()
+                        && requestItem.getRiCommToCritPk() > 0
+                        && itemPresentFields != null && !itemPresentFields.isEmpty()) {
+                    critRelRecord = criteriaDAO.getRiCommToCritByPk(requestItem.getRiCommToCritPk());
+                    if (critRelRecord != null) {
+                        PropertyHelper.copyProperties(requestItem, critRelRecord,
+                                PropertyHelper.computeIgnoredProperties(requestItem, itemPresentFields));
+                    }
+                }
+                if (critRelRecord == null) {
+                    critRelRecord = new RiCommToCrit();
+                    copyProperties(requestItem, critRelRecord);
+                }
                 List<RiCommToCrit> existingCriteria = criteriaDAO.getRiCommodityToCritList(critRelRecord.getCommRefNum(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
                 if(!request.getRiCommodityToCommList().get(i).isIsDeleting()
                         && ((request.getRiCommodityToCommList().get(i).isIsCreating() && existingCriteria.size() > 0 )

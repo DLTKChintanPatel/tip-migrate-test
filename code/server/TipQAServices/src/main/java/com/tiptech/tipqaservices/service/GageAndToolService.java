@@ -1424,12 +1424,10 @@ public class GageAndToolService {
                     return response;
                 } else {
 //                    Set<String> names = PropertyHelper.getNullPropertyNamesSet(req);
-                    Set<String> names = new HashSet<>();
-                    names.add("gtMasterPk");
-                    names.add("toolNum");
-                    names.add("businessUnit");
-                    names.add("toolNumRev");
-                    String[] propertiesToIgnore = names.toArray(new String[0]);
+                    // Partial update: ignore key/audit fields and any field not present in the request JSON.
+                    String[] propertiesToIgnore = PropertyHelper.computeIgnoredProperties(
+                            req, req.getPresentFields(),
+                            "gtMasterPk", "toolNum", "businessUnit", "toolNumRev");
                     copyProperties(req, gtMaster, propertiesToIgnore);
                     this.initializeGtMaster(gtMaster);
                     gtMaster.setWhoModified(loginid);
@@ -4896,6 +4894,11 @@ public class GageAndToolService {
         }
         gtNumResult.setMeasurementType( dto.getMeasurementType() );
         gtNumResult.setDisplayNumber( displayNum );
+        // Stamp Revised By / Date Revised on the initial measurement insert so the Criteria tab
+        // shows them. The edit path already stamps these; the new-measurement path must do the same,
+        // otherwise the first value entered on a criteria row persists with NULL WHO_MODIFIED/DATE_MODIFIED.
+        gtNumResult.setWhoModified( userInfo.getLoginId() );
+        gtNumResult.setDateModified( dateUtils.getCurrentUTCDate() );
 
         gtNumResult.setNumResultSn(gtProcessDAO.saveGtNumResult( gtNumResult ) );
 
