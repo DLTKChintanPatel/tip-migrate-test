@@ -1572,15 +1572,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             });
         }
 
-        // Filter serials to only include those that:
-        // 1. Are currently allocated to this NC (exist in serialCreate)
-        // 2. Don't have modLinkFrom property (haven't been split away to another NC)
+        // Filter serials to only include those currently allocated to this NC (exist in serialCreate)
         return serials.filter(serial => {
-            // If serial has modLinkFrom, it came from a split and shouldn't be splitable again
-            if (serial.modLinkFrom && serial.modLinkFrom.trim() !== '') {
-                return false;
-            }
-
             // Only show serials that are currently allocated to letters in this NC
             // If transactSn exists in serialCreate, it's allocated and can be split
             if (serial.transactSn && allocatedSerials.has(serial.transactSn)) {
