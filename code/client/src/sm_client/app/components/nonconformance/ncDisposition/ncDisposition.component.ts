@@ -438,6 +438,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.textLoadedSet.clear();
                 this.investTextLoadedSet.clear();
                 this.updateViews();
+                this.determineCanEditThisStatus();
+                this.enableDisableFields();
                 setTimeout(() => {
                     this.dataLoading.set(false);
                 }, 250);
@@ -643,6 +645,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             // END FROM DISPOSITION MANAGER;
 
             this.updateWithNcRecord(this.ncRecord);
+            // Bug Fix 2650168: This ensures Disposition tab is editable after reverse from WA to WD
+            this.determineCanEditThisStatus();
+            this.enableDisableFields();
         }
 
         if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig()) {

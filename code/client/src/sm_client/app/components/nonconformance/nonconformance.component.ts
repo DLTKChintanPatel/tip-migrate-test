@@ -1242,6 +1242,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                                 this.setHeaderInfo( this.domain.getNcData().ncRecord);
                                 this.updateWithNcRecord(ncData.ncRecord);
                                 this.domain.isNcUpdating.set(false);
+                                // Bug Fix 2650168: This ensures Disposition tab updates its editability state
+                                this.domain.dispatchEvent('NC_RECORD_CHANGED');
                                 const currentRoute = this.tipSharedService.stateInfoService.getCurrentState();
                                 this.navigate([currentRoute], {});
                                 this.domain.setProcessEnabled(true);
