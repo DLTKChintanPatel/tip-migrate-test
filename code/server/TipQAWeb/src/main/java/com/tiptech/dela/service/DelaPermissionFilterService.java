@@ -160,16 +160,26 @@ public class DelaPermissionFilterService {
 
             // Rule 1: Business Unit must match — either exact single-BU match, or within the
             // MBU/CBU allowed list (JMW-0001.08/0001.09: allowQueryLbuCodeMaint="T" users).
+            // Bug 2630314 Failed No 1 defensive override: when allowLocalBuQueryFromMbu='F',
+            // force single-BU enforcement even if allowedBusinessUnits was over-populated upstream.
+            // Also requires the doc's business_unit to be non-null — stale chunks indexed before
+            // BU metadata was added would have null and must not silently bypass this rule.
             String docBU = result.getBusinessUnit();
             java.util.List<String> allowedBUs = userContext.getAllowedBusinessUnits();
+            if (!userContext.isAllowLocalBuQueryFromMbu()) {
+                allowedBUs = java.util.Collections.singletonList(userContext.getBusinessUnit());
+            }
             boolean buAllowed;
-            if (allowedBUs != null && !allowedBUs.isEmpty()) {
+            if (docBU == null || docBU.isEmpty()) {
+                buAllowed = false;
+            } else if (allowedBUs != null && !allowedBUs.isEmpty()) {
                 buAllowed = allowedBUs.contains(docBU);
             } else {
-                buAllowed = docBU != null && docBU.equals(userContext.getBusinessUnit());
+                buAllowed = docBU.equals(userContext.getBusinessUnit());
             }
             if (!buAllowed) {
-                logger.debug("Access denied: businessUnit mismatch for DMSN: {}", result.getDmsn());
+                logger.debug("Access denied: businessUnit '{}' not in allowed {} for DMSN: {}",
+                        docBU, allowedBUs, result.getDmsn());
                 deniedCount++;
                 continue;
             }
@@ -281,8 +291,17 @@ public class DelaPermissionFilterService {
             // Rule 6: DM Type Security Group Relations (JMW-0003)
             // If user's security group has DENY_VIEW_EDIT='T' for this document's DM type, deny access.
             // No row in G_SEC_TO_DM_TYPE = allow (permissive default — no explicit denial configured).
-            // Docs with no dmTypeCode stored in the index are not subject to this rule.
-            if (!secGroupDeniedDmTypes.isEmpty() && result.getDmTypeCode() != null) {
+            // Bug 2630314 Failed No 2 defensive change: when the user has at least one explicit deny
+            // relation, fail closed on documents whose dmTypeCode is null in the index (stale chunks
+            // indexed before JMW-0003 enrichment landed). Without this, a denied user can still see
+            // un-enriched docs because the key lookup is skipped.
+            if (!secGroupDeniedDmTypes.isEmpty()) {
+                if (result.getDmTypeCode() == null) {
+                    logger.debug("Access denied (JMW-0003): null dmTypeCode with explicit denies present — DMSN: {}",
+                        result.getDmsn());
+                    deniedCount++;
+                    continue;
+                }
                 String dmTypeKey = result.getDmTypeCode() + "|" + result.getBusinessUnit();
                 if (secGroupDeniedDmTypes.contains(dmTypeKey)) {
                     logger.debug("Access denied (JMW-0003): DM Type '{}' denied by SG for DMSN: {}",
