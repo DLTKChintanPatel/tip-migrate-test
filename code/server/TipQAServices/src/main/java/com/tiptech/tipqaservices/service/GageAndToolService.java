@@ -4795,8 +4795,10 @@ public class GageAndToolService {
 
             if ( !"H".equals( calResult.getCritType() ) ) {
                 if (crit.getAttachmentGrp() > 0) {
-                    // casing of "Gt" is needed for CriteriaBuilder
-                    long newGrp = attachmentsDAO.instantiateAttachments("Gt", calResult.getBusinessUnit(), crit.getAttachmentGrp());
+                    // Bug 2521530: src BU = the GtCommCrit's owning BU; dest BU = the cal record's BU.
+                    long newGrp = attachmentsDAO.instantiateAttachments("Gt",
+                            crit.getBusinessUnit(), calResult.getBusinessUnit(),
+                            crit.getAttachmentGrp());
                     calResult.setInstAttachmentGrp(newGrp);
                 } else {
                     calResult.setInstAttachmentGrp(0L);
