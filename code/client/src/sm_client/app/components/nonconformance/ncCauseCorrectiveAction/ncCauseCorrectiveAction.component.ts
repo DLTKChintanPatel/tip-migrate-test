@@ -528,12 +528,12 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         }
     }
 
-    loadNcDomainData(): void {
-        this.bindDataToScreen();
+    loadNcDomainData(): Promise<void> {
+        return this.bindDataToScreen();
     }
 
     //  /** bindDataToScreen binds the CACause information to the UI: Fields, grids and the CACause Objective attachment bar. */
-    bindDataToScreen(): void {
+    bindDataToScreen(): Promise<void> {
         this.ncDomainData.set(this.domain.ncData());
         let currentLetter = 'A';
         if (this.domain.currentSelectedLetter) {
@@ -551,7 +551,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         if (this.ncRecord) {
             this.checkModifyNclineC();
         }
-        this.loadUILayoutCaCo();
+        return this.loadUILayoutCaCo();
     }
 
     populateCodes(): void {
@@ -1233,10 +1233,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
-    loadUILayoutCaCo(): void {
+    loadUILayoutCaCo(): Promise<void> {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all([ loadCustomElementPromise ]).then(() => {
+        return Promise.all([ loadCustomElementPromise ]).then(() => {
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
             let params: LoadLayoutRequestDTO = {
@@ -1246,7 +1246,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "typeRev":      typeRev,
                 "businessUnit": this.userData.businessUnit
             };
-            super.loadUILayout(params).then(result => {
+            return super.loadUILayout(params).then(result => {
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
@@ -1271,6 +1271,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 let combinedArrayOfAllSection = [ this.generalView(), this.NCDrawerView(), this.popupView() ];
                 this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.applyAttachmentSettingsToElements();
                 super.setHeaderInfo(this.ncRecord);
                 if (this.isFromNcUIConfig()) {
                     this.setScreenViewOnly(true);
@@ -1824,6 +1825,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             // Note: We can't directly update settings here as we don't know which local object to update
             // The parent should have already set prevAttachGrp before calling getAllAttachments
         });
+        this.applyAttachmentSettingsToElements();
+	}
+
+    applyAttachmentSettingsToElements(): void {
         this.causeAttachSettings = {...this.causeAttachSettings, attachmentGrp: this.ncLineItem.attachGrpCause, prevAttachGrp: this.causeAttachSettings.attachmentGrp};
         this.correctiveActionAttachSettings = {...this.correctiveActionAttachSettings, attachmentGrp: this.ncLineItem.attachGrpCa, prevAttachGrp: this.correctiveActionAttachSettings.attachmentGrp};
         this.ncDescAttachmentSettings = {...this.ncDescAttachmentSettings, attachmentGrp: this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter), prevAttachGrp: this.ncDescAttachmentSettings.attachmentGrp};
@@ -1834,7 +1839,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         if (caEl) caEl.attachmentSettings = this.correctiveActionAttachSettings;
         const ncDescEl = this.lookUpUIElementById?.get("ncDesc");
         if (ncDescEl) ncDescEl.attachmentSettings = this.ncDescAttachmentSettings;
-	}
+    }
 
     updateDmWhereUsedList(): void {
         this.getAllAttachments();
