@@ -1123,6 +1123,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 batchRecordsDTO.isNewBatch = this.domain.isNewBatch;
                 this.domain.currentSelectedBatch().snsn = minStepSn;
                 batchRecordsDTO.batchReocord = this.domain.currentSelectedBatch();
+                // Bug 2641233: capture the batch actually being saved now; currentSelectedBatch() may change before the async callback runs.
+                const savedBatchNumber = batchRecordsDTO.batchReocord?.batchNumber;
                 if (this.domain.isTimeLapseElementInStep)  {
                     batchRecordsDTO.operationTimeLapseDataPk = this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow.operationTimeLapseDataPk;
                     batchRecordsDTO.opCollectionBatchNumber = this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber;
@@ -1158,7 +1160,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         this.customCalcNeedToBeSaved = false;
                         this.domain.isBatchRecordEdited.set(false);
                         this.domain.isNewBatch = false;
-                        this.syncListGridRowKeyToSavedBatch(minStepSn); // Bug 2641233
+                        this.markBatchForListHighlight(savedBatchNumber); // Bug 2641233
                         this.unlockBatchRecord(this.domain.currentSelectedBatch().sfeBatchRecordsPk);
                         this.domain.batchInfoFetchedAfterSaving = false;
                         this.getSavedElementsInstData();
@@ -1170,17 +1172,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 });
             }
         });
-    }
-
-    syncListGridRowKeyToSavedBatch(minStepSn: number): void {
-        const savedBatchNumber = this.domain.currentSelectedBatch()?.batchNumber;
-        if (this.domain.gridStateInfo?.selectedHeaderRow && savedBatchNumber) {
-            const newRowKey = `${minStepSn}|${this.userData.businessUnit}|${savedBatchNumber}`;
-            this.domain.gridStateInfo.selectedHeaderRow = { ...this.domain.gridStateInfo.selectedHeaderRow, rowKey: newRowKey };
-            if (this.domain.gridStateInfo.allSelectedRows?.length > 0) {
-                this.domain.gridStateInfo.allSelectedRows[0] = { ...this.domain.gridStateInfo.allSelectedRows[0], rowKey: newRowKey };
-            }
-        }
     }
 
     createCustomElementDataDto(): SfeSnCustomElementDataDTO[] {
