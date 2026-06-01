@@ -6,16 +6,20 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 import java.util.List;
+import java.util.Set;
 
 /**
  *
  * @author Dhaivat
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class SaveDeleteRiCommonCritRequestDTO extends BaseRequestDTO  {
     private RiCommCrit critRecord;
     private String businessUnit;
@@ -27,6 +31,8 @@ public class SaveDeleteRiCommonCritRequestDTO extends BaseRequestDTO  {
     private List<String> userAcceptedWarnings;
     private List<RiCritRequiredTools> requiredToolsList;
     private CustomElementCreateRequestDTO customElement;
+    @JsonIgnore
+    private Set<String> critRecordPresentFields;
 
     public RiCommCrit getCritRecord() {
         return critRecord;
@@ -127,5 +133,13 @@ public class SaveDeleteRiCommonCritRequestDTO extends BaseRequestDTO  {
 
     public void setIsFromApi(boolean isFromApi) {
         this.isFromApi = isFromApi;
+    }
+
+    public Set<String> getCritRecordPresentFields() {
+        return critRecordPresentFields;
+    }
+
+    public void setCritRecordPresentFields(Set<String> critRecordPresentFields) {
+        this.critRecordPresentFields = critRecordPresentFields;
     }
 }

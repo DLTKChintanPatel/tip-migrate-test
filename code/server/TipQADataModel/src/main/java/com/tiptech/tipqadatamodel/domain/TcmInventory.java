@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -23,6 +24,7 @@ import java.util.Date;
  *
  * @author rafiul
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class TcmInventory extends DomainBase {
 
     private String inventoryItemNumber;
