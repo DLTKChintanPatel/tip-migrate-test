@@ -54,7 +54,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     infoDrillDownViewChild = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
     smCommodityGrid = viewChild.required<GridComponent>('smCommodityGrid');
-    
+
     constructor(public smCommodityService: SmCommodityService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, router: Router) {
         super("smCommodity", domain, tipSharedService, notificationService, supplierMasterService, router);
 
@@ -194,7 +194,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
             "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
         };
-        
+
         this.smCommodityService.getCommodityStatusList(commodityRequestDTO).subscribe(data => {
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -272,9 +272,20 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             e.data.siteCode = this.domain.currentSiteCode;
         };
         gridConfig.onRowInserting = (e: RowInsertingEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
-            let defer: any = $.Deferred();
-            this.validateNewCommodity(e.data, defer);
-            e.cancel = defer.promise();
+            if (!this.validateNewCommodity(e.data)) {
+                // Cancel the premature insert that cell-edit mode triggers after the first cell.
+                e.cancel = true;
+                // Re-open the cell the user still needs to fill so they can complete the row.
+                // Driven by the user's OK click (not a timer) so behaviour is identical in dev and optimized prod builds.
+                let missingField: string = !e.data.commRefNum ? 'commRefNum' : 'supplierStatus';
+                this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                    let dataGrid: dxDataGrid = this.smCommodityGrid().getGridInstance();
+                    let newRowIndex: number = dataGrid.getVisibleRows().findIndex(row => row.isNewRow);
+                    if (newRowIndex !== -1) {
+                        dataGrid.editCell(newRowIndex, missingField);
+                    }
+                });
+            }
         };
         gridConfig.onRowInserted = (e: RowInsertedEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
             this.domain.dataEdited = true;
@@ -329,20 +340,14 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         }
     }
 
-    validateNewCommodity(rowData: SrCommodityStatusResponseDTO, defer: any) {
+    validateNewCommodity(rowData: SrCommodityStatusResponseDTO): boolean {
         this.warningMessage = '';
         if (!rowData.commRefNum) {
             this.warningMessage = this.getVariMessage('ENTER_COMM_CODE');
         } else if (!rowData.supplierStatus) {
             this.warningMessage = this.getVariMessage('ENTER_SUPPLIER_STATUS');
         }
-        if (this.warningMessage) {
-            this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                setTimeout(() => defer.reject(this.warningMessage), 0);
-            });
-        } else {
-            defer.resolve();
-        }
+        return !this.warningMessage;
     }
 
     clickAdd(): void {
