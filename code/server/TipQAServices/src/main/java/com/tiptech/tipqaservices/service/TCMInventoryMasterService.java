@@ -622,14 +622,11 @@ public class TCMInventoryMasterService {
             calculateRemainingContainerQtyForExistingInventory(req, inventory);
         }
 
-        String[] exclude = { "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision", "remainingContainerQty" };
-        if (!req.isIsNew()) {
-            // On update, treat null fields in the request payload as "not provided" so they don't
-            // overwrite server-managed values (shelf-life dates, life-minute counters, transactionSn, etc.).
-            Set<String> mergedExclude = new HashSet<>(Arrays.asList(exclude));
-            mergedExclude.addAll(PropertyHelper.getNullPropertyNamesSet(reqInventory));
-            exclude = mergedExclude.toArray(new String[0]);
-        }
+        // Partial update: ignore key/audit fields and any field not present in the request JSON (on update path).
+        Set<String> presentFields = req.isIsNew() ? null : req.getInventoryPresentFields();
+        String[] exclude = PropertyHelper.computeIgnoredProperties(
+                reqInventory, presentFields,
+                "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision", "remainingContainerQty");
         PropertyHelper.copyProperties(reqInventory, inventory, exclude);
 
         if (isNullorEmpty(inventory.getContainerOpened())) {
