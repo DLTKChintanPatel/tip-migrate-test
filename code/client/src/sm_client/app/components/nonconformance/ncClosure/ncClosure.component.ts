@@ -1164,18 +1164,21 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
         // this.formatDate();
         return this.loadMemoTextForLetter().then(() => {
-            this.clsAttachSettings = { ...this.clsAttachSettings, attachmentGrp: this.ncLineItem.attachmentGrp };
-            const clsEl = this.lookUpUIElementById?.get("clsCommentsText");
-            if (clsEl) clsEl.attachmentSettings = this.clsAttachSettings;
-
-            this.ncDescAttachmentSettings = { ...this.ncDescAttachmentSettings, attachmentGrp: this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter) };
-            const ncDescEl = this.lookUpUIElementById?.get("ncDesc");
-            if (ncDescEl) ncDescEl.attachmentSettings = this.ncDescAttachmentSettings;
-
+            this.applyAttachmentSettingsToElements();
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.standardView(), this.NCDrawerView(), this.popupView());
             this.updateUiElementDataSource();
             this.refreshDataSource.update(v => v + 1);
         });
+    }
+
+    applyAttachmentSettingsToElements(): void {
+        this.clsAttachSettings = { ...this.clsAttachSettings, attachmentGrp: this.ncLineItem.attachmentGrp };
+        const clsEl = this.lookUpUIElementById?.get("clsCommentsText");
+        if (clsEl) clsEl.attachmentSettings = this.clsAttachSettings;
+
+        this.ncDescAttachmentSettings = { ...this.ncDescAttachmentSettings, attachmentGrp: this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter) };
+        const ncDescEl = this.lookUpUIElementById?.get("ncDesc");
+        if (ncDescEl) ncDescEl.attachmentSettings = this.ncDescAttachmentSettings;
     }
 
     updateMemosTextForLetter(): void {
@@ -1368,6 +1371,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.NCDrawerView(), this.popupView() ];
                 this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.applyAttachmentSettingsToElements();
                 if (isNullOrEmpty(this.ncData.nclinesD) && !this.isFromNcUIConfig()) {
                     this.setScreenViewOnly();
                     this.isFirstLoad.set(true);
