@@ -4023,6 +4023,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 batchRecordsDTO.isNewBatch = this.domain.isNewBatch;
                 this.domain.currentSelectedBatch().snsn = minStepSn;
                 batchRecordsDTO.batchReocord = this.domain.currentSelectedBatch();
+                // Bug 2641233: capture the batch actually being saved now; currentSelectedBatch() may change before the async callback.
+                const savedBatchNumber = batchRecordsDTO.batchReocord?.batchNumber;
                 this.populateTimeLapseInfoForCustomElementSaveParam(batchRecordsDTO);
                 let groupRecord: SfeWorkOrderGroups = null;
                 if (this.domain.isNewBatch && groupManagementInfo) {
@@ -4047,6 +4049,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     "screenName":            objectIsEmpty(groupManagementInfo) ? "shopData" : "specificInstructions"
                 };
                 this.shopFloorExecutionService.saveCustomElementDataForSn(params).subscribe(data => {
+                    if (!data.message && objectIsEmpty(groupManagementInfo)) {
+                        this.markBatchForListHighlight(savedBatchNumber); // Bug 2641233
+                    }
                     this.performAfterSaveActionsForCustomElementsSaveFromShopData(data, dataToSave, groupManagementInfo);
                 });
             }
