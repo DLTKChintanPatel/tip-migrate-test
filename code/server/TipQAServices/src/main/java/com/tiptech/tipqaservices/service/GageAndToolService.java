@@ -4894,6 +4894,11 @@ public class GageAndToolService {
         }
         gtNumResult.setMeasurementType( dto.getMeasurementType() );
         gtNumResult.setDisplayNumber( displayNum );
+        // Stamp Revised By / Date Revised on the initial measurement insert so the Criteria tab
+        // shows them. The edit path already stamps these; the new-measurement path must do the same,
+        // otherwise the first value entered on a criteria row persists with NULL WHO_MODIFIED/DATE_MODIFIED.
+        gtNumResult.setWhoModified( userInfo.getLoginId() );
+        gtNumResult.setDateModified( dateUtils.getCurrentUTCDate() );
 
         gtNumResult.setNumResultSn(gtProcessDAO.saveGtNumResult( gtNumResult ) );
 
