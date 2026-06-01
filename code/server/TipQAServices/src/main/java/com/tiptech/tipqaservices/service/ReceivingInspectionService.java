@@ -2486,8 +2486,10 @@ public class ReceivingInspectionService {
 
         if ( doSave && !"H".equals(receiverResult.getCritType()) ) {
             if (dto.getAttachmentGrp() > 0) {
-                // copy of attachment group adding doc rev if appropriate, the "Ri" needs that casing to work with CriteriaBuilder
-                long newAttachGrp = attachmentsDAO.instantiateAttachments(session, "Ri", dto.getBusinessUnit(), dto.getAttachmentGrp());
+                // Bug 2521530: src BU = the RiCommCrit's owning BU; dest BU = the receiver/inspection's BU.
+                long newAttachGrp = attachmentsDAO.instantiateAttachments(session, "Ri",
+                        receiverResult.getOriginatingBusinessUnit(), receiverResult.getBusinessUnit(),
+                        dto.getAttachmentGrp());
                 receiverResult.setInstAttachmentGrp(newAttachGrp);
             } else {
                 receiverResult.setInstAttachmentGrp(0L);
