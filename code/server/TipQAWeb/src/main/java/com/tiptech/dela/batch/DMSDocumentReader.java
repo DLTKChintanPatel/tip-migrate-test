@@ -479,11 +479,13 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                     d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER,
                     d.DATE_MODIFIED, d.DATE_RELEASED, d.PROJECT,
                     r.DOCUMENT_STORED_AS,
-                    d.DOC_SUPERSEDED, d.PROGRAM_CODE,
+                    r.DOC_SUPERSEDED, d.PROGRAM_CODE,
                     LISTAGG(pn.PART_NUMBER, ',') WITHIN GROUP (ORDER BY pn.PART_NUMBER) AS PART_NUMBERS
                 FROM DM_DOCUMENT d
                 LEFT JOIN (
-                    SELECT DMSN, BUSINESS_UNIT, DMRSN, MAX(DOCUMENT_STORED_AS) AS DOCUMENT_STORED_AS
+                    SELECT DMSN, BUSINESS_UNIT, DMRSN,
+                           MAX(DOCUMENT_STORED_AS) AS DOCUMENT_STORED_AS,
+                           MAX(DOC_SUPERSEDED) AS DOC_SUPERSEDED
                     FROM DM_RELEASED
                     GROUP BY DMSN, BUSINESS_UNIT, DMRSN
                 ) r ON d.DMSN = r.DMSN
@@ -509,13 +511,15 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                     d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER,
                     d.DATE_MODIFIED, d.DATE_RELEASED, d.PROJECT,
                     r.DOCUMENT_STORED_AS,
-                    d.DOC_SUPERSEDED, d.PROGRAM_CODE,
+                    r.DOC_SUPERSEDED, d.PROGRAM_CODE,
                     STUFF((SELECT ',' + pn.PART_NUMBER FROM G_DM_ITEM_MASTER_REL pn
                            WHERE pn.DMSN = d.DMSN AND pn.BUSINESS_UNIT = d.BUSINESS_UNIT
                            FOR XML PATH('')), 1, 1, '') AS PART_NUMBERS
                 FROM DM_DOCUMENT d
                 LEFT JOIN (
-                    SELECT DMSN, BUSINESS_UNIT, DMRSN, MAX(DOCUMENT_STORED_AS) AS DOCUMENT_STORED_AS
+                    SELECT DMSN, BUSINESS_UNIT, DMRSN,
+                           MAX(DOCUMENT_STORED_AS) AS DOCUMENT_STORED_AS,
+                           MAX(DOC_SUPERSEDED) AS DOC_SUPERSEDED
                     FROM DM_RELEASED
                     GROUP BY DMSN, BUSINESS_UNIT, DMRSN
                 ) r ON d.DMSN = r.DMSN
@@ -574,7 +578,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         // Oracle: GROUP BY required because LISTAGG is an aggregate over the LEFT JOIN.
         // SQL Server: no GROUP BY needed — STUFF uses a correlated subquery, not a join aggregate.
         if (isOracle) {
-            sqlBuilder.append("    GROUP BY d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME, d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER, d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER, d.DATE_MODIFIED, d.DATE_RELEASED, d.PROJECT, r.DOCUMENT_STORED_AS, d.DOC_SUPERSEDED, d.PROGRAM_CODE\n");
+            sqlBuilder.append("    GROUP BY d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME, d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER, d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER, d.DATE_MODIFIED, d.DATE_RELEASED, d.PROJECT, r.DOCUMENT_STORED_AS, r.DOC_SUPERSEDED, d.PROGRAM_CODE\n");
         }
         sqlBuilder.append("    ORDER BY d.DMSN ASC\n");
 
@@ -667,10 +671,16 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 "    d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER,\n" +
                 "    d.DATE_MODIFIED, d.DATE_RELEASED, d.PROJECT,\n" +
                 "    r.DOCUMENT_STORED_AS,\n" +
-                "    d.DOC_SUPERSEDED, d.PROGRAM_CODE,\n" +
+                "    r.DOC_SUPERSEDED, d.PROGRAM_CODE,\n" +
                 "    LISTAGG(pn.PART_NUMBER, ',') WITHIN GROUP (ORDER BY pn.PART_NUMBER) AS PART_NUMBERS\n" +
                 "FROM DM_DOCUMENT d\n" +
-                "LEFT JOIN DM_RELEASED r ON d.DMSN = r.DMSN\n" +
+                "LEFT JOIN (\n" +
+                "    SELECT DMSN, BUSINESS_UNIT, DMRSN,\n" +
+                "           MAX(DOCUMENT_STORED_AS) AS DOCUMENT_STORED_AS,\n" +
+                "           MAX(DOC_SUPERSEDED) AS DOC_SUPERSEDED\n" +
+                "    FROM DM_RELEASED\n" +
+                "    GROUP BY DMSN, BUSINESS_UNIT, DMRSN\n" +
+                ") r ON d.DMSN = r.DMSN\n" +
                 "    AND d.BUSINESS_UNIT = r.BUSINESS_UNIT\n" +
                 "    AND d.DMRSN = r.DMRSN\n" +
                 "LEFT JOIN G_DM_ITEM_MASTER_REL pn ON d.DMSN = pn.DMSN AND d.BUSINESS_UNIT = pn.BUSINESS_UNIT\n" +
@@ -679,7 +689,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 "    AND d.FILENAME IS NOT NULL\n" +
                 "    AND dt.INCLUDE_IN_DELA = 'Y'\n" +
                 "    AND " + whereClause + "\n" +
-                "GROUP BY d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME, d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER, d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER, d.DATE_MODIFIED, d.DATE_RELEASED, d.PROJECT, r.DOCUMENT_STORED_AS, d.DOC_SUPERSEDED, d.PROGRAM_CODE\n" +
+                "GROUP BY d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME, d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER, d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER, d.DATE_MODIFIED, d.DATE_RELEASED, d.PROJECT, r.DOCUMENT_STORED_AS, r.DOC_SUPERSEDED, d.PROGRAM_CODE\n" +
                 "ORDER BY d.DMSN ASC, d.BUSINESS_UNIT ASC";
         } else {
             // SQL Server: STUFF+FOR XML PATH works on 2008+ (vs STRING_AGG which needs 2017+)
@@ -689,12 +699,18 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 "    d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER,\n" +
                 "    d.DATE_MODIFIED, d.DATE_RELEASED, d.PROJECT,\n" +
                 "    r.DOCUMENT_STORED_AS,\n" +
-                "    d.DOC_SUPERSEDED, d.PROGRAM_CODE,\n" +
+                "    r.DOC_SUPERSEDED, d.PROGRAM_CODE,\n" +
                 "    STUFF((SELECT ',' + pn.PART_NUMBER FROM G_DM_ITEM_MASTER_REL pn\n" +
                 "           WHERE pn.DMSN = d.DMSN AND pn.BUSINESS_UNIT = d.BUSINESS_UNIT\n" +
                 "           FOR XML PATH('')), 1, 1, '') AS PART_NUMBERS\n" +
                 "FROM DM_DOCUMENT d\n" +
-                "LEFT JOIN DM_RELEASED r ON d.DMSN = r.DMSN\n" +
+                "LEFT JOIN (\n" +
+                "    SELECT DMSN, BUSINESS_UNIT, DMRSN,\n" +
+                "           MAX(DOCUMENT_STORED_AS) AS DOCUMENT_STORED_AS,\n" +
+                "           MAX(DOC_SUPERSEDED) AS DOC_SUPERSEDED\n" +
+                "    FROM DM_RELEASED\n" +
+                "    GROUP BY DMSN, BUSINESS_UNIT, DMRSN\n" +
+                ") r ON d.DMSN = r.DMSN\n" +
                 "    AND d.BUSINESS_UNIT = r.BUSINESS_UNIT\n" +
                 "    AND d.DMRSN = r.DMRSN\n" +
                 "INNER JOIN DM_TYPE dt ON d.DM_TYPE_CODE = dt.DM_TYPE_CODE AND d.BUSINESS_UNIT = dt.BUSINESS_UNIT\n" +

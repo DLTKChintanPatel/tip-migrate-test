@@ -373,6 +373,16 @@ public class DelaController {
                             allowedBUs = java.util.Collections.singletonList(userInfo.getBusinessUnit());
                         }
                         boolean multibu = allowedBUs != null && allowedBUs.size() > 1;
+                        // Bug 2630314 Failed No 1: capture allowQueryLbuCodeMaint flag so the permission filter
+                        // can enforce single-BU when it is 'F', even if allowedBUs was over-populated upstream.
+                        boolean allowLocalBuQueryFromMbu = false;
+                        try {
+                            com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO csg = userInfo.getConsolidatedSecurityGroup();
+                            allowLocalBuQueryFromMbu = csg != null && "T".equals(csg.getAllowQueryLbuCodeMaint());
+                        } catch (Exception e) {
+                            logger.warn("Failed to read allowQueryLbuCodeMaint for user {} — defaulting to false (single-BU): {}",
+                                    userInfo.getLoginId(), e.getMessage());
+                        }
                         // When the user has access to more than one BU, pass null to the vector search
                         // so it returns results from all BUs; filterSearchResults() then enforces the list.
                         // Also boost topK to 100 for multi-BU: the DelaVectorSearchService x10 multiplier
@@ -437,6 +447,7 @@ public class DelaController {
                                     .businessUnit(userInfo.getBusinessUnit())
                                     .deptResp(userInfo.getDeptResp())
                                     .allowedBusinessUnits(allowedBUs)
+                                    .allowLocalBuQueryFromMbu(allowLocalBuQueryFromMbu)
                                     .menuAccessMap(userInfo.getMenuAccessMap())
                                     .activateProjAccs(activateProjAccs)
                                     .projectAccessType(projectAccessType)
@@ -678,6 +689,16 @@ public class DelaController {
                             allowedBUs = java.util.Collections.singletonList(userInfo.getBusinessUnit());
                         }
                         boolean multibu = allowedBUs != null && allowedBUs.size() > 1;
+                        // Bug 2630314 Failed No 1: capture allowQueryLbuCodeMaint flag so the permission filter
+                        // can enforce single-BU when it is 'F', even if allowedBUs was over-populated upstream.
+                        boolean allowLocalBuQueryFromMbu = false;
+                        try {
+                            com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO csg = userInfo.getConsolidatedSecurityGroup();
+                            allowLocalBuQueryFromMbu = csg != null && "T".equals(csg.getAllowQueryLbuCodeMaint());
+                        } catch (Exception e) {
+                            logger.warn("Failed to read allowQueryLbuCodeMaint for user {} — defaulting to false (single-BU): {}",
+                                    userInfo.getLoginId(), e.getMessage());
+                        }
                         // When the user has access to more than one BU, pass null to the vector search
                         // so it returns results from all BUs; filterSearchResults() then enforces the list.
                         // Also boost topK to 100 for multi-BU: the DelaVectorSearchService x10 multiplier
@@ -742,6 +763,7 @@ public class DelaController {
                                     .businessUnit(userInfo.getBusinessUnit())
                                     .deptResp(userInfo.getDeptResp())
                                     .allowedBusinessUnits(allowedBUs)
+                                    .allowLocalBuQueryFromMbu(allowLocalBuQueryFromMbu)
                                     .menuAccessMap(userInfo.getMenuAccessMap())
                                     .activateProjAccs(activateProjAccs)
                                     .projectAccessType(projectAccessType)
