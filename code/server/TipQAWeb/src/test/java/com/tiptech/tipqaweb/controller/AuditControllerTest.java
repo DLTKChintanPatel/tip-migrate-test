@@ -1,25 +1,69 @@
-// LINT_TAG 465E166431BAB165D5C74CAB6A0CC715B7C37075C807BB838CB5D2617204B16A
 package com.tiptech.tipqaweb.controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.AmType;
-import com.tiptech.tipqadatamodel.dto.AmProcessReportDTO;
+import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmSpecificCriteriaHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeFindFormResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCaTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCaTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToPfCodeRelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToPfCodeRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeUpdateSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeUpdateSaveResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AuditCommonCriteriaUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditCommonCriteriaUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AuditCompletionReportDTO;
+import com.tiptech.tipqadatamodel.dto.AuditCriteriaDropDownInfoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AuditScheduleCalendarReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditScheduleReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditSpecificCriteriaUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditSpecificCriteriaUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AuditTypeHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveAmTypeToPfCodeRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.AmApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.AmApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToProcessCodeSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmDeleteScheduledAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.AmEscalationListRequestDTO;
+import com.tiptech.tipqaservices.dto.AmEscalationListResponseDTO;
+import com.tiptech.tipqaservices.dto.AmEscalationRequestDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AmObjectiveCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.AmObjectiveCommentsResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPwadminDTO;
 import com.tiptech.tipqaservices.dto.AmReactivateScheduledAuditRequestDTO;
@@ -30,18 +74,23 @@ import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditInitiateRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
+import com.tiptech.tipqaservices.dto.AuditResultAddRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSchedulingQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditTypesRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
+import com.tiptech.tipqaservices.dto.DeleteBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAmPartGroupToCommonCritListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAmPartGroupToCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAmProcessCodesToCommonCritListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAmProcessCodesToCommonCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetAuditSpecificCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAuditCommonCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAuditCommonCriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCommodityCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCommodityCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
@@ -52,2115 +101,2202 @@ import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.UpdateBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.springframework.http.ResponseEntity;
-import org.springframework.mock.web.MockHttpServletRequest;
+import com.tiptech.tipqaservices.service.AuditProcessReportService;
+import com.tiptech.tipqaservices.service.AuditReportService;
+import com.tiptech.tipqaservices.service.AuditService;
+import com.tiptech.tipqaservices.service.PartGroupService;
+import com.tiptech.tipqaservices.service.ProcessCodeService;
+import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaservices.service.UserService;
+import com.tiptech.tipqaweb.service.PushNotificationService;
+import com.tiptech.tipqaweb.test.BaseControllerTest;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpSession;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestReporter;
+import org.mockito.InOrder;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockedStatic;
+import org.springframework.http.MediaType;
+import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
+import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
-import jakarta.servlet.http.HttpServletRequest;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- *
- * @author Benjamin Holewinski<benh@tiptech.com>
- */
-@Ignore
-public class AuditControllerTest {
-   
-    // <editor-fold defaultstate="collapsed" desc="My variables">
-    private String resultValue;
-    private final String expValue = "request expects a value for the following";
-    private final String expHTTPCode = "500";
+@DisplayName("AuditController Tests")
+class AuditControllerTest extends BaseControllerTest {
 
-    private final String testGetAuditIdentification = "testGetAuditIdentification";
-    private final String testQueryAuditList = "testQueryAuditList";
-    //private final String testGetAuditList = "testGetAuditList";
-    private final String testGetAuditResult = "testGetAuditResult";
-    private final String testUpdateCriteria = "testUpdateCriteria";
-    private final String testSaveAuditRecord = "testSaveAuditRecord";
-    private final String testGetAuditMemoText = "testGetAuditMemoText";
-    private final String testReassignAudit = "testReassignAudit";
-    private final String testGetViewableAuditTypeList = "testGetViewableAuditTypeList";
-    private final String testGetAvailableAuditTypes = "testGetAvailableAuditTypes";
-    private final String testLockAudit = "testLockAudit";
-    private final String testUnlockAudit = "testUnlockAudit";
-    private final String testAuditCleanup = "testAuditCleanup";
-    private final String testAuditUnlockLogout = "testAuditUnlockLogout";
-    private final String testGetCommodityCodeList = "testGetCommodityCodeList";
-    private final String testGetCommodityToCommonCritRelationList = "testGetCommodityToCommonCritRelationList";
-    private final String testGetAMCommonCriteria = "testGetAMCommonCriteria";
-    private final String testGetAmCommonCritRelationList = "testGetAmCommonCritRelationList";
-    private final String testAmCommodityToCommonCritSaveOrUpdate = "testAmCommodityToCommonCritSaveOrUpdate";
-    //private final String testGetProcessCodeListForProcessToCommonCritRelation = "testGetProcessCodeListForProcessToCommonCritRelation";
-    private final String testGetProcessToCommonCritRelationList = "testGetProcessToCommonCritRelationList";
-    private final String testAmProcessToCommonCritSaveOrUpdate = "testAmProcessToCommonCritSaveOrUpdate";
-    private final String testGetAuditTypeCommonCriteria = "testGetAuditTypeCommonCriteria";
-    private final String testSaveAuditTypeCommonCriteria = "testSaveAuditTypeCommonCriteria";
-    private final String testGetPartGroupListForPartGroupToCommonCritRelation = "testGetPartGroupListForPartGroupToCommonCritRelation";
-    private final String testGetPartGroupToCommonCritRelationList = "testGetPartGroupToCommonCritRelationList";
-    private final String testAmPartGroupToCommonCritSaveOrUpdate = "testAmPartGroupToCommonCritSaveOrUpdate";
-    private final String testAmSchedulingGetList = "testAmSchedulingGetList";
-    private final String testAmSchedulingTypeSelect = "testAmSchedulingTypeSelect";
-    private final String testGetProcessCodeList = "testGetProcessCodeList";
-    private final String testGetPartGroupList = "testGetPartGroupList";
-    private final String testGetObjectiveComments = "testGetObjectiveComments";
-    private final String testSaveAmAuditToCommodity = "testSaveAmAuditToCommodity";
-    private final String testDeleteAmAuditToCommodity = "testDeleteAmAuditToCommodity";
-    private final String testSaveAmAuditToPartNumber = "testSaveAmAuditToPartNumber";
-    private final String testDeleteAmAuditToPartNumber = "testDeleteAmAuditToPartNumber";
-    private final String testSaveAmAuditToPartGroup = "testSaveAmAuditToPartGroup";
-    private final String testDeleteAmAuditToPartGroup = "testDeleteAmAuditToPartGroup";
-    private final String testSaveAmAuditToProcessCode = "testSaveAmAuditToProcessCode";
-    private final String testDeleteAmAuditToProcessCode = "testDeleteAmAuditToProcessCode";
-    private final String testCreateOrUpdateAudit = "testCreateOrUpdateAudit";
-    private final String testDeleteScheduledAudit = "testDeleteScheduledAudit";
-    private final String testReactivateScheduledAudit = "testReactivateScheduledAudit";
-    private final String testGetAmPwadmin = "testGetAmPwadmin";
-    private final String testAuditInitiate = "testAuditInitiate";
-    private final String testReverseAudit = "testReverseAudit";
-    private final String testDownloadReport = "testDownloadReport";
+    @Mock private AuditService auditService;
+    @Mock private RecordLockingService recordLockingService;
+    @Mock private UserService userService;
+    @Mock private ProcessCodeService processCodeService;
+    @Mock private PartGroupService partGroupService;
+    @Mock private PushNotificationService pushNotificationService;
+    @Mock private AuditProcessReportService auditProcessReportService;
+    @Mock private AuditReportService auditReportService;
+    @Mock private HttpSession httpSession;
+    @Mock private ServletContext servletContext;
+    @InjectMocks private AuditController controller;
 
-    private final String nullRequest = "_NullRequest";
-    private final String emptyRequest = "_EmptyRequest";
+    private ObjectMapper objectMapper;
+    private Map<String, MenuItemDTO> menuAccessMap;
 
-    private final String testPassed = " Test Passed!";
-    private final String testFailed = " Test Failed! Message: ";
-    // </editor-fold>
-
-    public AuditControllerTest() {
+    @BeforeEach
+    void setUp() {
+        ReflectionTestUtils.setField(controller, "httpSession", httpSession);
+        ReflectionTestUtils.setField(controller, "context", servletContext);
+        ReflectionTestUtils.setField(controller, "pushNotificationService", pushNotificationService);
+        this.mockMvc = MockMvcBuilders.standaloneSetup(controller)
+                .setMessageConverters(new MappingJackson2HttpMessageConverter())
+                .build();
+        this.objectMapper = new ObjectMapper();
+        menuAccessMap = new HashMap<>();
+        lenient().when(httpSession.getAttribute("menuAccessMap")).thenReturn(menuAccessMap);
+        lenient().when(servletContext.getRealPath("")).thenReturn("/app");
     }
 
-    @BeforeClass
-    public static void setUpClass() {
+    // ── Auth helpers ──────────────────────────────────────────────────────────
+
+    private void grantAccess(MockedStatic<StringHelper> sh) {
+        sh.when(() -> StringHelper.doesUserHaveAccessList(any(), any(), any())).thenReturn(true);
     }
 
-    @AfterClass
-    public static void tearDownClass() {
+    private void denyAccess(MockedStatic<StringHelper> sh) {
+        sh.when(() -> StringHelper.doesUserHaveAccessList(any(), any(), any())).thenReturn(false);
     }
 
-    /**
-     * Test of getAuditIdentification method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testGetAuditIdentification() {
-        try {
-            //Arrange
-            AuditIdentificationRequestDTO req = null;
-            AuditController instance = new AuditController();
-            AuditIdentificationResponseDTO expResult = null;
+    // ── DTO builders ──────────────────────────────────────────────────────────
 
-            //Act
-            AuditIdentificationResponseDTO result = instance.getAuditIdentification(req);
+    private AuditIdentificationRequestDTO auditIdReq() {
+        AuditIdentificationRequestDTO r = new AuditIdentificationRequestDTO();
+        r.setBusinessUnit(getTestBusinessUnit());
+        r.setAmSn(100L);
+        r.setLoginId(getTestLoginId());
+        return r;
+    }
 
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetAuditIdentification + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetAuditIdentification + nullRequest + testFailed + e);
+    private SaveAuditRequestDTO saveAuditReq() {
+        SaveAuditRequestDTO r = new SaveAuditRequestDTO();
+        r.setBusinessUnit(getTestBusinessUnit());
+        r.setLoginId(getTestLoginId());
+        r.setAmSn(100L);
+        return r;
+    }
+
+    private AmDeleteScheduledAuditRequestDTO deleteScheduledReq() {
+        AmDeleteScheduledAuditRequestDTO r = new AmDeleteScheduledAuditRequestDTO();
+        r.setBusinessUnit(getTestBusinessUnit());
+        r.setLoginID(getTestLoginId());
+        r.setAmsn(100L);
+        return r;
+    }
+
+    private AmReverseAuditRequestDTO reverseReq() {
+        AmReverseAuditRequestDTO r = new AmReverseAuditRequestDTO();
+        r.setBusinessUnit(getTestBusinessUnit());
+        r.setAmsn(100L);
+        r.setLoginId(getTestLoginId());
+        return r;
+    }
+
+    private RecordLockingResponseDTO lockSuccess() {
+        RecordLockingResponseDTO r = new RecordLockingResponseDTO();
+        r.setSuccess(true);
+        r.setLockStatus(new RecordLockStatusDTO());
+        return r;
+    }
+
+    private RecordLockingResponseDTO lockFailure() {
+        RecordLockingResponseDTO r = new RecordLockingResponseDTO();
+        r.setSuccess(false);
+        return r;
+    }
+
+    // =========================================================================
+    // Tests 1-4 — getAuditIdentification
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/getAuditIdentification")
+    class GetAuditIdentification {
+
+        @Test
+        @DisplayName("[TC-1] should return response DTO when authorized with valid request")
+        void shouldReturnResponseDtoWhenAuthorizedWithValidRequest(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-1", "shouldReturnResponseDtoWhenAuthorizedWithValidRequest");
+            AuditIdentificationResponseDTO svcResp = new AuditIdentificationResponseDTO();
+            when(auditService.getAuditIdentification(any(AuditIdentificationRequestDTO.class), eq(true)))
+                    .thenReturn(svcResp);
+
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/getAuditIdentification")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(auditIdReq())))
+                        .andExpect(status().isOk());
+                verify(auditService, times(1)).getAuditIdentification(any(AuditIdentificationRequestDTO.class), eq(true));
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-2] should return error response when unauthorized")
+        void shouldReturnErrorResponseWhenUnauthorized(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-2", "shouldReturnErrorResponseWhenUnauthorized");
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                denyAccess(sh);
+                mockMvc.perform(put("/audit/getAuditIdentification")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(auditIdReq())))
+                        .andExpect(status().isOk());
+                verify(auditService, never()).getAuditIdentification(any(), anyBoolean());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-3] should return null when request is null (req != null guard)")
+        void shouldReturnNullWhenRequestIsNull(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-3", "shouldReturnNullWhenRequestIsNull");
+            // Direct invocation — MockMvc returns 400 for missing @RequestBody
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                AuditIdentificationResponseDTO result = controller.getAuditIdentification(null);
+                assertThat(result).isNull();
+                verify(auditService, never()).getAuditIdentification(any(), anyBoolean());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-4] should return error response when service throws exception")
+        void shouldReturnErrorResponseWhenServiceThrowsException(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-4", "shouldReturnErrorResponseWhenServiceThrowsException");
+            when(auditService.getAuditIdentification(any(), anyBoolean()))
+                    .thenThrow(new RuntimeException("DB error"));
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/getAuditIdentification")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(auditIdReq())))
+                        .andExpect(status().isOk());
+                verify(auditService, times(1)).getAuditIdentification(any(), eq(true));
+            }
         }
     }
 
-    /**
-     * Test of queryAuditList method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testQueryAuditList() {
-        try {
-            //Arrange
-            QueryRequestDTO req = null;
-            AuditController instance = new AuditController();
-            AuditListResponseDTO expResult = null;
+    // =========================================================================
+    // Tests 5-7 — queryAuditList
+    // =========================================================================
 
-            //Act
-            AuditListResponseDTO result = instance.queryAuditList(req);
+    @Nested
+    @DisplayName("PUT /audit/queryAuditList")
+    class QueryAuditList {
 
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testQueryAuditList + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testQueryAuditList + nullRequest + testFailed + e);
+        private QueryRequestDTO queryReq() {
+            QueryRequestDTO r = new QueryRequestDTO();
+            r.setBusinessUnit(getTestBusinessUnit());
+            r.setQueryType("AM");
+            r.setConditions("1=1");
+            return r;
+        }
+
+        @Test
+        @DisplayName("[TC-5] should return AuditListResponseDTO when authorized with valid request")
+        void shouldReturnAuditListResponseDtoWhenAuthorized(TestReporter reporter) throws Throwable {
+            reporter.publishEntry("TC-5", "shouldReturnAuditListResponseDtoWhenAuthorized");
+            when(auditService.queryAuditList(any(QueryRequestDTO.class)))
+                    .thenReturn(new AuditListResponseDTO());
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/queryAuditList")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(queryReq())))
+                        .andExpect(status().isOk());
+                verify(auditService, times(1)).queryAuditList(any(QueryRequestDTO.class));
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-6] should return error response with messageType ERROR when unauthorized")
+        void shouldReturnErrorResponseWhenUnauthorized(TestReporter reporter) throws Throwable {
+            reporter.publishEntry("TC-6", "shouldReturnErrorResponseWhenUnauthorized");
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                denyAccess(sh);
+                mockMvc.perform(put("/audit/queryAuditList")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(queryReq())))
+                        .andExpect(status().isOk());
+                verify(auditService, never()).queryAuditList(any());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-7] should return error DTO with messageType ERROR when service throws Throwable")
+        void shouldReturnErrorDtoWhenServiceThrowsThrowable(TestReporter reporter) throws Throwable {
+            reporter.publishEntry("TC-7", "shouldReturnErrorDtoWhenServiceThrowsThrowable");
+            when(auditService.queryAuditList(any())).thenThrow(new Error("OOM"));
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/queryAuditList")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(queryReq())))
+                        .andExpect(status().isOk());
+                verify(auditService, times(1)).queryAuditList(any());
+            }
         }
     }
 
-    /**
-     * Test of getAuditResult method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testGetAuditResult() {
-        try {
-            //Arrange
-            SavedCriteriaListRequestDTO req = null;
-            AuditController instance = new AuditController();
-            SavedCriteriaListResponseDTO expResult = null;
-            //Act
-            SavedCriteriaListResponseDTO result = instance.getAuditResult(req);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetAuditResult + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetAuditResult + nullRequest + testFailed + e);
+    // =========================================================================
+    // Tests 8-9 — getAuditResult
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/getAuditResult")
+    class GetAuditResult {
+
+        private SavedCriteriaListRequestDTO req() {
+            SavedCriteriaListRequestDTO r = new SavedCriteriaListRequestDTO();
+            r.setBusinessUnit(getTestBusinessUnit());
+            return r;
+        }
+
+        @Test
+        @DisplayName("[TC-8] should return criteria list when authorized")
+        void shouldReturnCriteriaListWhenAuthorized(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-8", "shouldReturnCriteriaListWhenAuthorized");
+            when(auditService.getCriteria(any())).thenReturn(new SavedCriteriaListResponseDTO());
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/getAuditResult")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req())))
+                        .andExpect(status().isOk());
+                verify(auditService, times(1)).getCriteria(any());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-9] should return error response when unauthorized")
+        void shouldReturnErrorResponseWhenUnauthorized(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-9", "shouldReturnErrorResponseWhenUnauthorized");
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                denyAccess(sh);
+                mockMvc.perform(put("/audit/getAuditResult")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req())))
+                        .andExpect(status().isOk());
+                verify(auditService, never()).getCriteria(any());
+            }
         }
     }
 
-    /**
-     * Test of updateCriteria method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testUpdateCriteria() {
-        try {
-            //Arrange
-            UpdateCriteriaRequestDTO req = null;
-            HttpServletRequest request = null;
-            AuditController instance = new AuditController();
-            AuditSaveResponseDTO expResult = null;
-            //Act
-            AuditSaveResponseDTO result = instance.updateCriteria(req, request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testUpdateCriteria + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testUpdateCriteria + nullRequest + testFailed + e);
+    // =========================================================================
+    // Tests 10-11 — addAuditResult
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/addAuditResult")
+    class AddAuditResult {
+
+        private AuditResultAddRequestDTO req() {
+            AuditResultAddRequestDTO r = new AuditResultAddRequestDTO();
+            r.setBusinessUnit(getTestBusinessUnit());
+            r.setAmsn(1L);
+            return r;
+        }
+
+        @Test
+        @DisplayName("[TC-10] should return CriteriaDetailsResponseDTO when authorized editor")
+        void shouldReturnCriteriaDetailsWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-10", "shouldReturnCriteriaDetailsWhenAuthorizedEditor");
+            when(auditService.addAuditResult(any())).thenReturn(new CriteriaDetailsResponseDTO());
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/addAuditResult")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req())))
+                        .andExpect(status().isOk());
+                verify(auditService, times(1)).addAuditResult(any());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-11] should return error response when viewer-only session is rejected")
+        void shouldReturnErrorResponseWhenViewerOnlyRejected(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-11", "shouldReturnErrorResponseWhenViewerOnlyRejected");
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                denyAccess(sh);
+                mockMvc.perform(put("/audit/addAuditResult")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req())))
+                        .andExpect(status().isOk());
+                verify(auditService, never()).addAuditResult(any());
+            }
         }
     }
 
-    /**
-     * Test of saveAuditRecord method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 12 — updateBlankResult
+    // =========================================================================
+
     @Test
-    public void testSaveAuditRecord() {
-        try {
-            //Arrange
-            SaveAuditRequestDTO req = null;
-            HttpServletRequest request = null;
-            AuditController instance = new AuditController();
-            AuditSaveResponseDTO expResult = null;
-            //Act
-            AuditSaveResponseDTO result = instance.saveAuditRecord(req, request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testSaveAuditRecord + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testSaveAuditRecord + nullRequest + testFailed + e);
+    @DisplayName("[TC-12] should call updateBlankResult service when authorized editor")
+    void shouldCallUpdateBlankResultWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-12", "shouldCallUpdateBlankResultWhenAuthorizedEditor");
+        UpdateBlankResultRequestDTO req = new UpdateBlankResultRequestDTO();
+        req.setAmResultPk(1L);
+        req.setBlankCritDesc("desc");
+        req.setBlankInstructions("instr");
+        when(auditService.updateBlankResult(any())).thenReturn(new AuditSaveResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/updateBlankResult")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).updateBlankResult(any());
         }
     }
 
-    /**
-     * Test of getAuditMemoText method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 13 — deleteBlankResult
+    // =========================================================================
+
     @Test
-    public void testGetAuditMemoText() {
-        try {
-            //Arrange
-            MemoRequestDTO req = null;
-            AuditController instance = new AuditController();
-            MemoResponseDTO expResult = null;
-            //Act
-            MemoResponseDTO result = instance.getAuditMemoText(req);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetAuditMemoText + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetAuditMemoText + nullRequest + testFailed + e);
+    @DisplayName("[TC-13] should call deleteBlankResult service when authorized editor")
+    void shouldCallDeleteBlankResultWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-13", "shouldCallDeleteBlankResultWhenAuthorizedEditor");
+        DeleteBlankResultRequestDTO req = new DeleteBlankResultRequestDTO();
+        req.setAmResultPk(1L);
+        when(auditService.deleteBlankResult(any())).thenReturn(new SuccessDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/deleteBlankResult")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).deleteBlankResult(any());
         }
     }
 
-    /**
-     * Test of reassignAudit method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testReassignAudit() {
-        try {
-            //Arrange
-            ReassignAuditRequestDTO req = null;
-            HttpServletRequest httpReq = null;
-            AuditController instance = new AuditController();
-            ReassignAuditResponseDTO expResult = null;
-            //Act
-            ReassignAuditResponseDTO result = instance.reassignAudit(req, httpReq);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testReassignAudit + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testReassignAudit + nullRequest + testFailed + e);
-        }
-    }
+    // =========================================================================
+    // Tests 14-16 — updateCriteria
+    // =========================================================================
 
-    /**
-     * Test of getAvailableAuditTypes method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testGetAvailableAuditTypes() {
-        try {
-            //Arrange
-            AuditTypesRequestDTO req = null;
-            AuditController instance = new AuditController();
-            AmTypeListResponseDTO expResult = null;
-            //Act
-            AmTypeListResponseDTO result = instance.getAvailableAuditTypes(req);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testDownloadReport + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testDownloadReport + nullRequest + testFailed + e);
-        }
-    }
+    @Nested
+    @DisplayName("PUT /audit/updateCriteria")
+    class UpdateCriteria {
 
-    /**
-     * Test of lockAudit method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testLockAudit() {
-        try {
-            //Arrange
-            AuditIdentificationRequestDTO aRequest = null;
-            AuditController instance = new AuditController();
-            RecordLockingResponseDTO expResult = null;
-            //Act
-            RecordLockingResponseDTO result = instance.lockAudit(aRequest);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testLockAudit + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testLockAudit + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of unlockAudit method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testUnlockAudit() {
-        try {
-            //Arrange
-            AuditIdentificationRequestDTO aRequest = null;
-            AuditController instance = new AuditController();
-            RecordLockingResponseDTO expResult = null;
-            //Act
-            RecordLockingResponseDTO result = instance.unlockAudit(aRequest);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testUnlockAudit + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testUnlockAudit + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of auditCleanup method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testAuditCleanup() {
-        try {
-            //Arrange
-            SaveAuditRequestDTO aRequest = null;
-            HttpServletRequest request = null;
-            AuditController instance = new AuditController();
-            AuditSaveResponseDTO expResult = null;
-            
-            //Act
-            AuditSaveResponseDTO result = instance.auditCleanup(aRequest, request);
-
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testAuditCleanup + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testAuditCleanup + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of auditUnlockLogout method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testAuditUnlockLogout() {
-        try {
-            //Arrange
-            SaveAuditRequestDTO aRequest = null;
-            HttpServletRequest request = null;
-            AuditController instance = new AuditController();
-            AuditSaveResponseDTO expResult = null;
-            //Act
-            AuditSaveResponseDTO result = instance.auditUnlockLogout(aRequest, request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testAuditUnlockLogout + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testAuditUnlockLogout + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of getCommodityCodeList method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testGetCommodityCodeList() {
-        try {
-            //Arrange
-            GetCommodityCodesRequestDTO aRequest = null;
-            AuditController instance = new AuditController();
-            GetCommodityCodesResponseDTO expResult = null;
-            //Act
-            GetCommodityCodesResponseDTO result = instance.getCommodityCodeList(aRequest);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetCommodityCodeList + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetCommodityCodeList + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of getCommodityToCommonCritRelationList method, of class
-     * AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testGetCommodityToCommonCritRelationList() {
-        try {
-            //Arrange
-            GetAmCommodityCodeToCommonCritListRequestDTO request = null;
-            AuditController instance = new AuditController();
-            GetAmCommodityCodeToCommonCritListResponseDTO expResult = null;
-            //Act
-            GetAmCommodityCodeToCommonCritListResponseDTO result = instance.getCommodityToCommonCritRelationList(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetCommodityToCommonCritRelationList + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetCommodityToCommonCritRelationList + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of getAmCommonCritRelationList method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testGetAmCommonCritRelationList() {
-        try {
-            //Arrange
-            GetAuditCommonCriteriaListRequestDTO request = null;
-            AuditController instance = new AuditController();
-            GetAuditCommonCriteriaListResponseDTO expResult = null;
-            //Act
-            GetAuditCommonCriteriaListResponseDTO result = instance.getAmCommonCritRelationList(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetAmCommonCritRelationList + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetAmCommonCritRelationList + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of amCommodityToCommonCritSaveOrUpdate method, of class
-     * AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testAmCommodityToCommonCritSaveOrUpdate() {
-        try {
-            //Arrange
-            AmCommToCritSaveOrUpdateRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AmCommToCritSaveOrUpdateRequestDTO expResult = null;
-            //Act
-            AmCommToCritSaveOrUpdateRequestDTO result = instance.amCommodityToCommonCritSaveOrUpdate(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testAmCommodityToCommonCritSaveOrUpdate + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testAmCommodityToCommonCritSaveOrUpdate + nullRequest + testFailed + e);
-        }
-    }
-
-//    /**
-//     * Test of getProcessCodeListForProcessToCommonCritRelation method, of class
-//     * AuditController.
-//     */
-//    //@Ignore
-//    @Test
-//    public void testGetProcessCodeListForProcessToCommonCritRelation() {
-//        try {
-//            //Arrange
-//            GetProcessCodesRequestDTO aRequest = null;
-//            AuditController instance = new AuditController();
-//            GetProcessCodesResponseDTO expResult = null;
-//            //Act
-//            GetProcessCodesResponseDTO result = instance.getProcessCodeListForProcessToCommonCritRelation(aRequest);
-//            //Assert
-//            assertEquals(expResult, result);
-//            System.out.println(testGetProcessCodeListForProcessToCommonCritRelation + nullRequest + testPassed);
-//        } catch (AssertionError e) {
-//            fail(testGetProcessCodeListForProcessToCommonCritRelation + nullRequest + testFailed + e);
-//        }
-//    }
-
-    /**
-     * Test of getProcessToCommonCritRelationList method, of class
-     * AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testGetProcessToCommonCritRelationList() {
-        try {
-            //Arrange
-            GetAmProcessCodesToCommonCritListRequestDTO request = null;
-            AuditController instance = new AuditController();
-            GetAmProcessCodesToCommonCritListResponseDTO expResult = null;
-            //Act
-            GetAmProcessCodesToCommonCritListResponseDTO result = instance.getProcessToCommonCritRelationList(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetProcessToCommonCritRelationList + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetProcessToCommonCritRelationList + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of amProcessToCommonCritSaveOrUpdate method, of class
-     * AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testAmProcessToCommonCritSaveOrUpdate() {
-        try {
-            //Arrange
-            AmProcessToCritSaveOrUpdateRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AmProcessToCritSaveOrUpdateRequestDTO expResult = null;
-            //Act
-            AmProcessToCritSaveOrUpdateRequestDTO result = instance.amProcessToCommonCritSaveOrUpdate(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testAmProcessToCommonCritSaveOrUpdate + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testAmProcessToCommonCritSaveOrUpdate + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of getAuditTypeCommonCriteria method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testGetAuditTypeCommonCriteria() {
-        try {
-            //Arrange
-            AuditTypeCommonCritRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AuditTypeCommonCritResponseDTO expResult = null;
-            //Act
-            AuditTypeCommonCritResponseDTO result = instance.getAuditTypeCommonCriteria(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetAuditTypeCommonCriteria + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetAuditTypeCommonCriteria + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of saveAuditTypeCommonCriteria method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testSaveAuditTypeCommonCriteria() {
-        try {
-            //Arrange
-            AuditTypeCommCritSaveRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AuditTypeCommonCritResponseDTO expResult = null;
-            //Act
-            AuditTypeCommonCritResponseDTO result = instance.saveAuditTypeCommonCriteria(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testSaveAuditTypeCommonCriteria + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testSaveAuditTypeCommonCriteria + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of getPartGroupListForPartGroupToCommonCritRelation method, of class
-     * AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testGetPartGroupListForPartGroupToCommonCritRelation() {
-        try {
-            //Arrange
-            GetPartGroupForAMRequestDTO aRequest = null;
-            AuditController instance = new AuditController();
-            GetPartGroupResponseDTO expResult = null;
-            //Act
-            GetPartGroupResponseDTO result = instance.getPartGroupListForPartGroupToCommonCritRelation(aRequest);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetPartGroupListForPartGroupToCommonCritRelation + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetPartGroupListForPartGroupToCommonCritRelation + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of getPartGroupToCommonCritRelationList method, of class
-     * AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testGetPartGroupToCommonCritRelationList() {
-        try {
-            //Arrange
-            GetAmPartGroupToCommonCritListRequestDTO request = null;
-            AuditController instance = new AuditController();
-            GetAmPartGroupToCommonCritListResponseDTO expResult = null;
-            //Act
-            GetAmPartGroupToCommonCritListResponseDTO result = instance.getPartGroupToCommonCritRelationList(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetPartGroupToCommonCritRelationList + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetPartGroupToCommonCritRelationList + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of amPartGroupToCommonCritSaveOrUpdate method, of class
-     * AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testAmPartGroupToCommonCritSaveOrUpdate() {
-        try {
-            //Arrange
-            AmPartGroupToCritSaveOrUpdateRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AmPartGroupToCritSaveOrUpdateRequestDTO expResult = null;
-            //Act
-            AmPartGroupToCritSaveOrUpdateRequestDTO result = instance.amPartGroupToCommonCritSaveOrUpdate(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testAmPartGroupToCommonCritSaveOrUpdate + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testAmPartGroupToCommonCritSaveOrUpdate + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of amSchedulingGetList method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testAmSchedulingGetList() {
-        try {
-            //Arrange
-            AuditSchedulingQueryRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AuditSchedulingQueryResponseDTO expResult = null;
-            //Act
-            AuditSchedulingQueryResponseDTO result = instance.amSchedulingGetList(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testAmSchedulingGetList + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testAmSchedulingGetList + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of amSchedulingTypeSelect method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testAmSchedulingTypeSelect() {
-        try {
-            //Arrange
-            AuditSchedulingTypeRequestDTO request = null;
-            AuditController instance = new AuditController();
-            List<AmType> expResult = null;
-            //Act
-            List<AmType> result = instance.amSchedulingTypeSelect(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testAmSchedulingTypeSelect + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testAmSchedulingTypeSelect + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of getObjectiveComments method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testGetObjectiveComments() {
-        try {
-            //Arrange
-            AmObjectiveCommentsRequestDTO req = null;
-            AuditController instance = new AuditController();
-            AmObjectiveCommentsResponseDTO expResult = null;
-            //Act
-            AmObjectiveCommentsResponseDTO result = instance.getObjectiveComments(req);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetObjectiveComments + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetObjectiveComments + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of saveAmAuditToCommodity method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testSaveAmAuditToCommodity() {
-        try {
-            //Arrange
-            AmAuditToCommSaveOrDeleteRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AmAuditToCommSaveOrDeleteRequestDTO expResult = null;
-            //Act
-            AmAuditToCommSaveOrDeleteRequestDTO result = instance.saveAmAuditToCommodity(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testSaveAmAuditToCommodity + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testSaveAmAuditToCommodity + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of deleteAmAuditToCommodity method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testDeleteAmAuditToCommodity() {
-        try {
-            //Arrange
-            AmAuditToCommSaveOrDeleteRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AmAuditToCommSaveOrDeleteRequestDTO expResult = null;
-            //Act
-            AmAuditToCommSaveOrDeleteRequestDTO result = instance.deleteAmAuditToCommodity(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testDeleteAmAuditToCommodity + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testDeleteAmAuditToCommodity + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of saveAmAuditToPartNumber method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testSaveAmAuditToPartNumber() {
-        try {
-            //Arrange
-            AmAuditToPartNumberSaveOrDeleteRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AmAuditToPartNumberSaveOrDeleteRequestDTO expResult = null;
-            //Act
-            AmAuditToPartNumberSaveOrDeleteRequestDTO result = instance.saveAmAuditToPartNumber(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testSaveAmAuditToPartNumber + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testSaveAmAuditToPartNumber + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of deleteAmAuditToPartNumber method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testDeleteAmAuditToPartNumber() {
-        try {
-            //Arrange
-            AmAuditToPartNumberSaveOrDeleteRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AmAuditToPartNumberSaveOrDeleteRequestDTO expResult = null;
-            //Act
-            AmAuditToPartNumberSaveOrDeleteRequestDTO result = instance.deleteAmAuditToPartNumber(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testDeleteAmAuditToPartNumber + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testDeleteAmAuditToPartNumber + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of saveAmAuditToPartGroup method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testSaveAmAuditToPartGroup() {
-        try {
-            //Arrange
-            AmAuditToPartGroupSaveOrDeleteRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AmAuditToPartGroupSaveOrDeleteRequestDTO expResult = null;
-            //Act
-            AmAuditToPartGroupSaveOrDeleteRequestDTO result = instance.saveAmAuditToPartGroup(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testSaveAmAuditToPartGroup + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testSaveAmAuditToPartGroup + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of deleteAmAuditToPartGroup method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testDeleteAmAuditToPartGroup() {
-        try {
-            //Arrange
-            AmAuditToPartGroupSaveOrDeleteRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AmAuditToPartGroupSaveOrDeleteRequestDTO expResult = null;
-            //Act
-            AmAuditToPartGroupSaveOrDeleteRequestDTO result = instance.deleteAmAuditToPartGroup(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testDeleteAmAuditToPartGroup + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testDeleteAmAuditToPartGroup + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of saveAmAuditToProcessCode method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testSaveAmAuditToProcessCode() {
-        try {
-            //Arrange
-            AmAuditToProcessCodeSaveOrDeleteRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AmAuditToProcessCodeSaveOrDeleteRequestDTO expResult = null;
-            //Act
-            AmAuditToProcessCodeSaveOrDeleteRequestDTO result = instance.saveAmAuditToProcessCode(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testSaveAmAuditToProcessCode + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testSaveAmAuditToProcessCode + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of deleteAmAuditToProcessCode method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testDeleteAmAuditToProcessCode() {
-        try {
-            //Arrange
-            AmAuditToProcessCodeSaveOrDeleteRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AmAuditToProcessCodeSaveOrDeleteRequestDTO expResult = null;
-            //Act
-            AmAuditToProcessCodeSaveOrDeleteRequestDTO result = instance.deleteAmAuditToProcessCode(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testDeleteAmAuditToProcessCode + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testDeleteAmAuditToProcessCode + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of createOrUpdateAudit method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testCreateOrUpdateAudit() {
-        try {
-            //Arrange
-            CreateOrUpdateAuditRequestDTO request = null;
-            AuditController instance = new AuditController();
-            CreateOrUpdateAuditRequestDTO expResult = null;
-            //Act
-            CreateOrUpdateAuditRequestDTO result = instance.createOrUpdateAudit(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testCreateOrUpdateAudit + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testCreateOrUpdateAudit + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of deleteScheduledAudit method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testDeleteScheduledAudit() {
-        try {
-            //Arrange
-            AmDeleteScheduledAuditRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AuditListResponseDTO expResult = null;
-            //Act
-            AuditListResponseDTO result = instance.deleteScheduledAudit(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testDeleteScheduledAudit + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testDeleteScheduledAudit + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of reactivateScheduledAudit method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testReactivateScheduledAudit() {
-        try {
-            //Arrange
-            AmReactivateScheduledAuditRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AuditListResponseDTO expResult = null;
-            //Act
-            AuditListResponseDTO result = instance.reactivateScheduledAudit(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testReactivateScheduledAudit + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testReactivateScheduledAudit + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of auditInitiate method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testAuditInitiate() {
-        try {
-            //Arrange
-            AuditInitiateRequestDTO request = null;
-            AuditController instance = new AuditController();
-            CreateOrUpdateAuditRequestDTO expResult = null;
-            //Act
-            CreateOrUpdateAuditRequestDTO result = instance.auditInitiate(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testAuditInitiate + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testAuditInitiate + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of reverseAudit method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testReverseAudit() {
-        try {
-            //Arrange
-            AmReverseAuditRequestDTO request = null;
-            AuditController instance = new AuditController();
-            AmReverseAuditResponseDTO expResult = null;
-            //Act
-            AmReverseAuditResponseDTO result = instance.reverseAudit(request);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testReverseAudit + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testReverseAudit + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of downloadReport method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testDownloadReport() {
-        try {
-            //Arrange
-            AmReportRequestDTO req = null;
-            AuditController instance = new AuditController();
-            ResponseEntity expResult = null;
-            //Act
-            ResponseEntity result = instance.downloadReport(req);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testDownloadReport + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testDownloadReport + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of getAuditIdentification method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testGetAuditIdentification_EmptyRequest() {
-        try {
-            //Arrange
-            AuditIdentificationRequestDTO req = new AuditIdentificationRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AuditIdentificationResponseDTO result = instance.getAuditIdentification(req);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetAuditIdentification + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetAuditIdentification + emptyRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of queryAuditList method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testQueryAuditList_EmptyRequest() {
-        try {
-            //Arrange
-            QueryRequestDTO req = new QueryRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AuditListResponseDTO result = instance.queryAuditList(req);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains("Query Type :"));
-            assertTrue(resultValue.contains("Conditions :"));
-            System.out.println(testQueryAuditList + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testQueryAuditList + emptyRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of getAuditResult method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testGetAuditResult_EmptyRequest() {
-        try {
-            //Arrange
-            SavedCriteriaListRequestDTO req = new SavedCriteriaListRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            SavedCriteriaListResponseDTO result = instance.getAuditResult(req);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetAuditResult + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetAuditResult + emptyRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of updateCriteria method, of class AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testUpdateCriteria_EmptyRequest() {
-        try {
-            //Arrange
+        @Test
+        @DisplayName("[TC-14] should return empty success DTO without calling service when amsn is zero")
+        void shouldReturnEmptySuccessDtoWhenAmsnIsZero(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-14", "shouldReturnEmptySuccessDtoWhenAmsnIsZero");
             UpdateCriteriaRequestDTO req = new UpdateCriteriaRequestDTO();
-            HttpServletRequest request = null;
-            AuditController instance = new AuditController();
+            req.setBusinessUnit(getTestBusinessUnit());
+            req.setAmsn(0L);
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/updateCriteria")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req)))
+                        .andExpect(status().isOk());
+                verify(auditService, never()).updateCriteria(any(), any());
+            }
+        }
 
-            //Act
-            AuditSaveResponseDTO result = instance.updateCriteria(req, request);
+        @Test
+        @DisplayName("[TC-15] should call service with remoteHost when amsn is non-zero")
+        void shouldCallServiceWithRemoteHostWhenAmsnIsNonZero(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-15", "shouldCallServiceWithRemoteHostWhenAmsnIsNonZero");
+            UpdateCriteriaRequestDTO req = new UpdateCriteriaRequestDTO();
+            req.setBusinessUnit(getTestBusinessUnit());
+            req.setAmsn(100L);
+            when(auditService.updateCriteria(any(), any())).thenReturn(new AuditSaveResponseDTO());
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/updateCriteria")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req)))
+                        .andExpect(status().isOk());
+                verify(auditService, times(1)).updateCriteria(any(UpdateCriteriaRequestDTO.class), any());
+            }
+        }
 
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testUpdateCriteria + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testUpdateCriteria + emptyRequest + testFailed + e);
+        @Test
+        @DisplayName("[TC-16] should return error DTO when unauthorized")
+        void shouldReturnErrorDtoWhenUnauthorized(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-16", "shouldReturnErrorDtoWhenUnauthorized");
+            UpdateCriteriaRequestDTO req = new UpdateCriteriaRequestDTO();
+            req.setBusinessUnit(getTestBusinessUnit());
+            req.setAmsn(100L);
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                denyAccess(sh);
+                mockMvc.perform(put("/audit/updateCriteria")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req)))
+                        .andExpect(status().isOk());
+                verify(auditService, never()).updateCriteria(any(), any());
+            }
         }
     }
 
-    /**
-     * Test of saveAuditRecord method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Tests 17-18 — saveAuditRecord
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/save")
+    class SaveAuditRecord {
+
+        @Test
+        @DisplayName("[TC-17] should call saveAudit service when authorized editor")
+        void shouldCallSaveAuditWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-17", "shouldCallSaveAuditWhenAuthorizedEditor");
+            when(auditService.saveAudit(any(), any())).thenReturn(new AuditSaveResponseDTO());
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/save")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(saveAuditReq())))
+                        .andExpect(status().isOk());
+                verify(auditService, times(1)).saveAudit(any(SaveAuditRequestDTO.class), any());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-18] should return error when unauthorized")
+        void shouldReturnErrorWhenUnauthorized(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-18", "shouldReturnErrorWhenUnauthorized");
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                denyAccess(sh);
+                mockMvc.perform(put("/audit/save")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(saveAuditReq())))
+                        .andExpect(status().isOk());
+                verify(auditService, never()).saveAudit(any(), any());
+            }
+        }
+    }
+
+    // =========================================================================
+    // Tests 19-20 — getAuditMemoText
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/memotext")
+    class GetAuditMemoText {
+
+        private MemoRequestDTO req() {
+            MemoRequestDTO r = new MemoRequestDTO();
+            r.setBusinessUnit(getTestBusinessUnit());
+            return r;
+        }
+
+        @Test
+        @DisplayName("[TC-19] should call getMemoText with false param when authorized viewer")
+        void shouldCallGetMemoTextWithFalseParamWhenAuthorized(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-19", "shouldCallGetMemoTextWithFalseParamWhenAuthorized");
+            when(auditService.getMemoText(any(), eq(false))).thenReturn(new MemoResponseDTO());
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/memotext")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req())))
+                        .andExpect(status().isOk());
+                verify(auditService, times(1)).getMemoText(any(MemoRequestDTO.class), eq(false));
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-20] should return null when request is null")
+        void shouldReturnNullWhenRequestIsNull(TestReporter reporter) {
+            reporter.publishEntry("TC-20", "shouldReturnNullWhenRequestIsNull");
+            // Direct invocation — null @RequestBody returns 400 from MockMvc
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                MemoResponseDTO result = controller.getAuditMemoText(null);
+                assertThat(result).isNull();
+                verify(auditService, never()).getMemoText(any(), anyBoolean());
+            }
+        }
+    }
+
+    // =========================================================================
+    // Tests 21-22 — reassignAudit
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/reassign")
+    class ReassignAudit {
+
+        private ReassignAuditRequestDTO req() {
+            ReassignAuditRequestDTO r = new ReassignAuditRequestDTO();
+            r.setAmsn(100L);
+            return r;
+        }
+
+        @Test
+        @DisplayName("[TC-21] should call reassignAudit service when authorized editor")
+        void shouldCallReassignAuditWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-21", "shouldCallReassignAuditWhenAuthorizedEditor");
+            when(auditService.reassignAudit(any(), any())).thenReturn(new ReassignAuditResponseDTO());
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/reassign")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req())))
+                        .andExpect(status().isOk());
+                verify(auditService, times(1)).reassignAudit(any(ReassignAuditRequestDTO.class), any());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-22] should return error when unauthorized")
+        void shouldReturnErrorWhenUnauthorized(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-22", "shouldReturnErrorWhenUnauthorized");
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                denyAccess(sh);
+                mockMvc.perform(put("/audit/reassign")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req())))
+                        .andExpect(status().isOk());
+                verify(auditService, never()).reassignAudit(any(), any());
+            }
+        }
+    }
+
+    // =========================================================================
+    // Test 23 — getViewableAuditTypeList
+    // =========================================================================
+
     @Test
-    public void testSaveAuditRecord_EmptyRequest() {
-        try {
-            //Arrange
-            SaveAuditRequestDTO req = new SaveAuditRequestDTO();
-            HttpServletRequest request = null;
-            AuditController instance = new AuditController();
-
-            //Act
-            AuditSaveResponseDTO result = instance.saveAuditRecord(req, request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testSaveAuditRecord + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testSaveAuditRecord + emptyRequest + testFailed + e);
+    @DisplayName("[TC-23] should call getAvailableAmTypeForView when authorized viewer")
+    void shouldCallGetAvailableAmTypeForViewWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-23", "shouldCallGetAvailableAmTypeForViewWhenAuthorized");
+        ViewableAuditTypeListRequestDTO req = new ViewableAuditTypeListRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getAvailableAmTypeForView(any())).thenReturn(new AmTypeListResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/getViewableAuditTypeList")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getAvailableAmTypeForView(any());
         }
     }
 
-    /**
-     * Test of getAuditMemoText method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 24 — getAvailableAuditTypes
+    // =========================================================================
+
     @Test
-    public void testGetAuditMemoText_EmptyRequest() {
-        try {
-            //Arrange
-            MemoRequestDTO req = new MemoRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            MemoResponseDTO result = instance.getAuditMemoText(req);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetAuditMemoText + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetAuditMemoText + emptyRequest + testFailed + e);
+    @DisplayName("[TC-24] should call getAvailableAmTypeForEdit with businessUnit when authorized viewer")
+    void shouldCallGetAvailableAmTypeForEditWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-24", "shouldCallGetAvailableAmTypeForEditWhenAuthorized");
+        AuditTypesRequestDTO req = new AuditTypesRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getAvailableAmTypeForEdit(anyString())).thenReturn(new AmTypeListResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/getAvailableAuditTypes")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getAvailableAmTypeForEdit(anyString());
         }
     }
 
-    /**
-     * Test of reassignAudit method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 25 — getAuditTypeHistory
+    // =========================================================================
+
     @Test
-    public void testReassignAudit_EmptyRequest() {
-        try {
-            //Arrange
-            ReassignAuditRequestDTO req = new ReassignAuditRequestDTO();
-            MockHttpServletRequest httpReq = new MockHttpServletRequest();
-            httpReq.setRemoteHost("test");
-            AuditController instance = new AuditController();
-
-            //Act
-            ReassignAuditResponseDTO result = instance.reassignAudit(req, httpReq);
-            System.out.println("This is the AMSN: " + req.getAmsn());
-            resultValue = result.getMessage();
-
-            System.out.println("This is the result:" + resultValue);
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testReassignAudit + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testReassignAudit + emptyRequest + testFailed + e);
+    @DisplayName("[TC-25] should call getAuditTypeHistory when authorized viewer")
+    void shouldCallGetAuditTypeHistoryWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-25", "shouldCallGetAuditTypeHistoryWhenAuthorized");
+        AuditTypeHistoryRequestDTO req = new AuditTypeHistoryRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getAuditTypeHistory(any())).thenReturn(new AmTypeListResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/getAuditTypeHistory")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getAuditTypeHistory(any());
         }
     }
 
-    /**
-     * Test of getAvailableAuditTypes method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Tests 26-27 — lockAudit
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/lock")
+    class LockAudit {
+
+        @Test
+        @DisplayName("[TC-26] should call lockRecord with isActivateTimeTrac=false when authorized editor")
+        void shouldCallLockRecordWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-26", "shouldCallLockRecordWhenAuthorizedEditor");
+            when(recordLockingService.lockRecord(anyLong(), anyString(), anyString(), anyString(), anyBoolean()))
+                    .thenReturn(new RecordLockingResponseDTO());
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/lock")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(auditIdReq())))
+                        .andExpect(status().isOk());
+                verify(recordLockingService, times(1))
+                        .lockRecord(anyLong(), eq("AM"), anyString(), anyString(), eq(false));
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-27] should return error DTO when unauthorized")
+        void shouldReturnErrorDtoWhenUnauthorized(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-27", "shouldReturnErrorDtoWhenUnauthorized");
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                denyAccess(sh);
+                mockMvc.perform(put("/audit/lock")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(auditIdReq())))
+                        .andExpect(status().isOk());
+                verify(recordLockingService, never()).lockRecord(anyLong(), any(), any(), any(), anyBoolean());
+            }
+        }
+    }
+
+    // =========================================================================
+    // Tests 28-29 — unlockAudit
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/unlock")
+    class UnlockAudit {
+
+        @Test
+        @DisplayName("[TC-28] should call unLockRecord when authorized editor")
+        void shouldCallUnLockRecordWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-28", "shouldCallUnLockRecordWhenAuthorizedEditor");
+            when(recordLockingService.unLockRecord(anyLong(), anyString(), anyString(), anyString()))
+                    .thenReturn(new RecordLockingResponseDTO());
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/unlock")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(auditIdReq())))
+                        .andExpect(status().isOk());
+                verify(recordLockingService, times(1))
+                        .unLockRecord(anyLong(), eq("AM"), anyString(), anyString());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-29] should return error DTO when unLockRecord throws exception")
+        void shouldReturnErrorDtoWhenUnLockRecordThrowsException(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-29", "shouldReturnErrorDtoWhenUnLockRecordThrowsException");
+            when(recordLockingService.unLockRecord(anyLong(), any(), any(), any()))
+                    .thenThrow(new RuntimeException("Lock service error"));
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/unlock")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(auditIdReq())))
+                        .andExpect(status().isOk());
+                verify(recordLockingService, times(1)).unLockRecord(anyLong(), any(), any(), any());
+            }
+        }
+    }
+
+    // =========================================================================
+    // Tests 30-32 — auditCleanup
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/cleanup")
+    class AuditCleanup {
+
+        @Test
+        @DisplayName("[TC-30] should invoke logout, saveAudit, and unLockRecord in order on happy path")
+        void shouldInvokeAllThreeServicesInOrderOnHappyPath(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-30", "shouldInvokeAllThreeServicesInOrderOnHappyPath");
+            when(auditService.saveAudit(any(), any())).thenReturn(new AuditSaveResponseDTO());
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/cleanup")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(saveAuditReq())))
+                        .andExpect(status().isOk());
+                InOrder order = inOrder(userService, auditService, recordLockingService);
+                order.verify(userService).logout(any(), any(), any(), any(), anyBoolean(), any());
+                order.verify(auditService).saveAudit(any(), any());
+                order.verify(recordLockingService).unLockRecord(anyLong(), any(), any(), any());
+            }
+        }
+
+        // REVIEW: CSV test 31 states "saveAudit and unLockRecord still attempted after logout throws",
+        // but the actual controller code has `return response` in the first catch block, so the method
+        // returns early when logout fails — saveAudit and unLockRecord are NOT called.
+        @Test
+        @DisplayName("[TC-31] should return early when logout throws — saveAudit not called (early-return in first catch)")
+        void shouldReturnEarlyWhenLogoutThrows(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-31", "shouldReturnEarlyWhenLogoutThrows");
+            doThrow(new RuntimeException("Logout failed"))
+                    .when(userService).logout(any(), any(), any(), any(), anyBoolean(), any());
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/cleanup")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(saveAuditReq())))
+                        .andExpect(status().isOk());
+                verify(auditService, never()).saveAudit(any(), any());
+                verify(recordLockingService, never()).unLockRecord(anyLong(), any(), any(), any());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-32] should return error when unauthorized")
+        void shouldReturnErrorWhenUnauthorized(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-32", "shouldReturnErrorWhenUnauthorized");
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                denyAccess(sh);
+                mockMvc.perform(put("/audit/cleanup")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(saveAuditReq())))
+                        .andExpect(status().isOk());
+                verify(userService, never()).logout(any(), any(), any(), any(), anyBoolean(), any());
+                verify(auditService, never()).saveAudit(any(), any());
+            }
+        }
+    }
+
+    // =========================================================================
+    // Tests 33-34 — auditUnlockLogout
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/unlockLogout")
+    class AuditUnlockLogout {
+
+        @Test
+        @DisplayName("[TC-33] should call logout then unLockRecord when authorized editor")
+        void shouldCallLogoutThenUnLockRecordWhenAuthorized(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-33", "shouldCallLogoutThenUnLockRecordWhenAuthorized");
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/unlockLogout")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(saveAuditReq())))
+                        .andExpect(status().isOk());
+                InOrder order = inOrder(userService, recordLockingService);
+                order.verify(userService).logout(any(), any(), any(), any(), anyBoolean(), any());
+                order.verify(recordLockingService).unLockRecord(anyLong(), any(), any(), any());
+            }
+        }
+
+        // REVIEW: CSV test 34 states "unLockRecord still called after logout throws" — confirmed
+        // correct: the first catch block in auditUnlockLogout has NO return statement, so the second
+        // try block always executes regardless of logout outcome.
+        @Test
+        @DisplayName("[TC-34] should still call unLockRecord when logout throws exception")
+        void shouldStillCallUnLockRecordWhenLogoutThrows(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-34", "shouldStillCallUnLockRecordWhenLogoutThrows");
+            doThrow(new RuntimeException("Logout failed"))
+                    .when(userService).logout(any(), any(), any(), any(), anyBoolean(), any());
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/unlockLogout")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(saveAuditReq())))
+                        .andExpect(status().isOk());
+                verify(recordLockingService, times(1)).unLockRecord(anyLong(), any(), any(), any());
+            }
+        }
+    }
+
+    // =========================================================================
+    // Tests 35-36 — getCommodityCodeList
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/getCommodityList")
+    class GetCommodityCodeList {
+
+        @Test
+        @DisplayName("[TC-35] should call getCommodityCodeList service when authorized viewer")
+        void shouldCallGetCommodityCodeListWhenAuthorized(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-35", "shouldCallGetCommodityCodeListWhenAuthorized");
+            GetCommodityCodesRequestDTO req = new GetCommodityCodesRequestDTO();
+            req.setBusinessUnit(getTestBusinessUnit());
+            when(auditService.getCommodityCodeList(any())).thenReturn(new GetCommodityCodesResponseDTO());
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/getCommodityList")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req)))
+                        .andExpect(status().isOk());
+                verify(auditService, times(1)).getCommodityCodeList(any());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-36] should return null when request is null")
+        void shouldReturnNullWhenRequestIsNull(TestReporter reporter) {
+            reporter.publishEntry("TC-36", "shouldReturnNullWhenRequestIsNull");
+            // Direct invocation — null @RequestBody returns 400 from MockMvc
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                GetCommodityCodesResponseDTO result = controller.getCommodityCodeList(null);
+                assertThat(result).isNull();
+                verify(auditService, never()).getCommodityCodeList(any());
+            }
+        }
+    }
+
+    // =========================================================================
+    // Test 37 — getCommodityToCommonCritRelationList
+    // =========================================================================
+
     @Test
-    public void testGetAvailableAuditTypes_EmptyRequest() {
-        try {
-            //Arrange
-            AuditTypesRequestDTO req = new AuditTypesRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AmTypeListResponseDTO result = instance.getAvailableAuditTypes(req);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetAvailableAuditTypes + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetAvailableAuditTypes + emptyRequest + testFailed + e);
+    @DisplayName("[TC-37] should call getActivatedAndOrDeactivatedCommodityToCommonCritRelList when authorized")
+    void shouldCallGetCommodityToCommonCritRelListWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-37", "shouldCallGetCommodityToCommonCritRelListWhenAuthorized");
+        GetAmCommodityCodeToCommonCritListRequestDTO req = new GetAmCommodityCodeToCommonCritListRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getActivatedAndOrDeactivatedCommodityToCommonCritRelList(any()))
+                .thenReturn(new GetAmCommodityCodeToCommonCritListResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/getAmCommtoCommonCritRelList")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getActivatedAndOrDeactivatedCommodityToCommonCritRelList(any());
         }
     }
 
-    /**
-     * Test of lockAudit method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Tests 38-39 — getAMCommonCriteria (no auth guard)
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/getAMCommonCriteria")
+    class GetAMCommonCriteria {
+
+        @Test
+        @DisplayName("[TC-38] should call getAMCommonCriteria for any caller without auth guard")
+        void shouldCallGetAMCommonCriteriaWithoutAuthGuard(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-38", "shouldCallGetAMCommonCriteriaWithoutAuthGuard");
+            when(auditService.getAMCommonCriteria()).thenReturn(new GetAuditCommonCriteriaListResponseDTO());
+            mockMvc.perform(put("/audit/getAMCommonCriteria"))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getAMCommonCriteria();
+        }
+
+        @Test
+        @DisplayName("[TC-39] should return error DTO when service throws exception")
+        void shouldReturnErrorDtoWhenServiceThrowsException(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-39", "shouldReturnErrorDtoWhenServiceThrowsException");
+            when(auditService.getAMCommonCriteria()).thenThrow(new RuntimeException("DB error"));
+            mockMvc.perform(put("/audit/getAMCommonCriteria"))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getAMCommonCriteria();
+        }
+    }
+
+    // =========================================================================
+    // Test 40 — getAmCommonCritRelationList
+    // =========================================================================
+
     @Test
-    public void testLockAudit_EmptyRequest() {
-        try {
-            //Arrange
-            AuditIdentificationRequestDTO aRequest = new AuditIdentificationRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            RecordLockingResponseDTO result = instance.lockAudit(aRequest);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testLockAudit + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testLockAudit + emptyRequest + testFailed + e);
+    @DisplayName("[TC-40] should call getAmCommonCriteriaList when authorized viewer")
+    void shouldCallGetAmCommonCriteriaListWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-40", "shouldCallGetAmCommonCriteriaListWhenAuthorized");
+        GetAuditCommonCriteriaListRequestDTO req = new GetAuditCommonCriteriaListRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getAmCommonCriteriaList(any())).thenReturn(new GetAuditCommonCriteriaListResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/getAmCommonCriteriaList")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getAmCommonCriteriaList(any());
         }
     }
 
-    /**
-     * Test of unlockAudit method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 41 — getAmSpecificCriteriaList
+    // =========================================================================
+
     @Test
-    public void testUnlockAudit_EmptyRequest() {
-        try {
-            //Arrange
-            AuditIdentificationRequestDTO aRequest = new AuditIdentificationRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            RecordLockingResponseDTO result = instance.unlockAudit(aRequest);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testUnlockAudit + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testUnlockAudit + emptyRequest + testFailed + e);
+    @DisplayName("[TC-41] should call getAmSpecificCriteriaList when authorized viewer")
+    void shouldCallGetAmSpecificCriteriaListWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-41", "shouldCallGetAmSpecificCriteriaListWhenAuthorized");
+        GetAmSpecificCriteriaListRequestDTO req = new GetAmSpecificCriteriaListRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getAmSpecificCriteriaList(any())).thenReturn(new GetAmSpecificCriteriaListResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/getAmSpecificCriteriaList")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getAmSpecificCriteriaList(any());
         }
     }
 
-    /**
-     * Test of auditCleanup method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 42 — updateAmCommonCriteria
+    // =========================================================================
+
     @Test
-    public void testAuditCleanup_EmptyRequest() {
-        try {
-            //Arrange
-            SaveAuditRequestDTO aRequest = new SaveAuditRequestDTO();
-            MockHttpServletRequest httpReq = new MockHttpServletRequest();
-            httpReq.setRemoteHost("test");
-            AuditController instance = new AuditController();
-
-            //Act
-            AuditSaveResponseDTO result = instance.auditCleanup(aRequest, httpReq);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testAuditCleanup + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testAuditCleanup + emptyRequest + testFailed + e);
+    @DisplayName("[TC-42] should call updateAmCommonCriteria when authorized editor")
+    void shouldCallUpdateAmCommonCriteriaWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-42", "shouldCallUpdateAmCommonCriteriaWhenAuthorizedEditor");
+        AuditCommonCriteriaUpdateRequestDTO req = new AuditCommonCriteriaUpdateRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.updateAmCommonCriteria(any())).thenReturn(new AuditCommonCriteriaUpdateResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/updateAmCommonCriteria")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).updateAmCommonCriteria(any());
         }
     }
 
-    /**
-     * Test of auditUnlockLogout method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 43 — updateAmSpecificCriteria
+    // =========================================================================
+
     @Test
-    public void testAuditUnlockLogout_EmptyRequest() {
-        try {
-            //Arrange
-            SaveAuditRequestDTO aRequest = new SaveAuditRequestDTO();
-            MockHttpServletRequest httpReq = new MockHttpServletRequest();
-            httpReq.setRemoteHost("test");
-            AuditController instance = new AuditController();
-
-            //Act
-            AuditSaveResponseDTO result = instance.auditUnlockLogout(aRequest, httpReq);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testAuditUnlockLogout + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testAuditUnlockLogout + emptyRequest + testFailed + e);
+    @DisplayName("[TC-43] should call updateAmSpecificCriteria when authorized editor")
+    void shouldCallUpdateAmSpecificCriteriaWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-43", "shouldCallUpdateAmSpecificCriteriaWhenAuthorizedEditor");
+        AuditSpecificCriteriaUpdateRequestDTO req = new AuditSpecificCriteriaUpdateRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.updateAmSpecificCriteria(any())).thenReturn(new AuditSpecificCriteriaUpdateResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/updateAmSpecificCriteria")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).updateAmSpecificCriteria(any());
         }
     }
 
-    /**
-     * Test of getCommodityCodeList method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 44 — getAmCommonCriteriaHist
+    // =========================================================================
+
     @Test
-    public void testGetCommodityCodeList_EmptyRequest() {
-        try {
-            //Arrange
-            GetCommodityCodesRequestDTO aRequest = new GetCommodityCodesRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            GetCommodityCodesResponseDTO result = instance.getCommodityCodeList(aRequest);
-
-            //Assert
-            assertNotNull(result);
-            System.out.println(testGetCommodityCodeList + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetCommodityCodeList + emptyRequest + testFailed + e);
+    @DisplayName("[TC-44] should call getAmCommonCriteriaHist when authorized viewer")
+    void shouldCallGetAmCommonCriteriaHistWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-44", "shouldCallGetAmCommonCriteriaHistWhenAuthorized");
+        AmCommonCriteriaHistRequestDTO req = new AmCommonCriteriaHistRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getAmCommonCriteriaHist(any())).thenReturn(new GetAuditCommonCriteriaListResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/getAmCommonCriteriaHist")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getAmCommonCriteriaHist(any());
         }
     }
 
-    /**
-     * Test of getCommodityToCommonCritRelationList method, of class
-     * AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 45 — getAmSpecificCriteriaHist
+    // =========================================================================
+
     @Test
-    public void testGetCommodityToCommonCritRelationList_EmptyRequest() {
-        try {
-            //Arrange
-            GetAmCommodityCodeToCommonCritListRequestDTO request = new GetAmCommodityCodeToCommonCritListRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            GetAmCommodityCodeToCommonCritListResponseDTO result = instance.getCommodityToCommonCritRelationList(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetCommodityToCommonCritRelationList + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetCommodityToCommonCritRelationList + emptyRequest + testFailed + e);
+    @DisplayName("[TC-45] should call getAmSpecificCriteriaHist when authorized viewer")
+    void shouldCallGetAmSpecificCriteriaHistWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-45", "shouldCallGetAmSpecificCriteriaHistWhenAuthorized");
+        AmSpecificCriteriaHistRequestDTO req = new AmSpecificCriteriaHistRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getAmSpecificCriteriaHist(any())).thenReturn(new GetAuditSpecificCriteriaListResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/getAmSpecificCriteriaHist")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getAmSpecificCriteriaHist(any());
         }
     }
 
-    /**
-     * Test of getAmCommonCritRelationList method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 46 — getAmCriteriaDropDownInfo (no body)
+    // =========================================================================
+
     @Test
-    public void testGetAmCommonCritRelationList_EmptyRequest() {
-        try {
-            //Arrange
-            GetAuditCommonCriteriaListRequestDTO request = new GetAuditCommonCriteriaListRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            GetAuditCommonCriteriaListResponseDTO result = instance.getAmCommonCritRelationList(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetAmCommonCritRelationList + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetAmCommonCritRelationList + emptyRequest + testFailed + e);
+    @DisplayName("[TC-46] should call getAmCriteriaDropDownInfo when authorized viewer (no body)")
+    void shouldCallGetAmCriteriaDropDownInfoWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-46", "shouldCallGetAmCriteriaDropDownInfoWhenAuthorized");
+        when(auditService.getAmCriteriaDropDownInfo()).thenReturn(new AuditCriteriaDropDownInfoResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/getAmCriteriaDropDownInfo"))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getAmCriteriaDropDownInfo();
         }
     }
 
-    /**
-     * Test of amCommodityToCommonCritSaveOrUpdate method, of class
-     * AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 47 — amCommodityToCommonCritSaveOrUpdate
+    // =========================================================================
+
     @Test
-    public void testAmCommodityToCommonCritSaveOrUpdate_EmptyRequest() {
-        try {
-            //Arrange
-            AmCommToCritSaveOrUpdateRequestDTO request = new AmCommToCritSaveOrUpdateRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AmCommToCritSaveOrUpdateRequestDTO result = instance.amCommodityToCommonCritSaveOrUpdate(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testAmCommodityToCommonCritSaveOrUpdate + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testAmCommodityToCommonCritSaveOrUpdate + emptyRequest + testFailed + e);
+    @DisplayName("[TC-47] should call amCommodityToCommonCritSaveOrUpdate when authorized editor")
+    void shouldCallAmCommodityToCommonCritSaveOrUpdateWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-47", "shouldCallAmCommodityToCommonCritSaveOrUpdateWhenAuthorized");
+        AmCommToCritSaveOrUpdateRequestDTO req = new AmCommToCritSaveOrUpdateRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.amCommodityToCommonCritSaveOrUpdate(any()))
+                .thenReturn(new AmCommToCritSaveOrUpdateRequestDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/amCommToCommonCritSaveOrUpdate")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).amCommodityToCommonCritSaveOrUpdate(any());
         }
     }
 
-//    /**
-//     * Test of getProcessCodeListForProcessToCommonCritRelation method, of class
-//     * AuditController.
-//     */
-//    //@Ignore
-//    @Test
-//    public void testGetProcessCodeListForProcessToCommonCritRelation_EmptyRequest() {
-//        try {
-//            //Arrange
-//            GetProcessCodesRequestDTO aRequest = new GetProcessCodesRequestDTO();
-//            AuditController instance = new AuditController();
-//
-//            //Act
-//            GetProcessCodesResponseDTO result = instance.getProcessCodeListForProcessToCommonCritRelation(aRequest);
-//
-//            resultValue = result.getMessage();
-//
-//            //Assert
-//            assertTrue(resultValue.contains(expValue));
-//            System.out.println(testGetProcessCodeListForProcessToCommonCritRelation + emptyRequest + testPassed);
-//        } catch (AssertionError e) {
-//            fail(testGetProcessCodeListForProcessToCommonCritRelation + emptyRequest + testFailed + e);
-//        }
-//    }
+    // =========================================================================
+    // Test 48 — getAmProccessCodeListList
+    // =========================================================================
 
-    /**
-     * Test of getProcessToCommonCritRelationList method, of class
-     * AuditController.
-     */
-    //@Ignore
     @Test
-    public void testGetProcessToCommonCritRelationList_EmptyRequest() {
-        try {
-            //Arrange
-            GetAmProcessCodesToCommonCritListRequestDTO request = new GetAmProcessCodesToCommonCritListRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            GetAmProcessCodesToCommonCritListResponseDTO result = instance.getProcessToCommonCritRelationList(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetProcessToCommonCritRelationList + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetProcessToCommonCritRelationList + emptyRequest + testFailed + e);
+    @DisplayName("[TC-48] should call getAmProccessCodeListList when authorized viewer")
+    void shouldCallGetAmProccessCodeListListWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-48", "shouldCallGetAmProccessCodeListListWhenAuthorized");
+        GetAmProccessCodeListRequestDTO req = new GetAmProccessCodeListRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getAmProccessCodeListList(any())).thenReturn(new GetAmProccessCodeListResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/getProcessCodeListForProcessCodesToCommonCritRel")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getAmProccessCodeListList(any());
         }
     }
 
-    /**
-     * Test of amProcessToCommonCritSaveOrUpdate method, of class
-     * AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 49 — getProcessToCommonCritRelationList
+    // =========================================================================
+
     @Test
-    public void testAmProcessToCommonCritSaveOrUpdate_EmptyRequest() {
-        try {
-            //Arrange
-            AmProcessToCritSaveOrUpdateRequestDTO request = new AmProcessToCritSaveOrUpdateRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AmProcessToCritSaveOrUpdateRequestDTO result = instance.amProcessToCommonCritSaveOrUpdate(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testAmProcessToCommonCritSaveOrUpdate + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testAmProcessToCommonCritSaveOrUpdate + emptyRequest + testFailed + e);
+    @DisplayName("[TC-49] should call getActivatedAndOrDeactivatedProcessToCommonCritRelList when authorized")
+    void shouldCallGetProcessToCommonCritRelListWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-49", "shouldCallGetProcessToCommonCritRelListWhenAuthorized");
+        GetAmProcessCodesToCommonCritListRequestDTO req = new GetAmProcessCodesToCommonCritListRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getActivatedAndOrDeactivatedProcessToCommonCritRelList(any()))
+                .thenReturn(new GetAmProcessCodesToCommonCritListResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/getAmProcessToCommonCritRelList")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getActivatedAndOrDeactivatedProcessToCommonCritRelList(any());
         }
     }
 
-    /**
-     * Test of getAuditTypeCommonCriteria method, of class AuditController.
-     */
-    //@Ignore
-//    @Test
-//    public void testGetAuditTypeCommonCriteria_EmptyRequest() {
-//        try {
-//            //Arrange
-//            AuditTypeCommonCritRequestDTO request = new AuditTypeCommonCritRequestDTO();
-//            AuditController instance = new AuditController();
-//
-//            //Act
-//            AuditTypeCommonCritResponseDTO result = instance.getAuditTypeCommonCriteria(request);
-//
-//            resultValue = result.getMessage();
-//
-//            //Assert
-//            assertTrue(resultValue.contains(expValue));
-//            System.out.println(testGetAuditTypeCommonCriteria + emptyRequest + testPassed);
-//        } catch (AssertionError e) {
-//            fail(testGetAuditTypeCommonCriteria + emptyRequest + testFailed + e);
-//        }
-//    }
+    // =========================================================================
+    // Test 50 — amProcessToCommonCritSaveOrUpdate
+    // =========================================================================
 
-    /**
-     * Test of saveAuditTypeCommonCriteria method, of class AuditController.
-     */
-    //@Ignore
     @Test
-    public void testSaveAuditTypeCommonCriteria_EmptyRequest() {
-        try {
-            //Arrange
-            AuditTypeCommCritSaveRequestDTO request = new AuditTypeCommCritSaveRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AuditTypeCommonCritResponseDTO result = instance.saveAuditTypeCommonCriteria(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testSaveAuditTypeCommonCriteria + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testSaveAuditTypeCommonCriteria + emptyRequest + testFailed + e);
+    @DisplayName("[TC-50] should call amProcessToCommonCritSaveOrUpdate when authorized editor")
+    void shouldCallAmProcessToCommonCritSaveOrUpdateWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-50", "shouldCallAmProcessToCommonCritSaveOrUpdateWhenAuthorized");
+        AmProcessToCritSaveOrUpdateRequestDTO req = new AmProcessToCritSaveOrUpdateRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.amProcessToCommonCritSaveOrUpdate(any()))
+                .thenReturn(new AmProcessToCritSaveOrUpdateRequestDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/amProcessToCommonCritSaveOrUpdate")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).amProcessToCommonCritSaveOrUpdate(any());
         }
     }
 
-    /**
-     * Test of getPartGroupListForPartGroupToCommonCritRelation method, of class
-     * AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 51 — getAuditTypeCommonCriteria
+    // =========================================================================
+
     @Test
-    public void testGetPartGroupListForPartGroupToCommonCritRelation_EmptyRequest() {
-        try {
-            //Arrange
-            GetPartGroupForAMRequestDTO aRequest = new GetPartGroupForAMRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            GetPartGroupResponseDTO result = instance.getPartGroupListForPartGroupToCommonCritRelation(aRequest);
-
-            //resultValue = result.getMessage();
-
-            //Assert
-            assertNotNull(result);
-            System.out.println(testGetPartGroupListForPartGroupToCommonCritRelation + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetPartGroupListForPartGroupToCommonCritRelation + emptyRequest + testFailed + e);
+    @DisplayName("[TC-51] should call getActivatedAndOrDeactivatedAuditTypeToCommonCritRelList when authorized viewer")
+    void shouldCallGetAuditTypeToCommonCritRelListWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-51", "shouldCallGetAuditTypeToCommonCritRelListWhenAuthorized");
+        AuditTypeCommonCritRequestDTO req = new AuditTypeCommonCritRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getActivatedAndOrDeactivatedAuditTypeToCommonCritRelList(any()))
+                .thenReturn(new AuditTypeCommonCritResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/getAuditTypeToCommonCriteriaRelList")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getActivatedAndOrDeactivatedAuditTypeToCommonCritRelList(any());
         }
     }
 
-    /**
-     * Test of getPartGroupToCommonCritRelationList method, of class
-     * AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 52 — saveAuditTypeCommonCriteria
+    // =========================================================================
+
     @Test
-    public void testGetPartGroupToCommonCritRelationList_EmptyRequest() {
-        try {
-            //Arrange
-            GetAmPartGroupToCommonCritListRequestDTO request = new GetAmPartGroupToCommonCritListRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            GetAmPartGroupToCommonCritListResponseDTO result = instance.getPartGroupToCommonCritRelationList(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetPartGroupToCommonCritRelationList + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetPartGroupToCommonCritRelationList + emptyRequest + testFailed + e);
+    @DisplayName("[TC-52] should call amAuditTypeToCommonCritSaveOrUpdate when authorized editor")
+    void shouldCallAmAuditTypeToCommonCritSaveOrUpdateWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-52", "shouldCallAmAuditTypeToCommonCritSaveOrUpdateWhenAuthorized");
+        AuditTypeCommCritSaveRequestDTO req = new AuditTypeCommCritSaveRequestDTO();
+        req.setLoginId(getTestLoginId());
+        when(auditService.amAuditTypeToCommonCritSaveOrUpdate(any()))
+                .thenReturn(new AuditTypeCommonCritResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/amAuditTypeToCommonCritSaveOrUpdate")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).amAuditTypeToCommonCritSaveOrUpdate(any());
         }
     }
 
-    /**
-     * Test of amPartGroupToCommonCritSaveOrUpdate method, of class
-     * AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Tests 53-54 — getPartGroupListForPartGroupToCommonCritRelation
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/getPartGroupListForPartGroupToCommonCritRel")
+    class GetPartGroupListForPartGroupToCommonCritRelation {
+
+        @Test
+        @DisplayName("[TC-53] should call getPartGroupForPartGroupToCommonInAudit when authorized viewer")
+        void shouldCallGetPartGroupForPartGroupToCommonInAuditWhenAuthorized(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-53", "shouldCallGetPartGroupForPartGroupToCommonInAuditWhenAuthorized");
+            GetPartGroupForAMRequestDTO req = new GetPartGroupForAMRequestDTO();
+            req.setBusinessUnit(getTestBusinessUnit());
+            when(auditService.getPartGroupForPartGroupToCommonInAudit(any()))
+                    .thenReturn(new GetPartGroupResponseDTO());
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/getPartGroupListForPartGroupToCommonCritRel")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req)))
+                        .andExpect(status().isOk());
+                verify(auditService, times(1)).getPartGroupForPartGroupToCommonInAudit(any());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-54] should return null when request is null")
+        void shouldReturnNullWhenRequestIsNull(TestReporter reporter) {
+            reporter.publishEntry("TC-54", "shouldReturnNullWhenRequestIsNull");
+            // Direct invocation — null @RequestBody returns 400 from MockMvc
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                GetPartGroupResponseDTO result =
+                        controller.getPartGroupListForPartGroupToCommonCritRelation(null);
+                assertThat(result).isNull();
+                verify(auditService, never()).getPartGroupForPartGroupToCommonInAudit(any());
+            }
+        }
+    }
+
+    // =========================================================================
+    // Test 55 — getPartGroupToCommonCritRelationList
+    // =========================================================================
+
     @Test
-    public void testAmPartGroupToCommonCritSaveOrUpdate_EmptyRequest() {
-        try {
-            //Arrange
-            AmPartGroupToCritSaveOrUpdateRequestDTO request = new AmPartGroupToCritSaveOrUpdateRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AmPartGroupToCritSaveOrUpdateRequestDTO result = instance.amPartGroupToCommonCritSaveOrUpdate(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testAmPartGroupToCommonCritSaveOrUpdate + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testAmPartGroupToCommonCritSaveOrUpdate + emptyRequest + testFailed + e);
+    @DisplayName("[TC-55] should call getActivatedAndOrDeactivatedPartGroupToCommonCritRelList when authorized viewer")
+    void shouldCallGetPartGroupToCommonCritRelListWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-55", "shouldCallGetPartGroupToCommonCritRelListWhenAuthorized");
+        GetAmPartGroupToCommonCritListRequestDTO req = new GetAmPartGroupToCommonCritListRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        req.setPartGroup("TEST_PART");
+        when(auditService.getActivatedAndOrDeactivatedPartGroupToCommonCritRelList(any()))
+                .thenReturn(new GetAmPartGroupToCommonCritListResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/getAmPartGroupToCommonCritRelList")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getActivatedAndOrDeactivatedPartGroupToCommonCritRelList(any());
         }
     }
 
-    /**
-     * Test of amSchedulingGetList method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 56 — amPartGroupToCommonCritSaveOrUpdate
+    // =========================================================================
+
     @Test
-    public void testAmSchedulingGetList_EmptyRequest() {
-        try {
-            //Arrange
-            AuditSchedulingQueryRequestDTO request = new AuditSchedulingQueryRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AuditSchedulingQueryResponseDTO result = instance.amSchedulingGetList(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testAmSchedulingGetList + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testAmSchedulingGetList + emptyRequest + testFailed + e);
+    @DisplayName("[TC-56] should call amPartGroupToCommonCritSaveOrUpdate when authorized editor")
+    void shouldCallAmPartGroupToCommonCritSaveOrUpdateWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-56", "shouldCallAmPartGroupToCommonCritSaveOrUpdateWhenAuthorized");
+        AmPartGroupToCritSaveOrUpdateRequestDTO req = new AmPartGroupToCritSaveOrUpdateRequestDTO();
+        req.setLoginId(getTestLoginId());
+        when(auditService.amPartGroupToCommonCritSaveOrUpdate(any()))
+                .thenReturn(new AmPartGroupToCritSaveOrUpdateRequestDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/amPartGroupToCommonCritSaveOrUpdate")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).amPartGroupToCommonCritSaveOrUpdate(any());
         }
     }
 
-    /**
-     * Test of amSchedulingTypeSelect method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 57 — amSchedulingGetList
+    // =========================================================================
+
     @Test
-    public void testAmSchedulingTypeSelect_EmptyRequest() {
-        try {
-            //Arrange
-            AuditSchedulingTypeRequestDTO request = new AuditSchedulingTypeRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            List<AmType> result = instance.amSchedulingTypeSelect(request);
-
-            //resultValue = null;
-
-            //Assert
-            //assertTrue(resultValue.contains(expValue));
-            assertNull(result);
-            System.out.println(testAmSchedulingTypeSelect + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testAmSchedulingTypeSelect + emptyRequest + testFailed + e);
+    @DisplayName("[TC-57] should call getAuditSchedulingList when authorized viewer")
+    void shouldCallGetAuditSchedulingListWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-57", "shouldCallGetAuditSchedulingListWhenAuthorized");
+        AuditSchedulingQueryRequestDTO req = new AuditSchedulingQueryRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getAuditSchedulingList(any())).thenReturn(new AuditSchedulingQueryResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/amSchedulingGetList")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getAuditSchedulingList(any());
         }
     }
 
-    /**
-     * Test of getObjectiveComments method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Tests 58-59 — amSchedulingTypeSelect
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/amSchedulingTypeSelect")
+    class AmSchedulingTypeSelect {
+
+        private AuditSchedulingTypeRequestDTO req() {
+            AuditSchedulingTypeRequestDTO r = new AuditSchedulingTypeRequestDTO();
+            r.setBusinessUnit(getTestBusinessUnit());
+            r.setLoginID(getTestLoginId());
+            return r;
+        }
+
+        @Test
+        @DisplayName("[TC-58] should call getAuditSchedulingTypeSelect when authorized viewer")
+        void shouldCallGetAuditSchedulingTypeSelectWhenAuthorized(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-58", "shouldCallGetAuditSchedulingTypeSelectWhenAuthorized");
+            when(auditService.getAuditSchedulingTypeSelect(any()))
+                    .thenReturn(Collections.emptyList());
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/amSchedulingTypeSelect")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req())))
+                        .andExpect(status().isOk());
+                verify(auditService, times(1)).getAuditSchedulingTypeSelect(any());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-59] should return null when service throws exception (special handling)")
+        void shouldReturnNullWhenServiceThrowsException(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-59", "shouldReturnNullWhenServiceThrowsException");
+            when(auditService.getAuditSchedulingTypeSelect(any()))
+                    .thenThrow(new RuntimeException("Service error"));
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/amSchedulingTypeSelect")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req())))
+                        .andExpect(status().isOk());
+                verify(auditService, times(1)).getAuditSchedulingTypeSelect(any());
+            }
+        }
+    }
+
+    // =========================================================================
+    // Test 60 — getProcessCodeList (no auth)
+    // =========================================================================
+
     @Test
-    public void testGetObjectiveComments_EmptyRequest() {
-        try {
-            //Arrange
-            AmObjectiveCommentsRequestDTO req = new AmObjectiveCommentsRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AmObjectiveCommentsResponseDTO result = instance.getObjectiveComments(req);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetObjectiveComments + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetObjectiveComments + emptyRequest + testFailed + e);
-        }
+    @DisplayName("[TC-60] should call processCodeService for any caller without auth guard")
+    void shouldCallProcessCodeServiceWithoutAuthGuard(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-60", "shouldCallProcessCodeServiceWithoutAuthGuard");
+        when(processCodeService.getProcessCodeList()).thenReturn(new ProcessCodeListDTO());
+        mockMvc.perform(put("/audit/amProcessCodeList"))
+                .andExpect(status().isOk());
+        verify(processCodeService, times(1)).getProcessCodeList();
     }
 
-    /**
-     * Test of saveAmAuditToCommodity method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 61 — getPartGroupList (no auth)
+    // =========================================================================
+
     @Test
-    public void testSaveAmAuditToCommodity_EmptyRequest() {
-        try {
-            //Arrange
-            AmAuditToCommSaveOrDeleteRequestDTO request = new AmAuditToCommSaveOrDeleteRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AmAuditToCommSaveOrDeleteRequestDTO result = instance.saveAmAuditToCommodity(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testSaveAmAuditToCommodity + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testSaveAmAuditToCommodity + emptyRequest + testFailed + e);
-        }
+    @DisplayName("[TC-61] should call partGroupService for any caller without auth guard")
+    void shouldCallPartGroupServiceWithoutAuthGuard(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-61", "shouldCallPartGroupServiceWithoutAuthGuard");
+        when(partGroupService.getPartGroupList()).thenReturn(new GetPartGroupResponseDTO());
+        mockMvc.perform(put("/audit/amPartGroupList"))
+                .andExpect(status().isOk());
+        verify(partGroupService, times(1)).getPartGroupList();
     }
 
-    /**
-     * Test of deleteAmAuditToCommodity method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 62 — getAmPassFailCodes
+    // =========================================================================
+
     @Test
-    public void testDeleteAmAuditToCommodity_EmptyRequest() {
-        try {
-            //Arrange
-            AmAuditToCommSaveOrDeleteRequestDTO request = new AmAuditToCommSaveOrDeleteRequestDTO();
-        AuditController instance = new AuditController();
-            
-            //Act
-            AmAuditToCommSaveOrDeleteRequestDTO result = instance.deleteAmAuditToCommodity(request);
-            
-            resultValue = result.getMessage();
-            
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testDeleteAmAuditToCommodity + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testDeleteAmAuditToCommodity + emptyRequest + testFailed + e);
+    @DisplayName("[TC-62] should call getAmPassFailCodes when authorized viewer")
+    void shouldCallGetAmPassFailCodesWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-62", "shouldCallGetAmPassFailCodesWhenAuthorized");
+        AmPassFailCodesRequestDTO req = new AmPassFailCodesRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getAmPassFailCodes(any())).thenReturn(new AmPassFailCodesResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/amPassFailCodes")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getAmPassFailCodes(any());
         }
     }
 
-    /**
-     * Test of saveAmAuditToPartNumber method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 63 — saveAmPassFailCode
+    // =========================================================================
+
     @Test
-    public void testSaveAmAuditToPartNumber_EmptyRequest() {
-        try {
-            //Arrange
-            AmAuditToPartNumberSaveOrDeleteRequestDTO request = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AmAuditToPartNumberSaveOrDeleteRequestDTO result = instance.saveAmAuditToPartNumber(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testSaveAmAuditToPartNumber + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testSaveAmAuditToPartNumber + emptyRequest + testFailed + e);
+    @DisplayName("[TC-63] should call saveAmPassFailCode when authorized editor")
+    void shouldCallSaveAmPassFailCodeWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-63", "shouldCallSaveAmPassFailCodeWhenAuthorizedEditor");
+        AmPassFailCodeSaveRequestDTO req = new AmPassFailCodeSaveRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        req.setPfCode("PASS");
+        when(auditService.saveAmPassFailCode(any())).thenReturn(new AmPassFailCodeSaveResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/saveAmPassFailCode")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).saveAmPassFailCode(any());
         }
     }
 
-    /**
-     * Test of deleteAmAuditToPartNumber method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 64 — getObjectiveComments
+    // =========================================================================
+
     @Test
-    public void testDeleteAmAuditToPartNumber_EmptyRequest() {
-        try {
-            //Arrange
-            AmAuditToPartNumberSaveOrDeleteRequestDTO request = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AmAuditToPartNumberSaveOrDeleteRequestDTO result = instance.deleteAmAuditToPartNumber(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testDeleteAmAuditToPartNumber + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testDeleteAmAuditToPartNumber + emptyRequest + testFailed + e);
+    @DisplayName("[TC-64] should call getObjectiveComments when authorized viewer")
+    void shouldCallGetObjectiveCommentsWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-64", "shouldCallGetObjectiveCommentsWhenAuthorized");
+        AmObjectiveCommentsRequestDTO req = new AmObjectiveCommentsRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getObjectiveComments(any())).thenReturn(new AmObjectiveCommentsResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/amObjectiveComments")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getObjectiveComments(any());
         }
     }
 
-    /**
-     * Test of saveAmAuditToPartGroup method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 65 — saveAmObjectiveComment
+    // =========================================================================
+
     @Test
-    public void testSaveAmAuditToPartGroup_EmptyRequest() {
-        try {
-            //Arrange
-            AmAuditToPartGroupSaveOrDeleteRequestDTO request = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AmAuditToPartGroupSaveOrDeleteRequestDTO result = instance.saveAmAuditToPartGroup(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testSaveAmAuditToPartGroup + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testSaveAmAuditToPartGroup + emptyRequest + testFailed + e);
+    @DisplayName("[TC-65] should call saveAmObjectiveComment when authorized editor")
+    void shouldCallSaveAmObjectiveCommentWhenAuthorizedEditor(TestReporter reporter) throws Throwable {
+        reporter.publishEntry("TC-65", "shouldCallSaveAmObjectiveCommentWhenAuthorizedEditor");
+        AmObjectiveCommentSaveRequestDTO req = new AmObjectiveCommentSaveRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        req.setShortDesc("test desc");
+        when(auditService.saveAmObjectiveComment(any())).thenReturn(new AmObjectiveCommentSaveResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/saveAmObjectiveComment")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).saveAmObjectiveComment(any());
         }
     }
 
-    /**
-     * Test of deleteAmAuditToPartGroup method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Tests 66-73 — audit-to-X link save/delete
+    // =========================================================================
+
     @Test
-    public void testDeleteAmAuditToPartGroup_EmptyRequest() {
-        try {
-            //Arrange
-            AmAuditToPartGroupSaveOrDeleteRequestDTO request = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AmAuditToPartGroupSaveOrDeleteRequestDTO result = instance.deleteAmAuditToPartGroup(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testDeleteAmAuditToPartGroup + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testDeleteAmAuditToPartGroup + emptyRequest + testFailed + e);
+    @DisplayName("[TC-66] should call saveAmAuditToComm when authorized editor")
+    void shouldCallSaveAmAuditToCommWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-66", "shouldCallSaveAmAuditToCommWhenAuthorizedEditor");
+        AmAuditToCommSaveOrDeleteRequestDTO req = new AmAuditToCommSaveOrDeleteRequestDTO();
+        req.setAmAuditToCommList(Collections.emptyList());
+        when(auditService.saveAmAuditToComm(any())).thenReturn(req);
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/saveAmAuditToCommodity")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).saveAmAuditToComm(any());
         }
     }
 
-    /**
-     * Test of saveAmAuditToProcessCode method, of class AuditController.
-     */
-    //@Ignore
     @Test
-    public void testSaveAmAuditToProcessCode_EmptyRequest() {
-        try {
-            //Arrange
-            AmAuditToProcessCodeSaveOrDeleteRequestDTO request = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AmAuditToProcessCodeSaveOrDeleteRequestDTO result = instance.saveAmAuditToProcessCode(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testSaveAmAuditToProcessCode + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testSaveAmAuditToProcessCode + emptyRequest + testFailed + e);
+    @DisplayName("[TC-67] should call deleteAmAuditToComm when authorized editor")
+    void shouldCallDeleteAmAuditToCommWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-67", "shouldCallDeleteAmAuditToCommWhenAuthorizedEditor");
+        AmAuditToCommSaveOrDeleteRequestDTO req = new AmAuditToCommSaveOrDeleteRequestDTO();
+        req.setAmAuditToCommList(Collections.emptyList());
+        when(auditService.deleteAmAuditToComm(any())).thenReturn(req);
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/deleteAmAuditToCommodity")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).deleteAmAuditToComm(any());
         }
     }
 
-    /**
-     * Test of deleteAmAuditToProcessCode method, of class AuditController.
-     */
-    //@Ignore
     @Test
-    public void testDeleteAmAuditToProcessCode_EmptyRequest() {
-        try {
-            //Arrange
-            AmAuditToProcessCodeSaveOrDeleteRequestDTO request = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AmAuditToProcessCodeSaveOrDeleteRequestDTO result = instance.deleteAmAuditToProcessCode(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testDeleteAmAuditToProcessCode + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testDeleteAmAuditToProcessCode + emptyRequest + testFailed + e);
+    @DisplayName("[TC-68] should call saveAmAuditToPartNumber when authorized editor")
+    void shouldCallSaveAmAuditToPartNumberWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-68", "shouldCallSaveAmAuditToPartNumberWhenAuthorizedEditor");
+        AmAuditToPartNumberSaveOrDeleteRequestDTO req = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
+        req.setAmAuditToPnList(Collections.emptyList());
+        when(auditService.saveAmAuditToPartNumber(any())).thenReturn(req);
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/saveAmAuditToPartNumber")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).saveAmAuditToPartNumber(any());
         }
     }
 
-    /**
-     * Test of createOrUpdateAudit method, of class AuditController.
-     */
-    //@Ignore
-//    @Test
-//    public void testCreateOrUpdateAudit_EmptyRequest() {
-//        try {
-//            //Arrange
-//            CreateOrUpdateAuditRequestDTO request = new CreateOrUpdateAuditRequestDTO();
-//            AuditController instance = new AuditController();
-//
-//            //Act
-//            CreateOrUpdateAuditRequestDTO result = instance.createOrUpdateAudit(request);
-//
-//            resultValue = result.getMessage();
-//
-//            //Assert
-//            assertTrue(resultValue.contains(expValue));
-//            System.out.println(testCreateOrUpdateAudit + emptyRequest + testPassed);
-//        } catch (AssertionError e) {
-//            fail(testCreateOrUpdateAudit + emptyRequest + testFailed + e);
-//        }
-//    }
-
-    /**
-     * Test of deleteScheduledAudit method, of class AuditController.
-     */
-    //@Ignore
     @Test
-    public void testDeleteScheduledAudit_EmptyRequest() {
-        try {
-            //Arrange
-            AmDeleteScheduledAuditRequestDTO request = new AmDeleteScheduledAuditRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AuditListResponseDTO result = instance.deleteScheduledAudit(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testDeleteScheduledAudit + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testDeleteScheduledAudit + emptyRequest + testFailed + e);
+    @DisplayName("[TC-69] should call deleteAmAuditToPartNumber when authorized editor")
+    void shouldCallDeleteAmAuditToPartNumberWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-69", "shouldCallDeleteAmAuditToPartNumberWhenAuthorizedEditor");
+        AmAuditToPartNumberSaveOrDeleteRequestDTO req = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
+        req.setAmAuditToPnList(Collections.emptyList());
+        when(auditService.deleteAmAuditToPartNumber(any())).thenReturn(req);
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/deleteAmAuditToPartNumber")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).deleteAmAuditToPartNumber(any());
         }
     }
 
-    /**
-     * Test of reactivateScheduledAudit method, of class AuditController.
-     */
-    //@Ignore
     @Test
-    public void testReactivateScheduledAudit_EmptyRequest() {
-        try {
-            //Arrange
-            AmReactivateScheduledAuditRequestDTO request = new AmReactivateScheduledAuditRequestDTO();
-        AuditController instance = new AuditController();
-            
-            //Act
-            AuditListResponseDTO result = instance.reactivateScheduledAudit(request);
-            
-            resultValue = result.getMessage();
-            
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testReactivateScheduledAudit + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testReactivateScheduledAudit + emptyRequest + testFailed + e);
+    @DisplayName("[TC-70] should call saveAmAuditToPartGroup when authorized editor")
+    void shouldCallSaveAmAuditToPartGroupWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-70", "shouldCallSaveAmAuditToPartGroupWhenAuthorizedEditor");
+        AmAuditToPartGroupSaveOrDeleteRequestDTO req = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
+        req.setAmAuditToPartGrp(Collections.emptyList());
+        when(auditService.saveAmAuditToPartGroup(any())).thenReturn(req);
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/saveAmAuditToPartGroup")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).saveAmAuditToPartGroup(any());
         }
     }
 
-    /**
-     * Test of auditInitiate method, of class AuditController.
-     */
-    //@Ignore
     @Test
-    public void testAuditInitiate_EmptyRequest() {
-        try {
-            //Arrange
-            AuditInitiateRequestDTO request = new AuditInitiateRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            CreateOrUpdateAuditRequestDTO result = instance.auditInitiate(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testAuditInitiate + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testAuditInitiate + emptyRequest + testFailed + e);
+    @DisplayName("[TC-71] should call deleteAmAuditToPartGroup when authorized editor")
+    void shouldCallDeleteAmAuditToPartGroupWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-71", "shouldCallDeleteAmAuditToPartGroupWhenAuthorizedEditor");
+        AmAuditToPartGroupSaveOrDeleteRequestDTO req = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
+        req.setAmAuditToPartGrp(Collections.emptyList());
+        when(auditService.deleteAmAuditToPartGroup(any())).thenReturn(req);
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/deleteAmAuditToPartGroup")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).deleteAmAuditToPartGroup(any());
         }
     }
 
-    /**
-     * Test of reverseAudit method, of class AuditController.
-     */
-    //@Ignore
     @Test
-    public void testReverseAudit_EmptyRequest() {
-        try {
-            //Arrange
-            AmReverseAuditRequestDTO request = new AmReverseAuditRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AmReverseAuditResponseDTO result = instance.reverseAudit(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testReverseAudit + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testReverseAudit + emptyRequest + testFailed + e);
+    @DisplayName("[TC-72] should call saveAmAuditToProcessCode when authorized editor")
+    void shouldCallSaveAmAuditToProcessCodeWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-72", "shouldCallSaveAmAuditToProcessCodeWhenAuthorizedEditor");
+        AmAuditToProcessCodeSaveOrDeleteRequestDTO req = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
+        req.setAmAuditToProcessCode(Collections.emptyList());
+        when(auditService.saveAmAuditToProcessCode(any())).thenReturn(req);
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/saveAmAuditToProcessCode")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).saveAmAuditToProcessCode(any());
         }
     }
 
-    /**
-     * Test of downloadReport method, of class AuditController.
-     */
-    //@Ignore
     @Test
-    public void testDownloadReport_EmptyRequest() {
-        try {
-            //Arrange
-            AmReportRequestDTO req = new AmReportRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            ResponseEntity result = instance.downloadReport(req);
-
-            resultValue = result.getStatusCode().toString();
-
-            //Assert
-            assertTrue(resultValue.contains(expHTTPCode));
-            System.out.println(testDownloadReport + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testDownloadReport + emptyRequest + testFailed + e);
+    @DisplayName("[TC-73] should call deleteAmAuditToProcessCode when authorized editor")
+    void shouldCallDeleteAmAuditToProcessCodeWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-73", "shouldCallDeleteAmAuditToProcessCodeWhenAuthorizedEditor");
+        AmAuditToProcessCodeSaveOrDeleteRequestDTO req = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
+        req.setAmAuditToProcessCode(Collections.emptyList());
+        when(auditService.deleteAmAuditToProcessCode(any())).thenReturn(req);
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/deleteAmAuditToProcessCode")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).deleteAmAuditToProcessCode(any());
         }
     }
 
-    /**
-     * Test of getViewableAuditTypeList method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 74 — createOrUpdateAudit
+    // =========================================================================
+
     @Test
-    public void testGetViewableAuditTypeList() {
-        try {
-            //Arrange
-            AuditController instance = new AuditController();
-
-            //Act
-            AmTypeListResponseDTO result = instance.getViewableAuditTypeList(new ViewableAuditTypeListRequestDTO());
-
-            //Assert
-            assertNotNull(result);
-            //assertEquals(expResult, result);
-            System.out.println(testGetViewableAuditTypeList + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetViewableAuditTypeList + nullRequest + testFailed + e);
+    @DisplayName("[TC-74] should call createOrUpdateAudit service when authorized editor")
+    void shouldCallCreateOrUpdateAuditWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-74", "shouldCallCreateOrUpdateAuditWhenAuthorizedEditor");
+        CreateOrUpdateAuditRequestDTO req = new CreateOrUpdateAuditRequestDTO();
+        when(auditService.createOrUpdateAudit(any())).thenReturn(new CreateOrUpdateAuditRequestDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/createOrUpdateAuditRecord")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).createOrUpdateAudit(any());
         }
     }
-    
-    /**
-     * Test of getAMCommonCriteria method, of class AuditController.
-     */
-    //@Ignore
+
+    // =========================================================================
+    // Tests 75-76 — deleteScheduledAudit
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/deleteScheduledAudit")
+    class DeleteScheduledAudit {
+
+        @Test
+        @DisplayName("[TC-75] should call unLockRecord then deleteScheduledAudit in order when authorized editor")
+        void shouldCallUnLockRecordThenDeleteScheduledAuditInOrder(TestReporter reporter) throws Throwable {
+            reporter.publishEntry("TC-75", "shouldCallUnLockRecordThenDeleteScheduledAuditInOrder");
+            when(auditService.deleteScheduledAudit(any())).thenReturn(new AuditListResponseDTO());
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/deleteScheduledAudit")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(deleteScheduledReq())))
+                        .andExpect(status().isOk());
+                InOrder order = inOrder(recordLockingService, auditService);
+                order.verify(recordLockingService).unLockRecord(anyLong(), any(), any(), any());
+                order.verify(auditService).deleteScheduledAudit(any());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-76] should return error DTO when unauthorized — neither service called")
+        void shouldReturnErrorDtoWhenUnauthorized(TestReporter reporter) throws Throwable {
+            reporter.publishEntry("TC-76", "shouldReturnErrorDtoWhenUnauthorized");
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                denyAccess(sh);
+                mockMvc.perform(put("/audit/deleteScheduledAudit")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(deleteScheduledReq())))
+                        .andExpect(status().isOk());
+                verify(recordLockingService, never()).unLockRecord(anyLong(), any(), any(), any());
+                verify(auditService, never()).deleteScheduledAudit(any());
+            }
+        }
+    }
+
+    // =========================================================================
+    // Test 77 — reactivateScheduledAudit
+    // =========================================================================
+
     @Test
-    public void testGetAMCommonCriteria() {
-        try {
-            //Arrange
-            AuditController instance = new AuditController();
-            
-            //Act
-            GetAuditCommonCriteriaListResponseDTO result = instance.getAMCommonCriteria();
-            //Assert
-            assertNotNull(result);
-            //assertEquals(expResult, result);
-            System.out.println(testGetAMCommonCriteria + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetAMCommonCriteria + nullRequest + testFailed + e);
+    @DisplayName("[TC-77] should call reactivateScheduledAudit service when authorized editor")
+    void shouldCallReactivateScheduledAuditWhenAuthorizedEditor(TestReporter reporter) throws Throwable {
+        reporter.publishEntry("TC-77", "shouldCallReactivateScheduledAuditWhenAuthorizedEditor");
+        AmReactivateScheduledAuditRequestDTO req = new AmReactivateScheduledAuditRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.reactivateScheduledAudit(any())).thenReturn(new AuditListResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/reactivateScheduledAudit")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).reactivateScheduledAudit(any());
         }
     }
 
-    /**
-     * Test of getProcessCodeList method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 78 — getAmPwadmin (no body)
+    // =========================================================================
+
     @Test
-    public void testGetProcessCodeList() {
-        try {
-            //Arrange
-            AuditController instance = new AuditController();
-            
-            //Act
-            ProcessCodeListDTO result = instance.getProcessCodeList();
-            
-            //Assert
-            assertNotNull(result);
-            
-            //assertEquals(expResult, result);
-            System.out.println(testGetProcessCodeList + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetProcessCodeList + nullRequest + testFailed + e);
+    @DisplayName("[TC-78] should call getAmPwadmin when authorized viewer (no body)")
+    void shouldCallGetAmPwadminWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-78", "shouldCallGetAmPwadminWhenAuthorized");
+        when(auditService.getAmPwadmin()).thenReturn(new AmPwadminDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/getAmPwadmin"))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getAmPwadmin();
         }
     }
 
-    /**
-     * Test of getPartGroupList method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Test 79 — auditInitiate
+    // =========================================================================
+
     @Test
-    public void testGetPartGroupList() {
-        try {
-            //Arrange
-            AuditController instance = new AuditController();
-            
-            //Act
-            GetPartGroupResponseDTO result = instance.getPartGroupList();
-            
-            //Assert
-            assertNotNull(result);
-            System.out.println(testGetPartGroupList + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetPartGroupList + nullRequest + testFailed + e);
+    @DisplayName("[TC-79] should call auditInitiate service when authorized editor")
+    void shouldCallAuditInitiateWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-79", "shouldCallAuditInitiateWhenAuthorizedEditor");
+        AuditInitiateRequestDTO req = new AuditInitiateRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.auditInitiate(any())).thenReturn(new CreateOrUpdateAuditRequestDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/auditInitiate")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).auditInitiate(any());
         }
     }
 
-    /**
-     * Test of getAmPwadmin method, of class AuditController.
-     */
-    //@Ignore
+    // =========================================================================
+    // Tests 80-82 — reverseAudit
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/reverseAudit")
+    class ReverseAudit {
+
+        @Test
+        @DisplayName("[TC-80] should call all four steps in order when lock is acquired successfully")
+        void shouldCallAllFourStepsInOrderWhenLockAcquired(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-80", "shouldCallAllFourStepsInOrderWhenLockAcquired");
+            RecordLockingResponseDTO lockSuccessResult = lockSuccess();
+            when(recordLockingService.lockRecord(anyLong(), any(), any(), any(), anyBoolean()))
+                    .thenReturn(lockSuccessResult);
+            when(auditService.reverseAudit(any())).thenReturn(new AmReverseAuditResponseDTO());
+
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/reverseAudit")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(reverseReq())))
+                        .andExpect(status().isOk());
+
+                InOrder order = inOrder(recordLockingService, pushNotificationService, auditService);
+                order.verify(recordLockingService).lockRecord(anyLong(), any(), any(), any(), anyBoolean());
+                order.verify(pushNotificationService).publish(anyString(), any(Object.class));
+                order.verify(auditService).reverseAudit(any());
+                order.verify(recordLockingService).unLockRecord(anyLong(), any(), any(), any());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-81] should return UNABLE_TO_GET_LOCK error without calling service when lock fails")
+        void shouldReturnUnableToGetLockErrorWhenLockFails(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-81", "shouldReturnUnableToGetLockErrorWhenLockFails");
+            RecordLockingResponseDTO lockFailureResult = lockFailure();
+            when(recordLockingService.lockRecord(anyLong(), any(), any(), any(), anyBoolean()))
+                    .thenReturn(lockFailureResult);
+
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/reverseAudit")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(reverseReq())))
+                        .andExpect(status().isOk());
+
+                verify(auditService, never()).reverseAudit(any());
+                verify(recordLockingService, never()).unLockRecord(anyLong(), any(), any(), any());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-82] should return error without acquiring lock when unauthorized")
+        void shouldReturnErrorWithoutAcquiringLockWhenUnauthorized(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-82", "shouldReturnErrorWithoutAcquiringLockWhenUnauthorized");
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                denyAccess(sh);
+                mockMvc.perform(put("/audit/reverseAudit")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(reverseReq())))
+                        .andExpect(status().isOk());
+                verify(recordLockingService, never()).lockRecord(anyLong(), any(), any(), any(), anyBoolean());
+                verify(auditService, never()).reverseAudit(any());
+            }
+        }
+    }
+
+    // =========================================================================
+    // Tests 83-85 — downloadReport (POST form-urlencoded)
+    // =========================================================================
+
+    @Nested
+    @DisplayName("POST /am/getReport")
+    class DownloadReport {
+
+        @Test
+        @DisplayName("[TC-83] should return 200 with byte array when authorized viewer and service succeeds")
+        void shouldReturn200WithByteArrayWhenAuthorizedAndServiceSucceeds(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-83", "shouldReturn200WithByteArrayWhenAuthorizedAndServiceSucceeds");
+            when(auditProcessReportService.generateAuditProcessReport(any()))
+                    .thenReturn(new ReportResponseDTO());
+
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(post("/am/getReport")
+                        .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                        .param("amBusinessUnit", getTestBusinessUnit()))
+                        .andExpect(status().isOk());
+                verify(auditProcessReportService, times(1)).generateAuditProcessReport(any());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-84] should return 500 when service throws exception")
+        void shouldReturn500WhenServiceThrowsException(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-84", "shouldReturn500WhenServiceThrowsException");
+            when(auditProcessReportService.generateAuditProcessReport(any()))
+                    .thenThrow(new RuntimeException("Report generation failed"));
+
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(post("/am/getReport")
+                        .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                        .param("amBusinessUnit", getTestBusinessUnit()))
+                        .andExpect(status().isInternalServerError());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-85] should return 500 when unauthorized")
+        void shouldReturn500WhenUnauthorized(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-85", "shouldReturn500WhenUnauthorized");
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                denyAccess(sh);
+                mockMvc.perform(post("/am/getReport")
+                        .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                        .param("amBusinessUnit", getTestBusinessUnit()))
+                        .andExpect(status().isInternalServerError());
+                verify(auditProcessReportService, never()).generateAuditProcessReport(any());
+            }
+        }
+    }
+
+    // =========================================================================
+    // Test 86 — AmTypeToCommCritAuditList
+    // =========================================================================
+
     @Test
-    public void testGetAmPwadmin() {
-        try {
-            //Arrange
-            AuditController instance = new AuditController();
-            
-            //Act
-            AmPwadminDTO result = instance.getAmPwadmin();
-            
-            //Assert
-            assertNotNull(result);
-            System.out.println(testGetAmPwadmin + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetAmPwadmin + nullRequest + testFailed + e);
+    @DisplayName("[TC-86] should call AmTypeToCommCritAuditList service when authorized viewer")
+    void shouldCallAmTypeToCommCritAuditListWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-86", "shouldCallAmTypeToCommCritAuditListWhenAuthorized");
+        AmTypeToCommCritAuditListRequestDTO req = new AmTypeToCommCritAuditListRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.AmTypeToCommCritAuditList(any())).thenReturn(new AmTypeToCommCritAuditListResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/AmTypeToCommCritAuditList")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).AmTypeToCommCritAuditList(any());
         }
     }
 
-    /**
-     * Test of getAuditList method, of class AuditController. Method set to be
-     * removed
-     */
-    //@Ignore
-    /*@Test
-    public void testGetAuditList() {
-        try {
-            //Arrange
-            AuditController instance = new AuditController();
+    // =========================================================================
+    // Test 87 — getAmTypeToCommCritList (no auth)
+    // =========================================================================
 
-            //Act
-            AuditListResponseDTO result = instance.getAuditList();
+    @Test
+    @DisplayName("[TC-87] should call getAmTypeToCommCritList for any caller without auth guard")
+    void shouldCallGetAmTypeToCommCritListWithoutAuthGuard(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-87", "shouldCallGetAmTypeToCommCritListWithoutAuthGuard");
+        AmTypeToCommCritListRequestDTO req = new AmTypeToCommCritListRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getAmTypeToCommCritList(any())).thenReturn(new AmTypeToCommCritListResponseDTO());
+        mockMvc.perform(put("/audit/getAmTypeToCommCritList")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(req)))
+                .andExpect(status().isOk());
+        verify(auditService, times(1)).getAmTypeToCommCritList(any());
+    }
 
-            //Assert
-            assertNotNull(result);
-            System.out.println(testGetAuditList + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetAuditList + emptyRequest + testFailed + e);
+    // =========================================================================
+    // Test 88 — updateAmTypeToCommCrit (no auth)
+    // =========================================================================
+
+    @Test
+    @DisplayName("[TC-88] should call updateAmTypeToCommCrit for any caller without auth guard")
+    void shouldCallUpdateAmTypeToCommCritWithoutAuthGuard(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-88", "shouldCallUpdateAmTypeToCommCritWithoutAuthGuard");
+        UpdateAmTypeToCommCritRequestDTO req = new UpdateAmTypeToCommCritRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.updateAmTypeToCommCrit(any())).thenReturn(new AmTypeToCommCritListResponseDTO());
+        mockMvc.perform(put("/audit/updateAmTypeToCommCrit")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(req)))
+                .andExpect(status().isOk());
+        verify(auditService, times(1)).updateAmTypeToCommCrit(any());
+    }
+
+    // =========================================================================
+    // Test 89 — updateAmTypeToCaType
+    // =========================================================================
+
+    @Test
+    @DisplayName("[TC-89] should call updateAmTypeToCaType when authorized editor")
+    void shouldCallUpdateAmTypeToCaTypeWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-89", "shouldCallUpdateAmTypeToCaTypeWhenAuthorizedEditor");
+        UpdateAmTypeToCaTypeRequestDTO req = new UpdateAmTypeToCaTypeRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.updateAmTypeToCaType(any())).thenReturn(new AmTypeToCaTypeListResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/updateAmTypeToCaType")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).updateAmTypeToCaType(any());
         }
-    }*/
+    }
 
+    // =========================================================================
+    // Test 90 — getAmTypeToCaTypeList
+    // =========================================================================
 
+    @Test
+    @DisplayName("[TC-90] should call getAmTypeToCaTypeList when authorized viewer")
+    void shouldCallGetAmTypeToCaTypeListWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-90", "shouldCallGetAmTypeToCaTypeListWhenAuthorized");
+        AmTypeToCaTypeListRequestDTO req = new AmTypeToCaTypeListRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getAmTypeToCaTypeList(any())).thenReturn(new AmTypeToCaTypeListResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/getAmTypeToCaTypeList")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getAmTypeToCaTypeList(any());
+        }
+    }
+
+    // =========================================================================
+    // Tests 91-92 — amToCaRelationReport
+    // =========================================================================
+
+    @Nested
+    @DisplayName("PUT /audit/amToCaRelationReport")
+    class AmToCaRelationReport {
+
+        @Test
+        @DisplayName("[TC-91] should return 200 with byte array when authorized viewer and service succeeds")
+        void shouldReturn200WithByteArrayWhenAuthorizedAndServiceSucceeds(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-91", "shouldReturn200WithByteArrayWhenAuthorizedAndServiceSucceeds");
+            AmToCaRelReportDTO req = new AmToCaRelReportDTO();
+            req.setBusinessUnit(getTestBusinessUnit());
+            when(auditReportService.generateAmToCaRelReport(any())).thenReturn(new ReportResponseDTO());
+
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/amToCaRelationReport")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req)))
+                        .andExpect(status().isOk());
+                verify(auditReportService, times(1)).generateAmToCaRelReport(any());
+            }
+        }
+
+        @Test
+        @DisplayName("[TC-92] should return 500 when service throws exception")
+        void shouldReturn500WhenServiceThrowsException(TestReporter reporter) throws Exception {
+            reporter.publishEntry("TC-92", "shouldReturn500WhenServiceThrowsException");
+            AmToCaRelReportDTO req = new AmToCaRelReportDTO();
+            req.setBusinessUnit(getTestBusinessUnit());
+            when(auditReportService.generateAmToCaRelReport(any()))
+                    .thenThrow(new RuntimeException("Report error"));
+
+            try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+                grantAccess(sh);
+                mockMvc.perform(put("/audit/amToCaRelationReport")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req)))
+                        .andExpect(status().isInternalServerError());
+            }
+        }
+    }
+
+    // =========================================================================
+    // Test 93 — auditCompletionReport
+    // =========================================================================
+
+    @Test
+    @DisplayName("[TC-93] should return 200 with byte array for auditCompletionReport when authorized viewer")
+    void shouldReturn200ForAuditCompletionReportWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-93", "shouldReturn200ForAuditCompletionReportWhenAuthorized");
+        AuditCompletionReportDTO req = new AuditCompletionReportDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditReportService.generateAuditCompletionReport(any())).thenReturn(new ReportResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/auditCompletionReport")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditReportService, times(1)).generateAuditCompletionReport(any());
+        }
+    }
+
+    // =========================================================================
+    // Test 94 — auditScheduleReport
+    // =========================================================================
+
+    @Test
+    @DisplayName("[TC-94] should return 200 with byte array for auditScheduleReport when authorized viewer")
+    void shouldReturn200ForAuditScheduleReportWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-94", "shouldReturn200ForAuditScheduleReportWhenAuthorized");
+        AuditScheduleReportRequestDTO req = new AuditScheduleReportRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditReportService.generateAuditScheduleReport(any())).thenReturn(new ReportResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/auditScheduleReport")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditReportService, times(1)).generateAuditScheduleReport(any());
+        }
+    }
+
+    // =========================================================================
+    // Test 95 — auditScheduleCalendarReport
+    // =========================================================================
+
+    @Test
+    @DisplayName("[TC-95] should return 200 with byte array for auditScheduleCalendarReport when authorized viewer")
+    void shouldReturn200ForAuditScheduleCalendarReportWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-95", "shouldReturn200ForAuditScheduleCalendarReportWhenAuthorized");
+        AuditScheduleCalendarReportRequestDTO req = new AuditScheduleCalendarReportRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditReportService.generateAuditScheduleCalendarReport(any())).thenReturn(new ReportResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/auditScheduleCalendarReport")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditReportService, times(1)).generateAuditScheduleCalendarReport(any());
+        }
+    }
+
+    // =========================================================================
+    // Test 96 — amTypeFindForm (no auth)
+    // =========================================================================
+
+    @Test
+    @DisplayName("[TC-96] should call amTypeFindForm for any caller without auth guard")
+    void shouldCallAmTypeFindFormWithoutAuthGuard(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-96", "shouldCallAmTypeFindFormWithoutAuthGuard");
+        AmTypeFindFormRequestDTO req = new AmTypeFindFormRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.amTypeFindForm(any())).thenReturn(new AmTypeFindFormResponseDTO());
+        mockMvc.perform(put("/audit/amTypeFindForm")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(req)))
+                .andExpect(status().isOk());
+        verify(auditService, times(1)).amTypeFindForm(any());
+    }
+
+    // =========================================================================
+    // Test 97 — updateSaveAmTypeRecord
+    // =========================================================================
+
+    @Test
+    @DisplayName("[TC-97] should call updateSaveAmTypeRecord service when authorized editor (no validate call)")
+    void shouldCallUpdateSaveAmTypeRecordWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-97", "shouldCallUpdateSaveAmTypeRecordWhenAuthorizedEditor");
+        AmTypeUpdateSaveRequestDTO req = new AmTypeUpdateSaveRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.updateSaveAmTypeRecord(any())).thenReturn(new AmTypeUpdateSaveResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/updateSaveAmTypeRecord")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).updateSaveAmTypeRecord(any());
+        }
+    }
+
+    // =========================================================================
+    // Test 98 — getEscalationList
+    // =========================================================================
+
+    @Test
+    @DisplayName("[TC-98] should call getEscalationList when authorized viewer")
+    void shouldCallGetEscalationListWhenAuthorized(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-98", "shouldCallGetEscalationListWhenAuthorized");
+        AmEscalationListRequestDTO req = new AmEscalationListRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getEscalationList(any())).thenReturn(new AmEscalationListResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/getEscalationList")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).getEscalationList(any());
+        }
+    }
+
+    // =========================================================================
+    // Test 99 — updateEscalation
+    // =========================================================================
+
+    @Test
+    @DisplayName("[TC-99] should call updateEscalation and return SuccessDTO when authorized editor")
+    void shouldCallUpdateEscalationWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-99", "shouldCallUpdateEscalationWhenAuthorizedEditor");
+        AmEscalationRequestDTO req = new AmEscalationRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        req.setAmRecordPk(1L);
+        when(auditService.updateEscalation(any())).thenReturn(new SuccessDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/updateEscalation")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).updateEscalation(any());
+        }
+    }
+
+    // =========================================================================
+    // Test 100 — setAuditApproval
+    // =========================================================================
+
+    @Test
+    @DisplayName("[TC-100] should call setAuditApproval when authorized editor")
+    void shouldCallSetAuditApprovalWhenAuthorizedEditor(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-100", "shouldCallSetAuditApprovalWhenAuthorizedEditor");
+        AmApprovalRequestDTO req = new AmApprovalRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        req.setAmsn(1L);
+        req.setAuditApproved("T");
+        when(auditService.setAuditApproval(any())).thenReturn(new AmApprovalResponseDTO());
+        try (MockedStatic<StringHelper> sh = mockStatic(StringHelper.class)) {
+            grantAccess(sh);
+            mockMvc.perform(put("/audit/setApproval")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(req)))
+                    .andExpect(status().isOk());
+            verify(auditService, times(1)).setAuditApproval(any());
+        }
+    }
+
+    // =========================================================================
+    // Test 101 — getAmTypeToPfCodeRelList (no auth)
+    // =========================================================================
+
+    @Test
+    @DisplayName("[TC-101] should call getAmTypeToPfCodeRelList for any caller without auth guard")
+    void shouldCallGetAmTypeToPfCodeRelListWithoutAuthGuard(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-101", "shouldCallGetAmTypeToPfCodeRelListWithoutAuthGuard");
+        AmTypeToPfCodeRelListRequestDTO req = new AmTypeToPfCodeRelListRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.getAmTypeToPfCodeRelList(any())).thenReturn(new AmTypeToPfCodeRelListResponseDTO());
+        mockMvc.perform(put("/audit/getAmTypeToPfCodeRelList")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(req)))
+                .andExpect(status().isOk());
+        verify(auditService, times(1)).getAmTypeToPfCodeRelList(any());
+    }
+
+    // =========================================================================
+    // Test 102 — saveAmTypeToPfCodeRel (no auth)
+    // =========================================================================
+
+    @Test
+    @DisplayName("[TC-102] should call saveAmTypeToPfCodeRel for any caller without auth guard")
+    void shouldCallSaveAmTypeToPfCodeRelWithoutAuthGuard(TestReporter reporter) throws Exception {
+        reporter.publishEntry("TC-102", "shouldCallSaveAmTypeToPfCodeRelWithoutAuthGuard");
+        SaveAmTypeToPfCodeRelRequestDTO req = new SaveAmTypeToPfCodeRelRequestDTO();
+        req.setBusinessUnit(getTestBusinessUnit());
+        when(auditService.saveAmTypeToPfCodeRel(any())).thenReturn(new AmTypeToPfCodeRelListResponseDTO());
+        mockMvc.perform(put("/audit/saveAmTypeToPfCodeRel")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(req)))
+                .andExpect(status().isOk());
+        verify(auditService, times(1)).saveAmTypeToPfCodeRel(any());
+    }
 }

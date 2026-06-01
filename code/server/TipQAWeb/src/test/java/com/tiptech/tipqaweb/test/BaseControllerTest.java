@@ -12,6 +12,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
  * Provides MockMvc setup for testing REST endpoints without full Spring context.
  */
 @ExtendWith(MockitoExtension.class)
+@ExtendWith(TcIdLoggingExtension.class)
 @Tag("unit")
 public abstract class BaseControllerTest {
     

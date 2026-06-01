@@ -10,6 +10,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
  * Provides common setup and utilities for testing business logic.
  */
 @ExtendWith(MockitoExtension.class)
+@ExtendWith(TcIdLoggingExtension.class)
 @Tag("unit")
 public abstract class BaseServiceTest {
     
