@@ -1785,6 +1785,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         } else {
             rowData.result = data.memoText;
         }
+        this.resultEditor?.option('value', rowData.result);
         this.saveResultRemarksAttachments(data.attachmentGrp);
         this.changedMemotext();
     }
