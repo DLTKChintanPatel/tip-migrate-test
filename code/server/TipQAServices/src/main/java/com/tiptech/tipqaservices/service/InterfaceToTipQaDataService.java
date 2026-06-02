@@ -5116,7 +5116,14 @@ public class InterfaceToTipQaDataService {
                                     gVendor.getSrCategory());
                         }
     
-                        boolean addressChanged = checkVendorSiteFieldChange(vendorSites, stgSites);
+                        // Bug 2688750: a brand-new vendor site is not an "address change".
+                        // checkVendorSiteFieldChange compares an empty GVendorSites against the
+                        // staged values, so every null->value reads as changed and a new site is
+                        // wrongly flagged as an address change. With MOD_SUP_STAT_CHNG = T that
+                        // triggered an unapproved SR_STAT_CHANGE row, so the site appeared in
+                        // SM > Supplier Master > Status Update automatically (10.19 required the
+                        // user to add it manually). Only treat existing sites as address changes.
+                        boolean addressChanged = !newRecord && checkVendorSiteFieldChange(vendorSites, stgSites);
                         boolean updateSrStatChng = modSupStatChng && addressChanged;
                         
                         if (updateSrStatChng) {
