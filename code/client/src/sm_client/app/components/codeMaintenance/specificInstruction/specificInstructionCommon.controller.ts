@@ -231,15 +231,25 @@ export class SpecificInstructionCommonController extends BaseComponentController
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0) {
-                if (isNullOrUndefined(self.domain.selectedStep()) || Object.keys(self.domain.selectedStep()).length == 0) {
-                    e.component.selectRowsByIndexes([0]);
-                } else {
-                    let selectedIndex = self.domain.operationStepsGridData().indexOf(self.domain.selectedStep());
-                    e.component.selectRowsByIndexes([selectedIndex]);
+            // Regression fix: pre-migration this re-selected the step row via operationStepsGridData.indexOf(selectedStep).
+            // Signals now replace the array reference on every reload, so indexOf returns -1 and nothing is highlighted.
+            // Resolve the row by business-key fields instead (defaulting to the first row), and re-assert it on every
+            // content-ready so the highlight survives the selection DevExtreme drops when the bound array changes.
+            const opSteps = self.domain.operationStepsGridData();
+            if (opSteps && opSteps.length > 0) {
+                const selStep = self.domain.selectedStep();
+                let selectedIndex = 0;
+                if (!objectIsEmpty(selStep)) {
+                    const matched = opSteps.findIndex(step => step.operationCode == selStep.operationCode
+                        && step.stepOrder == selStep.stepOrder
+                        && step.stepOrderSub == selStep.stepOrderSub);
+                    if (matched > -1) {
+                        selectedIndex = matched;
+                    }
                 }
+                e.component.selectRowsByIndexes([selectedIndex]);
             }
+
             let selectedOperationStepInPlanRouting = lodash.get(this, 'mdManufacturingPlanDomain.selectedRouteStepForNavigationPurpose', null);
             if (this.domain.operationStepsLoaded() && selectedOperationStepInPlanRouting) {
                 let indexOfSelectedStep = e.component.getVisibleRows()
