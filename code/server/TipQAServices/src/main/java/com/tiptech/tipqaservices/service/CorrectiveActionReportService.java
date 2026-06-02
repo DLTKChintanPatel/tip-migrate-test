@@ -119,6 +119,9 @@ import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.tuple.Triple;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.NonUniqueResultException;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
@@ -160,6 +163,9 @@ import static java.util.Objects.isNull;
 @Service(value = "CorrectiveActionReportService")
 @Scope("singleton")
 public class CorrectiveActionReportService {
+
+    private static final Logger logger = LogManager.getLogger(CorrectiveActionReportService.class);
+
 
     @Autowired
     private CustomElementDAO customElementDAO;
@@ -446,15 +452,33 @@ public class CorrectiveActionReportService {
         }
     }
 
+    // Bug 2653885 hotfix: protect the report-generation flow from a data anomaly observed
+    // on ashv2182 where two CORRECT rows exist for some (BUSINESS_UNIT, CASN). Hibernate's
+    // uniqueResult() (inside the standard getCaRecords) throws NonUniqueResultException
+    // and crashes the whole "Print all" job. Falling back to getCaRecordsLatest picks the
+    // most recent row by CORRECT_PK so this CA's report still generates. A WARN is logged
+    // so the customer DBA can find and remove the duplicate. See the query in the bug
+    // resolution notes (GROUP BY BUSINESS_UNIT, CASN HAVING COUNT(*) > 1).
+    private Correct lookupCaRecordTolerant(Session session, String businessUnit, Long casn) {
+        try {
+            return correctiveActionDAO.getCaRecords(session, businessUnit, casn);
+        } catch (NonUniqueResultException ex) {
+            Correct latest = correctiveActionDAO.getCaRecordsLatest(session, businessUnit, casn);
+            logger.warn("Bug 2653885: Multiple CORRECT rows for BUSINESS_UNIT={} CASN={}. Using latest CORRECT_PK={} so the report still generates. DBA should remove the duplicate row(s).",
+                    businessUnit, casn, latest != null ? latest.getCorrectPk() : null);
+            return latest;
+        }
+    }
+
     private JasperPrint fillJasperReport(Session session, String compiledReportFilePath, CaReportRequestDTO request,
                                          CaProcessReportFullDTO reportType,
                                          AttachmentManager attachMgr) throws Exception {
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
-        Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getCaBusinessUnit(), request.getCasn());
+        Correct caRecord = lookupCaRecordTolerant(session, request.getCaBusinessUnit(), request.getCasn());
         if (caRecord == null) {
             List<String> accessibleBUList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getCaBusinessUnit());
             for (String bu : accessibleBUList) {
-                caRecord = correctiveActionDAO.getCaRecords(session, bu, request.getCasn());
+                caRecord = lookupCaRecordTolerant(session, bu, request.getCasn());
                 if (caRecord != null) break;
             }
         }
