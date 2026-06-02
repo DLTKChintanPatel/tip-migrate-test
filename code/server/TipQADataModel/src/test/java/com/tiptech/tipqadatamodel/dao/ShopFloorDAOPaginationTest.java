@@ -286,6 +286,63 @@ class ShopFloorDAOPaginationTest {
     }
 
     @Nested
+    @DisplayName("Numeric WO Column Criteria Rewrite Tests (Bug 2649943)")
+    class NumericColumnTextOpRewriteTests {
+
+        private String rewrite(String crit) throws Exception {
+            ShopFloorDAO dao = new ShopFloorDAO();
+            java.lang.reflect.Method m = ShopFloorDAO.class
+                    .getDeclaredMethod("rewriteNumericColumnTextOp", String.class);
+            m.setAccessible(true);
+            return (String) m.invoke(dao, crit);
+        }
+
+        @Test
+        @DisplayName("numeric Equals on WO_OFFSET is NOT cast (Defect 1: must match exactly)")
+        void numericEqualsOffsetNotCast() throws Exception {
+            // After reclassifying WO_OFFSET to the 'number' op group the criteria is a bare numeric
+            // comparison. Casting the column to VARCHAR would yield '1.0000' on SQL Server and break
+            // equality / throw a varchar->numeric error, so it must be left untouched.
+            assertThat(rewrite(" G_WORK_ORDERS.WO_OFFSET = 1 ")).isEqualTo(" G_WORK_ORDERS.WO_OFFSET = 1 ");
+            assertThat(rewrite(" G_WORK_ORDERS.WO_OFFSET = '1' ")).isEqualTo(" G_WORK_ORDERS.WO_OFFSET = '1' ");
+        }
+
+        @Test
+        @DisplayName("numeric Equals 0 on HOST_WORK_ORDER_PRIORITY is NOT cast (Defect 2: no SQL error)")
+        void numericEqualsHostPriorityZeroNotCast() throws Exception {
+            assertThat(rewrite(" G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY = 0 "))
+                    .isEqualTo(" G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY = 0 ");
+        }
+
+        @Test
+        @DisplayName("numeric relational comparison is NOT cast")
+        void numericRelationalNotCast() throws Exception {
+            assertThat(rewrite(" G_WORK_ORDERS.WO_PRIORITY > 1 ")).isEqualTo(" G_WORK_ORDERS.WO_PRIORITY > 1 ");
+        }
+
+        @Test
+        @DisplayName("legacy LIKE text-op IS cast to VARCHAR (backward compatibility)")
+        void legacyLikeIsCast() throws Exception {
+            assertThat(rewrite(" G_WORK_ORDERS.WO_OFFSET LIKE '%1%' "))
+                    .contains("CAST(G_WORK_ORDERS.WO_OFFSET AS VARCHAR(50))");
+        }
+
+        @Test
+        @DisplayName("legacy blank / not-blank empty-string op IS cast to VARCHAR")
+        void legacyBlankOpIsCast() throws Exception {
+            String crit = " (G_WORK_ORDERS.WO_OFFSET is null or G_WORK_ORDERS.WO_OFFSET = '') ";
+            assertThat(rewrite(crit)).contains("CAST(G_WORK_ORDERS.WO_OFFSET AS VARCHAR(50))");
+        }
+
+        @Test
+        @DisplayName("criteria for unrelated columns is untouched")
+        void unrelatedColumnUntouched() throws Exception {
+            assertThat(rewrite(" G_WORK_ORDERS.WORK_ORDER = 'WO100' "))
+                    .isEqualTo(" G_WORK_ORDERS.WORK_ORDER = 'WO100' ");
+        }
+    }
+
+    @Nested
     @DisplayName("Supplier Restriction Tests")
     class SupplierRestrictionTests {
 
