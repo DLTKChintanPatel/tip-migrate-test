@@ -183,12 +183,17 @@ public class ShopFloorDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(4092);
         sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(false, null));
         sb.append(addSerialTransactionQuery(false));
+        // Bug 2676970: scope this aggregation to the user's BU list so Oracle doesn't sort/group
+        // every row in G_SERIAL_ASSIGN on Qarbon (heavy-data env). buList is already bound via
+        // getSfePaginationQueryParametersSetter; downstream joins are restricted to the same BUs so
+        // the filter doesn't change the final result set.
         sb.append(",SerialCounts AS (\n");
         sb.append(" SELECT WORK_ORDER, BUSINESS_UNIT, COUNT(DISTINCT SERIALNUM) AS WO_SERIAL_COUNT \n");
         sb.append(" FROM G_SERIAL_ASSIGN \n");
+        sb.append(" WHERE BUSINESS_UNIT IN ( :buList ) \n");
         sb.append(" GROUP BY WORK_ORDER, BUSINESS_UNIT \n");
         sb.append(")\n");
-        
+
         // Detect if the saved query includes a GROUP_NUMBER filter requiring SFE_WORK_ORDER_GROUPS.
         // Pre-aggregate to WO level to avoid row duplication in baseSfeWoListCte.
         boolean hasGroupNumberFilter = qOptions != null && qOptions.getJoins() != null &&
@@ -781,9 +786,14 @@ public class ShopFloorDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(11000);
         workOrderDao.addWoOpStepItemsSubQueries(sb, getNolockString());
         sb.append(addSerialTransactionQuery(false));
+        // Bug 2676970: scope this aggregation to the user's BU list so Oracle doesn't sort/group
+        // every row in G_SERIAL_ASSIGN on Qarbon (heavy-data env). buList is already bound via
+        // getSfePaginationQueryParametersSetter; downstream joins are restricted to the same BUs so
+        // the filter doesn't change the final result set.
         sb.append(",SerialCounts AS (\n");
         sb.append(" SELECT WORK_ORDER, BUSINESS_UNIT, COUNT(DISTINCT SERIALNUM) AS WO_SERIAL_COUNT \n");
         sb.append(" FROM G_SERIAL_ASSIGN \n");
+        sb.append(" WHERE BUSINESS_UNIT IN ( :buList ) \n");
         sb.append(" GROUP BY WORK_ORDER, BUSINESS_UNIT \n");
         sb.append(")\n");
         // Detect if the saved query includes a GROUP_NUMBER filter requiring SFE_WORK_ORDER_GROUPS.
@@ -1156,9 +1166,13 @@ public class ShopFloorDAO extends BaseDAO {
         String projectsql = projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
 
         StringBuilder sb = new StringBuilder( 4092 );
+        // Bug 2676970: scope this aggregation to the user's BU list so Oracle doesn't sort/group
+        // every row in G_SERIAL_ASSIGN on Qarbon (heavy-data env). Downstream joins restrict to the
+        // same BUs so the filter does not change the result set.
         sb.append(" SerialCounts AS (\n");
         sb.append( " SELECT WORK_ORDER, BUSINESS_UNIT, COUNT(DISTINCT SERIALNUM) AS WO_SERIAL_COUNT \n" );
         sb.append( " FROM G_SERIAL_ASSIGN \n" );
+        sb.append( " WHERE BUSINESS_UNIT IN ( :buList ) \n" );
         sb.append( " GROUP BY WORK_ORDER, BUSINESS_UNIT \n" );
         sb.append(")\n");
         sb.append("," + baseCteName + " AS (\n");
@@ -5207,6 +5221,9 @@ public class ShopFloorDAO extends BaseDAO {
             // Use ROW_NUMBER() to guarantee exactly one row per WORK_ORDER + BUSINESS_UNIT.
             // The old MAX(OPDATETIME) approach produced duplicates for serialized work orders
             // when multiple serials were processed at the same timestamp.
+            // Bug 2676970: scope to :buList so we don't sort the entire SN_TRANS_CURR / SN_TRANS_HIST
+            // tables on Qarbon. Downstream joins restrict to the same BUs anyway, so the filter does
+            // not change the result set.
             sql.append(",SNTransCurr AS (\n");
             sql.append("SELECT WORK_ORDER, BUSINESS_UNIT, LAST_OPERATION, \n");
             sql.append("STEP_ORDER, \n");
@@ -5220,6 +5237,7 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("NEXT_OPERATION_STEP_ORDER, NEXT_OPERATION_STEP_ORDER_SUB, NEXT_WORK_CENTER, NEXT_OPERATION, \n");
             sql.append("ROW_NUMBER() OVER (PARTITION BY WORK_ORDER, BUSINESS_UNIT ORDER BY OPDATETIME DESC) AS rn \n");
             sql.append("FROM SN_TRANS_CURR " + lockString + "\n");
+            sql.append("WHERE BUSINESS_UNIT IN ( :buList ) \n");
             sql.append(") t \n");
             sql.append("WHERE t.rn = 1 \n");
             sql.append(")\n");
@@ -5230,6 +5248,7 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("SELECT WORK_ORDER, BUSINESS_UNIT, NEXT_OPERATION, \n");
             sql.append("ROW_NUMBER() OVER (PARTITION BY WORK_ORDER, BUSINESS_UNIT ORDER BY OPDATETIME DESC) AS rn \n");
             sql.append("FROM SN_TRANS_HIST " + lockString + "\n");
+            sql.append("WHERE BUSINESS_UNIT IN ( :buList ) \n");
             sql.append(") t \n");
             sql.append("WHERE t.rn = 1 \n");
             sql.append(") \n");
