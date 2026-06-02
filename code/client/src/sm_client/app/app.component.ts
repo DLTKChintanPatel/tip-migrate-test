@@ -450,7 +450,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     ngAfterContentInit(): void {
         let url = new URL(window.location.href);
         if (url.href.includes("app/unauthorizeddocumentviewer")) {
-            this.navigate(['/app/unauthorizeddocumentviewer/query'])
+            this.navigate(['/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery'])
         } else {
             this.waitForUserData();
         }
