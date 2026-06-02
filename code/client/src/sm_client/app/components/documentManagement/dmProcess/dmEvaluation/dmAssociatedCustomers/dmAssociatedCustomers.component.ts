@@ -399,6 +399,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         let params: GDmCustomerRel = {
             "dmDocumentPk":     dmData.dmRecord.dmDocumentPk,
             "gCustomerPk":      row.gCustomerPk ?? row.gcustomerPk ?? row.GCustomerPk,
+            "customer":         row.customerNumber,
             "siteId":           row.siteId,
             "businessUnit":     this.userData.businessUnit,
             "whoModified":      this.userData.loginId,
