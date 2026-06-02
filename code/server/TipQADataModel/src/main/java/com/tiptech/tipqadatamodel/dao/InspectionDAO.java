@@ -2023,6 +2023,21 @@ public class InspectionDAO extends BaseDAO {
         }
         sb.append( " AND x.BUSINESS_UNIT in :BUSINESS_UNITS " );
         sb.append( " AND c.BUSINESS_UNIT in :BUSINESS_UNITS " );
+        // Bug 2521530: when the same CRIT_CODE exists in more than one BU in the user's BU
+        // list, the independent BU filters above produce a non-deterministic cartesian.
+        // Correlate c.BUSINESS_UNIT to the relation's BU when a local copy exists; otherwise
+        // fall back to the lexicographically-first BU in the user's list. IP_COMM_CRIT is
+        // the BU-ownership anchor even when the outer query reads from IP_COMM_CRIT_HIST.
+        sb.append( " AND c.BUSINESS_UNIT = (" );
+        sb.append( "   SELECT MIN(c2.BUSINESS_UNIT) FROM IP_COMM_CRIT c2 " );
+        sb.append( "    WHERE c2.CRIT_CODE = c.CRIT_CODE " );
+        sb.append( "      AND c2.BUSINESS_UNIT in :BUSINESS_UNITS " );
+        sb.append( "      AND (c2.BUSINESS_UNIT = x.BUSINESS_UNIT " );
+        sb.append( "           OR NOT EXISTS (SELECT 1 FROM IP_COMM_CRIT c3 " );
+        sb.append( "                            WHERE c3.CRIT_CODE = c.CRIT_CODE " );
+        sb.append( "                              AND c3.BUSINESS_UNIT = x.BUSINESS_UNIT " );
+        sb.append( "                              AND c3.BUSINESS_UNIT in :BUSINESS_UNITS)) " );
+        sb.append( " ) " );
 
         if ( "T".equals( reqCritApproval ) ) {
             sb.append( "  AND CRIT_REV = (SELECT MAX(CRIT_REV) " );
