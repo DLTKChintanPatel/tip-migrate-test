@@ -235,8 +235,13 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         super.activate();
         this.initAttachmentBars();
         this.initUISortingOptions();
-        this.loadNcDomainData();
-        this.updateViews();
+        // updateViews() (via getAllAttachments) resolves attachment-bar elements through
+        // this.lookUpUIElementById, which loadUILayoutCaCo() builds asynchronously. Defer it until
+        // that promise resolves so the per-letter attachmentGrp is bound on first render
+        // (matches ncDiscrepancy/ncDisposition, which call updateViews inside the layout .then chain).
+        this.loadNcDomainData().then(() => {
+            this.updateViews();
+        });
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
