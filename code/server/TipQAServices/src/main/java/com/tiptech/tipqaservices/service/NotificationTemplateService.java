@@ -1336,17 +1336,30 @@ public class NotificationTemplateService {
         if(!isNullorEmpty(approvalGrps)) {
             text = "This email is sent because you are a recipient of approval group: " + approvalGrps + text;
         }
-        if (text.contains(generateKeyForFields("Record Link"))) {
+        // Bug 2688227: NC reassignment emails must always contain a clickable record link in
+        // the body. The link must NEVER be added to the subject — email clients render subjects
+        // as plain text, so any injected HTML appears as visible tags. Guarded with !forSubject
+        // so injection only runs for the body. URL format matches production (dot-state-name);
+        // the routing fix lives in transfer.component.ts which now accepts both dot-state-name
+        // and slash-path forms.
+        if (!forSubject) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
                 String recordLink = " <baseUrl>?state=app.nonconformance" +
                  ".ncidentification&ncsn=<ncsn>&businessUnit=<businessUnit> ";
                 recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<ncsn>", String.valueOf(ncRecord.getNcsn()));
                 recordLink = recordLink.replace("<businessUnit>", ncRecord.getBusinessUnit());
-                text = populateRecordLink(text, recordLink);
-            } else {
+                if (text.contains(generateKeyForFields("Record Link"))) {
+                    text = populateRecordLink(text, recordLink);
+                } else {
+                    text = text + "<br/><br/><a href=\"" + recordLink + "\">" + recordLink + "</a>";
+                }
+            } else if (text.contains(generateKeyForFields("Record Link"))) {
                 text = text.replace(generateKeyForFields("Record Link"), "");
             }
+        } else if (text.contains(generateKeyForFields(true, "Record Link"))) {
+            // Strip any <Record Link> token an admin accidentally placed in the subject.
+            text = text.replace(generateKeyForFields(true, "Record Link"), "");
         }
         text = text.replace(generateKeyForFields(forSubject, "NC Number"), ncRecord.getNcnumber());
         text = text.replace(generateKeyForFields(forSubject, "NC Type"), ncRecord.getNcType());
@@ -2326,17 +2339,30 @@ public class NotificationTemplateService {
     public String populateFieldsForCA(String text, Correct caRecord, boolean forSubject, String comments,
                                       TEmailOptions emailOptions, String formattedWhoResp, CaTaskPlan caTaskPlan) {
 
-        if (text.contains(generateKeyForFields("Record Link"))) {
+        // Bug 2688227: CA reassignment emails must always contain a clickable record link in
+        // the body. The link must NEVER be added to the subject — email clients render subjects
+        // as plain text, so any injected HTML appears as visible tags. Guarded with !forSubject
+        // so injection only runs for the body. URL format matches production (dot-state-name);
+        // the routing fix lives in transfer.component.ts which now accepts both dot-state-name
+        // and slash-path forms.
+        if (!forSubject) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
                 String recordLink = " <baseUrl>?state=app.correctiveaction" +
                  ".caidentification&casn=<casn>&businessUnit=<businessUnit> ";
                 recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<casn>", String.valueOf(caRecord.getCasn()));
                 recordLink = recordLink.replace("<businessUnit>", caRecord.getBusinessUnit());
-                text = populateRecordLink(text, recordLink);
-            } else {
+                if (text.contains(generateKeyForFields("Record Link"))) {
+                    text = populateRecordLink(text, recordLink);
+                } else {
+                    text = text + "<br/><br/><a href=\"" + recordLink + "\">" + recordLink + "</a>";
+                }
+            } else if (text.contains(generateKeyForFields("Record Link"))) {
                 text = text.replace(generateKeyForFields("Record Link"), "");
             }
+        } else if (text.contains(generateKeyForFields(true, "Record Link"))) {
+            // Strip any <Record Link> token an admin accidentally placed in the subject.
+            text = text.replace(generateKeyForFields(true, "Record Link"), "");
         }
         text = text.replace(generateKeyForFields("CA Number"), caRecord.getCanumber());
         text = text.replace(generateKeyForFields("CA Type"), caRecord.getCaType());
