@@ -1669,6 +1669,10 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         TipAttachmentBarComponent.cancelAttachmentBars(this.getCustomElementAttachmentComponents( this.customDataCaptureInstView())).then(() => {
             this.unlockBatchRecord(this.domain.currentSelectedBatch().sfeBatchRecordsPk).then(data => {
                 this.domain.customElementsUpdated.set(false);
+                // Bug 2659676: discard unsaved batch on cancel; guarded on isNewBatch to avoid a 2nd getBatchInfo via BATCH_RECORD_CANCELED
+                if (this.domain.isNewBatch) {
+                    this.getBatchInfo(null);
+                }
                 this.setSpecificInstructions();
                 this.getSavedElementsInstData();
             });
