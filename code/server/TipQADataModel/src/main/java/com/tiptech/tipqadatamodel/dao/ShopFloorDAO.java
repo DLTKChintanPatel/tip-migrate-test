@@ -230,7 +230,8 @@ public class ShopFloorDAO extends BaseDAO {
                 if (crit.contains("G_WORK_ORDER_OPERATION_STEPS.")) {
                     rewrittenCriteria.add(rewriteGwoosToExists(crit));
                 } else if (crit.contains("G_WORK_ORDERS.WO_OFFSET")
-                        || crit.contains("G_WORK_ORDERS.WO_PRIORITY")) {
+                        || crit.contains("G_WORK_ORDERS.WO_PRIORITY")
+                        || crit.contains("G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY")) {
                     rewrittenCriteria.add(rewriteNumericColumnTextOp(crit));
                 } else {
                     rewrittenCriteria.add(crit);
@@ -419,15 +420,34 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     /**
-     * Rewrites a saved-query criteria string for a numeric WO column (WO_OFFSET, WO_PRIORITY)
-     * that was built with a text-style operation (LIKE, quoted equals) from Q_FIELD.
-     * Wraps the column reference in CAST(... AS VARCHAR(50)) so text templates work safely
-     * on both SQL Server and Oracle without an implicit numeric-to-varchar conversion error.
+     * Rewrites a legacy saved-query criteria string for a numeric WO column
+     * (WO_OFFSET, WO_PRIORITY, HOST_WORK_ORDER_PRIORITY) ONLY when it was built with a
+     * text-style operation — a LIKE pattern or an empty-string blank / not-blank comparison —
+     * by an older 'text' Q_FIELD configuration. Those operations compare the column as text, so
+     * the column is wrapped in CAST(... AS VARCHAR(50)) to avoid SQL Server's "Error converting
+     * data type varchar to numeric" failure (and the equivalent Oracle mismatch).
+     *
+     * Numeric comparisons (=, <>, <, >, <=, >=) must NOT be cast. The right-hand side of those
+     * is a numeric literal, so casting the column to VARCHAR would:
+     *   1. on SQL Server, fail converting the scaled string (e.g. '1.0000') back to the numeric
+     *      literal — a new SQL error; and
+     *   2. break equality, because CAST(CAST(1 AS NUMERIC(10,4)) AS VARCHAR) yields '1.0000',
+     *      which never equals the user-entered '1' (the original "Equals returns no rows" defect).
+     * Leaving the column bare lets the database compare numerically and keeps the predicate
+     * index-friendly. Now that these fields use the 'number' op group, current queries take this
+     * bare path; the CAST remains only for backward compatibility with legacy text-op saved queries.
      */
     private String rewriteNumericColumnTextOp(String crit) {
+        boolean isTextStyleOp = crit.toUpperCase().contains(" LIKE ")
+                || crit.contains("= ''")
+                || crit.contains("!= ''");
+        if (!isTextStyleOp) {
+            return crit;
+        }
         return crit
-                .replace("G_WORK_ORDERS.WO_OFFSET",   "CAST(G_WORK_ORDERS.WO_OFFSET AS VARCHAR(50))")
-                .replace("G_WORK_ORDERS.WO_PRIORITY",  "CAST(G_WORK_ORDERS.WO_PRIORITY AS VARCHAR(50))");
+                .replace("G_WORK_ORDERS.WO_OFFSET",                "CAST(G_WORK_ORDERS.WO_OFFSET AS VARCHAR(50))")
+                .replace("G_WORK_ORDERS.WO_PRIORITY",              "CAST(G_WORK_ORDERS.WO_PRIORITY AS VARCHAR(50))")
+                .replace("G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY", "CAST(G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY AS VARCHAR(50))");
     }
 
     private void addSfeWorkOrderQueryConditions(
