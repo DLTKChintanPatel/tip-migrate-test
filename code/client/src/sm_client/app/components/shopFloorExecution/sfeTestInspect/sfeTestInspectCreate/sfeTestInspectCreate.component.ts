@@ -1638,6 +1638,14 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             } else {
                 this.hasDestroyedSerial.set(false);
                 if (data.serializedWorkOrder == true) {
+                    // Bug 2654775: fix stale non-serialized state from thenSetupData() using this authoritative response.
+                    if (!this.dataObject.isTraceBySerialNumber) {
+                        this.dataObject.isTraceBySerialNumber = true;
+                        this.dataObject.inspQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
+                        this.workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
+                        this.hideSerialBtn.set(false);
+                        this.hideWorkOrderPartRev.set(this.dataObject.snSetup.showWoInfoOnInspection === 'F' || this.dataObject.isFailChain);
+                    }
                     this.gSerialAssignList = data.gSerialAssignList;
                     this.gSerialUnassigned = data.gSerialUnassigned;
                     this.isSerialized.set(true);
