@@ -4254,7 +4254,7 @@ public class ManufacturingPlanService {
             
             List<GPlanApprTypeApprGrp> objectList = manufacturingPlanDAO.getGPlanApprTypeApprGrp(request.gPlanningApprovalType, request.businessUnit, session);
             
-            if(objectList.isEmpty() && isNullorEmpty(responseMessage)){
+            if(isNullorEmpty(responseMessage)){
                 
                 GPlanAppr gPlanApprov = new GPlanAppr();
                 gPlanApprov.setItemValue(request.itemValue);
