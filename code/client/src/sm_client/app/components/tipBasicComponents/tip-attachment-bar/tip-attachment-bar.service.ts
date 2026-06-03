@@ -180,7 +180,14 @@ export class TipAttachmentBarService {
     form.encoding = "application/x-www-form-urlencoded";
 
     if (aFile.page != null) {
+      // Viewable docs (e.g. PDFs) open in a new tab at the requested page anchor.
       form.target = "_blank";
+    } else {
+      // Plain downloads must NOT submit in the main window: doing so initiates a
+      // top-level navigation and fires the browser's beforeunload handler, which
+      // pops a spurious "Leave site / unsaved changes" warning. Submitting into a
+      // hidden iframe keeps the download off the top-level document.
+      form.target = this.getOrCreateLegacyDownloadFrame().name;
     }
     if (!aFile.dmsn) {
       aFile.dmsn = 0;
@@ -209,6 +216,21 @@ export class TipAttachmentBarService {
     document.body.appendChild(form);
     form.submit();
     document.body.removeChild(form);
+  }
+
+  // Reusable hidden iframe used as the submit target for plain (non-viewable)
+  // legacy downloads, so the download never navigates the top-level window.
+  private getOrCreateLegacyDownloadFrame(): HTMLIFrameElement {
+    const frameId = "tipLegacyDownloadFrame";
+    let iframe = document.getElementById(frameId) as HTMLIFrameElement;
+    if (!iframe) {
+      iframe = document.createElement("iframe");
+      iframe.id = frameId;
+      iframe.name = frameId;
+      iframe.style.display = "none";
+      document.body.appendChild(iframe);
+    }
+    return iframe;
   }
 
   async checkDmRecordBeforeDownload(attachment: ExtendedTipAttachment, lang) {

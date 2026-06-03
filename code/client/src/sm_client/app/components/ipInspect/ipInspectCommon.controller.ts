@@ -1070,6 +1070,22 @@ export class IpInspectCommonController extends BaseComponentController {
                             c.attachment = attachmentMap.get(key);
                         }
                     });
+
+                    // Mirror the background-loaded attachments into the baseline snapshot.
+                    // origDetails was captured before this async load completes, so without
+                    // this the loaded attachments look like unsaved user edits and viewing an
+                    // attachment (legacy download fires beforeunload) triggers a spurious
+                    // "Leave site / unsaved changes" warning. Deep-clone so inspectDetails and
+                    // origDetails do not share attachment references (genuine attachment
+                    // add/remove must still be detected as a change).
+                    if (this.domain.origDetails && this.domain.origDetails.specificCriteriaDTOList) {
+                        this.domain.origDetails.specificCriteriaDTOList.forEach(c => {
+                            const key = `${c.pk}_${c.critSN}_${c.critType}`;
+                            if (attachmentMap.has(key)) {
+                                c.attachment = lodash.cloneDeep(attachmentMap.get(key));
+                            }
+                        });
+                    }
                 }
             }).catch(error => {
                 console.error('Error loading attachments:', error);
