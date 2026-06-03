@@ -3843,22 +3843,30 @@ export class IpInspectCommonController extends BaseComponentController {
     } 
 
     override hasUnsavedChanges(): boolean {
-        $log.info("IP hasUnsavedChanges called - flagChange:", this.domain.getFlagChange());
-
-        // Check if flagChange is set (indicates unsaved changes)
         if (this.domain.getFlagChange()) {
-            $log.info("IP has unsaved changes - flagChange is true");
             return true;
+        }
+
+        // IP Type Parameters > UI Configuration tab reuses IpInspectIdent /
+        // IpInspectCreateUi for layout editing. getData() short-circuits in
+        // that mode, so origDetails is never captured — the deep-equal
+        // below would always report a diff against the empty baseline.
+        if (this.domain.getIsStateFromIpUIConfig()) {
+            return false;
         }
 
         // Check if inspection details have been modified
         if (this.domain.inspectDetails() && this.domain.origDetails) {
-            const hasDataChanges = !lodash.isEqual(this.domain.inspectDetails(), this.domain.origDetails);
-            $log.info("IP data comparison - hasDataChanges:", hasDataChanges);
-            if (hasDataChanges) {
-                $log.info("IP form has unsaved changes detected via data comparison");
-                return true;
-            }
+            // System-managed fields mutated post-clone, not by user input:
+            //   typeRev/enumTypes — written during UI layout setup
+            //   dateInsp/dateCompleted — reformatted for display when the
+            //   Result tab loads (ipInspectResult.component.ts:846-847)
+            const excludedIpRecProps = ['typeRev', 'enumTypes', 'dateInsp', 'dateCompleted'];
+            const currentData: any = lodash.cloneDeep(this.domain.inspectDetails());
+            const copyData: any = lodash.cloneDeep(this.domain.origDetails);
+            currentData.ipRec = lodash.omit(currentData.ipRec || {}, excludedIpRecProps);
+            copyData.ipRec = lodash.omit(copyData.ipRec || {}, excludedIpRecProps);
+            return !lodash.isEqual(currentData, copyData);
         }
 
         return false;
