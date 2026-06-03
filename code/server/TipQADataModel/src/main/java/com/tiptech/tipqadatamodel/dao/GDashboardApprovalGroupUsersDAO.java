@@ -62,19 +62,22 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (ncTypes != null && !ncTypes.isEmpty()) {
 
+            // Bug 2676951: keep WHERE / SELECT / GROUP BY on the same collation. The WHERE IN is
+            // case-sensitive, so the GROUP BY (and matching SELECT) must be too - otherwise case
+            // variants of NC_WHO_RESP get merged into a single over-counted grid row that the
+            // drill-down list cannot reproduce (dashboard icon count != drill-down record count).
+            String collate = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)
+                    ? " COLLATE SQL_Latin1_General_Cp1_CS_AS " : "";
+
             StringBuilder sql = new StringBuilder(1024);
-            sql.append("SELECT N.BUSINESS_UNIT, n.NC_WHO_RESP, COUNT(1) AS TOTCNT  \n");
+            sql.append("SELECT N.BUSINESS_UNIT, n.NC_WHO_RESP").append(collate).append(", COUNT(1) AS TOTCNT  \n");
             sql.append("FROM NONCONFORM N").append(getNolockString());
-            sql.append("WHERE N.NC_WHO_RESP ");
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
-            }
-            sql.append(" IN ( :approvers ) \n");
+            sql.append("WHERE N.NC_WHO_RESP").append(collate).append(" IN ( :approvers ) \n");
             sql.append("AND N.NC_TYPE IN ( :typeList )  \n");
             sql.append("AND N.BUSINESS_UNIT = (:bu)\n");
             sql.append("AND (N.NC_STATUS <> 'VD') \n");
             sql.append("AND (N.NC_STATUS <> 'CLS') \n");
-            sql.append("GROUP BY N.BUSINESS_UNIT, n.NC_WHO_RESP \n");
+            sql.append("GROUP BY N.BUSINESS_UNIT, n.NC_WHO_RESP").append(collate).append(" \n");
 
             LOGGER.debug("getApprovalGroupNCCounts: " + sql.toString());
 
@@ -177,19 +180,20 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (caTypes != null && !caTypes.isEmpty()) {
 
+            // Bug 2676951: keep WHERE / SELECT / GROUP BY on the same (case-sensitive) collation so
+            // case variants of CA_WHO_RESP are not merged into a single over-counted grid row.
+            String collate = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)
+                    ? " COLLATE SQL_Latin1_General_Cp1_CS_AS " : "";
+
             StringBuilder sql = new StringBuilder(1024);
-            sql.append("SELECT C.BUSINESS_UNIT, C.CA_WHO_RESP, COUNT(1) AS TOTCNT  \n");
+            sql.append("SELECT C.BUSINESS_UNIT, C.CA_WHO_RESP").append(collate).append(", COUNT(1) AS TOTCNT  \n");
             sql.append("FROM CORRECT C").append(getNolockString());
-            sql.append("WHERE C.CA_WHO_RESP ");
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
-            }
-            sql.append(" IN ( :approvers ) \n");
+            sql.append("WHERE C.CA_WHO_RESP").append(collate).append(" IN ( :approvers ) \n");
             sql.append("AND C.CA_TYPE IN ( :typeList )  \n");
             sql.append("AND C.BUSINESS_UNIT = (:bu)\n");
             sql.append("AND (C.CA_STATUS <> 'VD') \n");
             sql.append("AND (C.CA_STATUS <> 'CLS') \n");
-            sql.append("GROUP BY C.BUSINESS_UNIT, C.CA_WHO_RESP \n");
+            sql.append("GROUP BY C.BUSINESS_UNIT, C.CA_WHO_RESP").append(collate).append(" \n");
 
             LOGGER.debug("getApprovalGroupCaCounts: " + sql.toString());
 
@@ -330,19 +334,20 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (chTypes != null && !chTypes.isEmpty()) {
 
+            // Bug 2676951: keep WHERE / SELECT / GROUP BY on the same (case-sensitive) collation so
+            // case variants of CH_WHO_RESP are not merged into a single over-counted grid row.
+            String collate = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)
+                    ? " COLLATE SQL_Latin1_General_Cp1_CS_AS " : "";
+
             StringBuilder sql = new StringBuilder(1024);
-            sql.append("SELECT C.BUSINESS_UNIT, C.CH_WHO_RESP, COUNT(1) AS TOTCNT  \n");
+            sql.append("SELECT C.BUSINESS_UNIT, C.CH_WHO_RESP").append(collate).append(", COUNT(1) AS TOTCNT  \n");
             sql.append("FROM CH_IDENTIFICATION C").append(getNolockString());
-            sql.append("WHERE C.CH_WHO_RESP ");
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
-            }
-            sql.append(" IN ( :approvers ) \n");
+            sql.append("WHERE C.CH_WHO_RESP").append(collate).append(" IN ( :approvers ) \n");
             sql.append("AND C.CH_TYPE IN ( :typeList )  \n");
             sql.append("AND C.BUSINESS_UNIT = (:bu)\n");
             sql.append("AND (C.CH_STATUS <> 'VD') \n");
             sql.append("AND (C.CH_STATUS <> 'CLS') \n");
-            sql.append("GROUP BY C.BUSINESS_UNIT, C.CH_WHO_RESP \n");
+            sql.append("GROUP BY C.BUSINESS_UNIT, C.CH_WHO_RESP").append(collate).append(" \n");
 
             LOGGER.debug("getApprovalGroupChCounts: " + sql.toString());
 
@@ -444,19 +449,20 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (dmTypes != null && !dmTypes.isEmpty()) {
 
+            // Bug 2676951: keep WHERE / SELECT / GROUP BY on the same (case-sensitive) collation so
+            // case variants of WHO_RESP are not merged into a single over-counted grid row.
+            String collate = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)
+                    ? " COLLATE SQL_Latin1_General_Cp1_CS_AS " : "";
+
             StringBuilder sql = new StringBuilder(1024);
-            sql.append("SELECT DD.BUSINESS_UNIT, DD.WHO_RESP, COUNT(1) AS TOTCNT  \n");
+            sql.append("SELECT DD.BUSINESS_UNIT, DD.WHO_RESP").append(collate).append(", COUNT(1) AS TOTCNT  \n");
             sql.append("FROM DM_DOCUMENT DD").append(getNolockString());
-            sql.append("WHERE DD.WHO_RESP ");
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
-            }
-            sql.append(" IN ( :approvers ) \n");
+            sql.append("WHERE DD.WHO_RESP").append(collate).append(" IN ( :approvers ) \n");
             sql.append("AND DD.DM_TYPE_CODE IN ( :typeList )  \n");
             sql.append("AND DD.BUSINESS_UNIT = (:bu)\n");
             sql.append("AND (DD.DM_STATUS <> 'VD') \n");
             sql.append("AND (DD.DM_STATUS <> 'CLS') \n");
-            sql.append("GROUP BY DD.BUSINESS_UNIT, DD.WHO_RESP \n");
+            sql.append("GROUP BY DD.BUSINESS_UNIT, DD.WHO_RESP").append(collate).append(" \n");
 
             LOGGER.debug("getApprovalGroupDmCounts: " + sql.toString());
 
@@ -689,19 +695,20 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (ApqTypes != null && !ApqTypes.isEmpty()) {
 
+            // Bug 2676951: keep WHERE / SELECT / GROUP BY on the same (case-sensitive) collation so
+            // case variants of APQ_WHO_RESP are not merged into a single over-counted grid row.
+            String collate = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)
+                    ? " COLLATE SQL_Latin1_General_Cp1_CS_AS " : "";
+
             StringBuilder sql = new StringBuilder(1024);
-            sql.append("SELECT AR.BUSINESS_UNIT, AR.APQ_WHO_RESP, COUNT(1) AS TOTCNT  \n");
+            sql.append("SELECT AR.BUSINESS_UNIT, AR.APQ_WHO_RESP").append(collate).append(", COUNT(1) AS TOTCNT  \n");
             sql.append("FROM APQ_RECORD AR").append(getNolockString());
-            sql.append("WHERE AR.APQ_WHO_RESP ");
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
-            }
-            sql.append(" IN ( :approvers ) \n");
+            sql.append("WHERE AR.APQ_WHO_RESP").append(collate).append(" IN ( :approvers ) \n");
             sql.append("AND AR.APQ_TYPE IN ( :typeList )  \n");
             sql.append("AND AR.BUSINESS_UNIT = (:bu)\n");
             sql.append("AND (AR.APQ_STATUS <> 'VD') \n");
             sql.append("AND (AR.APQ_STATUS <> 'CLS') \n");
-            sql.append("GROUP BY AR.BUSINESS_UNIT, AR.APQ_WHO_RESP \n");
+            sql.append("GROUP BY AR.BUSINESS_UNIT, AR.APQ_WHO_RESP").append(collate).append(" \n");
 
             LOGGER.debug("getApprovalGroupApqCounts: " + sql.toString());
 
@@ -809,19 +816,20 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (CmTypes != null && !CmTypes.isEmpty()) {
 
+            // Bug 2676951: keep WHERE / SELECT / GROUP BY on the same (case-sensitive) collation so
+            // case variants of CM_WHO_RESP are not merged into a single over-counted grid row.
+            String collate = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)
+                    ? " COLLATE SQL_Latin1_General_Cp1_CS_AS " : "";
+
             StringBuilder sql = new StringBuilder(1024);
-            sql.append("SELECT RE.BUSINESS_UNIT, RE.CM_WHO_RESP, COUNT(1) AS TOTCNT  \n");
+            sql.append("SELECT RE.BUSINESS_UNIT, RE.CM_WHO_RESP").append(collate).append(", COUNT(1) AS TOTCNT  \n");
             sql.append("FROM CM_RECORD RE").append(getNolockString());
-            sql.append("WHERE RE.CM_WHO_RESP ");
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
-            }
-            sql.append(" IN ( :approvers ) \n");
+            sql.append("WHERE RE.CM_WHO_RESP").append(collate).append(" IN ( :approvers ) \n");
             sql.append("AND RE.CM_TYPE IN ( :typeList )  \n");
             sql.append("AND RE.BUSINESS_UNIT = (:bu)\n");
             sql.append("AND (RE.CM_STATUS <> 'VD') \n");
             sql.append("AND (RE.CM_STATUS <> 'CLS') \n");
-            sql.append("GROUP BY RE.BUSINESS_UNIT, RE.CM_WHO_RESP \n");
+            sql.append("GROUP BY RE.BUSINESS_UNIT, RE.CM_WHO_RESP").append(collate).append(" \n");
 
             LOGGER.debug("getApprovalGroupCmCounts: " + sql.toString());
 
@@ -930,19 +938,20 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (FmeTypes != null && !FmeTypes.isEmpty()) {
 
+            // Bug 2676951: keep WHERE / SELECT / GROUP BY on the same (case-sensitive) collation so
+            // case variants of FME_WHO_RESP are not merged into a single over-counted grid row.
+            String collate = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)
+                    ? " COLLATE SQL_Latin1_General_Cp1_CS_AS " : "";
+
             StringBuilder sql = new StringBuilder(1024);
-            sql.append("SELECT FR.BUSINESS_UNIT, FR.FME_WHO_RESP, COUNT(1) AS TOTCNT  \n");
+            sql.append("SELECT FR.BUSINESS_UNIT, FR.FME_WHO_RESP").append(collate).append(", COUNT(1) AS TOTCNT  \n");
             sql.append("FROM FME_RECORD FR").append(getNolockString());
-            sql.append("WHERE FR.FME_WHO_RESP ");
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
-            }
-            sql.append(" IN ( :approvers ) \n");
+            sql.append("WHERE FR.FME_WHO_RESP").append(collate).append(" IN ( :approvers ) \n");
             sql.append("AND FR.FME_TYPE IN ( :typeList )  \n");
             sql.append("AND FR.BUSINESS_UNIT = (:bu)\n");
             sql.append("AND (FR.FME_STATUS <> 'VD') \n");
             sql.append("AND (FR.FME_STATUS <> 'CLS') \n");
-            sql.append("GROUP BY FR.BUSINESS_UNIT, FR.FME_WHO_RESP \n");
+            sql.append("GROUP BY FR.BUSINESS_UNIT, FR.FME_WHO_RESP").append(collate).append(" \n");
 
             LOGGER.debug("getApprovalGroupFmeCounts: " + sql.toString());
 
@@ -1051,19 +1060,20 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (rskTypes != null && !rskTypes.isEmpty()) {
 
+            // Bug 2676951: keep WHERE / SELECT / GROUP BY on the same (case-sensitive) collation so
+            // case variants of RSK_WHO_RESP are not merged into a single over-counted grid row.
+            String collate = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)
+                    ? " COLLATE SQL_Latin1_General_Cp1_CS_AS " : "";
+
             StringBuilder sql = new StringBuilder(1024);
-            sql.append("SELECT RR.BUSINESS_UNIT, RR.RSK_WHO_RESP, COUNT(1) AS TOTCNT  \n");
+            sql.append("SELECT RR.BUSINESS_UNIT, RR.RSK_WHO_RESP").append(collate).append(", COUNT(1) AS TOTCNT  \n");
             sql.append("FROM RSK_RECORD RR").append(getNolockString());
-            sql.append("WHERE RR.RSK_WHO_RESP ");
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
-            }
-            sql.append(" IN ( :approvers ) \n");
+            sql.append("WHERE RR.RSK_WHO_RESP").append(collate).append(" IN ( :approvers ) \n");
             sql.append("AND RR.RSK_TYPE IN ( :typeList )  \n");
             sql.append("AND RR.BUSINESS_UNIT = (:bu)\n");
             sql.append("AND (RR.RSK_STATUS <> 'VD') \n");
             sql.append("AND (RR.RSK_STATUS <> 'CLS') \n");
-            sql.append("GROUP BY RR.BUSINESS_UNIT, RR.RSK_WHO_RESP \n");
+            sql.append("GROUP BY RR.BUSINESS_UNIT, RR.RSK_WHO_RESP").append(collate).append(" \n");
 
             LOGGER.debug("getApprovalGroupRskCounts: " + sql.toString());
 
