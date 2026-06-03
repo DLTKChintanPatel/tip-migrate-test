@@ -136,13 +136,23 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     removeFromGrid() {
-        const updatedResults = lodash.cloneDeep(this.domain.getCurrentGridResults());
+        // Bug 2667612 follow-up: was lodash.cloneDeep — that produced cloned
+        // object refs in currentGridResults, breaking the reference-based
+        // filter on the next delete. Shallow spread preserves refs so the
+        // filter continues to match across consecutive delete/reactivate.
+        const updatedResults = [...this.domain.getCurrentGridResults()];
         updatedResults.splice(this.domain.getCurrentRecordIndex(), 1);
         this.domain.setCurrentGridResults(updatedResults);
-        this.domain.setOriginalGridData(this.domain.getOriginalGridData().filter((item) => item !== this.domain.getCurrentSelectedRecord()));
+
+        const recordToRemove = this.domain.getCurrentSelectedRecord();
+        const updatedOriginal = this.domain.getOriginalGridData().filter((item) => item !== recordToRemove);
+        this.domain.setOriginalGridData(updatedOriginal);
         if (this.domain.getCurrentGridResults().length == 0) {
             this.domain.setCurrentRecordIndex(0);
             this.domain.setCurrentSelectedRecord({});
+            // Force grid to re-render when last record is removed; without this
+            // dxDataGrid keeps showing the stale row until the user clicks the grid.
+            this.domain.getDataGrid()?.getGridInstance()?.refresh();
             this.navToTab(CODE_MAINTENANCE_TABS.LIST);
         } else if (this.domain.getCurrentRecordIndex() == this.domain.getCurrentGridResults().length) {
             this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
