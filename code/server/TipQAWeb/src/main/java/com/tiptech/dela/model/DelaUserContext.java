@@ -28,6 +28,10 @@ public class DelaUserContext implements Serializable {
     // JMW-0001.08/0001.09: MBU/CBU cross-BU allowed list (populated from BusinessUnitService.getListOfCBUAndMBU())
     // Contains >1 entry only when user is MBU with allowQueryLbuCodeMaint="T"
     private List<String> allowedBusinessUnits;
+    // Bug 2630314 Failed No 1: explicit value of consolidatedSecurityGroup.allowQueryLbuCodeMaint.
+    // Defensive: if 'F', BU filter collapses allowedBusinessUnits to the current BU regardless
+    // of what getListOfCBUAndMBU() returned, so stale or over-expanded chunks cannot leak across BUs.
+    private boolean allowLocalBuQueryFromMbu;
     // JMW-0001.05/0001.06/0001.07: Project number access control fields
     // activateProjAccs: GBusinessUnit.activateProjAccs — "T" means project filtering is active for this BU
     // projectAccessType: AcIdsBum.projectAccess — "A"=allow listed, "D"=deny listed, blank=no restriction
@@ -71,6 +75,7 @@ public class DelaUserContext implements Serializable {
         private String firstName;
         private String lastName;
         private List<String> allowedBusinessUnits;
+        private boolean allowLocalBuQueryFromMbu;
         private boolean activateProjAccs;
         private String projectAccessType;
         private List<String> allowedProjects;
@@ -112,6 +117,11 @@ public class DelaUserContext implements Serializable {
 
         public Builder allowedBusinessUnits(List<String> allowedBusinessUnits) {
             this.allowedBusinessUnits = allowedBusinessUnits;
+            return this;
+        }
+
+        public Builder allowLocalBuQueryFromMbu(boolean allowLocalBuQueryFromMbu) {
+            this.allowLocalBuQueryFromMbu = allowLocalBuQueryFromMbu;
             return this;
         }
 
@@ -164,6 +174,7 @@ public class DelaUserContext implements Serializable {
             context.firstName = this.firstName;
             context.lastName = this.lastName;
             context.allowedBusinessUnits = this.allowedBusinessUnits;
+            context.allowLocalBuQueryFromMbu = this.allowLocalBuQueryFromMbu;
             context.activateProjAccs = this.activateProjAccs;
             context.projectAccessType = this.projectAccessType;
             context.allowedProjects = this.allowedProjects;
@@ -233,6 +244,9 @@ public class DelaUserContext implements Serializable {
     public void setAllowedBusinessUnits(List<String> allowedBusinessUnits) {
         this.allowedBusinessUnits = allowedBusinessUnits;
     }
+
+    public boolean isAllowLocalBuQueryFromMbu() { return allowLocalBuQueryFromMbu; }
+    public void setAllowLocalBuQueryFromMbu(boolean allowLocalBuQueryFromMbu) { this.allowLocalBuQueryFromMbu = allowLocalBuQueryFromMbu; }
 
     public boolean isActivateProjAccs() { return activateProjAccs; }
     public void setActivateProjAccs(boolean activateProjAccs) { this.activateProjAccs = activateProjAccs; }
