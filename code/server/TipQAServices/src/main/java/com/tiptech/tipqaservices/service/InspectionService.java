@@ -7418,38 +7418,40 @@ public class InspectionService {
                 // common criteria
                 IpCommCrit crit = inspectionDAO.getIpCommonCriteriaByCritCode(res.getCritCode(), res.getOriginatingBusinessUnit());
 
-                if ("C".equals(crit.getAccountability())) {
-                    dto3.setCharNo(crit.getCritCode());
-                    dto3.setRefLocation(crit.getReferenceLocation());
-                    dto3.setDesignator(crit.getClassification());
-                    dto3.setRequirement(crit.getCritDesc());
-                    List<String> toolNumList = toolList.stream()
-                            .filter(item-> crit.getCritCode().equals(item.getCritCode()) && item.getAssetNum()!=null)
-                            .map(item-> item.getAssetDesc()!= null ? String.format("%s %s",item.getAssetNum(),item.getAssetDesc()) : item.getAssetNum())
-                            .collect(Collectors.toList());
-                    String toolNums = String.join(", ", toolNumList);
-                    dto3.setTooling(toolNums);
-                } else if ("P".equals(crit.getAccountability())) {
-                    dto.setProcessSpec(res.getProcessSpec());
-                    dto.setProcessCategory(res.getProcessCategory());
-                    dto.setProcessName(crit.getCritDesc());
-                    dto.setCustomerApproval(res.getCustomerApproval());
-                }
-
-                if ("F".equals(crit.getAccountability())) {
-                    String regCritFunctionaltestResult = getCriteriaFaiReportString(ipsn, crit.getCritDesc(), crit.getTarget(), res);
-                    if(!isNullorEmpty(functionalTest)) {
-                        functionalTest = functionalTest + ", " + regCritFunctionaltestResult;
-                    } else {
-                        functionalTest = regCritFunctionaltestResult;
+                if (!isNull(crit)) {
+                    if ("C".equals(crit.getAccountability())) {
+                        dto3.setCharNo(crit.getCritCode());
+                        dto3.setRefLocation(crit.getReferenceLocation());
+                        dto3.setDesignator(crit.getClassification());
+                        dto3.setRequirement(crit.getCritDesc());
+                        List<String> toolNumList = toolList.stream()
+                                .filter(item-> crit.getCritCode().equals(item.getCritCode()) && item.getAssetNum()!=null)
+                                .map(item-> item.getAssetDesc()!= null ? String.format("%s %s",item.getAssetNum(),item.getAssetDesc()) : item.getAssetNum())
+                                .collect(Collectors.toList());
+                        String toolNums = String.join(", ", toolNumList);
+                        dto3.setTooling(toolNums);
+                    } else if ("P".equals(crit.getAccountability())) {
+                        dto.setProcessSpec(res.getProcessSpec());
+                        dto.setProcessCategory(res.getProcessCategory());
+                        dto.setProcessName(crit.getCritDesc());
+                        dto.setCustomerApproval(res.getCustomerApproval());
                     }
-                }
-                if ("A".equals(crit.getAccountability())) {
-                    String regCritAcceptanceReportResult = getCriteriaFaiReportString(ipsn, crit.getCritDesc(), crit.getTarget(), res);
-                    if(!isNullorEmpty(acceptanceReport)) {
-                        acceptanceReport = acceptanceReport + ", " + regCritAcceptanceReportResult;
-                    } else {
-                        acceptanceReport = regCritAcceptanceReportResult;
+
+                    if ("F".equals(crit.getAccountability())) {
+                        String regCritFunctionaltestResult = getCriteriaFaiReportString(ipsn, crit.getCritDesc(), crit.getTarget(), res);
+                        if(!isNullorEmpty(functionalTest)) {
+                            functionalTest = functionalTest + ", " + regCritFunctionaltestResult;
+                        } else {
+                            functionalTest = regCritFunctionaltestResult;
+                        }
+                    }
+                    if ("A".equals(crit.getAccountability())) {
+                        String regCritAcceptanceReportResult = getCriteriaFaiReportString(ipsn, crit.getCritDesc(), crit.getTarget(), res);
+                        if(!isNullorEmpty(acceptanceReport)) {
+                            acceptanceReport = acceptanceReport + ", " + regCritAcceptanceReportResult;
+                        } else {
+                            acceptanceReport = regCritAcceptanceReportResult;
+                        }
                     }
                 }
             }
