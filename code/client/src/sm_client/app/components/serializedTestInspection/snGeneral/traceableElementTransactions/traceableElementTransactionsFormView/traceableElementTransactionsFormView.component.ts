@@ -175,7 +175,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     // Computed properties
     isCommentsReadOnlyComputed = computed(() =>
-        this.isSfeReadOnly() || this.recordIsViewOnly()
+        this.isSfeReadOnly() || this.isTraceElemTransactionsViewOnlyComputed()
     );
 
     isTraceElemTransactionsViewOnlyComputed = computed(() => {
