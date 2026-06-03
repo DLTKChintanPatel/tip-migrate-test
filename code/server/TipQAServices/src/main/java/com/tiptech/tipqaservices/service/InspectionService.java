@@ -1644,8 +1644,10 @@ public class InspectionService {
             ipResult.setInspectionLevel(dto.getInspectionLevel());
             long oldGrp = dto.getAttachmentGrp();
             if ( oldGrp > 0) {
-                // casing of "Ip" required for CriteriaBuilder
-                long newGrp = attachmentsDAO.instantiateAttachments("Ip", dto.getBusinessUnit(), oldGrp);
+                // Bug 2521530: src BU = criteria's originating BU (where the common-crit attachment lives),
+                // dest BU = the inspection's BU. Passing dest twice copied unrelated rows from the wrong BU.
+                String srcBu = isNullorEmpty(dto.getOriginatingBusinessUnit()) ? dto.getBusinessUnit() : dto.getOriginatingBusinessUnit();
+                long newGrp = attachmentsDAO.instantiateAttachments("Ip", srcBu, dto.getBusinessUnit(), oldGrp);
                 ipResult.setInstAttachmentGrp(newGrp);
             } else {
                 ipResult.setInstAttachmentGrp(0L);
@@ -3850,8 +3852,10 @@ public class InspectionService {
         ipResult.setRevisionDate( utilDAO.getCurrentUTCDate() );
         long oldGrp = crit.getAttachmentGrp();
         if (oldGrp > 0) {
-            // casing of "Ip" required for CriteriaBuilder
-            long newGrp = attachmentsDAO.instantiateAttachments("Ip", ipResult.getBusinessUnit(), oldGrp);
+            // Bug 2521530: src BU = the IP_COMM_CRIT row's BU (the criteria's owning BU);
+            // dest BU = the inspection's BU.
+            long newGrp = attachmentsDAO.instantiateAttachments("Ip",
+                    crit.getBusinessUnit(), ipResult.getBusinessUnit(), oldGrp);
             ipResult.setInstAttachmentGrp(newGrp);
         } else {
             ipResult.setInstAttachmentGrp(0L);

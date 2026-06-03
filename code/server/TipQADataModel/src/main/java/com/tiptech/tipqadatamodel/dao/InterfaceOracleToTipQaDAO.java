@@ -2702,10 +2702,24 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                     hostRecordDate = (Date) queryResult[2];
                     Date endDateActive= (Date) queryResult[20];
-                    StgVendorSites vendorSites = new StgVendorSites();
                     BigDecimal vendorSiteId = (BigDecimal) queryResult[5];
-                    vendorSites.setTransType("A");
-                    vendorSites.setvNumber((String) queryResult[3]);
+                    String vNumberQry  = (String) queryResult[3];
+                    String hostSiteIdQry = vendorSiteId.toString();
+
+                    // Bug 2688761: find an existing staging row for this Oracle site by
+                    // its stable surrogate key (HOST_SITE_ID = VENDOR_SITE_ID). SITE_CODE
+                    // is intentionally NOT in the match: in this customer's Oracle, the
+                    // "Address Name" form field writes to SITE_CODE, so an edit there
+                    // changes SITE_CODE while VENDOR_SITE_ID stays the same. Matching on
+                    // SITE_CODE would miss the existing row and the agent would INSERT a
+                    // duplicate — which is the bug. UPDATE in place when found.
+                    StgVendorSites existing = stgVendorDAO.getSTGVendorSiteByHostId(
+                            vNumberQry, hostSiteIdQry, agentInfo.getBusinessUnit());
+                    boolean isNewRecord = isNull(existing);
+                    StgVendorSites vendorSites = isNewRecord ? new StgVendorSites() : existing;
+
+                    vendorSites.setTransType(isNewRecord ? "A" : "U");
+                    vendorSites.setvNumber(vNumberQry);
                     vendorSites.setSiteCode((String) queryResult[6]);
                     vendorSites.setAdd1((String) queryResult[7]);
                     vendorSites.setAdd2((String) queryResult[8]);
@@ -2720,8 +2734,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     vendorSites.setFax((String) queryResult[17]);
                     vendorSites.setWww((String) queryResult[18]);
                     vendorSites.setVName2((String) queryResult[21]);
-                    vendorSites.setUseForReports("F");
-                    vendorSites.setHostSiteId(vendorSiteId.toString());
+                    vendorSites.setHostSiteId(hostSiteIdQry);
+                    if (isNewRecord) {
+                        // Default on first import only — preserve user-changed value on update.
+                        vendorSites.setUseForReports("F");
+                    }
 
                     vendorSites.setBusinessUnit(agentInfo.getBusinessUnit());
 
@@ -2733,7 +2750,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                     vendorSites.setrStatus("A");
                     vendorSites.setHostLastImportDate(dateUtils.getCurrentUTCDate());
-                    response = stgVendorDAO.saveVendorSites(vendorSites, true, logId, agentInfo, logs);
+                    response = stgVendorDAO.saveVendorSites(vendorSites, isNewRecord, logId, agentInfo, logs);
                     if (hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
                     }

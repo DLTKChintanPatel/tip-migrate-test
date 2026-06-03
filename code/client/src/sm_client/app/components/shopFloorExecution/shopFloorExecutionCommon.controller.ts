@@ -1760,6 +1760,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.customDataCaptureInstView()[i].isRequired = this.customDataCaptureInstView()[i].isRequired === "T" ? true : false;
             }
         }
+        // Bug 2659676: sync enable flag with loaded view so it isn't stale-false when the view has elements
+        this.domain.sfeInstEnableCustomDataCapture = this.customDataCaptureInstView().length > 0;
     }
 
     loadInstCustomElements(groupManagementInfo): Promise<void> {
@@ -3024,6 +3026,17 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     formUniqueKeyForSpecificOpStep(opStep: ShopFloorWorkOrderStep): string {
         //forming unique key to map data segment listing associated to the selected operation step
         return opStep.workOrder + '#' + opStep.stepOrder + '#' +  opStep.stepOrderSub + '#' + opStep.businessUnit;
+    }
+
+    // Bug 2641233: record the just-saved batch's List dynamicKey (STEP_SN|BU|BATCH) from the step being edited, for the List tab to highlight on return.
+    markBatchForListHighlight(savedBatchNumber?: string): void {
+        if (this.domain.getQueryType() !== 'SFE_WO_ROUTE' || !savedBatchNumber) { return; }
+        const step = this.domain.currentOperationInfo?.woOperationStepRecord;
+        const stepSn = step?.stepSn;
+        if (stepSn) {
+            const businessUnit = step.businessUnit ?? this.userData.businessUnit;
+            this.domain.pendingHighlightRowKey = `${stepSn}|${businessUnit}|${savedBatchNumber}`;
+        }
     }
 
     getMinStepSnFetchPromise(stepSn: number, businessUnit: string, keyForOpStep: string): Promise<number> {
@@ -4915,8 +4928,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
 
         this.deactivateCustomDataValueForCurrentBatch(serialNumberList);
+        // Bug 2659676: in the Instructions tab always allocate (set working qty); gate on fromSfeInstruction, not the stale-prone flag
         if (this.enableCustomDataCapture() || !objectIsEmpty(groupManagementInfo)
-            || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
+            || this.domain.fromSfeInstruction) {
             if (!isNullOrEmpty(this.domain.currentSelectedBatch().batchNumber)) {
                 this.domain.currentSelectedBatch.update(b => ({ ...b, quantity: serialNumberList.length }));
                 if (groupManagementInfo) {
@@ -4929,7 +4943,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
         }
 
-        if (!this.enableCustomDataCapture() && (!this.domain.fromSfeInstruction || !this.domain.sfeInstEnableCustomDataCapture)) {
+        if (!this.enableCustomDataCapture() && !this.domain.fromSfeInstruction) {
             this.completionQty.set(serialNumberList.length);
             if (!this.domain.isFromPartialComplete || (this.updatePctCmplt() == 100)) {
                 this.initiateCompletionSerialNumberValidation(serialNumberList, false, groupManagementInfo, this.isStepAlreadyReversedFromComplete);
@@ -8727,18 +8741,22 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
                 this.domain.firstPaneVisible = true;
                 let dataGrid = this.domain.sfeOperationQuickDataGrid.getGridInstance();
-                if (dataGrid && this.domain.currentOperationInfo.woOperationStepRecord) {
-                    setTimeout(() => {
-                        const scrollable = dataGrid.getScrollable();
-                        if (scrollable) {
-                            scrollable.scrollTo(0);
-                        }
-                        dataGrid.selectRows([this.domain.currentOperationInfo.woOperationStepRecord.stepSn], false);
-                        dataGrid.refresh();
-                    }, 1000);
-                } else if (dataGrid) {
-                    dataGrid.selectRowsByIndexes([0]);
-                }
+                // Bug 2641233: await in-flight ops list so step selection isn't lost to a row-0 fallback when currentOperationInfo hasn't populated yet.
+                const operationsListPromise = (!this.domain.currentOperationInfo?.woOperationStepRecord && this.domain.opListResPromise) ? this.domain.opListResPromise : Promise.resolve();
+                Promise.resolve(operationsListPromise).catch(() => {}).then(() => {
+                    if (dataGrid && this.domain.currentOperationInfo?.woOperationStepRecord) {
+                        setTimeout(() => {
+                            const scrollable = dataGrid.getScrollable();
+                            if (scrollable) {
+                                scrollable.scrollTo(0);
+                            }
+                            dataGrid.selectRows([this.domain.currentOperationInfo.woOperationStepRecord.stepSn], false);
+                            dataGrid.refresh();
+                        }, 1000);
+                    } else if (dataGrid) {
+                        dataGrid.selectRowsByIndexes([0]);
+                    }
+                });
 
 
             }

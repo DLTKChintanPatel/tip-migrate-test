@@ -263,7 +263,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         if (queryType === 'SFE_TI') {
             gridConfig.columns = this.sfeListService.getListGridColumnsTI(this.lang());
         } else if (queryType == 'SFE_WO_ROUTE') {
-            gridConfig.columns = this.sfeListService.getListGridColumnsWORoute(this.lang());
+            // Bug 2641233: include persisted custom data segment columns so they remain visible on return to List tab.
+            gridConfig.columns = this.buildWORouteGridColumns();
         } else {
             gridConfig.columns = this.sfeListService.getListGridColumnsWO(this.lang());
         }
@@ -569,6 +570,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             const response$ = this.angularDataService[this.domain.current.query](params) as Observable<HttpResponse<SFEWorkOrderListResponseDTO & SFETraceableItemListResponseDTO>>;
             const data = await firstValueFrom(response$.pipe(map(res => res.body)));
             const gridData = data.list ?? [];
+            // Bug 2641233: highlight the just-saved batch row by its real dynamicKey on reload.
+            if (queryType === 'SFE_WO_ROUTE' && !params.exportingData && this.domain.pendingHighlightRowKey) {
+                this.applyPendingBatchHighlight(gridData as ShopFloorWorkOrderItem[]);
+            }
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else if (!params.exportingData) {
@@ -587,6 +592,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
                 const previousCustomDataKeys = new Set(Object.keys(this.customDataFields || {}));
                 this.customDataFields = data.customDataFields;
+                // Bug 2641233: persist route custom fields so segment columns can be rebuilt on return to List tab.
+                if (queryType === 'SFE_WO_ROUTE') {
+                    this.domain.routeCustomDataFields = data.customDataFields;
+                }
 
                 const nowHasCustomDataFields = !objectIsEmpty(this.customDataFields);
                 // Fire addCustomSegmentInGrid whenever new column keys appear in customDataFields,
@@ -659,9 +668,21 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             }
         }
 
-        let columns = this.sfeListService.getListGridColumnsWORoute(this.lang());
-        //Add columns for custom elements
-        for (const [key, fieldData] of Object.entries(this.customDataFields)) {
+        //Update the column in grid
+        dataGrid.option("columns", this.buildWORouteGridColumns() as any);
+
+        // If we do not restore the grid state, the column order will be lost.
+        dataGrid.state(state);
+    }
+
+    // Bug 2641233: SFE_WO_ROUTE list columns = base + custom segment columns, using live or domain-persisted custom fields.
+    buildWORouteGridColumns(): TipGridColumn[] {
+        const columns = this.sfeListService.getListGridColumnsWORoute(this.lang());
+        const fields = !objectIsEmpty(this.customDataFields) ? this.customDataFields : this.domain.routeCustomDataFields;
+        if (objectIsEmpty(fields)) {
+            return columns;
+        }
+        for (const [key, fieldData] of Object.entries(fields)) {
             const dataField = 'customDataSegments.' + fieldData.elementId + '.elementValue';
             const newColumn: TipGridColumn = {
                 alignment: 'center',
@@ -680,16 +701,11 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             if (key == 'timeDuration') {
                 columns.push(this.sfeListService.getTimeDurationControlColumn(this));
             }
-            
+
             columns.push(newColumn);
             ColumnMappingUtil.setMapping(dataField, {name: key, type: fieldData.dataType});
         }
-        
-        //Update the column in grid
-        dataGrid.option("columns", columns as any);
-        
-        // If we do not restore the grid state, the column order will be lost.
-        dataGrid.state(state);
+        return columns;
     }
 
     startStampClick(selectedRow: SfeWorkOrderDTO): void {
@@ -823,6 +839,24 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         if (this.domain.current.lastQuery) {
             this.setupCustomStoreForQuery(this.domain.current.lastQuery);
         }
+    }
+
+    // Bug 2641233: select the just-saved batch row (matched by dynamicKey in the loaded data) and arm the restore.
+    applyPendingBatchHighlight(gridData: ShopFloorWorkOrderItem[]): void {
+        const targetKey = this.domain.pendingHighlightRowKey;
+        this.domain.pendingHighlightRowKey = null;
+        const rowIndex = (gridData ?? []).findIndex(row => row[this.domain.getKeyName()] === targetKey);
+        if (rowIndex < 0) { return; }
+        const dataGrid = this.getDataGridBasedOnQueryType(this.domain.current.queryType);
+        const pageIndex = dataGrid?.pageIndex() ?? 0;
+        const meta = { rowKey: targetKey, rowIndex, pageIndex, rowData: gridData[rowIndex] };
+        const gs = this.domain.gridStateInfo;
+        gs.selectedHeaderRow = meta;
+        gs.selectedHeaderRowIndex = rowIndex;
+        gs.selectedHeaderRowPageIndex = pageIndex;
+        gs.allSelectedRows = [meta];
+        gs.shouldUpdateSelectionOnNextLoad = true;
+        gs.listQueryInitiated = false;
     }
     
     executeFromQueryBuilder(params: QueryBuilderQueryType) {

@@ -383,6 +383,11 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 							}
 							this.domain.newQueryExecuted = true;
 							this.domain.modifiedItemMasterRecord = null;
+							// Bug 2690710 secondary: clear stale header when query returns no rows
+							if (!data.itemMasterList || data.itemMasterList.length === 0) {
+								this.domain.headerData = {};
+								this.domain.setCurrentRecordIndex(-1);
+							}
 						}
 					}
                     return Promise.resolve( {

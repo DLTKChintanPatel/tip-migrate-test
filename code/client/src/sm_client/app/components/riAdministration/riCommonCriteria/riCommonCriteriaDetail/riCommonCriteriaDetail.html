@@ -3,14 +3,14 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;"  [attr.title]="lang().SPECIFIC_CRIT_CODE">{{lang().COMMON_CRITERIA_CODE }}</label>
-            <input type="text" id="critCode" [disabled]="!domain.recordCreationInProcess()" [ngModel]="domain.selectedListRow()?.critCode" (ngModelChange)="updateSelectedRowField('critCode', $event); dataChanged()"  capitalize="true" name="critCode" autocomplete="off" maxlength="20"
+            <input type="text" id="critCode" [disabled]="!domain.recordCreationInProcess()" [ngModel]="domain.selectedListRow()?.critCode" (ngModelChange)="updateSelectedRowField('critCode', $event); dataChanged()" class="form-control" capitalize="true" name="critCode" autocomplete="off" maxlength="20"
             (blur)="onCritCodeFocusOut()"
             (focus)="helpModalListener(lang().COMMON_CRITERIA_CODE, 'Common_Criteria_Code', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:0')" />
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().DESCRIPTION">{{lang().DESCRIPTION }}</label>
             <input id='riCommonCriteriaDetail1' type="text" [ngModel]="domain.selectedListRow()?.critDesc" (ngModelChange)="updateSelectedRowField('critDesc', $event); dataChanged()"
-             name="none" autocomplete="off" maxlength="30"
+             [disabled]="isScreenReadOnly()" class="form-control" name="none" autocomplete="off" maxlength="30"
             (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:1')" />
         </div>
         <div class="col-md-3">
@@ -18,7 +18,7 @@
             <div class="row no-gutters">
                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                     <select id="classification" [ngModel]="domain.selectedListRow()?.classification" (ngModelChange)="updateSelectedRowField('classification', $event); classCodeChanged()"
-                    class="form-control" 
+                    class="form-control" [disabled]="isScreenReadOnly()"
                     (focus)="helpModalListener(lang().CLASSIFICATION_CODE, 'Classification_Code', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:2')" >
                         @for (temp of classCodeElementArrayList(); track temp.value) {
                             <option [value]="temp.value">{{temp.label}}</option>
@@ -54,14 +54,14 @@
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().REFERENCE_LOCATION">{{lang().REFERENCE_LOCATION }}</label>
             <input id='riCommonCriteriaDetail2' type="text" [ngModel]="domain.selectedListRow()?.referenceLocation" (ngModelChange)="updateSelectedRowField('referenceLocation', $event); dataChanged()"
-            name="none" autocomplete="off" maxlength="20"  (focus)="helpModalListener(lang().REFERENCE_LOCATION, 'Reference_Location', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:5')"/>
+            [disabled]="isScreenReadOnly()" class="form-control" name="none" autocomplete="off" maxlength="20"  (focus)="helpModalListener(lang().REFERENCE_LOCATION, 'Reference_Location', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:5')"/>
         </div>
     </div>
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="fixed-length" style="width:160px;" [attr.title]="lang().ACCOUNTABILITY_TYPE">{{lang().ACCOUNTABILITY_TYPE }}</label>
             <select id='riCommonCriteriaDetailDropdown3' class="form-control" [ngModel]="domain.selectedListRow()?.accountability" (ngModelChange)="updateSelectedRowField('accountability', $event); dataChanged()"
-                (focus)="helpModalListener(lang().ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:6')" >
+                [disabled]="isScreenReadOnly()" (focus)="helpModalListener(lang().ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:6')" >
                 @for (temp of accountabilityValues(); track temp.value) {
                     <option [value]="temp.value">{{temp.label}}</option>
                 }
@@ -223,7 +223,7 @@
                                 <input id='riCommonCriteriaDetail12' max="9999999999" min="0" maxlength="10"
                                 onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode >= 48 && event.charCode <= 57 && this.value.length < 10"
                                 type="text" validate-number [ngModel]="domain.selectedListRow()?.minimumNumberToolsRequired" (ngModelChange)="updateSelectedRowField('minimumNumberToolsRequired', $event); dataChanged()"
-                                (focus)="helpModalListener(lang().MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Unit_of_Measure', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:23')" />                     
+                                [disabled]="isScreenReadOnly()" class="form-control" (focus)="helpModalListener(lang().MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Unit_of_Measure', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:23')" />                     
                             </div>
                         </div>
                     </div>
@@ -314,7 +314,7 @@
                         </div>
                         <div class="col-sm-6">
                             <label class="wrap-lablel">{{ lang().TEST_NAME }}</label>
-                            <input id='riCommonCriteriaDetail18' type="text" [ngModel]="domain.selectedListRow()?.machineDataTestName" (ngModelChange)="updateSelectedRowField('machineDataTestName', $event); dataChanged()" capitalize="true" class="form-control" maxlength="40"/>
+                            <input id='riCommonCriteriaDetail18' type="text" [ngModel]="domain.selectedListRow()?.machineDataTestName" (ngModelChange)="updateSelectedRowField('machineDataTestName', $event); dataChanged()" [disabled]="isScreenReadOnly()" capitalize="true" class="form-control" maxlength="40"/>
                         </div>
                     </div>
                     <label>{{ lang().RETRIEVAL_METHOD }}</label>
@@ -337,7 +337,7 @@
                     </div>
                     <div>
                         <label class="wrap-lablel">{{ lang().DEVICE_ID }}</label>
-                        <input id='riCommonCriteriaDetail22' type="text" [ngModel]="domain.selectedListRow()?.machineDataDeviceId" (ngModelChange)="updateSelectedRowField('machineDataDeviceId', $event); dataChanged()" class="form-control" maxlength="40"/>
+                        <input id='riCommonCriteriaDetail22' type="text" [ngModel]="domain.selectedListRow()?.machineDataDeviceId" (ngModelChange)="updateSelectedRowField('machineDataDeviceId', $event); dataChanged()" [disabled]="isScreenReadOnly()" class="form-control" maxlength="40"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -394,7 +394,7 @@
                         <div class="col-sm-6">
                             <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().DESCRIPTION">{{lang().SPC_CRITERIA_SN }}</label>
                             <input id='riCommonCriteriaDetail25' type="text" validate-number [ngModel]="domain.selectedListRow()?.spcCritSn" (ngModelChange)="updateSelectedRowField('spcCritSn', $event); dataChanged()"
-                            (focus)="helpModalListener(lang().SPC_CRITERIA_SN, 'SPC_Criteria_SN', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:37')" />            
+                            [disabled]="isScreenReadOnly()" class="form-control" (focus)="helpModalListener(lang().SPC_CRITERIA_SN, 'SPC_Criteria_SN', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:37')" />            
                             <span 
                                 (click)="showInfoDrilldownFrom(domain.selectedListRow()?.spcCritSn, lang().SPC_CRITERIA, enums.INFO_DRILLDOWN_TYPE.SPCCRITERIA)" 
                                 [hidden]="!(domain.selectedListRow()?.spcCritSn > 0)" 
