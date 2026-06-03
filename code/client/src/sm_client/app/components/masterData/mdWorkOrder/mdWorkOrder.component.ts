@@ -121,7 +121,11 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         this.navigate(['/app/masterdata/mdworkorder/workorder']);
     }
     isHidden(){
-        return this.tipSharedService.stateInfoService.getCurrentState() == '/app/masterdata/mdworkorder/woquery';
+        if(this.tipSharedService.stateInfoService.getCurrentState() == '/app/masterdata/mdworkorder/wolist' || this.tipSharedService.stateInfoService.getCurrentState() == '/app/masterdata/mdworkorder/woquery'){
+            return true;
+        }else{
+            return false;
+        }
     }
     navigationClicked(data): void {
         this.selectGridRow(data)
