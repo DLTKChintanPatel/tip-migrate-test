@@ -3135,6 +3135,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.combinedArrayOfAllSection.set([ this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView(), this.childView(), this.popupView() ]);
                 this.disableIconsForViewOnlyUsers(this.combinedArrayOfAllSection());
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.combinedArrayOfAllSection());
+                this.getAllAttachments();
                 this.resetMemoTextFlags();
                 super.setHeaderInfo(this.ncRecord);
                 if (this.isFromNcUIConfig()) {
@@ -3240,6 +3241,20 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 }
                 this.domain.allAttachmentBarComponents.set(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList()));
                 this.expendOrHideSubAssyPanel();
+                // Re-bind the memo text and attachments to the final (merged / view-only) element set.
+                // loadUILayout rebuilds the elements via mergeUiLayout and, at view-only statuses (e.g. CLS/VD),
+                // setScreenViewOnly() replaces their attachmentSettings. Because the per-line bind normally runs on
+                // the separate getAllocatedBasedOnLetter() chain, that work can land on the pre-merge elements and be
+                // lost - leaving the text/attachments blank at CLS. Re-bind only the data source + attachments here
+                // (no populateCodes, which would re-emit dropdown change events) and keep it inside a dataLoading
+                // window so the programmatic bind never flips the record dirty / enables Save & Cancel. (Bug 2639301)
+                this.dataLoading.set(true);
+                this.loadMemosForLine(this.currentLetterScope.currentNumber).then(() => {
+                    this.getAllAttachments();
+                    this.updateUiElementDataSource();
+                    this.refreshDataSource.update(v => v + 1);
+                    this.dataLoading.set(false);
+                });
             });
         });
     }
