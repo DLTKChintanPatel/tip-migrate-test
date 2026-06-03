@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" (recordChange)="recordChanged($event)">
-    <div role="tabpanel" class="tab-pane active white-bk" id="tab_defectToFactory">
+    <div role="tabpanel" class="tab-pane active white-bk" id="tab_defectToFactory" [attr.data-refresh]="refreshDataSource()">
         <div class="row">
             <div class="col-md-9 text-center">
                 <button id='tmJobToSkillRelationButton1' class="btn btn-primary" type="button" (click)="openInsertMultiple()" [disabled]="!canInsert()">{{lang().INSERT_MULTIPLE}}</button>
