@@ -5094,8 +5094,13 @@ public class InterfaceToTipQaDataService {
                             stgVendorDAO.saveVendorSites(stgSites, false, logId, agentInfo, logs);
                             continue;
                         }
-                        GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgSites.getvNumber(),
-                                stgSites.getSiteCode(), false);
+                        // Bug 2688761: match the existing G row by hostSiteId (Oracle's stable
+                        // VENDOR_SITE_ID), not by siteCode. siteCode is what gets edited on the
+                        // Oracle "Address Name" field, so matching on it missed the existing G
+                        // row when SITE_CODE changed and the promotion inserted a duplicate.
+                        GVendorSites vendorSites = stgVendorDAO.getGVendorSitesByHostSiteId(
+                                businessUnit, stgSites.getvNumber(),
+                                stgSites.getSiteCode(), stgSites.getHostSiteId());
 
                         String supStatus = gVendor.getVStatus();
                         String origStatus = gVendor.getVStatus();
@@ -5111,7 +5116,14 @@ public class InterfaceToTipQaDataService {
                                     gVendor.getSrCategory());
                         }
     
-                        boolean addressChanged = checkVendorSiteFieldChange(vendorSites, stgSites);
+                        // Bug 2688750: a brand-new vendor site is not an "address change".
+                        // checkVendorSiteFieldChange compares an empty GVendorSites against the
+                        // staged values, so every null->value reads as changed and a new site is
+                        // wrongly flagged as an address change. With MOD_SUP_STAT_CHNG = T that
+                        // triggered an unapproved SR_STAT_CHANGE row, so the site appeared in
+                        // SM > Supplier Master > Status Update automatically (10.19 required the
+                        // user to add it manually). Only treat existing sites as address changes.
+                        boolean addressChanged = !newRecord && checkVendorSiteFieldChange(vendorSites, stgSites);
                         boolean updateSrStatChng = modSupStatChng && addressChanged;
                         
                         if (updateSrStatChng) {

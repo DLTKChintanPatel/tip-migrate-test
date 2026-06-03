@@ -340,6 +340,22 @@ public class GtMasterDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         saveOrUpdateGtMaster(session, gtMaster, isNewRecord);
     }
+
+    public boolean toolNumExists(String businessUnit, String toolNum) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT COUNT(*) FROM GT_MASTER ");
+        sql.append("WHERE BUSINESS_UNIT = :businessUnit ");
+        sql.append("AND TOOL_NUM = :toolNum ");
+        sql.append("AND R_STATUS = 'A'");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("toolNum", toolNum);
+
+        Number count = (Number) query.getSingleResult();
+        return count.longValue() > 0;
+    }
     
     public boolean massUpdateGtMaster(GTMasterMassUpdateRequestDTO request, String revisedBy) throws Exception {
         boolean isSuccess = false;

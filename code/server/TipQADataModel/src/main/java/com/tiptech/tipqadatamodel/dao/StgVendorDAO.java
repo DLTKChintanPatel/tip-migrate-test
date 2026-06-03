@@ -230,6 +230,56 @@ public class StgVendorDAO extends BaseDAO {
         return (StgVendorSites) result.get(0);
     }
 
+    // Bug 2688761: lookup by Oracle's stable surrogate key (hostSiteId = VENDOR_SITE_ID),
+    // scoped by V_NUMBER and BUSINESS_UNIT. Used by the Vendor Agent so that an Oracle
+    // edit which changes SITE_CODE (the "Address Name" field) still finds the existing
+    // TIP staging row and updates it, rather than treating the edit as a new site.
+    public StgVendorSites getSTGVendorSiteByHostId(String vNumber, String vendorSiteId, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "vNumber", vNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostSiteId", vendorSiteId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "vendorSitesId"));
+
+        List<StgVendorSites> result = queryList(StgVendorSites.class, conditions, orders, session);
+        if (result == null || result.isEmpty()) {
+            return null;
+        }
+        return result.get(0);
+    }
+
+    // Bug 2688761: STG→G promotion lookup by hostSiteId. The legacy getGVendorSites(..., false)
+    // matches by SITE_CODE, so a SITE_CODE change in Oracle made the promotion miss the
+    // existing G row and INSERT a duplicate (G_VENDOR_SITES001 unique index allows it because
+    // the new SITE_CODE differs from the old). siteCode is still passed so the not-found path
+    // populates a fresh row correctly. queryList + ORDER BY PK DESC instead of querySingle so
+    // any leftover duplicates from runs that pre-date this fix don't blow up with
+    // NonUniqueResultException — we apply the update to the most recent row.
+    public GVendorSites getGVendorSitesByHostSiteId(String businessUnit, String vNumber,
+                                                    String siteCode, String hostSiteId) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", vNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostSiteId", hostSiteId));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "GVendorSitesPk"));
+
+        List<GVendorSites> result = queryList(GVendorSites.class, conditions, orders, session);
+        if (result == null || result.isEmpty()) {
+            GVendorSites vendorSites = new GVendorSites();
+            vendorSites.setVNumber(vNumber);
+            vendorSites.setBusinessUnit(businessUnit);
+            vendorSites.setSiteCode(siteCode);
+            vendorSites.setHostSiteId(hostSiteId);
+            vendorSites.setRStatus("A");
+            return vendorSites;
+        }
+        return result.get(0);
+    }
+
     public List<GVendor> getVendorsByParentNumber(String vNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();

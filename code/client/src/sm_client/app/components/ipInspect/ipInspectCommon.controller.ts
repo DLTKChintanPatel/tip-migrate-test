@@ -3851,14 +3851,13 @@ export class IpInspectCommonController extends BaseComponentController {
             return true;
         }
 
-        // Check if inspection details have been modified
         if (this.domain.inspectDetails() && this.domain.origDetails) {
-            const hasDataChanges = !lodash.isEqual(this.domain.inspectDetails(), this.domain.origDetails);
-            $log.info("IP data comparison - hasDataChanges:", hasDataChanges);
-            if (hasDataChanges) {
-                $log.info("IP form has unsaved changes detected via data comparison");
-                return true;
-            }
+            const excludedIpRecProps = ['typeRev', 'enumTypes'];
+            const currentData: any = lodash.cloneDeep(this.domain.inspectDetails());
+            const copyData: any = lodash.cloneDeep(this.domain.origDetails);
+            currentData.ipRec = lodash.omit(currentData.ipRec || {}, excludedIpRecProps);
+            copyData.ipRec = lodash.omit(copyData.ipRec || {}, excludedIpRecProps);
+            return !lodash.isEqual(currentData, copyData);
         }
 
         return false;

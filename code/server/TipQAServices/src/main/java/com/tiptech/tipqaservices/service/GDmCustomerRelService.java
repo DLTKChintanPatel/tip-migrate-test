@@ -102,7 +102,7 @@ public class GDmCustomerRelService {
             if (gDmCustomerRel != null && isNew) {
                 response.setMessage("WARRING_DUPLICATE_CUSTOMER_RECORD");
                 return response;
-            } 
+            }
 
             gDmCustomerRelObj.setDateModified(dateUtils.getCurrentUTCDate());
             gDmCustomerRelObj.setWhoModified(userInfo.getLoginId());
@@ -125,11 +125,25 @@ public class GDmCustomerRelService {
         boolean isDeleted = false;
 //        GDmCustomerRel gDmCustomerRel = new GDmCustomerRel();
 //        com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties(req, gDmCustomerRel); // todo need to remove few varibales for copying orginal bean
+        // The grid row for a customer added in the current session (via the Find Form) carries no
+        // gCustomerPk, so the delete would key on G_CUSTOMER_PK = 0 and remove nothing. Resolve the PK
+        // from the customer number here, mirroring the save path (saveOrUpdateCustomerRel).
+        if (req.getgCustomerPk() <= 0 && !StringHelper.isNullorEmpty(req.getCustomer())) {
+            List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+            GCustomer customer = customerDAO.getCustomerRecord(req.getCustomer(), businessUnitList);
+            if (customer != null) {
+                req.setgCustomerPk(customer.getGCustomerPk());
+            }
+        }
         isDeleted = gDmCustomerRelDAO.deleteGDmCustomersRel(req);
         if (isDeleted) {
-            response.setSuccess(isDeleted);
+            response.setSuccess(true);
             response.setMessage("RECORD_DELETED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        } else {
+            response.setSuccess(false);
+            response.setMessage("DELETE_FAILED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

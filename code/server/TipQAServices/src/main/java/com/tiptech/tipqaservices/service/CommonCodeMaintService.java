@@ -6919,36 +6919,51 @@ public class CommonCodeMaintService {
                 if (gtMaster.getLocation() != req.getLocation()) {
                     gtMaster.setLocation(req.getLocation());
                 }
+                // Tracks whether this iteration actually persisted a GT_TST_STATION change.
+                // The GT_MASTER (sub asset) revision bump must only run when something changed,
+                // otherwise we both bump the revision for no-ops and risk a redundant/failing
+                // GT_MASTER update when the association already exists.
+                boolean tstStationChanged = false;
                 if (req.isIsDeleted()) {
                     gtTstStationDAO.deleteGtTstStation(req.getBusinessUnit(), req.getToolNum(), req.getSubToolNum());
                     gtMaster.setTestStationNum(null);
+                    tstStationChanged = true;
                 } else if (isValidSubToolNumber(req)) {
-                    gtMaster.setTestStationNum(toolNum);
-                    if (req.isIsNew()) {
-                        gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, dateModified, null);
-                        gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
-
-                        //     gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
+                    // alreadyExistInTstStation() (used by isValidSubToolNumber) only guards against
+                    // the sub asset being attached to a DIFFERENT tool (NOT_IN toolNum). It cannot
+                    // detect a same-tool re-add, so an existing (toolNum, subToolNum, businessUnit)
+                    // would reach session.save() and crash on unique index GT_TST_STATION001.
+                    // Catch the same-tool duplicate explicitly before inserting.
+                    if (req.isIsNew()
+                            && gtTstStationDAO.getGtTstStation(req.getBusinessUnit(), toolNum, req.getSubToolNum()) != null) {
+                        notSavedSubToolList.add(req.getSubToolNum());
                     } else {
-                        gtTstStation.setGtTstStationPk(req.getGtTstStationPk());
-                        gtTstStation.setToolNum(toolNum);
-                        gtTstStation.setSubToolNum(req.getSubToolNum());
-                        gtTstStation.setBusinessUnit(req.getBusinessUnit());
-                        gtTstStation.setWhoModified(whoModified);
-                        gtTstStation.setDateModified(dateModified);
-                        gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
-                        //         gtMasterDAO.saveOrUpdate(gtMaster, false);
-
+                        gtMaster.setTestStationNum(toolNum);
+                        if (req.isIsNew()) {
+                            gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, dateModified, null);
+                            gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
+                        } else {
+                            gtTstStation.setGtTstStationPk(req.getGtTstStationPk());
+                            gtTstStation.setToolNum(toolNum);
+                            gtTstStation.setSubToolNum(req.getSubToolNum());
+                            gtTstStation.setBusinessUnit(req.getBusinessUnit());
+                            gtTstStation.setWhoModified(whoModified);
+                            gtTstStation.setDateModified(dateModified);
+                            gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
+                        }
+                        tstStationChanged = true;
                     }
                 } else {
                     notSavedSubToolList.add(req.getSubToolNum());
                 }
 
-                //update sub asset record
-                gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
-                gtMaster.setWhoModified(whoModified);
-                gtMaster.setDateModified(dateModified);
-                gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+                //update sub asset record only when the test station was actually changed
+                if (tstStationChanged) {
+                    gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+                    gtMaster.setWhoModified(whoModified);
+                    gtMaster.setDateModified(dateModified);
+                    gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+                }
 
                 GtTstStationRequestDTO gtTstStationRequest = new GtTstStationRequestDTO();
                 gtTstStationRequest.setToolNum(toolNum);

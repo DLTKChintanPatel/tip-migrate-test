@@ -1377,8 +1377,10 @@ public class AuditService {
         AmResult amres = new AmResult();
         PropertyHelper.copyProperties(req, amres);
         if (commCrit != null && commCrit.getAttachmentGrp() > 0) {
-            // the casing of "Am" is required to work with CriteriaBuilder
-            long newGrp = attachmentsDAO.instantiateAttachments("Am", amres.getBusinessUnit(), commCrit.getAttachmentGrp());
+            // Bug 2521530: src BU = the AmCommCrit's owning BU (req.origBusinessUnit, also stored on amres);
+            // dest BU = the audit record's BU. Same-BU lookup was leaking attachments cross-BU.
+            String srcBu = !isNullorEmpty(amres.getOrigBusinessUnit()) ? amres.getOrigBusinessUnit() : amres.getBusinessUnit();
+            long newGrp = attachmentsDAO.instantiateAttachments("Am", srcBu, amres.getBusinessUnit(), commCrit.getAttachmentGrp());
             amres.setInstAttachmentGrp(newGrp);
         } else {
             amres.setInstAttachmentGrp(0L);
@@ -3418,8 +3420,10 @@ public class AuditService {
            amResult.setBlankInstMtsn(Long.valueOf(0));
            amResult.setOrigBusinessUnit(commonCrit.getBusinessUnit());
            if (commonCrit.getAttachmentGrp() > 0) {
-               // casing of "Am" required for CriteriaBuilder
-               long newGrp = attachmentsDAO.instantiateAttachments("Am", amResult.getBusinessUnit(), commonCrit.getAttachmentGrp());
+               // Bug 2521530: src BU = the AmCommCrit's owning BU; dest BU = the audit record's BU.
+               long newGrp = attachmentsDAO.instantiateAttachments("Am",
+                       commonCrit.getBusinessUnit(), amResult.getBusinessUnit(),
+                       commonCrit.getAttachmentGrp());
                amResult.setInstAttachmentGrp(newGrp);
            } else {
                amResult.setInstAttachmentGrp(0L);
@@ -3452,8 +3456,10 @@ public class AuditService {
            amResult.setBlankInstMtsn(new Long(0));
            amResult.setOrigBusinessUnit(specificCrit.getBusinessUnit());
            if ( specificCrit.getAttachmentGrp() > 0) {
-               // casing of "Am" is required for CriteriaBuilder
-               long newGrp = attachmentsDAO.instantiateAttachments("Am", amResult.getBusinessUnit(), specificCrit.getAttachmentGrp());
+               // Bug 2521530: src BU = the AmCriteria's owning BU; dest BU = the audit record's BU.
+               long newGrp = attachmentsDAO.instantiateAttachments("Am",
+                       specificCrit.getBusinessUnit(), amResult.getBusinessUnit(),
+                       specificCrit.getAttachmentGrp());
                amResult.setInstAttachmentGrp(newGrp);
            } else {
                amResult.setInstAttachmentGrp(0L);

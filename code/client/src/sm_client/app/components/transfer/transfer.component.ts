@@ -360,10 +360,55 @@ export class TransferComponent extends BaseComponentController implements OnInit
             this.setStateParamsForSaml();
         }
 
+        // Bug 2688227: Email-link fallback for the non-SAML flow.
+        //
+        // Two cases collapse onto the same code path:
+        //
+        //   (a) Already logged in: home.html rewrites the URL to
+        //       index.spa.html?state=...&<record-sn>=...&businessUnit=...#/app/transfer
+        //       Angular Router can mount TransferComponent (this ngOnInit) BEFORE
+        //       AppComponent.prepareParamsAndNavigateToTransfer pushes the params into
+        //       history.state, so getCurrentParams() returns empty and routing below would
+        //       fall through to the dashboard. Read directly from window.location.search.
+        //
+        //   (b) Logged out: home.html's catch block stashes window.location.search into
+        //       sessionStorage under 'pendingEmailLinkParams' before redirecting to login.
+        //       login.html sends the user back to index.spa.html#!/app/transfer with NO
+        //       query string, so window.location.search is empty here — restore from
+        //       sessionStorage instead.
+        //
+        // The SAML flow already does the equivalent via setStateParamsForSaml.
+        if (!this.stateParams.state) {
+            let emailLinkSearch = window.location.search;
+            if (!emailLinkSearch) {
+                try {
+                    const stashed = sessionStorage.getItem('pendingEmailLinkParams');
+                    if (stashed) {
+                        emailLinkSearch = stashed;
+                        sessionStorage.removeItem('pendingEmailLinkParams');
+                    }
+                } catch (e) {
+                    console.log('Failed to restore email-link params: ' + e);
+                }
+            }
+            if (emailLinkSearch) {
+                const emailLinkParams = new URLSearchParams(emailLinkSearch);
+                if (emailLinkParams.has('state')) {
+                    emailLinkParams.forEach((value, key) => {
+                        this.stateParams[key] = value;
+                    });
+                }
+            }
+        }
+
         if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) {
             if (this.userData.menuAccessMap.NCfrmNcProcess65 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("/app/nonconformance")) {
+                // Bug 2688227: accept both Angular Router slash-path AND legacy UI-Router
+                // dot-state-name. Production branch (1019111-Release) emits email URLs as
+                // state=app.nonconformance.ncidentification — current branch only checks the
+                // slash-path, which is why NC/CA/CH/CM/APQ/RSK email links opened the dashboard.
+                if (state && (state.includes("/app/nonconformance") || state.includes("app.nonconformance"))) {
                     let module = this.stateParams.module;
                     if (module == "TC") {
                         let query = this.stateParams.query ? JSON.parse(this.stateParams.query) : null;
@@ -392,7 +437,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
             if (this.userData.menuAccessMap.RIfrmRIInspect2 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("/app/receivinginspection")) {
+                if (state && (state.includes("/app/receivinginspection") || state.includes("app.receivinginspection"))) {
                     let module = this.stateParams.module;
                     if (module == "TC") {
                         let query = this.stateParams.query ? JSON.parse(this.stateParams.query) : null;
@@ -408,7 +453,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
             if (this.userData.menuAccessMap.IPfrmIpInspect4 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("/app/ipinspect")) {
+                if (state && (state.includes("/app/ipinspect") || state.includes("app.ipinspect"))) {
                     let module = this.stateParams.module;
                     if (module == "TC") {
                         let query = this.stateParams.query ? JSON.parse(this.stateParams.query) : null;
@@ -418,7 +463,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                             this.navigate(['/app/ipinspect/ipinspectident'], paramsToIP, false);
                             return;
                         }
-                    } else if (state.includes("/app/ipinspect/ipinspectlist")) {
+                    } else if (state.includes("/app/ipinspect/ipinspectlist") || state.includes("app.ipinspect.ipinspectlist")) {
                         this.navigate(['/app/ipinspect/ipinspectlist'], {}, false);
                         return;
                     }
@@ -433,7 +478,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to CA identification from other app
             if (this.userData.menuAccessMap.CAfrmCaProcess1 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("/app/correctiveaction")) {
+                if (state && (state.includes("/app/correctiveaction") || state.includes("app.correctiveaction"))) {
                     let params = {
                         "casn": this.stateParams.casn
                     };
@@ -446,7 +491,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to CH identification from other app
             if (this.userData.menuAccessMap.CHfrmChProcess502 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("/app/complainthandling")) {
+                if (state && (state.includes("/app/complainthandling") || state.includes("app.complainthandling"))) {
                     let params = {
                         "chsn": this.stateParams.chsn
                     };
@@ -459,7 +504,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to DM identification from other app
             if (this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("/app/documentmanagement/dmprocess")) {
+                if (state && (state.includes("/app/documentmanagement/dmprocess") || state.includes("app.documentmanagement.dmprocess"))) {
                     if (this.userData.menuAccessMap.DMfrmDmProcess646) {
                         let params = {
                             "dmsn": this.stateParams.dmsn
@@ -480,7 +525,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             if (this.userData.menuAccessMap.AMfrmAMAudit384 && this.stateParams) {
                 let state = this.stateParams.state;
                 console.log("Line 466 transfer audit process=======>"+state);
-                if (state && state.includes("/app/auditprocess")) {
+                if (state && (state.includes("/app/auditprocess") || state.includes("app.auditprocess"))) {
                     console.log("Line 468 transfer audit process=======>"+state);
                     let params = {
                         "amsn": this.stateParams.amsn
@@ -495,7 +540,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to APQ identification from other app
             if (this.userData.menuAccessMap.APQfrmApqProcess1075 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("/app/advproductquality")) {
+                if (state && (state.includes("/app/advproductquality") || state.includes("app.advproductquality"))) {
                     let params = {
                         "apqsn": this.stateParams.apqsn
                     };
@@ -509,7 +554,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to CM identification from other app
             if (this.userData.menuAccessMap.CMfrmCmProcess1130 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("/app/changemanagement")) {
+                if (state && (state.includes("/app/changemanagement") || state.includes("app.changemanagement"))) {
                     let params = {
                         "cmsn": this.stateParams.cmsn
                     };
@@ -523,7 +568,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to RSK identification from other app
             if (this.userData.menuAccessMap.RSKfrmRskProcess1114 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("/app/riskmanagement")) {
+                if (state && (state.includes("/app/riskmanagement") || state.includes("app.riskmanagement"))) {
                     let params = {
                         "rsksn": this.stateParams.rsksn
                     };
@@ -567,34 +612,38 @@ export class TransferComponent extends BaseComponentController implements OnInit
         let url = new URL(originalUrl);
         this.stateParams.state = url.searchParams.get("state");
         this.stateParams.module = url.searchParams.get("module");
-        if (this.stateParams.state && this.stateParams.state.includes("/app/nonconformance")) {
+        // Bug 2688227: SAML param extraction must also recognise the legacy dot-state-name
+        // format that production (1019111-Release) and the unchanged email URL templates
+        // (NC, CA, CH, CM, APQ, RSK) still emit, in addition to the new slash-path form.
+        const s = this.stateParams.state;
+        if (s && (s.includes("/app/nonconformance") || s.includes("app.nonconformance"))) {
             this.stateParams.ncsn = url.searchParams.get("ncsn");
         }
-        if(this.stateParams.state && this.stateParams.state.includes("/app/receivinginspection")){
+        if (s && (s.includes("/app/receivinginspection") || s.includes("app.receivinginspection"))) {
             this.stateParams.query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
         }
-        if (this.stateParams.state && this.stateParams.state.includes("/app/ipinspect")) {
+        if (s && (s.includes("/app/ipinspect") || s.includes("app.ipinspect"))) {
             this.stateParams.query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
         }
-        if (this.stateParams.state && this.stateParams.state.includes("/app/correctiveaction")) {
+        if (s && (s.includes("/app/correctiveaction") || s.includes("app.correctiveaction"))) {
             this.stateParams.casn = url.searchParams.get("casn");
         }
-        if (this.stateParams.state && this.stateParams.state.includes("/app/complainthandling")) {
+        if (s && (s.includes("/app/complainthandling") || s.includes("app.complainthandling"))) {
             this.stateParams.chsn = url.searchParams.get("chsn");
         }
-        if (this.stateParams.state?.includes("/app/documentmanagement/dmprocess")) {
+        if (s && (s.includes("/app/documentmanagement/dmprocess") || s.includes("app.documentmanagement.dmprocess"))) {
             this.stateParams.dmsn = url.searchParams.get("dmsn");
         }
-        if (this.stateParams.state?.includes("/app/auditprocess")) {
+        if (s && (s.includes("/app/auditprocess") || s.includes("app.auditprocess"))) {
             this.stateParams.amsn = url.searchParams.get("amsn");
         }
-        if (this.stateParams.state && this.stateParams.state.includes("/app/advproductquality")) {
+        if (s && (s.includes("/app/advproductquality") || s.includes("app.advproductquality"))) {
             this.stateParams.apqsn = url.searchParams.get("apqsn");
         }
-        if (this.stateParams.state && this.stateParams.state.includes("/app/changemanagement")) {
+        if (s && (s.includes("/app/changemanagement") || s.includes("app.changemanagement"))) {
             this.stateParams.cmsn = url.searchParams.get("cmsn");
         }
-        if (this.stateParams.state && this.stateParams.state.includes("/app/riskmanagement")) {
+        if (s && (s.includes("/app/riskmanagement") || s.includes("app.riskmanagement"))) {
             this.stateParams.rsksn = url.searchParams.get("rsksn");
         }
     }

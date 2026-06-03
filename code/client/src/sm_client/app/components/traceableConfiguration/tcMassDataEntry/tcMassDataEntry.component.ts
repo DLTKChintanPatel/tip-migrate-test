@@ -687,7 +687,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 //}
                 this.tcLowerLevelGridConfig.set(this.getLowerLevelGridConfig(this.lang()));
                 // wait to apply filter so all is prepped before we do
-                setTimeout(this.filterChange, 1000, true, this);
+                setTimeout(() => this.filterChange(), 1000);
                 return Promise.resolve([]);
             }
         });

@@ -116,9 +116,13 @@
 
 <ng-template #partNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.value"   (onValueChanged)="onPartNumValueChanged($event, options)" 
-            [inputAttr]="{'style': 'text-transform: uppercase'}">
-        </dx-text-box>
+        <input
+            type="text"
+            class="dx-texteditor-input"
+            [value]="options.value || ''"
+            (input)="options.setValue($any($event.target).value.toUpperCase())"
+            (blur)="getParNumber($any($event.target).value, options.data)"
+            style="text-transform: uppercase; width: 100%; padding-right: 20px;"/>
         <i 
         class="fa fa-ellipsis-v absolute-icon-middle-right" 
         (click)="lookupMethod(options.rowIndex, options.column.name)">
