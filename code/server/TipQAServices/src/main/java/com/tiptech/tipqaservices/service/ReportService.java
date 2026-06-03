@@ -1252,9 +1252,12 @@ public class ReportService {
         }
 
         if (!isNull(customData) && customData.getTextMtsn() > 0L) {
-            // Handle custom memo text data to support rich text subreport
-            List<MemoTextForReportDTO> memoTextContent = this.getPrintableMemoTextDtoFromMtsn("SN", customData.getBusinessUnit(), customData.getTextMtsn());
-            textBoxAndAttachmentTypeDTO.setMemoTextContent(memoTextContent);
+            // Bug 2661733: the .jasper template renders the field heading (textBoxLabel)
+            // only in the band whose printWhenExpression fires when memoTextContent is
+            // null/empty. Leaving memoTextContent unset routes rendering to that band so
+            // the heading appears for every Text Box / Text Box With Attachment row. The
+            // rich text content is still rendered because textBoxValue is bound with
+            // markup="html" in that same band.
             MemoRequestDTO memoReq = memoService.createMemoRequestDTO("SN", customData.getTextMtsn(), customData.getBusinessUnit());
             textBoxAndAttachmentTypeDTO.setTextBoxValue(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoService.getMemoText(memoReq, customData.getBusinessUnit()).getMemoHtml()));
         }
