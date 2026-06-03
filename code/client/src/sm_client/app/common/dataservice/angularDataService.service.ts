@@ -3,7 +3,7 @@ import { Injectable, signal } from '@angular/core';
 import $log from 'hlog';
 import $ from 'jquery';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpResponse } from '@angular/common/http';
-import { tap, catchError, map } from 'rxjs/operators';
+import { tap, catchError, map, finalize } from 'rxjs/operators';
 import { showModal } from '../../utils/htmlComponentUtils'
 import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.model';
 import { CountryCodeQueryResponseDTO } from './dto/countryCodeQueryResponseDTO.model';
@@ -3131,16 +3131,11 @@ export class AngularDataService {
         return queryJson;
     }
 
-    processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, fromLastActivityTime: boolean, shouldUpdateSessionTimeout: boolean, preProcess?: (response: T) => any) {
+    processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, fromLastActivityTime: boolean, shouldUpdateSessionTimeout: boolean, preProcess?: (response: T) => any, incremented: boolean = false) {
         return observable.pipe(
             tap((response: any) => {
                 if (preProcess) {
                     preProcess(response);
-                }
-                // Commented out condition in TWJ-9581 as this was stopping accessing AC > Logged In Users
-                // if (response?.url && !response.url.includes("/getLoggedInUsersList")) {
-                if (response?.url && !fromLastActivityTime) {
-                    this.updateResponses(hideLoadPanel);
                 }
                 if (shouldUpdateSessionTimeout) {
                     this.updateSessionTimeout();
@@ -3160,8 +3155,13 @@ export class AngularDataService {
                     }
                     showModal('#loggedoutMessage'); //Modal will redirect user to home.html
                 }
-                this.updateResponses(hideLoadPanel);
                 return throwError(response);
+            }),
+            // Bug 2698006: decrement once on success/error/cancel so a cancelled request can't strand the spinner.
+            finalize(() => {
+                if (incremented && !fromLastActivityTime) {
+                    this.updateResponses(hideLoadPanel);
+                }
             }),
         );
     }
@@ -3212,9 +3212,10 @@ export class AngularDataService {
 
             if (!customHeader) customHeader = new HttpHeaders();
             const putObservable = this.http.put<T>(url, queryJson, { observe: 'response', headers: customHeader });
+            // Bug 2698006: incremented=true so finalize() decrements the load-panel counter on cancel too.
             return this.processPutResponse(putObservable, hideLoadPanel, false, true, () => {
 
-            })
+            }, true)
         });
     }
 
@@ -3226,9 +3227,10 @@ export class AngularDataService {
 
             if (!customHeader) customHeader = new HttpHeaders();
             const postObservable = this.http.post<T>(url, queryJson, { observe: 'response', headers: customHeader });
+            // Bug 2698006: incremented=true so finalize() decrements the load-panel counter on cancel too.
             return this.processPutResponse(postObservable, hideLoadPanel, false, true, () => {
 
-            })
+            }, true)
         });
     }
 
@@ -3238,6 +3240,7 @@ export class AngularDataService {
 
             if (!customHeader) customHeader = new HttpHeaders();
             const getObservable = this.http.get<T>(url, { observe: 'response', headers: customHeader });
+            // Bug 2698006: doGet does NOT increment the counter, so incremented stays false (no decrement).
             return this.processPutResponse(getObservable, hideLoadPanel, false, true, () => {
 
             })
@@ -3277,9 +3280,10 @@ export class AngularDataService {
             if (!customHeader) customHeader = new HttpHeaders();
 
             const putObservable = this.http.put(url, queryJson, { observe: 'response', headers: customHeader, responseType: 'blob' });
+            // Bug 2698006: incremented=true so finalize() decrements the load-panel counter on cancel too.
             return this.processPutResponse(putObservable, hideLoadPanel, false, true, () => {
 
-            })
+            }, true)
         });
     }
 
