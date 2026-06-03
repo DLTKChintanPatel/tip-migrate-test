@@ -145,7 +145,15 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
 
     selectGridRow(data): void {
         if (data.index > -1) {
-            this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
+            // REL20: the navigation bar is now also shown on the List tab. When navigating there,
+            // drive the list grid so the highlighted/selected row moves with navigation. The grid's
+            // selection handler (listGridSelect) loads the record, so we don't call setRecord here.
+            // On the detail tabs there is no list grid, so load the record directly.
+            if (this.tipSharedService.stateInfoService.getCurrentState().includes('mdroutinglist')) {
+                this.domain.dispatchEvent('ROUTING_LIST_NAVIGATE');
+            } else {
+                this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
+            }
         }
     }
 
