@@ -145,12 +145,7 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
         this.domain.setCurrentGridResults(updatedResults);
 
         const recordToRemove = this.domain.getCurrentSelectedRecord();
-        const originalBefore = this.domain.getOriginalGridData();
-        const updatedOriginal = originalBefore.filter((item) => item !== recordToRemove);
-        console.log('[removeFromGrid] currentSelectedRecord ref present in originalGridData?',
-            originalBefore.includes(recordToRemove),
-            '| original length before:', originalBefore.length,
-            '| after filter:', updatedOriginal.length);
+        const updatedOriginal = this.domain.getOriginalGridData().filter((item) => item !== recordToRemove);
         this.domain.setOriginalGridData(updatedOriginal);
         if (this.domain.getCurrentGridResults().length == 0) {
             this.domain.setCurrentRecordIndex(0);
