@@ -1382,6 +1382,10 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields(forSubject, "Project"), sanitizeString(ncRecord.getNcProject()));
         if (taskCodeList != null && taskCodeList.size() > 0) {
             text = text.replace(generateKeyForFields(forSubject, "Task Code"), sanitizeString(String.join(",", taskCodeList)));
+        } else {
+            // Bug 2688227: reassignment emails pass no task-code list, so clear the placeholder
+            // instead of leaving a literal "<Task Code>" in the body.
+            text = text.replace(generateKeyForFields(forSubject, "Task Code"), "");
         }
         if (!forSubject) {
             // Extra fields to support default Notifications
@@ -1411,10 +1415,15 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("NONCONFORM.CUSTOMER_NCNUMBER"), sanitizeString(ncRecord.getCustomerNcnumber()));
             text = text.replace(generateKeyForFields("NONCONFORM.WORK_CENTER"), sanitizeString(ncRecord.getWorkCenter()));
             text = text.replace(generateKeyForFields("NONCONFORM.CUSTOMER_NUMBER"), sanitizeString(ncRecord.getCustomerNumber()));
-            if (isNullorEmpty(comments)) {
-                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
-            } else {
-                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
+            // Bug 2688227: show the reassignment comment in the body. If the template has the
+            // <WITH_COMMENTS> placeholder, substitute it; otherwise append the comment so it is
+            // never silently dropped when the template omits the placeholder (parallels the
+            // always-append record link). Nothing is appended when there is no comment.
+            String ncCommentText = isNullorEmpty(comments) ? "without comment" : "with comment: " + comments;
+            if (text.contains(generateKeyForFields("WITH_COMMENTS"))) {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), ncCommentText);
+            } else if (!isNullorEmpty(comments)) {
+                text = text + "<br/><br/>Comment: " + comments;
             }
         }
         return text;
@@ -2441,10 +2450,15 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("CORRECT.DATE_EFFECTIVENESS_DUE"), sanitizeString(getDateString(caRecord.getDateEffectivenessDue())));
             text = text.replace(generateKeyForFields("CORRECT.CA_FLW_ACTION_DUE"), sanitizeString(getDateStringWithoutTime(caRecord.getCaFlwActionDue())));
 
-            if (isNullorEmpty(comments)) {
-                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
-            } else {
-                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
+            // Bug 2688227: show the reassignment comment in the body. If the template has the
+            // <WITH_COMMENTS> placeholder, substitute it; otherwise append the comment so it is
+            // never silently dropped when the template omits the placeholder (parallels the
+            // always-append record link). Nothing is appended when there is no comment.
+            String caCommentText = isNullorEmpty(comments) ? "Summary" : "Summary: " + comments;
+            if (text.contains(generateKeyForFields("WITH_COMMENTS"))) {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), caCommentText);
+            } else if (!isNullorEmpty(comments)) {
+                text = text + "<br/><br/>Summary: " + comments;
             }
 
 
