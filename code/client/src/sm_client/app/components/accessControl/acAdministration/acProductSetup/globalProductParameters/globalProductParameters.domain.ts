@@ -8,6 +8,7 @@ import {
 import {GSetupDTO} from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
 import * as lodash from 'lodash';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
+import { DelaStateService } from "src/sm_client/app/components/common/delaAssistant/delaState.service";
 
 export type GlobalProductParametersDomainEventTypes = 'HISTORY_RECORD_CHANGED'
     | 'RESET_COMMENT_ATTACHMENT'
@@ -46,7 +47,7 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
     resetDelaValidation: (() => void) | null = null;
     onCancelRecord: (() => void) | null = null;
 
-    constructor() {
+    constructor(private delaStateService: DelaStateService) {
         super();
         this.menuAccessKey = 'ACfrmGSetup332';
         this.tabInfoList = this.getCustomTabInfoList();
@@ -109,7 +110,8 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
             {
                 "name": "dela",
                 "url": "/app/accesscontrol/globalproductparameters/globalproductparametersdelastatus",
-                "title": "Dela"
+                "title": "Dela",
+                "isVisible": this.isDelaTabVisible.bind(this)
             },
             {
                 "name": "comments",
@@ -127,6 +129,20 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
 
     showHistory() : boolean {
         return this.historyVisible;
+    }
+
+    /**
+     * Visibility predicate for the DELA tab.
+     *
+     * Returns true only when the shared DelaStateService reports DELA as enabled
+     * (which reflects G_SETUP.DELA_ENABLED, kept in sync with the install-time
+     * choice in dela.properties by DelaInstallStateReconciler on the server).
+     *
+     * Returns false while the state is still loading (null) to avoid a brief
+     * flash where the tab appears, then vanishes once the status loads.
+     */
+    isDelaTabVisible() : boolean {
+        return this.delaStateService.isEnabled();
     }
 
     clear() : void {
