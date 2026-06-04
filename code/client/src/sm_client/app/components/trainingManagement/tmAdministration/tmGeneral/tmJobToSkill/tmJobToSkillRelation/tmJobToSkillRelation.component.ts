@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmJobToSkillRelationService } from './tmJobToSkillRelation.service';
 import { TmJobToSkillDomain } from '../tmJobToSkill.domain';
@@ -58,6 +58,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     tmJobToSkillRowData: TmJobCodeToSkillLevelRelationDetailsDTO[] & Promise<any[]>;
     moduleType: string;
     multipleRecordsInsert: boolean;
+    refreshDataSource = signal<number>(0);
 
     constructor(tmJobToSkillRelationService: TmJobToSkillRelationService,
         tmJobToSkillDomain: TmJobToSkillDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -220,6 +221,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         this.editorPrepared = false;
         this.tmJobToSkillRelationListData = [];
         if (isObjectNullOrEmpty(this.domain.currentSelectedRecord)) {
+            this.refreshDataSource.update(v => v + 1);
             return;
         }
         if (!this.objectIsNullOrEmpty(this.domain.originalRelationData[this.domain.currentSelectedRecord.jobCode])) {
@@ -233,6 +235,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         this.domain.currentSelectedRelation = index > -1 ? this.tmJobToSkillRelationListData[index] : this.tmJobToSkillRelationListData[0];
         this.domain.currentSelectedRelation = this.domain.currentSelectedRelation ? this.domain.currentSelectedRelation : {};
         this.tmJobToSkillRelationGridConfig = this.getTmJobToSkillRelGridConfig();
+        this.refreshDataSource.update(v => v + 1);
     }
 
     changeSelectedRow() {
