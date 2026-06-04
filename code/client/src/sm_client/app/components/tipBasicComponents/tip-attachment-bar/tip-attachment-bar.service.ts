@@ -180,7 +180,20 @@ export class TipAttachmentBarService {
     form.encoding = "application/x-www-form-urlencoded";
 
     if (aFile.page != null) {
-      form.target = "_blank";
+        form.target = "_blank";
+    } else {
+        // Submit into a reusable hidden iframe so the file downloads without navigating the
+        // current window, which would otherwise fire the browser's "Leave site" warning.
+        const frameName = "tipDownloadFrame";
+        let iframe = document.getElementById(frameName) as HTMLIFrameElement;
+        if (!iframe) {
+            iframe = document.createElement("iframe");
+            iframe.id = frameName;
+            iframe.name = frameName;
+            iframe.style.display = "none";
+            document.body.appendChild(iframe);
+        }
+        form.target = frameName;
     }
     if (!aFile.dmsn) {
       aFile.dmsn = 0;
