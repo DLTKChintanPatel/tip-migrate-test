@@ -1870,6 +1870,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             (!this.domain.selectedCriteria().result || this.domain.selectedCriteria().result.trim() === '')) {
             this.getMemoText(this.domain.selectedCriteria().resultMtsn).then(data => {
                     if (this.domain.selectedCriteria()) {
+                        // Guard: never overwrite result text that appeared after the async call was made
+                        const currentResult = this.domain.selectedCriteria().result;
+                        if (currentResult && currentResult.trim() !== '') {
+                            return;
+                        }
                         this.domain.selectedCriteria().result = data;
                         this.processResultsRemarks(this.domain.selectedCriteria());
                     }
@@ -2228,9 +2233,15 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                     const originalMeasure = originalGridRowReferences[i].measure;
                                     const originalNumResultSn = originalGridRowReferences[i].numResultSn;
                                     const originalAttribute = originalGridRowReferences[i].attribute;
+                                    const originalResult = originalGridRowReferences[i].result;
 
                                     lodash.merge(originalGridRowReferences[i], result.ipCrit[i]);
 
+                                    // Defensive: Restore result text if server returned null/empty
+                                    if (originalResult && !result.ipCrit[i].result) {
+                                        console.warn('[IP Save] Preserving result text - server response cleared it for row', i);
+                                        originalGridRowReferences[i].result = originalResult;
+                                    }
                                     // Defensive: Restore measure if response is missing it
                                     if (originalMeasure != null && result.ipCrit[i].measure == null) {
                                         console.warn('[IP Save] Preserving local measure value - server response missing it for row', i);
