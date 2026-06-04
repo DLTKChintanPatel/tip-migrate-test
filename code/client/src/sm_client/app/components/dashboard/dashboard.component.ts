@@ -819,8 +819,9 @@ export class DashboardComponent
             .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((data) => {
                 this.allChartsAvailable = data;
+                // Bug 2698006: null-safe compare — a null chartName previously threw TypeError in the sort.
                 this.allChartsAvailable.sort((chartObject1, chartObject2) =>
-                    chartObject1.chartName.localeCompare(chartObject2.chartName)
+                    (chartObject1.chartName ?? '').localeCompare(chartObject2.chartName ?? '')
                 );
             });
     }
