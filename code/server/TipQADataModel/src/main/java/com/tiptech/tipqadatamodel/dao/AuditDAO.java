@@ -1440,6 +1440,7 @@ public class AuditDAO extends BaseDAO{
                 "\t\t                            -- Login ID / Country Do Not Match, Do Not Show Part\n" +
                 "\t\t                             ELSE \n" +
                 "\t\t                             \tCASE \n" +
+                "\t\t                             \t\t WHEN IMI.PROPRIETARY <> 'T' THEN 1 -- PER=F always passes (JMW-0002.01) [Bug 2705704]\n" +
                 "\t\t                             \t\t WHEN EXISTS (\n" +
                 "\t\t\t\t                                         SELECT 1 \n" +
                 "\t\t\t\t                                        FROM ExportLicenses EL ").append(lockString).append("\n" +
