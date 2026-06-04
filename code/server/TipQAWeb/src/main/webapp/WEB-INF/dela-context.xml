@@ -339,6 +339,8 @@
         <property name="exportLicenseService" ref="ExportLicenseService"/>
         <!-- DmType DAO for OBS/VD and supersede filtering (JMW-0005) -->
         <property name="dmTypeDAO" ref="DMTypeDAO"/>
+        <!-- DM Type SG Relations DAO (JMW-0003) - Bug 2630314: this wiring is needed -->
+        <property name="gSecToDmTypeDAO" ref="GSecToDmTypeDAO"/>
     </bean>
 
     <!-- Vector Search Service -->
