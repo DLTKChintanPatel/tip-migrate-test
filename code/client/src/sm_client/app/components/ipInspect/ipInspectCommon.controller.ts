@@ -1070,22 +1070,6 @@ export class IpInspectCommonController extends BaseComponentController {
                             c.attachment = attachmentMap.get(key);
                         }
                     });
-
-                    // Mirror the background-loaded attachments into the baseline snapshot.
-                    // origDetails was captured before this async load completes, so without
-                    // this the loaded attachments look like unsaved user edits and viewing an
-                    // attachment (legacy download fires beforeunload) triggers a spurious
-                    // "Leave site / unsaved changes" warning. Deep-clone so inspectDetails and
-                    // origDetails do not share attachment references (genuine attachment
-                    // add/remove must still be detected as a change).
-                    if (this.domain.origDetails && this.domain.origDetails.specificCriteriaDTOList) {
-                        this.domain.origDetails.specificCriteriaDTOList.forEach(c => {
-                            const key = `${c.pk}_${c.critSN}_${c.critType}`;
-                            if (attachmentMap.has(key)) {
-                                c.attachment = lodash.cloneDeep(attachmentMap.get(key));
-                            }
-                        });
-                    }
                 }
             }).catch(error => {
                 console.error('Error loading attachments:', error);
@@ -3859,16 +3843,25 @@ export class IpInspectCommonController extends BaseComponentController {
     } 
 
     override hasUnsavedChanges(): boolean {
-        $log.info("IP hasUnsavedChanges called - flagChange:", this.domain.getFlagChange());
-
-        // Check if flagChange is set (indicates unsaved changes)
         if (this.domain.getFlagChange()) {
-            $log.info("IP has unsaved changes - flagChange is true");
             return true;
         }
 
+        // IP Type Parameters > UI Configuration tab reuses IpInspectIdent /
+        // IpInspectCreateUi for layout editing. getData() short-circuits in
+        // that mode, so origDetails is never captured — the deep-equal
+        // below would always report a diff against the empty baseline.
+        if (this.domain.getIsStateFromIpUIConfig()) {
+            return false;
+        }
+
+        // Check if inspection details have been modified
         if (this.domain.inspectDetails() && this.domain.origDetails) {
-            const excludedIpRecProps = ['typeRev', 'enumTypes'];
+            // System-managed fields mutated post-clone, not by user input:
+            //   typeRev/enumTypes — written during UI layout setup
+            //   dateInsp/dateCompleted — reformatted for display when the
+            //   Result tab loads (ipInspectResult.component.ts:846-847)
+            const excludedIpRecProps = ['typeRev', 'enumTypes', 'dateInsp', 'dateCompleted'];
             const currentData: any = lodash.cloneDeep(this.domain.inspectDetails());
             const copyData: any = lodash.cloneDeep(this.domain.origDetails);
             currentData.ipRec = lodash.omit(currentData.ipRec || {}, excludedIpRecProps);
