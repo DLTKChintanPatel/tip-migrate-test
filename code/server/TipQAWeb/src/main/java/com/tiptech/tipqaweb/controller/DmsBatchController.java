@@ -113,6 +113,15 @@ public class DmsBatchController {
     @org.springframework.beans.factory.annotation.Value("${dela.sqlite.path:C:/Program Files/TIP Technologies, Inc/TIPWEB/dela/dela.db}")
     private String sqliteDatabasePath;
 
+    /**
+     * Install-time DELA enabled flag from dela.properties.
+     * Source of truth for "is DELA installed in this TIPQA build".
+     * Used by guard methods to reject batch/scheduler operations when the installer
+     * was run with No, preventing back-door enablement via direct endpoint calls.
+     */
+    @org.springframework.beans.factory.annotation.Value("${dela.enabled:false}")
+    private boolean delaEnabledFromProperties;
+
     /** Lazily-created JdbcTemplate for the TIP main datasource (Oracle or SQL Server). */
     private org.springframework.jdbc.core.JdbcTemplate tipJdbcTemplate() {
         return new org.springframework.jdbc.core.JdbcTemplate(tipDataSource);
@@ -504,6 +513,13 @@ public class DmsBatchController {
         logger.info("Remote Address: {}", request.getRemoteAddr());
         logger.info("Restart requested: {}", restart);
 
+        // Defense-in-depth: reject if DELA was not enabled at install time
+        ResponseEntity<Map<String, Object>> guard = guardDelaInstalled();
+        if (guard != null) {
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return guard;
+        }
+
         // Task 2591407: Check if restart requested and stopped job exists
         if (restart) {
             Long stoppedJobId = findStoppedJobExecution();
@@ -652,6 +668,13 @@ public class DmsBatchController {
         logger.info("User: {}", userInfo.getLoginId());
         logger.info("Remote Address: {}", request.getRemoteAddr());
         logger.info("Requested Job Execution ID: {}", jobExecutionId != null ? jobExecutionId : "AUTO (latest running)");
+
+        // Defense-in-depth: reject if DELA was not enabled at install time
+        ResponseEntity<Map<String, Object>> guard = guardDelaInstalled();
+        if (guard != null) {
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return guard;
+        }
 
         try {
             // If no jobExecutionId provided, find the most recent running job
@@ -1237,6 +1260,13 @@ public class DmsBatchController {
         logger.info("User: {}", userInfo.getLoginId());
         logger.info("Remote Address: {}", request.getRemoteAddr());
 
+        // Defense-in-depth: reject if DELA was not enabled at install time
+        ResponseEntity<Map<String, Object>> guard = guardDelaInstalled();
+        if (guard != null) {
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return guard;
+        }
+
         try {
             // Get pending skipped documents
             List<Map<String, Object>> skippedDocs = skippedDocRepository.getPendingSkippedDocuments();
@@ -1647,6 +1677,29 @@ public class DmsBatchController {
     }
 
     /**
+     * Defense-in-depth guard for batch / scheduler endpoints.
+     *
+     * Returns a 503 response when DELA was not enabled at install time
+     * ({@code dela.enabled=false} in dela.properties). This closes the back-door
+     * where a user could URL-direct-navigate to the Setup tab and invoke
+     * /start, /scheduler/enable, or /scheduler/disable even though the installer
+     * was run with No.
+     *
+     * @return {@code null} when DELA is installed (request may proceed); a 503
+     *         ResponseEntity otherwise (caller must return it).
+     */
+    private ResponseEntity<Map<String, Object>> guardDelaInstalled() {
+        if (delaEnabledFromProperties) {
+            return null;
+        }
+        logger.warn("Rejecting DELA batch/scheduler request — dela.enabled=false in dela.properties. " +
+                "Re-run the TIPQA installer and select Yes to enable DELA.");
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(createErrorResponse("DELA_NOT_INSTALLED",
+                        "DELA is not installed on this TIPQA server. Re-run the TIPQA installer and select Yes at the DELA prompt to enable."));
+    }
+
+    /**
      * Format duration in human-readable format
      */
     private String formatDuration(long durationMs) {
@@ -1742,6 +1795,13 @@ public class DmsBatchController {
         logger.info("User: {}", userInfo.getLoginId());
         logger.info("Remote Address: {}", request.getRemoteAddr());
 
+        // Defense-in-depth: reject if DELA was not enabled at install time
+        ResponseEntity<Map<String, Object>> guard = guardDelaInstalled();
+        if (guard != null) {
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return guard;
+        }
+
         try {
             // Get GSetup record
             //com.tiptech.tipqadatamodel.domain.GSetup gSetup = gSetupDAO.getGSetup("Global Product Parameters");
@@ -1818,6 +1878,13 @@ public class DmsBatchController {
         logger.info("═══════════════════════════════════════════════════════════════");
         logger.info("User: {}", userInfo.getLoginId());
         logger.info("Remote Address: {}", request.getRemoteAddr());
+
+        // Defense-in-depth: reject if DELA was not enabled at install time
+        ResponseEntity<Map<String, Object>> guard = guardDelaInstalled();
+        if (guard != null) {
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return guard;
+        }
 
         try {
             // Get GSetup record
