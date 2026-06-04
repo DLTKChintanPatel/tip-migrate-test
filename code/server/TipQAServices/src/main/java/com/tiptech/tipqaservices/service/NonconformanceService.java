@@ -901,7 +901,9 @@ public class NonconformanceService {
             if (!isNull(aRequest.getSerialMaster())) {
                 List<TraceableElementDTO> serialMaster = aRequest.getSerialMaster();
                 for (TraceableElementDTO element : serialMaster ) {
-                    if (StringUtils.isNotBlank(element.getLotCode())) {
+                    if (StringUtils.isNotBlank(element.getLotCode())
+                            || StringUtils.isNotBlank(element.getDateCode())
+                            || StringUtils.isNotBlank(element.getHeatCode())) {
                         aRequest.setLotControlled(true);
                     }
                     if (StringUtils.isNotBlank(element.getSerialNumber())) {
