@@ -186,7 +186,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     siState: string;
     ncRecord: ExtendedNonconform = {};
     ncLineItem: NcLineItem;
-    gDllFormsRec: GDllForms;
+    gDllFormsRec = signal<GDllForms>(null);
     popup67Obj: NcCostPopup;
     goingToStateWithoutSaving: string;
     goingToStateParam: any;
@@ -885,7 +885,6 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     openPopup67() {
         this.getNcPopup67Data();
-        showModal("#popUp67Modal");
     }
 
     updateDecimalPlace(popupObjectField) {
@@ -930,8 +929,9 @@ export class NonconformanceCommonController extends BaseComponentController {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.gDllFormsRec = data.gDllFormsRec;
                     this.popup67Obj = data.ncCostPopup;
+                    this.gDllFormsRec.set(data.gDllFormsRec);
+                    showModal("#popUp67Modal");
                 }
             });
     }
