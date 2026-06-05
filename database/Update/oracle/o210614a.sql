@@ -188,9 +188,11 @@ BEGIN
 								SELECT NVL(MAX(MTSN), -1) INTO Mtsn FROM G_MEMO_TEXT WHERE BUSINESS_UNIT = BusinessUnit;
 					END;
 					Mtsn := Mtsn + 1;
+					-- Bug 2690104: legacy DBs without CA_MEMO_TEXT001 can have duplicate (MTSN, BU) rows;
+					-- ROWNUM = 1 ensures only one row is inserted so G_MEMO_TEXT001 is never violated by the SELECT itself.
 					INSERT INTO G_MEMO_TEXT (G_MEMO_TEXT.BUSINESS_UNIT, G_MEMO_TEXT.MEMO_TEXT, G_MEMO_TEXT.MTSN, G_MEMO_TEXT.R_STATUS)
-					SELECT BusinessUnit, CA_MEMO_TEXT.MEMO_TEXT, Mtsn, CA_MEMO_TEXT.R_STATUS 
-					FROM CA_MEMO_TEXT WHERE CA_MEMO_TEXT.BUSINESS_UNIT = BusinessUnit AND CA_MEMO_TEXT.MTSN = OldMtsn;
+					SELECT BusinessUnit, CA_MEMO_TEXT.MEMO_TEXT, Mtsn, CA_MEMO_TEXT.R_STATUS
+					FROM CA_MEMO_TEXT WHERE CA_MEMO_TEXT.BUSINESS_UNIT = BusinessUnit AND CA_MEMO_TEXT.MTSN = OldMtsn AND ROWNUM = 1;
 				END IF;
 				
 				BEGIN

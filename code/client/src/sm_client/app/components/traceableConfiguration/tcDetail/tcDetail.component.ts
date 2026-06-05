@@ -5841,6 +5841,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         });
 
         if (this.isFromUIConfig && this.snParamsDomain) {
+            const traceValidateMap = this.getTraceFieldValidateMap();
+            const snSetupRecord: any = this.snParamsDomain.selectedListRow;
             [ ...this.upperLevelView, ]
                 .forEach(element => {
                     if (element) {
@@ -5851,6 +5853,12 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         if (element.isLookupIconVisible === undefined) element.isLookupIconVisible = true;
                         if (element.isNullIconVisible === undefined) element.isNullIconVisible = true;
                         if (element.isValidationIconVisible === undefined) element.isValidationIconVisible = true;
+                        // Restore saved validation from the snSetup record (the layout strips validationType); always set it so navigating to a revision without validation clears stale asterisks.
+                        const validateField = traceValidateMap[element.id];
+                        if (validateField && snSetupRecord) {
+                            element.validationType = snSetupRecord[validateField] || 'O';
+                            element.isRequired = snSetupRecord[validateField] === 'V';
+                        }
                     }
                 });
         }
@@ -5876,6 +5884,21 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         map.set("SYSTEM_REVISION", "systemRevision");
         map.set("INVENTORY_ITEM_NUMBER", "inventoryItemNumber");
         return map;
+    }
+
+    /** Maps upper-level trace field ids to their snSetup validation columns; only fields that have a column persist. */
+    getTraceFieldValidateMap(): { [id: string]: string } {
+        return {
+            "ulSerialNumber":       "cnfgUSnValidate",
+            "customerSerialNumber": "custSnValidate",
+            "ulLotCode":            "lotCodeValidate",
+            "ulHeatCode":           "heatCodeValidate",
+            "ulDateCode":           "dateCodeValidate",
+            "workOrder":            "woValidate",
+            "ulReceiverNumber":     "receiverValidate",
+            "ulTraceCode":          "traceCodeValidate",
+            "ulOperation":          "operationValidate"
+        };
     }
 
     addDataSegment() {
@@ -5942,6 +5965,24 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.removeInvalidElementFromLowerLevelView();
         if (this.isWebAdminAndFromUiConfig()) {
             this.updateCustomElementsValidations();
+            // Persist the toggled field validation to the snSetup record (the layout strips validationType).
+            const snSetupRecord: any = this.snParamsDomain.selectedListRow;
+            if (snSetupRecord) {
+                const traceValidateMap = this.getTraceFieldValidateMap();
+                Object.keys(traceValidateMap).forEach(fieldId => {
+                    const el = this.lookUpUIElementById.get(fieldId);
+                    if (el) {
+                        snSetupRecord[traceValidateMap[fieldId]] = el.validationType;
+                    }
+                });
+            }
+            // Immediately reflect the validation selection (asterisk/red border) on every validate-capable field, without waiting for a reload.
+            this.getCombinedArrayOfAllSection().forEach(view => {
+                view.forEach(el => {
+                    if (el && el.isValidationIconVisible) { el.isRequired = el.validationType == 'V'; }
+                });
+            });
+            this.refreshDataSource.update(v => v + 1);
             this.snParamsDomain.dataChanged = true;
             this.snParamsDomain.saveDataDisable = false;
             this.snParamsDomain.recordNotEditing = false;

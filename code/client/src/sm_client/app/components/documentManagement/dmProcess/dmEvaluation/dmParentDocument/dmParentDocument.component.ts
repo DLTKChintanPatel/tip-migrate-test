@@ -2325,6 +2325,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 }
                 this.enableLink();
                 this.drawAsterisks();
+                // Bump refreshDataSource so the OnPush tip-qa-ui/validation-setup components re-render the in-place field state (asterisk, red border, icons) without waiting for a field click.
+                this.refreshDataSource.update(v => !v);
                 this.loadCustomElementsData();
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList() as any);
                 setTimeout(() => {

@@ -1442,7 +1442,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "PO_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly, // || this.domain.riSetup.lockPoFld == 'T',
-                "isRequired":              false, // this.domain.riSetup.poNumberValidate == 'V',
+                "isRequired":              this.domain.riSetup.poNumberValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['poNumber'],
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               20,
@@ -1840,7 +1840,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "PROJECT",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly, // || this.domain.riSetup.lockProjectFld == 'T',
-                "isRequired":              false, // this.domain.riSetup.projectValidate == 'V',
+                "isRequired":              this.domain.riSetup.projectValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['wdsProject'],
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               50,
@@ -1917,7 +1917,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "CONTRACT",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly, // || this.domain.riSetup.lockContractFld == 'T',
-                "isRequired":              false, // this.domain.riSetup.contractValidate == 'V',
+                "isRequired":              this.domain.riSetup.contractValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['contract'],
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               130,
@@ -2223,7 +2223,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "HOST_ORDER_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.hostOrderNumValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               50,
@@ -2363,7 +2363,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "WAREHOUSE",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false, // this.domain.riSetup.warehouseValidate == 'V',
+                "isRequired":              this.domain.riSetup.warehouseValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['warehouse'],
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               8,
@@ -2517,7 +2517,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "SUPPLIER_PART_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.supplierPartNumValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               50,
@@ -2578,7 +2578,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "SALES_ORDER_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.salesOrdNumValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               20,
@@ -2597,7 +2597,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "SALES_ORDER_LINE_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.salesOrdLineNumValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               10,
@@ -2616,7 +2616,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "MANUFACTURER_PROCESS_REF",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.manProcessRefValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               32,
@@ -2635,7 +2635,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "MANUFACTURER_PART_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.manPartNumValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               50,
@@ -2720,7 +2720,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "PART_FAMILY",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false, // this.domain.riSetup.partFamilyValidate,
+                "isRequired":              this.domain.riSetup.partFamilyValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['partFamily'],
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               50,
@@ -3388,6 +3388,11 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     }
 
     isRequiredFieldBasedOnValidationTypeAndAppliesToSI(validationTypeName, appliesToSiName) {
+        // In UI Config there is no RI record (no inspOrigin); reflect the configured validation directly
+        // so the asterisk/red border shows when the field is set to Validate.
+        if (this.isFromRiUIConfig) {
+            return this.domain.riSetup[validationTypeName] == 'V';
+        }
         let inspOrigin = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord.inspOrigin');
         return this.domain.riSetup[validationTypeName] == 'V'
             && (inspOrigin == 'R' || (inspOrigin == 'S' && this.domain.riSetup[appliesToSiName] == 'T'));

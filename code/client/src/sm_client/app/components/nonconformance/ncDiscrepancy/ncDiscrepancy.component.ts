@@ -4221,7 +4221,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.gDllFormsRec = data.gDllFormsRec;
+                    this.gDllFormsRec.set(data.gDllFormsRec);
                     this.popup75ObjHeader = data.ncTracePopupHeader;
                     this.popup75Obj = data.popup75InfoObj;
                     this.popUp75PnList.set(data.popUp75PnList || []);

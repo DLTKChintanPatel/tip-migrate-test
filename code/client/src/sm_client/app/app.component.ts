@@ -52,6 +52,7 @@ import { LicenseVerificationComponent } from './common/html/global/licenseVerifi
 import { WarningMessageComponent } from './common/html/global/warningMessage.component';
 import { ClockONOFFhandlerComponent } from './common/html/sfe/clockONOFFhandler.component';
 import { DelaAssistantComponent } from './components/common/delaAssistant/delaAssistant.component';
+import { DelaStateService } from './components/common/delaAssistant/delaState.service';
 
  let context1: AppComponent;
 @Component({
@@ -274,7 +275,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     };
 
-    constructor(public olddataService: AngularDataService, public appDomain: AppDomain, public navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer, private changeDetector: ChangeDetectorRef, router: Router, public notificationService: NotificationService){
+    constructor(public olddataService: AngularDataService, public appDomain: AppDomain, public navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer, private changeDetector: ChangeDetectorRef, router: Router, public notificationService: NotificationService, private delaStateService: DelaStateService){
         super("app", olddataService, navigationService, appDomain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService?.messageDialogBoxService;
         this.angularDataService = angularDataService;
@@ -301,6 +302,11 @@ export default class AppComponent extends BaseComponentController implements OnI
             if (this.delaEnabled && (this.userData.restrictSupplier || this.userData.restrictCustomer)) {
                 this.delaEnabled = false;
             }
+
+            // Mirror the resolved value into the shared service so the GPP tab visibility
+            // updates in lockstep with the header icon. Mirrors the post-restriction value
+            // so supplier/customer users continue to see the DELA tab hidden as well.
+            this.delaStateService.setEnabled(this.delaEnabled);
 
             // If disabling and chatbox is open, close it
             if (!enabled && this.delaAssistantOpen) {
@@ -1254,11 +1260,19 @@ export default class AppComponent extends BaseComponentController implements OnI
                     // Default to enabled if response is malformed
                     this.delaEnabled = true;
                 }
+
+                // Mirror final resolved value into the shared service so GPP tab visibility
+                // (and any other consumer) stays in lockstep with the header icon.
+                this.delaStateService.setEnabled(this.delaEnabled);
             },
             error: (error: any) => {
                 // Default to enabled on error (fail-safe: don't break existing functionality)
                 this.delaEnabled = true;
                 $log.error('[App] ❌ Error loading DELA enabled status:', error);
+
+                // Fail-open: also mirror the default into the shared service so existing
+                // installs are not broken if the status endpoint is temporarily unreachable.
+                this.delaStateService.setEnabled(this.delaEnabled);
             }
         });
     }
