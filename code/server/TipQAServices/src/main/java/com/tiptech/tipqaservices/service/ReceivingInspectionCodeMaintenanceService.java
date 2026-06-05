@@ -371,6 +371,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         long riCriteriaPk = 0;
         long critSn = 0;
+        Long newCritRev = null;
         RiCommCritHist maxRevCritHist = null;
         if(request.isIsDeleting()){
             List<String> bu = businessUnitService.getBusinessUnitList(requestData.getBusinessUnit());
@@ -386,7 +387,8 @@ public class ReceivingInspectionCodeMaintenanceService {
             riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
             if(!isNull(riCriteria)){
                 riCriteriaPk = riCriteria.getRiCommCritPk();
-                requestData.setCritRev(riCriteria.getCritRev()+1);
+                newCritRev = riCriteria.getCritRev() + 1;
+                requestData.setCritRev(newCritRev);
             }
             else{
                 request.setMessage("RI_COMMON_CRIT_NOT_FOUND");
@@ -429,6 +431,10 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             if(critSn != 0){
                 riCriteria.setCritSn(critSn);
+            }
+            // Re-apply the server-managed revision bump after the (partial) copy so the revision still increments when the API payload omits critRev.
+            if(request.isIsUpdating() && newCritRev != null){
+                riCriteria.setCritRev(newCritRev);
             }
 
             if(!isNull(riCriteria.getIsInstTextRevised()) && riCriteria.getIsInstTextRevised().equals("T")){
@@ -643,6 +649,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         RiCriteria riCriteriaHist = null;
         long riCriteriaPk = 0;
         long critSn =0;
+        Long newCritRev = null;
 //        RiCommCritHist maxRevCritHist = null;
         if(fromGenericIntf) {
             this.initializeOrUpdateRiCrit(request, requestData, riSetup);
@@ -681,7 +688,9 @@ public class ReceivingInspectionCodeMaintenanceService {
                 riCriteriaHist.setRStatus("I");
                 riCriteriaPk = riCriteria.getRiCriteriaPk();
                 critSn = riCriteria.getCritSn();
-                requestData.setCritRev(riCriteria.getCritRev()+1L);
+                newCritRev = riCriteria.getCritRev() + 1L;
+                requestData.setCritRev(newCritRev);
+
             } else {
                 request.setMessage("RI_SPEC_CRIT_NOT_FOUND");
                 request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -733,6 +742,10 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             if(critSn != 0){
                 riCriteria.setCritSn(critSn);
+            }
+            //Re-apply the server-managed revision bump after the (partial) copy so the history INSERT does not collide with the active row on RI_CRITERIA001 (CRIT_SN, CRIT_REV, BUSINESS_UNIT).
+            if(request.isIsUpdating() && newCritRev != null){
+                riCriteria.setCritRev(newCritRev);
             }
 
             if(riCriteriaHist != null) {
