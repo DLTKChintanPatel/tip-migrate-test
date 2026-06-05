@@ -376,6 +376,15 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.ipTypeParamsDomain.saveDataDisable = false;
         this.ipTypeParamsDomain.dataChanged = true;
         this.ipTypeParamsDomain.deleteDisable = true;
+        // Immediately reflect the Validate/Required selection (asterisk/red border) on every configurable field, without waiting for a reload.
+        [this.criticalView(), this.adminDrawerView()].forEach(view => {
+            view.forEach(el => {
+                if (el && (el.isValidationIconVisible || el.isRequiredIconVisible)) {
+                    el.isRequired = !el.isLocked && (el.validationType == 'V' || el.forceRequired);
+                }
+            });
+        });
+        this.refreshDataSource.update(v => v + 1);
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
