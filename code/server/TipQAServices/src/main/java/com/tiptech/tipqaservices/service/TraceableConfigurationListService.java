@@ -3948,6 +3948,22 @@ public class TraceableConfigurationListService {
                     snLowerLevel = new SnLowerLevel();
                     snLowerLevelExt = new SnLowerLevelExt();
                     BeanUtils.copyProperties(snLowerLevel, bomLower);
+                    // Task 2664289: SnBomLower may carry stale traceBy* flags from an older import.
+                    // Refresh them from the current item master so the TC config reflects what the
+                    // part is actually flagged for today; leave BOM-derived values if item master
+                    // is missing.
+                    GItemMaster llItemMaster = itemDAO.getItemMaster(bomLower.getLlPartNumber(), buList);
+                    if (!isNull(llItemMaster)) {
+                        snLowerLevel.setTraceBySerialNumber(llItemMaster.getTraceBySerialNumber());
+                        snLowerLevel.setTraceByLotCode(llItemMaster.getTraceByLotCode());
+                        snLowerLevel.setTraceByDateCode(llItemMaster.getTraceByDateCode());
+                        snLowerLevel.setTraceByReceiverNumber(llItemMaster.getTraceByReceiverNumber());
+                        snLowerLevel.setTraceByHeatCode(llItemMaster.getTraceByHeatCode());
+                        snLowerLevel.setTraceByTraceCode(llItemMaster.getTraceByTraceCode());
+                        snLowerLevel.setTraceByUid(llItemMaster.getTraceByUid());
+                        snLowerLevel.setTraceByWorkOrder(llItemMaster.getTraceByWorkOrder());
+                        snLowerLevel.setTraceByShelfLife(llItemMaster.getTraceByShelfLife());
+                    }
                     if(!isNull(bomLower.getSnBomLowerExt())) {
                         BeanUtils.copyProperties(snLowerLevelExt, bomLower.getSnBomLowerExt());
                     } else {
