@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.IpResultToolUsage;
+import com.tiptech.tipqadatamodel.domain.RiResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.SFEToolUsage;
 import com.tiptech.tipqadatamodel.dto.GtMasterUsageRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -131,6 +132,17 @@ public class GtMasterUsageDAO extends BaseDAO{
             }
         }
 
+        if (!moduleFilterActive || matchesModuleFilter("RI", moduleFilter)) {
+            for (RiResultToolUsage ri : queryRiResultUsageByTool(req.getToolNum(), businessUnits)) {
+                GtMasterUsage mapped = mapRiResultToGtMasterUsage(ri);
+                String key = buildAggregateDedupKey(mapped);
+                if (!seenKeys.contains(key)) {
+                    seenKeys.add(key);
+                    aggregated.add(mapped);
+                }
+            }
+        }
+
         return aggregated;
     }
 
@@ -169,6 +181,18 @@ public class GtMasterUsageDAO extends BaseDAO{
         return queryList(GtResultToolUsage.class, conds);
     }
 
+    private List<RiResultToolUsage> queryRiResultUsageByTool(String toolNum, List<String> businessUnits) {
+        List<QueryCondition> conds = new ArrayList<>();
+        if (toolNum.contains("%") || toolNum.contains("_")) {
+            conds.add(new QueryCondition(ConditionType.LIKE, "toolNum", toolNum));
+        } else {
+            conds.add(new QueryCondition(ConditionType.EQ, "toolNum", toolNum));
+        }
+        conds.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conds.add(new QueryCondition(ConditionType.EQ, "reasonModified", "I"));
+        return queryList(RiResultToolUsage.class, conds);
+    }
+
     private GtMasterUsage mapSfeToGtMasterUsage(SFEToolUsage src) {
         GtMasterUsage dst = new GtMasterUsage();
         dst.setGtUsageSn(src.getGtUsageSn() == null ? 0L : src.getGtUsageSn());
@@ -204,6 +228,19 @@ public class GtMasterUsageDAO extends BaseDAO{
         dst.setGtUsageSn(src.getUsageSn());
         dst.setModuleSn(src.getGtsn());
         dst.setModule("GT-CAL");
+        dst.setToolNum(src.getToolNum());
+        dst.setCritCode(src.getCritCode());
+        dst.setBusinessUnit(src.getBusinessUnit());
+        dst.setLoginid(src.getLoginid());
+        dst.setDateUsed(src.getDateUsed());
+        return dst;
+    }
+
+    private GtMasterUsage mapRiResultToGtMasterUsage(RiResultToolUsage src) {
+        GtMasterUsage dst = new GtMasterUsage();
+        dst.setGtUsageSn(src.getUsageSn());
+        dst.setModuleSn(src.getRisn());
+        dst.setModule("RI");
         dst.setToolNum(src.getToolNum());
         dst.setCritCode(src.getCritCode());
         dst.setBusinessUnit(src.getBusinessUnit());
