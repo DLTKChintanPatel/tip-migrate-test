@@ -360,44 +360,20 @@ export class TransferComponent extends BaseComponentController implements OnInit
             this.setStateParamsForSaml();
         }
 
-        // Bug 2688227: Email-link fallback for the non-SAML flow.
-        //
-        // Two cases collapse onto the same code path:
-        //
-        //   (a) Already logged in: home.html rewrites the URL to
-        //       index.spa.html?state=...&<record-sn>=...&businessUnit=...#/app/transfer
-        //       Angular Router can mount TransferComponent (this ngOnInit) BEFORE
-        //       AppComponent.prepareParamsAndNavigateToTransfer pushes the params into
-        //       history.state, so getCurrentParams() returns empty and routing below would
-        //       fall through to the dashboard. Read directly from window.location.search.
-        //
-        //   (b) Logged out: home.html's catch block stashes window.location.search into
-        //       sessionStorage under 'pendingEmailLinkParams' before redirecting to login.
-        //       login.html sends the user back to index.spa.html#!/app/transfer with NO
-        //       query string, so window.location.search is empty here — restore from
-        //       sessionStorage instead.
-        //
-        // The SAML flow already does the equivalent via setStateParamsForSaml.
-        if (!this.stateParams.state) {
-            let emailLinkSearch = window.location.search;
-            if (!emailLinkSearch) {
-                try {
-                    const stashed = sessionStorage.getItem('pendingEmailLinkParams');
-                    if (stashed) {
-                        emailLinkSearch = stashed;
-                        sessionStorage.removeItem('pendingEmailLinkParams');
-                    }
-                } catch (e) {
-                    console.log('Failed to restore email-link params: ' + e);
-                }
-            }
-            if (emailLinkSearch) {
-                const emailLinkParams = new URLSearchParams(emailLinkSearch);
-                if (emailLinkParams.has('state')) {
-                    emailLinkParams.forEach((value, key) => {
-                        this.stateParams[key] = value;
-                    });
-                }
+        // Bug 2688227: read the email deep-link params straight off the URL, the way the
+        // reference branch (production/101912-Release) did via UI-Router's
+        // `uiRouter.globals.params`. After the Angular Router migration the params are read
+        // from history.state instead, which is empty on a fresh email-link load
+        // (index.spa.html?state=...&<record-sn>=...&businessUnit=...#/app/transfer), so the
+        // routing block below would fall through to the dashboard. Falling back to
+        // window.location.search restores the reference behaviour for the active-session
+        // deep link. The SAML flow already does the equivalent via setStateParamsForSaml.
+        if (!this.stateParams.state && window.location.search) {
+            const emailLinkParams = new URLSearchParams(window.location.search);
+            if (emailLinkParams.has('state')) {
+                emailLinkParams.forEach((value, key) => {
+                    this.stateParams[key] = value;
+                });
             }
         }
 
