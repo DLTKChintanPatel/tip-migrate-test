@@ -472,6 +472,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     updateApqType() {
         if (this.isWebAdminAndFromUiConfig() && this.apqTypeDomain && !this.apqTypeDomain.isScreenReadOnly) {
+            // Rebuild the lookup map from the current views so we read the just-toggled element (not stale/orphaned objects from a prior rebuild).
+            this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             this.updateCustomElementsValidations();
             this.apqTypeDomain.recordEdited = true;
             this.apqTypeDomain.saveDataDisable = false;

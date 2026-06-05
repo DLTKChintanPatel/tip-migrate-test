@@ -3110,6 +3110,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateAmType() {
         if (this.amTypeDomain && !this.amTypeDomain.isScreenReadOnly) {
+            // Rebuild the lookup map from the current views so we read the just-toggled element (not stale/orphaned objects from a prior rebuild).
+            this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(), this.standardView(), this.adminDrawerView() ]);
             this.updateCustomElementValidations();
             this.amTypeDomain.currentSelectedRecord.forceSummary = this.lookUpUIElementById.get("summary").forceRequired ? "T" : "F";
             this.amTypeDomain.currentSelectedRecord.supplierValidate = this.lookUpUIElementById.get("supplier").validationType;
