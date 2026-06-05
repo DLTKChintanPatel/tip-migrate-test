@@ -283,10 +283,10 @@
 <div class="modal" id="popUp67Modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog modal-lg" role="document">
-        @if (gDllFormsRec && popup67Obj) {
+        @if (gDllFormsRec() && popup67Obj) {
             <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" style="font-weight: bold">{{lang().POPUP_ID_67}} - {{gDllFormsRec.formDesc}}</h5>
+                <h5 class="modal-title" style="font-weight: bold">{{lang().POPUP_ID_67}} - {{gDllFormsRec().formDesc}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
