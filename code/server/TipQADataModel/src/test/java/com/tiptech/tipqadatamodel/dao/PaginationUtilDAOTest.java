@@ -1277,11 +1277,11 @@ class PaginationUtilDAOTest extends BaseDAOTest {
         @Test
         @DisplayName("count SQL wraps lean count CTE, not the data CTE, when export restriction is set")
         void countSqlWrapsCountCte() {
-            // Override default mock to return one row so we don't short-circuit
-            Object[] countRow = new Object[]{Long.valueOf(5)};
+            // Count query reads a Number directly from uniqueResult() (single-column SELECT COUNT(*)).
+            // doReturn bypasses the NativeQuery<Object[]> generic so we can stub a raw Long.
             org.mockito.ArgumentCaptor<String> sqlCaptor = org.mockito.ArgumentCaptor.forClass(String.class);
             lenient().when(session.createNativeQuery(sqlCaptor.capture(), any(Class.class))).thenReturn(nativeQuery);
-            lenient().when(nativeQuery.uniqueResult()).thenReturn(countRow);
+            lenient().doReturn(Long.valueOf(5)).when(nativeQuery).uniqueResult();
             lenient().when(nativeQuery.list()).thenReturn(new ArrayList<>());
             lenient().when(exportLicenseDAO.filterExportUnrestrictedQueryString(
                     anyString(), anyString(), anyString(), anyString(), anyString(), anyString()))
@@ -1321,10 +1321,9 @@ class PaginationUtilDAOTest extends BaseDAOTest {
         @Test
         @DisplayName("data SQL still wraps the data CTE")
         void dataSqlWrapsDataCte() {
-            Object[] countRow = new Object[]{Long.valueOf(5)};
             org.mockito.ArgumentCaptor<String> sqlCaptor = org.mockito.ArgumentCaptor.forClass(String.class);
             lenient().when(session.createNativeQuery(sqlCaptor.capture(), any(Class.class))).thenReturn(nativeQuery);
-            lenient().when(nativeQuery.uniqueResult()).thenReturn(countRow);
+            lenient().doReturn(Long.valueOf(5)).when(nativeQuery).uniqueResult();
             lenient().when(nativeQuery.list()).thenReturn(new ArrayList<>());
             lenient().when(exportLicenseDAO.filterExportUnrestrictedQueryString(
                     anyString(), anyString(), anyString(), anyString(), anyString(), anyString()))
@@ -1474,7 +1473,7 @@ class PaginationUtilDAOTest extends BaseDAOTest {
         void emitsThreePhaseDeferredJoinSql() {
             org.mockito.ArgumentCaptor<String> sqlCaptor = org.mockito.ArgumentCaptor.forClass(String.class);
             lenient().when(session.createNativeQuery(sqlCaptor.capture(), any(Class.class))).thenReturn(nativeQuery);
-            lenient().when(nativeQuery.uniqueResult()).thenReturn(new Object[]{Long.valueOf(5)});
+            lenient().doReturn(Long.valueOf(5)).when(nativeQuery).uniqueResult();
             // Phase-1 paging query returns two PKs so the data query is actually built.
             lenient().when(nativeQuery.list()).thenReturn(Arrays.<Object[]>asList(
                     new Object[]{Long.valueOf(100)}, new Object[]{Long.valueOf(101)}));
@@ -1522,7 +1521,7 @@ class PaginationUtilDAOTest extends BaseDAOTest {
         void fallsBackToSplitWhenSorted() {
             org.mockito.ArgumentCaptor<String> sqlCaptor = org.mockito.ArgumentCaptor.forClass(String.class);
             lenient().when(session.createNativeQuery(sqlCaptor.capture(), any(Class.class))).thenReturn(nativeQuery);
-            lenient().when(nativeQuery.uniqueResult()).thenReturn(new Object[]{Long.valueOf(5)});
+            lenient().doReturn(Long.valueOf(5)).when(nativeQuery).uniqueResult();
             lenient().when(nativeQuery.list()).thenReturn(new ArrayList<>());
             lenient().when(exportLicenseDAO.filterExportUnrestrictedQueryString(
                     anyString(), anyString(), anyString(), anyString(), anyString(), anyString()))
