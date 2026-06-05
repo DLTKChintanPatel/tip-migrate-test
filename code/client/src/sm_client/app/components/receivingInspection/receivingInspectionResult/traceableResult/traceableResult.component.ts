@@ -872,16 +872,20 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 this.decrementQtyBasedOnAction(selectedRow.action, qty);
                 this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyOpen + qty);
             }
-            for (let selectedRow of selectedRows) {
-                selectedRow.action = 'O';
-            }
-            if (selectedRows.length > 1) {
-                dataGrid.selectRows(selectedRows, false);
-            } else {
-                dataGrid.selectRows(selectedRows[0], false);
-                dataGrid.repaint();
-            }
+            setTimeout(() => {
+                for (let selectedRow of selectedRows) {
+                    selectedRow.action = 'O';
+                }
+                if (selectedRows.length > 1) {
+                    dataGrid.selectRows(selectedRows, false);
+                } else {
+                    dataGrid.selectRows(selectedRows[0], false);
+                    dataGrid.refresh();
+                    dataGrid.repaint();
+                }
+            }, 0);
             this.domain.setFlagChange(true);
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         }
     }
 
@@ -894,17 +898,20 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 this.domain.modifiedRiIdentRec.riRecord[varName] = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord[varName] + qty);
                 this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyOpen - qty);
             }
-            for (let selectedRow of selectedRows) {
-                selectedRow.action = action;
-            }
-            if (selectedRows.length > 1) {
-                dataGrid.selectRows(selectedRows, false);
-            } else {
-                dataGrid.selectRows(selectedRows[0], false);
-                dataGrid.refresh();
-                dataGrid.repaint();
-            }
+            setTimeout(() => {
+                for (let selectedRow of selectedRows) {
+                    selectedRow.action = action;
+                }
+                if (selectedRows.length > 1) {
+                    dataGrid.selectRows(selectedRows, false);
+                } else {
+                    dataGrid.selectRows(selectedRows[0], false);
+                    dataGrid.refresh();
+                    dataGrid.repaint();
+                }
+            }, 0);
             this.domain.setFlagChange(true);
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         }
     }
 
