@@ -910,6 +910,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             this.setElementState("costWorkType", "F", "O", this.chTypeObject.forceCostWorkType);
             this.setElementState("defectCode", "F", "O", this.chTypeObject.reqDefectCode);
             this.setElementState("returnAuthNumber", "F", "O", this.chTypeObject.reqRmaNumber);
+            // Set Quantity's asterisk/red border from the shared forceLotQty without altering its read-only display state.
+            const lineQtyElement = this.lookUpUIElementById.get("lineQty");
+            if (lineQtyElement) { lineQtyElement.isRequired = this.chTypeObject.forceLotQty == "T"; }
             this.setElementState("casn", this.chTypeObject.chTypeExt.allowAssociationExistingCa == "T" ? "F" : "T", "O", "F");
             if ( !isNullOrUndefined(this.chRecord) && Object.keys(this.chRecord).length > 0 ) {
                 //this.chRecord.chSerials is undefined so isChNonTraceable is set to False
@@ -939,7 +942,11 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             this.chTypeObject.forceCostWorkType = this.lookUpUIElementById.get("costWorkType").forceRequired ? "T" : "F";
             this.chTypeObject.reqDefectCode = this.lookUpUIElementById.get("defectCode").forceRequired ? "T" : "F";
             this.chTypeObject.reqRmaNumber = this.lookUpUIElementById.get("returnAuthNumber").forceRequired ? "T" : "F";
+            // Quantity (lineQty) shares the forceLotQty column with the Product Complaint tab (same field)
+            this.chTypeObject.forceLotQty = this.lookUpUIElementById.get("lineQty").forceRequired ? "T" : "F";
             this.chTypeDomain.recordEdited = true;
+            // Reflect Required/Validate selections on the UI Config preview immediately (asterisk + red border) for all fields, same as the reload path
+            this.enableDisableFields();
         }
     }
 

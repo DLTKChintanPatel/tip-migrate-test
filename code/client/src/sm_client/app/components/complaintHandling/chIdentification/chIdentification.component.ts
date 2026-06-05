@@ -1519,6 +1519,8 @@ constructor(
             this.chTypeObject.reqInstitution = this.lookUpUIElementById.get("institution").forceRequired ? "T" : "F";
 
             this.chTypeDomain.recordEdited = true;
+            // Reflect Required/Validate selections on the UI Config preview immediately (asterisk + red border) for all fields, same as the reload path
+            this.enableDisableFields();
         }
     }
 

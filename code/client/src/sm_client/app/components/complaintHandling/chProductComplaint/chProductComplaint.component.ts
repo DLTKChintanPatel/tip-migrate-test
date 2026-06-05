@@ -1891,9 +1891,11 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             // // however a line qty is ALWAYS required
             if ( this.chRecord ) {
                 this.isChNonTraceable.set(this.chRecord.chSerials == 'F');
-                let lineQtyReadOnly: string = this.isChNonTraceable() == false ? "T" : "F";
-                this.setElementState("lineQty", lineQtyReadOnly, "O", this.chTypeObject.forceLotQty);
-                // this.lookUpUIElementById.lineQty.isRequired = true;
+                // Skip the live-screen traceable read-only override in UI Config so Quantity's asterisk/red border reflects the saved forceLotQty
+                if ( !this.domain.isFromChUIConfig ) {
+                    let lineQtyReadOnly: string = this.isChNonTraceable() == false ? "T" : "F";
+                    this.setElementState("lineQty", lineQtyReadOnly, "O", this.chTypeObject.forceLotQty);
+                }
                 this.setElementState("eventProblemDescription", "F", "O", (this.chTypeObject.reqEventDescription == "P") ? "T" : "F", "F");
                 // this.problemAttachSettings.isViewOnly = readOnly === 'T' || this.getIsStatusViewOnly();
                 // if ((this.chRecord.chStatus != 'WCL') && (this.chRecord.chStatus != 'CLS')) {
@@ -1943,6 +1945,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.chTypeObject.productSubGroupValidate = this.lookUpUIElementById.get("productSubGroup").validationType;
 
             this.chTypeDomain.recordEdited = true;
+            // Reflect Required/Validate selections on the UI Config preview immediately (asterisk + red border) for all fields, same as the reload path
+            this.enableDisableFields();
         }
         // self.chType.forceDefectQty = self.lookUpUIElementById.defectQty.forceRequired? "T" : "F";
         // self.chType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
