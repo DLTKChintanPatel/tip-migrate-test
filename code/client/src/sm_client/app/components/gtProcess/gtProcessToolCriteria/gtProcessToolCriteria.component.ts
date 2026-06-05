@@ -95,6 +95,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     instructionEditAttachSettingsSignal = signal<TipAttachmentSettings>(null);
     gtToolCriteriaGridConfig = signal<TipGridConfig<gtToolCriteriaDTO>>(null);
     gtToolCriteriagridCanEdit = signal<boolean>(false);
+    private headerRecoveryScheduled = false;
     insertCriteriaObj = signal<any>({});
     updateBlankCriteria = signal<boolean>(false);
     handlingSelection = signal<boolean>(false);
@@ -373,6 +374,34 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         datagrid.option("editing.allowUpdating", false);
     }
 
+    // Recover the column-header row when columnAutoWidth leaves it collapsed (0 height) after a re-measure.
+    // updateDimensions() forces a clean layout pass without firing onContentReady (no loop); guarded so
+    // rapid content-ready events don't stack timers.
+    ensureHeaderVisible( grid: any ): void {
+        if ( !grid || this.headerRecoveryScheduled ) {
+            return;
+        }
+        this.headerRecoveryScheduled = true;
+        setTimeout( () => {
+            this.headerRecoveryScheduled = false;
+            try {
+                const el: HTMLElement = grid.element ? grid.element() : null;
+                if ( !el ) {
+                    return;
+                }
+                const headersEl = el.querySelector( '.dx-datagrid-headers' ) as HTMLElement;
+                const headerRow = el.querySelector( '.dx-header-row' ) as HTMLElement;
+                const collapsed = ( !!headersEl && headersEl.offsetHeight === 0 ) || ( !!headerRow && headerRow.offsetHeight === 0 );
+                if ( collapsed && grid.updateDimensions ) {
+                    $log.info( 'ensureHeaderVisible: header collapsed, recovering via updateDimensions()' );
+                    grid.updateDimensions();
+                }
+            } catch ( err ) {
+                $log.info( 'ensureHeaderVisible error', err );
+            }
+        }, 0 );
+    }
+
     getGridConfig ( lang ) {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
@@ -395,6 +424,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e);
+            this.ensureHeaderVisible( e.component );
             this.gridInstance = this.gtToolCriteriaGrid().getGridInstance();
             if (this.gtToolCriteriaGridData() && this.gtToolCriteriaGridData().length > 0) {
                 //var keys = this.gridInstance.getSelectedRowKeys();
@@ -548,6 +578,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                             self.processMatchCrit(e.row.data);
+                            // Recover header after a Criteria Status change (the reported trigger).
+                            self.ensureHeaderVisible(e.component);
                         }
                         if (e.dataField == "measure") {
                             $log.info('onValueChanged', args);
@@ -565,6 +597,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                             }
                             e.row.data.isEdited = true;
                             self.setHasChanged();
+                            // Recover header after an Attribute change.
+                            self.ensureHeaderVisible(e.component);
                         }
                         if (e.dataField == "actionCode") {
                             $log.info('onValueChanged', args);
