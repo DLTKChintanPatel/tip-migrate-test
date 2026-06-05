@@ -114,6 +114,10 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.isDataModified = false;
+            // Bug 2707063: ensure form re-binds to the just-saved server record, not the
+            // pre-save modifiedItemMasterRecord which can be retained across the List-tab
+            // roundtrip and leak stale values back into the next save.
+            this.domain.modifiedItemMasterRecord = null;
             this.loadDataOnScreen();
         });
         this.subscribeToEventQueueService(this.domain, "LOAD_ITEM_MASTER_HOLD_DATA", () => {
