@@ -29,6 +29,12 @@ public class PaginationQueryParams {
     private BinaryOperator<String> additionalFilterApplier;
     private Consumer<NativeQuery<Object[]>> queryParametersSetter;
     boolean skipQoptionsCriteria;
+    private boolean splitCountQuery;
+    private CteQueryResponseDTO countBaseCte;
+    private List<String> countBaseCteUnsafeFor;
+    private boolean deferredJoin;
+    private String deferredJoinPkColumn;
+    private String deferredJoinKeyColumn;
 
     /**
      * Configuration class for export restriction parameters
@@ -148,6 +154,36 @@ public class PaginationQueryParams {
         }
         public Builder skipQoptionsCriteria(boolean skipQoptionsCriteria) {
             params.skipQoptionsCriteria = skipQoptionsCriteria;
+            return this;
+        }
+
+        public Builder splitCountQuery(boolean splitCountQuery) {
+            params.splitCountQuery = splitCountQuery;
+            return this;
+        }
+
+        public Builder countBaseCte(CteQueryResponseDTO countBaseCte) {
+            params.countBaseCte = countBaseCte;
+            return this;
+        }
+
+        public Builder countBaseCteUnsafeFor(List<String> countBaseCteUnsafeFor) {
+            params.countBaseCteUnsafeFor = countBaseCteUnsafeFor;
+            return this;
+        }
+
+        public Builder deferredJoin(boolean deferredJoin) {
+            params.deferredJoin = deferredJoin;
+            return this;
+        }
+
+        public Builder deferredJoinPkColumn(String deferredJoinPkColumn) {
+            params.deferredJoinPkColumn = deferredJoinPkColumn;
+            return this;
+        }
+
+        public Builder deferredJoinKeyColumn(String deferredJoinKeyColumn) {
+            params.deferredJoinKeyColumn = deferredJoinKeyColumn;
             return this;
         }
 
@@ -275,5 +311,53 @@ public class PaginationQueryParams {
 
     public void setSkipQoptionsCriteria(boolean skipQoptionsCriteria) {
         this.skipQoptionsCriteria = skipQoptionsCriteria;
+    }
+
+    public boolean isSplitCountQuery() {
+        return splitCountQuery;
+    }
+
+    public void setSplitCountQuery(boolean splitCountQuery) {
+        this.splitCountQuery = splitCountQuery;
+    }
+
+    public CteQueryResponseDTO getCountBaseCte() {
+        return countBaseCte;
+    }
+
+    public void setCountBaseCte(CteQueryResponseDTO countBaseCte) {
+        this.countBaseCte = countBaseCte;
+    }
+
+    public List<String> getCountBaseCteUnsafeFor() {
+        return countBaseCteUnsafeFor;
+    }
+
+    public void setCountBaseCteUnsafeFor(List<String> countBaseCteUnsafeFor) {
+        this.countBaseCteUnsafeFor = countBaseCteUnsafeFor;
+    }
+
+    public boolean isDeferredJoin() {
+        return deferredJoin;
+    }
+
+    public void setDeferredJoin(boolean deferredJoin) {
+        this.deferredJoin = deferredJoin;
+    }
+
+    public String getDeferredJoinPkColumn() {
+        return deferredJoinPkColumn;
+    }
+
+    public void setDeferredJoinPkColumn(String deferredJoinPkColumn) {
+        this.deferredJoinPkColumn = deferredJoinPkColumn;
+    }
+
+    public String getDeferredJoinKeyColumn() {
+        return deferredJoinKeyColumn;
+    }
+
+    public void setDeferredJoinKeyColumn(String deferredJoinKeyColumn) {
+        this.deferredJoinKeyColumn = deferredJoinKeyColumn;
     }
 }
