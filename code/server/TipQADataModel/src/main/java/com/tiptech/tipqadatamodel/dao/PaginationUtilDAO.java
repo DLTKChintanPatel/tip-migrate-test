@@ -839,14 +839,12 @@ public class PaginationUtilDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder countSql = new StringBuilder(countWithSql).append(" SELECT COUNT(*) FROM ").append(countFinalCteName);
-        NativeQuery<Object[]> countQuery = session.createNativeQuery(countSql.toString(), Object[].class);
+        NativeQuery<Object> countQuery = session.createNativeQuery(countSql.toString(), Object.class);
         bindCommonParameters(countQuery, qOptions, filterParams, params);
         long countStart = System.currentTimeMillis();
-        Object[] countRow = countQuery.uniqueResult();
+        Object countResult = countQuery.uniqueResult();
         long countMs = System.currentTimeMillis() - countStart;
-        long totalCount = (countRow != null && countRow.length > 0 && countRow[0] != null)
-                ? ((Number) countRow[0]).longValue()
-                : 0L;
+        long totalCount = (countResult instanceof Number) ? ((Number) countResult).longValue() : 0L;
 
         if (totalCount == 0L && !Boolean.TRUE.equals(params.getExportingData())) {
             // Fast empty result; only emit a line if even the count itself was slow.
@@ -977,7 +975,9 @@ public class PaginationUtilDAO extends BaseDAO {
             }
         }
 
-        NativeQuery<Object[]> pageQuery = session.createNativeQuery(pageSql.toString(), Object[].class);
+        // Single-column SELECT — Hibernate 6 returns the raw column value (e.g. BigDecimal),
+        // not an Object[] wrapper. Type the query as Object to avoid ClassCastException.
+        NativeQuery<Object> pageQuery = session.createNativeQuery(pageSql.toString(), Object.class);
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             pageQuery.setParameter("skipRows", skipRows);
             if (takeRows > 0) {
@@ -987,12 +987,12 @@ public class PaginationUtilDAO extends BaseDAO {
         bindCommonParameters(pageQuery, qOptions, filterParams, params);
 
         long phase1Start = System.currentTimeMillis();
-        List<Object[]> pageRows = pageQuery.list();
+        List<Object> pageRows = pageQuery.list();
         long phase1Ms = System.currentTimeMillis() - phase1Start;
         List<Object> pagedPks = new ArrayList<>(pageRows.size());
-        for (Object[] row : pageRows) {
-            if (row != null && row.length > 0 && row[0] != null) {
-                pagedPks.add(row[0]);
+        for (Object pk : pageRows) {
+            if (pk != null) {
+                pagedPks.add(pk);
             }
         }
         if (pagedPks.isEmpty()) {
@@ -1140,7 +1140,7 @@ public class PaginationUtilDAO extends BaseDAO {
         return countCte;
     }
 
-    private void bindCommonParameters(NativeQuery<Object[]> query, QueryOptionsDTO qOptions,
+    private void bindCommonParameters(NativeQuery<?> query, QueryOptionsDTO qOptions,
                                       Map<String, Object> filterParams, PaginationQueryParams params) {
         if (qOptions != null && qOptions.getLists() != null) {
             Map<String, List> vars = qOptions.getLists();
@@ -1160,7 +1160,11 @@ public class PaginationUtilDAO extends BaseDAO {
         }
 
         if (params.getQueryParametersSetter() != null) {
-            params.getQueryParametersSetter().accept(query);
+            // QueryParametersSetter is typed for the data query (Object[]). The wildcard signature
+            // accepts the count query (Number) too; that path never sets QueryParametersSetter.
+            @SuppressWarnings("unchecked")
+            NativeQuery<Object[]> dataQuery = (NativeQuery<Object[]>) query;
+            params.getQueryParametersSetter().accept(dataQuery);
         }
     }
 

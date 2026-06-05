@@ -6433,7 +6433,11 @@ public class CommonCodeMaintService {
     public GtMasterUsageResponseListDTO getGtMasterUsage(GtMasterUsageRequestDTO req) {
         GtMasterUsageResponseListDTO responselist = new GtMasterUsageResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GtMasterUsage> gtMasterUsagelist = gtMasterUsageDAO.getGtMasterUsage(businessUnits, req);
+        // Bug 2669523 retest: aggregate SFE_TOOL_USAGE + IP_RESULT_TOOL_USAGE +
+        // GT_RESULT_TOOL_USAGE with GT_MASTER_USAGE so GT Master > Asset Usage
+        // tab shows assets recorded via every path. Other callers of the DAO
+        // (e.g. GtReportService) still use the original unaggregated method.
+        List<GtMasterUsage> gtMasterUsagelist = gtMasterUsageDAO.getAggregatedAssetUsage(businessUnits, req);
         List<GtMasterUsageResponseDTO> responseList = new ArrayList<GtMasterUsageResponseDTO>();
         for (GtMasterUsage gtmasteruse : gtMasterUsagelist) {
             GtMasterUsageResponseDTO response = new GtMasterUsageResponseDTO();
