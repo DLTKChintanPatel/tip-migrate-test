@@ -39,6 +39,14 @@ import static java.util.Objects.isNull;
 public class PaginationUtilDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(UtilDAO.class);
+
+    /**
+     * SFE-PERF: a split-count pagination query is logged (at DEBUG, with the "SFE-PERF SLOW" marker)
+     * only when its total DB time meets or exceeds this many milliseconds. Tune to taste — lower to
+     * capture more, raise to capture only egregious cases. Set to 0 to log every split query.
+     */
+    private static final long SFE_PERF_SLOW_THRESHOLD_MS = 1000L;
+
     public ObjectMapper objectMapper = new ObjectMapper();
 
     @Autowired
@@ -820,6 +828,11 @@ public class PaginationUtilDAO extends BaseDAO {
 
         CteQueryResponseDTO countBase = chooseCountBaseCte(params, qOptions, filterString);
 
+        // SFE-PERF: identify which split-count consumer this is (e.g. baseSfeWoListCte) and whether
+        // the lean count CTE was selected, so a slow Qarbon request can be pinpointed from the logs.
+        String perfCte = params.getBaseCte() != null ? params.getBaseCte().getCteName() : "unknown";
+        boolean leanCountCte = countBase == params.getCountBaseCte();
+
         StringBuilder countWithSql = new StringBuilder(2048);
         String countFinalCteName = buildBaseWithChain(params, countBase, qOptions, filterString, countWithSql);
 
@@ -828,10 +841,15 @@ public class PaginationUtilDAO extends BaseDAO {
         StringBuilder countSql = new StringBuilder(countWithSql).append(" SELECT COUNT(*) FROM ").append(countFinalCteName);
         NativeQuery<Object> countQuery = session.createNativeQuery(countSql.toString(), Object.class);
         bindCommonParameters(countQuery, qOptions, filterParams, params);
+        long countStart = System.currentTimeMillis();
         Object countResult = countQuery.uniqueResult();
+        long countMs = System.currentTimeMillis() - countStart;
         long totalCount = (countResult instanceof Number) ? ((Number) countResult).longValue() : 0L;
 
         if (totalCount == 0L && !Boolean.TRUE.equals(params.getExportingData())) {
+            // Fast empty result; only emit a line if even the count itself was slow.
+            logSlowSfeQuery(perfCte, "split-data(zero-count)", leanCountCte, totalCount, 0, skipRows, takeRows,
+                    countMs, "countMs=" + countMs);
             return new ArrayList<>();
         }
 
@@ -841,7 +859,7 @@ public class PaginationUtilDAO extends BaseDAO {
         // for non-PK ordering, aggregation-referencing filters, or exports.
         if (isDeferredJoinEligible(params, countBase, sortOptions)) {
             return executeDeferredJoinDataQuery(params, qOptions, loadOptions, filterString, filterParams,
-                    countWithSql, countFinalCteName, totalCount, skipRows, takeRows, session);
+                    countWithSql, countFinalCteName, totalCount, skipRows, takeRows, session, perfCte, leanCountCte, countMs);
         }
 
         StringBuilder baseSql = new StringBuilder(2048);
@@ -878,7 +896,12 @@ public class PaginationUtilDAO extends BaseDAO {
 
         bindCommonParameters(dataQuery, qOptions, filterParams, params);
 
-        return dataQuery.list();
+        long dataStart = System.currentTimeMillis();
+        List<Object[]> dataRows = dataQuery.list();
+        long dataMs = System.currentTimeMillis() - dataStart;
+        logSlowSfeQuery(perfCte, "split-data", leanCountCte, totalCount, dataRows.size(), skipRows, takeRows,
+                countMs + dataMs, "countMs=" + countMs + " dataMs=" + dataMs);
+        return dataRows;
     }
 
     /**
@@ -933,7 +956,7 @@ public class PaginationUtilDAO extends BaseDAO {
     private List<Object[]> executeDeferredJoinDataQuery(PaginationQueryParams params, QueryOptionsDTO qOptions,
             Map<String, String> loadOptions, String filterString, Map<String, Object> filterParams,
             StringBuilder countWithSql, String countFinalCteName, long totalCount, long skipRows, long takeRows,
-            Session session) {
+            Session session, String perfCte, boolean leanCountCte, long countMs) {
 
         final String queryAlias = "PR";
         final String dir = params.isOrderAscendingByDefault() ? "ASC" : "DESC";
@@ -963,7 +986,9 @@ public class PaginationUtilDAO extends BaseDAO {
         }
         bindCommonParameters(pageQuery, qOptions, filterParams, params);
 
+        long phase1Start = System.currentTimeMillis();
         List<Object> pageRows = pageQuery.list();
+        long phase1Ms = System.currentTimeMillis() - phase1Start;
         List<Object> pagedPks = new ArrayList<>(pageRows.size());
         for (Object pk : pageRows) {
             if (pk != null) {
@@ -971,6 +996,8 @@ public class PaginationUtilDAO extends BaseDAO {
             }
         }
         if (pagedPks.isEmpty()) {
+            logSlowSfeQuery(perfCte, "deferred-join(empty-page)", leanCountCte, totalCount, 0, skipRows, takeRows,
+                    countMs + phase1Ms, "countMs=" + countMs + " pkPageMs=" + phase1Ms);
             return new ArrayList<>();
         }
 
@@ -990,7 +1017,29 @@ public class PaginationUtilDAO extends BaseDAO {
         bindCommonParameters(dataQuery, qOptions, filterParams, params);
         dataQuery.setParameterList("deferredPks", pagedPks);
 
-        return dataQuery.list();
+        long phase2Start = System.currentTimeMillis();
+        List<Object[]> dataRows = dataQuery.list();
+        long phase2Ms = System.currentTimeMillis() - phase2Start;
+        logSlowSfeQuery(perfCte, "deferred-join", leanCountCte, totalCount, dataRows.size(), skipRows, takeRows,
+                countMs + phase1Ms + phase2Ms,
+                "countMs=" + countMs + " pkPageMs=" + phase1Ms + " rowFetchMs=" + phase2Ms + " pagedPks=" + pagedPks.size());
+        return dataRows;
+    }
+
+    /**
+     * SFE-PERF: emit ONE consolidated timing breakdown for a split-count pagination query, but only
+     * when it ran slower than {@link #SFE_PERF_SLOW_THRESHOLD_MS}. Logged at DEBUG with the
+     * "SFE-PERF SLOW" marker — enable DEBUG for {@code com.tiptech.tipqadatamodel.dao} (Qarbon) to
+     * capture it. Silent for normal fast queries. The {@code breakdown} string carries the per-stage
+     * millis (count / pk-page / row-fetch or count / data) so a slow request reveals exactly which
+     * stage dominated.
+     */
+    private void logSlowSfeQuery(String cte, String path, boolean leanCountCte, long totalCount, int rows,
+                                 long skipRows, long takeRows, long totalMs, String breakdown) {
+        if (totalMs >= SFE_PERF_SLOW_THRESHOLD_MS) {
+            logger.debug("SFE-PERF SLOW cte={} path={} totalMs={} [{}] countCte={} totalCount={} rows={} skip={} take={}",
+                    cte, path, totalMs, breakdown, leanCountCte ? "lean" : "full", totalCount, rows, skipRows, takeRows);
+        }
     }
 
     private String buildBaseWithChain(PaginationQueryParams params, CteQueryResponseDTO baseCte,
