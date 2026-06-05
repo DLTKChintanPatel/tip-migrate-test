@@ -753,7 +753,17 @@ public class ItemDAO extends BaseDAO {
             gItemMasterExt.setgItemMasterPk(gItemMaster.getGItemMasterPk());
             session.persist(gItemMasterExt);
         } else {
-            gItemMaster.setRevision(gItemMaster.getRevision() + 1);
+            // Bug 2707063: derive next revision from MAX(G_ITEM_MASTER_AUDIT.revision)
+            // for this PN+BU rather than trusting the passed entity. Defensive against
+            // stale client-supplied revision AND any pre-existing master/audit drift.
+            // Guarantees no unique-index (G_ITEM_MASTER_AUDIT001) duplicate-key error.
+            Long maxAuditRev = session.createQuery(
+                    "SELECT MAX(audit.revision) FROM GItemMasterAudit audit " +
+                    "WHERE audit.partNumber = :pn AND audit.businessUnit = :bu", Long.class)
+                .setParameter("pn", gItemMaster.getPartNumber())
+                .setParameter("bu", gItemMaster.getBusinessUnit())
+                .uniqueResult();
+            gItemMaster.setRevision((maxAuditRev != null ? maxAuditRev : 0L) + 1);
             trimObjectProperties(Arrays.asList(gItemMaster));
             trimObjectProperties(Arrays.asList(gItemMasterExt));
             session.merge(gItemMaster);

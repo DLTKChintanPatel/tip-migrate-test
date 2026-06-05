@@ -369,7 +369,13 @@ public class ItemMasterService {
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
                             return response;
                         }
+                        // Bug 2707063: capture canonical revision from the DB-loaded record BEFORE BeanUtils
+                        // overwrites it with the (potentially stale) client value. Restoring it after the copy
+                        // prevents G_ITEM_MASTER_AUDIT duplicate-key errors when the client form holds a
+                        // revision behind the master row.
+                        long dbRevision = itemMasterRecord.getRevision();
                         BeanUtils.copyProperties(request, itemMasterRecord, PropertyHelper.getNullPropertyNames(request));
+                        itemMasterRecord.setRevision(dbRevision);
                         if (isNull(request.getAllowDupLlForQty())) {
                             itemMasterRecord.setAllowDupLlForQty(null);
                         }
