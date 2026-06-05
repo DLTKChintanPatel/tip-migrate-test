@@ -41,7 +41,7 @@ public class PaginationUtilDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(UtilDAO.class);
 
     /**
-     * SFE-PERF: a split-count pagination query is logged (at INFO, with the "SFE-PERF SLOW" marker)
+     * SFE-PERF: a split-count pagination query is logged (at DEBUG, with the "SFE-PERF SLOW" marker)
      * only when its total DB time meets or exceeds this many milliseconds. Tune to taste — lower to
      * capture more, raise to capture only egregious cases. Set to 0 to log every split query.
      */
@@ -1028,15 +1028,16 @@ public class PaginationUtilDAO extends BaseDAO {
 
     /**
      * SFE-PERF: emit ONE consolidated timing breakdown for a split-count pagination query, but only
-     * when it ran slower than {@link #SFE_PERF_SLOW_THRESHOLD_MS}. Always-on (logs at INFO so it is
-     * captured in customer/Qarbon logs without a log4j2 config change), yet silent for normal fast
-     * queries. The {@code breakdown} string carries the per-stage millis (count / pk-page / row-fetch
-     * or count / data) so a slow request reveals exactly which stage dominated.
+     * when it ran slower than {@link #SFE_PERF_SLOW_THRESHOLD_MS}. Logged at DEBUG with the
+     * "SFE-PERF SLOW" marker — enable DEBUG for {@code com.tiptech.tipqadatamodel.dao} (Qarbon) to
+     * capture it. Silent for normal fast queries. The {@code breakdown} string carries the per-stage
+     * millis (count / pk-page / row-fetch or count / data) so a slow request reveals exactly which
+     * stage dominated.
      */
     private void logSlowSfeQuery(String cte, String path, boolean leanCountCte, long totalCount, int rows,
                                  long skipRows, long takeRows, long totalMs, String breakdown) {
         if (totalMs >= SFE_PERF_SLOW_THRESHOLD_MS) {
-            logger.info("SFE-PERF SLOW cte={} path={} totalMs={} [{}] countCte={} totalCount={} rows={} skip={} take={}",
+            logger.debug("SFE-PERF SLOW cte={} path={} totalMs={} [{}] countCte={} totalCount={} rows={} skip={} take={}",
                     cte, path, totalMs, breakdown, leanCountCte ? "lean" : "full", totalCount, rows, skipRows, takeRows);
         }
     }
