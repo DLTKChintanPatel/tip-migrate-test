@@ -8773,19 +8773,30 @@ public class ShopFloorService {
         if (req.getQtyMfg() != null && req.getQtyMfg().compareTo(BigDecimal.ZERO) > 0) {
             return false;
         }
+        // NONCONFORM.STEP_ORDER (field 232) and STEP_ORDER_SUB (field 235) are NUMERIC columns.
+        // Emitting "STEP_ORDER_SUB = ''" for a null/blank value makes SQL Server throw
+        // "Error converting data type varchar to numeric" while fetching the result set (Oracle
+        // treats '' as NULL and is unaffected). Include the numeric step / sub-step predicates ONLY
+        // when a value is actually supplied, so a missing step/sub-step matches the operation
+        // regardless of it. (Forcing a default of 0 would wrongly exclude associated records whose
+        // sub-step is non-zero, returning an empty result.)
+        String stepOrder = req.getStepOrder() == null ? "" : req.getStepOrder().trim();
+        String stepOrderSub = req.getStepOrderSub() == null ? "" : req.getStepOrderSub().trim();
+
         //Fetch Associated nonconformance records
         QueryRequestDTO ncQueryReq = new QueryRequestDTO();
         ncQueryReq.setQueryType("NC");
         ncQueryReq.setIgnoreSupplierRestriction(true);
-        String conditions = "{\"relation\":\"AND\",\"conditions\":[{\"columnValue\":121,\"operationValue\":\"31\",\"criteriaValue\":[\""
-                + req.getWorkOrder()
-                + "\"]},{\"columnValue\":232,\"operationValue\":\"1\",\"criteriaValue\":[\""
-                + req.getStepOrder()
-                + "\"]},{\"columnValue\":235,\"operationValue\":\"1\",\"criteriaValue\":[\""
-                + req.getStepOrderSub()
-                + "\"]},{\"columnValue\":218,\"operationValue\":\"1\",\"criteriaValue\":[\""
-                + req.getOperationCode()
-                + "\"]}]}\"";
+        List<String> ncConditions = new ArrayList<>();
+        ncConditions.add("{\"columnValue\":121,\"operationValue\":\"31\",\"criteriaValue\":[\"" + req.getWorkOrder() + "\"]}");
+        if (!stepOrder.isEmpty()) {
+            ncConditions.add("{\"columnValue\":232,\"operationValue\":\"1\",\"criteriaValue\":[\"" + stepOrder + "\"]}");
+        }
+        if (!stepOrderSub.isEmpty()) {
+            ncConditions.add("{\"columnValue\":235,\"operationValue\":\"1\",\"criteriaValue\":[\"" + stepOrderSub + "\"]}");
+        }
+        ncConditions.add("{\"columnValue\":218,\"operationValue\":\"1\",\"criteriaValue\":[\"" + req.getOperationCode() + "\"]}");
+        String conditions = "{\"relation\":\"AND\",\"conditions\":[" + String.join(",", ncConditions) + "]}";
         ncQueryReq.setConditions(conditions);
         NcSQMListResponseDTO associatedNcRecords = nonconformanceListService.queryListNc(ncQueryReq);
 
@@ -8799,14 +8810,19 @@ public class ShopFloorService {
         if ( userInfo.getMasterBusinessUnit() != null ) {
             busUnits.add( userInfo.getMasterBusinessUnit() );
         }
-        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList( busUnits, req.getWorkOrder(), req.getOperationCode(), Long.parseLong(req.getStepOrder()), Long.parseLong(req.getStepOrderSub()), "", userInfo.getRestrictCustomer() );
+        // The IP-inspect and test/inspect lookups require a numeric step / sub-step; treat a missing
+        // value as 0 to avoid NumberFormatException. (This path is only reached when no associated NC
+        // was found above.)
+        long stepOrderNum = stepOrder.isEmpty() ? 0L : Long.parseLong(stepOrder);
+        long stepOrderSubNum = stepOrderSub.isEmpty() ? 0L : Long.parseLong(stepOrderSub);
+        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList( busUnits, req.getWorkOrder(), req.getOperationCode(), stepOrderNum, stepOrderSubNum, "", userInfo.getRestrictCustomer() );
 
         if(ipList != null && ipList.size() > 0) {
             return false;
         }
 
         //fetch associated serialized test and inspect records
-        List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getMasterBusinessUnit(), req.getSerials());
+        List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(req.getWorkOrder(), req.getOperationCode(), (stepOrder.isEmpty() ? "0" : stepOrder), (stepOrderSub.isEmpty() ? "0" : stepOrderSub), req.getBusinessUnit(), req.getMasterBusinessUnit(), req.getSerials());
         if(testInspectList != null && testInspectList.size() > 0) {
             //Filtering out 0 qty transactions as they were not inserted by any inspection
             testInspectList = testInspectList.stream().filter(record ->
