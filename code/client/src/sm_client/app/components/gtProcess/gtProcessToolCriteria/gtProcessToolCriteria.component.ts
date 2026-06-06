@@ -402,6 +402,25 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         }, 0 );
     }
 
+    // Bug 2668107: After a lookup (dropdown) cell change, refresh the data source and
+    // repaint the grid so the column header re-renders (it is left collapsed/blank by the
+    // cell-edit commit in this editing grid). Mirrors the RI criteria grid's refresh()+repaint()
+    // remedy. Deferred so it runs after the edit has committed; refresh()/repaint() do not fire
+    // onValueChanged, so there is no loop.
+    refreshCriteriaGridHeader( grid: any ): void {
+        if ( !grid ) {
+            return;
+        }
+        setTimeout( () => {
+            try {
+                grid.refresh();
+                grid.repaint();
+            } catch ( err ) {
+                $log.info( 'refreshCriteriaGridHeader error', err );
+            }
+        }, 0 );
+    }
+
     getGridConfig ( lang ) {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
@@ -578,8 +597,6 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                             self.processMatchCrit(e.row.data);
-                            // Recover header after a Criteria Status change (the reported trigger).
-                            self.ensureHeaderVisible(e.component);
                         }
                         if (e.dataField == "measure") {
                             $log.info('onValueChanged', args);
@@ -597,8 +614,6 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                             }
                             e.row.data.isEdited = true;
                             self.setHasChanged();
-                            // Recover header after an Attribute change.
-                            self.ensureHeaderVisible(e.component);
                         }
                         if (e.dataField == "actionCode") {
                             $log.info('onValueChanged', args);
@@ -637,6 +652,13 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                                     }
                                 });
                             }
+                        }
+                        // Bug 2668107: committing a lookup (dropdown) cell in cell-edit mode leaves the
+                        // dxDataGrid header row collapsed/blank. Refresh + repaint re-renders the header
+                        // (same remedy the RI criteria grid uses). Deferred so it runs after the edit
+                        // commits; scoped to lookup columns so text/number editing is unaffected.
+                        if ( [ "operationStatus", "passFail", "attribute", "actionCode", "findingCode" ].indexOf( e.dataField ) !== -1 ) {
+                            self.refreshCriteriaGridHeader( e.component );
                         }
                     } else {
                         if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
