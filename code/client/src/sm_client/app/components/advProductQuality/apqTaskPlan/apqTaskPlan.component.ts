@@ -1168,6 +1168,11 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             });
             this.apqTaskPlanGridData.push(taskObject);
         }
+
+        // Trigger grid refresh to display newly inserted tasks immediately
+        this.apqTaskPlanGrid().getGridInstance().refresh();
+        this.cdr.detectChanges();
+
         this.triggerTaskPlanSave();
     }
 
