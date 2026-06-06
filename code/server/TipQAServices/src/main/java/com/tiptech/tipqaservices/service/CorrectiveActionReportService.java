@@ -126,8 +126,10 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
@@ -229,28 +231,28 @@ public class CorrectiveActionReportService {
     @Autowired
     private CommonCodeMaintService commonCodeMaintService;
 
-    @Transactional
+    // Bug 2653885 (reopened): "Print all CAs in current query" used to generate every CA inside a
+    // single @Transactional. For large result sets that one transaction stayed open for several
+    // minutes, and the database rejected it at commit (UnexpectedRollbackException -> HTTP 500); a
+    // single failing CA could also poison the whole batch. This method is now a non-transactional
+    // orchestrator - the shared header data and each individual CA are read in their own short
+    // transactions (prepareReportContext / generateCaPdfTxn / generateListingReportTxn), so the
+    // batch no longer depends on one long-lived transaction and one bad CA cannot roll back the rest.
     public ReportResponseDTO generateCorrectiveActionReport(CaReportRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        Session session = sessionFactory.getCurrentSession();
 
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getCaBusinessUnit());
-        CaProcessReportFullDTO reportType = correctiveActionDAO.getCaProcessReport( //get report header dto
-                session,
-                request.getReportType(),
-                Collections.singletonList(request.getReportBusinessUnit()));
-        if ("T".equals(reportType.getAddPageHeader())) {
-            reportType.setPageHeaderText(reportService.getPrintableTextFromMtsn("CA", reportType.getBusinessUnit(), reportType.getPageHeaderMtsn()));
-        }
-        if ("T".equals(reportType.getShowIntroMtsn())) {
-            reportType.setIntroductionContent(reportService.getPrintableMemoTextDtoFromMtsn("CA", reportType.getBusinessUnit(), reportType.getIntroMtsn()));
-        }
-        if ("T".equals(reportType.getAddPageFooter())) {
-            reportType.setPageFooterText(reportService.getPrintableTextFromMtsn("CA", reportType.getBusinessUnit(), reportType.getPageFooterMtsn()));
-        }
-        if ("T".equals(reportType.getShowCloseMtsn())) {
-            reportType.setClosingContent(reportService.getPrintableMemoTextDtoFromMtsn("CA", reportType.getBusinessUnit(), reportType.getCloseMtsn()));
-        }
+        // Bug 2653885 diagnostics - temporary. The "per-CA-transaction build" marker confirms the
+        // rebuilt code is actually running; remove this logging once the issue is confirmed fixed.
+        long caReportStart = System.currentTimeMillis();
+        int requestedCaCount = request.getCasnList() != null ? request.getCasnList().size() : 0;
+        logger.info("CA-REPORT-DIAG start (per-CA-transaction build): reportOption={} caBusinessUnit={} reportBusinessUnit={} requestedCaCount={} printRelatedAttachments={}",
+                request.getReportOption(), request.getCaBusinessUnit(), request.getReportBusinessUnit(),
+                requestedCaCount, request.isPrintRelatedAttachments());
+
+        CaReportContext reportContext = self.prepareReportContext(request);
+        List<String> businessUnitList = reportContext.businessUnitList;
+        CaProcessReportFullDTO reportType = reportContext.reportType;
+        logger.info("CA-REPORT-DIAG header context loaded in {} ms", System.currentTimeMillis() - caReportStart);
 
         String webAppContextPath = context.getRealPath("");
 
@@ -260,12 +262,10 @@ public class CorrectiveActionReportService {
         )) {
             String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator +
                     "reports" + File.separator + "caProcessReport" + File.separator + "caProcessReport.jasper";
-            //Map<String, byte[]> attachmentsList = new HashMap<>();
-            AttachmentManager attachMgr = new AttachmentManager();
-            JasperPrint jasperPrint = this.fillJasperReport(session, compiledReportFilePath, request, reportType, attachMgr);
+            CaPdfResult singleCaResult = self.generateCaPdfTxn(compiledReportFilePath, request, reportType, false);
+            AttachmentManager attachMgr = singleCaResult.attachMgr;
             if (request.isPrintRelatedAttachments() && attachMgr.size() > 0) {
-                ReportResponseDTO responseRelatedAttachments = new ReportResponseDTO();
-                reportService.exportToPdf(jasperPrint, responseRelatedAttachments, "CA Process Report.pdf");
+                ReportResponseDTO responseRelatedAttachments = singleCaResult.pdf;
 
                 String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "CaProcReport";
                 File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
@@ -311,9 +311,7 @@ public class CorrectiveActionReportService {
                 }
 
             } else {
-                ReportResponseDTO responsePdf = new ReportResponseDTO();
-                reportService.exportToPdf(jasperPrint, responsePdf, "CA Process Report.pdf");
-                response = responsePdf;
+                response = singleCaResult.pdf;
             }
 
         } else if (request.getReportOption().equals("allCaInCq") || request.getReportOption().equals("selectedCa")) {
@@ -329,15 +327,27 @@ public class CorrectiveActionReportService {
             File file = new File(actualfolderPath);
             if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
                 List<Triple<Long, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
+                int totalCas = request.getCasnList().size();
+                int caIndex = 0;
                 for (Long casn : request.getCasnList()) {
+                    caIndex++;
                     request.setCasn(casn);
-//                    Map<String, byte[]> attachmentsList = new HashMap<>();
-                    AttachmentManager attachMgr = new AttachmentManager();
-                    JasperPrint jasperPrint = this.fillJasperReport(session, compiledReportFilePath, request, reportType, attachMgr);
-                    ReportResponseDTO responsePdf = new ReportResponseDTO();
-                    reportService.exportToPdf(jasperPrint, responsePdf,
-                            request.getCaNumber() + "_" + "CA Process Report.pdf");
-                    reports.add(Triple.of(casn, responsePdf, attachMgr));
+                    // Each CA is generated in its own short transaction, so a large "Print all"
+                    // batch never holds a single long-lived transaction open (Bug 2653885 reopened).
+                    // A failure on one CA rolls back only that CA's own transaction and is skipped
+                    // (logged) so the remaining CAs in the query still print.
+                    long caStart = System.currentTimeMillis();
+                    logger.info("CA-REPORT-DIAG generating CA {}/{} CASN={} BUSINESS_UNIT={}",
+                            caIndex, totalCas, casn, request.getCaBusinessUnit());
+                    try {
+                        CaPdfResult caResult = self.generateCaPdfTxn(compiledReportFilePath, request, reportType, true);
+                        reports.add(Triple.of(casn, caResult.pdf, caResult.attachMgr));
+                        logger.info("CA-REPORT-DIAG finished CA {}/{} CASN={} in {} ms",
+                                caIndex, totalCas, casn, System.currentTimeMillis() - caStart);
+                    } catch (Exception ex) {
+                        logger.error("CA-REPORT-DIAG FAILED CA {}/{} CASN={} BUSINESS_UNIT={} after {} ms; skipping so the remaining CAs still print.",
+                                caIndex, totalCas, casn, request.getCaBusinessUnit(), System.currentTimeMillis() - caStart, ex);
+                    }
                 }
 
                 for (Triple<Long, ReportResponseDTO, AttachmentManager> triple : reports) {
@@ -398,9 +408,92 @@ public class CorrectiveActionReportService {
                 }
             }
         } else if (request.getReportOption().equals("listOfAllCa")) {
-            response = generateCorrtiveActionListingResultReport(session, request.getCasnList(), businessUnitList, request.isHeaderImage());
+            response = self.generateListingReportTxn(request.getCasnList(), businessUnitList, request.isHeaderImage());
         }
+        logger.info("CA-REPORT-DIAG done: reportOption={} totalElapsed={} ms responseFilename={}",
+                request.getReportOption(), System.currentTimeMillis() - caReportStart,
+                response != null ? response.getFilename() : null);
         return response;
+    }
+
+    // --- Bug 2653885 (reopened) per-CA transaction helpers -------------------------------------
+    // The CA report is effectively a read-and-render operation, but it was previously wrapped in a
+    // single @Transactional that stayed open for the entire "Print all" batch. Splitting it into
+    // short, self-invoked transactions keeps each database transaction brief, so a long batch can
+    // no longer be rejected at commit, and it isolates a failing CA from the rest of the batch.
+    // Self-invocation goes through the Spring proxy (hence the lazy self reference) so the
+    // @Transactional boundaries actually take effect.
+
+    @Autowired
+    @Lazy
+    private CorrectiveActionReportService self;
+
+    private static final class CaReportContext {
+        private final List<String> businessUnitList;
+        private final CaProcessReportFullDTO reportType;
+        private CaReportContext(List<String> businessUnitList, CaProcessReportFullDTO reportType) {
+            this.businessUnitList = businessUnitList;
+            this.reportType = reportType;
+        }
+    }
+
+    private static final class CaPdfResult {
+        private final ReportResponseDTO pdf;
+        private final AttachmentManager attachMgr;
+        private CaPdfResult(ReportResponseDTO pdf, AttachmentManager attachMgr) {
+            this.pdf = pdf;
+            this.attachMgr = attachMgr;
+        }
+    }
+
+    // Reads the shared report header (report type + page header/intro/footer/closing memo text) in
+    // its own short transaction. Returns detached DTOs/strings that are safe to use afterwards.
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public CaReportContext prepareReportContext(CaReportRequestDTO request) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getCaBusinessUnit());
+        CaProcessReportFullDTO reportType = correctiveActionDAO.getCaProcessReport( //get report header dto
+                session,
+                request.getReportType(),
+                Collections.singletonList(request.getReportBusinessUnit()));
+        if ("T".equals(reportType.getAddPageHeader())) {
+            reportType.setPageHeaderText(reportService.getPrintableTextFromMtsn("CA", reportType.getBusinessUnit(), reportType.getPageHeaderMtsn()));
+        }
+        if ("T".equals(reportType.getShowIntroMtsn())) {
+            reportType.setIntroductionContent(reportService.getPrintableMemoTextDtoFromMtsn("CA", reportType.getBusinessUnit(), reportType.getIntroMtsn()));
+        }
+        if ("T".equals(reportType.getAddPageFooter())) {
+            reportType.setPageFooterText(reportService.getPrintableTextFromMtsn("CA", reportType.getBusinessUnit(), reportType.getPageFooterMtsn()));
+        }
+        if ("T".equals(reportType.getShowCloseMtsn())) {
+            reportType.setClosingContent(reportService.getPrintableMemoTextDtoFromMtsn("CA", reportType.getBusinessUnit(), reportType.getCloseMtsn()));
+        }
+        return new CaReportContext(businessUnitList, reportType);
+    }
+
+    // Generates a single CA's PDF (data fetch + Jasper fill + PDF export) in its own short
+    // transaction. fillJasperReport sets request.caNumber, so the optional CA-number filename
+    // prefix is built after the fill to preserve the previous file-naming behaviour.
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public CaPdfResult generateCaPdfTxn(String compiledReportFilePath, CaReportRequestDTO request,
+                                        CaProcessReportFullDTO reportType, boolean prefixCaNumber) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        AttachmentManager attachMgr = new AttachmentManager();
+        logger.debug("CA-REPORT-DIAG  -> fillJasperReport CASN={} BUSINESS_UNIT={}", request.getCasn(), request.getCaBusinessUnit());
+        JasperPrint jasperPrint = this.fillJasperReport(session, compiledReportFilePath, request, reportType, attachMgr);
+        ReportResponseDTO pdf = new ReportResponseDTO();
+        String pdfFileName = (prefixCaNumber ? request.getCaNumber() + "_" : "") + "CA Process Report.pdf";
+        logger.debug("CA-REPORT-DIAG  -> exportToPdf CASN={} fileName={} attachments={}", request.getCasn(), pdfFileName, attachMgr.size());
+        reportService.exportToPdf(jasperPrint, pdf, pdfFileName);
+        return new CaPdfResult(pdf, attachMgr);
+    }
+
+    // Generates the "list of all CA" report in its own short transaction.
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public ReportResponseDTO generateListingReportTxn(List<Long> caSnList, List<String> businessUnitList,
+                                                      boolean isHeaderImage) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        return generateCorrtiveActionListingResultReport(session, caSnList, businessUnitList, isHeaderImage);
     }
 
     private ReportResponseDTO generateCorrtiveActionListingResultReport(Session session, List<Long> caSnList,
