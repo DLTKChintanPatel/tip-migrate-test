@@ -858,27 +858,62 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     onColumnChange(bindValue: Event, id: number): void {
         const elementMap = this.lookUpUIElementById();
         let columnElement: TipQaUiElement = elementMap.get(id);
+        if (!columnElement) {
+            return;
+        }
         let oid = columnElement.dataSource[columnElement.bindValue];
         let field: QueryFieldType = this.getColumnById(parseInt(oid));
         let ogName = field ? field.qOpGroupName : "";
 
         const operationElement = elementMap.get(id + 1);
-        if (operationElement) {
-            operationElement.dropdownselection = "op" + ogName;
-            if (operationElement.dataSource) {
-                operationElement.dataSource[operationElement.bindValue] = 0;
+        const valField = elementMap.get(id + 2);
+
+        // Reset the underlying model values for the dependent Qualifier (operation) and
+        // Criteria fields so no stale selection is retained when the Query Element changes.
+        if (operationElement?.dataSource) {
+            operationElement.dataSource[operationElement.bindValue] = 0;
+        }
+        if (valField?.dataSource) {
+            valField.dataSource[valField.bindValue] = "";
+            if (valField.bindValue2) {
+                valField.dataSource[valField.bindValue2] = "";
             }
         }
 
-        const valField = elementMap.get(id + 2);
-        if (valField) {
-            valField.elementType = "QBinput";
-            valField.defaultValue = "";
-            valField.dataSource[valField.bindValue] = "";
+        // Swap the dependent element objects for fresh references so the OnPush
+        // <tip-qa-ui-drop-down> child re-renders. Its [ngModel] is only re-evaluated when an
+        // @Input reference changes; when the new Query Element shares the same operation group
+        // as the previous one, neither [element] nor [dropDownSelection] change by reference, so
+        // the Qualifier dropdown would keep displaying the stale selection even though its model
+        // value was reset to 0 -> false "Please enter all required fields." validation error.
+        const swaps: Array<[TipQaUiElement, TipQaUiElement]> = [];
+        if (operationElement) {
+            swaps.push([operationElement, { ...operationElement, dropdownselection: "op" + ogName }]);
         }
+        if (valField) {
+            swaps.push([valField, { ...valField, elementType: "QBinput", defaultValue: "" }]);
+        }
+        this.replaceQueryViewElements(swaps);
 
         // Trigger UI refresh after column change updates operation dropdown
         this.refreshDataSource.update(v => v + 1);
+    }
+
+    // Replace specific element objects in the queryView with new references and rebuild the
+    // lookup map. Mutating element properties in place does not change the signal input
+    // reference, so OnPush child components bound to them (e.g. the Qualifier/Criteria
+    // dropdowns) would not re-render. Swapping the identity forces those views to refresh and
+    // reflect the reset model values, keeping the UI and the underlying state in sync.
+    private replaceQueryViewElements(swaps: Array<[TipQaUiElement, TipQaUiElement]>): void {
+        if (!swaps.length) {
+            return;
+        }
+        const newView = this.queryView().map(el => {
+            const swap = swaps.find(([from]) => from === el);
+            return swap ? swap[1] : el;
+        });
+        this.queryView.set(newView);
+        this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap([ newView ]));
     }
 
     getOpById(oid: number): QueryFieldType {
