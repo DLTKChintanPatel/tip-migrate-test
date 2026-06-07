@@ -57,7 +57,7 @@
             </column>
         </property>
         <property name="commentsMtsn" type="long">
-            <column name="COMMENTS_MTSN" precision="10" scale="0" not-null="true">
+            <column name="COMMENTS_MTSN" precision="10" scale="0">
                 <comment>A numerical value used to reference the comments field.</comment>
             </column>
         </property>
