@@ -58,7 +58,7 @@
       </column>
     </property>
     <property name="apprRejectReason" type="string">
-      <column length="30" name="APPR_REJECT_REASON">
+      <column length="50" name="APPR_REJECT_REASON">
         <comment>Approval rejection reason code selected by user when rejecting an approval.</comment>
       </column>
     </property>

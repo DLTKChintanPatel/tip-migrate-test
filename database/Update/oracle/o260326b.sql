@@ -16,42 +16,34 @@ set serveroutput on;
 DECLARE
     filename    VARCHAR2(10);
     res         NUMBER;
-    colExists   NUMBER;
-
+    column_exists EXCEPTION;
+    PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
     filename := 'o260326b';
     res := update_begin_step(filename, '10.20');
-
-    IF res = 1 THEN
-        dbms_output.put_line(CONCAT('skipped ', filename));
-        RETURN;
-    END IF;
-
-    dbms_output.put_line(CONCAT('execute ', filename));
-    -- ----------------------------------------------------------------------
-    --          Put all SQL statements here
-    -- ----------------------------------------------------------------------
-
-    -- Add INCLUDE_IN_DELA column to DM_TYPE if it does not already exist
-    SELECT COUNT(*) INTO colExists
-    FROM ALL_TAB_COLUMNS
-    WHERE TABLE_NAME = 'DM_TYPE'
-      AND COLUMN_NAME = 'INCLUDE_IN_DELA';
-
-    IF colExists = 0 THEN
-        EXECUTE IMMEDIATE 'ALTER TABLE DM_TYPE ADD INCLUDE_IN_DELA CHAR(1) DEFAULT ''N'' NOT NULL';
-        dbms_output.put_line('Added INCLUDE_IN_DELA CHAR(1) DEFAULT N to DM_TYPE');
-    ELSE
-        dbms_output.put_line('INCLUDE_IN_DELA already exists on DM_TYPE, skipping');
-    END IF;
-
-    -- ----------------------------------------------------------------------
-    -- This EXECUTE MUST be here to prevent this batch from running again
-    -- ----------------------------------------------------------------------
-    update_end_step(filename);
-    COMMIT;
-
+    if res = 1 then
+        Begin
+            dbms_output.put_line(concat('skipped ', filename));
+            RETURN;
+        End;
+    Else
+		Begin
+			dbms_output.put_line(concat('execute ', filename));
+			BEGIN
+			  Execute Immediate
+			  'ALTER TABLE DM_TYPE ADD INCLUDE_IN_DELA VARCHAR2(1) DEFAULT ''N'' NOT NULL'; 
+			EXCEPTION
+			WHEN column_exists THEN
+			  NULL;
+			END;
+        -- ----------------------------------------------------------------------
+        -- This EXECUTE MUST be here to prevent this batch from running again
+        -- ----------------------------------------------------------------------
+        update_end_step(filename);
+        commit;
+		End;
+    End If;
 END;
-
 /
+
 EXIT;

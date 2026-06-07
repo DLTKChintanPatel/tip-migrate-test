@@ -83,7 +83,7 @@
         </property>
 
         <property name="ncLetter" type="string">
-            <column name="NC_LETTER" length="2">
+            <column name="NC_LETTER" length="2" not-null="true">
                 <comment>NC letter</comment>
             </column>
         </property>
@@ -146,7 +146,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX "NC_PD_POPUP001" ON "NC_PD_POPUP" ("NCSN", "NC_LETTER", "LINE_NUMBER", "BUSINESS_UNIT")
+            CREATE UNIQUE INDEX "NC_PD_POPUP001" ON "NC_PD_POPUP" ("NCSN", "NC_LETTER", "LINE_NUMBER", "BUSINESS_UNIT")
         </create>
         <drop></drop>
     </database-object>

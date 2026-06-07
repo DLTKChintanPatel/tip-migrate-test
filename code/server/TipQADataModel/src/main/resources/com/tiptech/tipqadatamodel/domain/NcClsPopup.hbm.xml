@@ -115,7 +115,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX "NC_CLS_POPUP001" ON "NC_CLS_POPUP" (NCSN, NC_LETTER,LINE_NUMBER, BUSINESS_UNIT)
+            CREATE UNIQUE INDEX "NC_CLS_POPUP001" ON "NC_CLS_POPUP" ("NCSN", "NC_LETTER", "LINE_NUMBER", "BUSINESS_UNIT")
         </create>
         <drop></drop>
     </database-object>

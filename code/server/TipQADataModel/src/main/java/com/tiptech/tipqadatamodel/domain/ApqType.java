@@ -48,6 +48,7 @@ public class ApqType extends DomainBase {
     private String reqTaskActionDueDate;
     private String sendTaskEmailAssigned;
     private String sendTaskEmailPrior;
+    private String notiTempltAssigned;
     private String notifiTempltTaskCompleted;
     private Long commentsMtsn;
     private long attachmentGrp;
@@ -384,6 +385,14 @@ public class ApqType extends DomainBase {
 
     public void setSendTaskEmailPrior(String sendTaskEmailPrior) {
         this.sendTaskEmailPrior = sendTaskEmailPrior;
+    }
+
+    public String getNotiTempltAssigned() {
+        return notiTempltAssigned;
+    }
+
+    public void setNotiTempltAssigned(String notiTempltAssigned) {
+        this.notiTempltAssigned = notiTempltAssigned;
     }
 
     public String getNotifiTempltTaskCompleted() {

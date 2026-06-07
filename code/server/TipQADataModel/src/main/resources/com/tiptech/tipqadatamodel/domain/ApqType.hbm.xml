@@ -235,6 +235,11 @@
                 <comment>When checked (true) an email is sent when the prior task in the sequence is completed. (Default = 'F')</comment>
             </column>
         </property>
+        <property name="notiTempltAssigned" type="string">
+            <column name="NOTIFI_TEMPLT_ASSIGNED" length="100">
+                <comment>Notification template to be used when task is assigned</comment>
+            </column>
+        </property>
         <property name="notifiTempltTaskCompleted" type="string">
             <column name="NOTIFI_TEMPLT_TASK_COMPLETED" length="100">
                 <comment>Notification template to be used when sending task completed</comment>
@@ -458,7 +463,7 @@
         </property>
 
         <property name="customerNameValidate" type="string">
-            <column length="1" name="CUSTOMER_NAME_VALIDATE">
+            <column length="1" name="CUSTOMER_NAME_VALIDATE" default="'O'" not-null="true">
                 <comment>Customer Name Validate. Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
                     input in the field will be accepted)D = Disable field (selecting this option will disable use of the specific field and label on NC screens)L = Look up (any entry,
                     including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will query the user 'The field you are trying to
@@ -469,7 +474,7 @@
         </property>
 
         <property name="lockCustomerName" type="string">
-            <column length="1" name="LOCK_CUSTOMER_NAME" not-null="true">
+            <column length="1" name="LOCK_CUSTOMER_NAME" not-null="true" default="'F'">
                 <comment>Lock Corrective Action Customer Name Field: When checked (true), this parameter prevents changes to the Customer Name field within TIPQA(TM).
                     Generally, this data field is passed over from the Host system or other module and is owned by that system. Preventing changes within TIPQA(TM) keeps the two
                     systems in sync.</comment>
