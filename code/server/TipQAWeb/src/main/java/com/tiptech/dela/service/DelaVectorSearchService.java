@@ -11,6 +11,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * DelaVectorSearchService
@@ -38,6 +40,14 @@ public class DelaVectorSearchService {
     // Search configuration
     private int topK = 10;
     private double similarityThreshold = 0.35;
+
+    // PN-shaped token detector for hybrid lookup.
+    // Matches identifiers like "ABC-123", "LJRPNDELA.008", "PN_001", "7400.1" — i.e.
+    // tokens of length >= 4 containing at least one digit and only alphanumerics +
+    // common separators (. _ -). Pure words ("documents", "report", "part") and
+    // short tokens are rejected by the digit requirement + length floor.
+    private static final Pattern PN_TOKEN_PATTERN =
+            Pattern.compile("\\b(?=[A-Za-z0-9._\\-]{4,})(?=[^\\s]*\\d)[A-Za-z0-9][A-Za-z0-9._\\-]{3,}\\b");
 
     // Setters for Spring injection
 
@@ -165,6 +175,27 @@ public class DelaVectorSearchService {
                 result.setSuperseded((String) raw.get("superseded"));   // JMW-0005
                 result.setProgramCode((String) raw.get("programCode")); // JMW-0004
                 searchResults.add(result);
+            }
+
+            // JMW-0002 hybrid PN lookup: vector search ranks short identifier-only
+            // enrichment chunks like "[Associated Part Numbers: ABC-123]" poorly, so
+            // PN literals in the query often miss top-K. Prepend a direct metadata
+            // match on dela_documents.part_numbers so JMW-0002.05 INCLUDE works for
+            // part-number-based prompts the same way it works for content prompts.
+            List<String> pnTokens = extractPnLikeTokens(query);
+            if (!pnTokens.isEmpty() && businessUnit != null && !businessUnit.trim().isEmpty()) {
+                List<SearchResult> pnHits = sqliteRepository.findDocumentsByPartNumber(
+                        pnTokens, businessUnit, topK);
+                if (!pnHits.isEmpty()) {
+                    logger.debug("PN hybrid lookup added {} direct hit(s) for tokens {}", pnHits.size(), pnTokens);
+                    // PN-direct hits go first — they're an authoritative metadata match
+                    // and carry similarity score 1.0, so DMSN dedup below keeps them
+                    // over any vector hit for the same doc.
+                    List<SearchResult> merged = new ArrayList<>(pnHits.size() + searchResults.size());
+                    merged.addAll(pnHits);
+                    merged.addAll(searchResults);
+                    searchResults = merged;
+                }
             }
 
             // JMW-0002 DEF-1: Deduplicate by DMSN keeping highest-score SearchResult per document.
@@ -555,5 +586,35 @@ public class DelaVectorSearchService {
             logger.warn("Vector search not available: {}", e.getMessage());
             return false;
         }
+    }
+
+    /**
+     * Extract part-number-shaped tokens from a query for hybrid PN lookup.
+     *
+     * The regex requires: length >= 4, at least one digit (to filter out plain words),
+     * starts with an alphanumeric, and contains only alphanumerics + . _ - separators.
+     * This catches real-world PN shapes (ABC-123, LJRPNDELA.008, PN_001, 7400.1) while
+     * rejecting natural-language words ("documents", "show", "part") that would cause
+     * spurious metadata lookups.
+     *
+     * Returned tokens preserve original case — the PN column in dela_documents stores
+     * them as-entered, so case-sensitive LIKE matches the indexer's normalization.
+     *
+     * @return distinct PN-shaped tokens in order of first appearance; empty list if none
+     */
+    private List<String> extractPnLikeTokens(String query) {
+        List<String> tokens = new ArrayList<>();
+        if (query == null || query.isEmpty()) {
+            return tokens;
+        }
+        Set<String> seen = new HashSet<>();
+        Matcher m = PN_TOKEN_PATTERN.matcher(query);
+        while (m.find()) {
+            String token = m.group();
+            if (seen.add(token)) {
+                tokens.add(token);
+            }
+        }
+        return tokens;
     }
 }

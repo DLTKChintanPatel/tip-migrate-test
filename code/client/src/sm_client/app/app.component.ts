@@ -303,9 +303,9 @@ export default class AppComponent extends BaseComponentController implements OnI
                 this.delaEnabled = false;
             }
 
-            // Mirror the resolved value into the shared service so the GPP tab visibility
-            // updates in lockstep with the header icon. Mirrors the post-restriction value
-            // so supplier/customer users continue to see the DELA tab hidden as well.
+            // Mirror the resolved runtime-enabled value into the shared service. Drives the
+            // chat icon visibility; GPP tab visibility uses the separate install signal
+            // populated by loadDelaEnabledStatus and stays unaffected by this event.
             this.delaStateService.setEnabled(this.delaEnabled);
 
             // If disabling and chatbox is open, close it
@@ -1244,13 +1244,21 @@ export default class AppComponent extends BaseComponentController implements OnI
                 // Extract body from HTTP response (same as GlobalProductParametersService does)
                 const response = httpResponse?.body || httpResponse;
 
+                // "installed" — from dela.properties → dela.enabled. Drives Dela TAB visibility.
+                // Older servers without the field default to true so existing installs are unaffected.
+                const installed = response && response.installed !== undefined
+                    ? (response.installed === true || response.installed === 1 || response.installed === '1')
+                    : true;
+                this.delaStateService.setInstalled(installed);
+
+                // "enabled" — from G_SETUP.DELA_ENABLED. Drives Dela ICON visibility in the header.
                 if (response && response.enabled !== undefined && response.enabled !== null) {
                     this.delaEnabled = response.enabled === true || response.enabled === 1 || response.enabled === '1';
                     // JMW-0001.01/0001.02: Suppress Dela icon for supplier/customer restricted users
                     if (this.delaEnabled && this.userData && (this.userData.restrictSupplier || this.userData.restrictCustomer)) {
                         this.delaEnabled = false;
                     }
-                    $log.info('[App] ✅ DELA enabled status loaded successfully:', this.delaEnabled);
+                    $log.info('[App] ✅ DELA status loaded — installed:', installed, 'enabled:', this.delaEnabled);
 
                     // Force UI update
                     if (this.changeDetector) {
@@ -1261,8 +1269,9 @@ export default class AppComponent extends BaseComponentController implements OnI
                     this.delaEnabled = true;
                 }
 
-                // Mirror final resolved value into the shared service so GPP tab visibility
-                // (and any other consumer) stays in lockstep with the header icon.
+                // Mirror runtime-enabled value into the shared service for any reactive consumer.
+                // Note: TAB visibility uses installed (above); ICON visibility uses this.delaEnabled
+                // directly via *ngIf in the template.
                 this.delaStateService.setEnabled(this.delaEnabled);
             },
             error: (error: any) => {
@@ -1270,8 +1279,9 @@ export default class AppComponent extends BaseComponentController implements OnI
                 this.delaEnabled = true;
                 $log.error('[App] ❌ Error loading DELA enabled status:', error);
 
-                // Fail-open: also mirror the default into the shared service so existing
-                // installs are not broken if the status endpoint is temporarily unreachable.
+                // Fail-open both signals: existing installs remain functional if the
+                // status endpoint is temporarily unreachable.
+                this.delaStateService.setInstalled(true);
                 this.delaStateService.setEnabled(this.delaEnabled);
             }
         });
