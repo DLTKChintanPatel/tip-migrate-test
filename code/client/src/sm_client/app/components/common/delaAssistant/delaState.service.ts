@@ -2,53 +2,81 @@ import { Injectable } from "@angular/core";
 import { BehaviorSubject, Observable } from "rxjs";
 
 /**
- * DELA Installed-State Service
+ * DELA State Service — two independent signals.
  *
- * Shared singleton holding the current "DELA enabled" status as observed via the
- * server-side endpoint /sm/dela/admin/batch/config/enabled. The endpoint reflects
- * G_SETUP.DELA_ENABLED, which is reconciled at server startup against the install-
- * time choice in dela.properties.
+ * `installed` reflects the install-time choice captured in dela.properties →
+ * dela.enabled. It can only change by re-running the TIPQA installer. Drives
+ * Dela TAB visibility in Global Product Parameters: the tab is present whenever
+ * DELA is installed, regardless of the admin's current runtime Enable/Disable.
  *
- * Used to gate:
- *  - The DELA chat icon in the application header (app.component)
- *  - The DELA tab in Global Product Parameters (globalProductParameters.domain)
+ * `enabled` reflects the runtime G_SETUP.DELA_ENABLED column, flipped by the
+ * Enable/Disable buttons on the Setup tab. Drives Dela chat ICON visibility in
+ * the application header: icon hides when admin disables, returns when enabled.
  *
- * State semantics:
- *  - null  → not yet loaded. Consumers should treat this as "hidden / not visible"
- *            to avoid a flash where the DELA UI appears momentarily, then vanishes.
- *  - true  → DELA is installed and enabled. UI elements are shown.
- *  - false → DELA is not installed (or admin disabled at runtime). UI elements
- *            are hidden.
+ * Separation rationale:
+ *  - If both were tied to the same signal, clicking Disable would hide the tab,
+ *    leaving the admin with no UI path back to the Enable button.
+ *  - Tying tab to install state keeps the tab reachable as long as the product
+ *    is installed, so an admin can always re-enable.
+ *
+ * State semantics for both signals:
+ *  - null  → not yet loaded; treat as "false / hidden" to avoid the brief flash
+ *            where the DELA UI appears momentarily, then vanishes once the
+ *            server response arrives.
+ *  - true  → confirmed yes by server.
+ *  - false → confirmed no by server.
  *
  * @author Ramesh Kumar S
- * @since 2026-06-04
+ * @since 2026-06-04 (initial); split into install/runtime 2026-06-08
  */
 @Injectable({ providedIn: "root" })
 export class DelaStateService {
-    private state$ = new BehaviorSubject<boolean | null>(null);
+    private installed$ = new BehaviorSubject<boolean | null>(null);
+    private enabled$ = new BehaviorSubject<boolean | null>(null);
 
     /**
-     * Push the latest known DELA enabled state. Called by app.component after
-     * a successful loadDelaEnabledStatus() and on every dela-status-changed event.
+     * Push the install-time choice (from dela.properties). Called by app.component
+     * after loadDelaEnabledStatus(). Does NOT change in response to Enable/Disable
+     * button clicks — only re-installation can change this.
+     */
+    setInstalled(installed: boolean): void {
+        this.installed$.next(installed);
+    }
+
+    /**
+     * Push the runtime enabled state (from G_SETUP.DELA_ENABLED). Called by
+     * app.component after loadDelaEnabledStatus() and on every dela-status-changed
+     * event triggered by Enable/Disable button clicks.
      */
     setEnabled(enabled: boolean): void {
-        this.state$.next(enabled);
+        this.enabled$.next(enabled);
     }
 
     /**
-     * Returns true only when the loaded state is confirmed true.
-     * Returns false while loading (null) or when confirmed false.
-     * Use this from synchronous visibility checks (e.g., tab isVisible callbacks).
+     * Returns true only when DELA is confirmed installed.
+     * Use for synchronous TAB visibility checks (e.g., GPP tab isVisible callback).
+     */
+    isInstalled(): boolean {
+        return this.installed$.value === true;
+    }
+
+    /**
+     * Returns true only when DELA is confirmed runtime-enabled.
+     * Use for synchronous ICON-visibility-equivalent checks if needed.
      */
     isEnabled(): boolean {
-        return this.state$.value === true;
+        return this.enabled$.value === true;
     }
 
     /**
-     * Observable stream of state changes, including null while loading.
-     * Use this for reactive contexts that should react to runtime changes.
+     * Observable streams. Use for reactive contexts that should re-render
+     * when state changes (e.g., subscribing to refresh a tab strip).
      */
-    state(): Observable<boolean | null> {
-        return this.state$.asObservable();
+    installedState(): Observable<boolean | null> {
+        return this.installed$.asObservable();
+    }
+
+    enabledState(): Observable<boolean | null> {
+        return this.enabled$.asObservable();
     }
 }
