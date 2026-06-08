@@ -109,7 +109,7 @@ Begin
 
 	IF NOT EXISTS (SELECT 1 FROM sys.columns WHERE object_id = OBJECT_ID('dbo.G_SETUP') AND name = 'AI_AGENT_EMBEDDING_REQUEST_DELAY')
 	begin
-	  ALTER TABLE [dbo].[G_SETUP] ADD [AI_AGENT_EMBEDDING_REQUEST_DELAY] INT NULL;
+	  ALTER TABLE [dbo].[G_SETUP] ADD [AI_AGENT_EMBEDDING_REQUEST_DELAY] NUMERIC(10,0) NULL;
 	  PRINT 'Column AI_AGENT_EMBEDDING_REQUEST_DELAY added to G_SETUP'
 	end
 	else
@@ -231,7 +231,7 @@ Begin
 	-- UPDATE below (via dynamic SQL) is a fail-safe for edge cases with NULL constraint enforcement.
 	IF NOT EXISTS (SELECT 1 FROM sys.columns WHERE object_id = OBJECT_ID('dbo.G_SETUP') AND name = 'DELA_ENABLED')
 	begin
-	  ALTER TABLE [dbo].[G_SETUP] ADD [DELA_ENABLED] BIT NOT NULL DEFAULT 0;
+	  ALTER TABLE [dbo].[G_SETUP] ADD [DELA_ENABLED] NUMERIC(1,0);
 	  EXEC sp_executesql N'UPDATE [dbo].[G_SETUP] SET [DELA_ENABLED] = 0 WHERE [DELA_ENABLED] IS NULL';
 	  PRINT 'Column DELA_ENABLED added to G_SETUP, all existing records set to 0 (disabled)'
 	end
