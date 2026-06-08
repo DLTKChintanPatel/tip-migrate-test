@@ -1016,9 +1016,6 @@ If Python is not yet installed on this server:
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
-                <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
-                </isFalse>
             </ruleList>
         </unzip>
         <propertiesFileSet>
@@ -2226,7 +2223,7 @@ saml.keystore.alias.password = ${aliasPassword}
             <file>${catalinaDir}\TipQAWeb.xml</file>
             <insertAt>beginning</insertAt>
             <text>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;Context docBase="${installdir}\TipQAWeb.war" path="/TipQAWeb"&gt;
+&lt;Context docBase="${installdir}\TipQAWeb" path="/TipQAWeb"&gt;
 	&lt;Resource name="jdbc/tipqa"
 		auth="Container"
 		factory="com.tiptech.tipqadatamodel.util.EncryptedDataSourceFactory"
@@ -2276,7 +2273,7 @@ saml.keystore.alias.password = ${aliasPassword}
             <file>${catalinaDir}\TipQAWeb.xml</file>
             <insertAt>beginning</insertAt>
             <text>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;Context docBase="${installdir}\TipQAWeb.war" reloadable="true" path="/TipQAWeb"&gt;
+&lt;Context docBase="${installdir}\TipQAWeb" reloadable="true" path="/TipQAWeb"&gt;
 	&lt;Resource name="jdbc/tipqa"
 		auth="Container"
 		factory="com.tiptech.tipqadatamodel.util.EncryptedDataSourceFactory"
