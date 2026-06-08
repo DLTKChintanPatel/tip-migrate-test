@@ -692,6 +692,101 @@ public class DelaSQLiteRepository {
     }
 
     /**
+     * Direct part-number lookup against indexed document metadata.
+     *
+     * Vector search ranks short, template-shaped enrichment chunks like
+     * "[Associated Part Numbers: ABC-123]" poorly against natural-language queries,
+     * and embedding models can't reliably distinguish between similar alphanumeric
+     * part identifiers. So PN-based queries (which JMW-0002 was designed to support)
+     * frequently return zero hits even when the doc is indexed and the PN is linked.
+     *
+     * This method bypasses the vector path: given a list of PN-like tokens extracted
+     * from the query, it scans the comma-separated part_numbers column and returns
+     * matching documents directly. Comma-anchored LIKE prevents substring false
+     * positives between PNs that share prefixes (e.g., "ABC-12" vs "ABC-123").
+     *
+     * The result is merged with the vector search results in
+     * {@link com.tiptech.dela.service.DelaVectorSearchService} upstream of the
+     * permission filter — so JMW-0001 through JMW-0006 still apply.
+     *
+     * @param pnTokens   case-sensitive PN tokens to look up; empty list returns empty result
+     * @param businessUnit mandatory BU scope; matches the same isolation as vector search
+     * @return up to {@code limit} SearchResult rows, each populated from dela_documents
+     *         + chunk_index 0 from dela_document_chunks (for LLM context). Empty list on error.
+     */
+    public List<com.tiptech.dela.dto.SearchResult> findDocumentsByPartNumber(
+            List<String> pnTokens, String businessUnit, int limit) {
+        List<com.tiptech.dela.dto.SearchResult> results = new ArrayList<>();
+        if (pnTokens == null || pnTokens.isEmpty() || businessUnit == null || businessUnit.trim().isEmpty()) {
+            return results;
+        }
+
+        try {
+            StringBuilder sql = new StringBuilder(
+                "SELECT d.dmsn, d.business_unit, d.dm_status, d.file_name, d.document_title, " +
+                "       d.document_path, d.dept_number, d.dm_type_code, d.superseded, " +
+                "       d.project_code, d.part_numbers, d.program_code, d.file_type, " +
+                "       c.chunk_text AS first_chunk_text, c.chunk_id AS first_chunk_id " +
+                "FROM dela_documents d " +
+                "LEFT JOIN dela_document_chunks c " +
+                "  ON c.dmsn = d.dmsn AND c.business_unit = d.business_unit AND c.chunk_index = 0 " +
+                "WHERE d.business_unit = ? " +
+                "  AND d.part_numbers IS NOT NULL AND d.part_numbers != '' " +
+                "  AND ("
+            );
+            List<Object> params = new ArrayList<>();
+            params.add(businessUnit);
+            for (int i = 0; i < pnTokens.size(); i++) {
+                if (i > 0) sql.append(" OR ");
+                // Comma-anchored LIKE — '%,TOKEN,%' against ',' || part_numbers || ','
+                // ensures ABC-12 does NOT match ABC-123.
+                sql.append("',' || d.part_numbers || ',' LIKE ?");
+                params.add("%," + pnTokens.get(i) + ",%");
+            }
+            sql.append(") LIMIT ?");
+            params.add(limit > 0 ? limit : 50);
+
+            List<Map<String, Object>> rows = jdbcTemplate.queryForList(sql.toString(), params.toArray());
+
+            for (Map<String, Object> row : rows) {
+                com.tiptech.dela.dto.SearchResult r = new com.tiptech.dela.dto.SearchResult();
+                String dmsn = (String) row.get("dmsn");
+                String bu = (String) row.get("business_unit");
+                r.setDmsn(dmsn);
+                r.setBusinessUnit(bu);
+                r.setDmStatus((String) row.get("dm_status"));
+                r.setFileName((String) row.get("file_name"));
+                r.setDocumentTitle((String) row.get("document_title"));
+                r.setDocumentPath((String) row.get("document_path"));
+                r.setDeptNumber((String) row.get("dept_number"));
+                r.setDmTypeCode((String) row.get("dm_type_code"));
+                r.setSuperseded((String) row.get("superseded"));
+                r.setProjectCode((String) row.get("project_code"));
+                r.setPartNumbers((String) row.get("part_numbers"));
+                r.setProgramCode((String) row.get("program_code"));
+                r.setFileType((String) row.get("file_type"));
+                // Synthetic chunkId — searchDocumentsEnhanced merges by chunkId, so if multiple
+                // PN-direct hits had null chunkId (LEFT JOIN miss for docs without chunks), they
+                // would collide on null and overwrite each other in the merge map. Using a
+                // deterministic synthetic ID ensures distinct PN-direct hits stay distinct, and
+                // same (dmsn,bu) from two enhanced-search passes deduplicates correctly.
+                String realChunkId = (String) row.get("first_chunk_id");
+                r.setChunkId(realChunkId != null ? realChunkId : "pn-direct-" + dmsn + "-" + bu);
+                r.setChunkIndex(0);
+                r.setChunkText((String) row.get("first_chunk_text"));
+                // Synthetic max similarity — direct PN match is a stronger signal than any
+                // cosine score and should sort above vector hits when both surface the doc.
+                r.setSimilarityScore(1.0);
+                results.add(r);
+            }
+            logger.debug("PN direct lookup: {} hits for tokens={} BU={}", results.size(), pnTokens, businessUnit);
+        } catch (Exception e) {
+            logger.error("PN direct lookup failed for tokens={} BU={}: {}", pnTokens, businessUnit, e.getMessage(), e);
+        }
+        return results;
+    }
+
+    /**
      * Log query for audit purposes
      */
     public void logQuery(DelaUserContext userContext, String queryText,
