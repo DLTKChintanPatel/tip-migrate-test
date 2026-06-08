@@ -9,6 +9,7 @@
             <tip-admin-ui-drawer
                 connectWith="#auditIdentificationParentId .tipitem"
                 [elementsArray]="adminDrawerView()"
+                (elementsArrayChange)="adminDrawerView.set($event.slice())"
                 [isVisible]="true"
                 [sortableOptions]="sortableOptionsAdminDrawer"
                 [lang]="lang()">

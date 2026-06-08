@@ -31,6 +31,7 @@
             <tip-admin-ui-drawer
                 connectWith="#parentId .tipitem"
                 [elementsArray]="adminDrawerView()"
+                (elementsArrayChange)="adminDrawerView.set($event.slice())"
                 [isVisible]="true"
                 [lang]="lang()"
                 [sortableOptions]="sortableObptions">
