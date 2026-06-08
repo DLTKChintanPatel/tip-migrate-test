@@ -135,7 +135,7 @@
       </column>
     </property>
     <property name="country" type="string">
-      <column length="3" name="COUNTRY">
+      <column length="8" name="COUNTRY">
         <comment>Country of Origin: This parameter establishes the default Country of Origin so if the data is needed it can be populated automatically. Generally, this
                 data field would come across as part of an interface with a host ERP/MRP system.</comment>
       </column>

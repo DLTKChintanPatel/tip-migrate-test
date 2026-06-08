@@ -1850,7 +1850,7 @@
             <column length="1" name="FORCE_REFERENCE_DESIG" not-null="true"/>
         </property>
         <property name="requireRefDesig" type="string">
-            <column length="1" name="REQUIRE_REF_DESIG" not-null="true"/>
+            <column length="1" name="REQUIRE_REF_DESIG" not-null="true" default="'F'"/>
         </property>
         <property name="editProgramCodeWoReverse" type="string">
             <column length="1" name="EDIT_PROGRAM_CODE_WO_REVERSE" not-null="true"/>
