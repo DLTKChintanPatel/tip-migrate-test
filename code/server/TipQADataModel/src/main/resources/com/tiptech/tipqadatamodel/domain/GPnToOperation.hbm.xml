@@ -83,7 +83,7 @@
       </column>
     </property>
     <property name="revision" type="long">
-      <column name="REVISION" precision="10" scale="0">
+      <column name="REVISION" precision="10" scale="0" default="1">
         <comment>Revision: Numerical revision of the document.</comment>
       </column>
     </property>
