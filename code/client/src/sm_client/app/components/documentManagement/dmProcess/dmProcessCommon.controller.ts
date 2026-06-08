@@ -807,7 +807,7 @@ export class DmProcessCommonController extends BaseComponentController {
 
     hasTypeEditAccess(): boolean {
         const dmData = this.domain.dmData();
-        const isNewDocument = !dmData.dmRecord || !dmData.dmRecord.dmRecordPk;
+        const isNewDocument = !dmData.dmRecord || !dmData.dmRecord.dmDocumentPk;
         return dmData.dmType && (this.userData.allowDenyMap.DMTypesEdit.includes(dmData.dmType.dmTypeCode) || isNewDocument);
     }
 
