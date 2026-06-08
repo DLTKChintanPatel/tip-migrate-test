@@ -335,6 +335,8 @@ export class AuditProcessCommonController extends BaseComponentController {
         }
 
         if (this.isFromAmUIConfig) {
+            elementToView.isRequiredIconVisible = true;
+            elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.updateAmType(this);
@@ -534,6 +536,11 @@ export class AuditProcessCommonController extends BaseComponentController {
         let elementSpecData: ElementSpecificDataDTO[] = [];
         for (let value of this.lookUpUIElementById.values()) {
             if (value.isCustomElement) {
+                //Sync the "Required" validation toggle (forceRequired) into isRequired before persisting
+                if (value.forceRequired !== undefined && value.isRequired !== value.forceRequired) {
+                    value.isRequired = value.forceRequired;
+                    this.isCustomElementUpdated = true;
+                }
                 let spec: ElementSpecificDataDTO = {};
                 spec.elementId = (value.elementId) as number;
                 spec.isRequired = value.isRequired ? "T" : "F";
