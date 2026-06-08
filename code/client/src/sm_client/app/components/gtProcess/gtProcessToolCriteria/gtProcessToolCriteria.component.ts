@@ -95,6 +95,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     instructionEditAttachSettingsSignal = signal<TipAttachmentSettings>(null);
     gtToolCriteriaGridConfig = signal<TipGridConfig<gtToolCriteriaDTO>>(null);
     gtToolCriteriagridCanEdit = signal<boolean>(false);
+    private headerRecoveryScheduled = false;
     insertCriteriaObj = signal<any>({});
     updateBlankCriteria = signal<boolean>(false);
     handlingSelection = signal<boolean>(false);
@@ -373,6 +374,53 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         datagrid.option("editing.allowUpdating", false);
     }
 
+    // Recover the column-header row when columnAutoWidth leaves it collapsed (0 height) after a re-measure.
+    // updateDimensions() forces a clean layout pass without firing onContentReady (no loop); guarded so
+    // rapid content-ready events don't stack timers.
+    ensureHeaderVisible( grid: any ): void {
+        if ( !grid || this.headerRecoveryScheduled ) {
+            return;
+        }
+        this.headerRecoveryScheduled = true;
+        setTimeout( () => {
+            this.headerRecoveryScheduled = false;
+            try {
+                const el: HTMLElement = grid.element ? grid.element() : null;
+                if ( !el ) {
+                    return;
+                }
+                const headersEl = el.querySelector( '.dx-datagrid-headers' ) as HTMLElement;
+                const headerRow = el.querySelector( '.dx-header-row' ) as HTMLElement;
+                const collapsed = ( !!headersEl && headersEl.offsetHeight === 0 ) || ( !!headerRow && headerRow.offsetHeight === 0 );
+                if ( collapsed && grid.updateDimensions ) {
+                    $log.info( 'ensureHeaderVisible: header collapsed, recovering via updateDimensions()' );
+                    grid.updateDimensions();
+                }
+            } catch ( err ) {
+                $log.info( 'ensureHeaderVisible error', err );
+            }
+        }, 0 );
+    }
+
+    // Bug 2668107: After a lookup (dropdown) cell change, refresh the data source and
+    // repaint the grid so the column header re-renders (it is left collapsed/blank by the
+    // cell-edit commit in this editing grid). Mirrors the RI criteria grid's refresh()+repaint()
+    // remedy. Deferred so it runs after the edit has committed; refresh()/repaint() do not fire
+    // onValueChanged, so there is no loop.
+    refreshCriteriaGridHeader( grid: any ): void {
+        if ( !grid ) {
+            return;
+        }
+        setTimeout( () => {
+            try {
+                grid.refresh();
+                grid.repaint();
+            } catch ( err ) {
+                $log.info( 'refreshCriteriaGridHeader error', err );
+            }
+        }, 0 );
+    }
+
     getGridConfig ( lang ) {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
@@ -395,6 +443,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e);
+            this.ensureHeaderVisible( e.component );
             this.gridInstance = this.gtToolCriteriaGrid().getGridInstance();
             if (this.gtToolCriteriaGridData() && this.gtToolCriteriaGridData().length > 0) {
                 //var keys = this.gridInstance.getSelectedRowKeys();
@@ -603,6 +652,13 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                                     }
                                 });
                             }
+                        }
+                        // Bug 2668107: committing a lookup (dropdown) cell in cell-edit mode leaves the
+                        // dxDataGrid header row collapsed/blank. Refresh + repaint re-renders the header
+                        // (same remedy the RI criteria grid uses). Deferred so it runs after the edit
+                        // commits; scoped to lookup columns so text/number editing is unaffected.
+                        if ( [ "operationStatus", "passFail", "attribute", "actionCode", "findingCode" ].indexOf( e.dataField ) !== -1 ) {
+                            self.refreshCriteriaGridHeader( e.component );
                         }
                     } else {
                         if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {

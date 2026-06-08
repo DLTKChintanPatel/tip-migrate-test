@@ -9947,6 +9947,14 @@ public class NonconformanceService {
 
         // Get SnTransCurr records for this NC using workOrder, businessUnit and ncsn
         List<SnTransCurr> snTransCurrList = snProcDAO.getSNTransCurrRecordsForNC(ncRec.getWorkOrder(), ncRec.getBusinessUnit(), ncRec.getNcsn());
+        // Bug 2706514: regression from Bug 2416591 (commit 3ed72e786bd6). When no sn_trans_curr
+        // rows are linked to this NC, closureLetterSerialsMap stays empty and the per-serial
+        // gating below skips accQty/scrapQty/ncrQty updates -> Op Step never marked Completed
+        // and Accepted Qty stays 0 (typical SFE Test/Inspection -> Create NC -> Process to Close).
+        // Fail open in that case to restore pre-2416591 unconditional update; keep the gating
+        // intact when sn_trans_curr links DO exist (the "NC moved between S-type/N-type op" case
+        // that 2416591 was protecting).
+        boolean noSnTransCurrLinks = (snTransCurrList == null || snTransCurrList.isEmpty());
 
         // Create a map to store serials for each closure letter (only for S-type operation steps)
         Map<String, List<String>> closureLetterSerialsMap = new HashMap<>();
@@ -9998,8 +10006,9 @@ public class NonconformanceService {
                                             snHist.setDefectQty(0L);
                                             snProcService.writeSnTestInspectRecord(snHist, isFromInterface);
                                         }
-                                        if (closureLetterSerialsMap.containsKey(tempLineKey) && 
-                                            closureLetterSerialsMap.get(tempLineKey).contains(serialRec.getSn())) {
+                                        if (noSnTransCurrLinks ||
+                                            (closureLetterSerialsMap.containsKey(tempLineKey) &&
+                                             closureLetterSerialsMap.get(tempLineKey).contains(serialRec.getSn()))) {
                                             ncrQty = ncrQty.subtract(BigDecimal.ONE);
                                             accQty = accQty.add(BigDecimal.ONE);
                                         }
@@ -10038,8 +10047,9 @@ public class NonconformanceService {
                                     //check for other open NC's
                                     List<Nonconform> openNcList = nonconformanceDAO.getRemainingOpenNcPerSerial(ncRec.getNcsn(), serialRec.getSn(), ncRec.getBusinessUnit());
                                     if(openNcList == null || openNcList.size() == 0) {
-                                        if (closureLetterSerialsMap.containsKey(tempLineKey) &&
-                                                closureLetterSerialsMap.get(tempLineKey).contains(serialRec.getSn())) {
+                                        if (noSnTransCurrLinks ||
+                                            (closureLetterSerialsMap.containsKey(tempLineKey) &&
+                                             closureLetterSerialsMap.get(tempLineKey).contains(serialRec.getSn()))) {
                                             ncrQty = ncrQty.subtract(BigDecimal.ONE);
                                             scrapQty = scrapQty.add(BigDecimal.ONE);
                                         }
