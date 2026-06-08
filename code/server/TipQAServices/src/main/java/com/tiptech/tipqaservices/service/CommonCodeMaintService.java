@@ -7203,7 +7203,16 @@ public class CommonCodeMaintService {
             GtCalCriteria gtCalCriteria = new GtCalCriteria();
             copyProperties(gtCalCriteriahst, gtCalCriteria, excludedProperties);
             gtCalCriteria.setCritRev(gtCalCriteria.getCritRev() + 1);
-            gtCalCriteriaSpecificDAO.saveOrUpdate(gtCalCriteria, true, null,
+            // A previously-inactivated ("old") criteria may still have a live GT_CAL_CRITERIA row.
+            // Update that row instead of inserting a new one, otherwise the unique index on
+            // (CRIT_SN, BUSINESS_UNIT) is violated. Newly created criteria are deleted on
+            // inactivation and so have no live row, leaving them on the insert path. (Bug 2643607)
+            GtCalCriteria existingCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(businessUnit, req.getCritSn());
+            boolean isNewRecord = isNull(existingCriteria);
+            if (!isNewRecord) {
+                gtCalCriteria.setGtCalCriteriaPk(existingCriteria.getGtCalCriteriaPk());
+            }
+            gtCalCriteriaSpecificDAO.saveOrUpdate(gtCalCriteria, isNewRecord, null,
                     !isNull(gtCalCriteria.getInstMtsn()) ? gtCalCriteria.getInstMtsn() : 0L);
         } else {
             GtCalCriteria gtCalCriteria = null;
