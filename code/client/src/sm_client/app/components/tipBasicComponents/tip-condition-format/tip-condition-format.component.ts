@@ -241,20 +241,78 @@ export class TipConditionFormatComponent implements AfterViewInit {
     
     doesTcmDateCriteriaMatch(crit: ConditionFormatConditionType, value: any): boolean {
         let arr = crit.criteriaValue;
-        if (value && crit.criteriaValue) {
-            for (let i = 0; i < arr.length; i++) {
-                let val = arr[i];
-                if (crit.operationValue == "DAYREMAIN") {
-                    let currentDbDate = moment(this.currentDate).startOf('day');
-                    let expirationDate = moment(frmtDateToDate(value)).startOf('day');
-                    let dayRemain = expirationDate.diff(currentDbDate, 'days');
-    
-                    if (val == 0) {
-                        return dayRemain < (val as number);
-                    } else {
-                        return dayRemain <= (val as number);
-                    }
-                }
+        let operation = crit.operationValue;
+
+        // Blank / Not Blank operators don't depend on criteria value
+        if (operation == "ISBLANK2") {
+            return !value;
+        }
+        if (operation == "ISNOTBLANK") {
+            return !!value;
+        }
+
+        if (!value || !arr || arr.length === 0) {
+            return false;
+        }
+
+        let today = moment(this.currentDate ? this.currentDate : new Date()).startOf('day');
+        let rowDate = moment(frmtDateToDate(value)).startOf('day');
+
+        if (operation == "DAYREMAIN") {
+            let val = arr[0];
+            let dayRemain = rowDate.diff(today, 'days');
+            if (val == 0) {
+                return dayRemain < (val as number);
+            } else {
+                return dayRemain <= (val as number);
+            }
+        }
+
+        let first = arr[0];
+        let second = arr.length >= 2 ? arr[1] : null;
+
+        switch (operation) {
+            case "DATEON":
+                return rowDate.isSame(moment(frmtDateToDate(first as string)).startOf('day'), 'day');
+            case "DATEBEFORE":
+                return rowDate.isBefore(moment(frmtDateToDate(first as string)).startOf('day'), 'day');
+            case "DATEAFTER":
+                return rowDate.isAfter(moment(frmtDateToDate(first as string)).startOf('day'), 'day');
+            case "DATEBETWEEN": {
+                let firstD = moment(frmtDateToDate(first as string)).startOf('day');
+                let secondD = moment(frmtDateToDate(second as string)).startOf('day');
+                return rowDate.isSameOrAfter(firstD, 'day') && rowDate.isSameOrBefore(secondD, 'day');
+            }
+            case "DATEINLAST": {
+                let n = Number(first);
+                let start = today.clone().subtract(n, 'days');
+                return rowDate.isSameOrAfter(start, 'day') && rowDate.isSameOrBefore(today, 'day');
+            }
+            case "DATEINNEXT": {
+                let n = Number(first);
+                let end = today.clone().add(n, 'days');
+                return rowDate.isSameOrAfter(today, 'day') && rowDate.isSameOrBefore(end, 'day');
+            }
+            case "DATEBEFORERANGE": {
+                let x = Number(first);
+                let y = Number(second);
+                let start = today.clone().subtract(x, 'days');
+                let end = today.clone().subtract(y, 'days');
+                return rowDate.isSameOrAfter(start, 'day') && rowDate.isSameOrBefore(end, 'day');
+            }
+            case "DATEAFTERRANGE": {
+                let x = Number(first);
+                let y = Number(second);
+                let start = today.clone().add(x, 'days');
+                let end = today.clone().add(y, 'days');
+                return rowDate.isSameOrAfter(start, 'day') && rowDate.isSameOrBefore(end, 'day');
+            }
+            case "DATEAROUNDRANGE": {
+                let x = Number(first);
+                let y = Number(second);
+                let start = today.clone().subtract(x, 'days');
+                let end = today.clone().add(y, 'days');
+                return rowDate.isSameOrAfter(start, 'day') && rowDate.isSameOrBefore(end, 'day');
             }
         }
         return false;
