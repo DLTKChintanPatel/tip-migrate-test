@@ -9,7 +9,8 @@
 */
 
 
-DECLARE 
+<<outer_block>>
+DECLARE
 	filename varchar(10);
 	res NUMBER;
 	
@@ -191,7 +192,7 @@ BEGIN
 					-- Bug 2690104: legacy DBs without CA_MEMO_TEXT001 can have duplicate (MTSN, BU) rows;
 					-- ROWNUM = 1 ensures only one row is inserted so G_MEMO_TEXT001 is never violated by the SELECT itself.
 					INSERT INTO G_MEMO_TEXT (G_MEMO_TEXT.BUSINESS_UNIT, G_MEMO_TEXT.MEMO_TEXT, G_MEMO_TEXT.MTSN, G_MEMO_TEXT.R_STATUS)
-					SELECT BusinessUnit, CA_MEMO_TEXT.MEMO_TEXT, (SELECT Mtsn FROM DUAL), CA_MEMO_TEXT.R_STATUS
+					SELECT BusinessUnit, CA_MEMO_TEXT.MEMO_TEXT, outer_block.Mtsn, CA_MEMO_TEXT.R_STATUS
 					FROM CA_MEMO_TEXT WHERE CA_MEMO_TEXT.BUSINESS_UNIT = BusinessUnit AND CA_MEMO_TEXT.MTSN = OldMtsn AND ROWNUM = 1;
 				END IF;
 				
@@ -240,7 +241,7 @@ BEGIN
 	  
     end;
   End If;	 
-END;
+END outer_block;
 /
 
 Exit;
