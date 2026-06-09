@@ -8853,7 +8853,7 @@ public class NonconformanceService {
                         .stream().map(SerialDTO::getQuantity).reduce(BigDecimal.ZERO, BigDecimal::add);
                     switch( lineD.getMrpDisCode() ) {
                         case "A": //Accept
-                            if(!serialList.isEmpty()) {
+                            if(!serialList.isEmpty() && lineQty.compareTo(BigDecimal.ZERO) > 0) {
                                 ipResponse.getIpRec().setQtyAccepted(ipResponse.getIpRec().getQtyAccepted() != null ? ipResponse.getIpRec().getQtyAccepted().add(lineQty) : lineQty);
                                 ncrQty = ncrQty.subtract(lineQty);
                             } else {
@@ -8870,7 +8870,7 @@ public class NonconformanceService {
                         case "R": //RTV
                             break;
                         case "S": //Scrap
-                            if(!serialList.isEmpty()) {
+                            if(!serialList.isEmpty() && lineQty.compareTo(BigDecimal.ZERO) > 0) {
                                 ipResponse.getIpRec().setQtyScrap(ipResponse.getIpRec().getQtyScrap() != null ? ipResponse.getIpRec().getQtyScrap().add(lineQty) : lineQty);
                                 ncrQty = ncrQty.subtract(lineQty);
                             } else {
