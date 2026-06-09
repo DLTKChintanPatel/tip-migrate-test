@@ -3254,6 +3254,21 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     this.updateUiElementDataSource();
                     this.refreshDataSource.update(v => v + 1);
                     this.dataLoading.set(false);
+                    // On this initial layout render the inline discrepancy / investigation attachment
+                    // bars are created with their attachment group already set, so the bar wrapper's
+                    // settings effect treats it as the first emission and skips it (it only reloads on a
+                    // later settings change). For an NC line carried over from an inspection the group is
+                    // present from the first render, so the bar never reloads and the attachments that are
+                    // already linked to the line do not display until the user navigates to another letter
+                    // and back. Re-emit the attachment settings once on the next tick, after the bars exist,
+                    // so the effect sees a real change and loads the already-present attachments. Kept inside
+                    // a dataLoading window so this programmatic refresh never marks the record dirty.
+                    setTimeout(() => {
+                        this.dataLoading.set(true);
+                        this.getAllAttachments();
+                        this.refreshDataSource.update(v => v + 1);
+                        this.dataLoading.set(false);
+                    });
                 });
             });
         });
@@ -5890,11 +5905,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     getAllAttachments() {
-        this.discrepancyAttachSettings = { ...this.discrepancyAttachSettings, attachmentGrp: this.ncLineItem.attachmentGrp };
+        this.discrepancyAttachSettings = { ...this.discrepancyAttachSettings, attachmentGrp: this.ncLineItem.attachmentGrp, revision: (this.discrepancyAttachSettings?.revision ?? 0) + 1 };
         const ncDescEl = this.lookUpUIElementById?.get("ncDesc");
         if (ncDescEl) ncDescEl.attachmentSettings = this.discrepancyAttachSettings;
 
-        this.investigationAttachSettings = { ...this.investigationAttachSettings, attachmentGrp: this.ncLineItem.attachmentGrpInvestigation };
+        this.investigationAttachSettings = { ...this.investigationAttachSettings, attachmentGrp: this.ncLineItem.attachmentGrpInvestigation, revision: (this.investigationAttachSettings?.revision ?? 0) + 1 };
         const ncInvestEl = this.lookUpUIElementById?.get("ncInvestigation");
         if (ncInvestEl) ncInvestEl.attachmentSettings = this.investigationAttachSettings;
     }
