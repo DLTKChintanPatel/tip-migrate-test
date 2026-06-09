@@ -4,7 +4,6 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
-import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -551,10 +550,6 @@ public class NonconformanceService {
 
     @Autowired
     private ReportService reportService;
-
-    @Autowired
-    private AttachmentsDAO attachmentsDAO;
-
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -2308,20 +2303,7 @@ public class NonconformanceService {
             if(!isNullorEmpty(ncTypeObject.getForceProcessPre())) {
                 ncline.setProcessCode(ncTypeObject.getForceProcessPre());
             }
-            long srcAttachGrp = defect.getAttachmentGrp();
-            if (srcAttachGrp != 0 && !isNullorEmpty(defect.getModLinkFrom())) {
-                // Copy the criteria's attachments from the source module (e.g. "IP")
-                // into a NEW attachment group in the NC module, then point the line at it.
-                long ncAttachGrp = attachmentsDAO.copyAttachmentGroup(
-                        defect.getModLinkFrom(),  // source module ("IP" for in-process)
-                        srcAttachGrp,             // the criteria's attachment group
-                        aBusinessUnit,            // source business unit
-                        "NC",                     // destination module
-                        aBusinessUnit);           // destination business unit
-                ncline.setAttachmentGrp(ncAttachGrp);
-            } else {
-                ncline.setAttachmentGrp(srcAttachGrp); // 0 / no attachments — unchanged behavior
-            }
+            ncline.setAttachmentGrp(defect.getAttachmentGrp());
             if (isNullorEmpty(ncline.getDescription()) && ncline.getAttachmentGrp() == 0 && !isNullorEmpty(ncTypeObject.getDiscrepancyDesc())) {
                 handleDefaultDiscrepancyDesc(ncline, ncTypeObject.getDiscrepancyDesc());
             }
