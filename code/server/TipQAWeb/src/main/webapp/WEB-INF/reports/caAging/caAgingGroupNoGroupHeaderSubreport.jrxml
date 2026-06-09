@@ -12,7 +12,7 @@
 	<field name="groupHeader" class="java.lang.String"/>
 	<field name="group" class="java.lang.String"/>
 	<field name="totalCaQty" class="java.lang.Long"/>
-	<field name="totalDelayTime" class="java.math.BigDecimal"/>
+	<field name="totalDelayTime" class="java.lang.Long"/>
 	<field name="avgHoursDelay" class="java.math.BigDecimal"/>
 	<field name="avgDaysDelay" class="java.math.BigDecimal"/>
 	<field name="groupDesc" class="java.lang.String"/>
@@ -129,7 +129,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{avgHoursDelay}.setScale(2, BigDecimal.ROUND_HALF_DOWN)]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField isBlankWhenNull="true" textAdjust="StretchHeight">
 				<reportElement x="237" y="0" width="73" height="23" uuid="fb3d4bf5-f6fc-4fa6-bf34-3166539d8e2c"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Double" lineColor="#000000"/>
@@ -140,7 +140,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font size="12"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{totalDelayTime}.setScale(2, BigDecimal.ROUND_HALF_DOWN)]]></textFieldExpression>
+				<textFieldExpression><![CDATA[com.tiptech.tipqadatamodel.util.DelayTimeFormatter.format($F{totalDelayTime})]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="150" y="0" width="80" height="23" uuid="3f641008-68e1-4439-b954-0ee367316d82"/>

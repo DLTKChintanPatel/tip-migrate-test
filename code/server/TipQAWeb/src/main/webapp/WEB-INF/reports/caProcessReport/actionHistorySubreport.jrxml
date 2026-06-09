@@ -180,7 +180,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{actionDate}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField isBlankWhenNull="true" textAdjust="StretchHeight">
 				<reportElement positionType="Float" x="290" y="0" width="80" height="15" uuid="4edf52a4-7966-49e0-a009-024618a07264">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -188,7 +188,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
 					<font size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{delayMin}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[com.tiptech.tipqadatamodel.util.DelayTimeFormatter.format($F{delayMin})]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" x="370" y="0" width="55" height="15" uuid="017a4408-43d7-47d4-8848-d580dce6f639">

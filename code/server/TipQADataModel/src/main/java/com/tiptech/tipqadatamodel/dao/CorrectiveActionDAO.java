@@ -2591,7 +2591,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 subgroupDTO.setBeforeStatus((String)result[0]);
                 subgroupDTO.setAfterStatus((String)result[1]);
                 subgroupDTO.setCaQty(Long.parseLong(((Number)result[2]).toString()));
-                subgroupDTO.setDelayTime((BigDecimal)result[3]);
+                subgroupDTO.setDelayTime(result[3] != null ? ((Number)result[3]).longValue() : 0L);
                 subgroupDTO.setAvgHoursDelay((BigDecimal)result[4]);
                 subgroupDTO.setAvgDaysDelay((BigDecimal)result[5]);
                 String groupValue = (String)result[0];
@@ -2618,11 +2618,15 @@ public class CorrectiveActionDAO extends BaseDAO {
         
         for(Map.Entry<String, CaAgingGroupDTO> entry : caAgingGroupMap.entrySet()) {
             long totalCaQty = 0;
+            long totalDelayMin = 0;
             BigDecimal totalHoursDelay = BigDecimal.ZERO;
             BigDecimal totalDaysDelay = BigDecimal.ZERO;
             CaAgingGroupDTO group = entry.getValue();
             for(CaAgingSubgroupDTO subgroup : group.getCaAgingList()) {
                 totalCaQty += subgroup.getCaQty();
+                if (subgroup.getDelayTime() != null) {
+                    totalDelayMin += subgroup.getDelayTime();
+                }
                 BigDecimal weightedAvgHoursDelay =
                         subgroup.getAvgHoursDelay().multiply(BigDecimal.valueOf(subgroup.getCaQty()));
                 totalHoursDelay = totalHoursDelay.add(weightedAvgHoursDelay);
@@ -2633,7 +2637,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             group.setAvgHoursDelay(totalHoursDelay.divide(BigDecimal.valueOf(totalCaQty), 6, RoundingMode.HALF_UP));
             group.setAvgDaysDelay(totalDaysDelay.divide(BigDecimal.valueOf(totalCaQty), 6, RoundingMode.HALF_UP));
             group.setTotalCaQty(totalCaQty);
-            group.setTotalDelayTime(totalHoursDelay);
+            group.setTotalDelayTime(totalDelayMin);
         }
 
         List<CaAgingGroupDTO> response = new ArrayList<>(caAgingGroupMap.values());
@@ -2649,7 +2653,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         boolean showGroupInfo = getShowGroupInfo(groupByMap);
         StringBuilder sb = new StringBuilder( 2048 );
         String joinCa = (", " + groupByMap.get("joinCa"));
-        sb.append(" SELECT aging.BEFORE_STAT, aging.AFTER_STAT, COUNT(*) as agingCount, SUM(aging.DELAY_MIN) / 60.0 as sumDelay, AVG(aging.DELAY_MIN) / 60.0 as avgDelay, AVG(aging.DELAY_MIN) / 480.0 avgDelayInDay");
+        sb.append(" SELECT aging.BEFORE_STAT, aging.AFTER_STAT, COUNT(*) as agingCount, SUM(aging.DELAY_MIN) as sumDelay, AVG(aging.DELAY_MIN) / 60.0 as avgDelay, AVG(aging.DELAY_MIN) / 480.0 avgDelayInDay");
         if("beforeStat".equals(request.getGroupBy())) {
             joinCa = "";
             sb.append(" \n");

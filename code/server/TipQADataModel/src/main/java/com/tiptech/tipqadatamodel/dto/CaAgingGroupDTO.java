@@ -18,7 +18,7 @@ public class CaAgingGroupDTO {
     private String group;
     private String groupDesc;
     private Long totalCaQty;
-    private BigDecimal totalDelayTime;
+    private Long totalDelayTime;
     private BigDecimal avgHoursDelay;
     private BigDecimal avgDaysDelay;
     private List<CaAgingSubgroupDTO> caAgingList;
@@ -55,11 +55,11 @@ public class CaAgingGroupDTO {
         this.totalCaQty = totalCaQty;
     }
 
-    public BigDecimal getTotalDelayTime() {
+    public Long getTotalDelayTime() {
         return totalDelayTime;
     }
 
-    public void setTotalDelayTime(BigDecimal totalDelayTime) {
+    public void setTotalDelayTime(Long totalDelayTime) {
         this.totalDelayTime = totalDelayTime;
     }
 
