@@ -29,6 +29,13 @@
   </class>
 
   <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPRING_SESSION_PK" ON "SPRING_SESSION" ("PRIMARY_ID")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
     <create>CREATE UNIQUE INDEX "SPRING_SESSION_IX1" ON "SPRING_SESSION" ("SESSION_ID")</create>
     <drop></drop>
   </database-object>

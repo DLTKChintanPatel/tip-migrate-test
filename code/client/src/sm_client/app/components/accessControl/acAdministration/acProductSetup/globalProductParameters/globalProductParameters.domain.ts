@@ -134,15 +134,18 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
     /**
      * Visibility predicate for the DELA tab.
      *
-     * Returns true only when the shared DelaStateService reports DELA as enabled
-     * (which reflects G_SETUP.DELA_ENABLED, kept in sync with the install-time
-     * choice in dela.properties by DelaInstallStateReconciler on the server).
+     * Tied to install state (dela.properties → dela.enabled), not runtime state.
+     * Rationale: when the admin clicks Disable on the Setup tab, the runtime
+     * G_SETUP.DELA_ENABLED column flips to 0 and the chat icon hides — but the
+     * tab MUST remain reachable so the admin can come back and click Enable.
+     * Tying tab visibility to runtime state would strand the admin with no UI
+     * path back to Enable.
      *
-     * Returns false while the state is still loading (null) to avoid a brief
-     * flash where the tab appears, then vanishes once the status loads.
+     * Returns false while the install state is still loading (null) to avoid a
+     * brief flash where the tab appears, then vanishes once the status loads.
      */
     isDelaTabVisible() : boolean {
-        return this.delaStateService.isEnabled();
+        return this.delaStateService.isInstalled();
     }
 
     clear() : void {

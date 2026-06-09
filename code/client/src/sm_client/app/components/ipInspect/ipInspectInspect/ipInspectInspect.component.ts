@@ -144,7 +144,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     restrictCriteriaOpForNotWaitingInsp = signal<boolean>(false);
     ipInspectInspectWarningData: string[];
     customDataCalcGridInstance: any;
-    image:any;
+    readonly image = signal<any>(null);
     tmpSelectedCriteria: InspectionCriteriaDTO;
     ipInspectInspectionGridDataCopy: InspectionSaveCritDTO[];
     readonly ipOperationToCommRelGridDataSource = signal<TipGridDataSource<InspectionCriteriaDTO>>(null);
@@ -417,7 +417,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         ];
         this.customDataCalcGridContainer = "ipInspectCustomDataCalcGridContainer";
         let objectURL = 'data:image/png;base64,' + this.inspectionImage();
-        this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+        this.image.set(this.sanitizer.bypassSecurityTrustUrl(objectURL));
         this.contractInstructions();
         this.loadFindings();
         this.loadActionCodes();
@@ -1547,11 +1547,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 } else {
                     this.inspectionImage.set(this.transparentImage);
                 }
-                this.image = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, ' + this.inspectionImage());
+                this.image.set(this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, ' + this.inspectionImage()));
             });
         } else {
             this.inspectionImage.set(this.transparentImage);
-            this.image = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, ' + this.transparentImage);
+            this.image.set(this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, ' + this.transparentImage));
         }
     }
 

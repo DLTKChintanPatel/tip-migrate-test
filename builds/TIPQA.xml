@@ -1016,9 +1016,6 @@ If Python is not yet installed on this server:
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
-                <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
-                </isFalse>
             </ruleList>
         </unzip>
         <propertiesFileSet>
@@ -1041,6 +1038,21 @@ If Python is not yet installed on this server:
                 </isFalse>
             </ruleList>
         </propertiesFileSet>
+        <!--
+            Re-pack the WAR with the installer's dela.enabled choice baked in.
+            Tomcat reads dela.properties from inside the WAR (docBase="...TipQAWeb.war"),
+            so writing dela.enabled to the extracted-directory copy alone has no effect —
+            Tomcat never reads from the extracted dir. By re-zipping the modified extracted
+            directory back into TipQAWeb.war, the user's Yes/No choice from the install
+            prompt actually reaches runtime. Both the extracted copy AND the WAR-internal
+            copy now have the same value. Preserves Tomcat auto-extract behavior, no
+            deployment-model change, no docBase change required.
+        -->
+        <runProgram>
+            <explanation>Re-pack TipQAWeb.war with installer's dela.enabled choice</explanation>
+            <program>powershell.exe</program>
+            <programArguments>-NoProfile -ExecutionPolicy Bypass -Command "if (Test-Path '${installdir}\TipQAWeb.war') { Remove-Item -Force '${installdir}\TipQAWeb.war' }; Compress-Archive -Path '${installdir}\TipQAWeb\*' -DestinationPath '${installdir}\TipQAWeb.war' -Force"</programArguments>
+        </runProgram>
         <unzip>
             <addToUninstaller>0</addToUninstaller>
             <destinationDirectory>${installdir}\apache-tomcat\webapps</destinationDirectory>

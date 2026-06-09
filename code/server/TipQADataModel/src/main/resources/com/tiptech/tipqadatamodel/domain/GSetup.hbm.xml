@@ -272,7 +272,7 @@
             </column>
         </property>
         <property name="aiAgentEndpoint" type="string">
-            <column length="500" name="AI_AGENT_ENDPOINT">
+            <column length="1000" name="AI_AGENT_ENDPOINT">
                 <comment>AI Agent Endpoint: Base URL for the AI service API</comment>
             </column>
         </property>
@@ -312,7 +312,7 @@
             </column>
         </property>
         <property name="embeddingApiUrl" type="string">
-            <column length="500" name="EMBEDDING_API_URL">
+            <column length="1000" name="EMBEDDING_API_URL">
                 <comment>Embedding API URL: URL for the embedding service</comment>
             </column>
         </property>
@@ -322,7 +322,7 @@
             </column>
         </property>
         <property name="completionApiUrl" type="string">
-            <column length="500" name="COMPLETION_API_URL">
+            <column length="1000" name="COMPLETION_API_URL">
                 <comment>Completion API URL: URL for the completion service</comment>
             </column>
         </property>
@@ -332,7 +332,7 @@
             </column>
         </property>
         <property name="aiAgentTemperature" type="java.math.BigDecimal">
-            <column name="AI_AGENT_TEMPERATURE" precision="19" scale="4">
+            <column name="AI_AGENT_TEMPERATURE" precision="3" scale="2">
                 <comment>AI Agent Temperature: Sampling temperature for completion model (0-2)</comment>
             </column>
         </property>
