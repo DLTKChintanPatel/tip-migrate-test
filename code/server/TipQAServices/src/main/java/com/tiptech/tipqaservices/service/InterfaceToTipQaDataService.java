@@ -3631,13 +3631,40 @@ public class InterfaceToTipQaDataService {
                     }
 
                     // TCS-1470/TWJ-6751 - populate tracebility using reciever number
+                    // Bug 2594224 (Costpoint-only): RI_TRANSACT can contain multiple
+                    // rows sharing RECEIVER_NUM when a PO receipt accepts >1 lot.
+                    // The original .get(0) was non-deterministic and could overwrite
+                    // the correct staging lot with a different lot under the same
+                    // receiver. Match by staging batchLotCode (authoritative). If no
+                    // row matches, skip enrichment per Alex Gajkowski. Scoped to
+                    // DELTEK so other MRPs keep their existing behavior.
                     if (!isNull(stgWoPickList.getReceiverNumber())) {
                         List<Object[]>  serializedResult = stgWoPickListDAO.getSerializedTraceability(stgWoPickList.getComponent(), stgWoPickList.getReceiverNumber(), businessUnit);
                         if( serializedResult != null && serializedResult.size() >0) {
-                            Object[] queryResult = serializedResult.get(0);
-                            gWoPickList.setHeatCode((String) queryResult[0]);
-                            gWoPickList.setBatchLotCode((String) queryResult[1]);
-                            gWoPickList.setDateCode((String) queryResult[2]);
+                            if (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())) {
+                                Object[] queryResult = null;
+                                String stagingLot = stgWoPickList.getBatchLotCode();
+                                if (stagingLot != null && !stagingLot.isEmpty()) {
+                                    for (Object[] row : serializedResult) {
+                                        if (stagingLot.equals((String) row[1])) {
+                                            queryResult = row;
+                                            break;
+                                        }
+                                    }
+                                } else if (serializedResult.size() == 1) {
+                                    queryResult = serializedResult.get(0);
+                                }
+                                if (queryResult != null) {
+                                    gWoPickList.setHeatCode((String) queryResult[0]);
+                                    gWoPickList.setDateCode((String) queryResult[2]);
+                                    // batchLotCode intentionally not overwritten — staging is authoritative
+                                }
+                            } else {
+                                Object[] queryResult = serializedResult.get(0);
+                                gWoPickList.setHeatCode((String) queryResult[0]);
+                                gWoPickList.setBatchLotCode((String) queryResult[1]);
+                                gWoPickList.setDateCode((String) queryResult[2]);
+                            }
                         }
                     }
 
