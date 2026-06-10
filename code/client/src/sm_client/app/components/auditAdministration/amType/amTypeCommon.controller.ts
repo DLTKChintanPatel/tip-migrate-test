@@ -118,4 +118,36 @@ export class AmTypeCommonController extends BaseComponentController {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
     }
+
+    cleanup(eventType?: string, transitionInfo?: any) {
+        let doLogout = true;
+        switch ( eventType ) {
+            case "stateChange": {
+                super.cleanup();
+                const goingToState = transitionInfo.goingToState;
+                const shouldPreventStateChange =  (this.domain.recordEdited || this.isLanguageEdited()) &&
+                    (!goingToState.startsWith('/app/amtype') || goingToState === '/app/amtype/amtypelist');
+                if ( shouldPreventStateChange ) {
+                    if (!this.domain.saveDataWarningModalActive) {
+                        this.domain.saveDataWarningModalActive = true;
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => this.domain.saveDataWarningModalActive = false);
+                    }
+                    doLogout = false;
+                }
+                break;
+            }
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                super.cleanup(eventType);
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 }

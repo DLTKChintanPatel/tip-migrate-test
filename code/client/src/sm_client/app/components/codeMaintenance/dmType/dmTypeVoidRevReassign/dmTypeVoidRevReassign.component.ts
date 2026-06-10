@@ -69,20 +69,4 @@ export class DmTypeVoidRevReassign extends  DmTypeCommonController implements On
         }
         this.dataModified();
     }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
-        switch ( eventType ) {
-            case "stateChange": {
-                super.cleanup();
-                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
-                if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
-                    this.showWarningMessage("SAVE_DATA_WARNING");
-                    return false;
-                }
-            }
-            break;
-        }
-        return true;
-    }
 }// Missing CommonModule export

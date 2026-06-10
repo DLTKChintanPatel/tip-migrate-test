@@ -175,8 +175,10 @@
                     {{vari[0].CLOSURE}}
                 </a>
             </li>
-            <li id="ncActionHistory" routerLinkActive="active" role="presentation" style="max-width:12em" 
-                [attr.disabled]="getMenuAccessMatch('NCfrmNcProcess65') == 'N'" [hidden]="(userData.suppliers.length > 0)">
+            <!-- Bug Fix: Removed [hidden] condition to allow users with supplier restrictions (view-only access) to access Action History tab -->
+            <!-- The tab will still be read-only as canEditActionHistory is controlled by setCanEditActionHistory() in the component -->
+            <li id="ncActionHistory" routerLinkActive="active" role="presentation" style="max-width:12em"
+                [attr.disabled]="getMenuAccessMatch('NCfrmNcProcess65') == 'N'">
                 <a id="tab_8" attr.title="{{vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncActionHistory')]"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].ACTION_HISTORY}}

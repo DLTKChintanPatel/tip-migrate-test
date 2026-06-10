@@ -1248,5 +1248,40 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         setHtmlConfigToComponent(this.domain.poLineHeaderTextHtmlEditorComponent, editorConfig);
     }
 
+    checkNavigationValidity(transitionInfo?: any) {
+        let tabs = [ "rimaintenanceidentification", "rimaintenancedatedetail", "rimaintenanceclausecode", "rimaintenancetraceablecodes" ];
+        for (let tab of tabs) {
+
+         if (transitionInfo.goingToState.includes(tab)) {
+                 return true;
+            }
+        }
+        return !this.domain.recordIsEdited;
+    }
+
+    cleanup(eventType?: string, transitionInfo?: any): boolean {
+        let doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                if (!this.checkNavigationValidity(transitionInfo) || this.domain.subrecordIsEdited) {
+                    doLogout = false;
+                    this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
+            case "tip:logout":
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
+
 }
 

@@ -6436,10 +6436,10 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields(forSubject, "Action Item Number"), String.valueOf(sfeNotificationDTO.getActionItemNumber()));
         }
         if (!isNullorEmpty(sfeNotificationDTO.getSummaryText())) {
-            text = text.replace(generateKeyForFields(forSubject, "Action Item Summary"), sanitizeString(sfeNotificationDTO.getApprovalGroup()));
+            text = text.replace(generateKeyForFields(forSubject, "Action Item Summary"), sanitizeString(sfeNotificationDTO.getSummaryText()));
         }
         if (!isNullorEmpty(sfeNotificationDTO.getActionItemText())) {
-            text = text.replace(generateKeyForFields(forSubject, "Action Item Text"), sanitizeString(sfeNotificationDTO.getApprovalGroup()));
+            text = text.replace(generateKeyForFields(forSubject, "Action Item Text"), sanitizeString(sfeNotificationDTO.getActionItemText()));
         }
         if (!isNullorEmpty(sfeNotificationDTO.getActionItemNumberListString())) {
             text = text.replace(generateKeyForFields(forSubject, "Action Item #"), String.valueOf(sfeNotificationDTO.getActionItemNumberListString()));
@@ -6537,7 +6537,27 @@ public class NotificationTemplateService {
         SfeWoOpStepNotificationDTO sfeNotificationDTO = new SfeWoOpStepNotificationDTO();
         PropertyHelper.copyProperties(actionItem, sfeNotificationDTO);
 
+        // Get part number from work order since ActionItem domain doesn't have it
         Session session = sessionFactory.getCurrentSession();
+        if (!isNullorEmpty(actionItem.getWorkOrder())) {
+            try {
+                String hql = "SELECT wo.partNumber FROM GWorkOrders wo " +
+                            "WHERE wo.workOrder = :workOrder " +
+                            "AND wo.businessUnit = :businessUnit";
+                String partNumber = (String) session.createQuery(hql)
+                    .setParameter("workOrder", actionItem.getWorkOrder())
+                    .setParameter("businessUnit", actionItem.getBusinessUnit())
+                    .uniqueResult();
+
+                if (partNumber != null) {
+                    sfeNotificationDTO.setPartNumber(partNumber);
+                }
+            } catch (Exception e) {
+                logger.error("Error fetching part number for work order: " +
+                    actionItem.getWorkOrder(), e);
+            }
+        }
+
         writeEmailRecordForSfeWoOperationSteps(
                 sfeNotificationDTO,
                 actionItem.getAssignedTo(),

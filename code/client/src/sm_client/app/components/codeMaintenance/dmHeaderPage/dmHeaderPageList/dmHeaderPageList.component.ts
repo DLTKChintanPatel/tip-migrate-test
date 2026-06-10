@@ -1,13 +1,12 @@
 'use strict';
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import BaseComponentController from '../../../baseComponent.controller';
-import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { DmHeaderPageCommonController } from '../dmHeaderPageCommon.controller';
 import { DmHeaderPageListService } from './dmHeaderPageList.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import {DmHeaderPageDomain, DmHeaderPageDomainEventTypes} from '../dmHeaderPage.domain';
+import { DmHeaderPageDomain } from '../dmHeaderPage.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -30,24 +29,22 @@ import * as lodash from 'lodash';
     ]
 })
 
-export class DmHeaderPageList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+export class DmHeaderPageList extends DmHeaderPageCommonController implements OnInit, OnDestroy, AfterViewInit {
     dmHeaderPageListService: DmHeaderPageListService;
-    domain: DmHeaderPageDomain;
-    messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     firstLoad: boolean;
     dmHeaderPageListGridContainer: string;
     dmHeaderPageListGridGenericName: string;
     dmHeaderPageListGridConfig: TipGridConfig<DmProcessReport>;
     dmHeaderPageListGridHelper: GridHelper;
-    
+
     @ViewChild(GridComponent) dmHeaderPageListGrid: GridComponent;
 
     constructor(dmHeaderPageListService: DmHeaderPageListService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("dmHeaderPageList", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService, router);
         this.dmHeaderPageListService = dmHeaderPageListService;
-        this.domain = dmHeaderPageDomain;       
         this.angularDataService = angularDataService;
         this.vari = this.angularDataService.languageObject;
         this.messageDialogBoxService = messageDialogBoxService;

@@ -1134,9 +1134,7 @@ export class IpInspectCommonController extends BaseComponentController {
     changeState () {
         this.domain.setFlagChange( false );
         if ( this.goingToStateWithoutSaving ) {
-            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
-                this.navigate([this.goingToStateWithoutSaving]);
-            });
+            this.navigate([this.goingToStateWithoutSaving]);
         }
     }
 

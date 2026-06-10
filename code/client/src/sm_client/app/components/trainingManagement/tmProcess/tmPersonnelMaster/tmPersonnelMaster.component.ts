@@ -127,10 +127,13 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     }
 
     createNewSegment() {
-        this.domain.createRecord();
-		this.domain.currentRecord = this.getNewRecord();
-        this.navToFormViewTab();
-        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
+        this.navToFormViewTab().then(success => {
+            if (success) {
+                this.domain.createRecord();
+                this.domain.currentRecord = this.getNewRecord();
+                this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
+            }
+        });
     }
 
     triggerDelete() {

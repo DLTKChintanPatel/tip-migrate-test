@@ -442,10 +442,18 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                 this.domain.userAcceptedWarnings = [];
                 break;
             case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
-                this.createCritFromWizard();
+                if (yesNo) {
+                    // User clicked YES - save criteria and reinitialize wizard
+                    this.createCritFromWizard();
+                }
+                // If user clicked NO, do nothing - the component will handle reinitialization
                 break;
             case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:
-                hideModal('#copyWizardModal');
+                if (yesNo) {
+                    // User clicked YES - close wizard without saving
+                    hideModal('#copyWizardModal');
+                }
+                // If user clicked NO, do nothing - stay on the wizard
                 break;
             default:
                 if (yesNo) {
