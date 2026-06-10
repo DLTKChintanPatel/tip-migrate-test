@@ -6286,7 +6286,11 @@ public class NonconformanceService {
 
         insertDataInIntermediateStatses(aNonconformance, true, ncCauseCodes, ncTypeHistObj);
         //ip closure will update operation steps. having both update was causing over allocation issues.
-        if (!"IP".equals(aNonconformance.getModLinkFrom())) {
+        if (!"IP".equals(aNonconformance.getModLinkFrom()) ||
+                ("IP".equals(aNonconformance.getModLinkFrom()) &&
+                        aNonconformance.getNcLotControlled() != null &&
+                        "T".equals(aNonconformance.getNcLotControlled()) &&
+                        (aNonconformance.getNcSerials()==null || "F".equals(aNonconformance.getNcSerials())))) {
             this.updateGWorkOrderOperationsSteps(aNonconformance, isFromInterface);
         }
         aNonconformance.setNcStatus("CLS");
