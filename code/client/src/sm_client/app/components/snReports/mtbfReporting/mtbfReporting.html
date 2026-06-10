@@ -2,13 +2,13 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{ vari[0].MEAN_TIME_BETWEEN_FAILURE_MTBF_REPORTING}}</h4>
+            <h4>{{ lang().MEAN_TIME_BETWEEN_FAILURE_MTBF_REPORTING}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
                 <button id='mtbfReportingButton1' class="btn btn-md" (click)="resetFields()"
-                    attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
-                <button id='mtbfReportingButton2' class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" (click)="triggerReport()"><i
+                    attr.title="{{lang().CLEAR}}">{{lang().CLEAR}}</button>
+                <button id='mtbfReportingButton2' class="btn" attr.title="{{lang().DOWNLOAD_REPORT}}" (click)="triggerReport()"><i
                         class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
@@ -22,11 +22,11 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" attr.title="{{vari[0].EVALUATION_PERIOD}}">
-                                        {{vari[0].EVALUATION_PERIOD}}</legend>
+                                    <legend class="scheduler-border" attr.title="{{lang().EVALUATION_PERIOD}}">
+                                        {{lang().EVALUATION_PERIOD}}</legend>
                                     <div class="row">
                                         <div class="col-md-6">
-                                            <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                                            <label class="wrap-lablel" attr.title="{{lang().FROM}}">{{lang().FROM}}</label>
                                             <tip-date-field
                                                 class-name="form-control"
                                                 class="margin-btn-rows"
@@ -34,13 +34,13 @@
                                                 max="9999-12-31"
                                                 [showMessageInModal]="true"
                                                 [(value)]="record.dateEvaluateFrom"
-                                                [elementTitle]="vari[0].FROM"
+                                                [elementTitle]="lang().FROM"
                                                 [elementId]="'mtbfReportingDateEvaluationPeriodFromElementId'"
                                                 [inputId]="'mtbfReportingDateEvaluationPeriodFromInputId'"
                                             ></tip-date-field>
                                         </div>
                                         <div class="col-md-6">
-                                            <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                                            <label class="wrap-lablel" attr.title="{{lang().TO}}">{{lang().TO}}</label>
                                             <tip-date-field
                                                 class-name="form-control"
                                                 class="margin-btn-rows"
@@ -48,7 +48,7 @@
                                                 max="9999-12-31"
                                                 [showMessageInModal]="true"
                                                 [(value)]="record.dateEvaluateTo"
-                                                [elementTitle]="vari[0].TO"
+                                                [elementTitle]="lang().TO"
                                                 [elementId]="'mtbfReportingDateEvaluationPeriodToElementId'"
                                                 [inputId]="'mtbfReportingDateEvaluationPeriodToInputId'"
                                             ></tip-date-field>
@@ -62,7 +62,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel"
-                                            attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                                            attr.title="{{lang().PART_NUMBER}}">{{lang().PART_NUMBER}}</label>
                                         <input type="text" id="partNumber" class="form-control" capitalize="true" [(ngModel)]="record.partNumber"
                                         (blur)="validatePartNumber()" name="none" autocomplete="off"/>
                                         <span (click)="openPartFind()"
@@ -73,7 +73,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel"
-                                            attr.title="{{vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}</label>
+                                            attr.title="{{lang().SERIAL_NUMBER}}">{{lang().SERIAL_NUMBER}}</label>
                                         <input id='mtbfReporting1' type="text" class="form-control" capitalize="true" [(ngModel)]="record.serialNumber"
                                             name="none" autocomplete="off"/>
                                     </div>
@@ -81,7 +81,7 @@
                                 <div class="row">
                                     <div class="col-md-12 form-group">
                                         <label class="wrap-lablel"
-                                            attr.title="{{vari[0].EVENT_TYPE}}">{{vari[0].EVENT_TYPE}}</label>
+                                            attr.title="{{lang().EVENT_TYPE}}">{{lang().EVENT_TYPE}}</label>
                                         <select id='mtbfReportingDropdown1' [(ngModel)]="record.eventType" class="form-control">
                                             <option *ngFor="let event of eventTypeList" [value]="event">
                                             {{event}}
@@ -92,7 +92,7 @@
                                 <div class="row">
                                     <div class="col-md-12 form-group">
                                         <label class="wrap-lablel"
-                                            attr.title="{{vari[0].SEGMENT_TYPE}}">{{vari[0].SEGMENT_TYPE}}</label>
+                                            attr.title="{{lang().SEGMENT_TYPE}}">{{lang().SEGMENT_TYPE}}</label>
                                         <select id='mtbfReportingDropdown2' [(ngModel)]="record.segmentType" class="form-control">
                                             <option *ngFor="let segment of segmentTypeList" [value]="segment.id">
                                             {{segment.name}}
@@ -103,7 +103,7 @@
                                 <div class="row">
                                     <div class="col-md-12 form-group">
                                         <label class="wrap-lablel"
-                                            attr.title="{{vari[0].END_USE_PART_MODEL_NUM}}">{{vari[0].END_USE_PART_MODEL_NUM}}</label>
+                                            attr.title="{{lang().END_USE_PART_MODEL_NUM}}">{{lang().END_USE_PART_MODEL_NUM}}</label>
                                         <input id='mtbfReporting2' type="text" class="form-control" capitalize="true" [(ngModel)]="record.modelNumber"
                                             name="none" autocomplete="off"/>
                                         <span (click)="openModelNumberFindForm()"
@@ -117,7 +117,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel"
-                                            attr.title="{{vari[0].PART_CRITICALITY_CODE}}">{{vari[0].PART_CRITICALITY_CODE}}</label>
+                                            attr.title="{{lang().PART_CRITICALITY_CODE}}">{{lang().PART_CRITICALITY_CODE}}</label>
                                         <input id='mtbfReporting3' type="text" class="form-control" capitalize="true"
                                             [(ngModel)]="record.partCriticalityCode" name="none" autocomplete="off"/>
                                         <span (click)="openPartCriticalityForm()"
@@ -128,7 +128,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel"
-                                            attr.title="{{vari[0].COMMODITY_CODE}}">{{vari[0].COMMODITY_CODE}}</label>
+                                            attr.title="{{lang().COMMODITY_CODE}}">{{lang().COMMODITY_CODE}}</label>
                                         <input id='mtbfReporting4' type="text" class="form-control" capitalize="true" [(ngModel)]="record.commRefNum"
                                             name="none" autocomplete="off"/>
                                         <span (click)="openCommodityFindForm()"
@@ -139,7 +139,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel"
-                                            attr.title="{{vari[0].PRODUCT_GROUP}}">{{vari[0].PRODUCT_GROUP}}</label>
+                                            attr.title="{{lang().PRODUCT_GROUP}}">{{lang().PRODUCT_GROUP}}</label>
                                         <input id='mtbfReporting5' type="text" class="form-control" capitalize="true" [(ngModel)]="record.productGroup"
                                             name="none" autocomplete="off"/>
                                         <span (click)="openProductGroupFindForm()"
@@ -150,7 +150,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel"
-                                            attr.title="{{vari[0].SEGMENT_NAME}}">{{vari[0].SEGMENT_NAME}}</label>
+                                            attr.title="{{lang().SEGMENT_NAME}}">{{lang().SEGMENT_NAME}}</label>
                                         <input id='mtbfReporting6' type="text" class="form-control" [(ngModel)]="record.segmentName"
                                             name="none" autocomplete="off"/>
                                     </div>
@@ -158,7 +158,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel"
-                                            attr.title="{{vari[0].PROGRAM}}">{{vari[0].PROGRAM}}</label>
+                                            attr.title="{{lang().PROGRAM}}">{{lang().PROGRAM}}</label>
                                         <input id='mtbfReporting7' type="text" class="form-control" capitalize="true" [(ngModel)]="record.programCode"
                                             name="none" autocomplete="off"/>
                                         <span (click)="openProgramFindForm()"
@@ -175,15 +175,15 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <fieldset class="scheduler-border" [disabled]="record.dataSource == 'dataSegment'">
-                                    <legend class="scheduler-border" attr.title="{{vari[0].REPORT_TYPE}}">
-                                        {{vari[0].REPORT_TYPE}}
+                                    <legend class="scheduler-border" attr.title="{{lang().REPORT_TYPE}}">
+                                        {{lang().REPORT_TYPE}}
                                     </legend>
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <input id='mtbfReporting8' type="radio" [(ngModel)]="record.reportType" name="reportType" value="Hours"/>
-                                                    <label>{{vari[0].INTERVAL_HOURS }}</label>
+                                                    <label>{{lang().INTERVAL_HOURS }}</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -191,7 +191,7 @@
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <input id='mtbfReporting9' type="radio" [(ngModel)]="record.reportType" name="reportType" value="Use"/>
-                                                    <label>{{vari[0].INTERVAL_USE }}</label>
+                                                    <label>{{lang().INTERVAL_USE }}</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -202,15 +202,15 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" attr.title="{{vari[0].DATA_SOURCE}}">
-                                        {{vari[0].DATA_SOURCE}}
+                                    <legend class="scheduler-border" attr.title="{{lang().DATA_SOURCE}}">
+                                        {{lang().DATA_SOURCE}}
                                     </legend>
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <input id='mtbfReporting10' type="radio" [(ngModel)]="record.dataSource" name="dataSource" value="partNumber"/>
-                                                    <label>{{vari[0].PART_NUMBER }}</label>
+                                                    <label>{{lang().PART_NUMBER }}</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -218,7 +218,7 @@
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <input id='mtbfReporting11' type="radio" [(ngModel)]="record.dataSource" name="dataSource" value="dataSegment"/>
-                                                    <label>{{vari[0].DATA_SEGMENTS }}</label>
+                                                    <label>{{lang().DATA_SEGMENTS }}</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -229,28 +229,28 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" attr.title="{{vari[0].ORDER_BY}}">
-                                        {{vari[0].ORDER_BY}}
+                                    <legend class="scheduler-border" attr.title="{{lang().ORDER_BY}}">
+                                        {{lang().ORDER_BY}}
                                     </legend>
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <input id='mtbfReporting12' type="radio" [(ngModel)]="record.orderBy" name="orderBy" value="eventType"/>
-                                                    <label>{{vari[0].BY_EVENT_TYPE }}</label>
+                                                    <label>{{lang().BY_EVENT_TYPE }}</label>
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <input id='mtbfReporting13' type="radio" [(ngModel)]="record.orderBy" name="orderBy" value="segmentName"/>
-                                                    <label>{{vari[0].BY_SEGMENT_NAME }}</label>
+                                                    <label>{{lang().BY_SEGMENT_NAME }}</label>
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <input id='mtbfReporting14' type="radio" [(ngModel)]="record.orderBy" name="orderBy"
                                                         value="defectCode"/>
-                                                    <label>{{vari[0].BY_DEFECT_CODE }}</label>
+                                                    <label>{{lang().BY_DEFECT_CODE }}</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -258,14 +258,14 @@
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <input id='mtbfReporting15' type="radio" [(ngModel)]="record.orderBy" name="orderBy" value="partNumber"/> 
-                                                    <label>{{vari[0].BY_PART_NUMBER }}</label>
+                                                    <label>{{lang().BY_PART_NUMBER }}</label>
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <input id='mtbfReporting16' type="radio" [(ngModel)]="record.orderBy" name="orderBy"
                                                         value="serialNumber"/>
-                                                    <label>{{vari[0].BY_SERIAL_NUMBER }}</label>
+                                                    <label>{{lang().BY_SERIAL_NUMBER }}</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -280,28 +280,28 @@
     </div>
 </div>
 
-<tip-download-file [vari]="vari[0]"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>
 
 <!-- Find Form -->
 
-<tip-part-number-find-form *ngIf="partNumberFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form> 
+<tip-part-number-find-form *ngIf="partNumberFindFormComponent.componentLoaded" [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form> 
 
 <tip-program-find-form *ngIf="programFindFormComponent.componentLoaded"
-    [lang]="vari[0]" (onOkClicked)="programFindFormGridClickOK($event)">
+    [lang]="lang()" (onOkClicked)="programFindFormGridClickOK($event)">
 </tip-program-find-form>
 
 <tip-commodity-find-form *ngIf="commodityFindFormComponent.componentLoaded"
-    [lang]="vari[0]" (onOkClicked)="commodityFindFormGridClickOK($event)">
+    [lang]="lang()" (onOkClicked)="commodityFindFormGridClickOK($event)">
 </tip-commodity-find-form>
 
 <tip-part-criticality-find-form *ngIf="partCriticalityFindForm.componentLoaded"
-    [lang]="vari[0]" (onOkClicked)="partCriticalityFindFormGridClickOK($event)"> 
+    [lang]="lang()" (onOkClicked)="partCriticalityFindFormGridClickOK($event)"> 
 </tip-part-criticality-find-form> 
 
 <tip-product-group-find-form *ngIf="productGroupFindForm.componentLoaded"
-    [lang]="vari[0]" (onOkClicked)="productGroupFindFormGridClickOK($event)"> 
+    [lang]="lang()" (onOkClicked)="productGroupFindFormGridClickOK($event)"> 
 </tip-product-group-find-form>
 
 <tip-model-number-find-form *ngIf="modelNumberFindForm.componentLoaded"
-    [lang]="vari[0]" (onOkClicked)="modelNumberFindFormGridClickOK($event)"> 
+    [lang]="lang()" (onOkClicked)="modelNumberFindFormGridClickOK($event)"> 
 </tip-model-number-find-form>

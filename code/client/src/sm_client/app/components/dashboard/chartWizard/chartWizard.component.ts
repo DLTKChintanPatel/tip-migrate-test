@@ -18,6 +18,7 @@ import * as lodash from 'lodash';
 import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
 import { Observable } from "rxjs";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'chart-wizard',
@@ -66,11 +67,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
 
         super.activate();
 
-        this.setLanguage();
-
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
 
         Globalize.addCultureInfo("en", {
             "messages": {
@@ -81,14 +78,12 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
             }
         });
 
-        if (this.vari) {
-            this.chartWizardGridConfig = this.getChartWizardGridConfig();
-            this.lang = this.vari[0];
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.chartWizardGridConfig = this.getChartWizardGridConfig();
             });
+        } else {
+            this.chartWizardGridConfig = this.getChartWizardGridConfig();
         }
 
         this.chartWizardGridContainer = 'chartWizardGridContainer';
@@ -103,14 +98,10 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         this.loadChartTypes();
     }
 
-    setLanguage(): void {
-        this.vari = this.angularDataService.returnLanguage();
-    }
-
     getChartWizardGridConfig(): TipGridConfig<DashboardResponseDTO> {
        
         let gridConfig = GridComponent.getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig.columns = this.chartWizardService.getChartWizardGridColumns(this.vari[0]);
+        gridConfig.columns = this.chartWizardService.getChartWizardGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "allowAdding": false,

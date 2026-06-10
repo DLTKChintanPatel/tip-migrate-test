@@ -39,7 +39,6 @@ export class TmEscalationFormView extends BaseComponentController implements OnI
     navigationService: NavigationService;
     newTmEscalationRecord: any;
     record: GSkillsToEmp;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -78,7 +77,7 @@ export class TmEscalationFormView extends BaseComponentController implements OnI
 
         this.tmEscalationFormViewService.updateTmEscalation(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.record.nextEscDateObject = this.record.nextEscDate ? dateToFrmtDateYyyyMmDd(this.record.nextEscDate) : null;
@@ -109,7 +108,7 @@ export class TmEscalationFormView extends BaseComponentController implements OnI
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

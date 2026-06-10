@@ -32,7 +32,7 @@
             </column>
         </property>
         <property name="ncsn" type="long">
-            <column name="NCSN" precision="10" scale="0" not-null="true">
+            <column name="NCSN" precision="10" scale="0">
                 <comment>NCSN value of the NC record responsible for the popup data </comment>
             </column>
         </property>

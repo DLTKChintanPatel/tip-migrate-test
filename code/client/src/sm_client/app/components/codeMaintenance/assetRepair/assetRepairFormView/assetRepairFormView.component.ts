@@ -153,7 +153,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
                 super.cleanup()
                 console.log("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && !this.allowNavigationOnSaveButtonEnabled && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -192,14 +192,14 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
             this.assetRepairFormViewService.getGTMasterRecord(params).subscribe(data => {
                 if (data) {
                     if (this.userData.gtData.stockRoomList.findIndex(item => item.gtype == data.gtype && item.stockRoom == data.stockRoom) == -1) {
-                        let warningMessage = this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION;
+                        let warningMessage = this.lang().CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             setTimeout(() => {
                                 $('#repairAssetNumber').focus();
                             }, 100);
                         });
                     } else if (this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T' && (data.gtype != this.userData.gtData.gtype || data.stockRoom != this.userData.gtData.stockRoom)) {
-                        let warningMessage = this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION;
+                        let warningMessage = this.lang().CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             setTimeout(() => {
                                 $('#repairAssetNumber').focus();
@@ -209,7 +209,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
                         this.record.gtype = data.gtype;
                     }
                 } else {
-                    let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER;
+                    let warningMessage = this.lang().PLEASE_ENTER_A_VALID_ASSET_NUMBER;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             $('#repairAssetNumber').focus();
@@ -285,7 +285,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     saveRecord () {
         let self = this;
         if (self.record.ncRequired == 'T' && !self.record.ncsn && (self.record.repairEndDate || self.record.repairedBy)){
-            let warningMessage = self.vari[0].NC_REQUIRED_FOR_ASSET_REPAIR;
+            let warningMessage = self.lang().NC_REQUIRED_FOR_ASSET_REPAIR;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (self.record.toolNum && self.record.toolNum != "" && self.record.repairStartDate) {
             TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]).
@@ -293,14 +293,14 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
                 self.saveData(self.record);
             });                
         } else if (!self.record.toolNum || self.record.toolNum == "") {
-            let warningMessage = self.vari[0].PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI;
+            let warningMessage = self.lang().PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 setTimeout(() => {
                     $('#toolClass').focus();
                 }, 100);
             });
         } else {
-            let warningMessage = self.vari[0].PLEASE_ENTER_A_DATE_REPAIR_STARTED_BEFORE_CONTINUING;
+            let warningMessage = self.lang().PLEASE_ENTER_A_DATE_REPAIR_STARTED_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 setTimeout(() => {
                     $('#repairStateDate').focus();
@@ -346,7 +346,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
                 console.log('saveUpdateAssetRepair: ', data);
                 this.allowNavigationOnSaveButtonEnabled = false;
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (!this.objectIsNullOrEmpty(data.failsList)) {
                     this.validateAssetRepairServerSide(data.failsList);
@@ -507,8 +507,8 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
         let mapFieldToTools: any = [];
         let preventList: any = [];
         this.fieldLabels = {
-            "workOrder": this.vari[0].WORK_ORDER,
-            "poNumber" : this.vari[0].PO_NUMBER
+            "workOrder": this.lang().WORK_ORDER,
+            "poNumber" : this.lang().PO_NUMBER
         };
 
         for (let field in fails) {
@@ -580,11 +580,21 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     }
 
     updateDmWhereUsedList(): void {
-        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
-        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
-        this.commentsAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.record.toolNum,
-            null, "Asset Repair Comments", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
+        const currentSettings = this.commentsAttachmentBar.settings();
+        this.commentsAttachmentSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.record.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.record.toolNum,
+                null, "Asset Repair Comments", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentsAttachmentSettings],
+            this.commentsAttachmentBar.attachmentService,
+            this.commentsAttachmentBar.lang()
+        );
     }
 }
 

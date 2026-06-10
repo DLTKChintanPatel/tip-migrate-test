@@ -27,7 +27,6 @@ import { CommonModule } from '@angular/common';
 export class ContractToProgramRelation extends ContractToProgramRelationCommonController implements OnInit, OnDestroy{
     contractToProgramRelationService: ContractToProgramRelationService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ContractToProgramRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,7 +42,6 @@ export class ContractToProgramRelation extends ContractToProgramRelationCommonCo
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.contractToProgramRelationService = contractToProgramRelationService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 

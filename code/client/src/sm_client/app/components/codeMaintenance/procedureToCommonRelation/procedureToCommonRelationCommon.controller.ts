@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { Router } from '@angular/router';import * as lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -23,7 +23,6 @@ export class ProcedureToCommonRelationCommonController extends BaseComponentCont
         this.angularDataService = tipSharedService.angularDataService;
         // Removed UI-Router reference - replaced with NavigationService
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
     
    getProcedureCodeRelData(procedureData: GtCommCodeReponseDTO) {

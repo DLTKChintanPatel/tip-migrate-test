@@ -47,10 +47,23 @@ public class EmailSendingService implements Callable<Boolean> {
 
     final static Logger logger = LogManager.getLogger(EmailSendingService.class);
 
-    
     private SendEmailInfoDTO emailInfoDto;
     private Session hibernateSession;
     private jakarta.mail.Session emailSession;
+
+    /*
+     * Spring Framework lesson — why this is NOT @Autowired:
+     *
+     * EmailSendingService is annotated @Service but every call site creates it
+     * with `new EmailSendingService(...)`. When you use `new`, the object is
+     * created by Java directly — Spring's container never sees it, never injects
+     * into it. @Autowired on a field only works when Spring creates the object.
+     *
+     * Solution: treat OAuthTokenService like the other dependencies here
+     * (NotificationService, EmailMsgWebDAO) — pass it via constructor from
+     * NotificationService, which IS Spring-managed and HAS @Autowired working.
+     */
+    private OAuthTokenService oAuthTokenService;
     
     public EmailSendingService() {
         
@@ -58,18 +71,22 @@ public class EmailSendingService implements Callable<Boolean> {
 
     //only hibernate session
     public EmailSendingService(SendEmailInfoDTO emailInfoDto, Session hibernateSession,
-                               NotificationService notificationService, NotificationTemplateService notificationTemplateService,  EmailMsgWebDAO emailMsgWebDAO ) {
+                               NotificationService notificationService, NotificationTemplateService notificationTemplateService,
+                               EmailMsgWebDAO emailMsgWebDAO, OAuthTokenService oAuthTokenService) {
         this.emailInfoDto = emailInfoDto;
         this.hibernateSession = hibernateSession;
+        this.oAuthTokenService = oAuthTokenService;
         getEmailSession(this.emailInfoDto.getEmailOptions());
         initializeEmailSendingServiceOrDao(notificationService, notificationTemplateService, emailMsgWebDAO);
     }
-    
+
     //No hibernate session, no email session
     public EmailSendingService(SendEmailInfoDTO emailInfoDto, NotificationService notificationService,
-                               NotificationTemplateService notificationTemplateService,  EmailMsgWebDAO emailMsgWebDAO) {
+                               NotificationTemplateService notificationTemplateService,
+                               EmailMsgWebDAO emailMsgWebDAO, OAuthTokenService oAuthTokenService) {
         this.emailInfoDto = emailInfoDto;
         this.hibernateSession = null;
+        this.oAuthTokenService = oAuthTokenService;
         getEmailSession(this.emailInfoDto.getEmailOptions());
         initializeEmailSendingServiceOrDao(notificationService, notificationTemplateService, emailMsgWebDAO);
     }
@@ -91,17 +108,54 @@ public class EmailSendingService implements Callable<Boolean> {
     }
     
     private void getEmailSession(TEmailOptions emailOptions) {
-        if(emailOptions != null) {
+        if (emailOptions == null) {
+            this.emailSession = null;
+            return;
+        }
+
+        /*
+         * Branch on authMethod. Using the constants from TEmailOptions avoids
+         * magic strings scattered across the codebase.
+         *
+         * null authMethod → BASIC path (backward compatibility — all existing
+         * rows in the DB have no authMethod key in their JSON, so they all
+         * default to Basic Auth unchanged. AC-4 satisfied.)
+         */
+        if (TEmailOptions.AUTH_METHOD_OAUTH.equalsIgnoreCase(emailOptions.authMethod)) {
+            try {
+                String accessToken;
+                if (TEmailOptions.OAUTH_PROVIDER_MICROSOFT.equalsIgnoreCase(emailOptions.oauthProvider)) {
+                    accessToken = oAuthTokenService.getMicrosoft365Token(emailOptions);
+                } else {
+                    throw new UnsupportedOperationException(
+                            "OAuth provider not yet supported: " + emailOptions.oauthProvider);
+                }
+                this.emailSession = NotificationService.createOAuthEmailSession(
+                        emailOptions.smtpServer,
+                        emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
+                        emailOptions.smtpUserName,
+                        accessToken
+                );
+                logger.info("OAuth email session created for server={}", emailOptions.smtpServer);
+            } catch (Exception e) {
+                // Do NOT fall back to Basic Auth silently — that would mask
+                // misconfiguration and violate the OAuth-only requirement (AC-1).
+                // Setting emailSession to null causes call() to return false,
+                // which logs a send failure in the email event viewer.
+                logger.error("Failed to create OAuth email session: {}", e.getMessage());
+                this.emailSession = null;
+            }
+        } else {
+            // Basic Auth — existing path, completely unchanged
             this.emailSession = NotificationService.createEmailSession(
                     emailOptions.smtpServer,
-                    emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(), 
+                    emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
                     emailOptions.smtpUserName,
-                    emailOptions.decryptPassword(emailOptions.smtpPwd), 
+                    emailOptions.decryptPassword(emailOptions.smtpPwd),
                     Boolean.parseBoolean(emailOptions.smtpUserAuth),
                     Boolean.parseBoolean(emailOptions.smtpUseTLS)
             );
-        } else {
-            this.emailSession = null;
+            logger.info("Basic Auth email session created for server={}", emailOptions.smtpServer);
         }
     }
 
@@ -253,6 +307,12 @@ public class EmailSendingService implements Callable<Boolean> {
     }
 
     private boolean validateSmtpConnection(jakarta.mail.Session session) {
+
+        // OAuth sessions use XOAUTH2 SASL — credentials are in the Authenticator,
+        // not in session properties. Skip Basic Auth pre-flight validation entirely.
+        if ("XOAUTH2".equalsIgnoreCase(session.getProperty("mail.smtp.sasl.mechanisms"))) {
+            return false;
+        }
 
         String connectionStatus = NotificationService.testSmtpConnection(
                 session.getProperty("mail.smtp.host"),

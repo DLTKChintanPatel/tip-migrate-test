@@ -27,7 +27,6 @@ export class ChangeDispositionFormView extends BaseComponentController implement
     domain: ChangeDispositionDomain;
     navigationService: NavigationService;
     record: CmChangeDisposition;
-    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
@@ -51,7 +50,7 @@ export class ChangeDispositionFormView extends BaseComponentController implement
 
     validationCheck() {
         if (!this.record.changeDisposition || !this.record.changeDisposition.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_CHANGE_DISPOSITION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ENTER_CHANGE_DISPOSITION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('Change_Disposition');
             });
             return true;
@@ -75,7 +74,7 @@ export class ChangeDispositionFormView extends BaseComponentController implement
                 if (data.message == "DUPLICATE_RECORD_IN_SAME_BU" || data.message == "DUPLICATE_RECORD_IN_OTHER_BU") {
                     let message = data.message;
                     this.warningMessage = this.getVariMessage(message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_DISPOSITION);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().CHANGE_DISPOSITION);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(() => {
                             this.doFocus("Change_Disposition");
@@ -101,7 +100,7 @@ export class ChangeDispositionFormView extends BaseComponentController implement
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

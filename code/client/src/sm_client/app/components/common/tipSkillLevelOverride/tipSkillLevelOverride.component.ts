@@ -1,5 +1,5 @@
 'use strict';
-import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
+import { OnInit, AfterViewInit, Component, ElementRef, Output, ViewChild, EventEmitter, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -28,7 +28,7 @@ const USER = new WeakMap();
     ]
 })
 export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
-    @Input() lang: any;
+    lang = input<any>();
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild("skillLevelOverrideAttachment") skillLevelOverrideAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("skillLevelOverride") skillLevelOverrideComponent: ElementRef;
@@ -40,7 +40,6 @@ export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
     skillLevelOverrideGridDataSource: TipGridDataSource<any>;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    vari: any[];
     skillLevelOverrideListGridData: GSkillLevelOverride[];
     userData: any;
     moduleType: string;
@@ -59,7 +58,6 @@ export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
         this.skillLevelOverrideGenericName = GRID_CONTAINERS_GENERIC_NAMES.SKILL_LEVEL_OVERRIDE_GENERIC_NAME;
 
         this.initAttachmentBars();
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -96,7 +94,7 @@ export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
         this.tipSkillLevelOverrideService.getGSkillLevelOverrideList(params).subscribe(data => {
             if (data?.message) {
                 let warningMessage = data.message;
-                this.messageDialogBoxService.show(this.vari[0][warningMessage] ? this.vari[0][warningMessage] : warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.lang()[warningMessage] ? this.lang()[warningMessage] : warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.skillLevelOverrideListGridData = data?.gSkillLevelOverrideList;
                 for (let item of this.skillLevelOverrideListGridData) {
@@ -120,7 +118,7 @@ export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
 
     getSkillLevelOverrideListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.skillLevelOverrideListGridContainer);
-        gridConfig.columns = this.tipSkillLevelOverrideService.getListGridColumns(this.lang);
+        gridConfig.columns = this.tipSkillLevelOverrideService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] =  {

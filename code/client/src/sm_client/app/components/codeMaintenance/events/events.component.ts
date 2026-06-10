@@ -34,7 +34,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class EventsComponent extends EventsCommonController implements OnInit, OnDestroy{
     eventsService: EventsService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: EventsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -48,7 +47,6 @@ export class EventsComponent extends EventsCommonController implements OnInit, O
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.eventsService = eventsService;
-        this.vari = this.angularDataService.returnLanguage();
         // Removed UI-Router reference - replaced with NavigationService
     }
 
@@ -68,8 +66,8 @@ export class EventsComponent extends EventsCommonController implements OnInit, O
     }
 
     reactivateSelectedRecord() : void {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].EVENTS);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().EVENTS);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

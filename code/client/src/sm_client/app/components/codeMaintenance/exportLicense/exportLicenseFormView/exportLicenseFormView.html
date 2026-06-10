@@ -1,41 +1,41 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.record" [subscribeEvents]="false" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="domain.record" [subscribeEvents]="false" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     
     <div id="specificCritDetailScreen" class=" white-bk" style="padding:20px">
         <div class="row">
             <div class="equal-margin col-md-6 col-sm-12">
-                <label class="wrap-lablel" style="width:170px;">{{vari[0].EXPORT_LICENSE}}</label>
+                <label class="wrap-lablel" style="width:170px;">{{lang().EXPORT_LICENSE}}</label>
                 <input id="elEL" type="text" maxlength="20" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.exportLicense" capitalize="true"
-                [disabled]="domain.readOnly" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].EXPORT_LICENSE, 'Export_License', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:0')" >
+                [disabled]="domain.readOnly" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().EXPORT_LICENSE, 'Export_License', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:0')" >
             </div>
         </div>
         <div class="row">
             <div class="equal-margin col-md-8 col-sm-12">
-                <label class="wrap-lablel" style="width:170px;">{{vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" style="width:170px;">{{lang().DESCRIPTION}}</label>
                 <input id="elDesc" type="text" maxlength="60" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.exportLicenseDesc"
-                [disabled]="domain.readOnly" autocomplete="off"  name="none" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:1')" />
+                [disabled]="domain.readOnly" autocomplete="off"  name="none" (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:1')" />
             </div>
         </div>
         <div class="row">
             <div class="equal-margin col-md-6 col-sm-12">
-                <label class="wrap-lablel" style="width:170px;">{{vari[0].ISSUING_AGENCY}}</label>
+                <label class="wrap-lablel" style="width:170px;">{{lang().ISSUING_AGENCY}}</label>
                 <input id="elIssuingAgency" type="text" maxlength="15" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.exportAgency" capitalize="true"
-                [disabled]="domain.readOnly" autocomplete="off"  name="none" (focus)="helpModalListener(vari[0].ISSUING_AGENCY, 'Issuing_Agency_Code', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:2')" />
+                [disabled]="domain.readOnly" autocomplete="off"  name="none" (focus)="helpModalListener(lang().ISSUING_AGENCY, 'Issuing_Agency_Code', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:2')" />
             </div>
         </div>
         <div class="row">
             <div class="equal-margin col-md-4 col-sm-12">
-                <label class="wrap-lablel" style="width:170px;">{{vari[0].DESTINATION_COUNTRY}}</label>
+                <label class="wrap-lablel" style="width:170px;">{{lang().DESTINATION_COUNTRY}}</label>
                 <input id="elDestinationCountry" type="text" maxlength="3" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.exportDestCountry" capitalize="true"
-                [disabled]="domain.readOnly" autocomplete="off"  name="none" (focus)="helpModalListener(vari[0].DESTINATION_COUNTRY, 'Destination_Country', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:3')" />
+                [disabled]="domain.readOnly" autocomplete="off"  name="none" (focus)="helpModalListener(lang().DESTINATION_COUNTRY, 'Destination_Country', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:3')" />
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].EXPORT_CLASSIFICATION_US}}</label>
+                    <label class="wrap-lablel">{{lang().EXPORT_CLASSIFICATION_US}}</label>
                     <input id="elExportClassificationUS" type="text" maxlength="50" class="form-control  has-feedback" maxlength="50" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="domain.readOnly"
-                        [(ngModel)]="domain.record.exportClassificationUs" (focus)="helpModalListener(vari[0].EXPORT_CLASSIFICATION_US, 'Export_Classification_US')" capitalize="true"
+                        [(ngModel)]="domain.record.exportClassificationUs" (focus)="helpModalListener(lang().EXPORT_CLASSIFICATION_US, 'Export_Classification_US')" capitalize="true"
                         name="none" autocomplete="off">
                         <span *ngIf="!domain.readOnly" (click)="openExportClassificationFindForm(true)"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
@@ -48,9 +48,9 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].EXPORT_CLASSIFICATION_UK}}</label>
+                    <label class="wrap-lablel">{{lang().EXPORT_CLASSIFICATION_UK}}</label>
                     <input id="elExportClassificationUK" type="text" maxlength="50" class="form-control  has-feedback" maxlength="50" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="domain.readOnly"
-                        [(ngModel)]="domain.record.exportClassificationUk" (focus)="helpModalListener(vari[0].EXPORT_CLASSIFICATION_UK, 'Export_Classification_UK')" capitalize="true"
+                        [(ngModel)]="domain.record.exportClassificationUk" (focus)="helpModalListener(lang().EXPORT_CLASSIFICATION_UK, 'Export_Classification_UK')" capitalize="true"
                         name="none" autocomplete="off">
                         <span *ngIf="!domain.readOnly" (click)="openExportClassificationFindForm(false)"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
@@ -62,7 +62,7 @@
         </div>
         <div class="row">
             <div class="equal-margin col-md-4 col-sm-12">
-                <label class="wrap-lablel" style="width:170px;">{{vari[0].DATE_PREPARED}}</label>
+                <label class="wrap-lablel" style="width:170px;">{{lang().DATE_PREPARED}}</label>
                 <tip-date-field
                     [elementId]="'datePreparedId'" 
                     [inputId]="'datePreparedInputId'"
@@ -71,14 +71,14 @@
                     class="form-control"
                     (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
                     showMessageInModal="true"
-                    (onFocusIn)="helpModalListener(vari[0].DATE_PREPARED, 'Date_Prepared', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:4')"
+                    (onFocusIn)="helpModalListener(lang().DATE_PREPARED, 'Date_Prepared', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:4')"
                     [(value)]="domain.record.exportDatePrepared">
                 </tip-date-field>
             </div>
         </div>
         <div class="row">
             <div class="equal-margin col-md-4 col-sm-12">
-                <label class="wrap-lablel" style="width:170px;">{{vari[0].LICENSE_VALID_UNTIL}}</label>
+                <label class="wrap-lablel" style="width:170px;">{{lang().LICENSE_VALID_UNTIL}}</label>
                 <tip-date-field
                     [elementId]="'licenseValidUntilId'" 
                     [inputId]="'licenseValidUntilInputId'"
@@ -87,7 +87,7 @@
                     class="form-control"
                     (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
                     showMessageInModal="true"
-                    (onFocusIn)="helpModalListener(vari[0].LICENSE_VALID_UNTIL, 'License_Valid_Until', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:5')"
+                    (onFocusIn)="helpModalListener(lang().LICENSE_VALID_UNTIL, 'License_Valid_Until', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:5')"
                     [(value)]="domain.record.exportDateValid">
                 </tip-date-field>
             </div>
@@ -96,23 +96,23 @@
         <div class="row margin-btn-rows">
             <div class="col-md-8 col-sm-12">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border">{{vari[0].LICENSE_TYPE}}</legend>
+                    <legend class="scheduler-border">{{lang().LICENSE_TYPE}}</legend>
                     <div class="col-md-8 col-sm-12">
                         <div class="row" id="radioset">
                             <div class="col-md-3 col-sm-6">
                                 <input type="radio" id="radio2" [(ngModel)]="domain.record.exportType" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="radio" value="P" [disabled]="domain.readOnly"
-                                (focus)="helpModalListener(vari[0].PERMANENT_EXPORT, 'License_Type_GB', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:6')" >
-                                <label>{{vari[0].PERMANENT_EXPORT}}</label>
+                                (focus)="helpModalListener(lang().PERMANENT_EXPORT, 'License_Type_GB', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:6')" >
+                                <label>{{lang().PERMANENT_EXPORT}}</label>
                             </div>
                             <div class="col-md-3 col-sm-6">
                                 <input type="radio" id="radio3" [(ngModel)]="domain.record.exportType" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="radio" value="T" [disabled]="domain.readOnly"
-                                (focus)="helpModalListener(vari[0].TEMPORARY_EXPORT, 'License_Type_GB', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:7')">
-                                <label>{{vari[0].TEMPORARY_EXPORT}}</label>
+                                (focus)="helpModalListener(lang().TEMPORARY_EXPORT, 'License_Type_GB', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:7')">
+                                <label>{{lang().TEMPORARY_EXPORT}}</label>
                             </div>
                             <div class="col-md-3 col-sm-6">
                                 <input type="radio" id="radio4" [(ngModel)]="domain.record.exportType" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="radio" value="I" [disabled]="domain.readOnly"
-                                (focus)="helpModalListener(vari[0].TEMPORARY_IMPORT, 'License_Type_GB', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:8')" >
-                                <label>{{vari[0].TEMPORARY_IMPORT}}</label>
+                                (focus)="helpModalListener(lang().TEMPORARY_IMPORT, 'License_Type_GB', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:8')" >
+                                <label>{{lang().TEMPORARY_IMPORT}}</label>
                             </div>
                         </div>
                     </div>
@@ -121,36 +121,36 @@
         </div>
         <div class="row">
             <div class="equal-margin col-md-6 col-sm-12">
-                <label class="wrap-lablel" style="width:170px;">{{vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}</label>
+                <label class="wrap-lablel" style="width:170px;">{{lang().PM_DDTC_APPLICANT_REGISTRANT_CODE}}</label>
                 <input id="elPMDDTCCode" type="text" maxlength="10" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.pmddtcCode" capitalize="true"
-                [disabled]="domain.readOnly" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE, 'PM_DDTC_App_Registrant_Code', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:9')" >
+                [disabled]="domain.readOnly" name="none" autocomplete="off" (focus)="helpModalListener(lang().PM_DDTC_APPLICANT_REGISTRANT_CODE, 'PM_DDTC_App_Registrant_Code', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:9')" >
             </div>
         </div>
         <div class="row">
             <div class="equal-margin col-md-4 col-sm-12">
-                <label class="wrap-lablel" style="width:170px;">{{vari[0].BUSINESS_UNIT}}</label>
+                <label class="wrap-lablel" style="width:170px;">{{lang().BUSINESS_UNIT}}</label>
                 <input id='exportLicenseFormView1' type="text" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.businessUnit" capitalize="true"
-                    readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:10')" >
+                    readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:10')" >
             </div>
         </div>
         <div class="row">
             <div class="equal-margin col-md-2 col-sm-6">
-                <button id='exportLicenseFormViewButton1' class="btn btn-md  btn-primary" (click)="auditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="objectIsEmpty(domain.currentSelectedRecord)">{{ vari[0].AUDIT_TRAIL }}</button>
+                <button id='exportLicenseFormViewButton1' class="btn btn-md  btn-primary" (click)="auditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="objectIsEmpty(domain.currentSelectedRecord)">{{ lang().AUDIT_TRAIL }}</button>
             </div>
             <div class="equal-margin col-md-3 col-sm-6">
-                <label class="wrap-lablel" style="width:170px;">{{vari[0].REVISION}}</label>
+                <label class="wrap-lablel" style="width:170px;">{{lang().REVISION}}</label>
                 <input id="elRevision" type="text" class="form-control"  [ngModel]="domain.record.revision"
-                    readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:11')" >
+                    readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().REVISION, 'Revision', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:11')" >
             </div>
             <div class="equal-margin col-md-4 col-sm-6">
-                <label class="wrap-lablel" style="width:170px;">{{vari[0].DATE_REVISED}}</label>
+                <label class="wrap-lablel" style="width:170px;">{{lang().DATE_REVISED}}</label>
                 <input id="elDateRevised" type="text" class="form-control" [ngModel]="domain.record.dateModified" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:12')" >
+                (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:12')" >
             </div>
             <div class="equal-margin col-md-3 col-sm-6 has-feedback">
-                <label class="wrap-lablel" style="width:170px;">{{vari[0].REVISED_BY}}</label>
+                <label class="wrap-lablel" style="width:170px;">{{lang().REVISED_BY}}</label>
                 <input id="elRevisedBy" type="text" class="form-control"  [ngModel]="domain.record.whoModified"
-                    readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:13')" >
+                    readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:13')" >
                 <span (click)="drilldownRevisedBy(domain.record.whoModified)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="glyphicon glyphicon-info-sign"></i>
                 </span>
@@ -159,15 +159,15 @@
         <div class="row">
             <div class="col-sm-12">
                 <dx-html-editor id='exportLicenseFormViewHTMLEditor1' #commentHtmlEditor [(value)]="domain.memoText" [readOnly]="domain.readOnly"
-                (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:15')"></dx-html-editor>
+                (onFocusIn)="helpModalListener(lang().COMMENTS, 'Comments', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:15')"></dx-html-editor>
             </div>
             <div class="col-sm-12">
                 <tip-attachment-bar 
                     #commentAttachment
-                    [vari]="vari"
+                    [lang]="lang()"
                     [(settings)]="commentAttachSettings"
                     (saveAttachmentGrp)="commentAttachmentSaveEvent($event)"
-                    (focus)="helpModalListener(vari[0].COMMENTS, 'Comments', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:16')"
+                    (focus)="helpModalListener(lang().COMMENTS, 'Comments', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:16')"
                 ></tip-attachment-bar>
             </div>
         </div>
@@ -180,19 +180,19 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vari[0].EXPORT_LICENSE_AUDIT_TRAIL}}</h5>
+                <h5 class="modal-title">{{lang().EXPORT_LICENSE_AUDIT_TRAIL}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-12">
-                        <label>{{ vari[0].EXPORT_LICENSE}}</label>
+                        <label>{{ lang().EXPORT_LICENSE}}</label>
                         <input id='exportLicenseFormView2' type="text" class="form-control" [ngModel]="domain.record.exportLicense"
-                            readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].EXPORT_LICENSE, 'Export_License', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:16')" >
+                            readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().EXPORT_LICENSE, 'Export_License', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:16')" >
                     </div>
                     <div class="col-md-3 col-sm-12">
-                        <label>{{ vari[0].REVISION}}</label>
+                        <label>{{ lang().REVISION}}</label>
                         <input id='exportLicenseFormView3' type="text" class="form-control" [ngModel]="currentSelecteAuditExportLicenseRecord?.revision"
-                            readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:17')" >
+                            readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().REVISION, 'Revision', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:17')" >
                     </div>
                     <div class="col-md-5 col-sm-12 pull-right">
                         <button id='exportLicenseFormViewButton2' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
@@ -209,25 +209,25 @@
                     <li id="exportLicenseTab" role="presentation" class="tablinks active" (click)="openTab($event, 'auditExportLicense')">
                         <a id="mtffresult" class="inner_tab wrap-lablel "
                             aria-controls="" (click)="auditSubTabChanged('exportLicense')">
-                            {{vari[0].EXPORT_LICENSE}}
+                            {{lang().EXPORT_LICENSE}}
                         </a>
                     </li>
                     <li id="partNumberRelTab" role="presentation" class="tablinks" (click)="openTab($event, 'auditTrailPartNumRel')">
                         <a id="mtffopnote" class="inner_tab wrap-lablel "
                             aria-controls="" (click)="auditSubTabChanged('partNumRel')">
-                            {{vari[0].PART_NUMBER_RELATION}}
+                            {{lang().PART_NUMBER_RELATION}}
                         </a>
                     </li>
                     <li id="loginIdRelTab" role="presentation" class="tablinks" (click)="openTab($event, 'auditTrailLoginIdRel')">
                         <a id="mtffrtraceability" (click)="auditSubTabChanged('loginIdRel')"
                             class="inner_tab wrap-lablel " aria-controls="">
-                            {{vari[0].LOGIN_ID_RELATION}}
+                            {{lang().LOGIN_ID_RELATION}}
                         </a>
                     </li>
                     <li id="countryCodeRelTab" role="presentation" class="tablinks" (click)="openTab($event, 'auditTrailCountryCodeRel')">
                         <a id="mtffquery" class="inner_tab wrap-lablel "
                             aria-controls="" (click)="auditSubTabChanged('countryCodeRel')">
-                            {{vari[0].COUNTRY_CODE_REL}}
+                            {{lang().COUNTRY_CODE_REL}}
                         </a>
                     </li>
                 </ul>
@@ -241,21 +241,21 @@
                                 [results]="auditExportLicenseGridData"
                                 [stateGenericName]="auditExportLicenseGridGenericeName"
                                 [gridHelper]="auditExportLicenseListGridHelper"
-                                [lang]="vari[0]">
+                                [lang]="lang()">
                             </tip-grid>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
                             <dx-html-editor id='exportLicenseFormViewHTMLEditor2' #auditCommentHtmlEditor [value]="auditMemoText" [readOnly]="true"
-                            (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:15')"></dx-html-editor>
+                            (onFocusIn)="helpModalListener(lang().COMMENTS, 'Comments', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:15')"></dx-html-editor>
                         </div>
                         <div class="col-sm-12">
                             <tip-attachment-bar
                                 #auditCommentAttachment
-                                [vari]="vari"
+                                [lang]="lang()"
                                 [(settings)]="auditCommentAttachSettings"
-                                (focus)="helpModalListener(vari[0].COMMENTS, 'Comments', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:16')"
+                                (focus)="helpModalListener(lang().COMMENTS, 'Comments', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:16')"
                             ></tip-attachment-bar>
                         </div>
                     </div>
@@ -270,7 +270,7 @@
                                 [results]="auditUpperPartNumRelList"
                                 [stateGenericName]="auditUpperLevelPartNumberGridGenericeName"
                                 [gridHelper]="auditUpperPartNumberListGridHelper"
-                                [lang]="vari[0]">
+                                [lang]="lang()">
                             </tip-grid>
                         </div>
                     </div>
@@ -283,7 +283,7 @@
                                 [results]="auditLowerPartNumRelList"
                                 [stateGenericName]="auditLowerLevelPartNumberGridGenericName"
                                 [gridHelper]="auditLowerPartNumberListGridHelper"
-                                [lang]="vari[0]">
+                                [lang]="lang()">
                             </tip-grid>
                         </div>
                     </div>
@@ -298,7 +298,7 @@
                                 [results]="auditLoginIdRelationListGridData"
                                 [stateGenericName]="auditLoginIdRelationGridGenericeName"
                                 [gridHelper]="auditLoginIdRelationListGridHelper"
-                                [lang]="vari[0]">
+                                [lang]="lang()">
                             </tip-grid>
                         </div>
                     </div>
@@ -314,18 +314,18 @@
                                 [results]="auditCountryCodeRelationList"
                                 [stateGenericName]="auditCountryCodeRelationGridGenericeName"
                                 [gridHelper]="auditCountryCodeListGridHelper"
-                                [lang]="vari[0]">
+                                [lang]="lang()">
                             </tip-grid>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button id='exportLicenseFormViewButton6' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                    <button id='exportLicenseFormViewButton6' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
-<tip-export-classification-find-form [lang]="vari[0]" (onOkClicked)="exportClassificationFindFormGridClickOK($event)"></tip-export-classification-find-form>
+<tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+<tip-export-classification-find-form [lang]="lang()" (onOkClicked)="exportClassificationFindFormGridClickOK($event)"></tip-export-classification-find-form>

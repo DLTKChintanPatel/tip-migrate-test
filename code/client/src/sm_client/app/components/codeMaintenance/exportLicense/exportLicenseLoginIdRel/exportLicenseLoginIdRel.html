@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="domain.record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     <div role="tabpanel" class="tab-pane active white-bk" id="tab_factoryCodeToLocation">
         <div class="row ">
             <div class="col-md-12">
@@ -13,7 +13,7 @@
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
                     <button id='exportLicenseLoginIdRelButton3' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()"
-                (click)="openLoginIdFindForm(null, false, true)">{{vari[0].INSERT_MULTIPLE}}</button> 
+                (click)="openLoginIdFindForm(null, false, true)">{{lang().INSERT_MULTIPLE}}</button> 
                 </div>
             </div>
         </div>
@@ -29,7 +29,7 @@
                         {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
                         {templateName: 'loginIdEditTemplate', template: loginIdEditTemplate},
                     ]"
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
@@ -58,4 +58,4 @@
     </div>
 </ng-template>
 
-<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

@@ -35,7 +35,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class ContractToLocationRelationQuery extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {
     contractToLocationRelationQueryService: ContractToLocationRelationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ContractToLocationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -53,7 +52,6 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
         this.domain = contractToLocationRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

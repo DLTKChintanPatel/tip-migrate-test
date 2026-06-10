@@ -47,7 +47,7 @@ export class LetterDistributionListComponent extends LetterDistributionCommonCon
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<LetterDistributionGridDataType, LetterDistributionDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.letterDistributionListService.getListGridColumns(this.vari[0]),
+            this.letterDistributionListService.getListGridColumns(this.lang()),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

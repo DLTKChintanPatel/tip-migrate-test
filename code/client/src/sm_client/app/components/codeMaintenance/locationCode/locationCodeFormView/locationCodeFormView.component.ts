@@ -39,7 +39,6 @@ export class LocationCodeFormView extends BaseComponentController implements OnI
     navigationService: NavigationService;
     newLocationCodeRecord: any;
     record: GLocationCodes;
-    vari: any[];
     readOnly: boolean;
     contactLoginFind: string;
 
@@ -68,7 +67,7 @@ export class LocationCodeFormView extends BaseComponentController implements OnI
 
     validationCheck() {
         if (!this.record.locateCode || !this.record.locateCode.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_LOCATION_CODE, MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ENTER_LOCATION_CODE, MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#locateCode').focus();
             })
             return true;
@@ -91,8 +90,8 @@ export class LocationCodeFormView extends BaseComponentController implements OnI
                 .subscribe( data => {
                     if ( data.message ) {
                         //DUPLICATE_RECORD_IN_OTHER_BU
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        warningMessage = warningMessage.replace("%1%", this.vari[0].LOCATION);
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                        warningMessage = warningMessage.replace("%1%", this.lang().LOCATION);
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.record = data.locCode;
@@ -115,7 +114,7 @@ export class LocationCodeFormView extends BaseComponentController implements OnI
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -78,7 +78,7 @@
     <ng-content></ng-content>
     
     <ng-container *ngIf="templates">
-        <ng-container *ngFor="let template of templates">
+        <ng-container *ngFor="let template of templates; trackBy: trackByIndex">
             <div *dxTemplate="let options of template.templateName">
                 <ng-template
                     [ngTemplateOutlet]="template.template"
@@ -88,9 +88,9 @@
         </ng-container>
     </ng-container>
 </dx-tree-list>
-<div id="{{treeListContainer}}recordNumInfo" class="recordNumInfoSelector" style="display:none" *ngIf="lang">
-    <p style="display: inline"> {{lang.RECORDS}}: </p><input id="{{treeListContainer}}recordNum" type="text"
+<div id="{{treeListContainer}}recordNumInfo" class="recordNumInfoSelector" style="display:none">
+    <p style="display: inline"> {{lang()?.RECORDS}}: </p><input id="{{treeListContainer}}recordNum" type="text"
         class="form-control input-sm" readonly style="display: inline; width: 70px;">
 </div>
 
-<tip-list-common-config [container]="treeListContainer" [listHelper]="treeHelper" [lang]="lang" listType="tree"></tip-list-common-config>
+<tip-list-common-config [container]="treeListContainer" [listHelper]="treeHelper" [lang]="lang()" listType="tree"></tip-list-common-config>

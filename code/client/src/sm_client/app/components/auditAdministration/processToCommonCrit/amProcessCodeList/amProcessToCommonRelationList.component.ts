@@ -27,7 +27,6 @@ export class ProcessToCommonRelationList extends BaseComponentController impleme
     processToCommonRelationListService: AmProcessToCommonRelationListService;
     domain: AmProcessToCommonRelationDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GProcessCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -43,8 +42,6 @@ export class ProcessToCommonRelationList extends BaseComponentController impleme
 
         this.domain = processToCommonRelationDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -54,7 +51,7 @@ export class ProcessToCommonRelationList extends BaseComponentController impleme
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GProcessCode, ProcessToCommonRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.processToCommonRelationListService.getListGridColumns(this.vari[0]), 
+            this.processToCommonRelationListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

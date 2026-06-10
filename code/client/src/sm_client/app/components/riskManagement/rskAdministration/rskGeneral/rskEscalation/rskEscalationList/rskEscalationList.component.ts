@@ -1,11 +1,8 @@
-'use strict';
-
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, computed, ChangeDetectionStrategy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RskEscalationListService } from './rskEscalationList.service';
 import {RskEscalationDomain, RskEscalationDomainEventTypes} from '../rskEscalation.domain';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
@@ -19,43 +16,49 @@ import { RskRecord } from 'src/sm_client/app/common/dataservice/domain/rskRecord
 	templateUrl: './rskEscalationList.html',
     standalone: true,
     imports: [GenericCodeMaintenanceListComponent],
-    
+    changeDetection: ChangeDetectionStrategy.OnPush
   })
-export class RskEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    rskEscalationListService: RskEscalationListService;
-    domain: RskEscalationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<RskRecord> = {};
-    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+export class RskEscalationList extends BaseComponentController implements OnInit, OnDestroy {
+    readonly codeMaintenanceListComponent = viewChild<GenericCodeMaintenanceListComponent>(GenericCodeMaintenanceListComponent);
 
-    constructor(rskEscalationListService: RskEscalationListService, angularDataService: AngularDataService,
-        rskEscalationDomain: RskEscalationDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("rskEscalationList", angularDataService, navigationService, rskEscalationDomain, tipSharedService, router);
+    gridInfo = computed<CodeMaintenanceGridInfo<RskRecord>>(() => {
+        const baseGridConfig = {
+            gridContainer: GRID_CONTAINERS_GENERIC_NAMES.RSK_ESCALATION_GRID_CONTAINER,
+            gridGenericName: GRID_CONTAINERS_GENERIC_NAMES.RSK_ESCALATION_GRID_GENERIC_NAME
+        };
 
-        this.rskEscalationListService = rskEscalationListService;
+        const listComp = this.codeMaintenanceListComponent();
+        const dataGrid = this.domain.dataGrid();
 
-        // Add your grid container and generic name.
-        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.RSK_ESCALATION_GRID_CONTAINER;
-        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RSK_ESCALATION_GRID_GENERIC_NAME;
+        // Guard: Check all dependencies before proceeding
+        if (!listComp || !dataGrid) {
+            return baseGridConfig;
+        }
 
-        this.domain = rskEscalationDomain;
-        this.angularDataService = angularDataService;
+        // All dependencies ready - prepare full grid config
+        return GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RskRecord, RskEscalationDomainEventTypes>(
+            baseGridConfig,
+            this.angularDataService,
+            this.domain,
+            listComp.changeSelectedRow.bind(listComp),
+            this.rskEscalationListService.getListGridColumns(this.lang()),
+            listComp.navToTab.bind(listComp)
+        );
+    });
 
-        this.vari = this.angularDataService.languageObject;
+    constructor(
+        readonly rskEscalationListService: RskEscalationListService,
+        angularDataService: AngularDataService,
+        readonly domain: RskEscalationDomain,
+        navigationService: NavigationService,
+        tipSharedService: TipSharedService,
+        router: Router
+    ) {
+        super("rskEscalationList", angularDataService, navigationService, domain, tipSharedService, router);
     }
-    
+
     ngOnInit(): void {
         super.onInit();
-    }
-    
-    ngAfterViewInit() {
-        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RskRecord, RskEscalationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.rskEscalationListService.getListGridColumns(this.vari[0]), 
-            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
     ngOnDestroy(): void {

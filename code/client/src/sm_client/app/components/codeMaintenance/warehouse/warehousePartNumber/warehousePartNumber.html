@@ -5,37 +5,37 @@
             <div class="col-md-4">
                 <div class="row">
                     <div class="col-md-6">
-                        <label>{{vari[0].PART_NUMBER_FILTER}}</label>
+                        <label>{{lang().PART_NUMBER_FILTER}}</label>
                     </div>
                     <div class="col-md-6">
                         <input id='warehousePartNumber1' type="text" class="form-control" [(ngModel)]="domain.partNumberFilter" (change)="onFilterChange()" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].PART_NUMBER_FILTER, 'Filter', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:0')" />
+                        (focus)="helpModalListener(lang().PART_NUMBER_FILTER, 'Filter', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:0')" />
                     </div>
                 </div>
             </div>
             <div class="col-md-2">
                 <button id='warehousePartNumberButton1' class="btn btn-primary" (click)="openMassUpdateModal()" [disabled]="isReadOnly()">
-                    {{vari[0].MASS_UPDATE}}
+                    {{lang().MASS_UPDATE}}
                 </button>
             </div>
             <div class="col-md-6">
                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                    <label class="wrap-label equal-margin">{{vari[0].ITEM_TYPE}}</label>
+                    <label class="wrap-label equal-margin">{{lang().ITEM_TYPE}}</label>
                     <div class="row equal-margin">
                         <div class="col-sm-4">
                             <label>
                                 <input id='warehousePartNumber2' type="radio" (change)="onFilterChange()" [(ngModel)]="domain.defaultItemType" value="E" [disabled]="isReadOnly()"
-                                (focus)="helpModalListener(vari[0].ENGINEERING, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:1')" /> {{vari[0].ENGINEERING }}</label>
+                                (focus)="helpModalListener(lang().ENGINEERING, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:1')" /> {{lang().ENGINEERING }}</label>
                         </div>
                         <div class="col-sm-4">
                             <label>
                                 <input id='warehousePartNumber3' type="radio" (change)="onFilterChange()" [(ngModel)]="domain.defaultItemType" value="M" [disabled]="isReadOnly()"
-                                (focus)="helpModalListener(vari[0].MANUFACTURING, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:2')" /> {{vari[0].MANUFACTURING }}</label>
+                                (focus)="helpModalListener(lang().MANUFACTURING, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:2')" /> {{lang().MANUFACTURING }}</label>
                         </div>
                         <div class="col-sm-4">
                             <label>
                                 <input id='warehousePartNumber4' type="radio" (change)="onFilterChange()" [(ngModel)]="domain.defaultItemType" value="R" [disabled]="isReadOnly()"
-                                (focus)="helpModalListener(vari[0].REPAIR, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:3')" /> {{vari[0].REPAIR }}</label>
+                                (focus)="helpModalListener(lang().REPAIR, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:3')" /> {{lang().REPAIR }}</label>
                         </div>
                     </div>
                 </div>
@@ -50,7 +50,7 @@
                 [gridConfig]="warehouseGridConfig" 
                 [results]="domain.warehousePartNumberData"
                 [stateGenericName]="warehouseGenericName" 
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [gridHelper]="gridHelper"
             >
             </tip-grid>
@@ -65,7 +65,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].WAREHOUSE_ITEM_RELEASE_MASS_UPDATE}}</h5>
+                <h5 class="modal-title text-center">{{lang().WAREHOUSE_ITEM_RELEASE_MASS_UPDATE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -73,36 +73,36 @@
                         <div class="row">
                             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                                 <label class="wrap-label equal-margin">
-                                    {{vari[0].DEFAULT_ITEM_TYPE}}</label>
+                                    {{lang().DEFAULT_ITEM_TYPE}}</label>
                                 <div class="row equal-margin">
                                     <div class="col-sm-4">
                                         <label>
                                             <input id='warehousePartNumber5' type="radio" [(ngModel)]="massUpdate.itemType" value="E" 
-                                            (focus)="helpModalListener(vari[0].ENGINEERING, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:4')" /> {{vari[0].ENGINEERING }}</label>
+                                            (focus)="helpModalListener(lang().ENGINEERING, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:4')" /> {{lang().ENGINEERING }}</label>
                                     </div>
                                     <div class="col-sm-4">
                                         <label>
                                             <input id='warehousePartNumber6' type="radio" [(ngModel)]="massUpdate.itemType" value="M" 
-                                            (focus)="helpModalListener(vari[0].MANUFACTURING, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:5')"/> {{vari[0].MANUFACTURING }}</label>
+                                            (focus)="helpModalListener(lang().MANUFACTURING, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:5')"/> {{lang().MANUFACTURING }}</label>
                                     </div>
                                     <div class="col-sm-4">
                                         <label>
                                             <input id='warehousePartNumber7' type="radio" [(ngModel)]="massUpdate.itemType" value="R" 
-                                            (focus)="helpModalListener(vari[0].REPAIR, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:6')" /> {{vari[0].REPAIR }}</label>
+                                            (focus)="helpModalListener(lang().REPAIR, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:6')" /> {{lang().REPAIR }}</label>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                                <label class="wrap-label equal-margin">{{ vari[0].TRACE_BY}}</label>
+                                <label class="wrap-label equal-margin">{{ lang().TRACE_BY}}</label>
                                 <div class="row equal-margin container">
                                     <div class="row">
                                         <div class="col-md-12">
                                             <dx-check-box id='warehousePartNumberCheckbox1' 
-                                                text="{{vari[0].DATE_CODE}}"
+                                                text="{{lang().DATE_CODE}}"
                                                 [(value)]="massUpdate.traceByDateCode" 
-                                                (focus)="helpModalListener(vari[0].TRACE_BY, 'Trace_By_group', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:7')" >
+                                                (focus)="helpModalListener(lang().TRACE_BY, 'Trace_By_group', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:7')" >
                                             >
                                             </dx-check-box>
                                         </div>
@@ -110,9 +110,9 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <dx-check-box id='warehousePartNumberCheckbox2' 
-                                                text="{{vari[0].TRACE_CODE}}"
+                                                text="{{lang().TRACE_CODE}}"
                                                 [(value)]="massUpdate.traceByTraceCode" 
-                                                (focus)="helpModalListener(vari[0].TRACE_BY, 'Trace_By_group', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:8')" 
+                                                (focus)="helpModalListener(lang().TRACE_BY, 'Trace_By_group', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:8')" 
                                             >
                                             </dx-check-box>
                                         </div>
@@ -120,9 +120,9 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <dx-check-box id='warehousePartNumberCheckbox3' 
-                                                text="{{vari[0].HEAT_CODE}}"
+                                                text="{{lang().HEAT_CODE}}"
                                                 [(value)]="massUpdate.traceByHeatCode"
-                                                (focus)="helpModalListener(vari[0].TRACE_BY, 'Trace_By_group', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:9')" 
+                                                (focus)="helpModalListener(lang().TRACE_BY, 'Trace_By_group', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:9')" 
                                             >
                                             </dx-check-box>
                                         </div>
@@ -134,12 +134,12 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='warehousePartNumberButton2' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
-                    <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
+                <button id='warehousePartNumberButton2' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{lang().CANCEL}}">
+                    <div class="fixed-length" style="width: 60px;">{{lang().CANCEL}}</div>
                 </button>
-                <button id='warehousePartNumberButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"
+                <button id='warehousePartNumberButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}"
                     (click)="massUpdateClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                    <div class="fixed-length" style="width: 30px;">{{lang().OK}}</div>
                 </button>
             </div>
         </div>

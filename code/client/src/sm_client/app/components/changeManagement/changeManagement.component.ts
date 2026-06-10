@@ -272,7 +272,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     getCmTypeListGridConfig () : TipGridConfig<CmType> {
         let gridConfig: TipGridConfig<CmType> = GridComponent.getGridDefaultConfig(this.cmTypeListGridContainer);
-        gridConfig.columns = this.changeManagementService.getCmTypeListGridColumns( this.vari[0] );
+        gridConfig.columns = this.changeManagementService.getCmTypeListGridColumns( this.lang() );
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onContentReady' );
@@ -420,7 +420,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     deleteCmRecord(): void {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == MESSAGE_DIALOG_BOX.YES) {
                 this.doDeleteRecord();
             }
@@ -458,7 +458,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     drilldownAssignedTo(): void {
         this.infoDrillDown.loadComponent()
             .then(element => {
-                element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
+                element.showInfoDrilldown(this.lang().ASSIGNED_TO, {
                     drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.getCmRecord().cmWhoResp,
                     businessUnit: this.userData.businessUnit
@@ -519,17 +519,17 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
         if(dateAndAssgnToList.length > 0 || assignToList.length > 0  || dateList.length > 0){         
             if(dateAndAssgnToList.length > 0){
-                validationMessage +=  this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
+                validationMessage +=  this.lang().DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
                                        + dateAndAssgnToList.toString() + "\n" ;
             }
     
             if(assignToList.length > 0){
-                validationMessage += this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
+                validationMessage += this.lang().ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
                                      + assignToList.toString() + "\n";
             }
     
             if(dateList.length > 0 ){
-                validationMessage += this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE + ":"
+                validationMessage += this.lang().DUE_DATE_REQUIRED_FOR_TASK_CODE + ":"
                                      + dateList.toString() + "\n";
             }
         }
@@ -604,7 +604,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     getLoginIdGridConfig (): TipGridConfig<GApprGroupsToLoginRel> {
         let gridConfig: TipGridConfig<GApprGroupsToLoginRel> = GridComponent.getGridDefaultConfig(this.loginIdContainer); //Load default config from Grid Component
-        gridConfig.columns = this.changeManagementService.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columns = this.changeManagementService.getLoginIdGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
@@ -916,7 +916,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.cancelReassignModal();
                 } else if (!data?.valid) {
-                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    this.warningMessage = this.lang().INVALID_REASSIGNMENT;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.cancelReassignModal();
                 } else {
@@ -932,7 +932,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                         if (data?.message) {
                             this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else if (data?.cmData) {
-                            let message = this.vari[0].CM_REASSIGNED_TO + " " + data.cmData.cmRecord?.cmWhoResp;
+                            let message = this.lang().CM_REASSIGNED_TO + " " + data.cmData.cmRecord?.cmWhoResp;
                             this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.domain.setCmData(data.cmData);
                             this.domain.setSelectedListRow(data.cmData.cmRecord);
@@ -1029,18 +1029,20 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             return false;
         }
 
-        let tabList: string[] = [ 'list', 'actionhistory', 'closure', 'approvals', 'processing' ];
-        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WCL' && !this.checkCurrentPage(tabList.splice(0, 3))) {
+        // Bug 2683285: previously used Array.splice which mutated the list and corrupted
+        // subsequent checks; also incorrectly disabled REVERSE on the Closure tab for WCL.
+        // REVERSE is now enabled on any process tab (anything except list/actionhistory)
+        // and the reverse target is derived from the current status in targetCmStatusForPage().
+        const nonProcessTabs: string[] = [ 'list', 'actionhistory' ];
+        if (this.checkCurrentPage(nonProcessTabs)) {
+            return false;
+        }
+        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T'
+                && (row.cmStatus === 'WCL' || row.cmStatus === 'WA' || row.cmStatus === 'WP')) {
             return true;
         }
-        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WA' && !this.checkCurrentPage(tabList.splice(0, 4))) {
-            return true;
-        }
-        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WP'  && !this.checkCurrentPage(tabList)) {
-            return true;
-        }
-        if ( this.domain.cmPwadmin.alwReverseRevisionClose === 'T' && row.cmStatus === 'CLS' &&
-                !this.checkCurrentPage(tabList.splice(0, 2)) && lodash.get(cmType, "alwRvrsFromCls", 'F') === 'T' ) {
+        if (this.domain.cmPwadmin.alwReverseRevisionClose === 'T' && row.cmStatus === 'CLS'
+                && lodash.get(cmType, "alwRvrsFromCls", 'F') === 'T') {
             return true;
         }
         return false;
@@ -1100,16 +1102,19 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     targetCmStatusForPage(): string {
-        if (this.checkCurrentPage([ 'identification' ])) {
-            return 'NEW';
-        } else if (this.checkCurrentPage([ 'processing' ])) {
-            return 'WP';
-        } else if (this.checkCurrentPage([ 'approvals' ])) {
-            return 'WA';
-        } else if (this.checkCurrentPage([ 'closure' ])) {
-            return 'WCL';
-        } else {
+        // Bug 2683285: reverse target is "one step back" in the CM lifecycle and must be
+        // driven by the current status, not the active tab. Previously the closure tab
+        // always targeted WCL, which meant a no-op reverse when the record was itself in WCL.
+        let row: ExtendedCmRecord = this.domain.getCmRecord();
+        if (!row) {
             return null;
+        }
+        switch (row.cmStatus) {
+            case 'WP':  return 'NEW';
+            case 'WA':  return 'WP';
+            case 'WCL': return 'WA';
+            case 'CLS': return 'WCL';
+            default:    return null;
         }
     }
 

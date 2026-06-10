@@ -21,7 +21,7 @@ import { listNullOrEmpty } from '../../../../utils/listUtils';
   import { dateToFrmtDate } from '../../../../utils/dateUtils';
 import { RoutingListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/routingListRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LoadResultObject } from 'devextreme/common/data';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
@@ -54,13 +54,8 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
         this.mdRoutingComponent = mdRoutingComponent;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingListService = mdRoutingListService;
-        this.vari = this.angularDataService.returnLanguage();
         this.gridListContainer = 'opRoutingGridListContainer';
         this.routingListGenericName = 'opRoutingListGenericName';
-
-        if ( !this.vari ) {
-            this.initLanguage();
-        }
 
         var self = this;
 
@@ -97,13 +92,12 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
 
           // Wait for ERP integration flag to be resolved before setting up grid
           this.mdRoutingComponent.isBUOracleERPIntegrated.then(() => {
-              if(this.vari){
-                  this.gridConfig = this.getRoutingListGridConfig();
-              }else{
+              if (isObjectNullOrEmpty(this.lang())) {
                   this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                      this.vari = this.tipSharedService.angularDataService.returnLanguage();
                       this.gridConfig = this.getRoutingListGridConfig();
                   });
+              } else {
+                  this.gridConfig = this.getRoutingListGridConfig();
               }
               this.setupGrid();
           });
@@ -112,7 +106,7 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
     getRoutingListGridConfig(): TipGridConfig<RoutingListRequestDTO> {
           let gridConfig = this.dataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
           //this.firstLoad = true;
-          gridConfig.columns = this.mdRoutingListService.getListGridColumns(this.vari[0], this.mdRoutingComponent.isBUOracleERPIntegratedValue);
+          gridConfig.columns = this.mdRoutingListService.getListGridColumns(this.lang(), this.mdRoutingComponent.isBUOracleERPIntegratedValue);
           gridConfig.columnAutoWidth = true;
           gridConfig.wordWrapEnabled = true;
 
@@ -206,8 +200,8 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
 
       performTaskAfterQuery() {
           let dataGrid = this.dataGrid.getGridInstance();
-          let columns = this.mdRoutingListService.getListGridColumns(this.vari[0], this.mdRoutingComponent.isBUOracleERPIntegratedValue);
-          let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
+          let columns = this.mdRoutingListService.getListGridColumns(this.lang(), this.mdRoutingComponent.isBUOracleERPIntegratedValue);
+          let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
           additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
           return additionalColumns;
       }

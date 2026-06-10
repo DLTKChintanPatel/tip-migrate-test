@@ -58,8 +58,8 @@ export class ChVoidComplaintDomain extends EventQueueService<ChVoidComplaintDoma
                 "title":    "LIST"
             },
             {
-                "name":     "form",
-                "url":      "form",
+                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url":      "formview",
                 "title":    "VOID_COMPLAINT"
             }
         ]

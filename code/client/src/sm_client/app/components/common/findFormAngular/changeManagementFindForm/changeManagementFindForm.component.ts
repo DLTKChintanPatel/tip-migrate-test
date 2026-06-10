@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,7 +26,7 @@ import { FindFormChangeManagementListRequestDTO } from 'src/sm_client/app/common
 })
 
 export class ChangeManagementFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: ChangeManagementFindFormDataType;
@@ -65,37 +65,37 @@ export class ChangeManagementFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'cmnumber',
-                caption:   this.lang.CM_NUMBER
+                caption:   this.lang()?.CM_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'cmSummary',
-                caption:   this.lang.SUMMARY
+                caption:   this.lang()?.SUMMARY
             },
             {
                 alignment: 'center',
                 dataField: 'cmType',
-                caption:   this.lang.CM_TYPE
+                caption:   this.lang()?.CM_TYPE
             },
             {
                 alignment: 'center',
                 dataField: 'cmStyle',
-                caption:   this.lang.CM_STYLE
+                caption:   this.lang()?.CM_STYLE
             },
             {
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption:   this.lang.PART_NUMBER
+                caption:   this.lang()?.PART_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'cmSupplier',
-                caption:   this.lang.SUPPLIER
+                caption:   this.lang()?.SUPPLIER
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption:   this.lang()?.BUSINESS_UNIT
             }
         ];
 
@@ -117,7 +117,7 @@ export class ChangeManagementFindFormComponent implements OnInit {
 
         this.angularDataService.findChangeManagement(params).subscribe(data => {
                 if (data?.message) {
-                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
                 } else {
                     this.gridInfo.gridData = data.changeManagementList;

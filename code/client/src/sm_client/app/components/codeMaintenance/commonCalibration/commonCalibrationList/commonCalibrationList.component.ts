@@ -43,7 +43,7 @@ export class CommonCalibrationListComponent extends CommonCalibrationCommonContr
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtCommCrit, CommonCalibrationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.commonCalibrationListService.getListGridColumns(this.vari[0]),
+            this.commonCalibrationListService.getListGridColumns(this.lang()),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 }

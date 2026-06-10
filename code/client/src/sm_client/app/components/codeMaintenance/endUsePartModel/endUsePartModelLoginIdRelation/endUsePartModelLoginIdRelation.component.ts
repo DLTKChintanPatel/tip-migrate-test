@@ -111,7 +111,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
 
     getEndUsePartModelLoginIdRelationGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.endUsePartModelLoginRelationListGridContainer);
-        gridConfig.columns = this.endUsePartModelLoginIdRelationService.getEndUsePartModelLoginIdRelationGridColumns( this.vari[0] );
+        gridConfig.columns = this.endUsePartModelLoginIdRelationService.getEndUsePartModelLoginIdRelationGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

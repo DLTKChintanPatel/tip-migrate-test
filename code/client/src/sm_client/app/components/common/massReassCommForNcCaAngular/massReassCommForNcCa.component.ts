@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, Output, EventEmitter, input } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -39,7 +39,7 @@ import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonc
     ]
 })
 export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
-    @Input() lang: any;
+    lang = input<any>();
     @Output() onOkClicked = new EventEmitter<any[]>();
     @Output() onCancelClicked = new EventEmitter<any[]>();
     name: string;
@@ -47,7 +47,6 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;
     documentsListContainer: string;
     userData: any;
-    vari: any;
     documentsListData: any[];
     documentsListGridConfig: TipGridConfig<any>;
     massCommentHeader: string;
@@ -100,7 +99,6 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         this.angularDataService = this.tipSharedService.angularDataService;
         this.documentsListContainer = 'documentsListContainer';
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.documentsListData = [];
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.enums = new Enums();
@@ -123,18 +121,18 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     initialize() {
         this.documentsListGridConfig = this.getDocumentsListGridConfig();
         this.massCommentHeader = this.moduleType === "NC" ? 
-                                    this.massProcessing ? this.lang.NC_MASS_PROCESS_REASSIGN :
-                                    this.massReversing ? this.lang.NC_MASS_REVERSE_REASSIGN :
-                                    this.lang.NC_MASS_COMMENT_REASSIGN : this.lang.CA_MASS_COMMENT_REASSIGN;
-        this.moduleDescLable = this.moduleType === "NC" ? this.lang.NC_DESC : this.lang.CA_DESC;
-        this.defaultAllAssignedToLbl = this.lang.DEFAULT_ALL_ASSIGNED_TO;
-        this.clearCommentLbl = this.lang.CLEAR_COMMENT;
+                                    this.massProcessing ? this.lang()?.NC_MASS_PROCESS_REASSIGN :
+                                    this.massReversing ? this.lang()?.NC_MASS_REVERSE_REASSIGN :
+                                    this.lang()?.NC_MASS_COMMENT_REASSIGN : this.lang()?.CA_MASS_COMMENT_REASSIGN;
+        this.moduleDescLable = this.moduleType === "NC" ? this.lang()?.NC_DESC : this.lang()?.CA_DESC;
+        this.defaultAllAssignedToLbl = this.lang()?.DEFAULT_ALL_ASSIGNED_TO;
+        this.clearCommentLbl = this.lang()?.CLEAR_COMMENT;
         this.actionHistText = "";
         this.descText = "";
         this.defaultAssignedTo = "";
         this.tagType = "I";
-        this.validationReportHeader = this.massProcessing ? this.lang.MASS_PROCESS_VALIDATION_REPORT : this.lang.MASS_REVERSE_VALIDATION_REPORT;
-        this.validationReporTitle = this.massProcessing ? this.lang.MULTIPLE_NC_NOT_PROCESSED : this.lang.MULTIPLE_NC_NOT_REVERSED;
+        this.validationReportHeader = this.massProcessing ? this.lang()?.MASS_PROCESS_VALIDATION_REPORT : this.lang()?.MASS_REVERSE_VALIDATION_REPORT;
+        this.validationReporTitle = this.massProcessing ? this.lang()?.MULTIPLE_NC_NOT_PROCESSED : this.lang()?.MULTIPLE_NC_NOT_REVERSED;
         this.validationReportGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MASS_VALIDATION_REPORT_GRID_CONTAINER;
         this.validationReportGridConfig = this.getValidationReportGridConfig();
         this.validationReportGridData = [];
@@ -156,7 +154,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     getDocumentsListGridConfig() {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.documentsListContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.getDocumentsListGridColumns(this.lang);
+        gridConfig['columns'] = this.getDocumentsListGridColumns(this.lang());
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": true,
@@ -179,7 +177,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         gridConfig.onRowUpdating = (e: RowUpdatingEvent<MassReassCommNcCaRequestObj, MassReassCommNcCaRequestObj>) => {
             // TODO: Fix hlog usage - $log.info( 'onRowUpdating', e );
             if ((this.moduleType == "NC" && isNullOrEmpty(e.newData.ncWhoResp)) || (this.moduleType == "CA" && isNullOrEmpty(e.newData.caWhoResp))) {
-                this.warningMessage = this.lang.ENTER_VALID_LOGINID_OR_APPROVAL_GROUP;
+                this.warningMessage = this.lang()?.ENTER_VALID_LOGINID_OR_APPROVAL_GROUP;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 e.cancel = Promise.resolve(true);
             }
@@ -193,11 +191,11 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
                     if ( data.message ) {
                         if ( data.message.includes( "INVALID" ) ) {
                             e.component.cancelEditData();
-                            this.warningMessage = this.lang.ENTER_VALID_LOGINID;
+                            this.warningMessage = this.lang()?.ENTER_VALID_LOGINID;
                             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else if ( data.message.includes( "INVALID_APPR_GROUP" ) ) {
                             e.component.cancelEditData();
-                            this.warningMessage = this.lang.ENTER_VALID_APPROVAL_GROUP;
+                            this.warningMessage = this.lang()?.ENTER_VALID_APPROVAL_GROUP;
                             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                         return Promise.resolve(true);
@@ -306,7 +304,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
                     this.validationReportGridData = data.validationReportList;
                     this.validationReportGridData.forEach(record => {
                         record.continue = false;
-                        record.message = this.lang[record.message] ? this.lang[record.message] : record.message;
+                        record.message = this.lang()?.[record.message] ? this.lang()?.[record.message] : record.message;
                     });
                     showModal(this.validationReport.nativeElement);
                 } else {
@@ -350,7 +348,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
             } else {
                 return this.angularDataService.validateAssignToData(params, true).subscribe(data => {
                     if (data.message) {
-                        this.warningMessage = this.lang[data.message] || data.message;
+                        this.warningMessage = this.lang()?.[data.message] || data.message;
                         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         $("#newAssigneeId").css("border-color", "");
@@ -377,7 +375,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         };
         this.angularDataService.getApprGroupsIds(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.lang[data.message] || data.message;
+                this.warningMessage = this.lang()?.[data.message] || data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.approvalGroupRelOverview && data.approvalGroupRelOverview.length > 0) {
@@ -386,7 +384,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
                     this.approvalLoginIdsListGridData = data.approvalGroupRelOverview;
                     showModal(this.approvalLoginIds.nativeElement);
                 } else {
-                    this.warningMessage = this.lang["INVALID_APPROVAL_SETUP"] || "INVALID_APPROVAL_SETUP";
+                    this.warningMessage = this.lang()?.["INVALID_APPROVAL_SETUP"] || "INVALID_APPROVAL_SETUP";
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
@@ -396,7 +394,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     getApprovalLoginIdsListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.approvalLoginIdsListGridContainer); //Load default config from Grid Component
         gridConfig.columns = [];
-        gridConfig.columns = this.getApprovalLoginIdsListGridColumns(this.lang);
+        gridConfig.columns = this.getApprovalLoginIdsListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 320;
@@ -484,7 +482,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         } else if (value == value.toLowerCase()) {
             return null;
         } else {
-            return this.lang.INVALID_MIXED;
+            return this.lang()?.INVALID_MIXED;
         }
     }
 
@@ -525,7 +523,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
 
     getValidationReportGridConfig(): TipGridConfig<ExtendedValidationReportDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.validationReportGridContainer);
-        gridConfig.columns = this.getValidationReportGridColumns(this.lang);
+        gridConfig.columns = this.getValidationReportGridColumns(this.lang());
         gridConfig.editing = {
             "mode":          "cell",
             "allowUpdating": true
@@ -574,7 +572,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
                 let index: number = recordsToBeUpdated.findIndex(record => record.ncNumber == row.ncNumber);
                 if (index == -1) {
                     let ncRecord: MassReassCommNcCaRequestObj = this.documentsListData.find(record => record.ncNumber == row.ncNumber);
-                    if (row.message == this.lang.THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED) {
+                    if (row.message == this.lang()?.THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED) {
                         ncRecord.autoClose = true;
                     }
                     ncRecord.userAcceptedAllWarnings = true;

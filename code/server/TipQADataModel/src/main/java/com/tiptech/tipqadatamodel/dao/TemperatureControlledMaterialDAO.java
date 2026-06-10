@@ -763,13 +763,14 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
        return locateCodeList;
    }
 
+    //Returns host inventory rows from both G_LOT_TRANSACTIONS and G_SN_TRANSACTIONS as a single list.
    public List<GLotTransactions> getGLotTransactionsList(QueryOptionsDTO qOptions, String businessUnit) {
            List<GLotTransactions> queryList  = new ArrayList<>();
            Session session = sessionFactory.getCurrentSession();
 
-           StringBuilder sql = new StringBuilder(1024);
+           StringBuilder sql = new StringBuilder(2048);
 
-           sql.append("SELECT G_LOT_TRANSACTIONS.G_LOT_TRANSACTIONS_PK, \n");
+           sql.append("SELECT G_LOT_TRANSACTIONS.PK, \n");
            sql.append("G_LOT_TRANSACTIONS.HOST_ORGANIZATION, \n");
            sql.append("G_LOT_TRANSACTIONS.BUSINESS_UNIT, \n");
            sql.append("G_LOT_TRANSACTIONS.WAREHOUSE, \n");
@@ -784,6 +785,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
            sql.append("G_LOT_TRANSACTIONS.PROJECT_ID, \n");
            sql.append("G_LOT_TRANSACTIONS.LOCATOR, \n");
            sql.append("G_LOT_TRANSACTIONS.LOT_NUMBER, \n");
+           sql.append("G_LOT_TRANSACTIONS.SERIALNUM, \n");
            sql.append("G_LOT_TRANSACTIONS.EXPIRATION_DATE, \n");
            sql.append("G_LOT_TRANSACTIONS.PLANNING_GROUP, \n");
            sql.append("G_LOT_TRANSACTIONS.TRANSACTION_QUANTITY, \n");
@@ -792,8 +794,27 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
            sql.append("G_LOT_TRANSACTIONS.RAW_INV, \n");
            sql.append("G_LOT_TRANSACTIONS.SUB_INV, \n");
            sql.append("G_LOT_TRANSACTIONS.COM_STOCK_INV, \n");
-           sql.append("G_LOT_TRANSACTIONS.COMMON_STOCK_FL \n");
-           sql.append("FROM G_LOT_TRANSACTIONS \n");
+           sql.append("G_LOT_TRANSACTIONS.COMMON_STOCK_FL, \n");
+           sql.append("G_LOT_TRANSACTIONS.SOURCE_TYPE \n");
+           sql.append("FROM ( \n");
+           sql.append("    SELECT G_LOT_TRANSACTIONS_PK AS PK, HOST_ORGANIZATION, BUSINESS_UNIT, WAREHOUSE, \n");
+           sql.append("           PART_NUMBER, PART_DESC, UNIT_OF_MEASURE, PART_REVISION, LOCATOR_ID, \n");
+           sql.append("           LOCATION_DESCRIPTION, \"ROW\", RACK, PROJECT_ID, LOCATOR, \n");
+           sql.append("           LOT_NUMBER, CAST(NULL AS VARCHAR(40)) AS SERIALNUM, \n");
+           sql.append("           EXPIRATION_DATE, PLANNING_GROUP, TRANSACTION_QUANTITY, HOST_LAST_IMPORT_DATE, \n");
+           sql.append("           INV_ABREV, RAW_INV, SUB_INV, COM_STOCK_INV, COMMON_STOCK_FL, \n");
+           sql.append("           'LOT' AS SOURCE_TYPE \n");
+           sql.append("    FROM G_LOT_TRANSACTIONS \n");
+           sql.append("    UNION ALL \n");
+           sql.append("    SELECT G_SN_TRANSACTIONS_PK AS PK, HOST_ORGANIZATION, BUSINESS_UNIT, WAREHOUSE, \n");
+           sql.append("           PART_NUMBER, PART_DESC, UNIT_OF_MEASURE, PART_REVISION, LOCATOR_ID, \n");
+           sql.append("           LOCATION_DESCRIPTION, \"ROW\", RACK, PROJECT_ID, LOCATOR, \n");
+           sql.append("           LOT_NUMBER, SERIALNUM, \n");
+           sql.append("           CAST(NULL AS DATE) AS EXPIRATION_DATE, PLANNING_GROUP, TRANSACTION_QUANTITY, \n");
+           sql.append("           HOST_LAST_IMPORT_DATE, INV_ABREV, RAW_INV, SUB_INV, COM_STOCK_INV, COMMON_STOCK_FL, \n");
+           sql.append("           'SN' AS SOURCE_TYPE \n");
+           sql.append("    FROM G_SN_TRANSACTIONS \n");
+           sql.append(") G_LOT_TRANSACTIONS \n");
            sql.append("WHERE G_LOT_TRANSACTIONS.BUSINESS_UNIT = :busUnit  \n");
 
            for ( String crit : qOptions.getCriteria() ) {
@@ -834,15 +855,17 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
             gLotTransaction.setProjectId((item[12] != null ? ((BigDecimal) item[12]).longValue() : null));
             gLotTransaction.setLocator((String) item[13]);
             gLotTransaction.setLotNumber((String) item[14]);
-            gLotTransaction.setExpirationDate((Date) item[15]);
-            gLotTransaction.setPlanningGroup((String) item[16]);
-            gLotTransaction.setTransactionQuantity((BigDecimal) item[17]);
-            gLotTransaction.setHostLastImportDate((Date) item[18]);
-            gLotTransaction.setInvAbbr((String) item[19]);
-            gLotTransaction.setRawInv((String) item[20]);
-            gLotTransaction.setSubInv((String) item[21]);
-            gLotTransaction.setComStockInv((String) item[22]);
-            gLotTransaction.setCommonStockFl((String) item[23]);
+            gLotTransaction.setSerialnum((String) item[15]);
+            gLotTransaction.setExpirationDate((Date) item[16]);
+            gLotTransaction.setPlanningGroup((String) item[17]);
+            gLotTransaction.setTransactionQuantity((BigDecimal) item[18]);
+            gLotTransaction.setHostLastImportDate((Date) item[19]);
+            gLotTransaction.setInvAbbr((String) item[20]);
+            gLotTransaction.setRawInv((String) item[21]);
+            gLotTransaction.setSubInv((String) item[22]);
+            gLotTransaction.setComStockInv((String) item[23]);
+            gLotTransaction.setCommonStockFl((String) item[24]);
+            gLotTransaction.setSourceType((String) item[25]);
 
             queryList.add(gLotTransaction);
        }

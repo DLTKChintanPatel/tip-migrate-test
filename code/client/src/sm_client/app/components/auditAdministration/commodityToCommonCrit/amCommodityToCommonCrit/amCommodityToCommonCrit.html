@@ -3,24 +3,24 @@
     <div id="" class="white-bk">
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button id='amCommodityToCommonCritButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="isScreenReadOnly || relationDataEdited || !canEditRelationRecordBasedOnBu(domain.currentCommodityCodeData?.businessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button id='amCommodityToCommonCritButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="isScreenReadOnly || relationDataEdited || !canEditRelationRecordBasedOnBu(domain.currentCommodityCodeData?.businessUnit)" (click)="openCommonCritQueryModal()">{{lang().INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
-                    <button id='amCommodityToCommonCritButton2' class="btn" attr.title="{{vari[0].NEW}}"
+                    <button id='amCommodityToCommonCritButton2' class="btn" attr.title="{{lang().NEW}}"
                             [disabled]="(!domain.getCurrentCommodityCodeData() || relationDataEdited || isScreenReadOnly) || !canEditRelationRecordBasedOnBu(domain.currentCommodityCodeData?.businessUnit)"
                             (click)="addCommodityCommonCrit()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button id='amCommodityToCommonCritButton3' class="btn" attr.title="{{vari[0].DELETE}}"
+                    <button id='amCommodityToCommonCritButton3' class="btn" attr.title="{{lang().DELETE}}"
                             [disabled]="(!domain.getCurrentCommodityCodeData() || relationDataEdited  || isScreenReadOnly) || (userData.businessUnit != currentSelectedRecord.businessUnit)"
                             (click)="openDeleteConfirmationModal()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button id='amCommodityToCommonCritButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!relationDataEdited || isScreenReadOnly" (click)="saveCommodityToCommonCritData()">
+                    <button id='amCommodityToCommonCritButton4' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!relationDataEdited || isScreenReadOnly" (click)="saveCommodityToCommonCritData()">
                         <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button id='amCommodityToCommonCritButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!relationDataEdited || isScreenReadOnly" (click)="rowCancelChanges()">
+                    <button id='amCommodityToCommonCritButton5' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!relationDataEdited || isScreenReadOnly" (click)="rowCancelChanges()">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>
                 </div>
@@ -33,7 +33,7 @@
                     [gridConfig]="amCommodityToCommonCritGridConfig"
                     [results]="amCommodityToCommonCritListGridData"
                     [stateGenericName]="amCommodityToCommonCritListGridGenericName"
-                    [lang]="vari[0]" 
+                    [lang]="lang()" 
                     [gridHelper]="gridHelper"
                     [templates]="[
                         {templateName: 'critCodeViewTemplate', template: critCodeViewTemplate},
@@ -53,7 +53,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='amCommodityToCommonCritButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                <button id='amCommodityToCommonCritButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}">
                     <div class="fixed-length" style="width: 30px;">OK</div>
                 </button>
             </div>
@@ -83,4 +83,4 @@
     </div>
 </ng-template>
 
-<tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+<tip-common-criteria-find-form [lang]="lang()" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>

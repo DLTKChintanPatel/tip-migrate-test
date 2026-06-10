@@ -46,7 +46,6 @@ import { DxCheckBoxModule } from 'devextreme-angular';
   })
 export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AmSpecificCriteriaDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -67,7 +66,6 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
         this.angularDataService = angularDataService;
         this.domain = amSpecificCriteriaDomain;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
         this.siteCodeList = [];
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
@@ -115,7 +113,7 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'amSpecificCriteriaList: ', data );
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.amCriteriaList;

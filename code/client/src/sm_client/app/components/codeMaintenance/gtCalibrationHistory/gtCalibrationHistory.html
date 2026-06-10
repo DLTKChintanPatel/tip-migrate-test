@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{ vari[0].CALIBRATION_HISTORY}}</h4>
+            <h4>{{ lang().CALIBRATION_HISTORY}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
@@ -15,10 +15,10 @@
     <div class="row" (keyup)="$event.keyCode == 13 && triggerReport()">
         <div class="col-md-7 col-sm-12">  
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" attr.title="{{vari[0].DATE_NEXT_CALIBRATION_DUE}}">{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</legend>
+                <legend class="scheduler-border" attr.title="{{lang().DATE_NEXT_CALIBRATION_DUE}}">{{lang().DATE_NEXT_CALIBRATION_DUE}}</legend>
                 <div class="row">
                     <div class="col-md-6">
-                        <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().FROM}}">{{lang().FROM}}</label>
                         <tip-date-field  
                             [elementId]="'calibrationDueFromId'"
                             [inputId]="'calibrationDueFromInputId'"
@@ -27,11 +27,11 @@
                             max="9999-12-31"
                             [(value)]="record.dateCreatedFrom" 
                             [readOnly]="screenIsViewOnly" 
-                            (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Next_Calibration_Due', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:0')">
+                            (onFocusIn)="helpModalListener(lang().FROM, 'Date_Next_Calibration_Due', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:0')">
                         </tip-date-field>
                     </div>
                     <div class="col-md-6">
-                        <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().TO}}">{{lang().TO}}</label>
                         <tip-date-field  
                             [elementId]="'calibrationDueToId'"
                             [inputId]="'calibrationDueToInputId'"
@@ -40,24 +40,24 @@
                             max="9999-12-31"
                             [(value)]="record.dateCreatedTo" 
                             [readOnly]="screenIsViewOnly" 
-                            (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Next_Calibration_Due', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:1')">
+                            (onFocusIn)="helpModalListener(lang().TO, 'Date_Next_Calibration_Due', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:1')">
                         </tip-date-field>
                     </div>
                 </div>
             </fieldset>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().ASSET_NUMBER}}">{{lang().ASSET_NUMBER}}</label>
                     <input id='gtCalibrationHistory1' type="text" [disabled] = "screenIsViewOnly" class="form-control" name="none" autocomplete="off" [(ngModel)]="record.toolNum" capitalize = "true"
-                        (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:2')" >
+                        (focus)="helpModalListener(lang().ASSET_NUMBER, 'Asset_Number', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:2')" >
                     <span (click)="openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" attr.title="{{vari[0].CATEGORY_CODE}}">{{vari[0].CATEGORY_CODE}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().ASSET_CATEGORY}}">{{lang().ASSET_CATEGORY}}</label>
                     <input id='gtCalibrationHistory2' type="text" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.category" name="none" autocomplete="off" capitalize = "true"
-                        (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Category_Code', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:3')" >
+                        (focus)="helpModalListener(lang().ASSET_CATEGORY, 'Category_Code', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:3')" >
                     <span (click)="openAssetCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -65,17 +65,17 @@
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM_LOCATION}}">{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().STOCK_ROOM_LOCATION}}">{{lang().STOCK_ROOM_LOCATION}}</label>
                     <input id='gtCalibrationHistory3' type="text" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.location" name="none" autocomplete="off" capitalize = "true"
-                        (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:4')" >
+                        (focus)="helpModalListener(lang().STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:4')" >
                     <span (click)="openStockRoomLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" attr.title="{{vari[0].ASSET_STATUS}}">{{vari[0].ASSET_STATUS}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().ASSET_STATUS}}">{{lang().ASSET_STATUS}}</label>
                     <input id='gtCalibrationHistory4' type="text" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.gtStatusCode" name="none" autocomplete="off" capitalize = "true"
-                        (focus)="helpModalListener(vari[0].ASSET_STATUS, 'ASSET_STATUS', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:5')" >
+                        (focus)="helpModalListener(lang().ASSET_STATUS, 'ASSET_STATUS', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:5')" >
                     <span (click)="openAssetStatusFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -83,9 +83,9 @@
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().WORK_CENTER}}">{{lang().WORK_CENTER}}</label>
                     <input id='gtCalibrationHistory5' type="text" [disabled] = "screenIsViewOnly" class="form-control" list="workCenterMRUList" [(ngModel)]="record.workCenter" name="none" autocomplete="off" capitalize = "true"
-                        (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:6')" >
+                        (focus)="helpModalListener(lang().WORK_CENTER, 'Work_Center', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:6')" >
                     <datalist id="workCenterMRUList">
                         <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
                     </datalist>
@@ -94,9 +94,9 @@
                     </span>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" attr.title="{{vari[0].LOCATION_CODE}}">{{vari[0].LOCATION_CODE}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().LOCATION_CODE}}">{{lang().LOCATION_CODE}}</label>
                     <input id='gtCalibrationHistory6' type="text" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.locationCode" name="none" autocomplete="off" capitalize = "true"
-                        (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:7')">
+                        (focus)="helpModalListener(lang().LOCATION_CODE, 'Location_Code', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:7')">
                     <span (click)="openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -104,17 +104,17 @@
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" attr.title="{{vari[0].TOOL_TYPE}}">{{vari[0].ASSET_TYPE}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().TOOL_TYPE}}">{{lang().ASSET_TYPE}}</label>
                     <input id='gtCalibrationHistory7' type="text" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.gtype" name="none" autocomplete="off" capitalize = "true"
-                        (focus)="helpModalListener(vari[0].ASSET_TYPE, 'ASSET_TYPE', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:8')">
+                        (focus)="helpModalListener(lang().ASSET_TYPE, 'ASSET_TYPE', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:8')">
                     <span (click)="openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().STOCK_ROOM}}">{{lang().STOCK_ROOM}}</label>
                     <input id='gtCalibrationHistory8' type="text" class="form-control" [disabled] = "screenIsViewOnly" [(ngModel)]="record.stockRoom" name="none" autocomplete="off" capitalize = "true" maxlength = "2"
-                        (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:9')">
+                        (focus)="helpModalListener(lang().STOCK_ROOM, 'Stock_Room_Global', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:9')">
                     <span (click)="openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -125,47 +125,47 @@
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" attr.title="{{vari[0].GROUP_BY}}">{{vari[0].GROUP_BY}}</legend>
+                        <legend class="scheduler-border" attr.title="{{lang().GROUP_BY}}">{{lang().GROUP_BY}}</legend>
                         <div class="row">
                             <div class="col-md-12">
                                 <input id='gtCalibrationHistory9' type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="AN"
-                                    (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:10')" />
-                                <label>{{vari[0].ASSET_NUMBER}}</label>
+                                    (focus)="helpModalListener(lang().ASSET_NUMBER, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:10')" />
+                                <label>{{lang().ASSET_NUMBER}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <input id='gtCalibrationHistory10' type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="DLC"
-                                    (focus)="helpModalListener(vari[0].DATE_LAST_CALIBRATED, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:11')" />
-                                <label>{{vari[0].DATE_LAST_CALIBRATED}}</label>
+                                    (focus)="helpModalListener(lang().DATE_LAST_CALIBRATED, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:11')" />
+                                <label>{{lang().DATE_LAST_CALIBRATED}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <input id='gtCalibrationHistory11' type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="DC"
-                                    (focus)="helpModalListener(vari[0].DATE_COMPLETED, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:12')"/>
-                                <label>{{vari[0].DATE_COMPLETED}}</label>
+                                    (focus)="helpModalListener(lang().DATE_COMPLETED, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:12')"/>
+                                <label>{{lang().DATE_COMPLETED}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <input id='gtCalibrationHistory12' type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="WC"
-                                    (focus)="helpModalListener(vari[0].WORK_CENTER, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:13')"/>
-                                <label>{{vari[0].WORK_CENTER}}</label>
+                                    (focus)="helpModalListener(lang().WORK_CENTER, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:13')"/>
+                                <label>{{lang().WORK_CENTER}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <input id='gtCalibrationHistory13' type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="DS"
-                                    (focus)="helpModalListener(vari[0].DATE_STARTED, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:14')" />
-                                <label>{{vari[0].DATE_STARTED}}</label>
+                                    (focus)="helpModalListener(lang().DATE_STARTED, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:14')" />
+                                <label>{{lang().DATE_STARTED}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <input id='gtCalibrationHistory14' type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="DNC"
-                                    (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:15')" />
-                                <label>{{vari[0].DATE_NEXT_CALIBRATION}}</label>
+                                    (focus)="helpModalListener(lang().DATE_NEXT_CALIBRATION, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:15')" />
+                                <label>{{lang().DATE_NEXT_CALIBRATION}}</label>
                             </div>
                         </div>
                     </fieldset>
@@ -174,8 +174,8 @@
             <div class = "row">
                 <div class="col-md-12">
                     <input id='gtCalibrationHistory15' type="checkbox" [disabled] = "screenIsViewOnly || userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" [(ngModel)]="record.showSqlQuery"
-                        (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:16')" />
-                    <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                        (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:16')" />
+                    <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
                 </div>
             </div>
         </div>
@@ -189,7 +189,7 @@
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info">
                 <div class="modal-header">
-                    <div class="modal-title text-center">{{vari[0].Export_Report}}</div>
+                    <div class="modal-title text-center">{{lang().Export_Report}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body">
                     <div class="row" style="margin-left: 10px;">
@@ -202,9 +202,9 @@
                         <!-- Button -->
                         <div class="col-sm-12 controls">
                             <a   class="btn btn-default" data-dismiss="modal"
-                                attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
+                                attr.title="{{lang().CANCEL}}">{{lang().CANCEL}}</a>
                             <a   class="btn btn-primary" (click)="downloadReport()"
-                                attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
+                                attr.title="{{lang().OK }}">{{lang().OK}}</a>
                         </div>
                     </div>
                 </div>
@@ -214,13 +214,13 @@
 </div>
 
 
-<tip-location-find-form [lang]="vari[0]" *ngIf="findFormLoaded.locationCode" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-tool-type-find-form [lang]="vari[0]" *ngIf="findFormLoaded.assetType" (onOkClicked)="assetTypeFindFormGridClickOK($event)"></tip-tool-type-find-form>
-<tip-stock-room-find-form [lang]="vari[0]" *ngIf="findFormLoaded.stockRoom" (onOkClicked)="stockRoomFindFormGridClickOK($event)"></tip-stock-room-find-form>
-<tip-work-center-find-form [lang]="vari[0]" *ngIf="findFormLoaded.workCenter" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
-<tip-asset-status-find-form [lang]="vari[0]" *ngIf="findFormLoaded.assetStatus" (onOkClicked)="assetStatusFindFormGridClickOK($event)"></tip-asset-status-find-form>
-<tip-stock-room-loc-find-form [lang]="vari[0]" *ngIf="findFormLoaded.stockRoomLoc" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-loc-find-form>
-<tip-asset-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.assetNumber" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
-<tip-asset-category-find-form [lang]="vari[0]" *ngIf="findFormLoaded.assetCategory" (onOkClicked)="assetCategoryFindFormGridClickOK($event)"></tip-asset-category-find-form>
+<tip-location-find-form [lang]="lang()" *ngIf="findFormLoaded.locationCode" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-tool-type-find-form [lang]="lang()" *ngIf="findFormLoaded.assetType" (onOkClicked)="assetTypeFindFormGridClickOK($event)"></tip-tool-type-find-form>
+<tip-stock-room-find-form [lang]="lang()" *ngIf="findFormLoaded.stockRoom" (onOkClicked)="stockRoomFindFormGridClickOK($event)"></tip-stock-room-find-form>
+<tip-work-center-find-form [lang]="lang()" *ngIf="findFormLoaded.workCenter" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-asset-status-find-form [lang]="lang()" *ngIf="findFormLoaded.assetStatus" (onOkClicked)="assetStatusFindFormGridClickOK($event)"></tip-asset-status-find-form>
+<tip-stock-room-loc-find-form [lang]="lang()" *ngIf="findFormLoaded.stockRoomLoc" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-loc-find-form>
+<tip-asset-number-find-form [lang]="lang()" *ngIf="findFormLoaded.assetNumber" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-asset-category-find-form [lang]="lang()" *ngIf="findFormLoaded.assetCategory" (onOkClicked)="assetCategoryFindFormGridClickOK($event)"></tip-asset-category-find-form>
 
-<tip-download-file [vari]="vari[0]"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>

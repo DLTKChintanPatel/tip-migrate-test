@@ -252,8 +252,8 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			.subscribe(data => {
 				if (data.message) {
 					//DUPLICATE_RECORD_IN_OTHER_BU
-					let warningMessage = this.vari[0][data.message];
-					warningMessage = warningMessage.replace("%1%", this.vari[0].PLANNING_APPROVAL_TYPE);
+					let warningMessage = this.lang()[data.message];
+					warningMessage = warningMessage.replace("%1%", this.lang().PLANNING_APPROVAL_TYPE);
 					this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
 						.then(() => {
 							this.focusPlanningApprovalType();
@@ -278,7 +278,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 	validateNewRecord() {
 		if (!this.record.planningApprovalType) {
-			let warningMessage = this.vari[0].ENTER_VALID_APPROVAL_TYPE;
+			let warningMessage = this.lang().ENTER_VALID_APPROVAL_TYPE;
 			this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
 				.then(() => {
 					this.focusPlanningApprovalType();
@@ -302,7 +302,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 	getListGridConfig() {
 		let gridConfig = GridComponent.getGridDefaultConfig<GPlanApprTypeApprGrp>(this.gridListContainer);
-		gridConfig.columns = this.planningApprovalTypeFormViewService.getGridColumns(this.vari[0]);
+		gridConfig.columns = this.planningApprovalTypeFormViewService.getGridColumns(this.lang());
 		gridConfig.columnAutoWidth = true;
 		gridConfig.wordWrapEnabled = true;
 		gridConfig.export = {
@@ -511,7 +511,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 	async saveApprovalRecord(data?) {
 		if (!this.customEditField.approvalGroup) {
-			let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
+			let warningMessage = this.lang().PLEASE_ENTER_VALID_APPROVAL_GROUP;
 			await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
 			this.focusGridApprovalGroupField();
 			return;
@@ -596,7 +596,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 	validateApprovalEditedRecord() {
 		if (!this.record.planningApprovalType) {
-			let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
+			let warningMessage = this.lang().PLEASE_ENTER_VALID_APPROVAL_GROUP;
 			this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
 				.then(() => {
 					this.focusGridApprovalGroupField();
@@ -609,7 +609,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 	validateApprovalNewRecord() {
 		if (!this.record.planningApprovalType) {
-			let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
+			let warningMessage = this.lang().PLEASE_ENTER_VALID_APPROVAL_GROUP;
 			this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
 				.then(() => {
 					this.focusGridApprovalGroupField();
@@ -793,7 +793,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			case "stateChange":
 				super.cleanup();
 				if (this.domain.recordEdited) {
-					let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+					let warningMessage = this.lang().SAVE_DATA_WARNING;
 					this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 					return false;
 				}

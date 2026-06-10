@@ -27,7 +27,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class AmEscalation extends BaseComponentController implements OnInit, OnDestroy{
     amEscalationService: AmEscalationService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AmEscalationDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -41,11 +40,7 @@ export class AmEscalation extends BaseComponentController implements OnInit, OnD
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.amEscalationService = amEscalationService;
-        this.vari = this.angularDataService.returnLanguage();
-
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     ngOnInit(): void {

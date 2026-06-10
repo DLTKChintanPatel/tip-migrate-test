@@ -3,7 +3,7 @@
 
     <div class="row" style="margin-bottom: 5px">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
+            <legend class="scheduler-border"> {{lang().ITEM_SPECIFIC}} </legend>
             <div class="col-md-4">
                 <div>
                     <button id='byEmployeeButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
@@ -22,9 +22,9 @@
                         (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
                 <div style="margin-top: 5px">
-                    <button id='byEmployeeButton8' class="btn btn-primary" title="{{vari[0].MAINTENANCE_DETAILS}}"
+                    <button id='byEmployeeButton8' class="btn btn-primary" title="{{lang().MAINTENANCE_DETAILS}}"
                         [disabled]="!allowMaintenanceDetails()"
-                        (click)="maintenanceDetails()">{{vari[0].MAINTENANCE_DETAILS}}</button>
+                        (click)="maintenanceDetails()">{{lang().MAINTENANCE_DETAILS}}</button>
                 </div>
             </div>
             <div class="col-md-8">
@@ -32,7 +32,7 @@
                     <div class="row">
                         <div class="col-md-4">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                                <label>{{lang().DATE_NEXT_CALIBRATION_DUE}}</label>
                                 <tip-date-field
                                     (onValueChanged)="valueChanged()"
                                     className="form-control"
@@ -41,18 +41,18 @@
                                     [readOnly]=true
                                     max="2999-12-31"
                                     min="1753-01-01"
-                                    (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:0')">
+                                    (onFocusIn)="helpModalListener(lang().DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:0')">
                                 </tip-date-field>
                             </div>
                         </div>
                         <div class="col-md-8">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                                <label>{{lang().STOCK_ROOM_LOCATION}}</label>
                                 <span [hidden]="domain.gtSetup.locValidate != 'V'" class="required">*</span>
                                 <select id="locationbyEmployee" [(ngModel)]="domain.currentSelectedRecord.location"
                                     class="form-control" [disabled]="fieldReadOnly()"  (ngModelChange)="valueChanged()"
                                     [ngClass]="{'required-field': domain.gtSetup.locValidate == 'V'}"
-                                    (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:1')">
+                                    (focus)="helpModalListener(lang().STOCK_ROOM_LOCATION, 'Stock_Room_Location', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:1')">
                                     <option *ngFor="let temp of domain.currentSelectedRecord.gtLocationList" [value]="temp.location">
                                         {{(temp.location + (temp.locationDesc ? ' - ' + temp.locationDesc : ''))}}
                                     </option>
@@ -63,12 +63,12 @@
                     <div class="row">
                         <div class="col-md-4">
                             <div class="col-md-4">
-                                <label>{{vari[0].ASSET_STATUS}}</label>
+                                <label>{{lang().ASSET_STATUS}}</label>
                             </div>
                             <div class="col-md-8">
                                 <select id='byEmployeeDropdown1' class="form-control" [disabled]="fieldReadOnly()" [(ngModel)]="domain.currentSelectedRecord.gtStatusCode"
                                     (ngModelChange)="valueChanged()"
-                                    (focus)="helpModalListener(vari[0].ASSET_STATUS, 'ASSET_STATUS', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:2')" >
+                                    (focus)="helpModalListener(lang().ASSET_STATUS, 'ASSET_STATUS', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:2')" >
                                     <option *ngFor='let assetStatus of assetStatusCodeList' [value]="assetStatus">
                                         {{assetStatus}}
                                     </option>
@@ -77,12 +77,12 @@
                         </div>
                         <div class="col-md-4">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vari[0].ASSET_CRITICALITY_CODE}}</label>
+                                <label>{{lang().ASSET_CRITICALITY_CODE}}</label>
                                 <input id='byEmployee1' (ngModelChange)="valueChanged()" class="form-control" type="text" capitalize="true"
                                     id="assetCriticalityCodeByEmployee" [(ngModel)]="domain.currentSelectedRecord.toolCriticalityCode"
                                     [disabled]="fieldReadOnly()"  name="assetCriticalityCodeByEmployee" autocomplete="off"
                                     (blur)="getPriority()"
-                                    (focus)="helpModalListener(vari[0].ASSET_CRITICALITY_CODE, 'ASSET_CRITICALITY_CODE', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:3')" />
+                                    (focus)="helpModalListener(lang().ASSET_CRITICALITY_CODE, 'ASSET_CRITICALITY_CODE', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:3')" />
                                 <span [hidden]="fieldReadOnly()" (click)="openAssetCriticalityFind()"
                                     style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -91,11 +91,11 @@
                         </div>
                         <div class="col-md-4">
                             <div class="col-md-4">
-                                <label>{{vari[0].PRIORITY}}</label>
+                                <label>{{lang().PRIORITY}}</label>
                             </div>
                             <div class="col-md-8">
                                 <select id='byEmployeeDropdown2' class="form-control" [disabled]="fieldReadOnly()" [(ngModel)]="domain.currentSelectedRecord.priority" (ngModelChange)="valueChanged()"
-                                    (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:4')">
+                                    (focus)="helpModalListener(lang().PRIORITY, 'Priority', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:4')">
                                     <option *ngFor="let priority of priorityList" [value]="priority">{{priority}}</option>
                                 </select>
                             </div>
@@ -114,11 +114,11 @@
                 [treeHelper]="domain.treeHelper"
                 [stateGenericName]="domain.treeListGenericName"
                 [results]="domain.originalTreeListData"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-tree-list>
         </div>
     </div>
 </div>
-<!-- <tipfactoryfindform pagescope="vm" lang="vari[0]"></tipfactoryfindform> -->
-<tip-asset-criticality-find-form [lang]="vari[0]" *ngIf="assetCriticalityFindFormComponent.componentLoaded" (onOkClicked)="assetCriticalityFindFormGridClickOK($event)"></tip-asset-criticality-find-form>
-<tip-stock-room-find-form [lang]="vari[0]" *ngIf="stockRoomFindFormComponent.componentLoaded" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-find-form>
+
+<tip-asset-criticality-find-form [lang]="lang()" *ngIf="assetCriticalityFindFormComponent.componentLoaded" (onOkClicked)="assetCriticalityFindFormGridClickOK($event)"></tip-asset-criticality-find-form>
+<tip-stock-room-find-form [lang]="lang()" *ngIf="stockRoomFindFormComponent.componentLoaded" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-find-form>

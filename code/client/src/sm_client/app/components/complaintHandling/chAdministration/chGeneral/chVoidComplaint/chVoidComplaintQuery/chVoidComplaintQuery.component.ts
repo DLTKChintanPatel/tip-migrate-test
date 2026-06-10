@@ -42,7 +42,6 @@ import { CommonModule } from '@angular/common';
 export class ChVoidComplaintQuery extends BaseComponentController {
     chVoidComplaintQueryService: ChVoidComplaintQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ChVoidComplaintDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -62,8 +61,6 @@ export class ChVoidComplaintQuery extends BaseComponentController {
         this.domain = chVoidComplaintDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.customerMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         this.domain.chNumberMRUValues = this.angularDataService.getMRUList("chNumberMRU");

@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
@@ -9,18 +9,18 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" attr.title={{vari[0].LOCATION_CODE}}>{{vari[0].LOCATION_CODE}}</label>
+                    <label class="wrap-lablel" attr.title={{lang().LOCATION_CODE}}>{{lang().LOCATION_CODE}}</label>
                     <input id='locationCodeQuery1' type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.locateCode" capitalize="true" name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:1')" >
+                    (focus)="helpModalListener(lang().LOCATION_CODE, 'Location_Code', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:1')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" attr.title={{vari[0].DESCRIPTION}}>{{vari[0].DESCRIPTION}}</label>
+                    <label class="wrap-lablel" attr.title={{lang().DESCRIPTION}}>{{lang().DESCRIPTION}}</label>
                     <input id='locationCodeQuery2' type="text" maxlength="120" class="form-control" [(ngModel)]="domain.queryData.locateCodeDesc" name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:2')" >
+                    (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:2')" >
                 </div>
             </div>
         </div>
@@ -29,10 +29,10 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" attr.title={{vari[0].PRIMARY_CONTACT}}>{{vari[0].PRIMARY_CONTACT}}</label>
+                            <label class="wrap-lablel" attr.title={{lang().PRIMARY_CONTACT}}>{{lang().PRIMARY_CONTACT}}</label>
                             <div class="input-group add-on">
                                 <input id='locationCodeQuery3' type="text" maxlength="8" class="form-control" [(ngModel)]="domain.queryData.primaryLocationContact" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].PRIMARY_CONTACT, 'Stock_Room_Contact', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:3')" >
+                                (focus)="helpModalListener(lang().PRIMARY_CONTACT, 'Stock_Room_Contact', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:3')" >
                                 <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openLoginIdForm('primary')">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
@@ -43,10 +43,10 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" attr.title={{vari[0].SECONDARY_CONTRACT}}>{{vari[0].SECONDARY_CONTACT}}</label>
+                            <label class="wrap-lablel" attr.title={{lang().SECONDARY_CONTRACT}}>{{lang().SECONDARY_CONTACT}}</label>
                             <div class="input-group add-on">
                                 <input id='locationCodeQuery4' type="text" maxlength="8" class="form-control" [(ngModel)]="domain.queryData.secondaryLocationContact" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].SECONDARY_CONTACT, 'Stock_Room_Contact', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:4')">
+                                (focus)="helpModalListener(lang().SECONDARY_CONTACT, 'Stock_Room_Contact', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:4')">
                                 <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openLoginIdForm('secondary')">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
@@ -57,10 +57,10 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" attr.title={{vari[0].ALTERNATE_CONTRACT}}>{{vari[0].ALTERNATE_CONTACT}}</label>
+                            <label class="wrap-lablel" attr.title={{lang().ALTERNATE_CONTRACT}}>{{lang().ALTERNATE_CONTACT}}</label>
                             <div class="input-group add-on">
                                 <input id='locationCodeQuery5' type="text" maxlength="8" class="form-control" [(ngModel)]="domain.queryData.alternateLocationContact" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].ALTERNATE_CONTACT, 'Stock_Room_Contact', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:5')" >
+                                (focus)="helpModalListener(lang().ALTERNATE_CONTACT, 'Stock_Room_Contact', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:5')" >
                                 <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openLoginIdForm('alternate')">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
@@ -71,8 +71,8 @@
                 <div class="row">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
                         <dx-check-box id='locationCodeQueryCheckbox1' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.useLocToBinLocRel" class="dx-check-box-font-fix"
-                        (focus)="helpModalListener(vari[0].USE_LOCATION_TO_BIN_LOCATION, 'Use_Location_To_Bin_Location')"></dx-check-box>
-                        <label attr.title="{{vari[0].USE_LOCATION_TO_BIN_LOCATION}}" >{{vari[0].USE_LOCATION_TO_BIN_LOCATION}}</label>
+                        (focus)="helpModalListener(lang().USE_LOCATION_TO_BIN_LOCATION, 'Use_Location_To_Bin_Location')"></dx-check-box>
+                        <label attr.title="{{lang().USE_LOCATION_TO_BIN_LOCATION}}" >{{lang().USE_LOCATION_TO_BIN_LOCATION}}</label>
                     </div>
                 </div>
             </div>
@@ -80,64 +80,64 @@
                 <div class="row">
                     <div class="col-md-12">
                         <fieldset class="scheduler-border"> 
-                            <legend class="scheduler-border">{{ vari[0].APPLIES_TO_MODULE_OR_SCREEN }}</legend>
+                            <legend class="scheduler-border">{{ lang().APPLIES_TO_MODULE_OR_SCREEN }}</legend>
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="row">
                                         <dx-check-box id='locationCodeQueryCheckbox2' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToAm" class="dx-check-box-font-fix"
-                                        (focus)="helpModalListener(vari[0].AM_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:6')"></dx-check-box>
-                                        <label attr.title="{{vari[0].AUDIT_MANAGEMENT}}">{{vari[0].AM_MODULE}}</label>&nbsp;
+                                        (focus)="helpModalListener(lang().AM_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:6')"></dx-check-box>
+                                        <label attr.title="{{lang().AUDIT_MANAGEMENT}}">{{lang().AM_MODULE}}</label>&nbsp;
                                     </div>
                                     <div class="row">        
-                                        <dx-check-box id='locationCodeQueryCheckbox3' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToCa" class="dx-check-box-font-fix"  (focus)="helpModalListener(vari[0].CA_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:7')"></dx-check-box>
-                                        <label attr.title="{{vari[0].CORRECTIVE_ACTION}}">{{vari[0].CA_MODULE}}</label>
+                                        <dx-check-box id='locationCodeQueryCheckbox3' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToCa" class="dx-check-box-font-fix"  (focus)="helpModalListener(lang().CA_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:7')"></dx-check-box>
+                                        <label attr.title="{{lang().CORRECTIVE_ACTION}}">{{lang().CA_MODULE}}</label>
                                     </div>
                                     <div class="row">
-                                        <dx-check-box id='locationCodeQueryCheckbox4' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToCh" class="dx-check-box-font-fix"  (focus)="helpModalListener(vari[0].CH_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:8')"></dx-check-box>
-                                        <label attr.title="{{vari[0].COMPLAINT_HANDLING}}">{{vari[0].CH_MODULE}}</label>
+                                        <dx-check-box id='locationCodeQueryCheckbox4' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToCh" class="dx-check-box-font-fix"  (focus)="helpModalListener(lang().CH_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:8')"></dx-check-box>
+                                        <label attr.title="{{lang().COMPLAINT_HANDLING}}">{{lang().CH_MODULE}}</label>
                                     </div>
                                     <div class="row">
                                         <dx-check-box id='locationCodeQueryCheckbox5' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToDm" class="dx-check-box-font-fix"
-                                        (focus)="helpModalListener(vari[0].DM_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:9')"></dx-check-box>
-                                        <label attr.title="{{vari[0].DOCUMENT_MANAGEMENT}}">{{vari[0].DM_MODULE}}</label>
+                                        (focus)="helpModalListener(lang().DM_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:9')"></dx-check-box>
+                                        <label attr.title="{{lang().DOCUMENT_MANAGEMENT}}">{{lang().DM_MODULE}}</label>
                                     </div>
                                     <div class="row">
                                         <dx-check-box id='locationCodeQueryCheckbox6' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToGt" class="dx-check-box-font-fix"
-                                        (focus)="helpModalListener(vari[0].GT_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:10')"></dx-check-box>
-                                        <label attr.title="{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vari[0].GT_MODULE}}</label>
+                                        (focus)="helpModalListener(lang().GT_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:10')"></dx-check-box>
+                                        <label attr.title="{{lang().GAGE_AND_TOOL_MANAGEMENT}}">{{lang().GT_MODULE}}</label>
                                     </div>
                                     <div class="row">
                                         <dx-check-box id='locationCodeQueryCheckbox7' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToTcm" class="dx-check-box-font-fix" 
-                                        (focus)="helpModalListener(vari[0].TCM_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:11')"></dx-check-box>
-                                        <label attr.title="{{vari[0].TEMPERATURE_CONTROLLED_MATERIAL}}">{{vari[0].TCM_MODULE}}</label>
+                                        (focus)="helpModalListener(lang().TCM_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:11')"></dx-check-box>
+                                        <label attr.title="{{lang().TEMPERATURE_CONTROLLED_MATERIAL}}">{{lang().TCM_MODULE}}</label>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="row">
                                         <dx-check-box id='locationCodeQueryCheckbox8' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToIp" class="dx-check-box-font-fix"
-                                        (focus)="helpModalListener(vari[0].IP_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:12')"></dx-check-box>
-                                        <label attr.title="{{vari[0].INPROCESS_INSPECTION}}" >{{vari[0].IP_MODULE}}</label>
+                                        (focus)="helpModalListener(lang().IP_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:12')"></dx-check-box>
+                                        <label attr.title="{{lang().INPROCESS_INSPECTION}}" >{{lang().IP_MODULE}}</label>
                                     </div>
                                     <div class="row">
                                         <dx-check-box id='locationCodeQueryCheckbox9' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToNc" class="dx-check-box-font-fix"
-                                        (focus)="helpModalListener(vari[0].NC_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:13')"></dx-check-box>
-                                        <label attr.title="{{vari[0].NC}}">{{vari[0].NC_MODULE}}</label>
+                                        (focus)="helpModalListener(lang().NC_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:13')"></dx-check-box>
+                                        <label attr.title="{{lang().NC}}">{{lang().NC_MODULE}}</label>
                                     </div>
                                     <div class="row">
                                         <dx-check-box id='locationCodeQueryCheckbox10' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToRi" class="dx-check-box-font-fix"
-                                        (focus)="helpModalListener(vari[0].RI_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:14')"></dx-check-box>
-                                        <label attr.title="{{vari[0].RECEIVING_INSPECTION}}">{{vari[0].RI_MODULE}}</label>
+                                        (focus)="helpModalListener(lang().RI_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:14')"></dx-check-box>
+                                        <label attr.title="{{lang().RECEIVING_INSPECTION}}">{{lang().RI_MODULE}}</label>
                                     </div>
                                     <div class="row">
                                         <dx-check-box id='locationCodeQueryCheckbox11' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToSn" class="dx-check-box-font-fix"
-                                        (focus)="helpModalListener(vari[0].SN_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:15')"></dx-check-box>
+                                        (focus)="helpModalListener(lang().SN_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:15')"></dx-check-box>
                                         <label
-                                        attr.title="{{vari[0].SERIALIZED_TEST_INSPECTION}}">{{vari[0].SN_MODULE}}</label>
+                                        attr.title="{{lang().SERIALIZED_TEST_INSPECTION}}">{{lang().SN_MODULE}}</label>
                                     </div>
                                     <div class="row">
                                         <dx-check-box id='locationCodeQueryCheckbox12' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToTm" class="dx-check-box-font-fix" 
-                                        (focus)="helpModalListener(vari[0].TM_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:16')"></dx-check-box>
-                                        <label attr.title="{{vari[0].TRAINING_MANAGEMENT}}">{{vari[0].TM_MODULE}}</label>
+                                        (focus)="helpModalListener(lang().TM_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:16')"></dx-check-box>
+                                        <label attr.title="{{lang().TRAINING_MANAGEMENT}}">{{lang().TM_MODULE}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -151,4 +151,4 @@
     
 </tip-code-maintenance-query>
 
-<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

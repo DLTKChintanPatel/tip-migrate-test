@@ -6,85 +6,85 @@
                 <br>
                 <div class="row equal-margin">
                     <div class="col-sm-9 col-md-9 col-lg-9">
-                        <label [attr.title]="vari[0].NEXT_CALIBRATION_PM_DUE_DATE">{{vari[0].NEXT_CALIBRATION_PM_DUE_DATE}}</label>
+                        <label [attr.title]="lang().NEXT_CALIBRATION_PM_DUE_DATE">{{lang().NEXT_CALIBRATION_PM_DUE_DATE}}</label>
                     </div>
                     <div class=" col-sm-2 col-md-2 col-lg-2">
                         <select id='gtTypeCalibrationDropdown1' class="form-control" [(ngModel)]="domain.gtType.calDueConfig"
                             (ngModelChange)="domain.setEditedGTType('calDueConfig', domain.gtType.calDueConfig);" [disabled]="domain.screenIsViewOnly"
-                            (focus)="helpModalListener(vari[0].NEXT_CALIBRATION_PM_DUE_DATE, 'Next_Calibration_Due_Date', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:0')" >
+                            (focus)="helpModalListener(lang().NEXT_CALIBRATION_PM_DUE_DATE, 'Next_Calibration_Due_Date', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:0')" >
                                 <option *ngFor="let select of validationTypes" [value]="select.id">{{select.name}}</option>
                         </select>`
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 col-md-12 col-lg-12">
-                        <label [attr.title]="vari[0].CALCULATE_CALIBRATION_MONTH_FREQUENCY">
+                        <label [attr.title]="lang().CALCULATE_CALIBRATION_MONTH_FREQUENCY">
                             <input type="checkbox" id="calculateCalibrationCheckId" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                 [(ngModel)]="domain.gtType.calcCalibFreqEndOfMonth" [disabled]="domain.screenIsViewOnly"
                                 (ngModelChange)="domain.setEditedGTType('calcCalibFreqEndOfMonth', domain.gtType.calcCalibFreqEndOfMonth);"
-                                (focus)="helpModalListener(vari[0].CALCULATE_CALIBRATION_MONTH_FREQUENCY, 'Calculate_Calibration_MthFrq_Type', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:1')" />
-                            {{vari[0].CALCULATE_CALIBRATION_MONTH_FREQUENCY}}
+                                (focus)="helpModalListener(lang().CALCULATE_CALIBRATION_MONTH_FREQUENCY, 'Calculate_Calibration_MthFrq_Type', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:1')" />
+                            {{lang().CALCULATE_CALIBRATION_MONTH_FREQUENCY}}
                         </label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 col-md-12 col-lg-12">
-                        <label [attr.title]="vari[0].ALLOW_EDIT_OF_CALIBRATION_PM_COMPLETED">
+                        <label [attr.title]="lang().ALLOW_EDIT_OF_CALIBRATION_PM_COMPLETED">
                             <input type="checkbox" id="alwEditCalibCheckId" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtType.editCalEmployee" [disabled]="domain.screenIsViewOnly"
                                 (ngModelChange)="domain.setEditedGTType('editCalEmployee', domain.gtType.editCalEmployee);"
-                                (focus)="helpModalListener(vari[0].ALLOW_EDIT_OF_CALIBRATION_PM_COMPLETED, 'Allow_Edit_of_Calibration', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:2')" />
-                            {{vari[0].ALLOW_EDIT_OF_CALIBRATION_PM_COMPLETED}}
+                                (focus)="helpModalListener(lang().ALLOW_EDIT_OF_CALIBRATION_PM_COMPLETED, 'Allow_Edit_of_Calibration', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:2')" />
+                            {{lang().ALLOW_EDIT_OF_CALIBRATION_PM_COMPLETED}}
                         </label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 col-md-12 col-lg-12">
-                        <label [attr.title]="vari[0].DISLPAY_ADVISORY_MESSAGE_IF_CALIBRATION">
+                        <label [attr.title]="lang().DISLPAY_ADVISORY_MESSAGE_IF_CALIBRATION">
                             <input type="checkbox" id="dispAdvMsgCalibCheckId" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtType.calDueOnCkIn" [disabled]="domain.screenIsViewOnly"
                                 (ngModelChange)="domain.setEditedGTType('calDueOnCkIn', domain.gtType.calDueOnCkIn);"
-                                (focus)="helpModalListener(vari[0].DISLPAY_ADVISORY_MESSAGE_IF_CALIBRATION, 'Display_Message_if_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:3')" />
-                            {{vari[0].DISLPAY_ADVISORY_MESSAGE_IF_CALIBRATION}}
+                                (focus)="helpModalListener(lang().DISLPAY_ADVISORY_MESSAGE_IF_CALIBRATION, 'Display_Message_if_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:3')" />
+                            {{lang().DISLPAY_ADVISORY_MESSAGE_IF_CALIBRATION}}
                         </label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 col-md-12 col-lg-12">
-                        <label [attr.title]="vari[0].DISLPAY_ADVISORY_MESSAGE_IF_PREVENTIVE">
+                        <label [attr.title]="lang().DISLPAY_ADVISORY_MESSAGE_IF_PREVENTIVE">
                             <input type="checkbox" id="dispAdvMsgPrevCheckId" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtType.pmDueOnCkIn" [disabled]="domain.screenIsViewOnly"
                                 (ngModelChange)="domain.setEditedGTType('pmDueOnCkIn', domain.gtType.pmDueOnCkIn);"
-                                (focus)="helpModalListener(vari[0].DISLPAY_ADVISORY_MESSAGE_IF_PREVENTIVE, 'Display_Message_if_PM_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:4')" />
-                            {{vari[0].DISLPAY_ADVISORY_MESSAGE_IF_PREVENTIVE}}
+                                (focus)="helpModalListener(lang().DISLPAY_ADVISORY_MESSAGE_IF_PREVENTIVE, 'Display_Message_if_PM_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:4')" />
+                            {{lang().DISLPAY_ADVISORY_MESSAGE_IF_PREVENTIVE}}
                         </label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 col-md-12 col-lg-12">
-                        <label [attr.title]="vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED">
+                        <label [attr.title]="lang().REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED">
                             <input type="checkbox" id="reqCritStatCheckId" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtType.statusRequired" [disabled]="domain.screenIsViewOnly"
                                 (ngModelChange)="domain.setEditedGTType('statusRequired', domain.gtType.statusRequired);"
-                                (focus)="helpModalListener(vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED, 'Require_Criteria_Status_Field', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:5')" />
-                            {{vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED}}
+                                (focus)="helpModalListener(lang().REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED, 'Require_Criteria_Status_Field', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:5')" />
+                            {{lang().REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED}}
                         </label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-9 col-md-9 col-lg-9 pull-left">
-                        <label [attr.title]="vari[0].GT_PROCESS_SCREEN_DESCRIPTION">{{vari[0].GT_PROCESS_SCREEN_DESCRIPTION}}</label>
+                        <label [attr.title]="lang().GT_PROCESS_SCREEN_DESCRIPTION">{{lang().GT_PROCESS_SCREEN_DESCRIPTION}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2 col-lg-2">
                         <input type="text" maxlength="16" id="gtProcessDescId" class="form-control"
                             [(ngModel)]="domain.gtType.calScreenDesc" (ngModelChange)="domain.setEditedGTType('calScreenDesc', domain.gtType.calScreenDesc);" [disabled]="domain.screenIsViewOnly" name="activateSpr" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].GT_PROCESS_SCREEN_DESCRIPTION, 'GT_Process_Screen_Description', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:6')" />
+                            (focus)="helpModalListener(lang().GT_PROCESS_SCREEN_DESCRIPTION, 'GT_Process_Screen_Description', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:6')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-9 col-md-9 col-lg-9 pull-left">
-                        <label [attr.title]="vari[0].ASSET_FAMILY">{{vari[0].ASSET_FAMILY}}</label>
+                        <label [attr.title]="lang().ASSET_FAMILY">{{lang().ASSET_FAMILY}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2 col-lg-2">
                         <!-- toolFamily -->
@@ -96,7 +96,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-9 col-md-9 col-lg-9 pull-left">
-                        <label [attr.title]="vari[0].CALCULATE_TOOL_USE_FROM_INSPECTION">{{vari[0].CALCULATE_TOOL_USE_FROM_INSPECTION}}</label>
+                        <label [attr.title]="lang().CALCULATE_TOOL_USE_FROM_INSPECTION">{{lang().CALCULATE_TOOL_USE_FROM_INSPECTION}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2 col-lg-2">
                         <select id='gtTypeCalibrationDropdown3' class="form-control" [(ngModel)]="domain.gtType.calculateToolUsage"
@@ -107,40 +107,40 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 col-md-12 col-lg-12">
-                        <label [attr.title]="vari[0].ALLOW_RECORD_TOOL_USE_IF_A_FAILED">
+                        <label [attr.title]="lang().ALLOW_RECORD_TOOL_USE_IF_A_FAILED">
                             <input type="checkbox" id="allwToolUseCheckId" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtType.alwRecToolIfCalFail" [disabled]="domain.screenIsViewOnly"
                                 (ngModelChange)="domain.setEditedGTType('alwRecToolIfCalFail', domain.gtType.alwRecToolIfCalFail);"
-                                (focus)="helpModalListener(vari[0].ALLOW_RECORD_TOOL_USE_IF_A_FAILED, 'Allow_Record_Tool_Use_If', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:7')"/>
-                            {{vari[0].ALLOW_RECORD_TOOL_USE_IF_A_FAILED}}
+                                (focus)="helpModalListener(lang().ALLOW_RECORD_TOOL_USE_IF_A_FAILED, 'Allow_Record_Tool_Use_If', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:7')"/>
+                            {{lang().ALLOW_RECORD_TOOL_USE_IF_A_FAILED}}
                         </label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 col-md-12 ">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" [attr.title]="vari[0].MANAGE_CALIBRATION_BASED_ON_ASSET_STATUS">
-                                {{vari[0].MANAGE_CALIBRATION_BASED_ON_ASSET_STATUS}}
+                            <legend class="scheduler-border" [attr.title]="lang().MANAGE_CALIBRATION_BASED_ON_ASSET_STATUS">
+                                {{lang().MANAGE_CALIBRATION_BASED_ON_ASSET_STATUS}}
                             </legend>
                            <div class="row">
                                <div class="col-md-10">
                                     <input id='gtTypeCalibration1' type="radio" [disabled]="domain.screenIsViewOnly" (ngModelChange)="domain.setEditedGTType('manageCalibByStatus', domain.gtType.manageCalibByStatus);" [(ngModel)]="domain.gtType.manageCalibByStatus" value="N" 
-                                    (focus)="helpModalListener(vari[0].NO_RESTRICTION, 'Manage_Calibration_Based_On_Asset_Status', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:8')">
-                                    <label>{{vari[0].NO_RESTRICTION}}</label>
+                                    (focus)="helpModalListener(lang().NO_RESTRICTION, 'Manage_Calibration_Based_On_Asset_Status', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:8')">
+                                    <label>{{lang().NO_RESTRICTION}}</label>
                                </div>
                            </div>
                            <div class="row margin-btn-rows">
                                 <div class="col-md-10">
                                     <input id='gtTypeCalibration2' type="radio" [disabled]="domain.screenIsViewOnly" (ngModelChange)="domain.setEditedGTType('manageCalibByStatus', domain.gtType.manageCalibByStatus);"  [(ngModel)]="domain.gtType.manageCalibByStatus" value="I" 
-                                    (focus)="helpModalListener(vari[0].PREVENT_CALIBRATION_WHEN_ASSET_STATUS_DOES_NOT_EQUAL_IN, 'Manage_Calibration_Based_On_Asset_Status', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:9')">
-                                    <label>{{vari[0].PREVENT_CALIBRATION_WHEN_ASSET_STATUS_DOES_NOT_EQUAL_IN}}</label>
+                                    (focus)="helpModalListener(lang().PREVENT_CALIBRATION_WHEN_ASSET_STATUS_DOES_NOT_EQUAL_IN, 'Manage_Calibration_Based_On_Asset_Status', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:9')">
+                                    <label>{{lang().PREVENT_CALIBRATION_WHEN_ASSET_STATUS_DOES_NOT_EQUAL_IN}}</label>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-10">
                                     <input id='gtTypeCalibration3' type="radio" [disabled]="domain.screenIsViewOnly" (ngModelChange)="domain.setEditedGTType('manageCalibByStatus', domain.gtType.manageCalibByStatus);"  [(ngModel)]="domain.gtType.manageCalibByStatus" value="P" 
-                                    (focus)="helpModalListener(vari[0].PREVENT_CALIBRATION_BASED_ON_ASSET_STATUS, 'Manage_Calibration_Based_On_Asset_Status', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:10')">
-                                    <label>{{vari[0].PREVENT_CALIBRATION_BASED_ON_ASSET_STATUS}}</label>
+                                    (focus)="helpModalListener(lang().PREVENT_CALIBRATION_BASED_ON_ASSET_STATUS, 'Manage_Calibration_Based_On_Asset_Status', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:10')">
+                                    <label>{{lang().PREVENT_CALIBRATION_BASED_ON_ASSET_STATUS}}</label>
                                 </div>
                             </div>
                         </fieldset>
@@ -155,86 +155,86 @@
         <div class=" form-group form-group-sm">
             <div class="col-sm-12 col-md-12 col-lg-12">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" [attr.title]="vari[0].CHECK_OUT_TRANSFER_OUT">
-                        {{vari[0].CHECK_OUT_TRANSFER_OUT}}
+                    <legend class="scheduler-border" [attr.title]="lang().CHECK_OUT_TRANSFER_OUT">
+                        {{lang().CHECK_OUT_TRANSFER_OUT}}
                     </legend>
                     <div class="row">
                         <div class="col-sm-4 col-md-4 col-lg-4">
                             <div class="col-md-12">
-                                <label [attr.title]="vari[0].ALLOW_IF">{{vari[0].ALLOW_IF}}</label>
+                                <label [attr.title]="lang().ALLOW_IF">{{lang().ALLOW_IF}}</label>
                             </div>
                             <div class="col-md-12">
-                                <label [attr.title]="vari[0].CHECK_OUT_TO_EMPLOYEE_OE">{{vari[0].CHECK_OUT_TO_EMPLOYEE_OE}}</label>
+                                <label [attr.title]="lang().CHECK_OUT_TO_EMPLOYEE_OE">{{lang().CHECK_OUT_TO_EMPLOYEE_OE}}</label>
                             </div>
                             <div class="col-md-12">
-                                <label [attr.title]="vari[0].CHECK_OUT_TO_SUPPLIER_OS">{{vari[0].CHECK_OUT_TO_SUPPLIER_OS}}</label>
+                                <label [attr.title]="lang().CHECK_OUT_TO_SUPPLIER_OS">{{lang().CHECK_OUT_TO_SUPPLIER_OS}}</label>
                             </div>
                             <div class="col-md-12">
-                                <label [attr.title]="vari[0].TRANSFER_OUT_TO">{{vari[0].TRANSFER_OUT_TO}}</label>
+                                <label [attr.title]="lang().TRANSFER_OUT_TO">{{lang().TRANSFER_OUT_TO}}</label>
                             </div>
                             <div class="col-md-12">
-                                <label [attr.title]="vari[0].CHECK_OUT_TO_CUSTOMER_OC">{{vari[0].CHECK_OUT_TO_CUSTOMER_OC}}</label>
+                                <label [attr.title]="lang().CHECK_OUT_TO_CUSTOMER_OC">{{lang().CHECK_OUT_TO_CUSTOMER_OC}}</label>
                             </div>
                         </div>
                         <div class="col-sm-2 col-md-2 col-lg-2">
                             <div style="text-align:center; width:100%">
                                 <div class="col-md-12">
-                                    <label [attr.title]="vari[0].CALIBRATION_FAILED">{{vari[0].CALIBRATION_FAILED}}</label>
+                                    <label [attr.title]="lang().CALIBRATION_FAILED">{{lang().CALIBRATION_FAILED}}</label>
                                 </div>
                                 <div class="col-md-12">
                                     <input type="checkbox" id="chkOutIfCalFail"
                                         class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtType.chkOutIfCalFail" [disabled]="domain.screenIsViewOnly"
                                         (ngModelChange)="domain.setEditedGTType('chkOutIfCalFail', domain.gtType.chkOutIfCalFail);"  
-                                        (focus)="helpModalListener(vari[0].CALIBRATION_FAILED, 'Calibration_Failed', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:11')" />
+                                        (focus)="helpModalListener(lang().CALIBRATION_FAILED, 'Calibration_Failed', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:11')" />
                                 </div>
                                 <div class="col-md-12">
                                     <input type="checkbox" id="chkOutVIfCalFail"
                                         class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtType.chkOutVIfCalFail" [disabled]="domain.screenIsViewOnly"
                                         (ngModelChange)="domain.setEditedGTType('chkOutVIfCalFail', domain.gtType.chkOutVIfCalFail);"  
-                                        (focus)="helpModalListener(vari[0].CALIBRATION_FAILED, 'Calibration_Failed', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:12')" />
+                                        (focus)="helpModalListener(lang().CALIBRATION_FAILED, 'Calibration_Failed', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:12')" />
                                 </div>
                                 <div class="col-md-12">
                                     <input type="checkbox" id="transOutIfCalFail"
                                         class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtType.transOutIfCalFail" [disabled]="domain.screenIsViewOnly"
                                         (ngModelChange)="domain.setEditedGTType('transOutIfCalFail', domain.gtType.transOutIfCalFail);"  
-                                        (focus)="helpModalListener(vari[0].CALIBRATION_FAILED, 'Calibration_Failed', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:13')" />
+                                        (focus)="helpModalListener(lang().CALIBRATION_FAILED, 'Calibration_Failed', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:13')" />
                                 </div>
                                 <div class="col-md-12">
                                     <input type="checkbox" id="chkOutCustIfCalFail"
                                         class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtType.chkOutCustIfCalFail" [disabled]="domain.screenIsViewOnly"
                                         (ngModelChange)="domain.setEditedGTType('chkOutCustIfCalFail', domain.gtType.chkOutCustIfCalFail);"  
-                                        (focus)="helpModalListener(vari[0].CALIBRATION_FAILED, 'Calibration_Failed', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:14')" />
+                                        (focus)="helpModalListener(lang().CALIBRATION_FAILED, 'Calibration_Failed', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:14')" />
                                 </div>
                             </div>
                         </div>
                         <div class="col-sm-3 col-md-3 col-lg-3">
                             <div class="col-md-12">
-                                <label [attr.title]="vari[0].CALIBRATION_IS_DUE">{{vari[0].CALIBRATION_IS_DUE}}</label>
+                                <label [attr.title]="lang().CALIBRATION_IS_DUE">{{lang().CALIBRATION_IS_DUE}}</label>
                             </div>
                             <div class="col-md-12">
                                 <select id='gtTypeCalibrationDropdown4' class="form-control" [(ngModel)]="domain.gtType.calDueBfCkOut" [disabled]="domain.screenIsViewOnly"
                                     (ngModelChange)="domain.setEditedGTType('calDueBfCkOut', domain.gtType.calDueBfCkOut);" 
-                                    (focus)="helpModalListener(vari[0].CALIBRATION_IS_DUE, 'Allow_Check_Out_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:15')" >
+                                    (focus)="helpModalListener(lang().CALIBRATION_IS_DUE, 'Allow_Check_Out_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:15')" >
                                     <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                                 </select>
                             </div>
                             <div class="col-md-12">
                                 <select id='gtTypeCalibrationDropdown5' class="form-control" [(ngModel)]="domain.gtType.chkOutVCaldue" [disabled]="domain.screenIsViewOnly"
                                     (ngModelChange)="domain.setEditedGTType('chkOutVCaldue', domain.gtType.chkOutVCaldue);" 
-                                    (focus)="helpModalListener(vari[0].CALIBRATION_IS_DUE, 'Allow_Check_Out_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:16')" >
+                                    (focus)="helpModalListener(lang().CALIBRATION_IS_DUE, 'Allow_Check_Out_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:16')" >
                                     <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                                 </select>
                             </div>
                             <div class="col-md-12">
                                 <select id='gtTypeCalibrationDropdown6' class="form-control" [(ngModel)]="domain.gtType.transOutCaldue" [disabled]="domain.screenIsViewOnly"
                                     (ngModelChange)="domain.setEditedGTType('transOutCaldue', domain.gtType.transOutCaldue);" 
-                                    (focus)="helpModalListener(vari[0].CALIBRATION_IS_DUE, 'Allow_Check_Out_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:17')" >
+                                    (focus)="helpModalListener(lang().CALIBRATION_IS_DUE, 'Allow_Check_Out_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:17')" >
                                     <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                                 </select>
                             </div>
                             <div class="col-md-12">
                                 <select id='gtTypeCalibrationDropdown7' class="form-control" [(ngModel)]="domain.gtType.chkOutCustomerCalDue" (ngModelChange)="domain.setEditedGTType('chkOutCustomerCalDue', domain.gtType.chkOutCustomerCalDue);" [disabled]="domain.screenIsViewOnly"
-                                    (focus)="helpModalListener(vari[0].CALIBRATION_IS_DUE, 'Allow_Check_Out_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:18')" >
+                                    (focus)="helpModalListener(lang().CALIBRATION_IS_DUE, 'Allow_Check_Out_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:18')" >
                                     <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                                 </select>
                             </div>
@@ -242,46 +242,46 @@
     
                         <div class="col-sm-3 col-md-3 col-lg-3">
                             <div class="col-md-12">
-                                <label [attr.title]="vari[0].PM_IS_DUE">{{vari[0].PM_IS_DUE}}</label>
+                                <label [attr.title]="lang().PM_IS_DUE">{{lang().PM_IS_DUE}}</label>
                                 <br>
                             </div>
                             <div class="col-md-12">
                                 <select id='gtTypeCalibrationDropdown8' class="form-control" [(ngModel)]="domain.gtType.pmDueBfCkOut" [disabled]="domain.screenIsViewOnly"
                                     (ngModelChange)="domain.setEditedGTType('pmDueBfCkOut', domain.gtType.pmDueBfCkOut);" 
-                                    (focus)="helpModalListener(vari[0].PM_IS_DUE, 'PM_is_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:19')" >
+                                    (focus)="helpModalListener(lang().PM_IS_DUE, 'PM_is_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:19')" >
                                     <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                                 </select>
                             </div>
                             <div class="col-md-12">
                                 <select id='gtTypeCalibrationDropdown9' class="form-control" [(ngModel)]="domain.gtType.chkOutVPmdue" [disabled]="domain.screenIsViewOnly"
                                     (ngModelChange)="domain.setEditedGTType('chkOutVPmdue', domain.gtType.chkOutVPmdue);" 
-                                    (focus)="helpModalListener(vari[0].PM_IS_DUE, 'PM_is_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:20')" >
+                                    (focus)="helpModalListener(lang().PM_IS_DUE, 'PM_is_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:20')" >
                                     <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                                 </select>
                             </div>
                             <div class="col-md-12">
                                 <select id='gtTypeCalibrationDropdown10' class="form-control" [(ngModel)]="domain.gtType.transOutPmdue" [disabled]="domain.screenIsViewOnly"
                                     (ngModelChange)="domain.setEditedGTType('transOutPmdue', domain.gtType.transOutPmdue);" 
-                                    (focus)="helpModalListener(vari[0].PM_IS_DUE, 'PM_is_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:21')" >
+                                    (focus)="helpModalListener(lang().PM_IS_DUE, 'PM_is_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:21')" >
                                     <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                                 </select>
                             </div>
                             <div class="col-md-12">
                                 <select id='gtTypeCalibrationDropdown11' class="form-control"
                                     [(ngModel)]="domain.gtType.chkOutCustomerPmDue" (ngModelChange)="domain.setEditedGTType('chkOutCustomerPmDue', domain.gtType.chkOutCustomerPmDue);" [disabled]="domain.screenIsViewOnly" 
-                                    (focus)="helpModalListener(vari[0].PM_IS_DUE, 'PM_is_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:22')" >
+                                    (focus)="helpModalListener(lang().PM_IS_DUE, 'PM_is_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:22')" >
                                     <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                                 </select>
                             </div>
                         </div>
                     </div>
                     <div class="row">
-                        <label [attr.title]="vari[0].DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED">
+                        <label [attr.title]="lang().DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED">
                             <input type="checkbox" id="dispAdvMsgCalibDueRecalcCheckId" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="domain.screenIsViewOnly"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtType.calDueOnRecalcStatus"
                                 (ngModelChange)="domain.setEditedGTType('calDueOnRecalcStatus', domain.gtType.calDueOnRecalcStatus);" 
-                                (focus)="helpModalListener(vari[0].DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED, 'Display_Advisory_Message_Calib_DD', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:23')"/>
-                            {{vari[0].DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED}}
+                                (focus)="helpModalListener(lang().DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED, 'Display_Advisory_Message_Calib_DD', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:23')"/>
+                            {{lang().DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED}}
                         </label>
                     </div>
                 </fieldset>
@@ -293,30 +293,30 @@
         <div class=" form-group form-group-sm">
             <div class="col-sm-6 col-md-6 col-lg-6">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" [attr.title]="vari[0].CALIBRATION_PM_REQUIRED_FIELDS">
-                        {{vari[0].CALIBRATION_PM_REQUIRED_FIELDS}}
+                    <legend class="scheduler-border" [attr.title]="lang().CALIBRATION_PM_REQUIRED_FIELDS">
+                        {{lang().CALIBRATION_PM_REQUIRED_FIELDS}}
                     </legend>
                     <div class="row">
                         <div class="col-md-12">
                             <div class="col-md-7">
-                                <label class="pull-right" [attr.title]="vari[0].REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD">{{vari[0].REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD}}</label>
+                                <label class="pull-right" [attr.title]="lang().REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD">{{lang().REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD}}</label>
                             </div>
                             <div class="col-md-5">
                                 <select id='gtTypeCalibrationDropdown12' class="form-control" [(ngModel)]="domain.gtType.reqResultText" [disabled]="domain.screenIsViewOnly"
                                     (ngModelChange)="domain.setEditedGTType('reqResultText', domain.gtType.reqResultText);"
-                                    (focus)="helpModalListener(vari[0].REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD, 'Requirement_Verification', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:24')" >
+                                    (focus)="helpModalListener(lang().REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD, 'Requirement_Verification', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:24')" >
                                     <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                                 </select>
                             </div>
                         </div>
                         <div class="col-md-12">
                             <div class="col-md-7">
-                                <label class="pull-right" [attr.title]="vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED">{{vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED}}</label>
+                                <label class="pull-right" [attr.title]="lang().REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED">{{lang().REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED}}</label>
                             </div>
                             <div class="col-md-5">
                                 <select id='gtTypeCalibrationDropdown13' class="form-control" [(ngModel)]="domain.gtType.reqPassFail" [disabled]="domain.screenIsViewOnly"
                                     (ngModelChange)="domain.setEditedGTType('reqPassFail', domain.gtType.reqPassFail);" 
-                                    (focus)="helpModalListener(vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED, 'Requirement_Verification', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:25')" >
+                                    (focus)="helpModalListener(lang().REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED, 'Requirement_Verification', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:25')" >
                                     <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                                 </select>
                             </div>
@@ -329,7 +329,7 @@
     
     <div class="row"> <!-- 3 pane-->
         <fieldset class="scheduler-border"> 
-            <legend class="scheduler-border">{{ vari[0].CERTIFICATION_REPORT_MEMO}}</legend>
+            <legend class="scheduler-border">{{ lang().CERTIFICATION_REPORT_MEMO}}</legend>
             <div class="col-sm-12 col-md-12 col-lg-12">
                 <!-- <dx-html-editor id='gtTypeCalibrationHTMLEditor1' #certificateReportTextContainer
                     [(value)]="commentsForCretificateReport"

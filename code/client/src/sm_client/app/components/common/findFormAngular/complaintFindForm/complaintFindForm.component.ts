@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -41,7 +41,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class ComplaintFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -88,44 +88,44 @@ export class ComplaintFindFormComponent implements OnInit {
         let columns: TipGridColumn[] = [ {
             alignment: 'center',
             dataField: 'chnumber',
-            caption:   this.lang.CH_NUMBER,
+            caption:   this.lang()?.CH_NUMBER,
         },
         {
             alignment: 'center',
             dataField: 'chSummary',
-            caption:   this.lang.SUMMARY,
+            caption:   this.lang()?.SUMMARY,
         },
         {
             alignment: 'center',
             dataField: 'customerNumber',
-            caption:   this.lang.CUSTOMER,
+            caption:   this.lang()?.CUSTOMER,
         },
         {
             alignment: 'center',
             dataField: 'chType',
-            caption:   this.lang.CH_TYPE,
+            caption:   this.lang()?.CH_TYPE,
         },
         {
             alignment: 'center',
             dataField: 'partNumber',
-            caption:   this.lang.PART_NUMBER,
+            caption:   this.lang()?.PART_NUMBER,
         },
         {
             alignment: 'center',
             dataField: 'chDateCreat',
             "dataType":  'date',
-            caption:   this.lang.DATE_CREATED
+            caption:   this.lang()?.DATE_CREATED
         },
         {
             alignment: 'center',
             dataField: 'dateModified',
             "dataType":  'date',
-            caption:   this.lang.DATE_MODIFIED
+            caption:   this.lang()?.DATE_MODIFIED
         },
         {
             alignment: 'center',
             dataField: 'businessUnit',
-            caption:   this.lang.BUSINESS_UNIT
+            caption:   this.lang()?.BUSINESS_UNIT
         }
         ];
 
@@ -178,7 +178,7 @@ export class ComplaintFindFormComponent implements OnInit {
 
         this.angularDataService.findFormGetComplaintList(params).subscribe(data => {
             if (data?.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.complaintList;
@@ -215,8 +215,8 @@ export class ComplaintFindFormComponent implements OnInit {
         let translatedi18nPropertyValue = "";
         if (keyFori18nTranslation) {
             translatedi18nPropertyValue = keyFori18nTranslation.trim();
-            if (this.lang[translatedi18nPropertyValue]) {
-                translatedi18nPropertyValue = this.lang[translatedi18nPropertyValue];
+            if (this.lang()?.[translatedi18nPropertyValue]) {
+                translatedi18nPropertyValue = this.lang()?.[translatedi18nPropertyValue];
             }
         }
         return translatedi18nPropertyValue;

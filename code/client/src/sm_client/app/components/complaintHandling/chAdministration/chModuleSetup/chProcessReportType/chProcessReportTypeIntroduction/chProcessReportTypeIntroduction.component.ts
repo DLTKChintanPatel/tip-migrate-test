@@ -35,7 +35,6 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 export class ChProcessReportTypeIntroduction extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     chProcessReportTypeIntroductionService: ChProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ChProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -53,7 +52,6 @@ export class ChProcessReportTypeIntroduction extends ChProcessReportTypeCommonCo
         this.domain = chProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

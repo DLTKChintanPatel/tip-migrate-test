@@ -245,7 +245,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
                 //DUPLICATE_RECORD_IN_OTHER_BU
                 let message = data.message;
                 this.warningMessage = this.getVariMessage(message);
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].END_USE_PART_MODEL);
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang().END_USE_PART_MODEL);
                 this.showWarningMessage(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.endUsePartModel) {
                 this.updateDmWhereUsedList();
@@ -286,7 +286,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -309,8 +309,18 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
     }
 
     updateDmWhereUsedList(): void {
-        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
-        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
+        const currentSettings = this.commentsAttachmentBar.settings();
+        this.commentsAttachSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.record.attachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentsAttachSettings],
+            this.commentsAttachmentBar.attachmentService,
+            this.commentsAttachmentBar.lang()
+        );
     }
 }

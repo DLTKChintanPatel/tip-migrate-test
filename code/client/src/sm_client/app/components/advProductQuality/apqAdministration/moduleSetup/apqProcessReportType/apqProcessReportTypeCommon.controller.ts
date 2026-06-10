@@ -13,7 +13,6 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 export class ApqProcessReportTypeCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ApqProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;

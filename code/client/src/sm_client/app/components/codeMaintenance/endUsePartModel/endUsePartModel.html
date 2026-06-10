@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-2 col-sm-2">
-            <h4>{{ vari[0].END_USE_PART_MODEL}}</h4>
+            <h4>{{ lang().END_USE_PART_MODEL}}</h4>
         </div>
         <div class="col-md-3">
             <input id='endUsePartModel1' type="text" class="form-control" readonly [value]="(domain.currentSelectedRecord && domain.currentSelectedRecord.modelNumber) ? domain.currentSelectedRecord.modelNumber : ''"/>
@@ -27,7 +27,7 @@
                 </button>
                 <button id='endUsePartModelButton9' class="btn btn-primary" title="Reactivate" [disabled]="!canReactivate()" 
                     [hidden]="isHideReactiveButton()"
-                    (click)="reactivateSelectedRecord()"> {{ vari[0].REACTIVATE }} 
+                    (click)="reactivateSelectedRecord()"> {{ lang().REACTIVATE }} 
                 </button>
             </div>
         </div>
@@ -37,27 +37,27 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_endusepartmodel_query" attr.title="{{vari[0].SM_QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/endusepartmodel/endusepartmodelquery']" aria-controls="tab_disposition"
+                <a id="nav_tab_endusepartmodel_query" attr.title="{{lang().SM_QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/endusepartmodel/endusepartmodelquery']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].SM_QUERY}}
+                    {{lang().SM_QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_endusepartmodel_list" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/endusepartmodel/endusepartmodellist']" aria-controls="tab_disposition"
+                <a id="nav_tab_endusepartmodel_list" attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/endusepartmodel/endusepartmodellist']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_endusepartmodel_form" attr.title="{{vari[0].END_USE_PART_MODEL}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/endusepartmodel/endusepartmodelformview']" aria-controls="tab_disposition"
+                <a id="nav_tab_endusepartmodel_form" attr.title="{{lang().END_USE_PART_MODEL}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/endusepartmodel/endusepartmodelformview']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].END_USE_PART_MODEL}}
+                    {{lang().END_USE_PART_MODEL}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_endusepartmodel_form" attr.title="{{vari[0].LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/endusepartmodel/endusepartmodelloginidrelation']" aria-controls="tab_disposition"
+                <a id="nav_tab_endusepartmodel_form" attr.title="{{lang().LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/endusepartmodel/endusepartmodelloginidrelation']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].LOGIN_ID_RELATION}}
+                    {{lang().LOGIN_ID_RELATION}}
                 </a>
             </li>
         </ul>

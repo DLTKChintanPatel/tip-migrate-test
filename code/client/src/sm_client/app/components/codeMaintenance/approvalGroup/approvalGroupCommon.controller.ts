@@ -1,4 +1,4 @@
-import { Router } from '@angular/router';
+﻿import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { ApprovalGroupDomain } from "./approvalGroup.domain";
@@ -18,13 +18,9 @@ export class ApprovalGroupCommonController extends BaseComponentController {
    initiate() {
 
     this.userData = this.angularDataService.getUser().getUserData();
-    this.vari = this.angularDataService.returnLanguage();
-
     super.activate();
 
-    this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-        this.vari = this.angularDataService.returnLanguage();
-    });
+    
    }
 
    getLoginIdRelationByModule( allRelations, module ) {
@@ -46,7 +42,7 @@ export class ApprovalGroupCommonController extends BaseComponentController {
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 //DUPLICATE_RECORD_IN_OTHER_BU
-                warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_GROUP);
+                warningMessage = warningMessage.replace("%1%", this.lang().APPROVAL_GROUP);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 done = data.success;
@@ -63,7 +59,7 @@ export class ApprovalGroupCommonController extends BaseComponentController {
                     return Promise.resolve();
                 } else {
                     // should never get here
-                    let warningMessage = this.vari[0].UPDATE_FAILED;
+                    let warningMessage = this.lang().UPDATE_FAILED;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return Promise.reject();
                 }
@@ -85,13 +81,13 @@ export class ApprovalGroupCommonController extends BaseComponentController {
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 //DUPLICATE_RECORD_IN_OTHER_BU
-                warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_GROUP);
+                warningMessage = warningMessage.replace("%1%", this.lang().APPROVAL_GROUP);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 done = data.success;
                 if (!done) {
                     // should never get here
-                    let warningMessage = this.vari[0].UPDATE_FAILED;
+                    let warningMessage = this.lang().UPDATE_FAILED;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 if ( done && idx >= 0 ) {
@@ -143,8 +139,8 @@ export class ApprovalGroupCommonController extends BaseComponentController {
     }
 
     reactivate() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_GROUP);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().APPROVAL_GROUP);
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

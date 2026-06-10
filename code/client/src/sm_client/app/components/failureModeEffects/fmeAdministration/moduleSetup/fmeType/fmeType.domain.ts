@@ -1,7 +1,7 @@
 import { FmeTypeExtendedType } from './fmeTypeCommon.controller';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import DataSource from 'devextreme/data/data_source';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { DomainInterface } from "../../../../../interfaces/domain.interface";
@@ -33,12 +33,13 @@ export class FmeTypeDomain extends EventQueueService<FmeTypeDomainEventType, any
     savedCurrentSelectedRecord: FmeTypeExtendedType;    
     currentSelectedRecordOriginalData: FmeTypeExtendedType;     
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    attachmentSettings: TipAttachmentSettings;
     mapSource: DataSource;
     localizationService: LocalizationService;
     firstLoad: boolean;
     savedCurrentRecordIndex: number;
     dataToConvert: string[];
-    
+
     constructor () {
         super();
         this.clear();

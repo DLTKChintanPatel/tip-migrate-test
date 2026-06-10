@@ -436,10 +436,9 @@ public class SqlSecurityUtil {
      * - DDHybrid: jdbc:ddhybrid:host:port;database=dbname
      * 
      * @param dbConnUrl the database connection URL to validate
-     * @param dbType the database type (oracle, sqlserver, etc.)
      * @return ValidationResult containing validation status and sanitized URL
      */
-    public static SqlValidationResult validateConnectionUrl(String dbConnUrl, String dbType) {
+    public static SqlValidationResult validateConnectionUrl(String dbConnUrl) {
         if (dbConnUrl == null || dbConnUrl.trim().isEmpty()) {
             logger.warn("SQL_SECURITY_EMPTY_OR_NULL_DATABASE_CONNECTION_URL_PROVIDED");
             return new SqlValidationResult(false, "SQL_SECURITY_EMPTY_OR_NULL_DATABASE_CONNECTION_URL_PROVIDED", null);
@@ -454,76 +453,242 @@ public class SqlSecurityUtil {
         }
         
         String trimmedUrl = dbConnUrl.trim();
-        String lowerCaseUrl = trimmedUrl.toLowerCase();
-        
-        // Check for basic JDBC URL format
-        if (!lowerCaseUrl.startsWith("jdbc:")) {
-            String actualStart = lowerCaseUrl.substring(0, Math.min(20, lowerCaseUrl.length()));
+
+        // Check for basic JDBC URL format (case-sensitive check on original URL)
+        if (!trimmedUrl.toLowerCase().startsWith("jdbc:")) {
+            String actualStart = trimmedUrl.substring(0, Math.min(20, trimmedUrl.length()));
             String errorMessage = PropertyUtil.getString("SQL_SECURITY_INVALID_JDBC_URL_FORMAT").replace("%1%", actualStart);
             logger.warn(errorMessage);
             return new SqlValidationResult(false, errorMessage, null);
         }
-        
-        // Validate based on database type and URL pattern
-        if (!isValidDatabaseUrlPattern(lowerCaseUrl, dbType)) {
-            String urlSample = lowerCaseUrl.substring(0, Math.min(50, lowerCaseUrl.length()));
-            String errorMessage = PropertyUtil.getString("SQL_SECURITY_INVALID_URL_PATTERN_FOR_DATABASE_TYPE").replace("%1%", dbType).replace("%2%", urlSample);
+
+        // Validate based on database type and URL pattern (on original case to detect uppercase)
+        String[] patternError = getDetailedUrlPatternValidationError(trimmedUrl);
+        if (patternError != null) {
+            // patternError[0] = error key, patternError[1+] = parameters for message
+            String errorKey = patternError[0];
+            String errorMessage;
+
+            // Format error message with specific details
+            errorMessage = PropertyUtil.getString(errorKey);
+
+            // Replace parameters in the message
+            for (int i = 1; i < patternError.length; i++) {
+                errorMessage = errorMessage.replace("%" + i + "%", patternError[i]);
+            }
+
             logger.warn(errorMessage);
             return new SqlValidationResult(false, errorMessage, null);
         }
         
-        // Sanitize URL by removing potentially dangerous parameters
-        String sanitizedUrl = sanitizeConnectionUrlParameters(trimmedUrl);
-        
+        // Sanitize URL by removing potentially dangerous parameters and convert to lowercase
+        String sanitizedUrl = sanitizeConnectionUrlParameters(trimmedUrl).toLowerCase();
+
         logger.debug("Connection URL validation successful");
         return new SqlValidationResult(true, "Connection URL is valid", sanitizedUrl);
     }
     
     /**
-     * Validates that the URL pattern matches the expected format for the database type
+     * Validates URL pattern and returns detailed error information with specific positions and characters
+     *
+     * @param url the database connection URL to validate (original case, will be checked case-sensitively)
+     * @return String array: [0]=error_key, [1..n]=parameters for message; null if valid
      */
-    private static boolean isValidDatabaseUrlPattern(String url, String dbType) {
-        if (dbType == null) {
-            return false;
+    private static String[] getDetailedUrlPatternValidationError(String url) {
+        // Step 1: Must start with jdbc:
+        if (!url.startsWith("jdbc:")) {
+            return new String[]{"SQL_SECURITY_URL_MISSING_JDBC_PREFIX"};
         }
-        
-        String lowerDbType = dbType.toLowerCase();
-        
-        // First check if URL type matches database type
-        boolean urlContainsOracle = url.contains("oracle");
-        boolean urlContainsSqlServer = url.contains("sqlserver");
-        boolean urlContainsDdhybrid = url.contains("ddhybrid");
-        
-        // Validate database type consistency
-        switch (lowerDbType) {
-            case "oracle":
-                if (!urlContainsOracle) {
-                    return false;
+
+        // Step 2: Must have basic structure jdbc:protocol:details
+        // Allow multi-segment protocols like jdbc:datadirect:ddhybrid or jdbc:oracle:thin
+        if (!url.matches("jdbc:[a-z0-9]+(:[a-z0-9]+)*:.*")) {
+            // Find the invalid character or pattern in protocol
+            int thirdColon = findNthOccurrence(url, ':', 3);
+            if (thirdColon == -1) thirdColon = url.length();
+            String protocolPortion = url.substring(0, Math.min(thirdColon, 60));
+
+            // Find first invalid character (must be lowercase letter, digit, or colon)
+            char invalidChar = ' ';
+            for (int i = 5; i < protocolPortion.length(); i++) {
+                char c = protocolPortion.charAt(i);
+                // Valid characters: lowercase letters (a-z), digits (0-9), and colons (:)
+                boolean isValid = c == ':' || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9');
+                if (!isValid) {
+                    invalidChar = c;
+                    break;
                 }
-                // Oracle URL patterns: jdbc:oracle:thin:@host:port:sid or jdbc:oracle:thin:@//host:port/service
-                return url.matches("jdbc:oracle:thin:@[\\w\\.-]+:[0-9]+:[\\w\\.-]+") ||
-                       url.matches("jdbc:oracle:thin:@//[\\w\\.-]+:[0-9]+/[\\w\\.-]+") ||
-                       url.matches("jdbc:oracle:thin:@[\\w\\.-]+:[0-9]+/[\\w\\.-]+");
-                       
-            case "mssql":
-            case "sqlserver":
-                if (!urlContainsSqlServer) {
-                    return false;
-                }
-                // SQL Server URL pattern: jdbc:sqlserver://host:port;databaseName=dbname
-                return url.matches("jdbc:sqlserver://[\\w\\.-]+:[0-9]+;.*");
-                
-            case "ddhybrid":
-                if (!urlContainsDdhybrid) {
-                    return false;
-                }
-                // DDHybrid URL pattern: jdbc:ddhybrid:host:port;database=dbname
-                return url.matches("jdbc:ddhybrid:[\\w\\.-]+:[0-9]+;.*");
-                
-            default:
-                // For unknown database types, allow any valid JDBC URL
-                return true;
+            }
+
+            // Format character display - add "(space)" clarification if it's a space
+            String charDisplay = invalidChar == ' ' ? "' ' (space)" : "'" + invalidChar + "'";
+
+            return new String[]{
+                "SQL_SECURITY_URL_INVALID_PROTOCOL_CHAR",
+                charDisplay,
+                protocolPortion
+            };
         }
+
+        // Step 2b: Check for uppercase letters anywhere in the main URL (before parameters)
+        // Extract main URL before parameters (before ? or ;)
+        int uppercaseCheckEnd = url.length();
+        int paramQuestionPos = url.indexOf('?');
+        int paramSemicolonPos = url.indexOf(';');
+        if (paramQuestionPos > 0 && paramQuestionPos < uppercaseCheckEnd) uppercaseCheckEnd = paramQuestionPos;
+        if (paramSemicolonPos > 0 && paramSemicolonPos < uppercaseCheckEnd) uppercaseCheckEnd = paramSemicolonPos;
+
+        String mainUrl = url.substring(0, uppercaseCheckEnd);
+        for (int i = 0; i < mainUrl.length(); i++) {
+            char c = mainUrl.charAt(i);
+            if (Character.isUpperCase(c)) {
+                // Found uppercase letter - extract portion for error message
+                int start = Math.max(0, i - 10);
+                int end = Math.min(mainUrl.length(), i + 20);
+                String portion = mainUrl.substring(start, end);
+
+                return new String[]{
+                    "SQL_SECURITY_URL_INVALID_PROTOCOL_CHAR",
+                    "'" + c + "'",
+                    portion
+                };
+            }
+        }
+
+        // Step 3: Check for common dangerous properties
+        String lowerUrl = url.toLowerCase();
+
+        // Block dangerous MySQL/MariaDB file loading
+        if (lowerUrl.contains("allowloadlocalinfile=true")) {
+            int pos = lowerUrl.indexOf("allowloadlocalinfile=true");
+            return new String[]{
+                "SQL_SECURITY_URL_DANGEROUS_PARAM_AT",
+                "allowLoadLocalInfile=true",
+                String.valueOf(pos),
+                "enables local file loading which can read sensitive files from the server"
+            };
+        }
+
+        // Block autoDeserialize vulnerabilities
+        if (lowerUrl.contains("autodeserialize=true")) {
+            int pos = lowerUrl.indexOf("autodeserialize=true");
+            return new String[]{
+                "SQL_SECURITY_URL_DANGEROUS_PARAM_AT",
+                "autoDeserialize=true",
+                String.valueOf(pos),
+                "enables automatic deserialization which can execute arbitrary code"
+            };
+        }
+
+        // Step 4: Block path traversal
+        String traversalSeq = null;
+        int traversalPos = -1;
+        if (url.contains("../")) {
+            traversalSeq = "../";
+            traversalPos = url.indexOf("../");
+        } else if (url.contains("..\\")) {
+            traversalSeq = "..\\";
+            traversalPos = url.indexOf("..\\");
+        }
+
+        if (traversalSeq != null) {
+            return new String[]{
+                "SQL_SECURITY_URL_PATH_TRAVERSAL_AT",
+                traversalSeq,
+                String.valueOf(traversalPos)
+            };
+        }
+
+        // Step 5: Block command injection characters (except in valid parameter context)
+        char dangerousChar = 0;
+        int dangerousPos = -1;
+        String dangerousDesc = "";
+
+        if (url.contains("|")) {
+            dangerousChar = '|';
+            dangerousPos = url.indexOf('|');
+            dangerousDesc = "pipe character used for command chaining";
+        } else if (url.contains("`")) {
+            dangerousChar = '`';
+            dangerousPos = url.indexOf('`');
+            dangerousDesc = "backtick used for command substitution";
+        } else if (url.contains("$")) {
+            dangerousChar = '$';
+            dangerousPos = url.indexOf('$');
+            dangerousDesc = "dollar sign used for variable expansion";
+        }
+
+        if (dangerousChar != 0) {
+            // Format character display - add "(space)" clarification if it's a space
+            String charDisplay = dangerousChar == ' ' ? "' ' (space)" : "'" + dangerousChar + "'";
+
+            return new String[]{
+                "SQL_SECURITY_URL_DANGEROUS_CHAR_FOUND",
+                charDisplay,
+                String.valueOf(dangerousPos),
+                dangerousDesc
+            };
+        }
+
+        // Step 6: Ensure host portion doesn't have spaces (common injection technique)
+        // Check the entire URL after "jdbc:" for spaces before ; or ?
+        // This catches spaces in host/protocol/path portions
+        int semicolonPos = url.indexOf(';');
+        int questionPos = url.indexOf('?');
+        int endPos = url.length();
+
+        if (semicolonPos > 0) {
+            endPos = semicolonPos;
+        }
+        if (questionPos > 0 && questionPos < endPos) {
+            endPos = questionPos;
+        }
+
+        String beforeParams = url.substring(5, endPos); // Skip "jdbc:" prefix
+        int spacePos = beforeParams.indexOf(' ');
+
+        if (spacePos != -1) {
+            // Determine if space is in protocol or host portion
+            int actualSpacePos = spacePos + 5; // Add back the "jdbc:" offset
+            int hostStart = url.indexOf("://");
+            if (hostStart == -1) hostStart = url.indexOf("@");
+            if (hostStart == -1) hostStart = 5; // Default to after jdbc:
+
+            String errorKey;
+            String portion;
+
+            if (actualSpacePos < hostStart) {
+                // Space is in protocol portion
+                errorKey = "SQL_SECURITY_URL_SPACE_FOUND_IN_PROTOCOL";
+                int protocolEnd = Math.min(hostStart, endPos);
+                portion = url.substring(5, protocolEnd);
+            } else {
+                // Space is in host portion
+                errorKey = "SQL_SECURITY_URL_SPACE_FOUND_IN_HOST";
+                int hostEnd = Math.min(endPos, url.length());
+                portion = url.substring(hostStart, hostEnd);
+            }
+
+            return new String[]{
+                errorKey,
+                String.valueOf(actualSpacePos),
+                portion
+            };
+        }
+
+        return null; // Valid - no errors
+    }
+
+    /**
+     * Helper method to find nth occurrence of a character
+     */
+    private static int findNthOccurrence(String str, char ch, int n) {
+        int pos = -1;
+        for (int i = 0; i < n; i++) {
+            pos = str.indexOf(ch, pos + 1);
+            if (pos == -1) return -1;
+        }
+        return pos;
     }
     
     /**

@@ -35,6 +35,7 @@ import org.springframework.stereotype.Service;
 import jakarta.servlet.ServletContext;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * @author muntasir
@@ -80,6 +81,9 @@ public class InterfaceERPService extends BaseBackgroundService {
     private VersionInfoService versionInfoService;
 
     final static Logger logger = LogManager.getLogger(InterfaceERPService.class);
+
+    private static final ConcurrentHashMap<String, Long> hostFailureTimestamps = new ConcurrentHashMap<>();
+    private static final long HOST_FAILURE_COOLDOWN_MS = 5 * 60 * 1000L; // 5 minutes
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
 
@@ -156,6 +160,13 @@ public class InterfaceERPService extends BaseBackgroundService {
             return true;
         }
 
+        String hostKey = agentInfo.getBusinessUnit() + "_" + agentInfo.getMrpType();
+        Long lastFailure = hostFailureTimestamps.get(hostKey);
+        if (lastFailure != null && (System.currentTimeMillis() - lastFailure) < HOST_FAILURE_COOLDOWN_MS) {
+            logger.log(Level.DEBUG, "Host recently unreachable, skipping connection attempt: " + hostKey);
+            return false;
+        }
+
         // 3 time while loop, how to determine connection is not available, and how to reconnect
         int reConnectTry = 0;
         boolean canOpen = false;
@@ -173,8 +184,11 @@ public class InterfaceERPService extends BaseBackgroundService {
         }
 
         if (!canOpen) {
+            hostFailureTimestamps.put(hostKey, System.currentTimeMillis());
             agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     "Can not Connect to host. Tried 3 times");
+        } else {
+            hostFailureTimestamps.remove(hostKey);
         }
 
         return canOpen;

@@ -138,7 +138,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
 
     listGetGridConfig(): TipGridConfig<EventSegmentRelDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.eventSegmentRelListGridContainer);
-        gridConfig.columns = this.getEventSegmentRelListGridColumns(this.vari[0]);
+        gridConfig.columns = this.getEventSegmentRelListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -181,7 +181,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
 
     relPartsListGetGridConfig () : TipGridConfig<GItemMaster> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.eventSegmentRelPartsListGridContainer)
-        gridConfig.columns = this.getEventSegmentRelPartsListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getEventSegmentRelPartsListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
@@ -420,7 +420,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

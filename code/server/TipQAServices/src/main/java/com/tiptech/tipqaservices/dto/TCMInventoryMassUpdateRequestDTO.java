@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -55,6 +56,14 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
     @JsonSerialize( using = UTCDateSerializer.class )
     @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date manufactureDateToCalculateShelfExpDate;
+    private Long newMechanicalLifeMinutes;
+    private Long newHandlingLifeMinutes;
+    private Long newAccumulatedTime;
+    private Long newStagingLifeMinutes;
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
+    private Date newLifeLimitExpDate;
+    private TcmInventoryRequalification enhancedRequalificationFields;
 
     public String getNewInvnStatus(){
         return newInvnStatus;
@@ -230,5 +239,53 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
 
     public void setManufactureDateToCalculateShelfExpDate(Date manufactureDateToCalculateShelfExpDate) {
         this.manufactureDateToCalculateShelfExpDate = manufactureDateToCalculateShelfExpDate;
+    }
+
+    public Long getNewMechanicalLifeMinutes() {
+        return newMechanicalLifeMinutes;
+    }
+
+    public void setNewMechanicalLifeMinutes(Long newMechanicalLifeMinutes) {
+        this.newMechanicalLifeMinutes = newMechanicalLifeMinutes;
+    }
+
+    public Long getNewHandlingLifeMinutes() {
+        return newHandlingLifeMinutes;
+    }
+
+    public void setNewHandlingLifeMinutes(Long newHandlingLifeMinutes) {
+        this.newHandlingLifeMinutes = newHandlingLifeMinutes;
+    }
+
+    public Long getNewAccumulatedTime() {
+        return newAccumulatedTime;
+    }
+
+    public void setNewAccumulatedTime(Long newAccumulatedTime) {
+        this.newAccumulatedTime = newAccumulatedTime;
+    }
+
+    public Long getNewStagingLifeMinutes() {
+        return newStagingLifeMinutes;
+    }
+
+    public void setNewStagingLifeMinutes(Long newStagingLifeMinutes) {
+        this.newStagingLifeMinutes = newStagingLifeMinutes;
+    }
+
+    public Date getNewLifeLimitExpDate() {
+        return newLifeLimitExpDate;
+    }
+
+    public void setNewLifeLimitExpDate(Date newLifeLimitExpDate) {
+        this.newLifeLimitExpDate = newLifeLimitExpDate;
+    }
+
+    public TcmInventoryRequalification getEnhancedRequalificationFields() {
+        return enhancedRequalificationFields;
+    }
+
+    public void setEnhancedRequalificationFields(TcmInventoryRequalification enhancedRequalificationFields) {
+        this.enhancedRequalificationFields = enhancedRequalificationFields;
     }
 }

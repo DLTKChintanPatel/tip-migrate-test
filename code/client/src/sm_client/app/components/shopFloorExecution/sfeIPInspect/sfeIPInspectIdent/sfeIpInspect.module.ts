@@ -29,7 +29,7 @@ import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttribut
 import { TipAuditTrailModule } from "../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
-import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { TipQaUiLabelModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import {LocationFindFormModule} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
@@ -67,7 +67,7 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         FactoryFindFormModule,
         TipAuditTrailModule,
         TipAdminUiDrawerModule,
-        TipQaUiModule,
+        TipQaUiSignalComponent,
         TipUiSortableModule,
         TipQaUiLabelModule,
         LocationFindFormModule,

@@ -215,6 +215,16 @@ public class AttachmentsService {
                     }
                 }
 
+                // Bug 2511821 Fix: Update notification records for direct login IDs
+                // This handles cases where admin manually adds login ID to notification grid
+                try {
+                    updateDMNotificationsForViewedDocument(null, null, loginId,
+                        aRequest.getDmsn(), aRequest.getDocRev(), response.getFilename(),
+                        aRequest.getDmsnBusinessUnit(), null, false);
+                } catch (Throwable e) {
+                    logger.error("Error updating DM notification for login ID: " + loginId, e);
+                }
+
             }
 
 

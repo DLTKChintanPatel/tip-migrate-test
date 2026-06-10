@@ -24,7 +24,6 @@ export class AmCommonCriteriaList extends BaseComponentController implements OnI
     amCommonCriteriaListService: AmCommonCriteriaListService;
     domain: AmCommonCriteriaDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<AmCommCrit> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -41,8 +40,6 @@ export class AmCommonCriteriaList extends BaseComponentController implements OnI
 
         this.domain = amCommonCriteriaDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -53,7 +50,7 @@ export class AmCommonCriteriaList extends BaseComponentController implements OnI
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AmCommCrit, AmCommonCriteriaDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.amCommonCriteriaListService.getListGridColumns(this.vari[0]), 
+            this.amCommonCriteriaListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
             
     }

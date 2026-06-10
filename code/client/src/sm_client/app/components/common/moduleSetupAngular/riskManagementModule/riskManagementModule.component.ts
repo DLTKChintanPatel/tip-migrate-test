@@ -1,5 +1,5 @@
 'use strict';
-import { Component, ElementRef, Input, ViewChild } from "@angular/core";
+import { Component, ElementRef, ViewChild, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -22,9 +22,8 @@ import { RiskManagementModuleService } from "./riskManagementModule.service";
 })
 export class RiskManagementModuleComponent {
 
-    @Input() lang: any;
+    lang = input<any>();
     userData: any;
-    vari: any;
     viewOnlyUser: boolean;
     name: string;
     securityGroup: string;
@@ -37,7 +36,6 @@ export class RiskManagementModuleComponent {
     constructor(private riskManagementModuleService: RiskManagementModuleService, private tipSharedService: TipSharedService) {
         this.name = 'riskManagementModule';
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
-        this.vari = this.tipSharedService.angularDataService.returnLanguage();
 
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;

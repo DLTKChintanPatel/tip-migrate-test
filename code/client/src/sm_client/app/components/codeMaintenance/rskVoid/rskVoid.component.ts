@@ -1,16 +1,12 @@
-'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import {RskVoidService} from './rskVoid.service';
+import { Router } from '@angular/router';
+import {RskVoidService} from './rskVoid.service';
 import {RskVoidDomain} from './rskVoid.domain';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
@@ -21,29 +17,21 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
-  ]
-  })
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class RskVoid extends BaseComponentController implements OnInit, OnDestroy{
-    rskVoidService: RskVoidService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RskVoidDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+	readonly headerButtonRowComponent = viewChild<GenericCodeMaintenanceHeaderButtonRowComponent>(GenericCodeMaintenanceHeaderButtonRowComponent);
 
-    constructor(rskVoidService: RskVoidService, angularDataService: AngularDataService,
-        rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("rskVoid", angularDataService, navigationService, rskVoidDomain, tipSharedService, router);
-
-        this.domain = rskVoidDomain;
-        this.angularDataService = angularDataService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.angularDataService.getUser().getUserData();
-        this.rskVoidService = rskVoidService;
-        this.vari = this.angularDataService.returnLanguage();
-        this.navigationService = navigationService;
+    constructor(
+        readonly domain: RskVoidDomain,
+        rskVoidService: RskVoidService,
+        angularDataService: AngularDataService,
+        navigationService: NavigationService,
+        tipSharedService: TipSharedService,
+        router: Router
+    ) {
+        super("rskVoid", angularDataService, navigationService, domain, tipSharedService, router);
     }
 
     ngOnInit(): void {

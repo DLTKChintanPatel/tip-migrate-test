@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RepairFormViewService } from './repairFormView.service';
@@ -18,35 +18,39 @@ import { Router } from '@angular/router';
     templateUrl: './repairFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
-    CommonModule,
-    CapitalizeDirective
-  ]
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
+        CapitalizeDirective
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RepairFormView extends BaseComponentController implements OnInit, OnDestroy {
-    repairFormViewService: RepairFormViewService;
-    angularDataService: AngularDataService;
-    domain: RepairDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
     newRepairRecord: any;
-    record: any;
-    vari: any[];
-    readOnly: boolean;
 
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    recordSignal = signal<any>({});
+    readOnlySignal = signal<boolean>(false);
 
-    constructor(repairFormViewService: RepairFormViewService, angularDataService: AngularDataService,
-        repairDomain: RepairDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("repairFormView", angularDataService, navigationService, repairDomain, tipSharedService, router);
+    codeMaintenanceFormViewComponent = viewChild(GenericCodeMaintenanceFormViewComponent);
 
-        this.repairFormViewService = repairFormViewService;
-        this.domain = repairDomain;
-        this.angularDataService = angularDataService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.record = {};
+    get record() {
+        return this.recordSignal();
+    }
+    set record(value: any) {
+        this.recordSignal.set(value);
+    }
+
+    get readOnly() {
+        return this.readOnlySignal();
+    }
+    set readOnly(value: boolean) {
+        this.readOnlySignal.set(value);
+    }
+
+    constructor(readonly repairFormViewService: RepairFormViewService, readonly angularDataService: AngularDataService,
+        readonly domain: RepairDomain, readonly messageDialogBoxService: MessageDialogBoxService,
+        readonly navigationService: NavigationService, readonly tipSharedService: TipSharedService, readonly router: Router) {
+        super("repairFormView", angularDataService, navigationService, domain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -58,8 +62,9 @@ export class RepairFormView extends BaseComponentController implements OnInit, O
     }
 
     validationCheck() {
-        if (!this.record.repairCode || !this.record.repairCode.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_REPAIR_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+        const record = this.recordSignal();
+        if (!record.repairCode || !record.repairCode.trim()) {
+            this.messageDialogBoxService.show(this.lang().ENTER_REPAIR_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#repairCode').focus();
             });
             return true;
@@ -72,23 +77,27 @@ export class RepairFormView extends BaseComponentController implements OnInit, O
             return;
         }
 
+        const record = this.recordSignal();
         let params = {
             "isNew":        this.domain.newRecord,
-            "repairCode":   this.record.repairCode,
-            "repairDesc":   this.record.repairDesc,
+            "repairCode":   record.repairCode,
+            "repairDesc":   record.repairDesc,
             "businessUnit": this.userData.businessUnit,
             "status":       "A"
         };
         this.repairFormViewService.saveUpdateRepair(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].REPAIR_CODE);
+                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang().REPAIR_CODE);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     $('#repairCode').focus();
                 });
             } else if (data) {
-                this.codeMaintenanceFormViewComponent.updateRecordInGrid(data, this.filterBy.bind(this));
-                this.codeMaintenanceFormViewComponent.changeRecordTo(data);
+                const formViewComp = this.codeMaintenanceFormViewComponent();
+                if (formViewComp) {
+                    formViewComp.updateRecordInGrid(data, this.filterBy.bind(this));
+                    formViewComp.changeRecordTo(data);
+                }
                 this.domain.clearFlags();
             }
         });
@@ -111,7 +120,7 @@ export class RepairFormView extends BaseComponentController implements OnInit, O
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -124,8 +133,19 @@ export class RepairFormView extends BaseComponentController implements OnInit, O
         return true;
     }
 
+    onRecordPropertyChange(property: string, value: any): void {
+        this.recordSignal.update(r => {
+            r[property] = value;
+            return r;
+        });
+        const formViewComp = this.codeMaintenanceFormViewComponent();
+        if (formViewComp) {
+            formViewComp.valueChanged();
+        }
+    }
+
     recordChanged(record: any) {
-        this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.recordSignal.set(record);
+        this.readOnlySignal.set(this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()));
     }
 }

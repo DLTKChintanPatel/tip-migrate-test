@@ -4,12 +4,12 @@
         <div class="modal-content" *ngIf="parentInfo">
             <div class="modal-header">
                 <div class="col-sm-4">
-                    <h5 class="modal-title text-center" style="margin-top: 20px;">{{vari[0].NC_WORKFLOW_HOLD_STATUS}}</h5>
+                    <h5 class="modal-title text-center" style="margin-top: 20px;">{{lang().NC_WORKFLOW_HOLD_STATUS}}</h5>
                 </div>
                 <div class="col-sm-6">
                     <div class="col-sm-4 pull-right" style="margin-left: 5px;margin-right: 5px;">
                         <div class="row">
-                            <label>{{vari[0].CURRENT_SUB_STEP_ORDER}}</label>
+                            <label>{{lang().CURRENT_SUB_STEP_ORDER}}</label>
                         </div>
                         <div class="row">
                             <input id='nc-work-flow-hold-status-prompt.component1' type="text" class="form-control" [(ngModel)]="parentInfo.stepOrderSub" readonly>
@@ -17,7 +17,7 @@
                     </div>
                     <div class="col-sm-3 pull-right" style="margin-left: 5px;margin-right: 5px;">
                         <div class="row">
-                            <label>{{vari[0].CURRENT_STEP_ORDER}}</label>
+                            <label>{{lang().CURRENT_STEP_ORDER}}</label>
                         </div>
                         <div class="row">
                             <input id='nc-work-flow-hold-status-prompt.component2' type="text" class="form-control" [(ngModel)]="parentInfo.stepOrder" readonly>
@@ -25,7 +25,7 @@
                     </div>
                     <div class="col-sm-3 pull-right" style="margin-left: 5px;margin-right: 5px;">
                         <div class="row">
-                            <label>{{vari[0].CURRENT_OPERATION}}</label>
+                            <label>{{lang().CURRENT_OPERATION}}</label>
                         </div>
                         <div class="row">
                             <input id='nc-work-flow-hold-status-prompt.component3' type="text" class="form-control" [(ngModel)]="parentInfo.operationCode" readonly>
@@ -33,7 +33,7 @@
                     </div>
                 </div>
                 <div class="col-sm-2" style="margin-top: 20px;">
-                    <button id='nc-work-flow-hold-status-prompt.componentButton1' class="btn btn-md btn-sm btn-primary pull-right" (click)="ncWorkFlowHoldStatusPromptOkClicked()" data-dismiss="modal">{{vari[0].OK}}</button>
+                    <button id='nc-work-flow-hold-status-prompt.componentButton1' class="btn btn-md btn-sm btn-primary pull-right" (click)="ncWorkFlowHoldStatusPromptOkClicked()" data-dismiss="modal">{{lang().OK}}</button>
                 </div>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
@@ -42,7 +42,7 @@
                         #ncWorkflowHoldStatusGrid
                         [gridContainer]="ncWorkflowHoldStatusGridContainer"
                         [gridConfig]="ncWorkflowHoldStatusGridConfig"
-                        [lang]="vari[0]"
+                        [lang]="lang()"
                         [results]="ncWorkflowHoldStatusGridData"
                         [templates]="[
                             {

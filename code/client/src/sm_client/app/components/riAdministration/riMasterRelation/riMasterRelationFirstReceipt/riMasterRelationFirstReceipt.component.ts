@@ -39,7 +39,6 @@ export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonControll
     angularDataService: AngularDataService;
     domain: RiMasterRelationDomain;
     navigationService: NavigationService;
-    vari: any[];
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild('dataGridHist') dataGridHist: GridComponent;
     auditRiMasterRelationFirstReceiptGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -87,7 +86,7 @@ export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonControll
         };
         this.riMasterRelationFirstReceiptService.getRiFirstReceiptHistoryList(params).subscribe(data =>{
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.firstReceiptHistoryListGridConfig = this.firstReceiptHistoryListGetGridConfig();
@@ -99,7 +98,7 @@ export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonControll
 
     firstReceiptHistoryListGetGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.auditRiMasterRelationFirstReceiptGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.riMasterRelationFirstReceiptService.getRiMasterRelationAuditGridColumns(this.vari[0]);
+        gridConfig.columns = this.riMasterRelationFirstReceiptService.getRiMasterRelationAuditGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;

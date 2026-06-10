@@ -56,9 +56,8 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
         this.selectionUpdated = false;
         this.initializeVariables();
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=>{
-            this.vari = this.dataSegmentListService.angularDataService.returnLanguage();
             this.dataSegmentListGridConfig = this.getListGridConfig();
-            this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+            this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.lang());
         });
         this.subscribeToEventQueueService(this.domain, 'SEGMENT_RECORD_CHANGED', ()=>{
             this.changeSelectedRow();
@@ -101,7 +100,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
         this.domain.saveDataDisable         = true;
         this.domain.disableNavigation       = false;
         this.domain.disableReactivate       = false;
-        this.segmentTypeList                = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+        this.segmentTypeList                = this.dataSegmentService.getSegmentTypeList(this.lang());
     }
 
     refreshMapSource(){
@@ -146,7 +145,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
     getListGridConfig() {
         let gridConfig = this.domain.dataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
 
-        gridConfig.columns = this.dataSegmentListService.getListGridColumns(this.vari[0], this.segmentTypeList, this);
+        gridConfig.columns = this.dataSegmentListService.getListGridColumns(this.lang(), this.segmentTypeList, this);
         const superOnIninitialized = gridConfig.onInitialized;
 		gridConfig.onInitialized = (e) => {
 			superOnIninitialized(e);
@@ -177,7 +176,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
                     this.navToDetail();
                 } else {
                     this.domain.currentSelectedDataSegment = e.data;
-                    let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+                    let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.lang());
                     let segmentType = segmentTypeList.find( x => x.id === e.data.elementType );
                     this.domain.elementType = segmentType ? segmentType.name : e.data.elementType;
                     this.domain.label = e.data.label;

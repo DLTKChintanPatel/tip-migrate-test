@@ -3,37 +3,35 @@
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
-                <span>{{vari[0].SKIPLOT_INFO}}</span>
+                <span>{{lang().SKIPLOT_INFO}}</span>
             </div>
             <div class="modal-body">
                 <div>
-                    <span>{{vari[0].SKIPLOT_CAN_SKIP}}</span>
+                    <span>{{lang().SKIPLOT_CAN_SKIP}}</span>
                 </div>
-                <!-- <div class="tipitem margin-betn-divs" ui-sortable="sortableOptionsCriticalView" [(ngModel)]="criticalView">
-                    <div [ngClass]="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-4': element.isVisible}" ng-repeat="element in criticalView">
-                        <tipqaui element="element" lang="vari[0]"></tipqaui>
-                    </div>
-                    <div style="clear: both;"></div>
-                </div> -->
+                
                 <div>
                     <tip-ui-sortable
                         connectWith="#RISkipLotParentId .tipitem"
                         className="row tipitem margin-betn-divs"
-                        [(list)]="criticalView"
+                        [list]="criticalView()"
                         [options]="sortableOptionsCriticalView">
-                        <div *ngFor="let element of criticalView"
-                                class="tip-ui-sortable-item"
-                                [ngClass]="{'col-xs-12 col-sm-6 col-md-4 col-lg-4': element.isVisible}"
-                                >
-                            <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
-                        </div>
+                        @for (element of criticalView(); track element.id) {
+                            <div class="tip-ui-sortable-item"
+                                    [ngClass]="{'col-xs-12 col-sm-6 col-md-4 col-lg-4': element.isVisible}"
+                                    >
+                                @if (element.isVisible && element.dataSource) {
+                                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
+                                }
+                            </div>
+                        }
                         <div style="clear: both;"></div>
                     </tip-ui-sortable>
                 </div>
                 <div style="margin-top:5px; margin-bottom:5px;">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label>{{ vari[0].INSPECTORS_REMARKS }}</label>
+                            <label>{{ lang().INSPECTORS_REMARKS }}</label>
                             <textarea id="lotResult" name="" [(ngModel)]="resultText" class="form-control" style="height:83px"  ng-disabled="fieldReadOnly" ></textarea>
                         </div>
                     </div>
@@ -43,7 +41,7 @@
                             </attachmentbar> -->
                             <tip-attachment-bar #inspectorRemarks
                                 class="dropdown"
-                                [vari]="vari"
+                                [lang]="lang()"
                                 [(settings)]="inspectorsRemarksSettings"
                                 (saveAttachmentGrp)="inspectorsRemarksSaveEvent($event)">
                             </tip-attachment-bar>
@@ -54,10 +52,10 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="col-sm-12">
-                        <button id='RISkipLotButton1' type="button" class="btn btn-md btn-sm btn-primary" (click)="clickContinue()">{{vari[0].CONTINUE}}</button>
-                        <button id='RISkipLotButton2' type="submit" class="btn btn-md btn-sm btn-primary" (click)="clickSkip()">{{vari[0].SKIP}}</button>
+                        <button id='RISkipLotButton1' type="button" class="btn btn-md btn-sm btn-primary" (click)="clickContinue()">{{lang().CONTINUE}}</button>
+                        <button id='RISkipLotButton2' type="submit" class="btn btn-md btn-sm btn-primary" (click)="clickSkip()">{{lang().SKIP}}</button>
                         <button id='RISkipLotButton3' type="button" class="btn btn-md btn-sm btn-primary" ng-disabled="!canAddOrRemoveTraceability()"
-                            (click)="openRITraceabilityModal()">{{vari[0].TRACEABILITY}}</button>
+                            (click)="openRITraceabilityModal()">{{lang().TRACEABILITY}}</button>
                     </div>
                 </div>
             </div>
@@ -65,5 +63,9 @@
     </div>
 </div>
 
-<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
-<ri-traceability-modal *ngIf="riTraceability.componentLoaded" [lang]="vari[0]" (saveEvent)="updateTransactList($event)"></ri-traceability-modal>
+@if (infoDrillDown.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
+@if (riTraceability.componentLoaded) {
+    <ri-traceability-modal [lang]="lang()" (saveEvent)="updateTransactList($event)"></ri-traceability-modal>
+}

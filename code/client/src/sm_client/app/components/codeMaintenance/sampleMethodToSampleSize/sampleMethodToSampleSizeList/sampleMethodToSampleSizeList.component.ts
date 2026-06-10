@@ -90,7 +90,7 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
 
     getListGridConfig(): TipGridConfig<GSamplePlans> {
         let gridConfig: TipGridConfig<GSamplePlans> = GridComponent.getGridDefaultConfig<GSamplePlans>(this.sampleMethodGridContainer);
-        gridConfig.columns = this.sampleMethodToSampleSizeListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.sampleMethodToSampleSizeListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;

@@ -249,7 +249,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
 
     listGetGridConfig(): TipGridConfig<EventPartNumberRelDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.eventPartNumberRelListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.eventsPartNumberRelationService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.eventsPartNumberRelationService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
@@ -333,7 +333,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

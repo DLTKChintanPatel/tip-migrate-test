@@ -164,7 +164,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
     partGroupToCommonCriteriaSetGridConfig (  ) {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.partGroupToCommonCriteriaGridContainer);
-        gridConfig.columns = this.partGroupToCommonCriteriaService.getCriteriaGridColumns( this.vari[0] );
+        gridConfig.columns = this.partGroupToCommonCriteriaService.getCriteriaGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
        // gridConfig.errorRowEnabled = false;
@@ -327,18 +327,18 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
                 if (data.message == "PLEASE_ENTER_VALID_OPERATION") {
                     this.warningMessage = this.getVariMessage("PLEASE_ENTER_VALID_OPERATION");
                     row.criteriaCode = "";
-                    //this.warningMessage = data.message; //update for vari[0] message;
+                    //this.warningMessage = data.message; //update for lang() message;
                 } else if (data.message == "RELATION_EXIST") {
-                    this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                    this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
                     row.criteriaCode = "";
                 } else if (data.message == "PLEASE_ENTER_VALID_CRITERIA") {
-                    this.warningMessage = this.vari[0].INVALID_CRITERIA_CODE;
+                    this.warningMessage = this.lang().INVALID_CRITERIA_CODE;
                     row.criteriaCode = "";
                 } else if (data.message == "PLEASE_ENTER_VALID_OPERATION") {
-                    this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
+                    this.warningMessage = this.lang().PLEASE_ENTER_VALID_OPERATION;
                     row.operationCode = "";
                 } else if (data.message == "PLEASE_ENTER_VALID_WAREHOUSE") {
-                    this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_WAREHOUSE;
+                    this.warningMessage = this.lang().PLEASE_ENTER_VALID_WAREHOUSE;
                     row.warehouse = "";
                 } else  {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -380,7 +380,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -529,7 +529,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
 
         let exist = relationList.some(item => this.partGroupToCommonCriteriaGridData.some(item2 => item2.criteriaCode == item.criteriaCode));
         if (exist) {
-            let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+            let warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }

@@ -77,6 +77,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
     previousAttachmentGrp: number;
     ApprPassword: string;
     ApprUserName: string;
+    pendingApprovalAction: 'ACC' | 'REJ' | 'N/A' | null = null;
 
     @ViewChild('instructionsMemo') instructionsMemo: DxHtmlEditorComponent;
     @ViewChild('instructionsMemoForModal') instructionsMemoForModal: DxHtmlEditorComponent;
@@ -154,7 +155,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
         if (this.fmeRecord) {
             this.loadFmeApprovalsGrid();
             this.initializeAttachmentBars();
-            this.commentsAttachSettings.attachmentGrp = this.fmeRecord.attachGrpAppr;
+            this.commentsAttachSettings = { ...this.commentsAttachSettings, attachmentGrp: this.fmeRecord.attachGrpAppr };
 
             // TODO: Check locked by properly
             this.checkRecordLockStatus(this.fmeRecord.fmesn, false).then(data => {
@@ -311,7 +312,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
         this.lockFme(this.fmeRecord.fmesn);
         this.previousDescriptionText = this.fmeData.descriptionText;
         this.previousAttachmentGrp = this.fmeRecord.attachGrpAppr;
-        this.updateCommentsAttachSettings.attachmentGrp = this.fmeRecord.attachGrpAppr;
+        this.updateCommentsAttachSettings = { ...this.updateCommentsAttachSettings, attachmentGrp: this.fmeRecord.attachGrpAppr };
         showModal('#approvalCommentsModal');
     }
 
@@ -332,7 +333,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
                 this.fmeApprovalsService.updateFmeApprovalCommentsAndAttach(params).subscribe(data => {
                     this.setFmeRecordAndHeader(data.fmeRecord);
                     this.unlockFme(this.fmeRecord.fmesn);
-                    this.commentsAttachSettings.attachmentGrp = this.fmeRecord.attachGrpAppr;
+                    this.commentsAttachSettings = { ...this.commentsAttachSettings, attachmentGrp: this.fmeRecord.attachGrpAppr };
                     hideModal('#approvalCommentsModal');
                     this.updateDmWhereUsedList();
                 });
@@ -375,11 +376,33 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
                 } else {
                     if (data.isValid) {
                         hideModal('#changeApprovalModal');
-                        this.warningMessage = this.getVariMessage("MARK_LINE_AS_APPROVED");
+                        const action = this.pendingApprovalAction;
+                        this.pendingApprovalAction = null;
+                        let messageKey: string;
+                        switch (action) {
+                            case 'REJ':
+                                messageKey = "MARK_LINE_AS_REJECT";
+                                break;
+                            case 'N/A':
+                                messageKey = "MARK_NOT_APPLICABLE_WARN";
+                                break;
+                            default:
+                                messageKey = "MARK_LINE_AS_APPROVED";
+                        }
+                        this.warningMessage = this.getVariMessage(messageKey);
                         this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
                         this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.markAsApproved(true);
+                                switch (action) {
+                                    case 'REJ':
+                                        this.markAsReject(true);
+                                        break;
+                                    case 'N/A':
+                                        this.markNotApplicable(true);
+                                        break;
+                                    default:
+                                        this.markAsApproved(true);
+                                }
                             }
                         });
                     } else {
@@ -409,11 +432,28 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
         if (this.selectedRowData.datetimeAppr) {
             this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (!yes) {
-            this.warningMessage = this.getVariMessage("MARK_NOT_APPLICABLE_WARN");
-            this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
-            this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.markNotApplicable(true);
+            let params: ValidateApprovedGrpRequestDTO = {
+                "loginid":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowData.presp,
+                "moduleName":         "FME"
+            };
+            this.fmeApprovalsService.validateApprovedGrp(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.isValid) {
+                        this.warningMessage = this.getVariMessage("MARK_NOT_APPLICABLE_WARN");
+                        this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
+                        this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.markNotApplicable(true);
+                            }
+                        });
+                    } else {
+                        this.pendingApprovalAction = 'N/A';
+                        showModal('#changeApprovalModal');
+                    }
                 }
             });
         } else {
@@ -474,6 +514,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
                             }
                         });
                     } else {
+                        this.pendingApprovalAction = 'ACC';
                         showModal('#changeApprovalModal');
                     }
                 }
@@ -510,11 +551,28 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
         if (this.selectedRowData.datetimeAppr) {
             this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (!yes) {
-            this.warningMessage = this.getVariMessage("MARK_LINE_AS_REJECT");
-            this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
-            this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.markAsReject(true);
+            let params: ValidateApprovedGrpRequestDTO = {
+                "loginid":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowData.presp,
+                "moduleName":         "FME"
+            };
+            this.fmeApprovalsService.validateApprovedGrp(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.isValid) {
+                        this.warningMessage = this.getVariMessage("MARK_LINE_AS_REJECT");
+                        this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
+                        this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.markAsReject(true);
+                            }
+                        });
+                    } else {
+                        this.pendingApprovalAction = 'REJ';
+                        showModal('#changeApprovalModal');
+                    }
                 }
             });
         } else {
@@ -537,7 +595,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
 
     getApprovalsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeApprovalsGridContainer);
-        gridConfig.columns = this.fmeApprovalsService.getApprovalsGridColumns(this.vari[0]);
+        gridConfig.columns = this.fmeApprovalsService.getApprovalsGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.sorting = {
             "mode": this.fmePwadmin.alwApprGroupAdd == 'T' ? 'multiple' : 'none'
@@ -635,10 +693,20 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
     }
 
     updateDmWhereUsedList(): void {
-        this.updateCommentAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
-        this.updateCommentAttachment.settings.attachmentGrp = this.fmeRecord.attachGrpAppr;
-        this.updateCommentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.fmeRecord.fmePn, 
-            null, "Approval Comments", this.fmeRecord.fmesn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentAttachment]);
+        const settings = this.updateCommentAttachment.settings();
+        this.updateCommentsAttachSettings = {
+            ...settings,
+            prevAttachGrp: this.previousAttachmentGrp,
+            attachmentGrp: this.fmeRecord.attachGrpAppr,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.fmeRecord.fmePn,
+                null, "Approval Comments", this.fmeRecord.fmesn)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.updateCommentsAttachSettings],
+            this.updateCommentAttachment.attachmentService,
+            this.updateCommentAttachment.lang()
+        );
     }
 }// Missing CommonModule export

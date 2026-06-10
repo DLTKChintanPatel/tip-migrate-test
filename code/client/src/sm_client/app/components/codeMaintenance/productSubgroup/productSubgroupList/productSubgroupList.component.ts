@@ -33,8 +33,6 @@ export class ProductSubgroupList extends ProductSubgroupCommonController impleme
     domain: ProductSubgroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     gridListGenericName: string;
     gridListContainer: string;
     gridListConfig: TipGridConfig<any>;
@@ -50,8 +48,6 @@ export class ProductSubgroupList extends ProductSubgroupCommonController impleme
         this.domain = productSubgroupDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_PRODUCT_SUBGROUP_GENERIC_NAME;
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_PRODUCT_SUBGROUP_GRID_CONTAINER;
 
@@ -103,7 +99,7 @@ export class ProductSubgroupList extends ProductSubgroupCommonController impleme
 
     getListGridConfigs (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer) //Load default config from Grid Component
-        gridConfig.columns = this.productSubgroupListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.productSubgroupListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.paging = {

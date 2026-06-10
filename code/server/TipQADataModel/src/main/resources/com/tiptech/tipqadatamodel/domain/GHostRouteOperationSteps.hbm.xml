@@ -200,6 +200,16 @@
         <comment>Interface Transaction Status: A=Add/Insert, U=Update, D=Delete, E=Error, C=Complete</comment>
       </column>
     </property>
+    <property name="startDate" type="timestamp">
+      <column length="7" name="START_DATE">
+        <comment>Operation step start date from host ERP (TFS-2093935-JMW-0013.11)</comment>
+      </column>
+    </property>
+    <property name="endDate" type="timestamp">
+      <column length="7" name="END_DATE">
+        <comment>Operation step end date from host ERP, NULL = permanent (TFS-2093935-JMW-0013.11)</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

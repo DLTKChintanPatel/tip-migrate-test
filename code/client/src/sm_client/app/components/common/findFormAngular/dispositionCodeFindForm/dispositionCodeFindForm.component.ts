@@ -1,5 +1,5 @@
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,7 +30,7 @@ import { GDispCodes } from "src/sm_client/app/common/dataservice/domain/gDispCod
 })
 
 export class DispositionCodeFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<DispositionCodeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -68,47 +68,47 @@ export class DispositionCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'disCode',
-                "caption":   this.lang.DISPOSITION_CODE,
+                "caption":   this.lang()?.DISPOSITION_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'disLongDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption":   this.lang()?.DESCRIPTION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'mrpDisCode',
-                "caption":   this.lang.MRP_DISPOSITION_CODE,
+                "caption":   this.lang()?.MRP_DISPOSITION_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'forceFailChain',
-                "caption":   this.lang.FORCE_FAILURE_CHAIN,
+                "caption":   this.lang()?.FORCE_FAILURE_CHAIN,
             },
             {
                 "alignment": 'center',
                 "dataField": 'forcePopupComplete',
-                "caption":   this.lang.FORCE_POPUP_COMPLETE,
+                "caption":   this.lang()?.FORCE_POPUP_COMPLETE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'promptForConfigUpdate',
-                "caption":   this.lang.PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE,
+                "caption":   this.lang()?.PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'deviceHistoryCheck',
-                "caption":   this.lang.DEVICE_HISTORY_EXCEPTION_CHECKING,
+                "caption":   this.lang()?.DEVICE_HISTORY_EXCEPTION_CHECKING,
             },
             {
                 "alignment": 'center',
                 "dataField": 'useForRework',
-                "caption":   this.lang.USED_FOR_QUALIFYING_EXCESSIVE_REWORK,
+                "caption":   this.lang()?.USED_FOR_QUALIFYING_EXCESSIVE_REWORK,
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption":   this.lang()?.BUSINESS_UNIT,
             }
     ];
 
@@ -131,7 +131,7 @@ export class DispositionCodeFindFormComponent implements OnInit {
         };
         this.angularDataService.findDispositionCodeList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.dispositionCodeList;

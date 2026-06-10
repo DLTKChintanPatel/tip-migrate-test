@@ -27,7 +27,6 @@ import { FormsModule } from '@angular/forms';
   })
 export class TmJobToSkillQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmJobToSkillQueryService: TmJobToSkillQueryService;
-    vari: any[];
     domain: TmJobToSkillDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,7 +42,6 @@ export class TmJobToSkillQuery extends BaseComponentController implements OnInit
         this.domain = tmJobToSkillDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

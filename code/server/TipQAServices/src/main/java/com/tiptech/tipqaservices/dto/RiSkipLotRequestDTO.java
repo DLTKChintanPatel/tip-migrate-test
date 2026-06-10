@@ -34,6 +34,7 @@ public class RiSkipLotRequestDTO extends RequestDTO {
     private String iitype;
     private String reinspect;
     private String faiIncomplete;
+    private String programCode;
 
     boolean skipUsingSourceInspection;
     boolean skipUsingCertifiedSupPart;
@@ -169,6 +170,14 @@ public class RiSkipLotRequestDTO extends RequestDTO {
 
     public void setFaiIncomplete(String faiIncomplete) {
         this.faiIncomplete = faiIncomplete;
+    }
+
+    public String getProgramCode() {
+        return programCode;
+    }
+
+    public void setProgramCode(String programCode) {
+        this.programCode = programCode;
     }
 
     public boolean isSkipUsingSourceInspection() {

@@ -41,7 +41,6 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     newProgramToProjectRelationRecord: ProgramProjectRelDTO;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -116,7 +115,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -176,7 +175,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
     }
 
     deleteProjectCodeRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
         .then(res => {
             if (res == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
@@ -250,7 +249,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.programToProjectRelationProjectCodeGridContainer);
-        gridConfig.columns = this.programToProjectRelationProjectCodeService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.programToProjectRelationProjectCodeService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -370,7 +369,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
             this.programToProjectRelationProjectCodeService.saveProgramToProjectCode(params).subscribe(result => {
                 if (result.message) {
                     if (result.message == "ENTER_VALID_PROJECT_CODE") {
-                        this.warningMessage = this.vari[0].ENTER_VALID_PROJECT_CODE;
+                        this.warningMessage = this.lang().ENTER_VALID_PROJECT_CODE;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gprogramProjectRelPk != 0) {
                             this.loadProgramToProjectData();
@@ -417,7 +416,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
                     params.gProgramProjectRel.push(ContractLocationRel);
                     params.oldRecordKey = this.oldRecord.gprogramProjectRelPk ? this.oldRecord.gprogramProjectRelPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_TO_PROJECT_REL_EXIST;
+                    this.warningMessage = this.lang().DUPLICATE_PROGRAM_TO_PROJECT_REL_EXIST;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     this.multiSelectLocationFindForm = false;
                     break;
@@ -425,7 +424,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
                 params.programCode = this.domain.currentSelectedRecord.programCode;
             } else {
                 exists = true;
-                this.warningMessage = this.vari[0].ENTER_VALID_PROJECT_CODE;
+                this.warningMessage = this.lang().ENTER_VALID_PROJECT_CODE;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         }

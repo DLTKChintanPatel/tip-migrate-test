@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,7 +26,7 @@ import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model
 })
 
 export class IpTypeFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<ipTypeFindFormEvent[]>();
     @Output() onCancelClicked= new EventEmitter<void>();
     multiSelect: boolean = false;
@@ -59,33 +59,33 @@ export class IpTypeFindFormComponent implements OnInit {
             {            
                 alignment: 'center',
                 dataField: 'typeCode',
-                caption:    this.lang.IP_TYPE
+                caption:    this.lang()?.IP_TYPE
             },
             {
                 alignment: 'center',
                 dataField: 'typeDesc',
-                caption:    this.lang.DESCRIPTION
+                caption:    this.lang()?.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'typeRev',
-                caption:    this.lang.REVISION
+                caption:    this.lang()?.REVISION
             },
             {
                 alignment: 'center',
                 dataField: 'revisedBy',
-                caption:    this.lang.REVISED_BY
+                caption:    this.lang()?.REVISED_BY
             },
             {
                 alignment: 'center',
                 dataField: 'revisionDate',
                 dataType : 'datetime',
-                caption:    this.lang.DATE_REVISED
+                caption:    this.lang()?.DATE_REVISED
             },
             {
                 alignment: 'center',
                 dataField: 'typeAdmin',
-                caption:    this.lang.ADMINISTRATOR
+                caption:    this.lang()?.ADMINISTRATOR
             }
     ];
         return columns;
@@ -100,7 +100,7 @@ export class IpTypeFindFormComponent implements OnInit {
         };
         this.tipSharedService.angularDataService.findIpTypeList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.types;

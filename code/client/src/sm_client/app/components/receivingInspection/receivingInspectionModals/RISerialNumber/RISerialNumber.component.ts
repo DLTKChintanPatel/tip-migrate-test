@@ -1,13 +1,13 @@
 'use strict';
 import * as lodash from 'lodash';
 import { Router } from '@angular/router';
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, input, OnDestroy, OnInit, output, signal, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -25,6 +25,7 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
     selector: 'ri-serial-number-modal',
     templateUrl: './RISerialNumber.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -38,25 +39,27 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     currentSelectedSNRecord: any;
     itemMaster: any;
     RISerialGridContainer: string;
-    @Input() parentScope: any;
-    @Output() saveEvent= new EventEmitter<any>();
-    @Output() confirmModalYesEvent= new EventEmitter<any>();
-    @Output() confirmModalNoEvent= new EventEmitter<any>();
-    @Output() warningModalOkEvent= new EventEmitter<any>();
+    parentScope = input<any>();
+    saveEvent = output<any>();
+    confirmModalYesEvent = output<void>();
+    confirmModalNoEvent = output<void>();
+    warningModalOkEvent = output<void>();
     serialGridConfig: TipGridConfig<any>;
     RISerialData: any[] = [];
-    @ViewChild(GridComponent) dataGrid: GridComponent;
-    @ViewChild('riSerialNumber') riSerialNumber: ElementRef;
-    @ViewChild('confirmModalRiSerial') confirmModalRiSerial: ElementRef;
-    @ViewChild('warningMessRiSerial') warningMessRiSerial: ElementRef;
-    @ViewChild('warningModalRiSerial') warningModalRiSerial: ElementRef;
     invalidSerialRange: boolean;
+    refreshDataSource = signal<number>(0);
+
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
+    riSerialNumber = viewChild.required<ElementRef>('riSerialNumber');
+    confirmModalRiSerial = viewChild.required<ElementRef>('confirmModalRiSerial');
+    warningMessRiSerial = viewChild.required<ElementRef>('warningMessRiSerial');
+    warningModalRiSerial = viewChild.required<ElementRef>('warningModalRiSerial');
     invalidInput: boolean;
     infoMessage: string;
     invalidSerialRangeMessage: string;
     disOkRemoveSerialBtn: boolean;
 
-    constructor(public domain: ReceivingInspectionDomain,  public riSerialNumberService: RISerialNumberService,
+    constructor(public domain: ReceivingInspectionProcessDomain,  public riSerialNumberService: RISerialNumberService,
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
 		super('RISerialNumber', receivingInspectionService, domain, notificationService, tipSharedService, false, router);
     }
@@ -85,7 +88,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
         this.serialNumberParams.numberOfSn = this.RISerialData.length;
         this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
         this.clearSerialFields();
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid().getGridInstance();
         if (dataGrid) {
             dataGrid.refresh();
         }
@@ -100,7 +103,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
         return firstValueFrom(this.riSerialNumberService.getItemMaster( params )).then( data => {
             if ( data.message ) {
                 this.warningMessage = this.getVariMessage( data.message );
-                showModal(this.warningMessRiSerial.nativeElement);
+                showModal(this.warningMessRiSerial().nativeElement);
             } else {
                 if ( data.itemMaster ) {
                     this.itemMaster = data.itemMaster;
@@ -126,22 +129,23 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     clickOK() {
         if (this.validateSerialList()) {
             if (this.isFromRiTraceableElementSelectModal()) {
-                this.parentScope.serialNumberModalClickOk(lodash.cloneDeep(this.RISerialData));
-                hideModal(this.riSerialNumber.nativeElement);
+                this.parentScope().serialNumberModalClickOk(lodash.cloneDeep(this.RISerialData));
+                hideModal(this.riSerialNumber().nativeElement);
             } else if (this.domain.initiationRecordsSavedLocally) {
                 this.saveTransactListLocally();
                 this.updateRiRecordLocally(this.RISerialData, true);
             } else {
-                this.saveEvent.emit(lodash.cloneDeep(this.RISerialData));
-                hideModal(this.riSerialNumber.nativeElement);
+                const dataToEmit = lodash.cloneDeep(this.RISerialData);
+                this.saveEvent.emit(dataToEmit);
+                hideModal(this.riSerialNumber().nativeElement);
             }
         }
     }
 
     clickCancel() {
         this.RISerialData = this.getRiSerialData();
-        if (this.parentScope.cancelSerialModal && !this.isFromRiTraceableElementSelectModal()) {
-            this.parentScope.cancelSerialModal();
+        if (this.parentScope().cancelSerialModal && !this.isFromRiTraceableElementSelectModal()) {
+            this.parentScope().cancelSerialModal();
         }
     }
 
@@ -149,7 +153,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
         this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.RISerialData);
         this.domain.modifiedRiIdentRec.transactList.forEach(item => item.qtySn = 1);
         this.updateHostOrderNumber(this.domain.modifiedRiIdentRec.transactList);
-        hideModal(this.riSerialNumber.nativeElement);
+        hideModal(this.riSerialNumber().nativeElement);
     }
 
     addSerialsFromFile () {
@@ -173,13 +177,13 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                                 this.invalidSerialRange = false;
                                 if (this.domain.riSetup.checkDupPnSn == "M") {
                                     this.invalidInput = false;
-                                    this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
-                                    showModal(this.confirmModalRiSerial.nativeElement);
+                                    this.infoMessage = this.lang().DUPLICATE_SERIAL_M;
+                                    showModal(this.confirmModalRiSerial().nativeElement);
                                 }
                                 if (this.domain.riSetup.checkDupPnSn == "P") {
                                     this.invalidInput = true;
-                                    this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
-                                    showModal(this.warningMessRiSerial.nativeElement);
+                                    this.warningMessage = this.lang().DUPLICATE_SERIAL_P;
+                                    showModal(this.warningMessRiSerial().nativeElement);
                                 }
                                 break;
                             default:
@@ -220,21 +224,21 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
             // check against forbidden characters
             let regExp = this.regexFromCommaList( this.userData.businessUnitObj.specialCharacters );
             if ( regExp.test( this.serialNumberParams.serialPattern ) ) {
-                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                let warntext = this.lang().INVALID_SPECIAL_CHARS;
                 this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
-                showModal(this.warningMessRiSerial.nativeElement);
+                showModal(this.warningMessRiSerial().nativeElement);
                 return;
             }
             if ( regExp.test( this.serialNumberParams.startSerialNum ) ) {
-                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                let warntext = this.lang().INVALID_SPECIAL_CHARS;
                 this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
-                showModal(this.warningMessRiSerial.nativeElement);
+                showModal(this.warningMessRiSerial().nativeElement);
                 return;
             }
             if ( regExp.test( this.serialNumberParams.endSerialNum ) ) {
-                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                let warntext = this.lang().INVALID_SPECIAL_CHARS;
                 this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
-                showModal(this.warningMessRiSerial.nativeElement);
+                showModal(this.warningMessRiSerial().nativeElement);
                 return;
             }
         }
@@ -257,34 +261,34 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                 this.invalidSerialRange = true;
                 switch (data.messageCode) {
                     case 1: {
-                        let msg = this.vari[0].SN_END_MATCH_EXPECTED;
+                        let msg = this.lang().SN_END_MATCH_EXPECTED;
                         this.invalidSerialRangeMessage = msg.replace("%1%", data.messageText);
                         break;
                     }
                     case 2:
-                        this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
+                        this.invalidSerialRangeMessage = this.lang().SN_START_MATCH_PATTERN;
                         break;
                     case 3:
-                        this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
+                        this.invalidSerialRangeMessage = this.lang().SN_END_MATCH_PATTERN;
                         break;
                     case 4:
                         this.invalidSerialRange = false;
                         if (this.domain.riSetup.checkDupPnSn == "M") {
                             this.invalidInput = false;
-                            this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
-                            showModal(this.confirmModalRiSerial.nativeElement);
+                            this.infoMessage = this.lang().DUPLICATE_SERIAL_M;
+                            showModal(this.confirmModalRiSerial().nativeElement);
                         }
                         if (this.domain.riSetup.checkDupPnSn == "P") {
                             this.invalidInput = true;
-                            this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
-                            showModal(this.warningMessRiSerial.nativeElement);
+                            this.warningMessage = this.lang().DUPLICATE_SERIAL_P;
+                            showModal(this.warningMessRiSerial().nativeElement);
                         }
                         break;
                     case 5:
                         this.invalidSerialRangeMessage = data.message + " " + data.messageText;
                         break;
                     case 6:
-                        this.invalidSerialRangeMessage = this.vari[0][data.message] + " " + data.messageText;
+                        this.invalidSerialRangeMessage = this.lang()[data.message] + " " + data.messageText;
                         break;
                     default:
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
@@ -304,6 +308,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                     this.serialNumberParams.numberOfSn = this.RISerialData.length;
                     this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
                     this.invalidInput = false;
+                    this.refreshDataSource.set(this.refreshDataSource() + 1);
                 } else {
                     this.invalidSerialRange = true;
                     this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
@@ -317,12 +322,13 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
             this.RISerialData = this.RISerialData.filter(row => row.beginningSn != this.currentSelectedSNRecord.beginningSn);
             this.serialNumberParams.numberOfSn = this.RISerialData.length;
             this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         }
     }
 
     getSerialGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.RISerialGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.riSerialNumberService.getSerialGridColumns(this.vari[0]);
+        gridConfig.columns = this.riSerialNumberService.getSerialGridColumns(this.lang());
         gridConfig.height = 300;
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -342,19 +348,19 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
 
     confirmModalClickYes() {
         if (this.confirmModalYesEvent) {
-            this.confirmModalYesEvent.emit();
+            this.confirmModalYesEvent.emit(undefined);
         }
     }
 
     confirmModalClickNo() {
         if (this.confirmModalNoEvent) {
-            this.confirmModalNoEvent.emit();
+            this.confirmModalNoEvent.emit(undefined);
         }
     }
 
     warningClickOk() {
         if (this.warningModalOkEvent) {
-            this.warningModalOkEvent.emit();
+            this.warningModalOkEvent.emit(undefined);
         }
     }
 
@@ -367,7 +373,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
             this.warningMessage = this.warningMessage.replace("%1%", this.RISerialData.length).replace("%2%", this.serialNumberParams.lotQty);
         }
         if (!isNullOrEmptyString(this.warningMessage)) {
-            showModal(this.warningModalRiSerial.nativeElement);
+            showModal(this.warningModalRiSerial().nativeElement);
             return false;
         }
         return true;
@@ -376,7 +382,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     getRiSerialData() {
         let riSerialData = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
         if (this.isFromRiTraceableElementSelectModal()) {
-            let selectedUniqueTraceElement = this.parentScope.currentSelectedTraceableElement;
+            let selectedUniqueTraceElement = this.parentScope().currentSelectedTraceableElement;
             riSerialData = this.getSerialsForCurSelectedUniqueTrace(selectedUniqueTraceElement);
         }
         return riSerialData;
@@ -390,18 +396,18 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     }
 
     getLotQuantity() {
-        return this.isFromRiTraceableElementSelectModal() ? this.parentScope.lotQty : this.domain.currentSelectedRI.lotQty;
+        return this.isFromRiTraceableElementSelectModal() ? this.parentScope().lotQty : this.domain.currentSelectedRI.lotQty;
     }
 
     isFromRiTraceableElementSelectModal() {
-        return this.parentScope && this.parentScope.name == "riTraceableElementSelect";
+        return this.parentScope() && this.parentScope().name == "riTraceableElementSelect";
     }
     
     openRISerialNumberModal() {
         this.RISerialData = [];
         this.loadSerialGrid();
         this.loadItemMaster();
-        showModal(this.riSerialNumber.nativeElement);
+        showModal(this.riSerialNumber().nativeElement);
     }
 }
 

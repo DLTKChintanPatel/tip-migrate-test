@@ -3,12 +3,12 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].DATA_SEGMENTS}}</h4>
+            <h4>{{ lang().DATA_SEGMENTS}}</h4>
         </div>
         <div class="col-md-4 col-sm-4">
         <tip-nav-bar #dsNavBar
         *ngIf = "!hidden()"
-        [lang]= "vari[0]"
+        [lang]= "lang()"
         [currentGridState] = "domain.gridStateInfo"
         [allowPrevious] = "allowPrev()"
         [allowNext] = "allowNext()"
@@ -26,27 +26,27 @@
             <button id='dataSegmentButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly" (mousedown)="cancelData()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>    
-            <button id='dataSegmentButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.active || !domain.currentSelectedDataSegment?.rstatus || domain.currentSelectedDataSegment?.rstatus != 'I' || (domain.currentSelectedDataSegment && domain.currentSelectedDataSegment.businessUnit != userData.businessUnit) || domain.viewOnly || domain.disableReactivate" [hidden]="domain.active" (click)="reactivateSegment()"> {{ vari[0].REACTIVATE }} </button>
+            <button id='dataSegmentButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.active || !domain.currentSelectedDataSegment?.rstatus || domain.currentSelectedDataSegment?.rstatus != 'I' || (domain.currentSelectedDataSegment && domain.currentSelectedDataSegment.businessUnit != userData.businessUnit) || domain.viewOnly || domain.disableReactivate" [hidden]="domain.active" (click)="reactivateSegment()"> {{ lang().REACTIVATE }} </button>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-5 col-sm-5">
             <div class="row">
                 <div class="col-md-3">
-                    <label>{{ vari[0].SEGMENT_TYPE}}</label>
+                    <label>{{ lang().SEGMENT_TYPE}}</label>
                 </div>    
                 <div class="col-md-5">
-                    <input id='dataSegment1' type="text" [(ngModel)]="domain.elementType" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SEGMENT_TYPE, 'SEGMENT_TYPE')" />
+                    <input id='dataSegment1' type="text" [(ngModel)]="domain.elementType" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().SEGMENT_TYPE, 'SEGMENT_TYPE')" />
                 </div>
             </div>
         </div>
         <div class="col-md-5 col-sm-5">
             <div class="row">
                 <div class="col-md-3">
-                    <label>{{ vari[0].SEGMENT_NAME}}</label>
+                    <label>{{ lang().SEGMENT_NAME}}</label>
                 </div>    
                 <div class="col-md-7">
-                    <input id='dataSegment2' type="text" [(ngModel)]="domain.label" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SEGMENT_NAME, 'Segment_Name')" />
+                    <input id='dataSegment2' type="text" [(ngModel)]="domain.label" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().SEGMENT_NAME, 'Segment_Name')" />
                 </div >
             </div>
         </div>
@@ -56,18 +56,18 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="caList" role="presentation" routerLinkActive="active" style="max-width:7em">
-                <a attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/datasegment/datasegmentquery']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].QUERY}}
+                <a attr.title="{{lang().QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/datasegment/datasegmentquery']" aria-controls="tab_disposition" role="tab">
+                    {{lang().QUERY}}
                 </a>
             </li>
             <li id="caList" role="presentation" routerLinkActive="active" style="max-width:7em">
-                <a attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/datasegment/datasegmentlist']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].LIST}}
+                <a attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/datasegment/datasegmentlist']" aria-controls="tab_disposition" role="tab">
+                    {{lang().LIST}}
                 </a>
             </li>
             <li id="caList" role="presentation" routerLinkActive="active" style="max-width:7em">
-                <a attr.title="{{vari[0].SEGMENTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/datasegment/datasegmentdetail']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SEGMENTS}}
+                <a attr.title="{{lang().SEGMENTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/datasegment/datasegmentdetail']" aria-controls="tab_disposition" role="tab">
+                    {{lang().SEGMENTS}}
                 </a>
             </li>
         </ul>
@@ -80,11 +80,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vari[0].CONFIRM_CUSTOM_ELEMENT_DELETE}}
+                {{lang().CONFIRM_CUSTOM_ELEMENT_DELETE}}
             </div>
             <div class="modal-footer">
-                <button id='dataSegmentButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button id='dataSegmentButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteCustomElement(true)">{{vari[0].YES}}</button>
+                <button id='dataSegmentButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().NO}}</button>
+                <button id='dataSegmentButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteCustomElement(true)">{{lang().YES}}</button>
             </div>
         </div>
     </div>

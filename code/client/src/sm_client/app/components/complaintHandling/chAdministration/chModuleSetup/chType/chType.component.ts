@@ -43,9 +43,6 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
     ngOnInit(): void {
         super.onInit();
 
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            this.angularDataService.returnLanguage();
-        });
         this.domain.allAttachmentBarComponents = [];
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/chtype")) {
             this.domain.clear();
@@ -440,6 +437,8 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
                 "notiTempltWarnUser": 'Default CH Escalation Template',
                 "notiTempltEscalation": 'Default CH Escalation Template',
                 "notiTempltReassigned": 'Default CH Notification Template',
+                "reqApprRejectReason": 'N',
+                "reqApprRejectComment": 'N'
             }
         };
     }
@@ -489,13 +488,24 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.chType, null,
-                null, "Type Comments", null);
-        });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
+            const firstAttachment = this.domain.allAttachmentBarComponents[0];
+            const currentSettings = firstAttachment.settings();
+            this.domain.attachmentSettings = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.chType, null,
+                    null, "Type Comments", null)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.domain.attachmentSettings],
+                firstAttachment.attachmentService,
+                firstAttachment.lang()
+            );
+        }
     }
 }
 

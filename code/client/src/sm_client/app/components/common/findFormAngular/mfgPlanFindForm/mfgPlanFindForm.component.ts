@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -27,7 +27,7 @@ import { ManufacturingPlanListRequestDTO } from "src/sm_client/app/common/datase
 })
 
 export class MfgPlanFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<GManufacturingPlan[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -65,42 +65,42 @@ export class MfgPlanFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   this.lang.PART_NUMBER,
+                "caption":   this.lang()?.PART_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   this.lang.PART_REVISION,
+                "caption":   this.lang()?.PART_REVISION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'mrbRevision',
-                "caption":   this.lang.MRB_REVISION,
+                "caption":   this.lang()?.MRB_REVISION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'alternate',
-                "caption":   this.lang.ALTERNATE,
+                "caption":   this.lang()?.ALTERNATE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'planNumber',
-                "caption":   this.lang.PLAN_NUMBER,
+                "caption":   this.lang()?.PLAN_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'planRevision',
-                "caption":   this.lang.PLAN_REVISION,
+                "caption":   this.lang()?.PLAN_REVISION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'planningApprovalType',
-                "caption":   this.lang.PLANNING_APPROVAL_TYPE,
+                "caption":   this.lang()?.PLANNING_APPROVAL_TYPE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption":   this.lang()?.BUSINESS_UNIT,
             }
     ];
 
@@ -124,7 +124,7 @@ export class MfgPlanFindFormComponent implements OnInit {
         };
         this.angularDataService.getManufacturingPlanList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.manufacturingPlanList;

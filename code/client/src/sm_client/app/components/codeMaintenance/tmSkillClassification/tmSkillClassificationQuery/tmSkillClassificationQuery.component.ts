@@ -27,7 +27,6 @@ import { CommonModule } from '@angular/common';
 export class TmSkillClassificationQuery extends BaseComponentController {
     tmSkillClassificationQueryService: TmSkillClassificationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: TmSkillClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -40,7 +39,6 @@ export class TmSkillClassificationQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = tmSkillClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     queryData(): void {

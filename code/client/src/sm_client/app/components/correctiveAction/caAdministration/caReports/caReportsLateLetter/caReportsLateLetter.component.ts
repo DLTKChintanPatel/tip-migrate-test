@@ -61,7 +61,6 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
     } = {};
     caReportsLateLetterService: CaReportsLateLetterService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CaReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;

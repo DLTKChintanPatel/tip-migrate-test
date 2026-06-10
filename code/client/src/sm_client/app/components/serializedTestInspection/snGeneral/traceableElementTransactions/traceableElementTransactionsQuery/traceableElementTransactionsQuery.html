@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
@@ -9,242 +9,252 @@
             <div class="col-md-6 col-sm-12">
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].SERIAL_NUMBER}}" >{{vari[0].SERIAL_NUMBER}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().SERIAL_NUMBER}}" >{{lang().SERIAL_NUMBER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6">
-                        <input id='traceableElementTransactionsQuery1' type="text" class="form-control"  [(ngModel)]="domain.queryData.serialNumber" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:1')">
+                        <input id='traceableElementTransactionsQuery1' type="text" class="form-control"  [(ngModel)]="domain.queryData().serialNumber" name="none" autocomplete="off" (focus)="helpModalListener(lang().SERIAL_NUMBER, 'Serial_Number_Global', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:1')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].SEQUENCE_NUMBER}}" >{{vari[0].SEQUENCE_NUMBER}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().SEQUENCE_NUMBER}}" >{{lang().SEQUENCE_NUMBER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6">
-                        <input id='traceableElementTransactionsQuery2' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.sequenceNumber" (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:2')">
+                        <input id='traceableElementTransactionsQuery2' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData().sequenceNumber" (focus)="helpModalListener(lang().SEQUENCE_NUMBER, 'Sequence_Number', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:2')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_CODE}}" >{{vari[0].DATE_CODE}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().DATE_CODE}}" >{{lang().DATE_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <input id='traceableElementTransactionsQuery3' type="text" class="form-control"  [(ngModel)]="domain.queryData.dateCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_CODE, 'Date_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:3')">
+                        <input id='traceableElementTransactionsQuery3' type="text" class="form-control"  [(ngModel)]="domain.queryData().dateCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().DATE_CODE, 'Date_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:3')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].LOT_CODE}}" >{{vari[0].LOT_CODE}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().LOT_CODE}}" >{{lang().LOT_CODE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 has-feedback">
-                        <input id='traceableElementTransactionsQuery4' type="text" class="form-control"  [(ngModel)]="domain.queryData.lotCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:4')">
+                        <input id='traceableElementTransactionsQuery4' type="text" class="form-control"  [(ngModel)]="domain.queryData().lotCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().LOT_CODE, 'Lot_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:4')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].HEAT_CODE}}" >{{vari[0].HEAT_CODE}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().HEAT_CODE}}" >{{lang().HEAT_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <input id='traceableElementTransactionsQuery5' type="text" class="form-control"  [(ngModel)]="domain.queryData.heatCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HEAT_CODE, 'Heat_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:5')">
+                        <input id='traceableElementTransactionsQuery5' type="text" class="form-control"  [(ngModel)]="domain.queryData().heatCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().HEAT_CODE, 'Heat_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:5')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].TRACE_CODE}}" >{{vari[0].TRACE_CODE}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().TRACE_CODE}}" >{{lang().TRACE_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <input id='traceableElementTransactionsQuery6' type="text" class="form-control"  [(ngModel)]="domain.queryData.traceCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TRACE_CODE, 'Trace_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:6')">
+                        <input id='traceableElementTransactionsQuery6' type="text" class="form-control"  [(ngModel)]="domain.queryData().traceCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().TRACE_CODE, 'Trace_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:6')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().PART_NUMBER}}" >{{lang().PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6 has-feedback">
-                        <input id='traceableElementTransactionsQuery7' type="text" list="partNumberMRUList" class="form-control"  [(ngModel)]="domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:7')">
+                        <input id='traceableElementTransactionsQuery7' type="text" list="partNumberMRUList" class="form-control"  [(ngModel)]="domain.queryData().partNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:7')">
                         <datalist id="partNumberMRUList">
-                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                            @for (partNumberMRUData of partNumberMRUValues(); track partNumberMRUData) {
+                                <option value="{{partNumberMRUData}}"></option>
+                            }
                         </datalist>
                         <span (click)="openPartNumberFindFormModal('PN')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].WORK_ORDER}}" >{{vari[0].WORK_ORDER}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().WORK_ORDER}}" >{{lang().WORK_ORDER}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6 has-feedback">
-                        <input id='traceableElementTransactionsQuery8' type="text" list="workOrderMRUList" class="form-control"  [(ngModel)]="domain.queryData.workOrder" (blur)="workOrderUpdated()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:8')">
+                        <input id='traceableElementTransactionsQuery8' type="text" list="workOrderMRUList" class="form-control"  [(ngModel)]="domain.queryData().workOrder" (blur)="workOrderUpdated()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:8')">
                         <datalist id="workOrderMRUList">
-                            <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
+                            @for (mruData of workOrderMRUValues(); track mruData) {
+                                <option value="{{mruData}}"></option>
+                            }
                         </datalist>
                         <span (click)="openWorkOrderFindFormModal('WO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PREVIOUS_WORK_ORDER}}" >{{vari[0].PREVIOUS_WORK_ORDER}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().PREVIOUS_WORK_ORDER}}" >{{lang().PREVIOUS_WORK_ORDER}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6 has-feedback">
-                        <input id='traceableElementTransactionsQuery9' type="text" list="previousWorkOrderMRUList" class="form-control"  [(ngModel)]="domain.queryData.prevWorkOrder" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PREVIOUS_WORK_ORDER, 'Work_Order', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:9')"><span (click)="openWorkOrderFindFormModal('PWO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='traceableElementTransactionsQuery9' type="text" list="previousWorkOrderMRUList" class="form-control"  [(ngModel)]="domain.queryData().prevWorkOrder" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().PREVIOUS_WORK_ORDER, 'Work_Order', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:9')"><span (click)="openWorkOrderFindFormModal('PWO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <datalist id="previousWorkOrderMRUList">
-                            <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
+                            @for (mruData of workOrderMRUValues(); track mruData) {
+                                <option value="{{mruData}}"></option>
+                            }
                         </datalist>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].WORK_CENTER}}" >{{vari[0].WORK_CENTER}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().WORK_CENTER}}" >{{lang().WORK_CENTER}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6 has-feedback">
-                        <input id='traceableElementTransactionsQuery10' type="text" class="form-control"  list="workCenterMRUList" [(ngModel)]="domain.queryData.workCenter" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:10')"><span (click)="openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='traceableElementTransactionsQuery10' type="text" class="form-control"  list="workCenterMRUList" [(ngModel)]="domain.queryData().workCenter" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().WORK_CENTER, 'Work_Center', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:10')"><span (click)="openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <datalist id="workCenterMRUList">
-                            <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                            @for (workCenterMRUData of workCenterMRUValues(); track workCenterMRUData) {
+                                <option value="{{workCenterMRUData}}"></option>
+                            }
                         </datalist>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].NEXT_WORK_CENTER}}" >{{vari[0].NEXT_WORK_CENTER}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().NEXT_WORK_CENTER}}" >{{lang().NEXT_WORK_CENTER}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6 has-feedback">
-                        <input id='traceableElementTransactionsQuery10' type="text" class="form-control"  list="workCenterMRUList" [(ngModel)]="domain.queryData.nextWorkCenter" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NEXT_WORK_CENTER, 'NEXT_WORK_CENTER', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:52')"><span (click)="openNextWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='traceableElementTransactionsQuery10' type="text" class="form-control"  list="workCenterMRUList" [(ngModel)]="domain.queryData().nextWorkCenter" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().NEXT_WORK_CENTER, 'NEXT_WORK_CENTER', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:52')"><span (click)="openNextWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <datalist id="workCenterMRUList">
-                            <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                            @for (workCenterMRUData of workCenterMRUValues(); track workCenterMRUData) {
+                                <option value="{{workCenterMRUData}}"></option>
+                            }
                         </datalist>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].FACTORY_CODE}}" >{{vari[0].FACTORY_CODE}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().FACTORY_CODE}}" >{{lang().FACTORY_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6 has-feedback">
-                        <input id='traceableElementTransactionsQuery11' type="text" class="form-control"  [(ngModel)]="domain.queryData.factoryCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:11')"><span (click)="openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='traceableElementTransactionsQuery11' type="text" class="form-control"  [(ngModel)]="domain.queryData().factoryCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().FACTORY_CODE, 'Factory_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:11')"><span (click)="openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].LOCATION_CODE}}" >{{vari[0].LOCATION_CODE}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().LOCATION_CODE}}" >{{lang().LOCATION_CODE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 has-feedback">
-                        <input id='traceableElementTransactionsQuery12' type="text" class="form-control"  [(ngModel)]="domain.queryData.locationCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:12')"><span (click)="openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='traceableElementTransactionsQuery12' type="text" class="form-control"  [(ngModel)]="domain.queryData().locationCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().LOCATION_CODE, 'Location_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:12')"><span (click)="openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].TOOL_NUMBER}}" >{{vari[0].TOOL_NUMBER}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().TOOL_NUMBER}}" >{{lang().TOOL_NUMBER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 has-feedback">
-                        <input id='traceableElementTransactionsQuery13' type="text" class="form-control"  [(ngModel)]="domain.queryData.toolNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TOOL_NUMBER, 'Tool_Number', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:13')"><span (click)="openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='traceableElementTransactionsQuery13' type="text" class="form-control"  [(ngModel)]="domain.queryData().toolNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().TOOL_NUMBER, 'Tool_Number', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:13')"><span (click)="openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].WORK_SHIFT}}" >{{vari[0].WORK_SHIFT}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().WORK_SHIFT}}" >{{lang().WORK_SHIFT}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 has-feedback">
-                        <input id='traceableElementTransactionsQuery14' type="text" class="form-control" maxlength="20" [(ngModel)]="domain.queryData.workShift" (focus)="helpModalListener(vari[0].WORK_SHIFT, 'Work_Shift', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:14')">
+                        <input id='traceableElementTransactionsQuery14' type="text" class="form-control" maxlength="20" [(ngModel)]="domain.queryData().workShift" (focus)="helpModalListener(lang().WORK_SHIFT, 'Work_Shift', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:14')">
                         <span (click)="openWorkShiftForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].GROUP_NUMBER}}" >{{vari[0].GROUP_NUMBER}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().GROUP_NUMBER}}" >{{lang().GROUP_NUMBER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 has-feedback">
-                        <input id='traceableElementTransactionsQuery15' type="text" class="form-control" maxlength="20" [(ngModel)]="domain.queryData.groupNumber" (focus)="helpModalListener(vari[0].GROUP_NUMBER, 'GROUP_CODE', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:15')">
+                        <input id='traceableElementTransactionsQuery15' type="text" class="form-control" maxlength="20" [(ngModel)]="domain.queryData().groupNumber" (focus)="helpModalListener(lang().GROUP_NUMBER, 'GROUP_CODE', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:15')">
                     </div>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].OPERATOR}}" >{{vari[0].OPERATOR}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().OPERATOR}}" >{{lang().OPERATOR}}</label>
                     </div>
                     <div class="col-md-4 col-sm-6 has-feedback">
-                        <input id='traceableElementTransactionsQuery16' type="text" class="form-control"  [(ngModel)]="domain.queryData.operator"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATOR, 'Operator_Local', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:16')"><span (click)="openPersonApprovalGroupModalScreen()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='traceableElementTransactionsQuery16' type="text" class="form-control"  [(ngModel)]="domain.queryData().operator"  name="none" autocomplete="off" (focus)="helpModalListener(lang().OPERATOR, 'Operator_Local', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:16')"><span (click)="openPersonApprovalGroupModalScreen()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].QUEUE_HOURS}}" >{{vari[0].QUEUE_HOURS}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().QUEUE_HOURS}}" >{{lang().QUEUE_HOURS}}</label>
                     </div>
                     <div class="col-md-4 col-sm-6">
-                        <input id='traceableElementTransactionsQuery17' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.queueHours" (focus)="helpModalListener(vari[0].QUEUE_HOURS, 'Queue_Hours', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:17')">
+                        <input id='traceableElementTransactionsQuery17' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData().queueHours" (focus)="helpModalListener(lang().QUEUE_HOURS, 'Queue_Hours', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:17')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PART_REVISION}}" >{{vari[0].PART_REVISION}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().PART_REVISION}}" >{{lang().PART_REVISION}}</label>
                     </div>
                     <div class="col-md-4 col-sm-6">
-                        <input id='traceableElementTransactionsQuery18' type="text" class="form-control" maxlength = "20"  [(ngModel)]="domain.queryData.partRevision" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:18')">
+                        <input id='traceableElementTransactionsQuery18' type="text" class="form-control" maxlength = "20"  [(ngModel)]="domain.queryData().partRevision" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:18')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].INSPECTION_PART_REVISION}}" >{{vari[0].INSPECTION_PART_REVISION}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().INSPECTION_PART_REVISION}}" >{{lang().INSPECTION_PART_REVISION}}</label>
                     </div>
                     <div class="col-md-4 col-sm-6">
-                        <input id='traceableElementTransactionsQuery19' type="text" class="form-control"  [(ngModel)]="domain.queryData.inspectionPartRevision" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].INSPECTION_PART_REVISION, 'Part_Revision', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:19')">
+                        <input id='traceableElementTransactionsQuery19' type="text" class="form-control"  [(ngModel)]="domain.queryData().inspectionPartRevision" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().INSPECTION_PART_REVISION, 'Part_Revision', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:19')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].OPERATION_CODE}}" >{{vari[0].OPERATION_CODE}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().OPERATION_CODE}}" >{{lang().OPERATION_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6 has-feedback">
-                        <input id='traceableElementTransactionsQuery20' type="text" class="form-control"  [(ngModel)]="domain.queryData.operationCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:20')"><span (click)="openOperationFindFormModal('OC')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='traceableElementTransactionsQuery20' type="text" class="form-control"  [(ngModel)]="domain.queryData().operationCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:20')"><span (click)="openOperationFindFormModal('OC')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].STEP_ORDER}}" >{{vari[0].STEP_ORDER}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().STEP_ORDER}}" >{{lang().STEP_ORDER}}</label>
                     </div>
                     <div class="col-md-4 col-sm-6">
-                        <input id='traceableElementTransactionsQuery21' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.stepOrder" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:21')">
+                        <input id='traceableElementTransactionsQuery21' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData().stepOrder" (focus)="helpModalListener(lang().STEP_ORDER, 'Step_Order_Sub_Step_Order', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:21')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].SUB_STEP_ORDER}}" >{{vari[0].SUB_STEP_ORDER}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().SUB_STEP_ORDER}}" >{{lang().SUB_STEP_ORDER}}</label>
                     </div>
                     <div class="col-md-4 col-sm-6">
-                        <input id='traceableElementTransactionsQuery22' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.subStepOrder" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:22')">
+                        <input id='traceableElementTransactionsQuery22' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData().subStepOrder" (focus)="helpModalListener(lang().SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:22')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" attr.title="{{vari[0].ITEM_TYPE}}">{{vari[0].ITEM_TYPE}}</legend>
+                            <legend class="scheduler-border" attr.title="{{lang().ITEM_TYPE}}">{{lang().ITEM_TYPE}}</legend>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-4">
-                                    <label attr.title="{{vari[0].ENGINEERING}}">{{vari[0].ENGINEERING}} 
+                                    <label attr.title="{{lang().ENGINEERING}}">{{lang().ENGINEERING}} 
                                         <dx-check-box 
                                             id="engineering" 
-                                            [(value)]="domain.queryData.engineering" 
+                                            [(value)]="domain.queryData().engineering" 
                                             (onValueChanged)="checkBoxToggled($event)"
-                                            (focus)="helpModalListener(vari[0].ENGINEERING, 'Item_Type_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:23')"
+                                            (focus)="helpModalListener(lang().ENGINEERING, 'Item_Type_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:23')"
                                         >
                                         </dx-check-box>
                                     </label>
                                 </div>
                                 <div class="col-md-4">
-                                    <label attr.title="{{vari[0].MANUFACTURING}}">{{vari[0].MANUFACTURING}} 
+                                    <label attr.title="{{lang().MANUFACTURING}}">{{lang().MANUFACTURING}} 
                                         <dx-check-box 
                                             id="manufacturing1" 
-                                            [(value)]="domain.queryData.manufacturing" 
+                                            [(value)]="domain.queryData().manufacturing" 
                                             (onValueChanged)="checkBoxToggled($event)"
-                                            (focus)="helpModalListener(vari[0].MANUFACTURING, 'Item_Type_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:24')"
+                                            (focus)="helpModalListener(lang().MANUFACTURING, 'Item_Type_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:24')"
                                         >
                                         </dx-check-box>
                                     </label>
                                 </div>
                                 <div class="col-md-4">
-                                    <label attr.title="{{vari[0].PHANTOM}}">{{vari[0].PHANTOM}} 
+                                    <label attr.title="{{lang().PHANTOM}}">{{lang().PHANTOM}} 
                                         <dx-check-box 
                                             id="phantom" 
-                                            [(value)]="domain.queryData.phantom" 
+                                            [(value)]="domain.queryData().phantom" 
                                             (onValueChanged)="checkBoxToggled($event)"
-                                            (focus)="helpModalListener(vari[0].PHANTOM, 'Item_Type_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:25')"
+                                            (focus)="helpModalListener(lang().PHANTOM, 'Item_Type_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:25')"
                                         >
                                         </dx-check-box> 
                                     </label>
@@ -256,37 +266,37 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" attr.title="{{vari[0].OPERATION_CONTROL}}">{{vari[0].OPERATION_CONTROL}}</legend>
+                            <legend class="scheduler-border" attr.title="{{lang().OPERATION_CONTROL}}">{{lang().OPERATION_CONTROL}}</legend>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-4">
-                                    <label >{{vari[0].INSPECTION}} 
+                                    <label >{{lang().INSPECTION}} 
                                         <dx-check-box 
                                             id="inspection" 
-                                            [(value)]="domain.queryData.inspection" 
+                                            [(value)]="domain.queryData().inspection" 
                                             (onValueChanged)="checkBoxToggled($event)"
-                                            (focus)="helpModalListener(vari[0].INSPECTION, 'Operation_Control_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:26')"
+                                            (focus)="helpModalListener(lang().INSPECTION, 'Operation_Control_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:26')"
                                         >
                                         </dx-check-box> 
                                     </label>
                                 </div>
                                 <div class="col-md-4">
-                                    <label >{{vari[0].MANUFACTURING}} 
+                                    <label >{{lang().MANUFACTURING}} 
                                         <dx-check-box 
                                             id="manufacturing" 
-                                            [(value)]="domain.queryData.manuf" 
+                                            [(value)]="domain.queryData().manuf" 
                                             (onValueChanged)="checkBoxToggled($event)"
-                                            (focus)="helpModalListener(vari[0].MANUFACTURING, 'Operation_Control_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:27')"
+                                            (focus)="helpModalListener(lang().MANUFACTURING, 'Operation_Control_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:27')"
                                         >
                                         </dx-check-box> 
                                     </label>
                                 </div>
                                 <div class="col-md-4">
-                                    <label >{{vari[0].OSP}} 
+                                    <label >{{lang().OSP}} 
                                         <dx-check-box 
                                             id="osp" 
-                                            [(value)]="domain.queryData.osp" 
+                                            [(value)]="domain.queryData().osp" 
                                             (onValueChanged)="checkBoxToggled($event)"
-                                            (focus)="helpModalListener(vari[0].OSP, 'Operation_Control_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:28')"
+                                            (focus)="helpModalListener(lang().OSP, 'Operation_Control_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:28')"
                                         >
                                         </dx-check-box> 
                                     </label>
@@ -297,31 +307,31 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].NEXT_OPERATION_CODE}}" >{{vari[0].NEXT_OPERATION_CODE}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().NEXT_OPERATION_CODE}}" >{{lang().NEXT_OPERATION_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6 has-feedback">
-                        <input id='traceableElementTransactionsQuery23' type="text" class="form-control"  [(ngModel)]="domain.queryData.nextOperationCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NEXT_OPERATION_CODE, 'Next_Operation_Local', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:29')"><span (click)="openOperationFindFormModal('NOC')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='traceableElementTransactionsQuery23' type="text" class="form-control"  [(ngModel)]="domain.queryData().nextOperationCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().NEXT_OPERATION_CODE, 'Next_Operation_Local', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:29')"><span (click)="openOperationFindFormModal('NOC')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].NEXT_OPERATION_STEP_ORDER}}" >{{vari[0].NEXT_OPERATION_STEP_ORDER}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().NEXT_OPERATION_STEP_ORDER}}" >{{lang().NEXT_OPERATION_STEP_ORDER}}</label>
                     </div>
                     <div class="col-md-4 col-sm-6">
-                        <input id='traceableElementTransactionsQuery24' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.nextOperationStepOrder" (focus)="helpModalListener(vari[0].NEXT_OPERATION_STEP_ORDER, 'Step_Order_Sub_Step_Order', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:30')">
+                        <input id='traceableElementTransactionsQuery24' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData().nextOperationStepOrder" (focus)="helpModalListener(lang().NEXT_OPERATION_STEP_ORDER, 'Step_Order_Sub_Step_Order', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:30')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}" >{{vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().NEXT_OPERATION_SUB_STEP_ORDER}}" >{{lang().NEXT_OPERATION_SUB_STEP_ORDER}}</label>
                     </div>
                     <div class="col-md-4 col-sm-6">
-                        <input id='traceableElementTransactionsQuery25' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.nextOperationSubStepOrder" (focus)="helpModalListener(vari[0].NEXT_OPERATION_SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:31')">
+                        <input id='traceableElementTransactionsQuery25' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData().nextOperationSubStepOrder" (focus)="helpModalListener(lang().NEXT_OPERATION_SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:31')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_OF_OPERATION_FROM}}" >{{vari[0].DATE_OF_OPERATION_FROM}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().DATE_OF_OPERATION_FROM}}" >{{lang().DATE_OF_OPERATION_FROM}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
                         <tip-date-field  
@@ -331,14 +341,14 @@
                             type="date" 
                             min="1900-01-01"
                             max="9999-12-31"
-                            [(value)]="domain.queryData.dateOfOperationFrom"
-                            (onFocusIn)="helpModalListener(vari[0].DATE_OF_OPERATION_FROM, 'Date_of_Operation', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:32')"
+                            [(value)]="domain.queryData().dateOfOperationFrom"
+                            (onFocusIn)="helpModalListener(lang().DATE_OF_OPERATION_FROM, 'Date_of_Operation', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:32')"
                         ></tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_OF_OPERATION_TO}}" >{{vari[0].DATE_OF_OPERATION_TO}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().DATE_OF_OPERATION_TO}}" >{{lang().DATE_OF_OPERATION_TO}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
                         <tip-date-field  
@@ -348,8 +358,8 @@
                             type="date" 
                             min="1900-01-01"
                             max="9999-12-31"
-                            [(value)]="domain.queryData.dateOfOperationTo"
-                            (onFocusIn)="helpModalListener(vari[0].DATE_OF_OPERATION_TO, 'Date_of_Operation', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:33')">
+                            [(value)]="domain.queryData().dateOfOperationTo"
+                            (onFocusIn)="helpModalListener(lang().DATE_OF_OPERATION_TO, 'Date_of_Operation', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:33')">
                         </tip-date-field>
                     </div>
                 </div>
@@ -358,86 +368,94 @@
         <div class="row margin-btn-rows"> 
             <div class="col-md-6 col-sm-12">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" attr.title="{{vari[0].DEFECT_INFORMATION}}">{{vari[0].DEFECT_INFORMATION}}</legend>
+                    <legend class="scheduler-border" attr.title="{{lang().DEFECT_INFORMATION}}">{{lang().DEFECT_INFORMATION}}</legend>
         
                     <!-- <div class="row margin-btn-rows"> 
                         <div class="col-md-4 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].BUYOFF_NC_NUMBER}}" >{{vari[0].BUYOFF_NC_NUMBER}}</label>
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().BUYOFF_NC_NUMBER}}" >{{lang().BUYOFF_NC_NUMBER}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6 has-feedback">
-                            <input id='traceableElementTransactionsQuery26' type="text" list="ncNumberMRUList" class="form-control"  [(ngModel)]="domain.queryData.ncNumber" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUYOFF_NC_NUMBER, 'Buyoff_NC_Number', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:34')"><span (click)="openNonconformanceFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input id='traceableElementTransactionsQuery26' type="text" list="ncNumberMRUList" class="form-control"  [(ngModel)]="domain.queryData().ncNumber" name="none" autocomplete="off" (focus)="helpModalListener(lang().BUYOFF_NC_NUMBER, 'Buyoff_NC_Number', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:34')"><span (click)="openNonconformanceFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             <datalist id="ncNumberMRUList">
-                                <option *ngFor="let ncNumberMRUData of ncNumberMRUValues" value="{{ncNumberMRUData}}"></option>
+                                @for (ncNumberMRUData of ncNumberMRUValues(); track ncNumberMRUData) {
+                                    <option value="{{ncNumberMRUData}}"></option>
+                                }
                             </datalist>
                         </div>
                     </div> -->
                     <div class="row margin-btn-rows"> 
                         <div class="col-md-4 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].OPERATOR_RESPONSIBLE}}" >{{vari[0].OPERATOR_RESPONSIBLE}}</label>
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().OPERATOR_RESPONSIBLE}}" >{{lang().OPERATOR_RESPONSIBLE}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input id='traceableElementTransactionsQuery27' type="text" class="form-control"  [(ngModel)]="domain.queryData.operatorResponsible" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATOR_RESPONSIBLE, 'Operator_Responsible', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:35')">
+                            <input id='traceableElementTransactionsQuery27' type="text" class="form-control"  [(ngModel)]="domain.queryData().operatorResponsible" name="none" autocomplete="off" (focus)="helpModalListener(lang().OPERATOR_RESPONSIBLE, 'Operator_Responsible', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:35')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows"> 
                         <div class="col-md-4 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DEFECT_CODE}}" >{{vari[0].DEFECT_CODE}}</label>
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().DEFECT_CODE}}" >{{lang().DEFECT_CODE}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6 has-feedback">
-                            <input id='traceableElementTransactionsQuery28' type="text" class="form-control"  [(ngModel)]="domain.queryData.defectCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DEFECT_CODE, 'Defect_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:36')"><span (click)="openDefectCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input id='traceableElementTransactionsQuery28' type="text" class="form-control"  [(ngModel)]="domain.queryData().defectCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().DEFECT_CODE, 'Defect_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:36')"><span (click)="openDefectCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows"> 
                         <div class="col-md-4 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DEFECT_QUALITY}}" >{{vari[0].DEFECT_QUANTITY}}</label>
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().DEFECT_QUALITY}}" >{{lang().DEFECT_QUANTITY}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input id='traceableElementTransactionsQuery29' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.defectQuantity" (focus)="helpModalListener(vari[0].DEFECT_QUANTITY, 'Defect_Qty', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:37')">
+                            <input id='traceableElementTransactionsQuery29' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData().defectQuantity" (focus)="helpModalListener(lang().DEFECT_QUANTITY, 'Defect_Qty', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:37')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows"> 
                         <div class="col-md-4 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].REFERENCE_DESIGNATOR}}" >{{vari[0].REFERENCE_DESIGNATOR}}</label>
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().REFERENCE_DESIGNATOR}}" >{{lang().REFERENCE_DESIGNATOR}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input id='traceableElementTransactionsQuery30' type="text" class="form-control"  [(ngModel)]="domain.queryData.referenceDesignator" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REFERENCE_DESIGNATOR, 'Reference_Designator', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:38')">
+                            <input id='traceableElementTransactionsQuery30' type="text" class="form-control"  [(ngModel)]="domain.queryData().referenceDesignator" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().REFERENCE_DESIGNATOR, 'Reference_Designator', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:38')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows"> 
                         <div class="col-md-12 col-sm-12">
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" attr.title="{{vari[0].COMPONENT_DETAILS}}">{{vari[0].COMPONENT_DETAILS}}</legend>
+                                <legend class="scheduler-border" attr.title="{{lang().COMPONENT_DETAILS}}">{{lang().COMPONENT_DETAILS}}</legend>
                                 <div class="row margin-btn-rows"> 
                                     <div class="col-md-4 col-sm-6">
-                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().PART_NUMBER}}" >{{lang().PART_NUMBER}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6 has-feedback">
-                                        <input id='traceableElementTransactionsQuery31' type="text" list="partNumberMRUListComp" class="form-control"  [(ngModel)]="domain.queryData.component" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:39')">
+                                        <input id='traceableElementTransactionsQuery31' type="text" list="partNumberMRUListComp" class="form-control"  [(ngModel)]="domain.queryData().component" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:39')">
                                         <datalist id="partNumberMRUListComp">
-                                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                            @for (partNumberMRUData of partNumberMRUValues(); track partNumberMRUData) {
+                                                <option value="{{partNumberMRUData}}"></option>
+                                            }
                                         </datalist>
                                         <span (click)="openPartNumberFindFormModal('COMP')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows"> 
                                     <div class="col-md-4 col-sm-6">
-                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].SUPPLIER}}" >{{vari[0].SUPPLIER}}</label>
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().SUPPLIER}}" >{{lang().SUPPLIER}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6 has-feedback">
-                                        <input id='traceableElementTransactionsQuery32' type="text" list="supplierMRUListComp" class="form-control"  [(ngModel)]="domain.queryData.supplier" capitalize="true" (blur)="validateSupplierAndGetSiteCodes()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:40')"><span (click)="openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        <input id='traceableElementTransactionsQuery32' type="text" list="supplierMRUListComp" class="form-control"  [(ngModel)]="domain.queryData().supplier" capitalize="true" (blur)="validateSupplierAndGetSiteCodes()" name="none" autocomplete="off" (focus)="helpModalListener(lang().SUPPLIER, 'Supplier', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:40')"><span (click)="openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         <datalist id="supplierMRUListComp">
-                                            <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
+                                            @for (supplierMRUData of supplierMRUValues(); track supplierMRUData) {
+                                                <option value="{{supplierMRUData}}"></option>
+                                            }
                                         </datalist>
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows"> 
                                     <div class="col-md-4 col-sm-6">
-                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].SITE_CODE}}" >{{vari[0].SITE_CODE}}</label>
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().SITE_CODE}}" >{{lang().SITE_CODE}}</label>
                                     </div>
                                     <div class="col-md-4 col-sm-6">
-                                        <!-- <input id='traceableElementTransactionsQuery33' type="text" class="form-control"  [(ngModel)]="domain.queryData.siteCode" capitalize="true"> -->
-                                        <select id='traceableElementTransactionsQueryDropdown1' class="form-control" [(ngModel)]="domain.queryData.siteCode" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:41')">
-                                            <option *ngFor='let select of domain.siteCodeList' value="{{select}}">{{select}}</option>
+                                        <!-- <input id='traceableElementTransactionsQuery33' type="text" class="form-control"  [(ngModel)]="domain.queryData().siteCode" capitalize="true"> -->
+                                        <select id='traceableElementTransactionsQueryDropdown1' class="form-control" [(ngModel)]="domain.queryData().siteCode" (focus)="helpModalListener(lang().SITE_CODE, 'Site_Code', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:41')">
+                                            @for (select of domain.siteCodeList(); track select) {
+                                                <option value="{{select}}">{{select}}</option>
+                                            }
                                         </select>
                                     </div>
                                 </div>
@@ -448,42 +466,42 @@
             </div>
             <div class="col-md-6 col-sm-12">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" attr.title="{{vari[0].WORK_ORDER_FIELDS}}">{{vari[0].WORK_ORDER_FIELDS}}</legend>
+                    <legend class="scheduler-border" attr.title="{{lang().WORK_ORDER_FIELDS}}">{{lang().WORK_ORDER_FIELDS}}</legend>
                     <div class="row margin-btn-rows"> 
                         <div class="col-md-5 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PROJECT}}" >{{vari[0].PROJECT}}</label>
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().PROJECT}}" >{{lang().PROJECT}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6 has-feedback">
-                            <input id='traceableElementTransactionsQuery34' type="text" class="form-control"  [(ngModel)]="domain.queryData.project" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:42')"><span (click)="openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input id='traceableElementTransactionsQuery34' type="text" class="form-control"  [(ngModel)]="domain.queryData().project" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().PROJECT, 'Project_Number', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:42')"><span (click)="openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows"> 
                         <div class="col-md-5 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].ROUTING_TEMPLATE_USED}}">{{vari[0].ROUTING_TEMPLATE_USED}}</label>
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().ROUTING_TEMPLATE_USED}}">{{lang().ROUTING_TEMPLATE_USED}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6 has-feedback">
-                            <input id='traceableElementTransactionsQuery35' type="text" class="form-control"  [(ngModel)]="domain.queryData.routingTempUsed" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ROUTING_TEMPLATE_USED, 'Routing_Template_Used', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:43')"><span (click)="openRouteCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input id='traceableElementTransactionsQuery35' type="text" class="form-control"  [(ngModel)]="domain.queryData().routingTempUsed" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().ROUTING_TEMPLATE_USED, 'Routing_Template_Used', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:43')"><span (click)="openRouteCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows"> 
                         <div class="col-md-5 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].ROUTING_TEMPLATE_REVISION}}">{{vari[0].ROUTING_TEMPLATE_REVISION}}</label>
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().ROUTING_TEMPLATE_REVISION}}">{{lang().ROUTING_TEMPLATE_REVISION}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input id='traceableElementTransactionsQuery36' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.routingTempRev" (focus)="helpModalListener(vari[0].ROUTING_TEMPLATE_REVISION, 'Routing_Template_Revision', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:44')">
+                            <input id='traceableElementTransactionsQuery36' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData().routingTempRev" (focus)="helpModalListener(lang().ROUTING_TEMPLATE_REVISION, 'Routing_Template_Revision', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:44')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows"> 
                         <div class="col-md-5 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PLANNER}}" >{{vari[0].PLANNER}}</label>
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().PLANNER}}" >{{lang().PLANNER}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input id='traceableElementTransactionsQuery37' type="text" class="form-control"  [(ngModel)]="domain.queryData.planner" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PLANNER, 'Planner', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:45')">
+                            <input id='traceableElementTransactionsQuery37' type="text" class="form-control"  [(ngModel)]="domain.queryData().planner" name="none" autocomplete="off" (focus)="helpModalListener(lang().PLANNER, 'Planner', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:45')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows"> 
                         <div class="col-md-5 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_RELEASED_FROM}}" >{{vari[0].DATE_RELEASED_FROM}}</label>
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().DATE_RELEASED_FROM}}" >{{lang().DATE_RELEASED_FROM}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
                             <tip-date-field  
@@ -491,8 +509,8 @@
                                 type="date" 
                                 min="1900-01-01"
                                 max="9999-12-31"
-                                [(value)]="domain.queryData.dateReleasedFrom"
-                                (onFocusIn)="helpModalListener(vari[0].DATE_RELEASED_FROM, 'Date_Released', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:46')"
+                                [(value)]="domain.queryData().dateReleasedFrom"
+                                (onFocusIn)="helpModalListener(lang().DATE_RELEASED_FROM, 'Date_Released', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:46')"
                                 [elementId]="'traceableElementTransactionsQueryDateReleasedFromElementId'"
                                 [inputId]="'traceableElementTransactionsQueryDateReleasedFromInputId'"
                             ></tip-date-field>
@@ -500,7 +518,7 @@
                     </div>
                     <div class="row margin-btn-rows"> 
                         <div class="col-md-5 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_RELEASED_TO}}" >{{vari[0].DATE_RELEASED_TO}}</label>
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().DATE_RELEASED_TO}}" >{{lang().DATE_RELEASED_TO}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
                             <tip-date-field  
@@ -508,8 +526,8 @@
                                 type="date" 
                                 min="1900-01-01"
                                 max="9999-12-31"
-                                [(value)]="domain.queryData.dateReleasedTo"
-                                (onFocusIn)="helpModalListener(vari[0].DATE_RELEASED_TO, 'Date_Released', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:47')"
+                                [(value)]="domain.queryData().dateReleasedTo"
+                                (onFocusIn)="helpModalListener(lang().DATE_RELEASED_TO, 'Date_Released', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:47')"
                                 [elementId]="'traceableElementTransactionsQueryDateReleasedToElementId'"
                                 [inputId]="'traceableElementTransactionsQueryDateReleasedToInputId'"
                             ></tip-date-field>
@@ -517,7 +535,7 @@
                     </div>
                     <div class="row margin-btn-rows"> 
                         <div class="col-md-5 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_COMPLETION_SCHEDULED_FROM}}" >{{vari[0].DATE_COMP_SCHED_FROM}}</label>
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().DATE_COMPLETION_SCHEDULED_FROM}}" >{{lang().DATE_COMP_SCHED_FROM}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
                             <tip-date-field  
@@ -525,8 +543,8 @@
                                 type="date" 
                                 min="1900-01-01"
                                 max="9999-12-31"
-                                [(value)]="domain.queryData.dateCompletionScheduledFrom"
-                                (onFocusIn)="helpModalListener(vari[0].DATE_COMP_SCHED_FROM, 'Date_Completed', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:48')"
+                                [(value)]="domain.queryData().dateCompletionScheduledFrom"
+                                (onFocusIn)="helpModalListener(lang().DATE_COMP_SCHED_FROM, 'Date_Completed', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:48')"
                                 [elementId]="'traceableElementTransactionsQueryDateCompSchedFromElementId'"
                                 [inputId]="'traceableElementTransactionsQueryDateCompSchedFromInputId'"
                             ></tip-date-field>
@@ -534,7 +552,7 @@
                     </div>
                     <div class="row margin-btn-rows"> 
                         <div class="col-md-5 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_COMPLETION_SCHEDULED_TO}}" >{{vari[0].DATE_COMP_SCHED_TO}}</label>
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().DATE_COMPLETION_SCHEDULED_TO}}" >{{lang().DATE_COMP_SCHED_TO}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
                             <tip-date-field  
@@ -542,8 +560,8 @@
                                 type="date" 
                                 min="1900-01-01"
                                 max="9999-12-31"
-                                [(value)]="domain.queryData.dateCompletionScheduledTo"
-                                (onFocusIn)="helpModalListener(vari[0].DATE_COMP_SCHED_TO, 'Date_Completed', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:49')"
+                                [(value)]="domain.queryData().dateCompletionScheduledTo"
+                                (onFocusIn)="helpModalListener(lang().DATE_COMP_SCHED_TO, 'Date_Completed', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:49')"
                                 [elementId]="'traceableElementTransactionsQueryDateCompSchedToElementId'"
                                 [inputId]="'traceableElementTransactionsQueryDateCompSchedToInputId'"
                             ></tip-date-field>
@@ -551,23 +569,27 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-5 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].WORK_ORDER_STATUS}}" >{{vari[0].WORK_ORDER_STATUS}}</label>
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().WORK_ORDER_STATUS}}" >{{lang().WORK_ORDER_STATUS}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6">
-                            <select id='traceableElementTransactionsQueryDropdown2' class="form-control" [(ngModel)]="domain.queryData.workOrderStatus" 
-                                (focus)="helpModalListener(vari[0].WORK_ORDER_STATUS, 'Work_Order_Status', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:50')"
-                            > 
-                                <option *ngFor="let status of workOrderStatusListWithEmptyString" [value]="status.key">{{status.display}}</option>
+                            <select id='traceableElementTransactionsQueryDropdown2' class="form-control" [(ngModel)]="domain.queryData().workOrderStatus"
+                                (focus)="helpModalListener(lang().WORK_ORDER_STATUS, 'Work_Order_Status', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:50')"
+                            >
+                                @for (status of workOrderStatusListWithEmptyString; track status.key) {
+                                    <option [value]="status.key">{{status.display}}</option>
+                                }
                             </select>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-5 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PRIORITY}}" >{{vari[0].PRIORITY}}</label>
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().PRIORITY}}" >{{lang().PRIORITY}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6">
-                            <select id='traceableElementTransactionsQueryDropdown3' class="form-control" [(ngModel)]="domain.queryData.priority" (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:51')">
-                                <option *ngFor='let select of ["1","2","3"]' value="{{select}}">{{select}}</option>
+                            <select id='traceableElementTransactionsQueryDropdown3' class="form-control" [(ngModel)]="domain.queryData().priority" (focus)="helpModalListener(lang().PRIORITY, 'Priority', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:51')">
+                                @for (select of ["1","2","3"]; track select) {
+                                    <option value="{{select}}">{{select}}</option>
+                                }
                             </select>
                         </div>
                     </div>
@@ -578,18 +600,48 @@
     
 </tip-code-maintenance-query>
 
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
-<tip-operation-find-form [lang]="vari[0]" [lookupParams]="lookupParams" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
-<tip-location-find-form [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-work-shift-find-form [lang]="vari[0]" *ngIf="workShiftFindForm.componentLoaded"  (onOkClicked)="workShiftFindFormGridClickOK($event)"></tip-work-shift-find-form>
-<tip-project-find-form [lang]='vari[0]' *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
-<tip-work-center-find-form [lang]="vari[0]" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
-<tip-factory-find-form *ngIf="factoryFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
-<tip-route-code-find-form [lang]="vari[0]" *ngIf="routeCodeFindFormComponent.componentLoaded" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
-<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
-<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_ID" [parentScope]="this"></tip-reassignee-find-form>
-<tip-defect-code-find-form *ngIf="defectCodeFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="defectCodeFindFormGridClickOK($event)"></tip-defect-code-find-form>
-<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
-<tip-nonconformance-find-form [lang]="vari[0]" *ngIf="nonconformanceFindForm.componentLoaded" (onOkClicked)="nonconformanceFindFormGridClickOK($event)"></tip-nonconformance-find-form>
-<tip-work-center-find-form #nextWorkCenterFindFormComponentId *ngIf="nextWorkCenterFindFormComponent.componentLoaded" [lang]="vari[0]"  (onOkClicked)="nextWorkCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+@if (partNumberFindForm.componentLoaded) {
+    <tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+}
+@if (workOrderFindForm.componentLoaded) {
+    <tip-work-order-find-form [lang]="lang()" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+}
+@if (operationFindForm.componentLoaded) {
+    <tip-operation-find-form [lang]="lang()" [lookupParams]="lookupParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+}
+@if (locationFindForm.componentLoaded) {
+    <tip-location-find-form [lang]="lang()" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+}
+@if (workShiftFindForm.componentLoaded) {
+    <tip-work-shift-find-form [lang]="lang()" (onOkClicked)="workShiftFindFormGridClickOK($event)"></tip-work-shift-find-form>
+}
+@if (projectFindForm.componentLoaded) {
+    <tip-project-find-form [lang]='lang()' (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+}
+@if (workCenterFindForm.componentLoaded) {
+    <tip-work-center-find-form [lang]="lang()" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+}
+@if (factoryFindFormComponent.componentLoaded) {
+    <tip-factory-find-form [lang]="lang()" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+}
+@if (routeCodeFindFormComponent.componentLoaded) {
+    <tip-route-code-find-form [lang]="lang()" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
+}
+@if (supplierFindForm.componentLoaded) {
+    <tip-supplier-find-form [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+}
+@if (reassignFindForm.componentLoaded) {
+    <tip-reassignee-find-form [lang]="lang()" fromModuleScreen="LOGIN_ID" [parentScope]="this"></tip-reassignee-find-form>
+}
+@if (defectCodeFindFormComponent.componentLoaded) {
+    <tip-defect-code-find-form [lang]="lang()" (onOkClicked)="defectCodeFindFormGridClickOK($event)"></tip-defect-code-find-form>
+}
+@if (assetNumberFindForm.componentLoaded) {
+    <tip-asset-number-find-form [lang]="lang()" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+}
+@if (nonconformanceFindForm.componentLoaded) {
+    <tip-nonconformance-find-form [lang]="lang()" (onOkClicked)="nonconformanceFindFormGridClickOK($event)"></tip-nonconformance-find-form>
+}
+@if (nextWorkCenterFindFormComponent.componentLoaded) {
+    <tip-work-center-find-form #nextWorkCenterFindFormComponentId [lang]="lang()" (onOkClicked)="nextWorkCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+}

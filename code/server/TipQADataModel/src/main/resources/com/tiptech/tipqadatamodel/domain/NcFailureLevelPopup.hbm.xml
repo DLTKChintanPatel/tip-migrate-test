@@ -126,22 +126,22 @@
             </column>
         </property>
         <property name="subLvlFailureRevised" type="string">
-            <column name="SUB_LVL_FAILURE_REVISED" length="255">
+            <column name="SUB_LVL_FAILURE_REVISED" length="1">
                 <comment>Sub assembly level failure Revised</comment>
             </column>
         </property>
         <property name="subLvlPartNumber" type="string">
-            <column name="SUB_LVL_PART_NUMBER" length="100">
+            <column name="SUB_LVL_PART_NUMBER" length="50">
                 <comment>Part Number: The number assigned to denote a specific part within the system.</comment>
             </column>
         </property>
         <property name="subLvlSerialNum" type="string">
-            <column name="SUB_LVL_SERIALNUM" length="50">
+            <column name="SUB_LVL_SERIALNUM" length="40">
                 <comment>Internal Serial Number associated to a part number</comment>
             </column>
         </property>
         <property name="whoModified" type="string">
-            <column name="WHO_MODIFIED" length="100">
+            <column name="WHO_MODIFIED" length="8">
                 <comment>Revised By: The Login ID of the person who made the revision.</comment>
             </column>
         </property>

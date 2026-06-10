@@ -24,7 +24,6 @@ export class RiClauseIdList extends BaseComponentController implements OnInit, O
     riClauseIdListService: RiClauseIdListService;
     domain: ClauseToCommonCritDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GClauseCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -38,7 +37,6 @@ export class RiClauseIdList extends BaseComponentController implements OnInit, O
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CLAUSE_TO_COMMON_CRIT_GRID_GENERIC_NAME;
         this.domain = clauseToCommonCritDomain;
         this.angularDataService = tipSharedService.angularDataService;
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -49,7 +47,7 @@ export class RiClauseIdList extends BaseComponentController implements OnInit, O
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GClauseCode, ClauseToCommonCritDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.riClauseIdListService.getListGridColumns(this.vari[0]), 
+            this.riClauseIdListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

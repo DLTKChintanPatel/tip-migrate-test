@@ -3,21 +3,21 @@
     <div class="row ">
         <div class="col-md-12">
             <div class="pull-right">
-                <button id='fmeTypeRelProcessReportButton1' class="btn" attr.title="{{vari[0].NEW}}"
+                <button id='fmeTypeRelProcessReportButton1' class="btn" attr.title="{{lang().NEW}}"
                     [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='fmeTypeRelProcessReportButton2' class="btn" attr.title="{{vari[0].DELETE}}"
+                <button id='fmeTypeRelProcessReportButton2' class="btn" attr.title="{{lang().DELETE}}"
                     [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='fmeTypeRelProcessReportButton3' class="btn" attr.title="{{vari[0].SAVE}}"
+                <button id='fmeTypeRelProcessReportButton3' class="btn" attr.title="{{lang().SAVE}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='fmeTypeRelProcessReportButton4' class="btn" attr.title="{{vari[0].CANCEL}}"
+                <button id='fmeTypeRelProcessReportButton4' class="btn" attr.title="{{lang().CANCEL}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -27,7 +27,7 @@
     </div>
     <div class="row equal-margin">
         <div class="col-sm-12">
-            <label>{{vari[0].CHANGES_TO_THIS_SCREEN_DO_NOT_IMPACT_THE_RECORD_HISTORY}}</label>
+            <label>{{lang().CHANGES_TO_THIS_SCREEN_DO_NOT_IMPACT_THE_RECORD_HISTORY}}</label>
         </div>
     </div>
     <div class="row">
@@ -38,7 +38,7 @@
                 [results]="gridData" 
                 [stateGenericName]="gridContainerGenericName" 
                 [gridHelper]="gridHelper"
-                [lang]="vari[0]" 
+                [lang]="lang()" 
                 [templates]="[]">
             </tip-grid>
         </div>

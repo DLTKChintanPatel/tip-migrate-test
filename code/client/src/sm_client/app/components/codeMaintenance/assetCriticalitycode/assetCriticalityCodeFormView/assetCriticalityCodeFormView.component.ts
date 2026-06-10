@@ -32,7 +32,6 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
     domain: AssetCriticalityCodeDomain;
     navigationService: NavigationService;
     record: GtToolCriticalityResponseDTO;
-    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     priorityArray: string[];
@@ -58,7 +57,7 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
 
     validationCheck() {
         if (!this.record.toolCriticalityCode || !this.record.toolCriticalityCode.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_ASSET_CRITICALITY_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ENTER_ASSET_CRITICALITY_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('assetCriticalitycode');
             });
             return true;
@@ -84,8 +83,8 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateAssetCriticalityCode: ', data);
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CRITICALITY_CODE);
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.lang().ASSET_CRITICALITY_CODE);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(data, this.filterBy.bind(this));
@@ -106,7 +105,7 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
         this.assetCriticalityCodeFormViewService.listAssetCriticality(params)
             .subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.toolCriticalities;
@@ -135,7 +134,7 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -1,5 +1,5 @@
 'use strict'
-import { Injectable } from '@angular/core';
+import { Injectable, signal, WritableSignal } from '@angular/core';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
 import {  GBinLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gBinLocationCodes.model.js';
@@ -12,24 +12,27 @@ export type BinLocationDomainEventTypes = 'SET_WARNING_MESS' | 'RECORD_CHANGED' 
 })
 export class BinLocationDomain extends EventQueueService<BinLocationDomainEventTypes, any> implements DomainInterface  {
 
+    // Signal properties
+    recordEdited: WritableSignal<boolean> = signal(false);
+    newRecord: WritableSignal<boolean> = signal(false);
+    saveDataDisable: WritableSignal<boolean> = signal(true);
+    originalGridData: WritableSignal<GBinLocationCodes[]> = signal<GBinLocationCodes[]>([]);
+    currentSelectedRecord: WritableSignal<GBinLocationCodes> = signal<GBinLocationCodes>({} as GBinLocationCodes);
+    viewOnly: WritableSignal<boolean> = signal(true);
+
+    // Non-signal properties
     mapSource: DataSource;
     active: boolean;
     queryData: Query;
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    originalGridData: (GBinLocationCodes)[];
     originalGridDataResults: (GBinLocationCodes)[];
     businessUnit: string;
     currentRecordIndex: number;
-    currentSelectedRecord: GBinLocationCodes;
     dataGrid: any;
-    viewOnly: boolean;
     binLocationGridState: any;
 
     constructor () {
-        super();  
-        this.clear();      
+        super();
+        this.clear();
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -41,20 +44,20 @@ export class BinLocationDomain extends EventQueueService<BinLocationDomainEventT
     }
 
     createRecord() {
-        this.recordEdited = true;
-        this.newRecord = true;
-        this.saveDataDisable = false;
+        this.recordEdited.set(true);
+        this.newRecord.set(true);
+        this.saveDataDisable.set(false);
     }
 
     recordIsEdited() {
-        this.recordEdited = true;
-        this.saveDataDisable = false;
+        this.recordEdited.set(true);
+        this.saveDataDisable.set(false);
     }
 
     saveCancel() {
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
+        this.recordEdited.set(false);
+        this.newRecord.set(false);
+        this.saveDataDisable.set(true);
     }
 
     clear () {
@@ -64,16 +67,16 @@ export class BinLocationDomain extends EventQueueService<BinLocationDomainEventT
             "active":        true,
             "usingChildren": false
         };
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
-        this.originalGridData = [];
-        this.currentSelectedRecord = {};
+        this.recordEdited.set(false);
+        this.newRecord.set(false);
+        this.saveDataDisable.set(true);
+        this.originalGridData.set([]);
+        this.currentSelectedRecord.set({} as GBinLocationCodes);
     }
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store":    this.originalGridData().slice(),
             "paginate": false
         });
     }
@@ -87,22 +90,22 @@ export class BinLocationDomain extends EventQueueService<BinLocationDomainEventT
     }
 
     public getCurrentSelectedRecord(): GBinLocationCodes {
-        return this.currentSelectedRecord;
+        return this.currentSelectedRecord();
     }
 
     public setCurrentSelectedRecord(currentSelectedRecord: GBinLocationCodes): void {
         if(isNull(currentSelectedRecord)) {
-            currentSelectedRecord = {};
+            currentSelectedRecord = {} as GBinLocationCodes;
         }
-        this.currentSelectedRecord = currentSelectedRecord;
+        this.currentSelectedRecord.set(currentSelectedRecord);
     }
 
     public getOriginalGridData(): GBinLocationCodes[] {
-        return this.originalGridData;
+        return this.originalGridData();
     }
 
     public setOriginalGridData(originalGridData: GBinLocationCodes[]): void {
-        this.originalGridData = originalGridData;
+        this.originalGridData.set(originalGridData);
     }
 
     public getOriginalGridDataResults(): GBinLocationCodes[] {

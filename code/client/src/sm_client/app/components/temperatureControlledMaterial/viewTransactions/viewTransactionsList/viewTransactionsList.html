@@ -5,7 +5,7 @@
             <tip-query-builder 
                 [queryBuilderConfig]="domain.queryArg" 
                 [quickFindQuery]="domain.qfQuery"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 (query)="queryData($event)">
             </tip-query-builder>
         </div>
@@ -36,15 +36,13 @@
                 [stateGenericName]="gridListGenericName"
                 [results]="domain.viewTransactionsListGridData"
                 [gridHelper]="viewTransactionsListGridHelper"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>
 </div>
 
-<!-- COMMENTED OUT THE CONDITION-FORMAT CODES -->
-<!-- <tipsconditionformat lang='vm.vari[0]' pagescope="vm"></tipsconditionformat> -->
-<tip-condition-format [lang]="vari[0]" moduleType="TCM_VIEW_TRANSACTION" [isQueryViewOnly]="false" [currentDate]="currentDate"
+<tip-condition-format [lang]="lang()" moduleType="TCM_VIEW_TRANSACTION" [isQueryViewOnly]="false" [currentDate]="currentDate"
                         (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
 </tip-condition-format>
 
@@ -53,7 +51,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vari[0].VIEW_OVERRIDE}}</h5>
+                <h5 class="modal-title">{{lang().VIEW_OVERRIDE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -63,20 +61,20 @@
                             [gridConfig]="materialExpirViewOverrideGridConfig" 
                             [results]="materialExpirViewOverrideGridData"
                             [stateGenericName]="materialExpirViewOverrideGridGenericName"
-                            [lang]="vari[0]">
+                            [lang]="lang()">
                         </tip-grid>
                         <tip-attachment-bar 
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="viewOverrideAttachSettings"
                         ></tip-attachment-bar>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='viewTransactionsListButton5' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='viewTransactionsListButton5' type="button" class="btn btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-download-file [vari]="vari[0]"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>

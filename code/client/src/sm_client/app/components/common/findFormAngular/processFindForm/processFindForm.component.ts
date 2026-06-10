@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -27,7 +27,7 @@ import { GProcessCode } from "src/sm_client/app/common/dataservice/domain/gProce
 })
 
 export class ProcessFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<ProcessFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -66,42 +66,42 @@ export class ProcessFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'processCode',
-                "caption":   this.lang.PROCESS_CODE,
+                "caption":   this.lang()?.PROCESS_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'processDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption":   this.lang()?.DESCRIPTION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'processSpec',
-                "caption":   this.lang.SPECIFICATION,
+                "caption":   this.lang()?.SPECIFICATION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'processSRev',
-                "caption":   this.lang.REVISION,
+                "caption":   this.lang()?.REVISION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'processCategory',
-                "caption":   this.lang.CATEGORY_CODE,
+                "caption":   this.lang()?.CATEGORY_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'processIntS',
-                "caption":   this.lang.INTERNAL_SPECIFICATION,
+                "caption":   this.lang()?.INTERNAL_SPECIFICATION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'processIntSRev',
-                "caption":   this.lang.REVISION,
+                "caption":   this.lang()?.REVISION,
             },
             {
                 "alignment":          'center',
                 "dataField":          'appliesToAm',
-                "caption":            this.lang.APPLIES_TO_AM,
+                "caption":            this.lang()?.APPLIES_TO_AM,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true) ? true : false;
@@ -111,7 +111,7 @@ export class ProcessFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToCa',
-                "caption":            this.lang.APPLIES_TO_CA,
+                "caption":            this.lang()?.APPLIES_TO_CA,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true) ? true : false;
@@ -121,7 +121,7 @@ export class ProcessFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToIp',
-                "caption":            this.lang.APPLIES_TO_IP,
+                "caption":            this.lang()?.APPLIES_TO_IP,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
@@ -131,7 +131,7 @@ export class ProcessFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToNcIdent',
-                "caption":            this.lang.APPLIES_TO_NC_IDENTIFICATION,
+                "caption":            this.lang()?.APPLIES_TO_NC_IDENTIFICATION,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToNcIdent == 'T' || data.appliesToNcIdent == true) ? true : false;
@@ -141,7 +141,7 @@ export class ProcessFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToNcCreate',
-                "caption":            this.lang.APPLIES_TO_NC_CREATE_PRESDISP,
+                "caption":            this.lang()?.APPLIES_TO_NC_CREATE_PRESDISP,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToNcCreate == 'T' || data.appliesToNcCreate == true) ? true : false;
@@ -151,7 +151,7 @@ export class ProcessFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToSr',
-                "caption":            this.lang.APPLIES_TO_SR,
+                "caption":            this.lang()?.APPLIES_TO_SR,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToSr == 'T' || data.appliesToSr == true) ? true : false;
@@ -161,7 +161,7 @@ export class ProcessFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESSS_UNIT,
+                "caption":   this.lang()?.BUSINESSS_UNIT,
             }
     ];
 
@@ -185,7 +185,7 @@ export class ProcessFindFormComponent implements OnInit {
 
         this.angularDataService.findProcessCodeList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.processCodeList;

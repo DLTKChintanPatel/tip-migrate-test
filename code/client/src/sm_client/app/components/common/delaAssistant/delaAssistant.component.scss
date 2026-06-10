@@ -1,0 +1,59 @@
+.dela-assistant {
+    // ...existing code...
+
+    .disclaimer {
+        display: flex;
+        align-items: center;
+
+        .icon {
+            margin-right: 8px;
+            width: 16px;
+            height: 16px;
+            background-size: contain;
+            background-repeat: no-repeat;
+
+            &.exclamation-circle {
+                background-image: url('/src/sm_client/images/icons/dela_icons/exclamation-circle.svg');
+            }
+
+            &.x-mark {
+                background-image: url('/src/sm_client/images/icons/dela_icons/x-mark.svg');
+                cursor: pointer;
+            }
+        }
+    }
+
+    .chat-textbox {
+        display: flex;
+        align-items: center;
+
+        .icons {
+            display: flex;
+            gap: 8px;
+
+            .icon {
+                width: 24px;
+                height: 24px;
+                background-size: contain;
+                background-repeat: no-repeat;
+                cursor: pointer;
+
+                &.microphone {
+                    background-image: url('/src/sm_client/images/icons/dela_icons/microphone.svg');
+                }
+
+                &.camera {
+                    background-image: url('/src/sm_client/images/icons/dela_icons/camera.svg');
+                }
+
+                &.paper-clip {
+                    background-image: url('/src/sm_client/images/icons/dela_icons/paper-clip.svg');
+                }
+
+                &.paper-airplane {
+                    background-image: url('/src/sm_client/images/icons/dela_icons/paper-airplane.svg');
+                }
+            }
+        }
+    }
+}

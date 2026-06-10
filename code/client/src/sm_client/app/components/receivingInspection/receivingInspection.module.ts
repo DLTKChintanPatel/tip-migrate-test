@@ -45,6 +45,8 @@ import { TipEmailReportModule } from "src/sm_client/app/components/tipBasicCompo
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { RiTraceableElementSelectModule } from "./receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { ReceivingInspectionDomain } from "./receivingInspection.domain";
+import { ReceivingInspectionProcessDomain } from "./receivingInspectionProcess.domain";
 
 
 @NgModule({
@@ -91,6 +93,15 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         RiTraceableElementSelectModule,
         TipAttributeDirectivesModule,
         ReceivingInspection
+    ],
+    providers: [
+        // ProcessDomain is the singleton instance (via providedIn: 'root')
+        ReceivingInspectionProcessDomain,
+        // Map base domain requests to ProcessDomain instance
+        {
+            provide: ReceivingInspectionDomain,
+            useExisting: ReceivingInspectionProcessDomain
+        }
     ]
 })
 class ReceivingInspectionModule { }

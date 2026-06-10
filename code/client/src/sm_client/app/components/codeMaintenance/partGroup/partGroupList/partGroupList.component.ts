@@ -23,7 +23,6 @@ export class PartGroupList extends BaseComponentController implements OnInit, On
     partGroupListService: PartGroupListService;
     domain: PartGroupDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<PartGroupDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -38,8 +37,6 @@ export class PartGroupList extends BaseComponentController implements OnInit, On
 
         this.domain = partGroupDomain;
         this.angularDataService = tipSharedService.angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -49,7 +46,7 @@ export class PartGroupList extends BaseComponentController implements OnInit, On
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<PartGroupDTO, PartGroupDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.partGroupListService.getListGridColumns(this.vari[0]), 
+            this.partGroupListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

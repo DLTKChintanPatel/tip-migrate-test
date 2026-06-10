@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -39,7 +39,6 @@ export class IpLotCertificationLetter extends BaseComponentController implements
         this.ipLotCertificationLetterService = ipLotCertificationLetterService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         let self = this;
     }
 

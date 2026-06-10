@@ -3,18 +3,18 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <label>{{ vari[0].SECURITY_GROUP}}</label>
+            <label>{{ lang().SECURITY_GROUP}}</label>
             <input id="miaHeaderSecurityGroup" type="text" [ngModel]="domain.currentSelectedSecurityGroupRecord.securityGroup" class="form-control"
                 [readOnly]="true"  name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].SECURITY_GROUP, 'Security_Group', 'eb975dc244c6c9e58372ef9b0245a89995ac0339059efb80d733a9eb4e94e10d:0')" />
-            <label>{{ vari[0].DESCRIPTION}}</label>
+                (focus)="helpModalListener(lang().SECURITY_GROUP, 'Security_Group', 'eb975dc244c6c9e58372ef9b0245a89995ac0339059efb80d733a9eb4e94e10d:0')" />
+            <label>{{ lang().DESCRIPTION}}</label>
             <input id="miaHeaderDesc" type="text" [ngModel]="domain.currentSelectedSecurityGroupRecord.securityDesc" class="form-control"
                 [readOnly]="true"  name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'eb975dc244c6c9e58372ef9b0245a89995ac0339059efb80d733a9eb4e94e10d:1')" />
+                (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'eb975dc244c6c9e58372ef9b0245a89995ac0339059efb80d733a9eb4e94e10d:1')" />
         </div>
         <div class="col-md-4 col-sm-4">
             <fieldset class="scheduler-border" [hidden]="domain.gtTool.hideTool">
-                <legend class="scheduler-border">{{ vari[0].GT_SPECIFIC_INFO}}</legend>
+                <legend class="scheduler-border">{{ lang().GT_SPECIFIC_INFO}}</legend>
                 <div class="row center">
                     <button id='menuItemAccessButton1' class="btn" title="Beginning" (click)="gtToolFirstRecord()" [disabled]="domain.gtTool.disabledbtn.firstBtn">
                         <i class="glyphicon glyphicon-step-backward noMargin"></i>
@@ -31,8 +31,8 @@
                 </div>
                 <div class="row" style="padding-top:8px">
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].GAGE_AND_TOOL}}">
-                            {{vari[0].GAGE_AND_TOOL}}
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().GAGE_AND_TOOL}}">
+                            {{lang().GAGE_AND_TOOL}}
                         </label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
@@ -45,17 +45,17 @@
                 </div>
                 <div class="row" style="padding-top:8px">
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].STOCK_ROOM}}">
-                            {{vari[0].STOCK_ROOM}}
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().STOCK_ROOM}}">
+                            {{lang().STOCK_ROOM}}
                         </label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
                         <input id='menuItemAccess3' type="text" class="form-control" [disabled]="true" [(ngModel)]="domain.gtTool.menuGtAccessRecord.stockRoom" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', 'eb975dc244c6c9e58372ef9b0245a89995ac0339059efb80d733a9eb4e94e10d:2')">
+                        (focus)="helpModalListener(lang().STOCK_ROOM, 'Stock_Room_Global', 'eb975dc244c6c9e58372ef9b0245a89995ac0339059efb80d733a9eb4e94e10d:2')">
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                         <input id='menuItemAccess4' type="text" class="form-control" [disabled]="true" [(ngModel)]="domain.gtTool.menuGtAccessRecord.stockRoomDesc" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', 'eb975dc244c6c9e58372ef9b0245a89995ac0339059efb80d733a9eb4e94e10d:3')">
+                        (focus)="helpModalListener(lang().STOCK_ROOM, 'Stock_Room_Global', 'eb975dc244c6c9e58372ef9b0245a89995ac0339059efb80d733a9eb4e94e10d:3')">
                     </div>
                 </div>
             </fieldset>
@@ -70,11 +70,11 @@
             <p></p>
             <div class="row">
                 <div class="col-md-2">
-                    <label>{{vari[0].MODULE}}</label>
+                    <label>{{lang().MODULE}}</label>
                 </div>
                 <div class="col-md-4">
                     <select id="miaHeaderModule" class="form-control" [(ngModel)]="domain.currentSelectedModule" (ngModelChange)="moduleTypeChanged('{{domain.currentSelectedModule}}')"
-                        (focus)="helpModalListener(vari[0].MODULE, 'Module', 'eb975dc244c6c9e58372ef9b0245a89995ac0339059efb80d733a9eb4e94e10d:4')" >
+                        (focus)="helpModalListener(lang().MODULE, 'Module', 'eb975dc244c6c9e58372ef9b0245a89995ac0339059efb80d733a9eb4e94e10d:4')" >
                         <option *ngFor="let module of domain.moduleList" [value]="module">{{module}}</option>
                     </select>
                 </div>
@@ -88,15 +88,15 @@
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="query" role="presentation" routerLinkActive="active">
-            <a id="tab_0" attr.title="{{vari[0].SECURITY_GROUP_LIST}}" class="inner_tab wrap-lablel" (click)="switchTabs('SECURITY_GROUP_LIST')"
+            <a id="tab_0" attr.title="{{lang().SECURITY_GROUP_LIST}}" class="inner_tab wrap-lablel" (click)="switchTabs('SECURITY_GROUP_LIST')"
                 aria-controls="" role="tab" [routerLink]="['/app/accesscontrol/menuitemaccess/securitygrouplist']">
-                {{vari[0].SECURITY_GROUP_LIST}}
+                {{lang().SECURITY_GROUP_LIST}}
             </a>
         </li>
         <li id="list" role="presentation" routerLinkActive="active">
-            <a id="tab_1" attr.title="{{vari[0].MENU_ITEM_ACCESS}}" class="inner_tab wrap-lablel" (click)="switchTabs('MENU_ITEM_ACCESS')"
+            <a id="tab_1" attr.title="{{lang().MENU_ITEM_ACCESS}}" class="inner_tab wrap-lablel" (click)="switchTabs('MENU_ITEM_ACCESS')"
                 aria-controls="" role="tab" [routerLink]="['/app/accesscontrol/menuitemaccess/menuitemaccessdetails']">
-                {{vari[0].MENU_ITEM_ACCESS}}
+                {{lang().MENU_ITEM_ACCESS}}
             </a>
         </li>
     </ul>

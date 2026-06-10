@@ -35,7 +35,6 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
     domain: DesignAuthorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     record: GDesignAuthority;
     newRecord: GDesignAuthority;
     readOnly: boolean;
@@ -48,8 +47,6 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
         this.domain = designAuthorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.setCurrentRecord();
     }
 
@@ -64,7 +61,7 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
             if (this.record.designAuthority && this.record.designAuthority != "") {
                 this.saveData(this.record);
             } else {
-                let warningMessage = this.getVariMessage(this.vari[0].ENTER_DESIGN_AUTHORITY);
+                let warningMessage = this.getVariMessage(this.lang().ENTER_DESIGN_AUTHORITY);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -111,8 +108,8 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
             .then( data => {
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.vari[0][data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].DESIGN_AUTHORITY);
+                    let warningMessage = this.lang()[data.message];
+                    warningMessage = warningMessage.replace("%1%", this.lang().DESIGN_AUTHORITY);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let designRecord = data.designRecord;
@@ -147,7 +144,7 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

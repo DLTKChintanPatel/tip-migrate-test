@@ -1,4 +1,5 @@
 import * as lodash from 'lodash';
+import { signal } from '@angular/core';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
@@ -39,18 +40,19 @@ export interface SrCategoryList extends SrCategoryDTO {
 }
 
 export class SupplierMasterCommonController extends BaseComponentController {
+    refreshDataSource = signal<number>(0);
     messageDialogBoxService: MessageDialogBoxService;
     currentSupplier: SupplierListResultDTOExt;
-    activateBySiteCode: boolean;
+    activateBySiteCode = signal<boolean>(false);
     currentSiteCode: string;
     customElementData: any;
     focusId: string;
     srCategoryList: SrCategoryList[];
-    adminDrawerView: TipQaUiElement[] = [];
+    adminDrawerView = signal<TipQaUiElement[]>([]);
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    isFromSupplierCategoryUIConfig: boolean;
+    isFromSupplierCategoryUIConfig = signal<boolean>(false);
     angularDataService: AngularDataService;
     zoomMemoForm: TipZoomMemoFormComponent;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
@@ -202,7 +204,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i], false);
-                            this.adminDrawerView.push(data.elements[i]);
+                            this.adminDrawerView.update(arr => [...arr, data.elements[i]]);
                         }
                     }
                 }
@@ -210,6 +212,16 @@ export class SupplierMasterCommonController extends BaseComponentController {
         } else {
             return Promise.resolve();
         }
+    }
+
+    isSegmentLabelEditAllowed(): boolean {
+        return this.isFromSupplierCategoryUIConfig();
+    }
+
+    resetSegmentLabelEditEnabled(): void {
+        this.lookUpUIElementById.forEach((element) => {
+            element.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
+        });
     }
 
         /**Call this function for each custom element */
@@ -222,7 +234,15 @@ export class SupplierMasterCommonController extends BaseComponentController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
-        if (this.isFromSupplierCategoryUIConfig) {
+        elementToView.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
+        if (this.isSegmentLabelEditAllowed()) {
+            elementToView.onSegmentLabelEdit = (newLabel: string) => {
+                elementToView.segmentLabel = newLabel;
+                this.isCustomElementUpdated = true;
+                elementToView.typeCodeChangeEvent();
+            };
+        }
+        if (this.isFromSupplierCategoryUIConfig()) {
             elementToView.isRequiredIconVisible = true;
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
@@ -377,7 +397,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             return firstValueFrom(this.supplierMasterService.getSavedCustomElementDataForSr(params)).then(result => result).then(data => {
                 let message = data.message;
                 if (message) {
-                    let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    let warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.customElementsData) {
@@ -478,6 +498,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
                 let spec: ElementSpecificDataDTO = {};
                 spec.elementId = Number.parseInt(this.lookUpUIElementById.get(element).elementId + "");
                 spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
+                spec.segmentLabel = this.lookUpUIElementById.get(element).segmentLabel;
                 elementSpecData.push(spec);
             }
         }
@@ -497,7 +518,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             this.supplierMasterService.updateRecordsToElementsRelation(params).subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang()[message] ? this.lang()[message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.isCustomElementUpdated = false;
                 }
@@ -566,11 +587,11 @@ export class SupplierMasterCommonController extends BaseComponentController {
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
-                    this.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang().DUPLICATE_DATA_SEGMENT_IN_TAB, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
                     let newElementToAdd = this.prepareElementToDisplay(newElement, true);
-                    this.adminDrawerView.push(newElementToAdd);
+                    this.adminDrawerView.update(arr => [...arr, newElementToAdd]);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
@@ -665,7 +686,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         notFoundFields.forEach(key => {
             notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
         });
-        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
+        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.lang());
         return warningMessage;
     }
 

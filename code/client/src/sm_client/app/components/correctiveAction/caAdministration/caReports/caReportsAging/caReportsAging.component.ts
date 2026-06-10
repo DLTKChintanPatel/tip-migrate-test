@@ -75,7 +75,6 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
     } = {};
     caReportsAgingService: CaReportsAgingService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CaReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -246,7 +245,7 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
             this.domain.downloadReportScope = this;
             this.openDownLoadWarningModal();
         } else {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_AND_CA_STATUS_BEFORE_CONTINUDRAWINGING;
+            this.warningMessage = this.lang().PLEASE_ENTER_A_RECORD_STATUS_AND_CA_STATUS_BEFORE_CONTINUDRAWINGING;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -305,7 +304,7 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
 
     prepParamsForReport () {
         if (this.objectIsEmpty(this.record.caType) || this.record.caType.length == 0) {
-            this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
+            this.warningMessage = this.lang().PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
             return;
         }
         let params: CaAgingReportRequestDTO = {
@@ -366,13 +365,13 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
             this.record.customerNumber = this.userData.restrictCustomer;
         }
         this.caStatusList = [
-            { "value": 'NEW', "text": this.vari[0].NEW_CA_MULTI_SELECT },
-            { "value": 'WCA', "text": this.vari[0].WCA_MULTI_SELECT },
-            { "value": 'WA', "text": this.vari[0].WA_MULTI_SELECT },
-            { "value": 'WFL', "text": this.vari[0].WFL_MULTI_SELECT },
-            { "value": 'WCL', "text": this.vari[0].WCL_MULTI_SELECT },
-            { "value": 'CLS', "text": this.vari[0].CLS_MULTI_SELECT },
-            { "value": 'VD', "text": this.vari[0].VD_MULTI_SELECT }
+            { "value": 'NEW', "text": this.lang().NEW_CA_MULTI_SELECT },
+            { "value": 'WCA', "text": this.lang().WCA_MULTI_SELECT },
+            { "value": 'WA', "text": this.lang().WA_MULTI_SELECT },
+            { "value": 'WFL', "text": this.lang().WFL_MULTI_SELECT },
+            { "value": 'WCL', "text": this.lang().WCL_MULTI_SELECT },
+            { "value": 'CLS', "text": this.lang().CLS_MULTI_SELECT },
+            { "value": 'VD', "text": this.lang().VD_MULTI_SELECT }
         ];
         this.record.caStatus = [];
         this.caStatusList.forEach((item) =>{

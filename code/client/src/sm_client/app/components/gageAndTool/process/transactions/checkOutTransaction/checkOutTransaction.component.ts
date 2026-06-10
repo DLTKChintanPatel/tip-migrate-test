@@ -75,12 +75,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         if (this.userData.gtData) {
             this.domain.gtPwAdmin = this.userData.gtData.gtPwadmin;
         }
-        if (!this.vari) {
-            this.initLanguage();
-        }
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
 
         if (this.name == 'checkOutTransaction') {
             this.getCurrentLoggedInUserData();
@@ -295,7 +289,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -483,7 +477,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         if (!this.validateLoginIdFieldWhenCheckingOut()) {
             return false;
         } else if (!this.domain.outToCustomerInfo.customer) {
-            this.showWarningMessage(this.vari[0].WARRING_PLEASE_ENTER_CUSTOMER);
+            this.showWarningMessage(this.lang().WARRING_PLEASE_ENTER_CUSTOMER);
             return false;
         } else if (this.domain.gtSetup.allowNullDateOfReturn === "F" && !this.domain.outToCustomerInfo.dateOfExpectedReturn) {
             this.showWarningMessage(this.getVariMessage("PLEASE_ENTER_DATE_OF_EXPECTED_RETURN")).then(()=>{
@@ -536,20 +530,20 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.recalcList = null;
         let preventToolList= [];
         this.fieldLabels = {
-            "locationCode":        this.vari[0].LOCATION_CODE,
-            "workOrder":           this.vari[0].WORK_ORDER,
-            "project":             this.vari[0].PROJECT,
-            "contract":            this.vari[0].CONTRACT,
-            "programCode":         this.vari[0].PROJECT_TO_PROGRAM_RELATION, // since only validation for program code is relation with project
-            "supplier":            this.vari[0].SUPPLIER,
-            "supplierAndSiteCode": this.vari[0].SUPPLIER_SITE_COMBINATION,
-            "supplierAndPoNum":    this.vari[0].SUPPLIER_PO_NUM_RELEASE_NUM_PO_LINE_NUM_COMBINATION,
-            "supplierToolManf":    this.vari[0].SUPPLIER_LIMITED_TO_TOOL_MANF,
-            "customer":            this.vari[0].CUSTOMER,
-            "owningContract":      this.vari[0].OWNING_CONTRACT,
-            "recalculate":         this.vari[0].GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED,
-            "recalculateDate":     this.vari[0].GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED_TO_DATE,
-            "requestingEmployee":  this.vari[0].REQUESTING_EMPLOYEE
+            "locationCode":        this.lang().LOCATION_CODE,
+            "workOrder":           this.lang().WORK_ORDER,
+            "project":             this.lang().PROJECT,
+            "contract":            this.lang().CONTRACT,
+            "programCode":         this.lang().PROJECT_TO_PROGRAM_RELATION, // since only validation for program code is relation with project
+            "supplier":            this.lang().SUPPLIER,
+            "supplierAndSiteCode": this.lang().SUPPLIER_SITE_COMBINATION,
+            "supplierAndPoNum":    this.lang().SUPPLIER_PO_NUM_RELEASE_NUM_PO_LINE_NUM_COMBINATION,
+            "supplierToolManf":    this.lang().SUPPLIER_LIMITED_TO_TOOL_MANF,
+            "customer":            this.lang().CUSTOMER,
+            "owningContract":      this.lang().OWNING_CONTRACT,
+            "recalculate":         this.lang().GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED,
+            "recalculateDate":     this.lang().GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED_TO_DATE,
+            "requestingEmployee":  this.lang().REQUESTING_EMPLOYEE
         };
         for (let field in fails) {
             if (fails[field] == VALIDATION_TYPE.VALIDATION || fails[field] == VALIDATION_TYPE.NULL_ALLOW) {

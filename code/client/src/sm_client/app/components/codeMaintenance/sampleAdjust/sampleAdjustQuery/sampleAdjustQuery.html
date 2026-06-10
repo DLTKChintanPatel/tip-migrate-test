@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" [showActiveCheckBox]="false" [showChildQueryCheckBox]="false" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" [showActiveCheckBox]="false" [showChildQueryCheckBox]="false" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
@@ -9,9 +9,9 @@
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <div class="equal-margin has-feedback">
-                        <label>{{vari[0].SAMPLING_TYPE}}</label>
+                        <label>{{lang().SAMPLING_TYPE}}</label>
                         <select id='sampleAdjustQueryDropdown1' style="width:auto; display:inline" [(ngModel)]="domain.queryData.sampleType"
-                                (focus)="helpModalListener(vari[0].SAMPLING_TYPE, 'Sampling_Type', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:0')" >
+                                (focus)="helpModalListener(lang().SAMPLING_TYPE, 'Sampling_Type', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:0')" >
                                 <option *ngFor="let typeOption of domain.typeOptions">{{typeOption}}</option>
                         </select>
                     </div>
@@ -19,44 +19,44 @@
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vari[0].AUTOMATIC_LEVEL}}</label>
+                    <label>{{lang().AUTOMATIC_LEVEL}}</label>
                     <input id='sampleAdjustQuery1' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.autoLevel" capitalize="true"
-                               (focus)="helpModalListener(vari[0].AUTOMATIC_LEVEL, 'Automatic_Level', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:1')" >
+                               (focus)="helpModalListener(lang().AUTOMATIC_LEVEL, 'Automatic_Level', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:1')" >
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <div class="equal-margin has-feedback">
-                        <label>{{vari[0].DESCRIPTION}}</label>
+                        <label>{{lang().DESCRIPTION}}</label>
                         <input id='sampleAdjustQuery2' type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.autoLevelDesc"
-                                   (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:2')" >
+                                   (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:2')" >
                     </div>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <div class="equal-margin has-feedback">
-                        <label>{{vari[0].SAMPLE_METHOD}}</label>
+                        <label>{{lang().SAMPLE_METHOD}}</label>
                         <input id='sampleAdjustQuery3' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.planCode"
-                                   (focus)="helpModalListener(vari[0].SAMPLE_METHOD, 'Sample_Method', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:3')" >
+                                   (focus)="helpModalListener(lang().SAMPLE_METHOD, 'Sample_Method', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:3')" >
                     </div>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <div class="equal-margin has-feedback">
-                        <label>{{vari[0].INSPECTION_LEVEL}}</label>
+                        <label>{{lang().INSPECTION_LEVEL}}</label>
                         <input id='sampleAdjustQuery4' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.inspectionLevel"
-                                   (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:4')">
+                                   (focus)="helpModalListener(lang().INSPECTION_LEVEL, 'Inspection_Level', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:4')">
                     </div>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <div class="equal-margin has-feedback">
-                        <label>{{vari[0].AQL}}</label>
+                        <label>{{lang().AQL}}</label>
                         <input id='sampleAdjustQuery5' type="text" validate-number  class="form-control" [(ngModel)]="domain.queryData.aql"
-                                   (focus)="helpModalListener(vari[0].AQL, 'AQL', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:5')" >
+                                   (focus)="helpModalListener(lang().AQL, 'AQL', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:5')" >
                     </div>
                 </div>
             </div>

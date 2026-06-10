@@ -3,36 +3,36 @@
     <div class="row ">
         <div class="col-md-6 col-sm-12">
             <div class="pull-right">
-                <button id='customerMasterAddressButton1' class="btn" [attr.title]="vari[0].BEGINNING" [disabled]="!allowFirst()"
+                <button id='customerMasterAddressButton1' class="btn" [attr.title]="lang().BEGINNING" [disabled]="!allowFirst()"
                         (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button id='customerMasterAddressButton2' class="btn" [attr.title]="vari[0].BACK" [disabled]="!allowPrev()" (click)="prevRecord()">
+                <button id='customerMasterAddressButton2' class="btn" [attr.title]="lang().BACK" [disabled]="!allowPrev()" (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button id='customerMasterAddressButton3' class="btn" [attr.title]="vari[0].FORWARD" [disabled]="!allowNext()"
+                <button id='customerMasterAddressButton3' class="btn" [attr.title]="lang().FORWARD" [disabled]="!allowNext()"
                         (click)="nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button id='customerMasterAddressButton4' class="btn" [attr.title]="vari[0].END" [disabled]="!allowLast()" (click)="lastRecord()">
+                <button id='customerMasterAddressButton4' class="btn" [attr.title]="lang().END" [disabled]="!allowLast()" (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button id='customerMasterAddressButton5' class="btn" [attr.title]="vari[0].NEW"
+                <button id='customerMasterAddressButton5' class="btn" [attr.title]="lang().NEW"
                         [disabled]="(addressDataEdited == true || currentScreenViewOnly)"
                         (click)="addAddress()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='customerMasterAddressButton6' class="btn" [attr.title]="vari[0].DELETE"
+                <button id='customerMasterAddressButton6' class="btn" [attr.title]="lang().DELETE"
                         [disabled]="isDeleteDisabled()"
                         (click)="deleteAddress()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='customerMasterAddressButton7' class="btn" [attr.title]="vari[0].SAVE"
+                <button id='customerMasterAddressButton7' class="btn" [attr.title]="lang().SAVE"
                         [disabled]="addressDataEdited == false || currentScreenViewOnly"
                         (click)="saveAddress()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='customerMasterAddressButton8' class="btn" [attr.title]="vari[0].CANCEL"
+                <button id='customerMasterAddressButton8' class="btn" [attr.title]="lang().CANCEL"
                         [disabled]="addressDataEdited == false || currentScreenViewOnly"
                         (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -46,11 +46,11 @@
                 <div class="col-md-7 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel"
-                               [attr.title]="vari[0].INSTITUTION">{{vari[0].INSTITUTION}}</label>
+                               [attr.title]="lang().INSTITUTION">{{lang().INSTITUTION}}</label>
                         <input id='customerMasterAddress1' type="text" maxlength="40" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.institution"
                                name="none" autocomplete="off"
-                               (focus)="helpModalListener(vari[0].INSTITUTION, 'Institution', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:0')">
+                               (focus)="helpModalListener(lang().INSTITUTION, 'Institution', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:0')">
                     </div>
                 </div>
             </div>
@@ -58,23 +58,23 @@
                 <div class="col-md-8 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel"
-                               [attr.title]="vari[0].CUSTOMER_NAME_2">{{vari[0].CUSTOMER_NAME_2}}</label>
+                               [attr.title]="lang().CUSTOMER_NAME_2">{{lang().CUSTOMER_NAME_2}}</label>
                         <input id='customerMasterAddress2' type="text" maxlength="80" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.customerName2"
                                name="none" autocomplete="off"
-                               (focus)="helpModalListener(vari[0].CUSTOMER_NAME_2, 'Customer_Name', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:1')">
+                               (focus)="helpModalListener(lang().CUSTOMER_NAME_2, 'Customer_Name', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:1')">
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-10 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" [attr.title]="vari[0].ADDRESS">{{vari[0].ADDRESS}}</label>
+                        <label class="wrap-lablel" [attr.title]="lang().ADDRESS">{{lang().ADDRESS}}</label>
                         <span class="required">*</span>
                         <input id='customerMasterAddress3' type="text" maxlength="240" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.address1"
                                required name="none" autocomplete="off"
-                               (focus)="helpModalListener(vari[0].ADDRESS, 'Address', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:2')">
+                               (focus)="helpModalListener(lang().ADDRESS, 'Address', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:2')">
                     </div>
                 </div>
             </div>
@@ -128,30 +128,30 @@
                     <div class="row">
                         <div class="col-md-5 col-sm-12">
                             <div class="equal-margin">
-                                <label class="wrap-lablel" [attr.title]="vari[0].CITY">{{vari[0].CITY}}</label>
+                                <label class="wrap-lablel" [attr.title]="lang().CITY">{{lang().CITY}}</label>
                                 <input id='customerMasterAddress9' type="text" maxlength="60" class="form-control" [disabled]="currentScreenViewOnly"
                                        (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.city" name="none"
                                        autocomplete="off"
-                                       (focus)="helpModalListener(vari[0].CITY, 'City', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:3')">
+                                       (focus)="helpModalListener(lang().CITY, 'City', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:3')">
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-12">
                             <div class="equal-margin">
-                                <label class="wrap-lablel" [attr.title]="vari[0].STATE">{{vari[0].STATE}}</label>
+                                <label class="wrap-lablel" [attr.title]="lang().STATE">{{lang().STATE}}</label>
                                 <input id='customerMasterAddress10' type="text" maxlength="60" class="form-control" [disabled]="currentScreenViewOnly"
                                        (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.state" name="none"
                                        autocomplete="off" capitalize="true"
-                                       (focus)="helpModalListener(vari[0].STATE, 'State', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:4')">
+                                       (focus)="helpModalListener(lang().STATE, 'State', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:4')">
                             </div>
                         </div>
                         <div class="col-md-4 col-sm-12">
                             <div class="equal-margin">
                                 <label class="wrap-lablel"
-                                       [attr.title]="vari[0].ZIP_CODE">{{vari[0].ZIP_CODE}}</label>
+                                       [attr.title]="lang().ZIP_CODE">{{lang().ZIP_CODE}}</label>
                                 <input id='customerMasterAddress11' type="text" maxlength="60" class="form-control" [disabled]="currentScreenViewOnly"
                                        (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.postalCode"
                                        name="none" autocomplete="off"
-                                       (focus)="helpModalListener(vari[0].ZIP_CODE, 'Zip', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:5')">
+                                       (focus)="helpModalListener(lang().ZIP_CODE, 'Zip', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:5')">
                             </div>
                         </div>
                     </div>
@@ -162,11 +162,11 @@
                     <div class="row">
                         <div class="col-md-5 col-sm-12">
                             <div class="equal-margin">
-                                <label class="wrap-lablel" [attr.title]="vari[0].COUNTY">{{vari[0].COUNTY}}</label>
+                                <label class="wrap-lablel" [attr.title]="lang().COUNTY">{{lang().COUNTY}}</label>
                                 <input id='customerMasterAddress12' type="text" maxlength="60" class="form-control" [disabled]="currentScreenViewOnly"
                                        (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.county"
                                        name="none" autocomplete="off"
-                                       (focus)="helpModalListener(vari[0].COUNTY, 'County', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:6')">
+                                       (focus)="helpModalListener(lang().COUNTY, 'County', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:6')">
                             </div>
                         </div>
                         <div class="col-md-2 col-sm-12">
@@ -174,11 +174,11 @@
                         <div class="col-md-5 col-sm-12">
                             <div class="equal-margin">
                                 <label class="wrap-lablel"
-                                       [attr.title]="vari[0].PROVINCE">{{vari[0].PROVINCE}}</label>
+                                       [attr.title]="lang().PROVINCE">{{lang().PROVINCE}}</label>
                                 <input id='customerMasterAddress13' type="text" maxlength="60" class="form-control" [disabled]="currentScreenViewOnly"
                                        (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.province"
                                        name="none" autocomplete="off"
-                                       (focus)="helpModalListener(vari[0].PROVINCE, 'Province', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:7')">
+                                       (focus)="helpModalListener(lang().PROVINCE, 'Province', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:7')">
                             </div>
                         </div>
                     </div>
@@ -187,12 +187,12 @@
             <div class="row">
                 <div class="col-md-5 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" [attr.title]="vari[0].COUNTRY">{{vari[0].COUNTRY}}</label><span
+                        <label class="wrap-lablel" [attr.title]="lang().COUNTRY">{{lang().COUNTRY}}</label><span
                             class="required">*</span>
                         <input id='customerMasterAddress14' type="text" maxlength="60" class="form-control " [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.country"
                                required name="none" autocomplete="off"
-                               (focus)="helpModalListener(vari[0].COUNTRY, 'Country', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:8')">
+                               (focus)="helpModalListener(lang().COUNTRY, 'Country', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:8')">
                     </div>
                 </div>
             </div>
@@ -200,33 +200,33 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel"
-                               [attr.title]="vari[0].PHONE_NUMBER">{{vari[0].PHONE_NUMBER}}</label>
+                               [attr.title]="lang().PHONE_NUMBER">{{lang().PHONE_NUMBER}}</label>
                         <input id='customerMasterAddress15' type="text" maxlength="25" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.phoneNumber"
                                name="none" autocomplete="off"
-                               (focus)="helpModalListener(vari[0].PHONE_NUMBER, 'Phone', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:9')">
+                               (focus)="helpModalListener(lang().PHONE_NUMBER, 'Phone', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:9')">
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" [attr.title]="vari[0].FAX_NUMBER">{{vari[0].FAX_NUMBER}}</label>
+                        <label class="wrap-lablel" [attr.title]="lang().FAX_NUMBER">{{lang().FAX_NUMBER}}</label>
                         <input id='customerMasterAddress16' type="text" maxlength="25" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.faxNumber" name="none"
                                autocomplete="off"
-                               (focus)="helpModalListener(vari[0].FAX_NUMBER, 'Fax', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:10')">
+                               (focus)="helpModalListener(lang().FAX_NUMBER, 'Fax', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:10')">
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-8 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" [attr.title]="vari[0].EMAIL">{{vari[0].EMAIL}}</label>
+                        <label class="wrap-lablel" [attr.title]="lang().EMAIL">{{lang().EMAIL}}</label>
                         <input id='customerMasterAddress17' type="text" maxlength="240" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.emailAddress"
                                name="none" autocomplete="off"
-                               (focus)="helpModalListener(vari[0].EMAIL, 'Email_Address', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:11')">
+                               (focus)="helpModalListener(lang().EMAIL, 'Email_Address', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:11')">
                     </div>
                 </div>
             </div>
@@ -234,11 +234,11 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel"
-                               [attr.title]="vari[0].HOST_ADDRESS_ID">{{vari[0].HOST_ADDRESS_ID}}</label>
+                               [attr.title]="lang().HOST_ADDRESS_ID">{{lang().HOST_ADDRESS_ID}}</label>
                         <input id='customerMasterAddress18' type="text" maxlength="20" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.hostAddressId" name="none"
                                autocomplete="off"
-                               (focus)="helpModalListener(vari[0].HOST_ADDRESS_ID, 'Host_Address_ID', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:12')">
+                               (focus)="helpModalListener(lang().HOST_ADDRESS_ID, 'Host_Address_ID', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:12')">
                     </div>
                 </div>
             </div>
@@ -246,10 +246,10 @@
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel"
-                               [attr.title]="vari[0].USE_FOR_COMPLAINT_REPORT">{{vari[0].USE_FOR_COMPLAINT_REPORT}}</label>
+                               [attr.title]="lang().USE_FOR_COMPLAINT_REPORT">{{lang().USE_FOR_COMPLAINT_REPORT}}</label>
                         <input id='customerMasterAddress19' type="checkbox" (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.useForComplaintReport"
                                tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="currentScreenViewOnly"
-                               (focus)="helpModalListener(vari[0].USE_FOR_COMPLAINT_REPORT, 'Use_for_CH', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:13')">
+                               (focus)="helpModalListener(lang().USE_FOR_COMPLAINT_REPORT, 'Use_for_CH', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:13')">
                     </div>
                 </div>
             </div>

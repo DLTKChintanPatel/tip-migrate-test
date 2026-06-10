@@ -1,16 +1,16 @@
 <!-- --ignore-html-conversion -->
 <generic-history
     [gridContainer]="ncActionHistoryGridContainer"
-    [results]="ncActionHistoryData" 
-    [stateGenericName]="ncActionHistoryGenericName" 
-    [gridConfig]="ncActionHistoryGridConfig"
+    [results]="ncActionHistoryData()"
+    [stateGenericName]="ncActionHistoryGenericName"
+    [gridConfig]="ncActionHistoryGridConfig()"
     [gridScrollingMode]=""
-    [vari]="vari"
+    [lang]="lang()"
     [moduleType]="'NC'"
     [commentMtsnFieldName]="'agingMtsn'"
     (onContentReady)="activate()"
     (setupAttachBars)="setupAttachBars($event)"
-    [canEdit]="canEditActionHistory"
+    [canEdit]="canEditActionHistory()"
     (recordUpdated)="dataModified()"
     (saveAttachmentGrp)="commentAttachmentSaveEvent($event)"
     >

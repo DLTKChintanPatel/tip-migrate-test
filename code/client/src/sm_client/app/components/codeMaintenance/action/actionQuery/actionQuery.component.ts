@@ -35,7 +35,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class ActionQuery extends BaseComponentController implements OnInit, OnDestroy {
     actionQueryService: ActionQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ActionDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -51,7 +50,6 @@ export class ActionQuery extends BaseComponentController implements OnInit, OnDe
         this.domain = actionDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -74,7 +72,7 @@ export class ActionQuery extends BaseComponentController implements OnInit, OnDe
         this.actionQueryService.listActionCodes(params)
             .subscribe( data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.actionCodeList;

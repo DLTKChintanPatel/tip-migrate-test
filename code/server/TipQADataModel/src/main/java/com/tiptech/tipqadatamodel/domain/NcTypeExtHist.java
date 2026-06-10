@@ -58,6 +58,8 @@ public class NcTypeExtHist {
     private String forceSalesOrderNum;
     private String forceSalesOrderLineNum;
     private String forceEndItemSn;
+    private String reqApprRejectComment;
+    private String reqApprRejectReason;
 
     // one-to-one
     @JsonIgnore
@@ -78,6 +80,8 @@ public class NcTypeExtHist {
         this.lockNcEndItemSn = "F";
         this.forceDefectLoc = "F";
         this.validateResponsibleUser = "O";
+        this.reqApprRejectReason = "N";
+        this.reqApprRejectComment = "N";
 
     }
 
@@ -423,5 +427,21 @@ public class NcTypeExtHist {
     
     public void setForceEndItemSn(String forceEndItemSn) {
         this.forceEndItemSn = forceEndItemSn;
+    }
+
+    public String getReqApprRejectComment() {
+        return reqApprRejectComment;
+    }
+
+    public void setReqApprRejectComment(String reqApprRejectComment) {
+        this.reqApprRejectComment = reqApprRejectComment;
+    }
+
+    public String getReqApprRejectReason() {
+        return reqApprRejectReason;
+    }
+
+    public void setReqApprRejectReason(String reqApprRejectReason) {
+        this.reqApprRejectReason = reqApprRejectReason;
     }
 }

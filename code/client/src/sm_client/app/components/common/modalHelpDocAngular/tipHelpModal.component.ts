@@ -1,4 +1,4 @@
-import { OnInit, OnDestroy, Component } from '@angular/core';
+import { OnInit, OnDestroy, ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -6,6 +6,7 @@ import { environment } from 'src/environments/environment';
 import { TipHelpModalService } from './tipHelpModal.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'tip-help-modal',
   templateUrl: './tipHelpModal.html',
     standalone: true,
@@ -15,7 +16,7 @@ import { TipHelpModalService } from './tipHelpModal.service';
     ]
 })
 export class TipHelpModalComponent implements OnInit, OnDestroy {
-    vari: any;
+    readonly lang = computed(() => this.angularDataService?.languageObject()?.[0]);
     userData: any;
     angularDataService: AngularDataService;
     tipHelpModalService: TipHelpModalService;
@@ -32,9 +33,6 @@ export class TipHelpModalComponent implements OnInit, OnDestroy {
         // TODO: Fix hlog usage - $log.info('TipHelpModal On Init');
         if (!this.userData) {
             this.userData = this.angularDataService.getUser().getUserData();
-        }
-        if (!this.vari) {
-            this.vari = this.angularDataService.returnLanguage();
         }
     }
 

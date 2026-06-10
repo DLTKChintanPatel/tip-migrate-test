@@ -29,6 +29,7 @@ import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.EmailSendingService;
 import com.tiptech.tipqaservices.service.NotificationService;
 import com.tiptech.tipqaservices.service.NotificationTemplateService;
+import com.tiptech.tipqaservices.service.OAuthTokenService;
 import com.tiptech.tipqaservices.service.ThreadExecutorService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.apache.logging.log4j.LogManager;
@@ -90,6 +91,9 @@ public class ServerLogService {
 
     @Autowired
     NotificationTemplateService notificationTemplateService;
+
+    @Autowired
+    OAuthTokenService oAuthTokenService;
 
     @Autowired
     EmailMsgWebDAO emailMsgWebDAO;
@@ -433,7 +437,7 @@ public class ServerLogService {
                 request.getEmailInfo().getEmailCc());
 
         EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService,
-                notificationTemplateService, emailMsgWebDAO);
+                notificationTemplateService, emailMsgWebDAO, oAuthTokenService);
         ExecutorService executor = ThreadExecutorService.getInstance();
         Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
         boolean success = emailSendingFuture.get();
@@ -441,6 +445,9 @@ public class ServerLogService {
         if (success) {
             logger.error("TWJ-10140: sendServerLogEmail: Email send success");
             response.setMessage("Success");
+        } else {
+            logger.error("TWJ-10140: sendServerLogEmail: Email send failed");
+            response.setMessage("EMAIL_SEND_FAILED");
         }
 
         return response;

@@ -54,7 +54,6 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     domain: any;
     record: any[];
     viewOnly: Boolean;
@@ -82,7 +81,6 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
         this.userData = this.angularDataService.getUser().getUserData();
     }
 
@@ -235,9 +233,9 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
         let preventList: string[] = [];
         let preventToolList: string[] = [];
         this.fieldLabels = {
-            "locationCode": this.vari[0].LOCATION_CODE,
-            "workOrder":    this.vari[0].WORK_ORDER,
-            "workCenter":   this.vari[0].WORK_CENTER
+            "locationCode": this.lang().LOCATION_CODE,
+            "workOrder":    this.lang().WORK_ORDER,
+            "workCenter":   this.lang().WORK_CENTER
         };
         for (let tool in failsList) {
             let fails = failsList[tool];
@@ -293,7 +291,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
         };
         this.issuedToUpdateService.getGTMasterRecord(params).subscribe(data => {
             if (data && !data.toolNum) {
-                let message = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER_1_BEFORE_CONTINUING;
+                let message = this.lang().PLEASE_ENTER_A_VALID_ASSET_NUMBER_1_BEFORE_CONTINUING;
                 message = message.replace('%1%', this.domain.userData.toolNum);
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( res => this.clearQuery());
             } else {
@@ -399,7 +397,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
                     if (result.message) {
                         this.showWarningMessage(result.message);
                     } else if (result.gtToolUse == null) {
-                        let message = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER_1_BEFORE_CONTINUING;
+                        let message = this.lang().PLEASE_ENTER_A_VALID_ASSET_NUMBER_1_BEFORE_CONTINUING;
                         message = message.replace('%1%', this.domain.userData.toolNum);
                         this.showWarningMessage(message).then(res => this.clearQuery() );
                     } else {

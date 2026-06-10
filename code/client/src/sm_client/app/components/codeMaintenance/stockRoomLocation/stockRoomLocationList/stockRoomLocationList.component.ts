@@ -25,7 +25,6 @@ export class StockRoomLocationList extends BaseComponentController implements On
     stockRoomLocationListService: StockRoomLocationListService;
     domain: StockRoomLocationDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GtLocationResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -42,8 +41,6 @@ export class StockRoomLocationList extends BaseComponentController implements On
 
         this.domain = stockRoomLocationDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -54,7 +51,7 @@ export class StockRoomLocationList extends BaseComponentController implements On
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtLocationResponseDTO, StockRoomLocationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.stockRoomLocationListService.getListGridColumns(this.vari[0]), 
+            this.stockRoomLocationListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

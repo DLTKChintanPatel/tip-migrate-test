@@ -93,7 +93,7 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig<GPlanningApprovalType>(this.planningApprovalTypeGridContainer);
-        gridConfig.columns = this.planningApprovalTypeListService.getPlanningApprovalTypeListGridColumns(this.vari[0]);
+        gridConfig.columns = this.planningApprovalTypeListService.getPlanningApprovalTypeListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 450;

@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -18,6 +18,7 @@ import { FormsModule } from '@angular/forms';
 	selector: 'commodity-code',
     templateUrl: './commodityCode.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         FormsModule,
         GenericCodeMaintenanceComponent,
@@ -28,11 +29,10 @@ import { FormsModule } from '@angular/forms';
 export class CommodityCode extends BaseComponentController implements OnInit, OnDestroy{
     commodityCodeService: CommodityCodeService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CommodityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+	headerButtonRowComponent = viewChild<GenericCodeMaintenanceHeaderButtonRowComponent>(GenericCodeMaintenanceHeaderButtonRowComponent);
 
     constructor(commodityCodeService: CommodityCodeService, angularDataService: AngularDataService,
         commodityCodeDomain: CommodityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -44,7 +44,6 @@ export class CommodityCode extends BaseComponentController implements OnInit, On
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.commodityCodeService = commodityCodeService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -58,8 +57,8 @@ export class CommodityCode extends BaseComponentController implements OnInit, On
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].COMMODITY_CODE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().COMMODITY_CODE);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -84,12 +83,12 @@ export class CommodityCode extends BaseComponentController implements OnInit, On
         this.commodityCodeService.saveUpdateCommodityCode( params )
             .subscribe( data => {
                 if ( data.message ) {
-                    let warningMessageParent = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    warningMessageParent = warningMessageParent.replace("%1%", this.vari[0].COMMODITY_CODE);
+                    let warningMessageParent = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    warningMessageParent = warningMessageParent.replace("%1%", this.lang().COMMODITY_CODE);
                     this.messageDialogBoxService.show(warningMessageParent, MESSAGE_DIALOG_BOX.OK);
 
                 } else {
-                    this.headerButtonRowComponent.removeFromGrid();
+                    this.headerButtonRowComponent().removeFromGrid();
                 }
             } );
        

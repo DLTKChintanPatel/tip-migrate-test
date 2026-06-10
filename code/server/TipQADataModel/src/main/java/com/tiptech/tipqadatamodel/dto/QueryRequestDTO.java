@@ -65,6 +65,7 @@ public class QueryRequestDTO extends RequestDTO {
     private Map<String, String> loadOptions;
     private Boolean exportingData;
     private Long subStepOrder;
+    private Map<String, CustomDataFieldDTO> customDataFields;
 
 
     public Long getSkipRows() {
@@ -434,6 +435,14 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setSubStepOrder(Long subStepOrder) {
         this.subStepOrder = subStepOrder;
+    }
+
+    public Map<String, CustomDataFieldDTO> getCustomDataFields() {
+        return customDataFields;
+    }
+
+    public void setCustomDataFields(Map<String, CustomDataFieldDTO> customDataFields) {
+        this.customDataFields = customDataFields;
     }
 
     @Override

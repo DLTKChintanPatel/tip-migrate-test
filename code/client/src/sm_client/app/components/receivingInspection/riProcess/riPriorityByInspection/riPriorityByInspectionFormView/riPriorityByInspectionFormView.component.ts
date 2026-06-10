@@ -34,7 +34,6 @@ export class RiPriorityByInspectionFormView extends BaseComponentController {
     navigationService: NavigationService;
     newRiPriorityByInspectionRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -68,7 +67,7 @@ export class RiPriorityByInspectionFormView extends BaseComponentController {
         };
         this.riPriorityByInspectionFormViewService.updateRiRecordPriority(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.riPriorityByInsp, this.filterBy.bind(this));
@@ -95,7 +94,7 @@ export class RiPriorityByInspectionFormView extends BaseComponentController {
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

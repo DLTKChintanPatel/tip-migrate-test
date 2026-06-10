@@ -26,7 +26,6 @@ import { CriteriaStatusDeleteOrReactivateRequestDTO } from 'src/sm_client/app/co
 export class CriteriaStatus extends CriteriaStatusCommonController implements OnInit, OnDestroy{
     criteriaStatusService: CriteriaStatusService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CriteriaStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -42,7 +41,6 @@ export class CriteriaStatus extends CriteriaStatusCommonController implements On
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.criteriaStatusService = criteriaStatusService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
         if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/criteriastatus")) {
@@ -103,7 +101,7 @@ export class CriteriaStatus extends CriteriaStatusCommonController implements On
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -113,8 +111,8 @@ export class CriteriaStatus extends CriteriaStatusCommonController implements On
     }
 
     openReactiveConfirmModal() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].CRITERIA_STATUS));
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.lang().CRITERIA_STATUS));
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -136,8 +134,8 @@ export class CriteriaStatus extends CriteriaStatusCommonController implements On
 
         this.criteriaStatusService.deleteOrReactivateCriteriaStatus(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message];
-                warningMessage = warningMessage.replace("%1%", this.vari[0].CRITERIA_STATUS);
+                let warningMessage = this.lang()[data.message];
+                warningMessage = warningMessage.replace("%1%", this.lang().CRITERIA_STATUS);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();

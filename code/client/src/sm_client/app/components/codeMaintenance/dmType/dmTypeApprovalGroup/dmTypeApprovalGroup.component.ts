@@ -75,8 +75,7 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
         this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.APPROVAL_GROUP_DM_TYPE_LIST_GRID_CONTAINER;
         this.clearEditFlags();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
             this.gridConfig = this.getGridConfig();
             this.setEditingAccess();
         });
@@ -156,7 +155,7 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
     }
 
     getGridConfig(): TipGridConfig<DmTypeToAprovals> {
-        let gridColumns = this.relationService.getGridColumns(this.vari[0]);
+        let gridColumns = this.relationService.getGridColumns(this.lang());
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmTypeToAprovals,
             DmTypeDomain, DmTypeApprovalGroupService>(this, gridColumns, this.domain);
 
@@ -271,15 +270,15 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
     showSavedFailedWarning(message: string): void {
         let warningMessage;
         if ( message == "DUPLICATE_APPROVALS_CODE" ) {
-            warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
+            warningMessage = this.lang().DUPLICATE_APPROVAL_RECORD_EXIST;
         } else if ( message == "INVALID_DISPOSITION" ) {
-            warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
+            warningMessage = this.lang().PLEASE_ENTER_VALID_DISPOSITION;
         } else if ( message == "INVALID_LOGINID" || message == "INVALID_APPR_GROUP" || message == "INVALID_MIXED" ) {
-            warningMessage = this.vari[0][message];
+            warningMessage = this.lang()[message];
         } else if ( message == "INVALID_LOCATION_CODE" ) {
-            warningMessage = this.vari[0].PLEASE_ENTER_VALID_LOCATION_CODE;
+            warningMessage = this.lang().PLEASE_ENTER_VALID_LOCATION_CODE;
         } else if ( message == "INVALID_WA" ) {
-            warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPLY_TO_WA;
+            warningMessage = this.lang().PLEASE_ENTER_VALID_APPLY_TO_WA;
         } else {
             warningMessage = message;
         }
@@ -287,7 +286,7 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
     }
 
     openDeleteRelationConfirmation(): void {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }

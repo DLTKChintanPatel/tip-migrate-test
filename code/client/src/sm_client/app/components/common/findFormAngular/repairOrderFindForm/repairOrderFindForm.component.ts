@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,7 +30,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class RepairOrderFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<GRepairOrders[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -72,102 +72,102 @@ export class RepairOrderFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'repairNumber',
-                "caption":   this.lang.REPAIR_NUMBER,
+                "caption":   this.lang()?.REPAIR_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   this.lang.PART_NUMBER,
+                "caption":   this.lang()?.PART_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   this.lang.PART_REVISION,
+                "caption":   this.lang()?.PART_REVISION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "caption":   this.lang.SERIAL_NUMBERS,
+                "caption":   this.lang()?.SERIAL_NUMBERS,
             },
             {
                 "alignment": 'center',
                 "dataField": 'problemDescription',
-                "caption":   this.lang.PROBLEM_DESC,
+                "caption":   this.lang()?.PROBLEM_DESC,
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerNumber',
-                "caption":   this.lang.LAST_OPERATION,
+                "caption":   this.lang()?.LAST_OPERATION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerNumber',
-                "caption":   this.lang.CUSTOMER_NUM,
+                "caption":   this.lang()?.CUSTOMER_NUM,
             },
             {
                 "alignment": 'center',
                 "dataField": 'serviceRequestNumber',
-                "caption":   this.lang.SERVICE_REQ_NUM,
+                "caption":   this.lang()?.SERVICE_REQ_NUM,
             },
             {
                 "alignment": 'center',
                 "dataField": 'requestType',
-                "caption":   this.lang.REQUEST_TYPE,
+                "caption":   this.lang()?.REQUEST_TYPE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCreated',
-                "caption":   this.lang.DATE_CREATED,
+                "caption":   this.lang()?.DATE_CREATED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateClosed',
-                "caption":   this.lang.DATE_CLOSED,
+                "caption":   this.lang()?.DATE_CLOSED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'resolveByDate',
-                "caption":   this.lang.RESOLVE_BY_DATE,
+                "caption":   this.lang()?.RESOLVE_BY_DATE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'promiseDate',
-                "caption":   this.lang.PROMISE_DATE,
+                "caption":   this.lang()?.PROMISE_DATE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'unitOfMeasure',
-                "caption":   this.lang.UNIT_OF_MESURE,
+                "caption":   this.lang()?.UNIT_OF_MESURE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   this.lang.QUANTITY,
+                "caption":   this.lang()?.QUANTITY,
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyReceived',
-                "caption":   this.lang.QTY_RECEIVED,
+                "caption":   this.lang()?.QTY_RECEIVED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyShipped',
-                "caption":   this.lang.QTY_SHIPPED,
+                "caption":   this.lang()?.QTY_SHIPPED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyInWip',
-                "caption":   this.lang.QTY_IN_WIP,
+                "caption":   this.lang()?.QTY_IN_WIP,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "caption":   this.lang.DATE_MODIFIED,
+                "caption":   this.lang()?.DATE_MODIFIED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   this.lang.WHO_MODIFIED,
+                "caption":   this.lang()?.WHO_MODIFIED,
             }
     ];
 
@@ -205,7 +205,7 @@ export class RepairOrderFindFormComponent implements OnInit {
         };
         this.angularDataService.findRepairOrderList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.repairOrderList;

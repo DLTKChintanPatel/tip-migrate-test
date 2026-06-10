@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ChangeDetectionStrategy, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +14,7 @@ import {
 } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {updateGSerialAssignRequestDTO} from "src/sm_client/app/common/dataservice/dto/updateGSerialAssignRequestDTO.model";
 import {TipQaUiElement, TipQaUiElementId} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import {TipQaUiComponent} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import {TipQaUiSignalComponent} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import {uiLayoutUtils} from "../../../../utils/uiLayoutUtils";
 import {GSerialAssign} from "src/sm_client/app/common/dataservice/domain/gSerialAssign.model";
 import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain";
@@ -29,28 +29,30 @@ import {TraceableIndenturedTreeView} from "src/sm_client/app/common/dataservice/
         CommonModule,
         FormsModule,
         TipAttachmentBarComponent,
-        TipQaUiComponent
-    ],})
+        TipQaUiSignalComponent
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 
 export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureConfigService : TcManageIndentureConfigService;
     domain : TraceableConfigurationDomain;
-    vari: any[];
-    isScreenViewOnly: boolean;
+    isScreenViewOnly = signal<boolean>(false);
+    refreshDataSource = signal<number>(0);
 
-    manageIndenturedConfig: GSerialAssign;
-    manageIndenturedSelectedRow:TraceableIndenturedTreeView;
-    memoText: MemoResponseDTO;
-    memoTextEdited: boolean;
-    serialAssignAttachSettings: TipAttachmentSettings;
+    manageIndenturedConfig = signal<GSerialAssign>({});
+    manageIndenturedSelectedRow = signal<TraceableIndenturedTreeView>({});
+    memoText = signal<MemoResponseDTO>({});
+    memoTextEdited = signal<boolean>(false);
+    serialAssignAttachSettings = signal<TipAttachmentSettings | null>(null);
 
-    snRelation: TipQaUiElement[] = [];
-    securityControlled: TipQaUiElement[] = [];
-    detailView: TipQaUiElement[] = [];
+    snRelation = signal<TipQaUiElement[]>([]);
+    securityControlled = signal<TipQaUiElement[]>([]);
+    detailView = signal<TipQaUiElement[]>([]);
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
 
-    @ViewChild(GridComponent) dataGrid: GridComponent;
-    @ViewChild("serialAssignAttachment") serialAssignAttachment: TipAttachmentBarComponent;
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
+    serialAssignAttachment = viewChild.required<TipAttachmentBarComponent>('serialAssignAttachment');
 
     constructor(tcManageIndentureConfigService : TcManageIndentureConfigService,
                 traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService, protected router: Router) {
@@ -58,22 +60,21 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
 
         this.tcManageIndentureConfigService = tcManageIndentureConfigService;
         this.domain = traceableConfigurationDomain;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
         super.onInit();
 
-        this.manageIndenturedConfig = {};
-        this.manageIndenturedSelectedRow = {};
-        this.memoText = {};
+        this.manageIndenturedConfig.set({});
+        this.manageIndenturedSelectedRow.set({});
+        this.memoText.set({});
         this.domain.isConfigUpdating = false;
 
-        this.isScreenViewOnly = this.domain.viewOnly;
+        this.isScreenViewOnly.set(this.domain.viewOnly);
 
         if (this.domain.manageIndenturedListsData) {
-            this.manageIndenturedConfig = lodash.cloneDeep(this.domain.manageIndenturedListsData.serialRelation);
-            this.memoText = this.domain.manageIndenturedMemoText;
+            this.manageIndenturedConfig.set(lodash.cloneDeep(this.domain.manageIndenturedListsData.serialRelation));
+            this.memoText.set(this.domain.manageIndenturedMemoText);
             if (!this.domain.manageIndenturedListsData.serialRelation) {
                 this.setScreenViewOnly();
             }
@@ -81,20 +82,22 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
             this.setScreenViewOnly();
         }
         if (this.domain.manageIndenturedSelectedRow) {
-            this.manageIndenturedSelectedRow = lodash.cloneDeep(this.domain.manageIndenturedSelectedRow);
+            this.manageIndenturedSelectedRow.set(lodash.cloneDeep(this.domain.manageIndenturedSelectedRow));
         }
         this.loadUi();
 
         this.subscribeToEventQueueService(this.domain, "tcManageIndentureRowChange", () => {
-            this.manageIndenturedSelectedRow = lodash.cloneDeep(this.domain.manageIndenturedSelectedRow);
-            this.manageIndenturedConfig = lodash.cloneDeep(this.domain.manageIndenturedListsData.serialRelation);
-            if(this.serialAssignAttachSettings) {
-                this.serialAssignAttachSettings.attachmentGrp = 0;
+            this.manageIndenturedSelectedRow.set(lodash.cloneDeep(this.domain.manageIndenturedSelectedRow));
+            this.manageIndenturedConfig.set(lodash.cloneDeep(this.domain.manageIndenturedListsData.serialRelation));
+            const attachSettings = this.serialAssignAttachSettings();
+            if(attachSettings) {
+                this.serialAssignAttachSettings.update(settings => ({ ...settings!, attachmentGrp: 0 }));
             }
-            this.memoText = lodash.cloneDeep(this.domain.manageIndenturedMemoText);
+            this.memoText.set(lodash.cloneDeep(this.domain.manageIndenturedMemoText));
             if (this.domain.manageIndenturedListsData.serialRelation) {
-                if(this.serialAssignAttachSettings) {
-                    this.serialAssignAttachSettings.attachmentGrp = lodash.cloneDeep(this.manageIndenturedConfig.custSnAttachmentGrp);
+                const attachSettings = this.serialAssignAttachSettings();
+                if(attachSettings) {
+                    this.serialAssignAttachSettings.update(settings => ({ ...settings!, attachmentGrp: lodash.cloneDeep(this.manageIndenturedConfig().custSnAttachmentGrp) }));
                 }
             } else {
                 this.setScreenViewOnly();
@@ -113,7 +116,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
 
     loadUi() : void {
         this.defaultUiFields();
-        let combinedArrayOfAllSection = [ this.snRelation, this.securityControlled, this.detailView ];
+        let combinedArrayOfAllSection = [ this.snRelation(), this.securityControlled(), this.detailView() ];
         combinedArrayOfAllSection.forEach(view => uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view));
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
     }
@@ -121,9 +124,9 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
     saveSerialNumRel() : void {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             let params : updateGSerialAssignRequestDTO = {
-                "gSerialAssign": this.manageIndenturedConfig,
-                "memoText":      this.memoText.text,
-                "memoEdited":    this.memoTextEdited
+                "gSerialAssign": this.manageIndenturedConfig(),
+                "memoText":      this.memoText().text,
+                "memoEdited":    this.memoTextEdited()
             };
             params.gSerialAssign.whoModified = this.userData.loginId;
             this.tcManageIndentureConfigService.updateGSerialAssign(params)
@@ -132,10 +135,10 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                         this.showWarningMessage(data.message);
                     } else {
                         this.updateDmWhereUsedList();
-                        this.manageIndenturedConfig  = data.serialAssign;
-                        this.domain.manageIndenturedListsData.serialRelation = lodash.cloneDeep(this.manageIndenturedConfig);
-                        this.domain.manageIndenturedMemoText = lodash.cloneDeep(this.memoText);
-                        this.memoTextEdited = false;
+                        this.manageIndenturedConfig.set(data.serialAssign);
+                        this.domain.manageIndenturedListsData.serialRelation = lodash.cloneDeep(this.manageIndenturedConfig());
+                        this.domain.manageIndenturedMemoText = lodash.cloneDeep(this.memoText());
+                        this.memoTextEdited.set(false);
                         this.domain.isConfigUpdating = false;
                         this.loadUi();
                     }
@@ -145,8 +148,8 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
 
     cancelSerialNumRel() : void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            this.manageIndenturedConfig = lodash.cloneDeep(this.domain.manageIndenturedListsData.serialRelation);
-            this.memoText = lodash.cloneDeep(this.domain.manageIndenturedMemoText);
+            this.manageIndenturedConfig.set(lodash.cloneDeep(this.domain.manageIndenturedListsData.serialRelation));
+            this.memoText.set(lodash.cloneDeep(this.domain.manageIndenturedMemoText));
             this.domain.isConfigUpdating = false;
             this.loadUi();
         });
@@ -154,13 +157,13 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
 
     //length is erroring out in super
     setScreenViewOnly () : void {
-        let combinedArrayOfAllSection = [ this.snRelation, this.securityControlled, this.detailView ];
+        let combinedArrayOfAllSection = [ this.snRelation(), this.securityControlled(), this.detailView() ];
         uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
     initAttachmentBars () : void {
-        this.serialAssignAttachSettings = {
-            "isViewOnly":          this.isScreenViewOnly,
+        this.serialAssignAttachSettings.set({
+            "isViewOnly":          this.isScreenViewOnly(),
             "moduleType":          "SN",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -169,29 +172,30 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false
-        };
-        this.setupAttachBars( this.serialAssignAttachSettings );
-        this.domain.allAttachmentBarSettings = [ this.serialAssignAttachSettings ];
-        this.domain.allAttachmentBarComponents = [ this.serialAssignAttachment ];
-        if (this.manageIndenturedConfig) {
-            this.serialAssignAttachSettings.attachmentGrp = lodash.cloneDeep(this.manageIndenturedConfig.custSnAttachmentGrp);
+        });
+        this.setupAttachBars( this.serialAssignAttachSettings() );
+        this.domain.allAttachmentBarSettings = [ this.serialAssignAttachSettings() ];
+        this.domain.allAttachmentBarComponents = [ this.serialAssignAttachment() ];
+        const config = this.manageIndenturedConfig();
+        if (config && config.custSnAttachmentGrp) {
+            this.serialAssignAttachSettings.update(settings => ({ ...settings!, attachmentGrp: lodash.cloneDeep(config.custSnAttachmentGrp) }));
         }
     }
 
     serialAssignAttachmentsSaveEvent(attachmentGrp) : void {
-        this.manageIndenturedConfig.custSnAttachmentGrp = attachmentGrp;
+        this.manageIndenturedConfig.update(config => ({ ...config, custSnAttachmentGrp: attachmentGrp }));
         this.dataModified();
     }
 
     defaultUiFields(): void {
-        this.snRelation = [
+        this.snRelation.set([
             {
                 "id":             1,
                 "elementType":    "input",
                 "displayLabelID": "OPERATOR",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedConfig,
+                "dataSource":     this.manageIndenturedConfig(),
                 "bindValue":      "operator",
 
             },
@@ -201,7 +205,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "ASSIGN_REVISION",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedConfig,
+                "dataSource":     this.manageIndenturedConfig(),
                 "bindValue":      "revision",
 
             },
@@ -211,7 +215,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "PART_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedConfig,
+                "dataSource":     this.manageIndenturedConfig(),
                 "bindValue":      "partNumber",
 
             },
@@ -221,7 +225,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "END_USE_PART_MODEL_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedConfig,
+                "dataSource":     this.manageIndenturedConfig(),
                 "bindValue":      "",
 
             },
@@ -230,7 +234,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "elementType":       "input",
                 "displayLabelID":    "CUSTOMER_SERIAL_NUMBER",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenViewOnly,
+                "isReadOnly":        this.isScreenViewOnly(),
                 "dataSource":        this.manageIndenturedConfig,
                 "bindValue":         "customerNumber",
                 "ngChangeEvent":     this.dataModified.bind(this),
@@ -242,7 +246,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "WORK_ORDER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedConfig,
+                "dataSource":     this.manageIndenturedConfig(),
                 "bindValue":      "workOrder",
 
             },
@@ -251,7 +255,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "elementType":       "input",
                 "displayLabelID":    "SALES_ORDER_NUMBER",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenViewOnly,
+                "isReadOnly":        this.isScreenViewOnly(),
                 "dataSource":        this.manageIndenturedConfig,
                 "bindValue":         "salesOrderNum",
                 "ngChangeEvent":     this.dataModified.bind(this),
@@ -262,7 +266,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "elementType":       "input",
                 "displayLabelID":    "SALES_ORDER_LINE_NUMBER",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenViewOnly,
+                "isReadOnly":        this.isScreenViewOnly(),
                 "dataSource":        this.manageIndenturedConfig,
                 "bindValue":         "",
                 "ngChangeEvent":     this.dataModified.bind(this),
@@ -273,7 +277,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "elementType":       "input",
                 "displayLabelID":    "ASSET_IDENTIFIER",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenViewOnly,
+                "isReadOnly":        this.isScreenViewOnly(),
                 "dataSource":        this.manageIndenturedConfig,
                 "bindValue":         "assetId",
                 "ngChangeEvent":     this.dataModified.bind(this),
@@ -285,18 +289,18 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "ASSET_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedConfig,
+                "dataSource":     this.manageIndenturedConfig(),
                 "bindValue":      "assetNumber",
 
             }
-    ];
-        this.securityControlled = [
+    ]);
+        this.securityControlled.set([
             {
                 "id":                11,
                 "elementType":       "input",
                 "displayLabelID":    "CUSTOMER",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenViewOnly,
+                "isReadOnly":        this.isScreenViewOnly(),
                 "dataSource":        this.manageIndenturedConfig,
                 "bindValue":         "customerNumber",
                 "ngChangeEvent":     this.dataModified.bind(this),
@@ -307,7 +311,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "elementType":       "input",
                 "displayLabelID":    "PROJECT",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenViewOnly,
+                "isReadOnly":        this.isScreenViewOnly(),
                 "dataSource":        this.manageIndenturedConfig,
                 "bindValue":         "project",
                 "ngChangeEvent":     this.dataModified.bind(this),
@@ -318,7 +322,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "elementType":       "input",
                 "displayLabelID":    "CONTRACT",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenViewOnly,
+                "isReadOnly":        this.isScreenViewOnly(),
                 "dataSource":        this.manageIndenturedConfig,
                 "bindValue":         "contract",
                 "ngChangeEvent":     this.dataModified.bind(this),
@@ -329,7 +333,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "elementType":       "input",
                 "displayLabelID":    "CONTRACT_LINE",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenViewOnly,
+                "isReadOnly":        this.isScreenViewOnly(),
                 "dataSource":        this.manageIndenturedConfig,
                 "bindValue":         "contractLine",
                 "ngChangeEvent":     this.dataModified.bind(this),
@@ -340,7 +344,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "elementType":       "input",
                 "displayLabelID":    "LOCATION_CODE",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenViewOnly,
+                "isReadOnly":        this.isScreenViewOnly(),
                 "dataSource":        this.manageIndenturedConfig,
                 "bindValue":         "locateCode",
                 "ngChangeEvent":     this.dataModified.bind(this),
@@ -352,19 +356,19 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "LAST_OPERATION",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedConfig,
+                "dataSource":     this.manageIndenturedConfig(),
                 "bindValue":      "lastOperation",
 
             }
-    ];
-        this.detailView = [
+    ]);
+        this.detailView.set([
             {
                 "id":             18,
                 "elementType":    "input",
                 "displayLabelID": "LOT_CODE",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "lotCode",
 
             },
@@ -374,7 +378,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "HEAT_CODE",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "heatCode",
 
             },
@@ -384,7 +388,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "DATE_CODE",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "dateCode",
 
             },
@@ -394,7 +398,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "TRACE_CODE",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "traceCode",
 
             },
@@ -404,7 +408,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "WORK_ORDER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "workOrder",
 
             },
@@ -414,7 +418,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "RECEIVER_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "receiverNumber",
 
             },
@@ -424,7 +428,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "SERIAL_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "serialNumber",
 
             },
@@ -434,7 +438,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "PART_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "partNumber",
 
             },
@@ -454,7 +458,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "DESIGN_REVISION",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "llDesignRevision",
 
             },
@@ -464,7 +468,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "CUSTOMER_CODE",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "llCustCode",
 
             },
@@ -474,7 +478,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "REFERENCE_DESIGNATOR",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "llRefDesignator",
 
             },
@@ -484,7 +488,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "SOFTWARE_TYPE",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "softwareType",
             },
             {
@@ -493,7 +497,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "ITEM_TYPE",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "itemType",
 
             },
@@ -503,7 +507,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "SOFTWARE_NAME",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "softwareCscName",
 
             },
@@ -543,7 +547,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "SOFTWARE_VERSION",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "softwareVersion",
 
             },
@@ -563,7 +567,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "BUILD_COMMENT",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "buildComment",
 
             },
@@ -573,7 +577,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "DRAWING_REVISION",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "drawingRev",
 
             },
@@ -583,7 +587,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "DRAWING_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "drawingNumber",
 
             },
@@ -593,7 +597,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "SUPPLIER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "supplier",
 
             },
@@ -603,7 +607,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "FAI_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "faiNumber",
 
             },
@@ -613,7 +617,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "PLANNER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "partPlanner",
 
             },
@@ -623,7 +627,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "PHANTOM_NEXT_ASSEMBLY",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "phantomNextAssembly",
 
             },
@@ -633,21 +637,37 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "displayLabelID": "ECP_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource":     this.manageIndenturedSelectedRow,
+                "dataSource":     this.manageIndenturedSelectedRow(),
                 "bindValue":      "ecpNumber",
 
             }
-    ];
+    ]);
     }
 
     dataModified() : void {
         this.domain.isConfigUpdating = true;
     }
 
+    updateMemoText(text: string) : void {
+        this.memoText.update(m => ({ ...m, text }));
+        this.memoTextEdited.set(true);
+        this.dataModified();
+    }
+
     updateDmWhereUsedList(): void {
-        this.serialAssignAttachment.settings.prevAttachGrp = this.serialAssignAttachment.settings.attachmentGrp;
-        this.serialAssignAttachment.settings.attachmentGrp = this.manageIndenturedConfig.custSnAttachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.serialAssignAttachment]);
+        const currentSettings = this.serialAssignAttachment().settings();
+        this.serialAssignAttachSettings.set({
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.manageIndenturedConfig().custSnAttachmentGrp
+        });
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.serialAssignAttachSettings()!],
+            this.serialAssignAttachment().attachmentService,
+            this.serialAssignAttachment().lang()
+        );
     }
 }
 

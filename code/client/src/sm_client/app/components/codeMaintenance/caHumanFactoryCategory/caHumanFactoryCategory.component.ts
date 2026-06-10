@@ -28,7 +28,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class CaHumanFactoryCategory extends BaseComponentController implements OnInit, OnDestroy{
     caHumanFactoryCategoryService: CaHumanFactoryCategoryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CaHumanFactoryCategoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -44,7 +43,6 @@ export class CaHumanFactoryCategory extends BaseComponentController implements O
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.caHumanFactoryCategoryService = caHumanFactoryCategoryService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -58,8 +56,8 @@ export class CaHumanFactoryCategory extends BaseComponentController implements O
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].HUMAN_FACTORY_CATEGORY);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().HUMAN_FACTORY_CATEGORY);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -83,13 +81,13 @@ export class CaHumanFactoryCategory extends BaseComponentController implements O
             if (!data.success) {
                 let message = this.getVariMessage(data.message);
                 // DUPLICATE_RECORD_IN_OTHER_BU
-                this.warningMessage = message.replace("%1%", this.vari[0].HUMAN_FACTORY_CATEGORY);
+                this.warningMessage = message.replace("%1%", this.lang().HUMAN_FACTORY_CATEGORY);
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 done = data.success;
                 if (!done) {
                     // should never get here
-                    this.warningMessage = this.vari[0].UPDATE_FAILED;
+                    this.warningMessage = this.lang().UPDATE_FAILED;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 }
                 if ( done  ) {

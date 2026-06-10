@@ -30,7 +30,6 @@ export class ManufacturerSiteFormView extends BaseComponentController implements
     navigationService: NavigationService;
     newManufacturerSiteRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -57,7 +56,7 @@ export class ManufacturerSiteFormView extends BaseComponentController implements
 
     validationCheck() {
         if (!this.record.manufactureSite && this.record.manufactureSite != "") {
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_MANUFACTURER_SITE_BEFORE_CONTINUING;
+            let warningMessage = this.lang().PLEASE_ENTER_A_MANUFACTURER_SITE_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => this.doFocus('manufactureSite'));
             return true;
         }
@@ -82,7 +81,7 @@ export class ManufacturerSiteFormView extends BaseComponentController implements
             .subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].MANUFACTURER_SITE);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().MANUFACTURER_SITE);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else if (data.manufacturerSite) {
                     let manufacturerSiteRecord = data.manufacturerSite;
@@ -110,7 +109,7 @@ export class ManufacturerSiteFormView extends BaseComponentController implements
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

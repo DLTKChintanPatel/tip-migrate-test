@@ -1,25 +1,25 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)">
     <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button id='programToNcrApprovalRelationResultButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="domain.screenIsViewOnly || !domain.currentSelectedRecord || (domain.currentSelectedRecord && !domain.currentSelectedRecord.programCode || userData.businessUnit != domain.currentSelectedRecord.businessUnit)" (click)="openLoginIdFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button id='programToNcrApprovalRelationResultButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="domain.screenIsViewOnly || !domain.currentSelectedRecord || (domain.currentSelectedRecord && !domain.currentSelectedRecord.programCode || userData.businessUnit != domain.currentSelectedRecord.businessUnit)" (click)="openLoginIdFindForm()">{{lang().INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
-                    <button id='programToNcrApprovalRelationResultButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="relationDataEdited == true || domain.screenIsViewOnly || !domain.currentSelectedRecord || (domain.currentSelectedRecord && !domain.currentSelectedRecord.programCode || userData.businessUnit != domain.currentSelectedRecord.businessUnit)"
+                    <button id='programToNcrApprovalRelationResultButton2' class="btn" attr.title="{{lang().NEW}}" [disabled]="relationDataEdited == true || domain.screenIsViewOnly || !domain.currentSelectedRecord || (domain.currentSelectedRecord && !domain.currentSelectedRecord.programCode || userData.businessUnit != domain.currentSelectedRecord.businessUnit)"
                         (click)="addLoginIdlRelation()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button id='programToNcrApprovalRelationResultButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="relationDataEdited == true  || domain.screenIsViewOnly || disableDeleteButton || !domain.currentSelectedRecord || (domain.currentSelectedRecord && !domain.currentSelectedRecord.programCode) || !selectedRelation || userData.businessUnit != selectedRelation.businessUnit"
+                    <button id='programToNcrApprovalRelationResultButton3' class="btn" attr.title="{{lang().DELETE}}" [disabled]="relationDataEdited == true  || domain.screenIsViewOnly || disableDeleteButton || !domain.currentSelectedRecord || (domain.currentSelectedRecord && !domain.currentSelectedRecord.programCode) || !selectedRelation || userData.businessUnit != selectedRelation.businessUnit"
                         (click)="deleteLoginIdRelation()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button id='programToNcrApprovalRelationResultButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="relationDataEdited == false || domain.screenIsViewOnly"
+                    <button id='programToNcrApprovalRelationResultButton4' class="btn" attr.title="{{lang().SAVE}}" [disabled]="relationDataEdited == false || domain.screenIsViewOnly"
                         (click)="saveLoginIdRelation()">
                         <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button id='programToNcrApprovalRelationResultButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="relationDataEdited == false || domain.screenIsViewOnly"
+                    <button id='programToNcrApprovalRelationResultButton5' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="relationDataEdited == false || domain.screenIsViewOnly"
                         (click)="rowCancelChanges()">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>
@@ -38,7 +38,7 @@
                         {templateName: 'programToNcrApprovalRelationViewTemplate', template: programToNcrApprovalRelationViewTemplate},
                         {templateName: 'programToNcrApprovalRelationEditTemplate', template: programToNcrApprovalRelationEditTemplate},
                     ]"
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
@@ -71,6 +71,6 @@
 </tip-code-maintenance-form-view>
 
 <!-- Find Form -->
-<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindFormComponent.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindFormComponent.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 
 

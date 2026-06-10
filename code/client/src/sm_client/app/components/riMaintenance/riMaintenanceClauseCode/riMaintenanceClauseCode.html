@@ -20,7 +20,7 @@
             [results]="domain.riMaintenanceClauseCodeListData" 
             [stateGenericName]="riMaintenanceClauseCodeListGenericName"
             [gridHelper]="gridHelper"
-            [lang]="vari[0]"
+            [lang]="lang()"
             >
         </tip-grid> 
         </div>
@@ -28,7 +28,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" attr.title="{{vari[0].CLAUSE_ID_NOTES}}">{{vari[0].CLAUSE_ID_NOTES}}</label>
+                <label class="wrap-lablel" attr.title="{{lang().CLAUSE_ID_NOTES}}">{{lang().CLAUSE_ID_NOTES}}</label>
             </div>
         </div>
     </div>
@@ -39,15 +39,15 @@
                     #clauseCodeNotes
                     [(value)]="clauseCodeCommentsModel"
                     [readOnly] = "true"
-                    (onFocusIn)="helpModalListener(vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes')">
+                    (onFocusIn)="helpModalListener(lang().CLAUSE_ID_NOTES, 'Clause_ID_Notes')">
                 </dx-html-editor>
             </div>
             <tip-attachment-bar 
             #clauseCodeToolbar 
-            [vari]="vari"
+            [lang]="lang()"
             [(settings)]="clauseCodeAttachmentSettings" 
            
-            (onFocusIn)="helpModalListener(vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes')">
+            (onFocusIn)="helpModalListener(lang().CLAUSE_ID_NOTES, 'Clause_ID_Notes')">
             </tip-attachment-bar>
         </div>
     </div>
@@ -61,7 +61,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='riMaintenanceClauseCodeButton5' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningModalOkClick()" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='riMaintenanceClauseCodeButton5' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningModalOkClick()" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>

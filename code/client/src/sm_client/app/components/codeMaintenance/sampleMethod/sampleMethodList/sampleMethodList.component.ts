@@ -26,7 +26,6 @@ export class SampleMethodList extends BaseComponentController implements OnInit,
     sampleMethodListService: SampleMethodListService;
     domain: SampleMethodDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GSamplePlansDTO> = {};
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -45,7 +44,6 @@ export class SampleMethodList extends BaseComponentController implements OnInit,
         this.domain = sampleMethodDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -57,7 +55,7 @@ export class SampleMethodList extends BaseComponentController implements OnInit,
         promise.then(() => {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GSamplePlansDTO, SampleMethodDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.sampleMethodListService.getListGridColumns(this.vari[0]), 
+            this.sampleMethodListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
         });
     }
@@ -73,7 +71,7 @@ export class SampleMethodList extends BaseComponentController implements OnInit,
             };
             this.sampleMethodListService.getSampleMethodListForCodeMaintenance(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.sampleMethodList;

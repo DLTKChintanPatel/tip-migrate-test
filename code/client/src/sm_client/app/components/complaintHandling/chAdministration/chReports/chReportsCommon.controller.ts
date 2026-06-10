@@ -34,7 +34,7 @@ export class ChReportsCommonController extends BaseComponentController {
                     return false;
                 } else {
                     if (!data.success) {
-                        let message = this.vari[0].CH_NUMBER_NOT_VALID;
+                        let message = this.lang().CH_NUMBER_NOT_VALID;
                         message = message.replace("%1%", this.domain.chNumber);
                         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         this.domain.chNumber = "";

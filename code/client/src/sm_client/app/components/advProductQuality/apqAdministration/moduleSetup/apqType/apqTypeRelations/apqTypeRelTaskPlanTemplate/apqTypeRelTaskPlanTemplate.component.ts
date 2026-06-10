@@ -120,7 +120,7 @@ export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implemen
     }
 
     getGridConfig() {
-        let gridColumns = this.relationService.getGridColumns(this.vari[0]);
+        let gridColumns = this.relationService.getGridColumns(this.lang());
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ApqTypeTaskPlanTempRelDTO,
             ApqTypeDomain, ApqTypeRelTaskPlanTemplateService>(this, gridColumns, this.domain);
 
@@ -226,7 +226,7 @@ export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implemen
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }

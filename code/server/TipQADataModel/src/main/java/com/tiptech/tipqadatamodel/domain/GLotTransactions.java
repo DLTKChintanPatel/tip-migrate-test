@@ -48,6 +48,8 @@ public class GLotTransactions {
     private String comStockInv;
     private String commonStockFl;
     private String mrpOp;
+    private String serialnum;
+    private String sourceType;
 
     public long getgLotTransactionsPk() {
         return gLotTransactionsPk;
@@ -303,5 +305,21 @@ public class GLotTransactions {
 
     public void setMrpOp(String mrpOp) {
         this.mrpOp = mrpOp;
+    }
+
+    public String getSerialnum() {
+        return serialnum;
+    }
+
+    public void setSerialnum(String serialnum) {
+        this.serialnum = serialnum;
+    }
+
+    public String getSourceType() {
+        return sourceType;
+    }
+
+    public void setSourceType(String sourceType) {
+        this.sourceType = sourceType;
     }
 }

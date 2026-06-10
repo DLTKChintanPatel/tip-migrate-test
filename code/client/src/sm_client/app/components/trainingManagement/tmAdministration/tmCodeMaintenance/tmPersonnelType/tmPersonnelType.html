@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].PERSONNEL_TYPE}}</h4>
+            <h4>{{ lang().PERSONNEL_TYPE}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -14,7 +14,7 @@
                 <button id='tmPersonnelTypeButton6' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.currentSelectedRecord == null || domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="!isRecordInactive()" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button id='tmPersonnelTypeButton7' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="!isRecordInactive()" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='tmPersonnelTypeButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="!isRecordInactive()" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                <button id='tmPersonnelTypeButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="isRecordInactive()" (click)="reactivateSegment()"> {{ vari[0].REACTIVATE }} </button>                  
+                <button id='tmPersonnelTypeButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="isRecordInactive()" (click)="reactivateSegment()"> {{ lang().REACTIVATE }} </button>                  
             </div>
         </div>
     </div>
@@ -23,21 +23,21 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
         <li role="presentation" routerLinkActive="active">
-                <a id="tab_7" attr.title={{vari[0].QUERY}} class="inner_tab wrap-lablel" [routerLink]="['/app/trainingmanagement/tmpersonneltype/tmpersonneltypequery']" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title={{lang().QUERY}} class="inner_tab wrap-lablel" [routerLink]="['/app/trainingmanagement/tmpersonneltype/tmpersonneltypequery']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].QUERY}}
+                    {{lang().QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_7" attr.title={{vari[0].LIST}} class="inner_tab wrap-lablel" [routerLink]="['/app/trainingmanagement/tmpersonneltype/tmpersonneltypelist']" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title={{lang().LIST}} class="inner_tab wrap-lablel" [routerLink]="['/app/trainingmanagement/tmpersonneltype/tmpersonneltypelist']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_7" attr.title={{vari[0].PERSONNEL_TYPE}} class="inner_tab wrap-lablel" [routerLink]="['/app/trainingmanagement/tmpersonneltype/tmpersonneltypeformview']" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title={{lang().PERSONNEL_TYPE}} class="inner_tab wrap-lablel" [routerLink]="['/app/trainingmanagement/tmpersonneltype/tmpersonneltypeformview']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].PERSONNEL_TYPE}}
+                    {{lang().PERSONNEL_TYPE}}
                 </a>
             </li>
         </ul>

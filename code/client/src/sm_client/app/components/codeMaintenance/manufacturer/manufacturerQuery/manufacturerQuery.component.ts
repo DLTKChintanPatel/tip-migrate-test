@@ -36,7 +36,6 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     domain: ManufacturerDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     previousState: string;
     @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent : CountryCodeFindFormComponent;
 
@@ -50,8 +49,6 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
         this.domain = manufacturerDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         if(!tipSharedService.stateInfoService.getPreviousState().includes('/app/codemaintenance/manufacturer')) {
             this.domain.clear();
         }
@@ -99,7 +96,7 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
         this.manufacturerQueryService.getManufacturerList(params)
             .subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let modifiedData = data.manufacturer ? data.manufacturer : [];

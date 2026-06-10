@@ -77,9 +77,8 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
 
     changeSelectedRow(row?: ExtendedGMotd) {
         if(row) {
-			this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(row);
             this.domain.selectedRow = row;
-		}
+        }
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.selectedRow], false);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.selectedRow);
@@ -129,7 +128,7 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
     getGridConfig() {
         // TODO: Fix hlog usage - $log.info("getGridConfig");
         let gridConfig = GridComponent.getGridDefaultConfig(this.motdListGridContainer);
-        gridConfig.columns = this.motdListService.getMotdListColumns( this.vari[0] );
+        gridConfig.columns = this.motdListService.getMotdListColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

@@ -25,7 +25,9 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
-import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+// MIGRATION: TipQaUiModule removed - using TipQaUiSignalComponent instead
+// import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { DeviceapprovalModule } from "../deviceApproval/deviceApproval.module";
 // MIGRATION: State files will be converted to Angular Router routes
@@ -44,7 +46,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GridModule,
         TipAdminUiDrawerModule,
         TipUiSortableModule,
-        TipQaUiModule,
+        TipQaUiSignalComponent,
         TipUidFormModule,
         WorkOrderFindFormModule,
         OperationFindFormModule,

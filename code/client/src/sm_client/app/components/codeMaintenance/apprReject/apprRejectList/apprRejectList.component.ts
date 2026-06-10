@@ -101,7 +101,7 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
 
     getListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.apprRejectGridContainer);
-        gridConfig.columns = self.apprRejectListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.apprRejectListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

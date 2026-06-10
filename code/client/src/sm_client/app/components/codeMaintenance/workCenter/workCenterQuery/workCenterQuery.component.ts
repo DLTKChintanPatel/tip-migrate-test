@@ -1,10 +1,11 @@
 'use strict';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal, ChangeDetectorRef } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Router } from '@angular/router';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { WorkCenterDomain } from '../workCenter.domain';
@@ -23,18 +24,30 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class WorkCenterQuery extends WorkCenterCommonController implements OnInit, OnDestroy {
+    // Signal properties
+    workCenterMRUValues = signal<any[]>([]);
+
+    // Non-signal properties
     workCenterQueryService: WorkCenterQueryService;
     dataSerice: AngularDataService;
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    workCenterMRUValues: any;
 
-    constructor(workCenterQueryService: WorkCenterQueryService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+    constructor(
+        workCenterQueryService: WorkCenterQueryService,
+        angularDataService: AngularDataService,
+        workCenterDomain: WorkCenterDomain,
+        messageDialogBoxService: MessageDialogBoxService,
+        navigationService: NavigationService,
+        tipSharedService: TipSharedService,
+        router: Router,
+        private readonly cdr: ChangeDetectorRef
+    ) {
         super('workCenterQuery', angularDataService, navigationService, workCenterDomain, tipSharedService, router);
         this.workCenterQueryService = workCenterQueryService;
         this.angularDataService = angularDataService;
@@ -42,15 +55,34 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
 
-        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
+        this.workCenterMRUValues.set(this.angularDataService.getMRUList("workCenterMRU"));
     }
 
     ngOnInit(): void {
         super.onInit();
     }
- 
+
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    // Helper methods for updating query data
+    onQueryDataChange(property: string, value: any): void {
+        this.domain.queryData = {
+            ...this.domain.queryData,
+            [property]: value
+        };
+    }
+
+    updateActiveStatus(value: boolean): void {
+        this.domain.active = value;
+    }
+
+    updateUsingChildren(value: boolean): void {
+        this.domain.queryData = {
+            ...this.domain.queryData,
+            usingChildren: value
+        };
     }
 
     clearQuery() {
@@ -84,6 +116,7 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
                     this.domain.gridSettings = {};
                     this.navToListTab();
                 }
+                this.cdr.markForCheck();
             } );
     }
 }

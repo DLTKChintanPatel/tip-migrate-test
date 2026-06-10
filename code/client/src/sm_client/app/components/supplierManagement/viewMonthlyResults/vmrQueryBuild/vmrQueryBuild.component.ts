@@ -38,7 +38,6 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
     angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    vari: any[];
     partNumber: any;
     supplierCategoryList: SrCategoryDTO[];
     supplierTypeList: SrVendorType[];
@@ -62,7 +61,6 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
         this.viewMonthlyResultsService = viewMonthlyResultsService;
 
         this.isParentSupplier = false;
@@ -71,9 +69,7 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
         this.supplierTypeList = [];
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
 
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.angularDataService.returnLanguage();
-        });
+        
 
         if ( !this.userCanEdit ) {
             let suppliers: string[] = [...this.angularDataService.getUser().getUserData().suppliers];
@@ -125,7 +121,7 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
     getQueryData() {
         this.viewMonthlyResultsService.getMonthlyResultsData();
         //if (this.vmrQueryBuildService.supplier == null || this.vmrQueryBuildService.supplier == null || this.vmrQueryBuildService.supplier == "" ) {
-        //    this.warningMessage = this.vari[0].ENTER_SUPPLIER;
+        //    this.warningMessage = this.lang().ENTER_SUPPLIER;
         //    angular.element('#vmrWarningMess').modal('show');
         //} else {
         //    this.vmrQueryBuildService.getMonthlyResultsData();

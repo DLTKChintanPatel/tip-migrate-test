@@ -45,7 +45,6 @@ export class StockRoomLocationFormView extends BaseComponentController implement
     navigationService: NavigationService;
     newStockRoomLocationRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -105,7 +104,7 @@ export class StockRoomLocationFormView extends BaseComponentController implement
         return this.stockRoomLocationFormViewService.listStockRoom(request)
             .subscribe(data => {
                 if (data?.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.gtStockRoomList = data?.gtStockRoomList;
@@ -122,7 +121,7 @@ export class StockRoomLocationFormView extends BaseComponentController implement
         return this.stockRoomLocationFormViewService.getGTTypeList(request)
             .subscribe(data => {
                 if (data?.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.toolTypeList = data?.gtTypeList;
@@ -221,8 +220,8 @@ export class StockRoomLocationFormView extends BaseComponentController implement
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'saveUpdateStockRoomLocation: ', data );
                     if ( data?.message ) {
-                        this.warningMessage = this.vari[0][data.message] || data.message;
-                        this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].STOCK_ROOM_LOCATION);
+                        this.warningMessage = this.lang()[data.message] || data.message;
+                        this.warningMessage = this.warningMessage.replace("%1%", this.lang().STOCK_ROOM_LOCATION);
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.codeMaintenanceFormViewComponent.updateRecordInGrid(data, this.filterBy.bind(this));
@@ -250,7 +249,7 @@ export class StockRoomLocationFormView extends BaseComponentController implement
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

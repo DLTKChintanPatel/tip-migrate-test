@@ -4,7 +4,7 @@ import { LocalizationService } from "src/sm_client/app/common/localizationServic
 import { RelationTabDomainInterface } from "src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface";
 import * as lodash from 'lodash';
 import { SnSetupDTO } from "src/sm_client/app/common/dataservice/dto/snSetupDTO.model";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type SnParamsDomainEventTypes = 
@@ -39,7 +39,8 @@ export class SnParamsDomain extends EventQueueService<SnParamsDomainEventTypes, 
     accessType: string;
     deleteDisable: boolean;
     latestSnSetupSn?: number;
-    
+    attachmentSettings: TipAttachmentSettings;
+
     constructor() {
         super();
         this.clear();

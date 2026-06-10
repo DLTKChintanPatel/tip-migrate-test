@@ -39,7 +39,7 @@ export class GtMasterStockRoomLocationService {
                 "validationRules": [
                     {
                         "type": "required",
-                        "message": lang.ENTER_VALID_LOGIN_ID
+                        "message": lang.PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION
                     }]
             },
             {

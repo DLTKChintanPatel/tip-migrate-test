@@ -2,27 +2,27 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/app/dashboard']">{{lang().HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a [routerLink]="['/app/suppliermanagement/viewmonthlyresults/vmrquerybuild']">{{vari[0].VIEW_MONTHLY_RESULTS}}</a>
+            <a [routerLink]="['/app/suppliermanagement/viewmonthlyresults/vmrquerybuild']">{{lang().VIEW_MONTHLY_RESULTS}}</a>
         </li>
     </ul>
 </div>
-<h4 class="page-title"><i class="fa fa-maxcdn"></i> {{vari[0].VIEW_MONTHLY_RESULTS}}</h4>
+<h4 class="page-title"><i class="fa fa-maxcdn"></i> {{lang().VIEW_MONTHLY_RESULTS}}</h4>
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-sm-9" >
             <div class="row" >
                 <div class="col-sm-2">
-                    <label for="supplier" >{{vari[0].SUPPLIER}}</label>
+                    <label for="supplier" >{{lang().SUPPLIER}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control " id="supplier" readonly [(ngModel)]="viewMonthlyResultsService.resultsFilters.supplierHeader" name="supplier" name="supplier" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'fd0fb2455bce83efad474634e6bc881fe92c6f1518632311e2d4925b42b02c4a:0')">
+                    <input type="text" class="form-control " id="supplier" readonly [(ngModel)]="viewMonthlyResultsService.resultsFilters.supplierHeader" name="supplier" name="supplier" autocomplete="off" (focus)="helpModalListener(lang().SUPPLIER, 'Supplier', 'fd0fb2455bce83efad474634e6bc881fe92c6f1518632311e2d4925b42b02c4a:0')">
                 </div>
                 <div class="col-sm-5">
-                    <input type="text" class="form-control " id="supplierName" readonly [(ngModel)]="viewMonthlyResultsService.resultsFilters.supplierNameHeader" name="supplierName" name="supplierName" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'fd0fb2455bce83efad474634e6bc881fe92c6f1518632311e2d4925b42b02c4a:1')">
+                    <input type="text" class="form-control " id="supplierName" readonly [(ngModel)]="viewMonthlyResultsService.resultsFilters.supplierNameHeader" name="supplierName" name="supplierName" autocomplete="off" (focus)="helpModalListener(lang().SUPPLIER, 'Supplier', 'fd0fb2455bce83efad474634e6bc881fe92c6f1518632311e2d4925b42b02c4a:1')">
                 </div>
             </div>
         </div>
@@ -38,7 +38,7 @@
             <ul class="nav nav-tabs" role="tablist">
                 <li role="presentation" routerLinkActive="active" *ngFor="let tabInfo of domain.tabInfoList; trackBy: trackTabBy">
                     <a id="{{tabInfo.name}}" class="inner_tab wrap-lablel" aria-controls="tab_disposition" [routerLink]="[tabInfo.url]" role="tab">
-                        {{vari[0][tabInfo.title]}}
+                        {{lang()[tabInfo.title]}}
                     </a>
                 </li>
             </ul>

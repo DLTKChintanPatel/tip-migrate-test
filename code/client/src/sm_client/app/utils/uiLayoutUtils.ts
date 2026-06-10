@@ -2,6 +2,7 @@ import { QueryList } from '@angular/core';
 import * as lodash from 'lodash';
 import { TipAttachmentBarComponent } from '../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiComponent } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from '../components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { TipQaUiElement, TipQaUiElementId } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
@@ -17,7 +18,7 @@ class UiLayoutUtils {
                         temp[i].savedReadOnly = temp[i].isReadOnly ? true : false;
                         temp[i].isReadOnly = true;
                         if (temp[i].attachmentSettings) {
-                            temp[i].attachmentSettings.isViewOnly = true;
+                            temp[i].attachmentSettings = { ...temp[i].attachmentSettings, isViewOnly: true };
                         }
                     }
                 }
@@ -49,6 +50,10 @@ class UiLayoutUtils {
                 for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
                     if (temp[i]) {
                         temp[i].typeCodeSetup = true;
+                        // Enable edit without reversing icon ONLY for Data Segment fields (custom elements)
+                        if (temp[i].isCustomElement === true) {
+                            temp[i].isEditWithoutReversingIconVisible = true;
+                        }
                     }
                 }
             }
@@ -126,7 +131,7 @@ class UiLayoutUtils {
             numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, 
             duration, isLockIconVisible, isRequiredIconVisible, isFlowOverIconVisible, isLookupIconVisible, isNullIconVisible, isSummaryElement, 
             isValidationIconVisible, validationType, isLocked, isAddEnabled, isDeleteEnabled, forceRequired, typeCodeSetup, isDrilldown, inputBindValue, 
-            isAddButtonEnable, cssClass, minimum, showSearch, localizationService, labelEditEnabled, ...elementWithoutDataSources } = element;
+            isAddButtonEnable, cssClass, minimum, showSearch, localizationService, labelEditEnabled, segmentLabelEditEnabled, onSegmentLabelEdit, ...elementWithoutDataSources } = element;
         /* eslint-enable */
         return elementWithoutDataSources;
     }
@@ -277,17 +282,21 @@ class UiLayoutUtils {
         }
     }
 
-    getAllAttachmentBarComponents(elementComponentList: QueryList<TipQaUiComponent>): TipAttachmentBarComponent[] {
+    getAllAttachmentBarComponents(elementComponentList: QueryList<TipQaUiComponent | TipQaUiSignalComponent> | readonly TipQaUiSignalComponent[] | readonly TipQaUiComponent[]): TipAttachmentBarComponent[] {
         let attachmentBarComponentList: TipAttachmentBarComponent[] = [];
-        elementComponentList.forEach(component => {
-            if (component.getElement().elementType.startsWith("attachmentbar")) {
+        const components = Array.isArray(elementComponentList)
+            ? elementComponentList
+            : (elementComponentList as QueryList<TipQaUiComponent | TipQaUiSignalComponent>).toArray();
+        components.forEach(component => {
+            const element = component?.getElement?.();
+            if (element && element.elementType && element.elementType.startsWith("attachmentbar")) {
                 attachmentBarComponentList.push(component.getAttachmentBarComponent());
             }
         });
         return attachmentBarComponentList;
     }
 
-    getAttachmentBarComponentsByElementIdList(elementComponentList: QueryList<TipQaUiComponent>, elementIdList: (string|number)[]): TipAttachmentBarComponent[] {
+    getAttachmentBarComponentsByElementIdList(elementComponentList: QueryList<TipQaUiComponent | TipQaUiSignalComponent> | readonly TipQaUiSignalComponent[] | readonly TipQaUiComponent[], elementIdList: (string|number)[]): TipAttachmentBarComponent[] {
         let attachmentBarComponentList: TipAttachmentBarComponent[] = [];
         elementIdList.forEach(elementId => {
             let attachmentBarComponent = this.getAttachmentBarComponentByElementId(elementComponentList, elementId);
@@ -298,8 +307,11 @@ class UiLayoutUtils {
         return attachmentBarComponentList;
     }
 
-    getAttachmentBarComponentByElementId(elementComponentList: QueryList<TipQaUiComponent>, elementId: (string|number)): TipAttachmentBarComponent {
-        let elementComponent = elementComponentList.find(component => component.getElementId() == elementId && component.getElement().elementType.startsWith("attachmentbar") );
+    getAttachmentBarComponentByElementId(elementComponentList: QueryList<TipQaUiComponent | TipQaUiSignalComponent> | readonly TipQaUiSignalComponent[] | readonly TipQaUiComponent[], elementId: (string|number)): TipAttachmentBarComponent {
+        const components = Array.isArray(elementComponentList)
+            ? elementComponentList
+            : (elementComponentList as QueryList<TipQaUiComponent | TipQaUiSignalComponent>).toArray();
+        let elementComponent = components.find(component => component.getElementId() == elementId && component.getElement().elementType.startsWith("attachmentbar") );
         return elementComponent ? elementComponent.getAttachmentBarComponent() : null;
     }
 
@@ -317,7 +329,7 @@ class UiLayoutUtils {
     bindDataSourceToUiElement(element: TipQaUiElement, scope: any): void {
         let dataSource = this.getMultiPartObjectFromThis(element.dataSourceName, scope);
         if (dataSource) {
-            element.dataSource = dataSource;
+            element.dataSource = typeof dataSource === 'function' ? dataSource() : dataSource;
         } else {
             // TODO: Fix hlog usage - $log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
         }

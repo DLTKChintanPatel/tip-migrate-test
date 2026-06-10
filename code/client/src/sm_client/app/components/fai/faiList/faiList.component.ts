@@ -82,7 +82,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
 
     getListGridConfig (  ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.faiListService.getFaiListColumns(this.vari[0]);
+        gridConfig.columns = this.faiListService.getFaiListColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.height = 700;
         gridConfig.editing = {

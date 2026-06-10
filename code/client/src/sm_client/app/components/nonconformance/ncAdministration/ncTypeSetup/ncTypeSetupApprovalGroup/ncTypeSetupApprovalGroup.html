@@ -6,29 +6,29 @@
                     <div>
                             <input type="checkbox" id="enableApprovalRelation" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="relationIsScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                             [(ngModel)]="domain.ncType.enableApprovalRelation" (ngModelChange)="enableApprovalRelationEdit(domain.ncType.enableApprovalRelation)"
-                            (focus)="helpModalListener(vari[0].ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL, 'Enable_Additional_NC_Type', '4d3bd42dfc5f25674fc597e52083b8910f7bf4aaee8ff2483e0871447dbc19b8:0')" />
-                            <label>{{vari[0].LOCATION_CODE}}</label>
+                            (focus)="helpModalListener(lang().ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL, 'Enable_Additional_NC_Type', '4d3bd42dfc5f25674fc597e52083b8910f7bf4aaee8ff2483e0871447dbc19b8:0')" />
+                            <label>{{lang().LOCATION_CODE}}</label>
                         </div>
-                <legend class="scheduler-border" attr.title="{{vari[0].ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL}}">{{vari[0].ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL}}</legend>
+                <legend class="scheduler-border" attr.title="{{lang().ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL}}">{{lang().ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL}}</legend>
             </fieldset>
         </div>
         <div class="col-md-offset-2 col-md-4 col-sm-4">
             <div class="pull-right">
-                <button id='ncTypeSetupApprovalGroupButton1' class="btn" attr.title="{{vari[0].NEW}}"
+                <button id='ncTypeSetupApprovalGroupButton1' class="btn" attr.title="{{lang().NEW}}"
                     [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='ncTypeSetupApprovalGroupButton2' class="btn" attr.title="{{vari[0].DELETE}}"
+                <button id='ncTypeSetupApprovalGroupButton2' class="btn" attr.title="{{lang().DELETE}}"
                     [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='ncTypeSetupApprovalGroupButton3' class="btn" attr.title="{{vari[0].SAVE}}"
+                <button id='ncTypeSetupApprovalGroupButton3' class="btn" attr.title="{{lang().SAVE}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='ncTypeSetupApprovalGroupButton4' class="btn" attr.title="{{vari[0].CANCEL}}"
+                <button id='ncTypeSetupApprovalGroupButton4' class="btn" attr.title="{{lang().CANCEL}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -36,9 +36,9 @@
             </div>
         </div>
         <div class="col-md-12 col-sm-12">
-            <label>{{ vari[0].EDIT_TO_THIS_TAB_DOES_NOT_IMPACT_HISTORY_TAB }}</label>
+            <label>{{ lang().EDIT_TO_THIS_TAB_DOES_NOT_IMPACT_HISTORY_TAB }}</label>
             <br>
-            <span>{{ vari[0].WHEN_DISP_CODE_USED_IN_NC_MATCHING_APPROVAL_GROUP_INSERT }}</span>
+            <span>{{ lang().WHEN_DISP_CODE_USED_IN_NC_MATCHING_APPROVAL_GROUP_INSERT }}</span>
         </div>
     </div>
     <div class="row">
@@ -49,7 +49,7 @@
                 [results]="originalGridData" 
                 [stateGenericName]="gridContainerGenericName" 
                 [gridHelper]="gridHelper"
-                [lang]="vari[0]" 
+                [lang]="lang()" 
                 [templates]="[
                     {templateName: 'groupIdViewTemplate', template: groupIdViewTemplate},
                     {templateName: 'groupIdEditTemplate', template: groupIdEditTemplate},
@@ -61,8 +61,8 @@
     </div>
 </div>
 
-<tip-location-find-form [lang]="vari[0]" [moduleType]="moduleType" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-reassignee-find-form [lang]="vari[0]" [fromModuleScreen]="fromModuleScreen" [approvalOnly]="true"
+<tip-location-find-form [lang]="lang()" [moduleType]="moduleType" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-reassignee-find-form [lang]="lang()" [fromModuleScreen]="fromModuleScreen" [approvalOnly]="true"
     [parentScope]="parentScope" (onOkClicked)="approvalGroupClickOk($event)">
 </tip-reassignee-find-form>
 
@@ -108,11 +108,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vari[0].NCTYPE_ACTIVATE_APPROVAL_WARN}}
+                {{lang().NCTYPE_ACTIVATE_APPROVAL_WARN}}
             </div>
             <div class="modal-footer">
-                <button id='ncTypeSetupApprovalGroupButton5' type="button" class="btn btn-primary" data-dismiss="modal" (click)= "activateApprovalRelationCheckedModalClickCancel()" attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 55px;">{{vari[0].NO}}</div></button>
-                <button id='ncTypeSetupApprovalGroupButton6' type="button" class="btn btn-primary" data-dismiss="modal" (click)= "activateApprovalRelationModalClickYes()" attr.title="{{vari[0].YES}}"><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
+                <button id='ncTypeSetupApprovalGroupButton5' type="button" class="btn btn-primary" data-dismiss="modal" (click)= "activateApprovalRelationCheckedModalClickCancel()" attr.title="{{lang().NO}}"><div class="fixed-length" style="width: 55px;">{{lang().NO}}</div></button>
+                <button id='ncTypeSetupApprovalGroupButton6' type="button" class="btn btn-primary" data-dismiss="modal" (click)= "activateApprovalRelationModalClickYes()" attr.title="{{lang().YES}}"><div class="fixed-length" style="width: 30px;">{{lang().YES}}</div></button>
             </div>
         </div>
     </div>
@@ -122,11 +122,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vari[0].NCTYPE_ACTIVATE_APPROVAL_UNCHECK_WARN}}
+                {{lang().NCTYPE_ACTIVATE_APPROVAL_UNCHECK_WARN}}
             </div>
             <div class="modal-footer">
-                <button id='ncTypeSetupApprovalGroupButton7' type="button" class="btn btn-primary" data-dismiss="modal" (click)= "activateApprovalRelationUncheckedModalClickCancel()" attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 55px;">{{vari[0].NO}}</div></button>
-                <button id='ncTypeSetupApprovalGroupButton8' type="button" class="btn btn-primary" data-dismiss="modal" (click)= "activateApprovalRelationModalClickYes()" attr.title="{{vari[0].YES}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='ncTypeSetupApprovalGroupButton7' type="button" class="btn btn-primary" data-dismiss="modal" (click)= "activateApprovalRelationUncheckedModalClickCancel()" attr.title="{{lang().NO}}"><div class="fixed-length" style="width: 55px;">{{lang().NO}}</div></button>
+                <button id='ncTypeSetupApprovalGroupButton8' type="button" class="btn btn-primary" data-dismiss="modal" (click)= "activateApprovalRelationModalClickYes()" attr.title="{{lang().YES}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>

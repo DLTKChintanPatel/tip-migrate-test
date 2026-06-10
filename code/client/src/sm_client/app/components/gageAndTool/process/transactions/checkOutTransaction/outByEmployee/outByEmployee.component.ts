@@ -156,7 +156,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     loadTreeList(): void {
         this.convertStringToDateForListData([ "outDate", "dueDate", "calDueDate" ]);
         this.generateTree();
-        this.treeListConfig = this.getTreeListConfig(this.outByEmployeeService.getTreeListColumns(this.vari[0]));
+        this.treeListConfig = this.getTreeListConfig(this.outByEmployeeService.getTreeListColumns(this.lang()));
     }
 
     openFactoryFindFormModal(): void {
@@ -302,7 +302,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
 
     getEmployeeCheckedOutGridConfig(): TipGridConfig<any> {
         let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.employeeCheckedOutGridContainer);
-        gridConfig.columns = this.outByEmployeeService.getEmployeeCheckedOutColumns(this.vari[0]);
+        gridConfig.columns = this.outByEmployeeService.getEmployeeCheckedOutColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -359,7 +359,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
             };
             this.tipDownloadFileComponent.downloadFileFromServer(params).then(success => {
                 if (success) {
-                    // this.$scope.$emit("SET_WARNING_MESS", this.vari[0].CSV_CREATED);
+                    // this.$scope.$emit("SET_WARNING_MESS", this.lang().CSV_CREATED);
                     this.domain.dispatchEvent("SET_WARNING_MESS", this.getVariMessage('CSV_CREATED'));
                     this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), MESSAGE_DIALOG_BOX.OK);
                 }

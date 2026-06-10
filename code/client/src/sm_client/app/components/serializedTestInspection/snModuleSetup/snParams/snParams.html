@@ -4,28 +4,28 @@
         <div class="col-md-9 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-6">
-                    <label style="float:right" >{{ vari[0].REVISION}}</label>
+                    <label style="float:right" >{{ lang().REVISION}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6" style="display: flex;">
                     <input id='snParams1' type="text" [ngModel]="domain.selectedListRow.snsetupSn" class="form-control" readonly name="none" autocomplete="off" 
-                    (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:0')">
+                    (focus)="helpModalListener(lang().REVISION, 'Revision', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:0')">
                     <span *ngIf="domain.selectedListRow.snsetupSn == domain.latestSnSetupSn" class="form-control-feedback" title="Export" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 8%; top: 10%;">
                         <i class="glyphicon glyphicon-download-alt noMargin"></i>
                     </span>
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <label style="float:right" >{{ vari[0].DATE_REVISED}}</label>
+                    <label style="float:right" >{{ lang().DATE_REVISED}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <input id='snParams2' type="text" [ngModel]="domain.selectedListRow.revisionDate" class="form-control" readonly name="none" autocomplete="off" 
-                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:1')" >
+                    (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:1')" >
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <label style="float:right" >{{ vari[0].REVISED_BY}}</label>
+                    <label style="float:right" >{{ lang().REVISED_BY}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <input id='snParams3' type="text" [ngModel]="domain.selectedListRow.revisedBy" class="form-control" readonly name="none" autocomplete="off" 
-                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:2')">
+                    (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:2')">
                 </div>
             </div>
         </div>
@@ -46,61 +46,61 @@
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="snParamsList" role="presentation" routerLinkActive="active" style="max-width:10em">
-            <a id="tab_1" [attr.title]="vari[0].REVISION_HISTORY" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamshistlist']" aria-controls="tab_disposition"
+            <a id="tab_1" [attr.title]="lang().REVISION_HISTORY" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamshistlist']" aria-controls="tab_disposition"
                 role="tab">
-                {{vari[0].REVISION_HISTORY}}
+                {{lang().REVISION_HISTORY}}
             </a>
         </li>
          <li id="snParamsValidation" role="presentation" routerLinkActive="active" style="max-width:10em">
-            <a id="tab_2" [attr.title]="vari[0].VALIDATION" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamsvalidation']" aria-controls="tab_disposition"
+            <a id="tab_2" [attr.title]="lang().VALIDATION" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamsvalidation']" aria-controls="tab_disposition"
                 role="tab">
-                {{vari[0].VALIDATION}}
+                {{lang().VALIDATION}}
             </a>
         </li>
        <li id="snParamsCodeUsage" role="presentation" routerLinkActive="active" style="max-width:18em">
-            <a id="tab_3" [attr.title]="vari[0].CODE_USAGE" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamscodeusage']" aria-controls="tab_disposition"
+            <a id="tab_3" [attr.title]="lang().CODE_USAGE" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamscodeusage']" aria-controls="tab_disposition"
                 role="tab">
-                {{vari[0].CODE_USAGE}}
+                {{lang().CODE_USAGE}}
             </a>
         </li>
        <li id="snParamsCodeUsage" role="presentation" routerLinkActive="active" style="max-width:18em">
             <span [routerLink]="['/snparams/snparamstraceableconfig']" style="display: none"></span>
-            <a id="tab_4" [attr.title]="vari[0].TRACEABLE_CONFIGURATION" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamstraceableconfig']" aria-controls="tab_disposition"
+            <a id="tab_4" [attr.title]="lang().TRACEABLE_CONFIGURATION" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamstraceableconfig']" aria-controls="tab_disposition"
                 role="tab">
-                {{vari[0].TRACEABLE_CONFIGURATION}}
+                {{lang().TRACEABLE_CONFIGURATION}}
             </a>
         </li>
         <li id="snParamsDevAppr" role="presentation" routerLinkActive="active" style="max-width:18em">
-            <a id="tab_5" [attr.title]="vari[0].DEVICE_APPROVAL" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamsdeviceappr']" aria-controls="tab_disposition"
+            <a id="tab_5" [attr.title]="lang().DEVICE_APPROVAL" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamsdeviceappr']" aria-controls="tab_disposition"
                 role="tab">
-                {{vari[0].DEVICE_APPROVAL}}
+                {{lang().DEVICE_APPROVAL}}
             </a>
         </li>
         <li id="snParamsTestInsp" role="presentation" routerLinkActive="active" style="max-width:18em">
-            <a id="tab_6" [attr.title]="vari[0].TEST_INSPECTION" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamstestinspection']" aria-controls="tab_disposition"
+            <a id="tab_6" [attr.title]="lang().TEST_INSPECTION" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamstestinspection']" aria-controls="tab_disposition"
                 role="tab">
-                {{vari[0].TEST_INSPECTION}}
+                {{lang().TEST_INSPECTION}}
             </a>
         </li>
          <li id="snParamsOpeartionsRoutes" role="presentation" routerLinkActive="active" style="max-width:18em">
-            <a id="tab_61" [attr.title]="vari[0].OPERATIONS_ROUTINGS" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamsoperationroutes']" aria-controls="tab_disposition"
+            <a id="tab_61" [attr.title]="lang().OPERATIONS_ROUTINGS" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamsoperationroutes']" aria-controls="tab_disposition"
                 role="tab">
-                {{vari[0].OPERATIONS_ROUTINGS}}
+                {{lang().OPERATIONS_ROUTINGS}}
             </a>
         </li>
         <li id="snParamsUiConfig" role="presentation" routerLinkActive="active" style="max-width:18em">
-            <a id="tab_10" [attr.title]="vari[0].UI_CONFIG" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamsuiconfig/tcdetail']" aria-controls="tab_disposition" role="tab">
-                {{vari[0].UI_CONFIG}}
+            <a id="tab_10" [attr.title]="lang().UI_CONFIG" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamsuiconfig/tcdetail']" aria-controls="tab_disposition" role="tab">
+                {{lang().UI_CONFIG}}
             </a>
         </li>
         <li id="snParamsComments" role="presentation" routerLinkActive="active" style="max-width:18em">
-            <a id="tab_8" [attr.title]="vari[0].COMMENTS" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamscomments']" aria-controls="tab_disposition"
+            <a id="tab_8" [attr.title]="lang().COMMENTS" class="inner_tab wrap-lablel" [routerLink]="['/app/snparams/snparamscomments']" aria-controls="tab_disposition"
                 role="tab">
-                {{vari[0].COMMENTS}}
+                {{lang().COMMENTS}}
             </a>
         </li>
     </ul>
     <router-outlet></router-outlet>
 </div>
 
-<download-module-type-settings [lang]="vari[0]"></download-module-type-settings>
+<download-module-type-settings [lang]="lang()"></download-module-type-settings>

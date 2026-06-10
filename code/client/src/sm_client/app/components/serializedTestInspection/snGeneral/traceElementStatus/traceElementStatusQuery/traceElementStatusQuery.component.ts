@@ -57,7 +57,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class TraceElementStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     traceElementStatusQueryService: TraceElementStatusQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: TraceElementStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -130,7 +129,6 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         this.domain = traceElementStatusDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         // Removed UI-Router reference - replaced with NavigationService
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -150,10 +148,6 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
-
-        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
-            this.vari = this.angularDataService.returnLanguage();
-        });
 
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes('traceelementstatus')) {
             this.initializeVariables();
@@ -359,7 +353,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
     routeCodeFindFormGridClickOK(selectedListRow: RouteCodeFindFormEvent) {
         if (selectedListRow) {
             this.domain.queryData.routeTempUsed = selectedListRow[0].routeCode;
-            this.domain.queryData.routeTempRev = selectedListRow[0].routeRev;
+            this.domain.queryData.routeTempRev = selectedListRow[0].auditTrailRevision;  // TFS-2434522: Renamed from routeRev to match GRouteCode entity
         }
     }
 

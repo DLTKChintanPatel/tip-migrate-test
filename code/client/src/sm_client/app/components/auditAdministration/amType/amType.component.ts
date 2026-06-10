@@ -125,7 +125,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                 .subscribe(data => {
                     if (data.message) {
                         if (data.message === 'USE_AM_TYPE_HISTORY') {
-                            this.warningYesNoMessage = this.vari[0].USE_AM_TYPE_HISTORY;
+                            this.warningYesNoMessage = this.lang().USE_AM_TYPE_HISTORY;
                             this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.softWarningMessageClickYes();
@@ -134,7 +134,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                                 }
                             })
                         } else {
-                            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.tipSharedService.messageDialogBoxService.show(this.lang()[data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     } else {
                         if (this.domain.newRecord) {
@@ -175,7 +175,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
 
     openDeleteConfirmModal() {
         if ( !this.domain.newRecord && this.domain.currentSelectedRecord ) {
-            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            this.warningYesNoMessage = this.lang().DELETE_RECORD_CONFIRM;
             this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.softWarningMessageClickYes();
@@ -188,10 +188,10 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
 
     softWarningMessageClickYes() {
         switch (this.warningYesNoMessage) {
-            case this.vari[0].DELETE_RECORD_CONFIRM:
+            case this.lang().DELETE_RECORD_CONFIRM:
                 this.deleteAmTypeRecord();
                 break;
-            case this.vari[0].USE_AM_TYPE_HISTORY:
+            case this.lang().USE_AM_TYPE_HISTORY:
                 this.updateSaveAmTypeRecord("true");
                 break;
         }
@@ -199,7 +199,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
 
     softWarningMessageClickNo() {
         switch ( this.warningYesNoMessage ) {
-            case this.vari[0].USE_AM_TYPE_HISTORY:
+            case this.lang().USE_AM_TYPE_HISTORY:
                 this.updateSaveAmTypeRecord("false");
                 break;
             default:
@@ -220,7 +220,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
             .updateSaveAmTypeRecord(params)
             .subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang()[data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.amTypeGridData.splice(this.domain.amTypeGridData.indexOf(this.domain.currentSelectedRecord), 1);
                     this.domain.amTypeGridResults.splice(this.domain.amTypeGridResults.indexOf(this.domain.currentSelectedRecord), 1);
@@ -347,12 +347,23 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.auditTypeCode
-                , null, null, "AM Type Comments", null);
-        });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
+            const firstAttachment = this.domain.allAttachmentBarComponents[0];
+            const currentSettings = firstAttachment.settings();
+            this.domain.attachmentSettings = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.auditTypeCode
+                    , null, null, "AM Type Comments", null)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.domain.attachmentSettings],
+                this.domain.allAttachmentBarComponents[0].attachmentService,
+                this.domain.allAttachmentBarComponents[0].lang()
+            );
+        }
     }
 }// Missing CommonModule export

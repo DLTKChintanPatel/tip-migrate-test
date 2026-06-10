@@ -4,20 +4,20 @@
         <div class="modal-content">
             <div class="modal-header text-center">
                 <div class="center-text">
-                    <h5 class="modal-title " attr.title="{{vari[0].AUDIT_TRAIL}}">
-                        {{vari[0].AUDIT_TRAIL}}
+                    <h5 class="modal-title " attr.title="{{lang().AUDIT_TRAIL}}">
+                        {{lang().AUDIT_TRAIL}}
                     </h5>
                 </div>
                 <div class="pull-right">
-                    <button id='RiAuditTrailButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
-                        {{ vari[0].OK }}
+                    <button id='RiAuditTrailButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}">
+                        {{ lang().OK }}
                     </button>
                 </div>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12">
-                        <label attr.title="{{vari[0].RECEIVING_INSPECTION_IDENTIFICATION_AUDIT_TRAIL}}">{{vari[0].RECEIVING_INSPECTION_IDENTIFICATION_AUDIT_TRAIL}}</label>
+                        <label attr.title="{{lang().RECEIVING_INSPECTION_IDENTIFICATION_AUDIT_TRAIL}}">{{lang().RECEIVING_INSPECTION_IDENTIFICATION_AUDIT_TRAIL}}</label>
                     </div>
                 </div>
                 <div class="row">
@@ -26,15 +26,15 @@
                             #riIdentAuditGrid
                             [gridContainer]="riIdentAuditGridContainer"
                             [gridConfig]="riIdentAuditGridConfig"
-                            [results]="riIdentAuditGridData"
-                            [lang]="vari[0]"
+                            [results]="riIdentAuditGridData()"
+                            [lang]="lang()"
                            >
                         </tip-grid>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <label attr.title="{{vari[0].RECEIVING_INSPECTION_TRANSACTIONS_AUDIT_TRAIL}}">{{vari[0].RECEIVING_INSPECTION_TRANSACTIONS_AUDIT_TRAIL}}</label>
+                        <label attr.title="{{lang().RECEIVING_INSPECTION_TRANSACTIONS_AUDIT_TRAIL}}">{{lang().RECEIVING_INSPECTION_TRANSACTIONS_AUDIT_TRAIL}}</label>
                     </div>
                 </div>
                 <div class="row">
@@ -43,14 +43,14 @@
                             #riTransactAuditGrid
                             [gridContainer]="riTransactAuditGridContainer"
                             [gridConfig]="riTransactAuditGridConfig"
-                            [results]="riTransactAuditGridData"
-                            [lang]="vari[0]" >
+                            [results]="riTransactAuditGridData()"
+                            [lang]="lang()" >
                         </tip-grid>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <label class="wrap-lablel equal-margin" title="{{vari[0].REVERSAl_CLOSURE_EDIT_COMMENT}}">{{vari[0].REVERSAl_CLOSURE_EDIT_COMMENT}}</label>
+                        <label class="wrap-lablel equal-margin" title="{{lang().REVERSAl_CLOSURE_EDIT_COMMENT}}">{{lang().REVERSAl_CLOSURE_EDIT_COMMENT}}</label>
                         <dx-html-editor id='RiAuditTrailHTMLEditor1' #editReversalCommentMemoContainer
                             [(value)]="editReversalCommentMemoText"
                             [readOnly]="true"

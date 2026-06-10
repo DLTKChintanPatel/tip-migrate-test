@@ -1,5 +1,5 @@
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit , input} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -19,7 +19,7 @@ export type DownloadAttachmentHttpParams = {
   standalone: true
 })
 export class TipDownloadFileComponent implements OnInit {
-  @Input() public vari: any[];
+  lang = input<any>();
 
   private enums = new Enums();
   private savedFiles: any[] = [];
@@ -47,8 +47,7 @@ export class TipDownloadFileComponent implements OnInit {
   }
 
   private isActivated() {
-    let vari = this.vari;
-    return (vari && vari[0] && vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE');
+    return this.lang()?.ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
   }
 
   private checkFileAlreadyDownloaded(filename: string) {
@@ -57,7 +56,7 @@ export class TipDownloadFileComponent implements OnInit {
       .findIndex(item => item.filename == filename);
     if (index != -1) {
       this.messageDialogBoxService.show(
-        this.vari[0].THE_FILE_HAS_ALREADY_BEEN_DOWNLOADED_FOR_EDITING.replace('%1%', filename),
+        this.lang().THE_FILE_HAS_ALREADY_BEEN_DOWNLOADED_FOR_EDITING.replace('%1%', filename),
         this.enums.MESSAGE_DIALOG_BOX.OK);
       return true;
     } else {
@@ -205,10 +204,10 @@ export class TipDownloadFileComponent implements OnInit {
     if (!this.checkFileAlreadyDownloaded(filename)) {
       let finalForEditVerdict = false;
       if (forEdit) {
-        const action = await this.messageDialogBoxService.show(this.vari[0].DO_YOU_WANT_TO_DOWNLOAD_THE_FILE_FOR_EDITING.replace('%1%', filename), this.enums.MESSAGE_DIALOG_BOX.YESNO, this.vari[0].DOWNLOADING_FILE_FOR_EDITING);
+        const action = await this.messageDialogBoxService.show(this.lang().DO_YOU_WANT_TO_DOWNLOAD_THE_FILE_FOR_EDITING.replace('%1%', filename), this.enums.MESSAGE_DIALOG_BOX.YESNO, this.lang().DOWNLOADING_FILE_FOR_EDITING);
         finalForEditVerdict = action == this.enums.MESSAGE_DIALOG_BOX.YES;
       } else {
-        await this.messageDialogBoxService.show(this.vari[0].THE_FILE_WILL_BE_DOWNLOADED_FOR_VIEWING.replace('%1%', filename), this.enums.MESSAGE_DIALOG_BOX.OK);
+        await this.messageDialogBoxService.show(this.lang().THE_FILE_WILL_BE_DOWNLOADED_FOR_VIEWING.replace('%1%', filename), this.enums.MESSAGE_DIALOG_BOX.OK);
       }
 
       const successfullyDownloaded = await this.trySaveFileToDirectory(
@@ -362,7 +361,7 @@ export class TipDownloadFileComponent implements OnInit {
     if (downloadParams.listContainer) {
       const recordCount = this.getRecordCountFromListContainer(downloadParams.fields, downloadParams.listContainer);
       if (recordCount > 20) {
-        const response = await this.messageDialogBoxService.show(this.vari[0].REPORT_GENERATION_DELAY_CONFIRMATION, this.enums.MESSAGE_DIALOG_BOX.YESNO);
+        const response = await this.messageDialogBoxService.show(this.lang().REPORT_GENERATION_DELAY_CONFIRMATION, this.enums.MESSAGE_DIALOG_BOX.YESNO);
         if (response != this.enums.MESSAGE_DIALOG_BOX.YES) {
           return;
         }
@@ -410,8 +409,8 @@ export class TipDownloadFileComponent implements OnInit {
   }
 
   private getTranslatedMessage(messageKey: string): string {
-    if (this.vari && this.vari[0] && this.vari[0][messageKey]) {
-      return this.vari[0][messageKey];
+    if (this.lang() && this.lang() && this.lang()[messageKey]) {
+      return this.lang()[messageKey];
     }
     return messageKey;
   }

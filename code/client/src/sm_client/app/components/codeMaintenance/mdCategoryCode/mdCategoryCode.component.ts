@@ -1,7 +1,7 @@
 import { RouterModule, Router } from '@angular/router';
 'use strict';
 
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -20,16 +20,28 @@ import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controlle
         CommonModule,
         RouterModule,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MDCategoryCode extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeService: MDCategoryCodeService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: MDCategoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     readOnly: boolean;
+
+    isInactive = computed(() => {
+        const record = this.domain.currentSelectedRecordSignal();
+        return record && record.RStatus == 'I';
+    });
+
+    canReactivate = computed(() => {
+        return this.isInactive() &&
+               !this.domain.screenIsViewOnlySignal() &&
+               this.domain.currentSelectedRecordSignal()?.businessUnit === this.userData.businessUnit;
+    });
+
     constructor(mdCategoryCodeService: MDCategoryCodeService, angularDataService: AngularDataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
@@ -39,20 +51,18 @@ export class MDCategoryCode extends MDCategoryCodeCommonController implements On
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdCategoryCodeService = mdCategoryCodeService;
-        this.vari = this.angularDataService.returnLanguage();
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
     }
+
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
     }
 
     getLoginIdRelationByModule(allRelations, module) {

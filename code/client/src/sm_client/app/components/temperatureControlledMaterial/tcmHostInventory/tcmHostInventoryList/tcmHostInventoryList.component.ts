@@ -98,7 +98,7 @@ export class TcmHostInventoryList extends TcmHostInventoryCommonController imple
 
     getGridListConfigs(): TipGridConfig<GLotTransactions> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
-        gridConfig.columns = this.tcmHostInventoryListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.tcmHostInventoryListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.paging = {

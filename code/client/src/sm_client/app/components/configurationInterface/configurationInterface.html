@@ -3,7 +3,7 @@
     <div class="sidenav agent-sidenav" style="padding: 5px; max-height: 85%; overflow-y:auto">
         <div class="row">
             <div class="col-md-12 text-right">
-                <i attr.title="{{vari[0].HOST_ORGANIZATION_MAPPING}}" style="
+                <i attr.title="{{lang().HOST_ORGANIZATION_MAPPING}}" style="
                     font-size: 20px;
                     padding: 5px;
                     margin-top: 30px;
@@ -13,8 +13,8 @@
             </div>
         </div>
         <fieldset style="padding: 0 !important">
-            <legend class="scheduler-border" style="margin-left:10px" attr.title="{{vari[0].INBOUND_AGENTS}}">
-                {{vari[0].INBOUND_AGENTS}}</legend>
+            <legend class="scheduler-border" style="margin-left:10px" attr.title="{{lang().INBOUND_AGENTS}}">
+                {{lang().INBOUND_AGENTS}}</legend>
             <ul style="list-style-type:none; margin: 0; padding: 0;" *ngIf="domain.originalGridData">
                 <li *ngFor="let agents of filterOriginalGridData('TOQA')">
                     <!-- <li ng-repeat="agents in domain.originalGridData"> -->
@@ -38,8 +38,8 @@
             </ul>
         </fieldset>
         <fieldset style="padding: 0 !important; margin-top:10px !important;" *ngIf="domain.originalGridDataFromInterface.mrpType != 'TIPQA'">
-            <legend class="scheduler-border" style="margin-left:10px" attr.title="{{vari[0].OUTBOUND_AGENTS}}">
-                {{vari[0].OUTBOUND_AGENTS}}</legend>
+            <legend class="scheduler-border" style="margin-left:10px" attr.title="{{lang().OUTBOUND_AGENTS}}">
+                {{lang().OUTBOUND_AGENTS}}</legend>
             <ul style="list-style-type:none; margin: 0; padding: 0;" *ngIf="domain.originalGridData">
                 <li *ngFor="let agents of filterOriginalGridData('QATO')">
                     <!-- <li ng-repeat="agents in domain.originalGridData"> -->
@@ -67,7 +67,7 @@
         <div class="Header-drawable-wrapper">
             <div class="row">
                 <div class="col-md-6">
-                    {{vari[0].INTERFACE_PROFILE}}:
+                    {{lang().INTERFACE_PROFILE}}:
                     <label style="line-height: 30px;"
                         attr.title="{{domain.originalGridDataFromInterface.profileName}}">{{domain.originalGridDataFromInterface.profileName}}</label>
                 </div>
@@ -76,7 +76,7 @@
                         attr.title="{{domain.currentSelectedAgent.agentType}}">{{ getAgentText(domain.currentSelectedAgent) }}</label>
                     <button id='configurationInterfaceButton1' class="btn btn-default pull-right" style="padding-left: 30px; padding-right: 30px;"
                         [disabled]="domain.recordEdited"
-                        (click)="goBackToBusinessScreen()">{{vari[0].UPPER_OK}}</button>
+                        (click)="goBackToBusinessScreen()">{{lang().UPPER_OK}}</button>
                 </div>
             </div>
             <div class="row">
@@ -84,44 +84,44 @@
                     <ul class="nav nav-tabs" role="tablist">
                         <li id="agentlog" role="presentation" routerLinkActive="active" style="max-width:18em"
                             *ngIf="!domain.hostOrganizationMapOpen">
-                            <a id="tab_0" attr.title="{{vari[0].LOG}}" class="inner_tab wrap-lablel"
+                            <a id="tab_0" attr.title="{{lang().LOG}}" class="inner_tab wrap-lablel"
                                 [routerLink]="['/app/configurationinterface/agentlog']" aria-controls="" role="tab">
-                                {{vari[0].LOG}}
+                                {{lang().LOG}}
                             </a>
                         </li>
                         <li id="options" role="presentation" routerLinkActive="active" style="max-width:18em"
                             *ngIf="!domain.hostOrganizationMapOpen">
-                            <a id="tab_1" attr.title="{{vari[0].OPTIONS}}" class="inner_tab wrap-lablel"
+                            <a id="tab_1" attr.title="{{lang().OPTIONS}}" class="inner_tab wrap-lablel"
                                 [routerLink]="['/app/configurationinterface/options']" aria-controls="" role="tab">
-                                {{vari[0].OPTIONS}}
+                                {{lang().OPTIONS}}
                             </a>
                         </li>
                         <li id="schedule" role="presentation" routerLinkActive="active" style="max-width:18em"
                             *ngIf="!domain.hostOrganizationMapOpen">
-                            <a attr.title="{{vari[0].SCHEDULE}}" class="inner_tab wrap-lablel"
+                            <a attr.title="{{lang().SCHEDULE}}" class="inner_tab wrap-lablel"
                                 [routerLink]="['/app/configurationinterface/schedule']" aria-controls="" role="tab">
-                                {{vari[0].SCHEDULE}}
+                                {{lang().SCHEDULE}}
                             </a>
                         </li>
                         <li id="maintainence" role="presentation" routerLinkActive="active" style="max-width:18em"
                             *ngIf="!domain.hostOrganizationMapOpen">
-                            <a attr.title="{{vari[0].MAINTENANCE}}" class="inner_tab wrap-lablel"
+                            <a attr.title="{{lang().MAINTENANCE}}" class="inner_tab wrap-lablel"
                                 [routerLink]="['/app/configurationinterface/maintainence']" aria-controls="" role="tab">
-                                {{vari[0].MAINTENANCE}}
+                                {{lang().MAINTENANCE}}
                             </a>
                         </li>
                         <li id="overwritesettings" role="presentation" routerLinkActive="active" style="max-width:18em"
                             *ngIf="!domain.hostOrganizationMapOpen && isInboundAgent()">
-                            <a attr.title="{{vari[0].OVERWRITE_SETTINGS}}" class="inner_tab wrap-lablel"
+                            <a attr.title="{{lang().OVERWRITE_SETTINGS}}" class="inner_tab wrap-lablel"
                                 [routerLink]="['/app/configurationinterface/overwritesettings']" aria-controls="" role="tab">
-                                {{vari[0].OVERWRITE_SETTINGS}}
+                                {{lang().OVERWRITE_SETTINGS}}
                             </a>
                         </li>
                         <li id="hostmapping" role="presentation" routerLinkActive="active" style="max-width:18em"
                         *ngIf="domain.hostOrganizationMapOpen" >
-                            <a attr.title="{{vari[0].HOST_MAPPING}}" class="inner_tab wrap-lablel"
+                            <a attr.title="{{lang().HOST_MAPPING}}" class="inner_tab wrap-lablel"
                                 [routerLink]="['/app/configurationinterface/hostmapping']" aria-controls="" role="tab">
-                                {{vari[0].HOST_MAPPING}}
+                                {{lang().HOST_MAPPING}}
                             </a>
                         </li>
                     </ul>
@@ -130,10 +130,10 @@
                     <div class="pull-right">
                         <button id='configurationInterfaceButton2' class="btn btn-default" [hidden] = "domain.saveCloseDisabled"
                             [disabled]="screenIsViewOnly || !domain.recordEdited"
-                            (click)="saveChanges(domain.currentSelectedAgent.agentStatus)">{{vari[0].SAVE}}</button>
+                            (click)="saveChanges(domain.currentSelectedAgent.agentStatus)">{{lang().SAVE}}</button>
                         <button id='configurationInterfaceButton3' class="btn btn-default" [hidden] = "domain.saveCloseDisabled"
                             [disabled]="!domain.recordEdited"
-                            (mousedown)="cancelChanges()">{{vari[0].CANCEL}}
+                            (mousedown)="cancelChanges()">{{lang().CANCEL}}
                         </button>
                     </div>
                 </div>
@@ -145,7 +145,7 @@
                 <div class="col-md-12 text-right">
                     <button id='configurationInterfaceButton4' class="btn btn-default" *ngIf="domain.runOnceEnabled"
                         [disabled]="isRunOnceButtonDisabled()"
-                        (click)="runOnce()">{{vari[0].RUN_ONCE}}</button>
+                        (click)="runOnce()">{{lang().RUN_ONCE}}</button>
                 </div>
             </div>
         </div>

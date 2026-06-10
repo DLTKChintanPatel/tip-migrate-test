@@ -1,5 +1,6 @@
-import { Injectable } from "@angular/core";
+import { Injectable, signal } from "@angular/core";
 import { DomainInterface } from "../../../interfaces/domain.interface";
+import { UserData } from "src/sm_client/app/common/user/user";
 
 @Injectable({
     providedIn: 'root',
@@ -8,20 +9,25 @@ import { DomainInterface } from "../../../interfaces/domain.interface";
 export class RskReportsDomain implements DomainInterface {
     businessUnit: string;
     supplierRestrictionObj: any;
-    activeRskTypes: string[];
-    allRskTypes: string[];
+    readonly activeRskTypes = signal<string[]>([]);
+    readonly allRskTypes = signal<string[]>([]);
 
     constructor () {
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
-        this.businessUnit = userData.businessUnit
+    onBusinessUnitUpdated(userData: UserData) {
+        this.businessUnit = userData.businessUnit;
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(userData: UserData): boolean {
         return (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
-    clear () {}
+    clear() {
+        this.businessUnit = null;
+        this.supplierRestrictionObj = null;
+        this.activeRskTypes.set([]);
+        this.allRskTypes.set([]);
+    }
 }

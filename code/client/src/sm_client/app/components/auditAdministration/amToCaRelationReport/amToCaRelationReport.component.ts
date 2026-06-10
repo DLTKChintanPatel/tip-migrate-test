@@ -54,8 +54,6 @@ export class AmToCaRelationReport extends AmToCaRelationReportCommonController i
     domain: AmToCaRelationReportDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     record: RecordType;
     auditTypes: any[];
     siteCodeList: any[];
@@ -82,8 +80,6 @@ export class AmToCaRelationReport extends AmToCaRelationReportCommonController i
         this.domain = amToCaRelationReportDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.record = {};
         this.record.statusSelection = "A";
         this.record.showInactive = false;
@@ -91,7 +87,6 @@ export class AmToCaRelationReport extends AmToCaRelationReportCommonController i
         let fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
-        this.vari = this.angularDataService.returnLanguage();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.activate();
@@ -136,7 +131,7 @@ export class AmToCaRelationReport extends AmToCaRelationReportCommonController i
     triggerReport() {
         this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (!this.isValid(this.record)) {
-            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
             return ;
         }
         if (this.record.partNumber) {

@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, ViewChild , input} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, makeModalResizableAndDraggable, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -23,7 +23,7 @@ import { SkillRelationRecord } from 'src/sm_client/app/common/dataservice/dto/sk
     ]
 })
 export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
-    @Input() vari: any;
+    lang = input<any>();
     @ViewChild('personnelToSkillRelationRelUpdatePrompt') personnelToSkillRelationRelUpdatePrompt: ElementRef; 
     @ViewChild(GridComponent) materialExpirationWarningMessageGridComponent: GridComponent;
     name: string;
@@ -78,56 +78,56 @@ export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   this.vari[0]['SKILL_LEVEL'],
+                "caption":   this.lang()['SKILL_LEVEL'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillReq',
-                "caption":   this.vari[0]['SKILL_REQUIRED'],
+                "caption":   this.lang()['SKILL_REQUIRED'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillDesc',
-                "caption":   this.vari[0]['DESCRIPTION'],
+                "caption":   this.lang()['DESCRIPTION'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateSkillObtained',
-                "caption":   this.vari[0]['DATE_SKILL_OBTAINED'],
+                "caption":   this.lang()['DATE_SKILL_OBTAINED'],
                 "dataType":  'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateSkillExpires',
                 "dataType":  'date',
-                "caption":   this.vari[0]['DATE_SKILL_EXPIRES'],
+                "caption":   this.lang()['DATE_SKILL_EXPIRES'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateExtended',
                 "dataType":  'date',
-                "caption":   this.vari[0]['DATE_EXTENDED'],
+                "caption":   this.lang()['DATE_EXTENDED'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'reasonModified',
-                "caption":   this.vari[0]['REASON_FOR_REVISION'],
+                "caption":   this.lang()['REASON_FOR_REVISION'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'testScore',
-                "caption":   this.vari[0]['TEST_SCORE'],
+                "caption":   this.lang()['TEST_SCORE'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateTested',
                 "dataType":  'date',
-                "caption":   this.vari[0]['DATE_TESTED'],
+                "caption":   this.lang()['DATE_TESTED'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'testResult',
-                "caption":   this.vari[0]['TEST_RESULT'],
+                "caption":   this.lang()['TEST_RESULT'],
             }
         ];
         return columns;
@@ -146,7 +146,7 @@ export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
             .pipe(map(response => response.body))
             .subscribe(data =>{
                 if (data.message) {
-                    let warningMessage = getVariMessage(this.vari, data.message);
+                    let warningMessage = getVariMessage(this.lang(), data.message);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     hideModal(this.personnelToSkillRelationRelUpdatePrompt.nativeElement);
@@ -176,7 +176,7 @@ export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
                 .pipe(map(response => response.body))
                 .subscribe(data =>{
                     if (data.message) {
-                        let warningMessage = getVariMessage(this.vari, data.message);
+                        let warningMessage = getVariMessage(this.lang(), data.message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.skillRelationListGridData = data.skillRealtionList ? data.skillRealtionList : [];

@@ -87,7 +87,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
 
     getTraceableBOMUpperListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.traceableBOMUpperListGridContainer);
-        gridConfig.columns = this.traceableBOMUpperListService.getTraceableBOMUpperListGridColumns(this.vari[0]);
+        gridConfig.columns = this.traceableBOMUpperListService.getTraceableBOMUpperListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -193,7 +193,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState)) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

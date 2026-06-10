@@ -33,7 +33,6 @@ export class DmHeaderPageList extends DmHeaderPageCommonController implements On
     dmHeaderPageListService: DmHeaderPageListService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    vari: any[];
     firstLoad: boolean;
     dmHeaderPageListGridContainer: string;
     dmHeaderPageListGridGenericName: string;
@@ -46,7 +45,6 @@ export class DmHeaderPageList extends DmHeaderPageCommonController implements On
         super("dmHeaderPageList", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService, router);
         this.dmHeaderPageListService = dmHeaderPageListService;
         this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.languageObject;
         this.messageDialogBoxService = messageDialogBoxService;
         this.dmHeaderPageListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_HEADER_PAGE_LIST_GRID_CONTAINER;
         this.dmHeaderPageListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_HEADER_PAGE_LIST_GRID_GENERIC_NAME;
@@ -90,7 +88,7 @@ export class DmHeaderPageList extends DmHeaderPageCommonController implements On
             };
             this.dmHeaderPageListService.getDmProcessReportList(params).subscribe(data => {
                 if (data && data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data && data.dmProcessReportList) {
@@ -111,7 +109,7 @@ export class DmHeaderPageList extends DmHeaderPageCommonController implements On
 
     getDmHeaderPageListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmHeaderPageListGridContainer)
-        gridConfig.columns = self.dmHeaderPageListService.getDmHeaderPageListGridColumns(this.vari[0]);
+        gridConfig.columns = self.dmHeaderPageListService.getDmHeaderPageListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {

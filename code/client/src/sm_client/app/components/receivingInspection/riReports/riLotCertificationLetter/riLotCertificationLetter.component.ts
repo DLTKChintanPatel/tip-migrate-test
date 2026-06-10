@@ -30,7 +30,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 export class RiLotCertificationLetter extends BaseComponentController implements OnInit, OnDestroy{
     riLotCertificationLetterService: RiLotCertificationLetterService;
     angularDataService: AngularDataService;
-    vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     receiverFindFormComponent = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
@@ -48,7 +47,6 @@ export class RiLotCertificationLetter extends BaseComponentController implements
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.riLotCertificationLetterService = riLotCertificationLetterService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
         this.lotCertLetterReportParam = {};

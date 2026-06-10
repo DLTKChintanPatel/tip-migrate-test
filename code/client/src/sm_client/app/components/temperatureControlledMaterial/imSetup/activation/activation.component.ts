@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, viewChild, signal, effect, ChangeDetectorRef, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -18,6 +18,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     selector: 'imsetup-activation',
     templateUrl: './activation.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -28,27 +29,42 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 })
 export class Activation extends ImSetupCommonController implements OnInit, OnDestroy {
     domain: ImSetupDomain;
-    gtLocations: GtLocationResponseDTO[];
+    gtLocations = signal<GtLocationResponseDTO[]>([]);
 
     toolTypeFindForm = new LazyLoadedChildHelper<ToolTypeFindFormComponent>();
     stockRoomFindForm = new LazyLoadedChildHelper<StockRoomFindFormComponent>();
 
-    @ViewChild(ToolTypeFindFormComponent) set toolTypeFindFormInit(e: ToolTypeFindFormComponent) {
-        this.toolTypeFindForm.componentSetter(e);
-    }
+    toolTypeFindFormChild = viewChild(ToolTypeFindFormComponent);
+    stockRoomFindFormChild = viewChild(StockRoomFindFormComponent);
 
-    @ViewChild(StockRoomFindFormComponent) set stockRoomFindFormInit(e: StockRoomFindFormComponent) {
-        this.stockRoomFindForm.componentSetter(e);
-    }
-
-    constructor(imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, protected router: Router) {
+    constructor(imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, protected router: Router, private cdr: ChangeDetectorRef) {
         super("activation", imSetupDomain, tipSharedService, router);
         this.domain = imSetupDomain;
+
+        // Connect viewChild signals to LazyLoadedChildHelper
+        effect(() => {
+            const toolTypeComponent = this.toolTypeFindFormChild();
+            if (toolTypeComponent) {
+                this.toolTypeFindForm.componentSetter(toolTypeComponent);
+            }
+        });
+
+        effect(() => {
+            const stockRoomComponent = this.stockRoomFindFormChild();
+            if (stockRoomComponent) {
+                this.stockRoomFindForm.componentSetter(stockRoomComponent);
+            }
+        });
     }
 
     ngOnInit(): void {
         super.onInit();
         this.getGtLocationsList();
+        // Listen for domain state changes (e.g., when creating new record while already on this tab)
+        this.subscribeToEventQueueService(this.domain, "IM_REVISION_HISTORY_RECORD_CHANGED", () => {
+            this.updateIsFieldReadOnlySignal();
+            this.cdr.detectChanges();
+        });
     }
 
     ngOnDestroy(): void {
@@ -62,15 +78,17 @@ export class Activation extends ImSetupCommonController implements OnInit, OnDes
             "stockRoom": this.domain.currentSelectedRecord.stockRoom,
             "gtype": this.domain.currentSelectedRecord.gtype
         };
-        this.gtLocations = []; 
+        this.gtLocations.set([]);
         this.tipSharedService.angularDataService.listStockRoomLocation(params, true).subscribe(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                this.gtLocations.push({ "location": "", "locationDesc": "" });
+                const locations: GtLocationResponseDTO[] = [{ "location": "", "locationDesc": "" }];
                 for (let i = 0; i < data.gtLocationList.length; i++) {
-                    this.gtLocations.push({ "location": data.gtLocationList[i].location, "locationDesc": data.gtLocationList[i].location + (data.gtLocationList[i].locationDesc ? " - " + data.gtLocationList[i].locationDesc : "") });
+                    locations.push({ "location": data.gtLocationList[i].location, "locationDesc": data.gtLocationList[i].location + (data.gtLocationList[i].locationDesc ? " - " + data.gtLocationList[i].locationDesc : "") });
                 }
+                this.gtLocations.set(locations);
+                this.cdr.markForCheck();
             }
         });
     }
@@ -85,8 +103,11 @@ export class Activation extends ImSetupCommonController implements OnInit, OnDes
 
     stockRoomFindFormGridClickOK(rows) {
         if (rows.length > 0) {
-            this.getGtLocationsList();
             this.domain.currentSelectedRecord.stockRoom = rows[0].stockRoom;
+            this.domain.recordEdited = true;
+            this.updateIsFieldReadOnlySignal();
+            this.getGtLocationsList();
+            this.cdr.markForCheck();
         }
     }
 
@@ -101,9 +122,35 @@ export class Activation extends ImSetupCommonController implements OnInit, OnDes
     toolTypeFindFormGridClickOK(row) {
         if (row.length > 0) {
             this.domain.currentSelectedRecord.gtype = row[0].gtype;
+            this.domain.recordEdited = true;
+            this.updateIsFieldReadOnlySignal();
             this.getGtLocationsList();
-
+            this.cdr.markForCheck();
         }
+    }
+
+    // Helper functions for signal-based updates
+    updateFormProperty(property: string, value: any): void {
+        this.domain.currentSelectedRecord[property] = value;
+        this.domain.recordEdited = true;
+        this.updateIsFieldReadOnlySignal();
+        this.cdr.markForCheck();
+    }
+
+    onCheckboxChange(property: string, event: any): void {
+        this.updateFormProperty(property, event);
+    }
+
+    onTextInputChange(property: string, event: any): void {
+        this.updateFormProperty(property, event);
+    }
+
+    onRadioChange(property: string, event: any): void {
+        this.updateFormProperty(property, event);
+    }
+
+    onSelectChange(property: string, event: any): void {
+        this.updateFormProperty(property, event);
     }
 
 }

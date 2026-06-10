@@ -37,7 +37,7 @@ public class RiResultAudit  extends DomainBase {
      private String operationStatus;
      private Long resultMtsn;
      private Long critSn;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     //@JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date revisionDate;
      private String critType;

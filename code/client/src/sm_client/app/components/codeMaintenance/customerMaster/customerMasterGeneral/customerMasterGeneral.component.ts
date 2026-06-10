@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, signal, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -39,6 +39,7 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
     generalDataObj: GCustomer;
     accessType: string;
     currentScreenViewOnly: boolean;
+    refreshDataSource = signal<number>(0);
 
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
 
@@ -72,6 +73,7 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
             this.generalDataObj = lodash.cloneDeep(this.copyGeneralData);
             this.setIsCurrentScreenViewOnly();
+            this.refreshDataSource.update(val => val + 1);
         });
         
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
@@ -84,6 +86,7 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
             };
             this.domain.newRecord = true;
             this.setIsCurrentScreenViewOnly();
+            this.refreshDataSource.update(val => val + 1);
         });
         
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
@@ -92,6 +95,7 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
             this.domain.recordEdited = false;
             this.loadCustomerSiteData(false);
             this.setIsCurrentScreenViewOnly();
+            this.refreshDataSource.update(val => val + 1);
         });
     }
 
@@ -184,7 +188,7 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

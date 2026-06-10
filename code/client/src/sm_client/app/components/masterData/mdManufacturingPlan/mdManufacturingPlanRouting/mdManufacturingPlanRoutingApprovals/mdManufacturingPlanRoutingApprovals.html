@@ -9,7 +9,7 @@
   [parentObject]="domain.routingData.gRouteCode"
   [revision]="domain.routingData.gRouteCode?.auditTrailRevision"
   [planApprovalStatus]="domain.routingData.gRouteCode?.planApprovalStatus"
-  [viewOnly]="isScreenReadOnly"
+  [viewOnly]="isScreenReadOnly()"
   [planApprovalType]="domain.currentSelectedRecord?.planningApprovalType"
   [specInstSn]="domain.routingData.gRouteCode?.specInstSn"
   [parentVm]="thisContext"

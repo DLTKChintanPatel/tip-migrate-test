@@ -1,14 +1,18 @@
-'use strict';
-
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { BaseQueryData, DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
-import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { RskRecord } from 'src/sm_client/app/common/dataservice/domain/rskRecord.model';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
+
+type RskEscalationQueryData = BaseQueryData & {
+    rskType?: any;
+    rskNumber?: string;
+    nextEscDate?: Date;
+    selectedStatus?: string[];
+}
 
 export type RskEscalationDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 
@@ -16,21 +20,32 @@ export type RskEscalationDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_
   providedIn: 'root',
 })
 export class RskEscalationDomain extends EventQueueService<RskEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RskRecord, RskEscalationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (RskRecord) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RskRecord;
-    originalGridData: (RskRecord) [];
-    newRecord: boolean;
-    queryData: queryDataType;
+    readonly originalGridDataSignal = signal<RskRecord[]>([]);
+
+    // Signals with clean names for direct use
+    readonly currentSelectedRecord = signal<RskRecord>(null);
+    readonly currentRecordIndex = signal(0);
+    readonly currentGridResults = signal<RskRecord[]>([]);
+    readonly recordEdited = signal(false);
+    readonly newRecord = signal(false);
+    readonly viewOnly = signal(false);
+    readonly dataGrid = signal<GridComponent>(null);
+    readonly numberOfRecords = signal(0);
+
+    // Non-signal properties
+    queryData: RskEscalationQueryData = {};
     businessUnit: string;
-    dataGrid: GridComponent;
     gridSettings: any;
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    numberOfRecords?: number;
+
+    get originalGridData() {
+        return this.originalGridDataSignal();
+    }
+    set originalGridData(value: RskRecord[]) {
+        this.originalGridDataSignal.set(value);
+    }
 
     constructor () {
         super();
@@ -49,31 +64,29 @@ export class RskEscalationDomain extends EventQueueService<RskEscalationDomainEv
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.originalGridData = [];
-        this.currentGridResults = [];
-        this.currentSelectedRecord = null;
+        this.clearQueryData();
+        this.setRecordEdited(false);
+        this.setNewRecord(false);
+        this.setOriginalGridData([]);
+        this.setCurrentGridResults([]);
+        this.setCurrentSelectedRecord(null);
+        this.setCurrentRecordIndex(0);
     }
 
     getOriginalGridData() {
-        return this.originalGridData;
+        return this.originalGridDataSignal();
     }
 
     getCurrentGridResults() {
-        return this.currentGridResults;
+        return this.currentGridResults();
     }
 
     getCurrentSelectedRecord() {
-        return this.currentSelectedRecord;
+        return this.currentSelectedRecord();
     }
 
     getCurrentRecordIndex() {
-        return this.currentRecordIndex;
+        return this.currentRecordIndex();
     }
 
     getGridSetting() {
@@ -81,21 +94,21 @@ export class RskEscalationDomain extends EventQueueService<RskEscalationDomainEv
     }
 
     setOriginalGridData(originalGridData: RskRecord[]) {
-        this.originalGridData = originalGridData;
-        this.numberOfRecords = this.originalGridData.length;
+        this.originalGridDataSignal.set(originalGridData);
+        this.numberOfRecords.set(originalGridData.length);
     }
 
     setCurrentGridResults(currentGridResults: RskRecord[]) {
-        this.currentGridResults = currentGridResults;
-        this.numberOfRecords = this.currentGridResults.length;
+        this.currentGridResults.set(currentGridResults);
+        this.numberOfRecords.set(currentGridResults.length);
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: RskRecord) {
-        this.currentSelectedRecord = currentSelectedRecord;
+        this.currentSelectedRecord.set(currentSelectedRecord);
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
-        this.currentRecordIndex = currentRecordIndex;
+        this.currentRecordIndex.set(currentRecordIndex);
     }
 
     setGridSetting(gridSetting) {
@@ -115,8 +128,8 @@ export class RskEscalationDomain extends EventQueueService<RskEscalationDomainEv
     }
 
     clearFlags() {
-        this.recordEdited = false;
-        this.newRecord = false;
+        this.setRecordEdited(false);
+        this.setNewRecord(false);
     }
 
     getNewRecord(userData: any) {
@@ -126,49 +139,43 @@ export class RskEscalationDomain extends EventQueueService<RskEscalationDomainEv
     }
 
     setDataGrid(dataGrid: GridComponent) {
-        this.dataGrid = dataGrid;
+        this.dataGrid.set(dataGrid);
     }
 
     getDataGrid() {
-        return this.dataGrid;
+        return this.dataGrid();
     }
 
     setViewOnly(viewOnly: boolean) {
-        this.viewOnly = viewOnly;
+        this.viewOnly.set(viewOnly);
     }
 
     isViewOnly() {
-        return this.viewOnly;
+        return this.viewOnly();
     }
 
     setRecordEdited(recordEdited: boolean) {
-        this.recordEdited = recordEdited;
+        this.recordEdited.set(recordEdited);
     }
 
     isRecordEdited() {
-        return this.recordEdited;
+        return this.recordEdited();
     }
 
     setNewRecord(newRecord: boolean) {
-        this.newRecord = newRecord;
+        this.newRecord.set(newRecord);
     }
 
     isNewRecord() {
-        return this.newRecord;
+        return this.newRecord();
     }
 
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren: false
         };
         this.dispatchEvent("QUERY_TAB_CLEAR_CLICKED");
     }
 
-}
-
-type queryDataType = {
-    active?: boolean;
-    usingChildren?: boolean;
-    [key: string]: any;
 }

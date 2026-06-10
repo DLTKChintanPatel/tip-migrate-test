@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.RiCommCritDAO;
+import com.tiptech.tipqadatamodel.dao.RiToolUsageDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
@@ -149,13 +150,16 @@ class ReceivingInspectionServiceTest extends BaseServiceTest {
     
     @Mock
     private RiCommCritDAO riCommCritDAO;
-    
+
     @Mock
     private ProjectDAO projectDAO;
-    
+
     @Mock
     private ToolUsageService toolUsageService;
-    
+
+    @Mock
+    private RiToolUsageDAO riToolUsageDAO;
+
     @InjectMocks
     private ReceivingInspectionService receivingInspectionService;
 
@@ -195,7 +199,13 @@ class ReceivingInspectionServiceTest extends BaseServiceTest {
         // Mock receiving DAO for criteria records
         lenient().when(receivingDAO.getRiCriteriaRecords(any(), any(), any()))
             .thenReturn(new ArrayList<>());
-            
+
+        // Mock RiToolUsageDAO to return empty list by default
+        lenient().when(riToolUsageDAO.getRiToolUsage(any(Session.class), any(String.class), any(Long.class)))
+            .thenReturn(new ArrayList<>());
+        lenient().when(riToolUsageDAO.getRiToolUsage(any(String.class), any(Long.class)))
+            .thenReturn(new ArrayList<>());
+
         // Mock RiSetupDAO
         lenient().when(riSetupDAO.getSiConfig(any(Session.class), any(String.class)))
             .thenReturn(riSetup);

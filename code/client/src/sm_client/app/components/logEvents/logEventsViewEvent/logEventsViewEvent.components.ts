@@ -83,7 +83,6 @@ interface LooseObject {
 export class LogEventsViewEventComponent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     logEventsViewEventService : LogEventsViewEventService;
     angularDataService : AngularDataService;
-    vari: any[];
     domain: LogEventsDomain;
     navigationService: NavigationService;
 
@@ -154,7 +153,6 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         this.logEventsViewEventService = logEventsViewEventService;
         this.domain = logEventsDomain;
         this.angularDataService = tipSharedService.angularDataService;
-        this.vari = this.angularDataService.returnLanguage();
         // Removed UI-Router reference - replaced with NavigationService
         this.eventsDomain = eventsDomain;
 
@@ -286,10 +284,10 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         this.manageAccess();
         this.setEditorAndAttachment();
         this.loadDataOnScreen();
+        this.initUISortingOptions();
         if(this.isFromUIConfig) {
             let displayAdminPane = false;
             this.adminUiDrawer.handleAdminUIPaneOpenClose("LogEventsViewEventParentId", displayAdminPane);
-            this.initUISortingOptions();
         }
         if (!newRecord) {
             this.commentsAttachSettings.attachmentGrp = this.record.attachmentGrp;
@@ -518,7 +516,12 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                         } else {
                             this.updateDmWhereUsedList();
                             hideModal(this.eventDetails.nativeElement);
-                            this.domain.dispatchEvent('REQUEST_RELOAD_EVENT_HISTORY');
+                            this.domain.dispatchEvent('REQUEST_RELOAD_EVENT_HISTORY', {
+                                "partNumber":   this.record.partNumber,
+                                "serialNumber": this.record.serialNumber,
+                                "workOrder":    this.record.workOrder,
+                                "businessUnit": this.record.businessUnit
+                            });
                         }
                     });
                 }
@@ -537,7 +540,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             if (element.isCustomElement) {
                 if (element.isRequired && (isNullOrEmpty(this.customElementData[element.elementId]))) {
                     this.validCustomaData = false;
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_FILL_IN_ALL_REQUIRED_FIELDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().PLEASE_FILL_IN_ALL_REQUIRED_FIELDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             this.doFocus(element.elementId);
                             return false;
@@ -566,16 +569,21 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             }
             for ( let key in this.customElementData ) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
+                    const elementKey = parseInt(key);
+                    const element = this.lookUpUIElementById.get(elementKey);
+                    if (!element) {
+                        continue;
+                    }
                     let data: LooseObject = {};
-                    data.elementId = key;
-                    data.carryForwardData = this.lookUpUIElementById.get(key).carryForwardData;
+                    data.elementId = elementKey;
+                    data.carryForwardData = element.carryForwardData;
                     if (!data.carryForwardData || data.carryForwardData == "F") {
                         data.carryForwardData = false;
                     } else if (data.carryForwardData == "T") {
                         data.carryForwardData = true;
                     }
-                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
-                    switch ( this.lookUpUIElementById.get(key).elementType ) {
+                    data.guiElementsFk = element.guiElementsPk;
+                    switch ( element.elementType ) {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
@@ -587,11 +595,11 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if ((data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) || this.saveCustomDataFromOtherModule ) {
+                            if ((data.memoText != element.memoTextOriginal) || this.saveCustomDataFromOtherModule ) {
                                 data.isMemoTextChanged = true;
                             }
-                            if ( this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp ) {
-                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            if ( element.attachmentSettings && element.attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = element.attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
@@ -859,7 +867,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             let params : CustomElementGetSaveDataRequestDTO = {
                 "elementId":     elementIdList,
                 "moduleSn":      this.record.snLogEventPk,
-                "screenName":    this.name,
+                "screenName":    "logEvents",
                 "snTransHistSn": 0,
                 "businessUnit":  this.record.businessUnit
             };
@@ -1325,9 +1333,19 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     }
 
     updateDmWhereUsedList(): void {
-        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
-        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
+        const settings = this.commentsAttachmentBar.settings();
+        this.commentsAttachSettings = {
+            ...settings,
+            prevAttachGrp: settings.attachmentGrp,
+            attachmentGrp: this.record.attachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentsAttachSettings],
+            this.commentsAttachmentBar.attachmentService,
+            this.commentsAttachmentBar.lang()
+        );
     }
 
     cleanup(eventType, transitionInfo?): boolean {
@@ -1337,7 +1355,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isFromUIConfig && this.uiconfigdomain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

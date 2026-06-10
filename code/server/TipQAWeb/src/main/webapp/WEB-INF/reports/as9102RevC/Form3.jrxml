@@ -17,13 +17,10 @@
 		<band splitType="Stretch"/>
 	</background>
 	<pageHeader>
-		<band height="15" splitType="Stretch">
+		<band height="20" splitType="Prevent">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<break>
-				<reportElement x="0" y="0" width="752" height="1" uuid="c3c15273-ecab-499f-a9df-159120e902a8"/>
-			</break>
 			<staticText>
-				<reportElement x="0" y="0" width="752" height="15" uuid="1b7ed9f9-5373-41b7-8121-2475d6a2a465">
+				<reportElement x="0" y="0" width="752" height="20" uuid="1b7ed9f9-5373-41b7-8121-2475d6a2a465">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -39,8 +36,9 @@
 			</staticText>
 		</band>
 	</pageHeader>
-	<detail>
-		<band height="56" splitType="Stretch">
+	<columnHeader>
+		<band height="49" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
 				<reportElement mode="Transparent" x="0" y="1" width="199" height="15" backcolor="#FCFAA4" uuid="07f5917e-5a3b-4856-a2f4-e7d6fa39e63f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -76,7 +74,7 @@
 				<textFieldExpression><![CDATA[$P{partNumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement mode="Transparent" x="200" y="16" width="247" height="15" backcolor="#FCFAA4" uuid="5180c58a-c970-407f-b74e-7216b4c9a88d">
+				<reportElement mode="Transparent" x="200" y="16" width="247" height="15" backcolor="#FCFAA4" uuid="5180c58a-c970-407f-b74e-7416b4c9a88d">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -194,10 +192,12 @@
 				<text><![CDATA[Inspection / Test Results]]></text>
 			</staticText>
 		</band>
-		<band height="100" splitType="Stretch">
+	</columnHeader>
+	<detail>
+		<band height="110" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport isUsingCache="false" runToBottom="false">
-				<reportElement stretchType="ElementGroupHeight" x="0" y="-7" width="752" height="106" uuid="75237526-b831-4445-95b5-fdf6f3a70f86"/>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="752" height="110" uuid="75237526-b831-4445-95b5-fdf6f3a70f86"/>
 				<dataSourceExpression><![CDATA[$P{form3Source}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["Form3Sub1.jasper"]]></subreportExpression>
 			</subreport>

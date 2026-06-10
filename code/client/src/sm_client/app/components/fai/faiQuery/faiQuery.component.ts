@@ -93,8 +93,8 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
 
         this.faiQueryService.getIpSetup().subscribe( data => {
             if ( data.message ) {
-                if ( this.vari[0][data.message] ) {
-                    this.warningMessage = this.vari[0][data.message];
+                if ( this.lang()[data.message] ) {
+                    this.warningMessage = this.lang()[data.message];
                 } else {
                     this.warningMessage = data.message;
                 }
@@ -106,8 +106,8 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
 
         this.faiQueryService.getIpPwAdmin().subscribe( data => {
             if ( data.message ) {
-                if ( this.vari[0][data.message] ) {
-                    this.warningMessage = this.vari[0][data.message];
+                if ( this.lang()[data.message] ) {
+                    this.warningMessage = this.lang()[data.message];
                 } else {
                     this.warningMessage = data.message;
                 }
@@ -119,8 +119,8 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
 
         this.faiQueryService.getIpTypeList().subscribe( data => {
             if ( data.message ) {
-                if ( this.vari[0][data.message] ) {
-                    this.warningMessage = this.vari[0][data.message];
+                if ( this.lang()[data.message] ) {
+                    this.warningMessage = this.lang()[data.message];
                 } else {
                     this.warningMessage = data.message;
                 }
@@ -582,8 +582,8 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
         // execute/store/goto list
         this.faiQueryService.queryFai(params).subscribe( data => {
             if ( data.message ) {
-                if ( this.vari[0][data.message] ) {
-                    this.warningMessage = this.vari[0][data.message];
+                if ( this.lang()[data.message] ) {
+                    this.warningMessage = this.lang()[data.message];
                 } else {
                     this.warningMessage = data.message;
                 }
@@ -598,8 +598,8 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
 
     initQueryData () {
         this.domain.userData = {
-            "partTypeChoice": [ { "id": 'D', "name": this.vari[0].DETAIL }, { "id": 'A', "name": this.vari[0].ASSEMBLY } ],
-            "faiTypeChoice":  [ { "id": 'P', "name": this.vari[0].PARTIAL }, { "id": 'F', "name": this.vari[0].FULL } ]
+            "partTypeChoice": [ { "id": 'D', "name": this.lang().DETAIL }, { "id": 'A', "name": this.lang().ASSEMBLY } ],
+            "faiTypeChoice":  [ { "id": 'P', "name": this.lang().PARTIAL }, { "id": 'F', "name": this.lang().FULL } ]
         };
     }
 

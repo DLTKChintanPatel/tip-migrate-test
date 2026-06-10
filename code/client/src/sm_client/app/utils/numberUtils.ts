@@ -29,4 +29,8 @@ export function formatNumberValue(formatType: string, maxFractionDigits: number)
     type: formatType,
             precision: maxFractionDigits
         };
-};
+}
+
+export function isValidNumber(field: any): boolean {
+    return field === 0 || !!field;
+}

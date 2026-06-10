@@ -4,7 +4,7 @@
         <div class="col-xs-12">
             <tip-query-builder 
                 [queryBuilderConfig]="queryArg" 
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [quickFindQuery]="domain.qfQuery"
                 (query)="queryFomQueryBuilder($event)"
                 (clearQuery)="clearQuery()">
@@ -19,7 +19,7 @@
                 [results]="tmTrainingClassListData" 
                 [stateGenericName]="tmTrainingClassListGenericName"
                 [gridHelper]="tmTrainingClassListGridHelper"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>   
         </div>
     </div>

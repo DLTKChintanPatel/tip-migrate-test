@@ -6,8 +6,8 @@
                 {{scope.warnClock}}
             </div>
             <div class="modal-footer">
-                <button id='clockONOFFhandlerButton1' type="button" class="btn btn-primary" (click)="scope.clockOffYes()" attr.title="{{scope?.vari?.[0]?.YES }}"><div class="fixed-length" style="width: 30px;">{{scope?.vari?.[0]?.YES }}</div></button>
-                <button id='clockONOFFhandlerButton2' type="button" class="btn btn-primary" (click)="scope.clockOffNo()" attr.title="{{scope?.vari?.[0]?.NO }}"><div class="fixed-length" style="width: 30px;">{{scope?.vari?.[0]?.NO }}</div></button>
+                <button id='clockONOFFhandlerButton1' type="button" class="btn btn-primary" (click)="scope.clockOffYes()" attr.title="{{scope?.lang()?.YES }}"><div class="fixed-length" style="width: 30px;">{{scope?.lang()?.YES }}</div></button>
+                <button id='clockONOFFhandlerButton2' type="button" class="btn btn-primary" (click)="scope.clockOffNo()" attr.title="{{scope?.lang()?.NO }}"><div class="fixed-length" style="width: 30px;">{{scope?.lang()?.NO }}</div></button>
             </div>
         </div>
     </div>

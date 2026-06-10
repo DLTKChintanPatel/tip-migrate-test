@@ -46,7 +46,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     domain: ContractToLocationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     multiSelectLocationFindForm: boolean;
     relationDataEdited: boolean;
     contractToLocCodeRelGridContainer: string;
@@ -115,7 +114,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.contractToLocCodeRelGridContainer);
-        gridConfig.columns = this.contractToLocationRelationLocationCodeService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.contractToLocationRelationLocationCodeService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -233,7 +232,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     }
 
     deleteLocationCodeRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -353,7 +352,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
                 }
                 params.contract = lodash.get(this.domain, 'currentSelectedRecord.contract');
             } else {
-                this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_LOCATION_CODE, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.lang().ENTER_VALID_LOCATION_CODE, MESSAGE_DIALOG_BOX.OK);
                 exists = true;
             }
         }
@@ -374,7 +373,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
             this.contractToLocationRelationLocationCodeService.saveContractToLocationCode(params).subscribe(data => {
                 if (data.message) {
                     if (data.message == "ENTER_VALID_LOCATION_CODE") {
-                        this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_LOCATION_CODE, MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.lang().ENTER_VALID_LOCATION_CODE, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gcontractLocationRelPk != 0) {
                             this.loadContractToLocationData();
                             this.clearFlags();
@@ -469,7 +468,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

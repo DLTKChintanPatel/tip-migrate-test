@@ -11,6 +11,14 @@ public class SmtpConnectionTestRequestDTO extends BaseRequestDTO {
     private boolean smtpUserAuth;
     private boolean smtpUseTls;
 
+    // OAuth fields — populated only when AuthMethod is OAUTH
+    // oauthClientSecret arrives as plain text from the UI;
+    // it is encrypted server-side before being used or stored
+    private String oauthProvider;
+    private String oauthClientId;
+    private String oauthClientSecret;
+    private String oauthTenantId;
+
     public String getSmtpServer() {
         return smtpServer;
     }
@@ -57,5 +65,37 @@ public class SmtpConnectionTestRequestDTO extends BaseRequestDTO {
 
     public void setSmtpUseTls(boolean smtpUseTls) {
         this.smtpUseTls = smtpUseTls;
+    }
+
+    public String getOauthProvider() {
+        return oauthProvider;
+    }
+
+    public void setOauthProvider(String oauthProvider) {
+        this.oauthProvider = oauthProvider;
+    }
+
+    public String getOauthClientId() {
+        return oauthClientId;
+    }
+
+    public void setOauthClientId(String oauthClientId) {
+        this.oauthClientId = oauthClientId;
+    }
+
+    public String getOauthClientSecret() {
+        return oauthClientSecret;
+    }
+
+    public void setOauthClientSecret(String oauthClientSecret) {
+        this.oauthClientSecret = oauthClientSecret;
+    }
+
+    public String getOauthTenantId() {
+        return oauthTenantId;
+    }
+
+    public void setOauthTenantId(String oauthTenantId) {
+        this.oauthTenantId = oauthTenantId;
     }
 }

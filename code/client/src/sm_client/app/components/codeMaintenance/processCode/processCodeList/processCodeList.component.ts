@@ -32,7 +32,6 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
     domain: ProcessCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     processCodeGridContainer: string;
     processCodeGridGenericName: string;
     processCodeGridData: any[];
@@ -50,8 +49,6 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
         this.domain = processCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.processCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_CODE_GRID_CONTAINER;
         this.processCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_CODE_GRID_GENERIC_NAME;
     }
@@ -121,7 +118,7 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
 
     getListGridConfigs () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.processCodeGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.processCodeListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.processCodeListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 

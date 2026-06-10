@@ -2,17 +2,17 @@
 <!--Multiple operation clock off prompt-->
 <div class="modal2" id="multipleOperationClockOnWarning" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
-        <div class="modal-content" *ngIf="vari && vari[0]">
+        <div class="modal-content" *ngIf="lang()">
             <div class="modal-header">
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
-                        <h5>{{vari[0].YOU_ARE_CURRENTLY_CLOCKED_ON_TO_THE_FOLLOWING_OPERATIONS}}</h5>
-                        <h5>{{vari[0].DO_YOU_WISH_TO_CLOCK_OFF_THE_SELECTED_OPERATIONS_BELOW}}</h5>
+                        <h5>{{lang().YOU_ARE_CURRENTLY_CLOCKED_ON_TO_THE_FOLLOWING_OPERATIONS}}</h5>
+                        <h5>{{lang().DO_YOU_WISH_TO_CLOCK_OFF_THE_SELECTED_OPERATIONS_BELOW}}</h5>
                     </div>
                     <div class="col-md-4 col-sm-12"></div>
                     <div class="col-md-2 col-sm-12 pull-right">
-                        <button id='tipSfeMultiOpClockButton1' type="button" class="btn-sm btn-primary" (click)="closeMultiOpClockModal()">{{vari[0].NO}}</button>
-                        <button id='tipSfeMultiOpClockButton2' type="button" class="btn-sm btn-primary" (click)="clockOffSelectedRecords()">{{vari[0].YES}}</button>
+                        <button id='tipSfeMultiOpClockButton1' type="button" class="btn-sm btn-primary" (click)="closeMultiOpClockModal()">{{lang().NO}}</button>
+                        <button id='tipSfeMultiOpClockButton2' type="button" class="btn-sm btn-primary" (click)="clockOffSelectedRecords()">{{lang().YES}}</button>
                     </div>
                 </div>
             </div>
@@ -21,10 +21,10 @@
                     <div class="col-md-12 col-sm-12">
                         <tip-grid
                             [gridContainer]="multipleOperationClockOnWarningGridContainer"
-                            [gridConfig]="multipleOperationClockOnWarningGridConfig" 
-                            [results]="multipleOperationClockOnWarningGridData"
+                            [gridConfig]="multipleOperationClockOnWarningGridConfig()"
+                            [results]="multipleOperationClockOnWarningGridData()"
                             [stateGenericName]="multipleOperationClockOnWarningGridGenericName"
-                            [lang]="vari[0]">
+                            [lang]="lang()">
                         </tip-grid>
                     </div>
                 </div>

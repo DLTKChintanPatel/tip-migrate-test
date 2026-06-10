@@ -30,12 +30,12 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
     }
 
     recordChanged() {
-        if (!this.domain.newRecord && this.hasPlanRevisionOrApprovalStatusChanged()) {
+        if (!this.domain.newRecord() && this.hasPlanRevisionOrApprovalStatusChanged()) {
             this.cancelChanges();
             return;
         }
-        this.domain.recordEdited = true;
-        if (!this.domain.newRecord && this.domain?.currentSelectedRecord?.planNumber > 0) {
+        this.domain.recordEdited.set(true);
+        if (!this.domain.newRecord() && this.domain?.currentSelectedRecord?.planNumber > 0) {
             this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
         }
     }
@@ -93,7 +93,7 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
                     if (index > -1) {
                         this.domain.manufacturingPlanListGridDataResult[index] = this.domain.currentSelectedRecord;
                     }
-                    this.domain.currentRecordIndex = index;
+                    this.domain.currentRecordIndex.set(index);
                 }
                 if (isRefreshRecord) {
                     this.domain.dispatchEvent('RECORD_REFRESHED');
@@ -121,7 +121,7 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
                 latestPlan.planRevision.toString(),
                 higherOreLower
             );
-            this.domain.isScreenReadOnly = true;
+            this.domain.isScreenReadOnly.set(true);
             this.domain.setDisableUpdatedPlanStatus(true);
             return true;
         }
@@ -131,7 +131,7 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
                 "MFG_PLAN_SAVED_PLAN_APPROVAL_STATUS_MISMATCH_MESSAGE",
                 latestPlan.planApprovalStatus
             );
-            this.domain.isScreenReadOnly = true;
+            this.domain.isScreenReadOnly.set(true);
             this.domain.setDisableUpdatedPlanStatus(true);
             return true;
         }

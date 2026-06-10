@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="taskPlanSubReport" pageWidth="555" pageHeight="842" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="226f821b-2893-4dac-9742-13a1dc95d2c8">
+	<parameter name="fmeStyle" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
 	<field name="item" class="java.lang.String"/>
+	<field name="operation" class="java.lang.String"/>
+	<field name="step" class="java.lang.String"/>
 	<field name="functions" class="java.lang.String"/>
 	<field name="requirements" class="java.lang.String"/>
 	<field name="failureMode" class="java.lang.String"/>
@@ -17,6 +20,7 @@
 				<reportElement positionType="Float" mode="Opaque" x="0" y="1" width="60" height="20" isPrintWhenDetailOverflows="true" backcolor="#8A8A8A" uuid="84b34e87-d973-486a-88ab-53af46e6fc07">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{fmeStyle} == null || !"PFMEA".equalsIgnoreCase($P{fmeStyle}.trim())]]></printWhenExpression>
 				</reportElement>
 				<box>
 					<pen lineWidth="0.75"/>
@@ -25,6 +29,34 @@
 					<font size="6" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Item"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="1" width="30" height="20" isPrintWhenDetailOverflows="true" backcolor="#8A8A8A" uuid="84b34e87-d973-486a-88ab-53af46e6fc08">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{fmeStyle} != null && "PFMEA".equalsIgnoreCase($P{fmeStyle}.trim())]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Operation"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="30" y="1" width="30" height="20" isPrintWhenDetailOverflows="true" backcolor="#8A8A8A" uuid="84b34e87-d973-486a-88ab-53af46e6fc09">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{fmeStyle} != null && "PFMEA".equalsIgnoreCase($P{fmeStyle}.trim())]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Step"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="60" y="1" width="106" height="20" isPrintWhenDetailOverflows="true" backcolor="#8A8A8A" uuid="9eb10c62-648f-488f-b6e6-2f049e3ff3fe">
@@ -108,6 +140,7 @@
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="0" y="0" width="60" height="15" isPrintWhenDetailOverflows="true" uuid="31a75538-7f6d-45bd-8506-9389f8124bea">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{fmeStyle} == null || !"PFMEA".equalsIgnoreCase($P{fmeStyle}.trim())]]></printWhenExpression>
 				</reportElement>
 				<box>
 					<pen lineWidth="0.25"/>
@@ -116,6 +149,32 @@
 					<font size="6"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{item}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="0" width="30" height="15" isPrintWhenDetailOverflows="true" uuid="31a75538-7f6d-45bd-8506-9389f8124beb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{fmeStyle} != null && "PFMEA".equalsIgnoreCase($P{fmeStyle}.trim())]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{operation}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="30" y="0" width="30" height="15" isPrintWhenDetailOverflows="true" uuid="31a75538-7f6d-45bd-8506-9389f8124bec">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{fmeStyle} != null && "PFMEA".equalsIgnoreCase($P{fmeStyle}.trim())]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{step}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="60" y="0" width="106" height="15" isPrintWhenDetailOverflows="true" uuid="5ff69601-a5d8-4d51-9913-6cbd48830a5d">

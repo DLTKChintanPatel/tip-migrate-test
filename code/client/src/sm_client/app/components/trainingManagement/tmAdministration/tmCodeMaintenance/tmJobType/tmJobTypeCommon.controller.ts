@@ -60,7 +60,7 @@ export class TmJobTypeCommonController extends BaseComponentController {
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
                     // DUPLICATE_RECORD_IN_OTHER_BU
-                    message = message.replace("%1%", this.vari[0].JOB_CODE);
+                    message = message.replace("%1%", this.lang().JOB_CODE);
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.currentSelectedRecord = data.jobTypeRecord;

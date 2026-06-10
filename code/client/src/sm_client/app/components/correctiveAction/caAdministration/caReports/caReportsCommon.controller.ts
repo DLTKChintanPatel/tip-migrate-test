@@ -37,7 +37,7 @@ export class CaReportsCommonController extends BaseComponentController {
         return firstValueFrom(this.caReportsService.getCaTypesForReport(params)).then(data => {
             // TODO: Fix hlog usage - $log.info( 'Received: ', data );
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 return Promise.resolve(false);
             } else {
@@ -50,7 +50,7 @@ export class CaReportsCommonController extends BaseComponentController {
 
     validateDates(dateFrom, dateTo, focusId) {
         if (this.validateDateRange(dateFrom, dateTo) < 0) {
-            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $(focusId).trigger('focus');
             });
             return false;

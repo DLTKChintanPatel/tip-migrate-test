@@ -62,10 +62,6 @@ export class IpTypeParamsActivation extends IpTypeParamsCommonController impleme
             document.getElementById("typeCodeFld").focus();
         }, 500);
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
-
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.displayRevisedDate();
         });

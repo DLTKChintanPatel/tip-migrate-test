@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, AfterViewInit, ChangeDetectionStrategy, signal, ChangeDetectorRef } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiClauseListService } from './riClauseList.service';
 import {RiClauseDomain, RiClauseDomainEventTypes} from '../riClause.domain';
@@ -21,41 +21,56 @@ import { CommonModule } from '@angular/common';
     imports: [
         CommonModule,
         GenericCodeMaintenanceListComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RiClauseList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riClauseListService: RiClauseListService;
     domain: RiClauseDomain;
     angularDataService: AngularDataService;
-    vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<GClauseCode> = {};
-    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+
+    gridInfoSignal = signal<CodeMaintenanceGridInfo<GClauseCode>>({});
+    codeMaintenanceListComponent = viewChild(GenericCodeMaintenanceListComponent);
 
     constructor(riClauseListService: RiClauseListService, angularDataService: AngularDataService,
-        riClauseDomain: RiClauseDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        riClauseDomain: RiClauseDomain,
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router,
+        private cdr: ChangeDetectorRef) {
         super("riClauseList", angularDataService, navigationService, riClauseDomain, tipSharedService, router);
 
         this.riClauseListService = riClauseListService;
 
-        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_CLAUSE_GRID_CONTAINER;
-        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_CLAUSE_GRID_GENERIC_NAME;
-
         this.domain = riClauseDomain;
         this.angularDataService = angularDataService;
 
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
         super.onInit();
+        this.gridInfoSignal.update(info => ({
+            ...info,
+            gridContainer: GRID_CONTAINERS_GENERIC_NAMES.RI_CLAUSE_GRID_CONTAINER,
+            gridGenericName: GRID_CONTAINERS_GENERIC_NAMES.RI_CLAUSE_GRID_GENERIC_NAME
+        }));
+        this.subscribeToEventQueueService(this.appDomain, 'UPDATE_LANG', () => {
+            this.prepareGridInfo();
+        });
     }
-    
+
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GClauseCode, RiClauseDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.riClauseListService.getListGridColumns(this.vari[0]), 
-            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+        this.prepareGridInfo();
+    }
+
+    prepareGridInfo(): void {
+        const listComp = this.codeMaintenanceListComponent();
+        if (listComp) {
+            this.gridInfoSignal.set(GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GClauseCode, RiClauseDomainEventTypes>(
+                this.gridInfoSignal(), this.angularDataService, this.domain,
+                listComp.changeSelectedRow.bind(listComp),
+                this.riClauseListService.getListGridColumns(this.lang()),
+                listComp.navToTab.bind(listComp)));
+            this.cdr.markForCheck();
+        }
     }
 
     ngOnDestroy(): void {

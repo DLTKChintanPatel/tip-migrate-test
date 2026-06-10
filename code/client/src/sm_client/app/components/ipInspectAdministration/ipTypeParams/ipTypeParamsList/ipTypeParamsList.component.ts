@@ -67,7 +67,6 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
         this.qyeryButton = false;
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.ipTypeParamsListGridConfig = this.listGetGridConfig();
         });
 
@@ -125,7 +124,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
 
     listGetGridConfig( ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ipTypeParamsListGridContainer);
-        gridConfig.columns = this.ipTypeParamsListService.getIpTypeListGridColumns( this.vari[0] );
+        gridConfig.columns = this.ipTypeParamsListService.getIpTypeListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

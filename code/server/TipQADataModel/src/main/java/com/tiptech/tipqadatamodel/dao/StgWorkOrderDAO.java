@@ -268,12 +268,12 @@ public class StgWorkOrderDAO extends BaseDAO{
 
         Subquery<Integer> subquery = criteria.subquery(Integer.class);
         Root<GRouteCode> subRoot = subquery.from(GRouteCode.class);
-        subquery.select(builder.max(subRoot.get("routeRev")));
+        subquery.select(builder.max(subRoot.get("auditTrailRevision")));  // TFS-2434522: Renamed from "routeRev" to match GRouteCode entity property
 
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         predicates.add(builder.equal(root.get("routeCode"), routeCodeSn));
-        predicates.add(builder.equal(root.get("routeRev"), subquery));
+        predicates.add(builder.equal(root.get("auditTrailRevision"), subquery));  // TFS-2434522: Renamed from "routeRev" to match GRouteCode entity property
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 

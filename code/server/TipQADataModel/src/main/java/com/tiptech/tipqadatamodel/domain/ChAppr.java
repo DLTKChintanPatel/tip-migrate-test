@@ -28,6 +28,8 @@ public class ChAppr  extends DomainBase {
      private Date datetimeAppr;
      private String approvalStatus;
      private String linkedApprGroup;
+     private String apprRejectReason;
+     private Long apprRejectCommentMtsn;
 
     public ChAppr() {
         super();
@@ -104,6 +106,22 @@ public class ChAppr  extends DomainBase {
     
     public void setLinkedApprGroup(String linkedApprGroup) {
         this.linkedApprGroup = linkedApprGroup;
+    }
+
+    public String getApprRejectReason() {
+        return apprRejectReason;
+    }
+
+    public void setApprRejectReason(String apprRejectReason) {
+        this.apprRejectReason = apprRejectReason;
+    }
+
+    public Long getApprRejectCommentMtsn() {
+        return apprRejectCommentMtsn;
+    }
+
+    public void setApprRejectCommentMtsn(Long apprRejectCommentMtsn) {
+        this.apprRejectCommentMtsn = apprRejectCommentMtsn;
     }
 
 }
