@@ -240,7 +240,11 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     }
 
     shouldClear(userData: any): boolean {
-        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
+        // Clear when the BU is unknown (singleton never initialized for this user) or
+        // differs from the one the cached state belongs to. This is what wipes the
+        // stale NC list/index/selection on a CBU switch (e.g. OTH -> MSD) before the
+        // auto lockStatusCheck in ncList.ngAfterViewInit can fire on a wrong-BU row.
+        return (!userData || !this.userData || this.userData.businessUnit !== userData.businessUnit);
     }
 
     clearSelectedData() {
@@ -270,6 +274,10 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
         this.updateTcModalRecord = {};
         this.currentNcRecordIndex.set(0);
         this.currentGridResults.set([]);
+        // Reset the cached query so a stale query from the previous BU does not
+        // auto-execute on the next NC List load (ncList.loadListGridBasedOnPreviousActions),
+        // which would lock-check the prior BU's first record after a CBU switch (Bug 2603931).
+        this.lastQuery = null;
         this.selectedListRow.set(null);
         this.processEnabled.set(false);
         this.reassignEnabled.set(false);

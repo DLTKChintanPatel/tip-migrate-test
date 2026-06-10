@@ -357,6 +357,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     ngOnInit(): void {
 
+        // Record the current BU on the (singleton) domain so the next component
+        // construction's baseComponent.controller shouldClear()/clear() can detect a
+        // CBU switch (e.g. OTH -> MSD) and wipe the cached NC list/index/selection
+        // before ncList.ngAfterViewInit auto-runs lockStatusCheck on a wrong-BU row.
+        // Mirrors the pattern every ncAdministration component already follows.
+        this.domain.onBusinessUnitUpdated(this.userData);
+
         this.domain.isShopFloorNc.set(this.tipSharedService.stateInfoService.getCurrentState().includes('shopfloorexecution'));
         // for standalone this should always be true, from external need to set according to their rules
         this.domain.externalCreateFlag.set((!this.domain.isShopFloorNc()));
