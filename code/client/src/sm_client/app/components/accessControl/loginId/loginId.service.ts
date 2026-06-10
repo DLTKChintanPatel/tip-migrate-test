@@ -83,6 +83,10 @@ export class LoginIdService {
         );
     }
 
+    returnLanguage() {
+        return this.angularDataService.returnLanguage();
+    }
+
     getUser() {
         return this.angularDataService.getUser();
     }

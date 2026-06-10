@@ -1,6 +1,6 @@
 // // 'use strict';
 import BaseComponentController from '../../../baseComponent.controller';
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild, effect } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -28,38 +28,33 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GPlanAppr } from 'src/sm_client/app/common/dataservice/domain/gPlanAppr.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommon.controller';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
 	selector: 'md-manufacturing-plan-approval',
     templateUrl: './mdManufacturingPlanApproval.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        DxCheckBoxModule,
-        GridComponent,
+        DxCheckBoxModule,        GridComponent,
         FormsModule,
         TipAttachmentBarComponent,
         ReassigneeFindFormComponent
-    ],
-})
+    ],})
 export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanApprovalService: MdManufacturingPlanApprovalService;
-    readonly refreshDataSource = signal<number>(0);
-    readonly gaApprovalsGridContainer = signal<string>('mfgPlanApprovalsGridContainer');
-    readonly gaListConfigGenericName = signal<string>('mfgPlanApprovalsGridContainerName');
-    gaApprovalsgridCanEdit = signal<boolean>(false);
-    isAllApproved = signal<boolean>(false);
-    isAllNotPlanItemSelected = signal<boolean>(false);
-    checkDisabled = signal<boolean>(false);
+    gaApprovalsGridContainer: string;
+    gaListConfigGenericName: string;
+    gaApprovalsgridCanEdit: boolean;
+    isAllApproved: boolean;
+    isAllNotPlanItemSelected: boolean;
+    checkDisabled: boolean;
     domain: MdManufacturingPlanDomain;
     sfeSetup: SfePwadmin;
     angularDataService: AngularDataService;
     planRevision: any;
     planNumber: any;
-    ApprUserName = signal<any>(null);
+    ApprUserName: any;
     planItem: string;
     businessUnit: any;
     itemValue: any;
@@ -68,41 +63,44 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     revision: any;
     planApprovalStatus: any;
     planApprovalType: any;
-    viewOnly = signal<boolean>(false);
-    dateCompleted: any;  // Readonly display field
-    whoModified: any;  // Readonly display field
-    commentsAttachSettings = signal<TipAttachmentSettings | null>(null);
-    authorizedOnly = signal<boolean>(false);
-    selectedRowDataList = signal<any[]>([]);
-    memoText: string;  // DevExtreme HTML editor with two-way binding
-    gaApprovalsGridData = signal<GPlanAppr[]>([]);
+    viewOnly: boolean;
+    dateCompleted: any;
+    whoModified: any;
+    commentsAttachSettings: TipAttachmentSettings;
+    authorizedOnly: boolean;
+    selectedRowDataList: any[];
+    memoText: string;
+    gaApprovalsGridData: GPlanAppr[];
     planAccessType: string;
-    gaApprovalsGridConfig = signal<any>(null);
-    gaApprovalsGridComponent = viewChild<GridComponent>('gaApprovalsGridComponent');
-    gaApprovalsGridHelper = signal<GridHelper | null>(null);
+    gaApprovalsGridConfig: any;
+    @ViewChild('gaApprovalsGridComponent') gaApprovalsGridComponent: GridComponent;
+    gaApprovalsGridHelper: GridHelper;
     gaRowData: any[] & Promise<any[]>;
     selectedRowData: any[] & Promise<any[]>;
     messageDialogBoxService: MessageDialogBoxService;
-    addApprovalGrp = signal<boolean>(false);
+    addApprovalGrp: boolean;
     currentSelectedIndex: number;
     nextStatus: any;
-    ApprPassword = signal<any>(null);
-    validatedApproverLoginId: any = null;
-    memoTextModal: string;  // DevExtreme HTML editor with two-way binding
-    displayDetail = signal<boolean>(false);
-    reassigneeFindFormRef = viewChild(ReassigneeFindFormComponent);
-    reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    memoTextModalContainer = viewChild<DxHtmlEditorComponent>('memoTextModalContainer');
-    instructionsMemoContainer = viewChild<DxHtmlEditorComponent>('instructionsMemoContainer');
-    updateCommentsAttachmentBar = viewChild<TipAttachmentBarComponent>('updateCommentsAttachment');
-    updatecommentsAttachSettings = signal<TipAttachmentSettings | null>(null);
+    ApprPassword: any;
+    memoTextModal: string;
+    displayDetail: boolean;
+    @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
+    @ViewChild('memoTextModalContainer') memoTextModalContainer: DxHtmlEditorComponent;
+    @ViewChild('instructionsMemoContainer') instructionsMemoContainer: DxHtmlEditorComponent;
+    @ViewChild('updateCommentsAttachment') updateCommentsAttachmentBar: TipAttachmentBarComponent;
+    updatecommentsAttachSettings: TipAttachmentSettings;
     originalCommentAttachmentGrpAppr: number;
        
     constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
         super("mdManufacturingPlanApprovals", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, router);
         this.domain = mdManufacturingPlanDomain;
         this.mdManufacturingPlanApprovalService = mdManufacturingPlanApprovalService;
-        this.checkDisabled.set(true);
+        this.gaApprovalsGridContainer = 'mfgPlanApprovalsGridContainer';
+        this.gaListConfigGenericName = 'mfgPlanApprovalsGridContainerName';
+        this.gaApprovalsgridCanEdit = false;
+        this.isAllApproved = false;
+        this.isAllNotPlanItemSelected = false;
+        this.checkDisabled = true;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
 
@@ -119,60 +117,22 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         } else {
             this.sfeSetup = this.domain.sfeSetup;
         }
-
+        
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
-            this.viewOnly.set(true);
+            this.viewOnly = true;
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
             this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
-
-        // Setup effects for lazy-loaded components
-        effect(() => {
-            const component = this.reassigneeFindFormRef();
-            if (component) {
-                this.reassigneeFindForm.componentSetter(component);
-            }
-        }, { allowSignalWrites: true });
-
-        // Setup effect for grid initialization
-        effect(() => {
-            const gridRef = this.gaApprovalsGridComponent();
-            if (gridRef) {
-                this.gaApprovalsGridHelper.set(new GridHelper(
-                    this.angularDataService,
-                    this.gaApprovalsGridContainer(),
-                    this.gaListConfigGenericName(),
-                    gridRef.getGridInstance()
-                ));
-                this.gaApprovalsGridConfig.set(this.getApprovalsGridConfig());
-                this.loadGAApprovalsGrid();
-            }
-        }, { allowSignalWrites: true });
-
-        // Setup effects for HTML editors
-        effect(() => {
-            const editor = this.memoTextModalContainer();
-            if (editor && editor.instance) {
-                this.setMemoTextModalEditorConfig(editor);
-            }
-        }, { allowSignalWrites: true });
-
-        effect(() => {
-            const editor = this.instructionsMemoContainer();
-            if (editor && editor.instance) {
-                this.setinstructionsMemoEditorConfig(editor);
-            }
-        }, { allowSignalWrites: true });
     }
 
     ngOnInit() {
         super.onInit();
-        this.domain.routeScreenReadOnly.set(false);
+        this.domain.routeScreenReadOnly = false;
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
-        this.domain.isScreenReadOnly.set(this.domain?.currentSelectedRecord?.rStatus == 'I' || this.planAccessType != 'E' || this.domain.getDisableUpdatedPlanStatus());
+        this.domain.isScreenReadOnly = this.domain?.currentSelectedRecord?.rStatus == 'I' || this.planAccessType != 'E' || this.domain.getDisableUpdatedPlanStatus();
         this.activate();
     }
 
@@ -182,7 +142,10 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     ngAfterViewInit(): void {
         this.getLatestManufacturingPlan();
-        // Grid initialization and HTML editor config moved to effects in constructor
+        this.gaApprovalsGridHelper = new GridHelper(this.angularDataService, this.gaApprovalsGridContainer, this.gaListConfigGenericName, this.gaApprovalsGridComponent.getGridInstance()); 
+        this.loadGAApprovalsGrid();
+        this.setMemoTextModalEditorConfig();
+        this.setinstructionsMemoEditorConfig();
     }
 
     refreshParentData() {
@@ -217,7 +180,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     activate() {
         super.activate();
-        this.ApprUserName.set(this.userData.loginId);
+        this.ApprUserName = this.userData.loginId;
         if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
             this.planItem  = "PLAN HEADER";
             this.planNumber  = this.domain.currentSelectedRecord.planNumber;
@@ -229,17 +192,16 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             this.revision  = this.domain.currentSelectedRecord.auditRevision;
             this.planApprovalStatus  = this.domain.currentSelectedRecord.planApprovalStatus;
             this.planApprovalType = this.domain.currentSelectedRecord.planningApprovalType;
-            this.viewOnly.set(this.domain.isScreenReadOnly());
+            this.viewOnly = this.domain.isScreenReadOnly;
             this.dateCompleted = lodash.cloneDeep(this.angularDataService.dateToFrmtDateDetailedWithoutAmPm(this.parentObject.dateModified));
             this.whoModified = this.parentObject.whoModified;
             this.setAttachmentBars();
-            if (this.authorizedOnly() == null) {
-                this.authorizedOnly.set(false);
+            if (this.authorizedOnly == null) {
+                this.authorizedOnly = false;
             }
             this.memoText = "";
-            this.selectedRowDataList.set([]);
+            this.selectedRowDataList = [];
             this.loadCommentMemoText();
-            this.refreshDataSource.update(v => v + 1);
             this.originalCommentAttachmentGrpAppr = this.parentObject.attachGrpAppr;
 
             if (this.domain.currentSelectedRecord.planNumber > 0) {
@@ -250,7 +212,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     doOtherApprovalsHasStatus() {
         let flag = true;
-        this.gaApprovalsGridData().forEach(row => {
+        this.gaApprovalsGridData.forEach(row => {
             if (row.planItem != this.planItem && !row.planApprovalStatus) {
                 flag = false;
             }
@@ -259,7 +221,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     }
 
     isViewOnly() {
-        return this.viewOnly() || this.objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED" ||
+        return this.viewOnly || this.objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED" ||
                 this.planAccessType != 'E' || !this.domain.ifMfgPlanLatest();
     }
 
@@ -267,7 +229,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         let param = {
             "planNumber":     this.planNumber,
             "planRevision":   this.planRevision,
-            "authorizedOnly": this.authorizedOnly(),
+            "authorizedOnly": this.authorizedOnly,
             "businessUnit":   this.businessUnit
         };
 
@@ -278,17 +240,17 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
-                        let gridData: GPlanAppr[] = [];
-                        if (this.authorizedOnly() === true) {
+                        this.gaApprovalsGridData = [];
+                        if (this.authorizedOnly === true) {
                             for (let i = 0; i < data.gplanApprList.length; i++) {
                                 if (this.objectIsEmpty( data.gplanApprList[i].planApprovalStatus )) {
-                                    gridData.push(data.gplanApprList[i]);
+                                    this.gaApprovalsGridData.push(data.gplanApprList[i]);
                                 }
                             }
                         } else {
-                            gridData = data.gplanApprList ? data.gplanApprList : [];
+                            this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
                         }
-                        gridData = gridData.sort((a, b) => {
+                        this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => {
                             if (a.planRevision === b.planRevision) {
                                 if (a.planItem == b.planItem) {
                                     return 1;
@@ -299,55 +261,43 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                                 return -1;
                             }
                         });
-                        this.gaApprovalsGridData.set(gridData);
-                        this.gaApprovalsGridConfig.set(this.getApprovalsGridConfig());
-                        let dataGrid = this.gaApprovalsGridComponent()?.getGridInstance();
+                        this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari[0]);
+                        let dataGrid = this.gaApprovalsGridComponent.getGridInstance();
                         if (dataGrid && dataGrid.getCombinedFilter()) {
-                            this.gaApprovalsGridComponent()?.getGridInstance().clearFilter();
+                            this.gaApprovalsGridComponent.getGridInstance().clearFilter();
                             dataGrid.option('selection.mode', this.isViewOnly() ? 'none' : 'multiple');
                         }
-                        this.isAllApproved.set(this.doOtherApprovalsHasStatus());
-
-                        // Auto-select all filtered rows when Authority to Approve is on.
-                        if (this.authorizedOnly() === true && gridData.length > 0) {
-                            setTimeout(() => {
-                                let grid = this.gaApprovalsGridComponent()?.getGridInstance();
-                                if (grid && grid.getSelectedRowKeys().length === 0) {
-                                    grid.selectAll();
-                                }
-                            });
-                        }
+                        this.isAllApproved = this.doOtherApprovalsHasStatus();
                     }
                 });
         }
     }
 
     setSelectedRowDataList(data) {
-        this.selectedRowDataList.set(data ? data : []);
-        const selectedList = this.selectedRowDataList();
-        for (var i = 0; i < selectedList.length; i++) {
-            if (!this.isAllApproved() && selectedList[i].planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
-                this.isAllNotPlanItemSelected.set(true);
+        this.selectedRowDataList = data ? data : [];
+        for (var i = 0; i < this.selectedRowDataList.length; i++) {
+            if (!this.isAllApproved && this.selectedRowDataList[i].planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
+                this.isAllNotPlanItemSelected = true;
             } else {
-                let selectedFilter = selectedList.filter(function(rec) {
+                let selectedFilter = this.selectedRowDataList.filter(function(rec) {
                     return rec.planApprovalStatus == null;
                 });
-                let remainigFilter = this.gaApprovalsGridData() ? this.gaApprovalsGridData().filter(function(rec) {
+                let remainigFilter = this.gaApprovalsGridData ? this.gaApprovalsGridData.filter(function(rec) {
                     return rec.planApprovalStatus == null;
                 }) : [];
                 if (selectedFilter.length != remainigFilter.length) {
-                    this.isAllNotPlanItemSelected.set(false);
+                    this.isAllNotPlanItemSelected = false;
                     return;
                 } else {
-                    this.isAllNotPlanItemSelected.set(true);
+                    this.isAllNotPlanItemSelected = true;
                 }
             }
         }
     }
 
-    getApprovalsGridConfig() {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gaApprovalsGridContainer()); //Load default config from Grid Component
-        gridConfig.columns = this.mdManufacturingPlanApprovalService.getApprovalsGridColumns(this.lang());
+    getApprovalsGridConfig(vari) {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gaApprovalsGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.mdManufacturingPlanApprovalService.getApprovalsGridColumns(vari);
         gridConfig.columnAutoWidth = true;
         gridConfig.height = 300;
         let self = this;
@@ -355,23 +305,15 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             "mode": this.isViewOnly() ? 'none' : 'multiple'
         };
         
-        gridConfig.onCellClick = (e) => {
-            const cellEl = e.cellElement as HTMLElement | undefined;
-            const isSelectionCell = cellEl?.classList?.contains('dx-command-select');
-            if (e.data && e.rowType === 'data' && !isSelectionCell) {
-                e.component.selectRows(e.key, false);
-            }
-        };
-
         gridConfig.onSelectionChanged = (e) => {
             // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.setSelectedRowDataList(e.selectedRowsData);
             // this.selectedRowDataList.forEach(row => {
             //     if (!this.isAllApproved && row.planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
-            //         this.isAllNotPlanItemSelected.set(true);
+            //         this.isAllNotPlanItemSelected = true;
             //         return;
             //     } else {
-            //         this.isAllNotPlanItemSelected.set(false);
+            //         this.isAllNotPlanItemSelected = false;
             //     }
             // });
 
@@ -387,7 +329,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
-            var dataGrid = this.gaApprovalsGridComponent()?.getGridInstance();
+            var dataGrid = this.gaApprovalsGridComponent.getGridInstance();
             if (dataGrid) {
                 var keys = dataGrid.getSelectedRowKeys();
                 this.setSelectedRowDataList(keys);
@@ -405,8 +347,8 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             }
             $(e.rowElement).addClass('myRow').data('keyValue', e.key);
         };
-        gridConfig.stateStoring = this.gaApprovalsGridHelper().initGridStateStoring();
-        gridConfig.toolbar = this.gaApprovalsGridHelper().getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.gaApprovalsGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.gaApprovalsGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.rowDragging = {
             allowReordering: this.sfeSetup && this.sfeSetup.alwAddRequirement == "T" && !this.isViewOnly(),
             onReorder: this.handleApprovalReorder.bind(this),
@@ -417,31 +359,30 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     handleApprovalReorder(e: RowDraggingReorderEvent) {
         const visibleRows = e.component.getVisibleRows();
-        const targetIndex = this.gaApprovalsGridData().indexOf(visibleRows[e.toIndex].data);
-        const draggingIndex = this.gaApprovalsGridData().indexOf(e.itemData);
-        const draggingRowKey = this.gaApprovalsGridData()[draggingIndex];
-        const targetRowKey = this.gaApprovalsGridData()[targetIndex];
+        const targetIndex = this.gaApprovalsGridData.indexOf(visibleRows[e.toIndex].data);
+        const draggingIndex = this.gaApprovalsGridData.indexOf(e.itemData);
+        const draggingRowKey = this.gaApprovalsGridData[draggingIndex];
+        const targetRowKey = this.gaApprovalsGridData[targetIndex];
         let draggingSequence = draggingRowKey.asmntOrder;
         let targetSequence = targetRowKey.asmntOrder;
         let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
         let moveTo = lodash.cloneDeep( targetRowKey );
-        this.gaApprovalsGridData().forEach(row => {
+        this.gaApprovalsGridData.forEach(row => {
             if (row.asmntOrder > Math.min(targetSequence, draggingSequence) && row.asmntOrder < Math.max(targetSequence, draggingSequence)) {
                 row.asmntOrder += draggingDirection;
             }
         });
-        this.gaApprovalsGridData()[targetIndex].asmntOrder += draggingDirection;
-        this.gaApprovalsGridData()[draggingIndex].asmntOrder = moveTo.asmntOrder;
-        this.gaApprovalsGridData().splice(draggingIndex, 1);
-        this.gaApprovalsGridData().splice(targetIndex, 0, draggingRowKey);
-        this.gaApprovalsGridComponent()?.getGridInstance().refresh();
-        this.gaApprovalsGridComponent()?.getGridInstance().repaint();
+        this.gaApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
+        this.gaApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
+        this.gaApprovalsGridData.splice(draggingIndex, 1);
+        this.gaApprovalsGridData.splice(targetIndex, 0, draggingRowKey);
+        this.gaApprovalsGridComponent.getGridInstance().refresh();
+        this.gaApprovalsGridComponent.getGridInstance().repaint();
         this.sortApprovals();
         
     }
 
-    changeAuthority(event: any) {
-        this.authorizedOnly.set(event.value);
+    changeAuthority() {
         this.activate();
         this.loadGAApprovalsGrid();
     }
@@ -473,7 +414,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             }
         }
 
-        let message = this.lang().SETTING_THIS_PLAN_FOR_READY_FOR_APPROVAL_WARNING;
+        let message = this.vari[0].SETTING_THIS_PLAN_FOR_READY_FOR_APPROVAL_WARNING;
         const response = await this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
             if (!this.validateOperationStepsList(this.domain.mfgPlanReportOpStepGridData) ) {
@@ -486,7 +427,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                     return;
                 }
                 if (this.checkForOutdatedPlanAndlockRecord()) {
-                    this.viewOnly.set(true);
+                    this.viewOnly = true;
                     return;
                 }
                 this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
@@ -531,7 +472,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 if (this.checkForOutdatedPlanAndlockRecord()) {
-                    this.viewOnly.set(true);
+                    this.viewOnly = true;
                     return;
                 }
                 this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
@@ -556,50 +497,33 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         });
     }
 
-    isSelectedRowPlanHeader(): boolean {
-        const selectedList = this.selectedRowDataList();
-        return selectedList.length > 0 && selectedList.some(row => row.planItem === 'PLAN HEADER');
-    }
-
     addRequirement() {
         if (this.checkForOutdatedPlanAndlockRecord()) {
-            this.viewOnly.set(true);
+            this.viewOnly = true;
             return;
         }
         this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
-        this.addApprovalGrp.set(true);
-        this.reassigneeFindForm.loadComponent().then(component => component.showPersonApprovalFindForm());
+        this.addApprovalGrp = true;
+        this.reassigneeFindForm.showPersonApprovalFindForm();
     }
 
     createCAApprovalGroup(newWhoResp) {
-        const gridData = this.gaApprovalsGridData();
-        const seen = new Set<string>();
-        const approvalList = [];
-
-        for (const row of gridData) {
-            if (row.planItem === 'PLAN HEADER') continue;
-            const key = `${row.planItem}|${row.itemValue}|${row.specInstSn}`;
-            if (seen.has(key)) continue;
-            seen.add(key);
-
-            approvalList.push({
-                "planItem":     row.planItem,
-                "itemValue":    row.itemValue,
-                "specInstSn":   row.specInstSn,
-                "planNumber":   this.planNumber,
-                "planRevision": this.planRevision,
-                "businessUnit": this.businessUnit,
-                "revision":     row.revision || ("" + this.revision),
-                "approvedBy":   newWhoResp,
-            });
-        }
-
+        let newApproval = {
+            "planItem":     this.planItem,
+            "itemValue":    this.itemValue,
+            "specInstSn":   this.specInstSn,
+            "planNumber":   this.planNumber,
+            "planRevision": this.planRevision,
+            "businessUnit": this.businessUnit,
+            "revision":     "" + this.revision,
+            "approvedBy":   newWhoResp,
+        };
         let params = {
             "planNumber":         this.planNumber,
             "planRevision":       this.planRevision,
             "businessUnit":       this.businessUnit,
             "planApprovalStatus": "NULL",
-            "approvalList":       approvalList
+            "approvalList":       [ newApproval ]
         };
        // angular.element('#findAssigneeModel').modal('hide');
         hideModal("#findAssigneeModel");
@@ -619,24 +543,20 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     }
 
     validateApproval(status, index = 0) {
-        if (index == this.selectedRowDataList().length) {
+        if (index == this.selectedRowDataList.length) {
             this.markApprovalAs(status);
             return;
         }
         if (this.checkForOutdatedPlanAndlockRecord()) {
-            this.viewOnly.set(true);
+            this.viewOnly = true;
             return;
         }
         this.currentSelectedIndex = index;
         this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
-
-        // Use validated approver if available, otherwise use current user
-        let loginIdToValidate = this.validatedApproverLoginId ? this.validatedApproverLoginId : this.userData.loginId;
-
         let params = {
-            "loginid":            loginIdToValidate,
+            "loginid":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
-            "responsibleForAppr": this.selectedRowDataList()[this.currentSelectedIndex].approvedBy,
+            "responsibleForAppr": this.selectedRowDataList[this.currentSelectedIndex].approvedBy,
             "moduleName":         'SFE'
         };
         this.mdManufacturingPlanApprovalService.validateApprovedGrp(params)
@@ -656,14 +576,14 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     }
 
     changeAppr() {
-        if (!this.ApprUserName() && !this.ApprPassword()) {
+        if (!this.ApprUserName && !this.ApprPassword) {
             this.showWarningMessage("ENTER_VALID_LOGIN_AND_PASSWORD_COMBINATION_BEFORE_CONTINUING");
         } else {
             let params = {
-                "loginid":            this.ApprUserName(),
-                "passwd":             this.ApprPassword(),
+                "loginid":            this.ApprUserName,
+                "passwd":             this.ApprPassword,
                 "businessUnit":       this.userData.businessUnit,
-                "responsibleForAppr": this.selectedRowDataList()[this.currentSelectedIndex].approvedBy,
+                "responsibleForAppr": this.selectedRowDataList[this.currentSelectedIndex].approvedBy,
                 "userChanged":        true,
                 "moduleName":         'SFE'
             };
@@ -678,11 +598,8 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                         this.apprModelClear();
                     } else {
                         if (data.isValid == true) {
-                            this.validatedApproverLoginId = this.ApprUserName();
-                            // Clear only username and password, NOT validatedApproverLoginId
-                            this.ApprUserName.set(null);
-                            this.ApprPassword.set(null);
                             this.validateApproval(this.nextStatus, this.currentSelectedIndex + 1);
+                            this.apprModelClear();
                         } else {
                             this.apprModelClear();
                             showModal("#changeApprovalModel");
@@ -695,7 +612,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     markApprovalAs(status) {
         if (this.checkForOutdatedPlanAndlockRecord()) {
-            this.viewOnly.set(true);
+            this.viewOnly = true;
             return;
         }
         let message = "";
@@ -708,7 +625,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         }
         this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
         let uniqueResult = "";
-        uniqueResult = [ ... new Set(this.selectedRowDataList().map(row => row.approvedBy)) ].join(',');
+        uniqueResult = [ ... new Set(this.selectedRowDataList.map(row => row.approvedBy)) ].join(',');
         message = message.replace("%1%", uniqueResult);
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
@@ -726,15 +643,12 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             "planRevision":       this.planRevision,
             "planApprovalStatus": status,
             "businessUnit":       this.businessUnit,
-            "approvalList":       this.selectedRowDataList(),
-            "validatedApproverLoginId": this.validatedApproverLoginId
+            "approvalList":       this.selectedRowDataList
         };
         this.mdManufacturingPlanApprovalService.createUpdatePlanApprovals(params).subscribe(data => {
             this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
             if (data.message) {
                 this.showWarningMessage(data.message);
-                // Clear on error too
-                this.validatedApproverLoginId = null;
             } else {
                 // let approved = false;
                 if (data.approvalList && data.approvalList.length) {
@@ -755,15 +669,12 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                 this.refreshParentData();
                 this.loadGAApprovalsGrid();
             }
-            // Clear the validated approver login ID after approval completes
-            this.validatedApproverLoginId = null;
         });
     }
 
     apprModelClear() {
-        this.ApprUserName.set(null);
-        this.ApprPassword.set(null);
-        this.validatedApproverLoginId = null;
+        this.ApprUserName = null;
+        this.ApprPassword = null;
     }
 
     loadCommentMemoText() {
@@ -786,7 +697,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     addMemoText() {
         if (this.checkForOutdatedPlanAndlockRecord()) {
-            this.viewOnly.set(true);
+            this.viewOnly = true;
             return;
         }
         this.setAttachmentBars();
@@ -796,7 +707,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     //attachement related changes
     saveComments() {
-        TipAttachmentBarComponent.saveAttachmentBars([ this.updateCommentsAttachmentBar() ]).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([ this.updateCommentsAttachmentBar ]).then(() => {
             let params = {
                 "approvalDescription": this.memoTextModal,
                 "planItem":            this.planItem,
@@ -824,35 +735,25 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     }
 
     updateDmWhereUsedList(): void {
-        const settings = this.updateCommentsAttachmentBar()?.settings();
-        this.updatecommentsAttachSettings.set({
-            ...settings,
-            prevAttachGrp: this.originalCommentAttachmentGrpAppr,
-            attachmentGrp: this.parentObject.attachGrpAppr,
-            planNumber: this.domain.currentSelectedRecord.planNumber,
-            planRevision: this.domain.currentSelectedRecord.planRevision
-        });
-
-        // Use new method with settings directly (avoids timing issues)
-        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.updatecommentsAttachSettings()],
-            this.updateCommentsAttachmentBar()?.attachmentService,
-            this.updateCommentsAttachmentBar()?.lang()
-        );
+        this.updateCommentsAttachmentBar.settings.prevAttachGrp = this.originalCommentAttachmentGrpAppr;
+        this.updateCommentsAttachmentBar.settings.attachmentGrp = this.parentObject.attachGrpAppr;
+        this.updateCommentsAttachmentBar.settings.planNumber = this.domain.currentSelectedRecord.planNumber;
+        this.updateCommentsAttachmentBar.settings.planRevision = this.domain.currentSelectedRecord.planRevision;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachmentBar]);
     }
 
     setWithUpdatedValue(data) {
         if (this.planItem == "PLAN HEADER" && data.gManufacturingPlan) {
             lodash.merge(this.domain.currentSelectedRecord, data.gManufacturingPlan);
             this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            this.domain.manufacturingPlanListGridData[this.domain.currentRecordIndex()] = this.domain.currentSelectedRecord;
-            this.domain.manufacturingPlanListGridDataResult[this.domain.currentRecordIndex()] = this.domain.currentSelectedRecord;
+            this.domain.manufacturingPlanListGridData[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
+            this.domain.manufacturingPlanListGridDataResult[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
             this.parentObject = this.domain.currentSelectedRecord;
         }
     }
 
     clearComments() {
-        TipAttachmentBarComponent.cancelAttachmentBars([ this.updateCommentsAttachmentBar() ]).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([ this.updateCommentsAttachmentBar ]).then(() => {
             this.memoTextModal = this.memoText;
             this.setOrignalCommentAttachGrpApprOnCancel();
             this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
@@ -860,15 +761,9 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     }
 
     setOrignalCommentAttachGrpApprOnCancel() {
-        const settings = this.commentsAttachSettings();
-        if (settings) {
-            settings.attachmentGrp = this.originalCommentAttachmentGrpAppr;
-        }
+        this.commentsAttachSettings.attachmentGrp = this.originalCommentAttachmentGrpAppr;
         this.parentObject.attachGrpAppr = this.originalCommentAttachmentGrpAppr;
-        const updateSettings = this.updatecommentsAttachSettings();
-        if (updateSettings) {
-            updateSettings.attachmentGrp = this.originalCommentAttachmentGrpAppr;
-        }
+        this.updatecommentsAttachSettings.attachmentGrp = this.originalCommentAttachmentGrpAppr;
         this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
     }
 
@@ -877,10 +772,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     }
 
     saveCommentAttachments(attachmentGrp) {
-        const settings = this.commentsAttachSettings();
-        if (settings) {
-            settings.attachmentGrp = attachmentGrp;
-        }
+        this.commentsAttachSettings.attachmentGrp = attachmentGrp;
         this.parentObject.attachGrpAppr = attachmentGrp;
     }
 
@@ -888,7 +780,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         let self = this;
         let sortApprovalsReqDto = {
             "businessUnit": this.userData.businessUnit,
-            "approvalList": this.gaApprovalsGridData().filter(row => row.planItem == this.planItem)
+            "approvalList": this.gaApprovalsGridData.filter(row => row.planItem == this.planItem)
         };
         this.mdManufacturingPlanApprovalService.sortApprovals(sortApprovalsReqDto)
             .subscribe((data) => {
@@ -955,10 +847,10 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     }
 
     toggleHeader() {
-        this.domain.displayDetail.set(!this.domain.displayDetail());
+        this.displayDetail = !this.displayDetail;
     }
 
-    setMemoTextModalEditorConfig(editor: DxHtmlEditorComponent){
+    setMemoTextModalEditorConfig(){
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.onContentReady = (e) => {
@@ -966,10 +858,10 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(editor, editorConfig);
+        setHtmlConfigToComponent(this.memoTextModalContainer, editorConfig);
     }
-
-    setinstructionsMemoEditorConfig(editor: DxHtmlEditorComponent){
+    
+    setinstructionsMemoEditorConfig(){
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.onContentReady = (e) => {
@@ -977,11 +869,11 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(editor, editorConfig);
+        setHtmlConfigToComponent(this.instructionsMemoContainer, editorConfig);
     }
 
     setAttachmentBars() {
-        this.commentsAttachSettings.set({
+        this.commentsAttachSettings = {
             "isViewOnly":          true,
             "moduleType":          'G',
             "canInsertAttachment": false,
@@ -991,9 +883,9 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             "businessUnit":        "",
             "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
             "viewingDoc":          false
-        });
+        };
 
-        this.updatecommentsAttachSettings.set({
+        this.updatecommentsAttachSettings = {
             "isViewOnly":          false,
             "moduleType":          'G',
             "canInsertAttachment": true,
@@ -1003,19 +895,19 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             "businessUnit":        "",
             "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
             "viewingDoc":          false
-        });
-
-        this.setupAttachBars(this.commentsAttachSettings());
-        this.setupAttachBars(this.updatecommentsAttachSettings());
+        };
+        
+        this.setupAttachBars(this.commentsAttachSettings);
+        this.setupAttachBars(this.updatecommentsAttachSettings);
     }
 
     canApprovePlan() {
         return this.isViewOnly() || this.planApprovalStatus != 'WAITING' 
-            || (this.planApprovalStatus == 'WAITING' && !this.isAllApproved() && !this.isAllNotPlanItemSelected());
+            || (this.planApprovalStatus == 'WAITING' && !this.isAllApproved && !this.isAllNotPlanItemSelected);
     }
 
     getApprovedBy(): String {
-        return this.selectedRowDataList()?.[this.currentSelectedIndex]?.approvedBy ?? "";
+        return this.selectedRowDataList?.[this.currentSelectedIndex]?.approvedBy ?? "";
     }
 
     cleanup(eventType, transitionInfo?) {

@@ -78,7 +78,8 @@ export class ChTypeRelProgramCodeComponent extends ChTypeCommonController implem
         this.domain.relationDataEdited = false;
         this.setEditingAccess();
 
-        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         
@@ -138,7 +139,7 @@ export class ChTypeRelProgramCodeComponent extends ChTypeCommonController implem
     }
 
     getGridConfig(): TipGridConfig<ChTypeToProgramCodeDTO> {
-        let gridColumns: Array<TipGridColumn> = this.relationService.getGridColumns(this.lang());
+        let gridColumns: Array<TipGridColumn> = this.relationService.getGridColumns(this.vari[0]);
         let gridConfig: TipGridConfig<ChTypeToProgramCodeDTO> = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ChTypeToProgramCodeDTO,
             ChTypeDomain, ChTypeRelProgramCodeService>(this, gridColumns, this.domain);
 

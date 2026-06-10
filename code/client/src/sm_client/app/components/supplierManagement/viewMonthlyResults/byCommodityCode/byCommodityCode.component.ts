@@ -14,7 +14,6 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supplierRating.model";
-import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'by-commodity-code',
@@ -30,6 +29,7 @@ export class ByCommodityCode extends ViewMonthlyResultsCommonController implemen
     angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
     navigationService: NavigationService;
+    vari: any[];
     viewMonthlyResultsService: ViewMonthlyResultsService;
     gridContainer: string;
     viewMonthCommodityGenericName: string;
@@ -49,20 +49,28 @@ export class ByCommodityCode extends ViewMonthlyResultsCommonController implemen
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
+
         this.gridContainer = "byCommodityCodeGridView";
         this.viewMonthCommodityGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_VIEWMONTH_BYCOMMODITY_GENERIC_NAME;
 
         this.displayCommodityCode = '';
+        let self = this;
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
+            self.vari = self.angularDataService.returnLanguage();
+        });  
     }
 
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.viewMonthCommodityGenericName, this.dataGrid.getGridInstance());
-        if (isObjectNullOrEmpty(this.lang())) {
-            this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                this.gridConfig = this.listGridConfig();
-            });
+        let self = this;
+        if (this.vari) {
+            this.gridConfig = this.listGridConfig(this.vari);
         } else {
-            this.gridConfig = this.listGridConfig();
+            this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
+                self.vari = self.angularDataService.returnLanguage();
+                self.gridConfig = self.listGridConfig(self.vari);
+            });
         }
     }
 
@@ -74,10 +82,10 @@ export class ByCommodityCode extends ViewMonthlyResultsCommonController implemen
         super.onDestroy();
     }
 
-    listGridConfig() {
+    listGridConfig(vari) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
 
-        gridConfig['columns'] = this.byCommodityCodeService.getSupplierAndCommodityGridColumns(this.lang());
+        gridConfig['columns'] = this.byCommodityCodeService.getSupplierAndCommodityGridColumns(vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         let superOnContentReady = gridConfig['onContentReady'];

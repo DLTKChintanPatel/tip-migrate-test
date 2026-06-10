@@ -27,6 +27,7 @@ export class DefectToFactoryRelationList extends DefectToFactoryRelationCommonCo
     defectToFactoryRelationListService: DefectToFactoryRelationListService;
     domain: DefectToFactoryRelationDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -43,6 +44,8 @@ export class DefectToFactoryRelationList extends DefectToFactoryRelationCommonCo
 
         this.domain = defectToFactoryRelationDomain;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -53,7 +56,7 @@ export class DefectToFactoryRelationList extends DefectToFactoryRelationCommonCo
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, DefectToFactoryRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.defectToFactoryRelationListService.getListGridColumns(this.lang()), 
+            this.defectToFactoryRelationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

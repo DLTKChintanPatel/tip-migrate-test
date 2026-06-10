@@ -7,5 +7,4 @@ export interface SFEToolUsageRequestDTO {
     partNumber?: string;
     workOrder?: string;
     opcodeRevision?: number;
-    userBusinessUnit?: string;
 }

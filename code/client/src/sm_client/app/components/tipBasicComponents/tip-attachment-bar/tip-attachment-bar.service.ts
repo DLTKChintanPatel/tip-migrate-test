@@ -144,15 +144,15 @@ export class TipAttachmentBarService {
     })
   }
 
-  redirectToUrl(attachment: ExtendedTipAttachment, lang) {
+  redirectToUrl(attachment: ExtendedTipAttachment, vari) {
     if (this.isAttachmentWebLink(attachment)) {
       window.open(attachment.filename);
     } else {
-      this.copyToClipboard(attachment, lang);
+      this.copyToClipboard(attachment, vari);
     }
   }
 
-  copyToClipboard(attachment, lang) {
+  copyToClipboard(attachment, vari) {
     let textArea = document.createElement("textarea");
     document.body.appendChild(textArea);
     let filename = attachment.filename;
@@ -164,7 +164,7 @@ export class TipAttachmentBarService {
     document.execCommand("copy");
     document.body.removeChild(textArea);
 
-    this.messageDialogBoxService.show(filename, this.enums.MESSAGE_DIALOG_BOX.OK, lang.PATH_COPIED_TO_CLIPBOARD + ":");
+    this.messageDialogBoxService.show(filename, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].PATH_COPIED_TO_CLIPBOARD + ":");
   }
 
   downloadFileAsLegacy(aFile: ExtendedTipAttachment, settings: TipAttachmentSettings) { // not same
@@ -180,14 +180,7 @@ export class TipAttachmentBarService {
     form.encoding = "application/x-www-form-urlencoded";
 
     if (aFile.page != null) {
-      // Viewable docs (e.g. PDFs) open in a new tab at the requested page anchor.
       form.target = "_blank";
-    } else {
-      // Plain downloads must NOT submit in the main window: doing so initiates a
-      // top-level navigation and fires the browser's beforeunload handler, which
-      // pops a spurious "Leave site / unsaved changes" warning. Submitting into a
-      // hidden iframe keeps the download off the top-level document.
-      form.target = this.getOrCreateLegacyDownloadFrame().name;
     }
     if (!aFile.dmsn) {
       aFile.dmsn = 0;
@@ -218,35 +211,20 @@ export class TipAttachmentBarService {
     document.body.removeChild(form);
   }
 
-  // Reusable hidden iframe used as the submit target for plain (non-viewable)
-  // legacy downloads, so the download never navigates the top-level window.
-  private getOrCreateLegacyDownloadFrame(): HTMLIFrameElement {
-    const frameId = "tipLegacyDownloadFrame";
-    let iframe = document.getElementById(frameId) as HTMLIFrameElement;
-    if (!iframe) {
-      iframe = document.createElement("iframe");
-      iframe.id = frameId;
-      iframe.name = frameId;
-      iframe.style.display = "none";
-      document.body.appendChild(iframe);
-    }
-    return iframe;
-  }
-
-  async checkDmRecordBeforeDownload(attachment: ExtendedTipAttachment, lang) {
-    const header = lang.DOWNLOADING_DM_DOCUMENT;
+  async checkDmRecordBeforeDownload(attachment: ExtendedTipAttachment, vari) {
+    const header = vari[0].DOWNLOADING_DM_DOCUMENT;
     let messageAction = this.enums.MESSAGE_DIALOG_BOX.YESNO;
-    let message = null;
+    let message = null; 
     if (attachment.dmStatus == 'VD') {
-        message = lang.THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_OBSOLETE;
+        message = vari[0].THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_OBSOLETE;
       } else if (attachment.dmStatus == 'OBS') {
-        message = lang.THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_VOID;
+        message = vari[0].THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_VOID;
       } else if (attachment.docSuperseded == 'T') {
-        message = lang.THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_SUPERSEDED;
+        message = vari[0].THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_SUPERSEDED;
       } else if (attachment.dmsn && attachment.latestDmStatus != 'REL') {
-        message = lang.DM_DOCUMENT_NOT_RELEASED_WARN.replace('%1%', `${attachment.dmsn}`);
+        message = vari[0].DM_DOCUMENT_NOT_RELEASED_WARN.replace('%1%', `${attachment.dmsn}`);
     }
-
+    
     let action: any = this.enums.MESSAGE_DIALOG_BOX.YES;
     if(message) {
       action = await this.messageDialogBoxService.show(message, messageAction, header);
@@ -254,8 +232,8 @@ export class TipAttachmentBarService {
     return action == this.enums.MESSAGE_DIALOG_BOX.YES;
   }
 
-  async warmDmTemplate(lang) {
-    await this.messageDialogBoxService.show(lang.LINKED_DM_TEMPLATE_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK, lang.DOWNLOADING_LINKED_DM_TEMPLATE);
+  async warmDmTemplate(vari) {
+    await this.messageDialogBoxService.show(vari[0].LINKED_DM_TEMPLATE_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].DOWNLOADING_LINKED_DM_TEMPLATE);
   }
 
   async uploadSecuredFileSystemFile(aFile, existingAttachments: ExtendedTipAttachment[], settings: TipAttachmentSettings, next: (attachmentGrp: number) => any) {
@@ -286,7 +264,7 @@ export class TipAttachmentBarService {
 
   // code for uploading file
 
-  doAllTheFilesHaveAllowedTypes(fileList: TipAttachmentFileRef[], settings: TipAttachmentSettings, lang: any) {
+  doAllTheFilesHaveAllowedTypes(fileList: TipAttachmentFileRef[], settings: TipAttachmentSettings, vari: any[]) {
     if (settings.allowedFileTypes && settings.allowedFileTypes.length > 0) { // check if all of the files have allowed type
       let showExtensionWarning = false;
       fileList.forEach(file => {
@@ -296,16 +274,16 @@ export class TipAttachmentBarService {
       });
 
       if (showExtensionWarning) {
-        let message = settings.invalidFileMessage ? settings.invalidFileMessage : lang.SELECTED_FILE_TYPE_IS_NOT_ALLOWED_TO_UPLOAD_PLEASE_SELECT_ALLOWED_FILE_TYPES;
+        let message = settings.invalidFileMessage ? settings.invalidFileMessage : vari[0].SELECTED_FILE_TYPE_IS_NOT_ALLOWED_TO_UPLOAD_PLEASE_SELECT_ALLOWED_FILE_TYPES;
 
-        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, lang.ERROR + ":");
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].ERROR + ":");
         return false;
       }
     }
     return true;
   }
 
-  doAllTheFilesPassSizeLimit(fileList: TipAttachmentFileRef[], isImageOrVideo: boolean, settings: TipAttachmentSettings, lang: any) {
+  doAllTheFilesPassSizeLimit(fileList: TipAttachmentFileRef[], isImageOrVideo: boolean, settings: TipAttachmentSettings, vari: any[]) {
 
     let showAttachmentSizeWarning = false;
     let showingAttachmentWarningForSize = 0;
@@ -322,15 +300,15 @@ export class TipAttachmentBarService {
     if (showAttachmentSizeWarning) {
       let message;
       if (!isImageOrVideo) {
-        message = lang.FILE_SIZE_OF_THE_FILE_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE;
+        message = vari[0].FILE_SIZE_OF_THE_FILE_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE;
       } else {
-        message = lang.FILE_SIZE_OF_THE_IMAGE_VIDEO_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE;
+        message = vari[0].FILE_SIZE_OF_THE_IMAGE_VIDEO_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE;
       }
 
       let size = showingAttachmentWarningForSize;
       message = message.replace('%1%', `${Math.ceil(size / ONE_MEGABYTE)}`);
       message = message.replace('%2%', `${settings.maxAttachmentSize}`);
-      this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, lang.ERROR + ":");
+      this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].ERROR + ":");
       return false;
     }
     return true;
@@ -348,7 +326,7 @@ export class TipAttachmentBarService {
     fileRefList: TipAttachmentFileRef[],
     cameraAttachment: TipCameraAttachmentRef,
     settings: TipAttachmentSettings,
-    lang: any,
+    vari: any[],
     existingAttachments: ExtendedTipAttachment[],
     onSaveEachAttachment: SaveEachAttachmentResponse) {
     let fileRefExist = fileRefList && fileRefList.length > 0;
@@ -365,8 +343,8 @@ export class TipAttachmentBarService {
       fileList.push({ "name": cameraAttachment.name, "fileRef": cameraAttachment.fileData });
     }
 
-    if (!this.doAllTheFilesHaveAllowedTypes(fileList, settings, lang)
-      || !this.doAllTheFilesPassSizeLimit(fileList, isImageOrVideo, settings, lang)) {
+    if (!this.doAllTheFilesHaveAllowedTypes(fileList, settings, vari)
+      || !this.doAllTheFilesPassSizeLimit(fileList, isImageOrVideo, settings, vari)) {
       return;
     }
 
@@ -395,9 +373,9 @@ export class TipAttachmentBarService {
     });
 
     if (existingLinkedDmList.length) {
-      let existingLinkedDmWarning = lang.EXISTING_LINKED_DM || 'EXISTING_LINKED_DM';
+      let existingLinkedDmWarning = vari[0].EXISTING_LINKED_DM || 'EXISTING_LINKED_DM';
       existingLinkedDmWarning = existingLinkedDmWarning.replace('%1%', existingLinkedDmList.join('\n'));
-      await this.showGenericErrorInModal(existingLinkedDmWarning, lang);
+      await this.showGenericErrorInModal(existingLinkedDmWarning, vari);
       fileList = tempFileList;
     }
 
@@ -405,9 +383,9 @@ export class TipAttachmentBarService {
 
     if (showExistingFileWarning) {
       existingFileWarningPromise = this.messageDialogBoxService.show(
-        lang.EXISTING_ATTACHMENT_WITH_NAME_ALREADY_EXISTS_DO_YOU_WISH_TO_UPDATE_IT,
+        vari[0].EXISTING_ATTACHMENT_WITH_NAME_ALREADY_EXISTS_DO_YOU_WISH_TO_UPDATE_IT,
         this.enums.MESSAGE_DIALOG_BOX.YESNO,
-        lang.WARNING + ":")
+        vari[0].WARNING + ":")
         .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
     }
 
@@ -415,13 +393,13 @@ export class TipAttachmentBarService {
       if (allowUpdate) {
 
         if (newFileNamesCount > 0) { // we need to do Proprietary check for the new files
-          this.doProprietaryCheck(settings, lang)
+          this.doProprietaryCheck(settings, vari)
             .then(proprietary => {
               this.updateAttachmentDTOForEachFile(fileList, proprietary);
-              this.uploadFileRefList(fileList, settings, lang, onSaveEachAttachment)
+              this.uploadFileRefList(fileList, settings, vari, onSaveEachAttachment)
             })
         } else {
-          this.uploadFileRefList(fileList, settings, lang, onSaveEachAttachment)
+          this.uploadFileRefList(fileList, settings, vari, onSaveEachAttachment)
         }
       }
     });
@@ -429,18 +407,18 @@ export class TipAttachmentBarService {
 
   uploadFileRefList(fileRefList: TipAttachmentFileRef[],
     settings: TipAttachmentSettings,
-    lang: any,
+    vari: any[],
     onSaveEachAttachment: SaveEachAttachmentResponse) { // will upload one file at a time
     if (fileRefList && fileRefList.length > 0) {
       let fileObj = fileRefList.pop(); // stack; LIFO
       if (fileObj.attachmentDTO) {
         const attachmentUploadDTO = fileObj.attachmentDTO;
         attachmentUploadDTO.attachment = undefined;
-        this.uploadFile(attachmentUploadDTO, fileObj.fileRef, fileObj.name, settings, lang, onSaveEachAttachment).then((attachmentGrp) => {
+        this.uploadFile(attachmentUploadDTO, fileObj.fileRef, fileObj.name, settings, vari, onSaveEachAttachment).then((attachmentGrp) => {
           let newSettings = lodash.cloneDeep(settings);
           newSettings.attachmentGrp = attachmentGrp;
           newSettings.reuseAttachGrp = true;
-          this.uploadFileRefList(fileRefList, newSettings, lang, onSaveEachAttachment);
+          this.uploadFileRefList(fileRefList, newSettings, vari, onSaveEachAttachment);
         });
       }
     }
@@ -450,7 +428,7 @@ export class TipAttachmentBarService {
     attachmentFile: File,
     fileName: string,
     settings: TipAttachmentSettings,
-    lang: any,
+    vari: any[],
     onSaveEachAttachment: SaveEachAttachmentResponse) {
     attachmentUploadDTO.moduleType = settings.moduleType;
     if (!attachmentUploadDTO.updateKind) {
@@ -474,7 +452,7 @@ export class TipAttachmentBarService {
           onSaveEachAttachment(this.convertUploadRequestToExtendedAttachment(attachmentUploadDTO));
           return attachmentUploadDTO.attachmentGrp;
         } else {
-          this.showGenericErrorInModal(response.body.message, lang);
+          this.showGenericErrorInModal(response.body.message, vari);
           return 0;
         }
       });
@@ -509,19 +487,19 @@ export class TipAttachmentBarService {
     }
   }
 
-  doProprietaryCheck(settings: TipAttachmentSettings, lang: any) {
+  doProprietaryCheck(settings: TipAttachmentSettings, vari: any[]) {
     if (settings.allowProprietary && settings.canShowProprietary) {
       return this.messageDialogBoxService.show(
-        lang.IS_THIS_ATTACHMENT_CONSIDERED_PROPRIETARY_OR_EXPORT_CONTROLLED,
+        vari[0].IS_THIS_ATTACHMENT_CONSIDERED_PROPRIETARY_OR_EXPORT_CONTROLLED,
         this.enums.MESSAGE_DIALOG_BOX.YESNO,
-        lang.WARNING + ":"
+        vari[0].WARNING + ":"
       ).then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES ? "T" : "F");
     }
     return Promise.resolve("F")
   }
 
-  showGenericErrorInModal(message: string, lang): Promise<string> {
-    return this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, lang.ERROR + ":")
+  showGenericErrorInModal(message: string, vari): Promise<string> {
+    return this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].ERROR + ":")
   }
 
   updateDmWhereUsedList(params: DmWhereUsedRequestDTO): Observable<BaseDTO> {

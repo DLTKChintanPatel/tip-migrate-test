@@ -42,7 +42,7 @@ export class GtMasterRevisionHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'category',
-                "caption":   lang.ASSET_CATEGORY
+                "caption":   lang.CATEGORY_CODE
             },
 
             {
@@ -131,7 +131,7 @@ export class GtMasterRevisionHistoryService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'calUses',
+                "dataField": 'totalNumUses',
                 "caption":   lang.USES_SINCE_LAST_CALIBRATION_INSPECTION
             },
             {

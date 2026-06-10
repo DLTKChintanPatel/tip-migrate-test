@@ -25,6 +25,7 @@ export class LocationCodeList extends BaseComponentController implements OnInit,
     locationCodeListService: LocationCodeListService;
     domain: LocationCodeDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GBinLocationCodes> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -40,6 +41,7 @@ export class LocationCodeList extends BaseComponentController implements OnInit,
 
         this.domain = locationCodeDomain;
         this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +52,7 @@ export class LocationCodeList extends BaseComponentController implements OnInit,
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GBinLocationCodes, LocationCodeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.locationCodeListService.getListGridColumns(this.lang()), 
+            this.locationCodeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

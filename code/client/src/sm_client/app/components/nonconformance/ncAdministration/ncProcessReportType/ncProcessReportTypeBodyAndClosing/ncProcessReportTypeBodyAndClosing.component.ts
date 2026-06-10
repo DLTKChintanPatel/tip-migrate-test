@@ -37,6 +37,8 @@ export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommon
     domain: NcProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
+
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) closeZoomMemoFormComponent: TipZoomMemoFormComponent;

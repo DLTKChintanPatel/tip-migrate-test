@@ -13,15 +13,13 @@ import { GSamplePlansDTO } from 'src/sm_client/app/common/dataservice/dto/gSampl
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 @Component({
     selector: 'sample-method-form-view',
     templateUrl: './sampleMethodFormView.html',
     standalone: true,
     imports: [
         GenericCodeMaintenanceFormViewComponent,
-        FormsModule,
-        TipTrueFalseValueDirective
+        FormsModule
     ]
 })
 export class SampleMethodFormView extends BaseComponentController implements OnInit, OnDestroy {
@@ -32,6 +30,7 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
     navigationService: NavigationService;
     newSampleMethodRecord: GSamplePlansDTO;
     record: GSamplePlansDTO;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -109,7 +108,7 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

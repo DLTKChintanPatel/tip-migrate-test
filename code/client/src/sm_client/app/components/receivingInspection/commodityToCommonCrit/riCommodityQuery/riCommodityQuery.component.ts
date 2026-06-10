@@ -34,6 +34,7 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 export class RiCommodityQuery extends BaseComponentController implements OnInit, OnDestroy {
     riCommodityQueryService: RiCommodityQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: CommodityToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -54,6 +55,7 @@ export class RiCommodityQuery extends BaseComponentController implements OnInit,
         this.domain = commodityToCommonCritDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.navigationService = tipSharedService.navigationService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

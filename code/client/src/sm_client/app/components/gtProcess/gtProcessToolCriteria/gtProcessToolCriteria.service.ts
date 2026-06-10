@@ -250,7 +250,7 @@ export class GtProcessToolCriteriaService {
                 "lookup" : {
                     "dataSource": function (options) {
                         let dataSourceConfiguration = {
-                            "store": self.actionList() ? self.actionList() : []
+                            "store": self.actionList ? self.actionList : []
                         };
                         return dataSourceConfiguration;
                     },
@@ -265,7 +265,7 @@ export class GtProcessToolCriteriaService {
                 "lookup" : {
                     "dataSource": function (options) {
                         let dataSourceConfiguration = {
-                            "store": self.findingList() ? self.findingList() : []
+                            "store": self.findingList ? self.findingList : []
                         };
                         return dataSourceConfiguration;
                     },
@@ -295,11 +295,7 @@ export class GtProcessToolCriteriaService {
                 "dataField": 'operationStatus',
                 "caption":   lang["CRITERIA_STATUS"],
                 "lookup" : {
-                    "dataSource": function (options) {
-                        return {
-                            "store": self.domain.operationStatusList ? self.domain.operationStatusList : []
-                        };
-                    },
+                    "dataSource":  self.domain.operationStatusList,
                     "valueExpr":   'statusCode',
                     "displayExpr": 'statusCode'
                 },

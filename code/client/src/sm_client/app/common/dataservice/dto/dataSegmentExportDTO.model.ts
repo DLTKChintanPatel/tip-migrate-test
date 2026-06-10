@@ -40,5 +40,4 @@ export interface DataSegmentExportDTO {
     startTime?: string;
     endTime?: string;
     elapsedTime?: number;
-    defaultSegmentLabel?: string;
 }

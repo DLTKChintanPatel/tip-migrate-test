@@ -54,6 +54,7 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
     domain: ConsumableTransactionDomain;
     messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
+    vari: any[];
     outTransactionGridContainer: string;
 	outTransactionGridGenericName: string;
     gridData: any[];
@@ -77,6 +78,7 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
         
         this.domain = consumableTransactionDomain;
         this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
         this.messageDialogBoxService = messageDialogBoxService;
         this.outTransactionService = outTransactionService;
         this.outTransactionGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CONSUMABLE_TRANSACTION_OUT_GRID_CONTAINER;
@@ -137,7 +139,7 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.outTransactionGridContainer);
-        gridConfig.columns = this.outTransactionService.getListGridColumns(this.lang());
+        gridConfig.columns = this.outTransactionService.getListGridColumns(this.vari[0]);
         gridConfig.paging = {
             "pageSize": 8
         };
@@ -307,10 +309,10 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
         let failList: string[] = [];
         let preventList: string[] = [];
         this.fieldLabels = {
-            "location":  this.lang().LOCATION_CODE,
-            "workOrder": this.lang().WORK_ORDER,
-            "project":   this.lang().PROJECT,
-            "contract":  this.lang().CONTRACT
+            "location":  this.vari[0].LOCATION_CODE,
+            "workOrder": this.vari[0].WORK_ORDER,
+            "project":   this.vari[0].PROJECT,
+            "contract":  this.vari[0].CONTRACT
         };
         for (let field in fails) {
             if (fails[field] == this.enums.VALIDATION_TYPE.VALIDATION || fails[field] == this.enums.VALIDATION_TYPE.NULL_ALLOW) {

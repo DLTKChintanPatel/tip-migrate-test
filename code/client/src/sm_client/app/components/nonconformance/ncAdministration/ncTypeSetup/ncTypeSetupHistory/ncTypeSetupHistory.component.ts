@@ -50,9 +50,10 @@ export class NcTypeSetupHistory extends NcTypeSetupCommonController implements O
         this.ncTypeHistoryList = [];
         this.ncTypeHistoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_HISTORY_LIST_GRID_CONTAINER;
         this.ncTypeHistoryListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_HISTORY_LIST_GRID_GENERIC_NAME;
-        this.gridColumns = this.ncTypeSetupHistoryService.getNcTypeHistoryListGridColumns(this.lang());
+        this.gridColumns = this.ncTypeSetupHistoryService.getNcTypeHistoryListGridColumns(this.vari[0]);
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.genericHistoryComponent.reloadHistoryGridConfig();
         });
 

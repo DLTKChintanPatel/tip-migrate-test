@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmJobToSkillRelationService } from './tmJobToSkillRelation.service';
 import { TmJobToSkillDomain } from '../tmJobToSkill.domain';
@@ -41,6 +41,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     domain: TmJobToSkillDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     readOnly: boolean;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -58,7 +59,6 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     tmJobToSkillRowData: TmJobCodeToSkillLevelRelationDetailsDTO[] & Promise<any[]>;
     moduleType: string;
     multipleRecordsInsert: boolean;
-    refreshDataSource = signal<number>(0);
 
     constructor(tmJobToSkillRelationService: TmJobToSkillRelationService,
         tmJobToSkillDomain: TmJobToSkillDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -180,7 +180,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
                 super.cleanup()
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -221,7 +221,6 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         this.editorPrepared = false;
         this.tmJobToSkillRelationListData = [];
         if (isObjectNullOrEmpty(this.domain.currentSelectedRecord)) {
-            this.refreshDataSource.update(v => v + 1);
             return;
         }
         if (!this.objectIsNullOrEmpty(this.domain.originalRelationData[this.domain.currentSelectedRecord.jobCode])) {
@@ -235,7 +234,6 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         this.domain.currentSelectedRelation = index > -1 ? this.tmJobToSkillRelationListData[index] : this.tmJobToSkillRelationListData[0];
         this.domain.currentSelectedRelation = this.domain.currentSelectedRelation ? this.domain.currentSelectedRelation : {};
         this.tmJobToSkillRelationGridConfig = this.getTmJobToSkillRelGridConfig();
-        this.refreshDataSource.update(v => v + 1);
     }
 
     changeSelectedRow() {
@@ -245,7 +243,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
 
     getTmJobToSkillRelGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tmJobToSkillRelationGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.tmJobToSkillRelationService.getListGridColumns(this.lang());
+        gridConfig.columns = this.tmJobToSkillRelationService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -519,7 +517,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         }
         let exist = relationList.some(item => this.tmJobToSkillRelationListData.some(item2 => item2.skillLevel == item.skillLevel));
         if (exist) {
-            let warningMessage = this.lang().A_DUPLICATE_SKILL_LEVEL_RECORD_EXIST;
+            let warningMessage = this.vari[0].A_DUPLICATE_SKILL_LEVEL_RECORD_EXIST;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }

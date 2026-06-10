@@ -25,6 +25,7 @@ export class CostWorkTypeList extends BaseComponentController implements OnInit,
     costWorkTypeListService: CostWorkTypeListService;
     domain: CostWorkTypeDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -41,6 +42,8 @@ export class CostWorkTypeList extends BaseComponentController implements OnInit,
 
         this.domain = costWorkTypeDomain;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -51,7 +54,7 @@ export class CostWorkTypeList extends BaseComponentController implements OnInit,
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, CostWorkTypeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.costWorkTypeListService.getListGridColumns(this.lang()), 
+            this.costWorkTypeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

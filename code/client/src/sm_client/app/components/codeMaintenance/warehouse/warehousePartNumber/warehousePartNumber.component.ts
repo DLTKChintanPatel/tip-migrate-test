@@ -41,6 +41,8 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
     domain: WarehouseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
+
     warehouseGridContainer: string;
     warehouseGenericName: string;
     selectedPartNumberRelations: any[];
@@ -62,6 +64,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
         this.domain = warehouseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngAfterViewInit(): void {
@@ -145,7 +148,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
     getListGridConfig() {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(self.warehouseGridContainer);
-        gridConfig.columns = self.warehousePartNumberService.getListGridColumns(this.lang());
+        gridConfig.columns = self.warehousePartNumberService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -284,7 +287,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
                 this.onFilterChange();
                 this.domain.clearFlags();
             } else {
-                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -322,7 +325,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
             this.initializeMassUpdateData();
             showModal('#partNumberRelationMassUpdateModal');
         } else {
-            this.warningMessage = this.lang().SELECT_AT_LEAST_ONE_ITEM_FORM_MASS_UPDATE;
+            this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_ITEM_FORM_MASS_UPDATE;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -361,7 +364,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
                     this.onFilterChange();
                 });
             } else {
-                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         });

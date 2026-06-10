@@ -26,6 +26,7 @@ export class ProgramToNcrApprovalRelationList extends BaseComponentController im
     programToNcrApprovalRelationListService: ProgramToNcrApprovalRelationListService;
     domain: ProgramToNcrApprovalRelationDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralProgramDataDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -51,7 +52,7 @@ export class ProgramToNcrApprovalRelationList extends BaseComponentController im
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralProgramDataDTO, ProgramToNcrApprovalRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.programToNcrApprovalRelationListService.getListGridColumns(this.lang()), 
+            this.programToNcrApprovalRelationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

@@ -1,4 +1,4 @@
-import { Injectable, signal } from "@angular/core";
+import { Injectable } from "@angular/core";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { QueryBuilderField, QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { AuditListResultDTO } from "src/sm_client/app/common/dataservice/dto/auditListResultDTO.model";
@@ -42,19 +42,23 @@ const AP = new WeakMap();
     providedIn: 'root'
 })
 export class AuditProcessDomain extends PaginatedGridDomain<AuditListResultDTO, AuditProcessDomainEventType> implements DomainInterface {
-    sequenceNumber = signal<number>(null);
-    revision = signal<number>(null);
-    auditStatus = signal<string>('');
-    assignedTo = signal<string>('');
-    auditType = signal<string>('');
-    dateAuditDue = signal<string>('');
-    businessUnit = signal<string>('');
+    sequenceNumber: number;
+    revision: number;
+    auditStatus: string;
+    assignedTo: string;
+    auditType: string;
+    dateAuditDue: string;
+    businessUnit: string;
     isBuIndependent: boolean;
     fracasIdentifierList: string[];
     defaultContacts: SupplierContactDTO[];
+    currentAuditRecordIndex: number;
+    lockedSn: number;
     amPwadmin: AmPwadmin;
     query: QueryBuilderQueryType;
+    caRequired: boolean;
     auditCriteriaAndDetails: SavedCriteriaListResponseDTO;
+    recordChanged: boolean;
     auditResults: AuditListResultDTO[];
     currentGridResults: AuditListResultDTO[];
     auditListGridState: string;
@@ -63,11 +67,16 @@ export class AuditProcessDomain extends PaginatedGridDomain<AuditListResultDTO, 
     auditResultsTabParams: string;
     selectedListRow: AuditListResultDTO;
     amType: AmType;
+    isFromUIConfiguration: boolean;
     mapSource: DataSource;
     allAttachmentBarSettings: any[];
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     supplierRestrictionObj: SupplierRestrictionObj;
-    recordLockStatusMessage = signal<string>('');
+    isAuditReadOnly: boolean;
+    hasEdit: boolean;
+    userHasViewAccessAmType: boolean;
+    lockedByOther: boolean;
+    recordLockStatusMessage: string;
     amRecord: AmRecordAndDescriptionDTOModified;
     stateToReturn: string;
     lastQuery: QueryBuilderQueryType;
@@ -76,41 +85,32 @@ export class AuditProcessDomain extends PaginatedGridDomain<AuditListResultDTO, 
     previewCritDataList: CriteriaDetailsResponseDTO[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     addCol: {[key: string]: QueryBuilderField;};
-
+	
     auditListForDownload: any;
     tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
     popupOkClickedData: popupOkClickType;
-    previousState: string;
+    isRecordRefreshing: boolean = false;
 
-    currentAuditRecordIndex = signal<number>(0);
-    lockedSn = signal<number>(0);
-    caRequired = signal<boolean>(false);
-    recordChanged = signal<boolean>(false);
-    isFromUIConfiguration = signal<boolean>(false);
-    isAuditReadOnly = signal<boolean>(false);
-    hasEdit = signal<boolean>(false);
-    userHasViewAccessAmType = signal<boolean>(false);
-    lockedByOther = signal<boolean>(false);
-    isRecordRefreshing = signal<boolean>(false);
+    previousState: string;
+    isPivotGridUpdated: boolean;
 
     constructor() {
         super();
         this.clear();
         this.defaultContacts = [];
-        this.currentAuditRecordIndex.set(0);
-        this.lockedSn.set(0);
+        this.currentAuditRecordIndex = 0;
+        this.lockedSn = 0;
         this.query = {};
-        this.caRequired.set(false);
-        this.recordChanged.set(false);
-        this.isPivotGridUpdated = false;
+        this.caRequired = false;
+        this.recordChanged = false;
     }
     
     onBusinessUnitUpdated(userData: any) {
-        this.businessUnit.set(userData.businessUnit);
+        this.businessUnit = userData.businessUnit;
     }
 
     shouldClear(userData: any): boolean {
-        return !this.isBuIndependent && (!userData || !this.businessUnit() || this.businessUnit() !== userData.businessUnit);
+        return !this.isBuIndependent && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear() {
@@ -123,7 +123,7 @@ export class AuditProcessDomain extends PaginatedGridDomain<AuditListResultDTO, 
         this.auditResultsTabParams = "";
         this.selectedListRow = null;
         this.amType = [];
-        this.isFromUIConfiguration.set(false);
+        this.isFromUIConfiguration = false;
         this.mapSource = {} as DataSource;
         this.auditCriteriaAndDetails = null;
         this.allAttachmentBarSettings = [];
@@ -166,7 +166,7 @@ export class AuditProcessDomain extends PaginatedGridDomain<AuditListResultDTO, 
     }
     setSelectedListRow(selectedListRow: AuditListResultDTO) {
         this.selectedListRow = selectedListRow;
-        this.gridStateInfo.selectedHeaderRowIndex = this.currentAuditRecordIndex();
+        this.gridStateInfo.selectedHeaderRowIndex = this.currentAuditRecordIndex;
     }
 
     setAuditList(auditList: AuditListResultDTO[]) {

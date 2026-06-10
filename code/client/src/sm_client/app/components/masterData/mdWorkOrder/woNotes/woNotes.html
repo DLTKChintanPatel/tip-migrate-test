@@ -1,9 +1,8 @@
 <div class="form-horizontal white-bk">
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-            <textarea [disabled]="isScreenReadOnly()" id="instructionsMemo" class="form-control textarea-smaller" rows="20"
-                [ngModel]="workOrderNotesSignal()"
-                (ngModelChange)="updateWorkOrderNotes($event)"
+            <textarea [disabled]="isScreenReadOnly()" id="instructionsMemo" class="form-control textarea-smaller" rows="20" 
+                [(ngModel)]="workOrderNotes" (ngModelChange)="dataChanged()" 
                 >
             </textarea>
         </div>
@@ -11,9 +10,8 @@
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12">
             <tip-attachment-bar #workOrderAttachment
-            [lang]="lang()"
-            [settings]="workOrderAttachSettingsSignal()"
-            (settingsChange)="updateWorkOrderAttachSettings($event)"
+            [vari]="vari"
+            [(settings)]="workOrderAttachSettings"
             (saveAttachmentGrp)="saveAttachments($event)"
            ></tip-attachment-bar>
         </div>

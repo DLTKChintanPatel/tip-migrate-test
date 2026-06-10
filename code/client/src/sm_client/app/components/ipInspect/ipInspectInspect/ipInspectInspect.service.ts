@@ -1,3 +1,4 @@
+'use strict';
 import { Injectable } from "@angular/core";
 import {IpFaiDetaillistRequestDTO} from "src/sm_client/app/common/dataservice/dto/ipFaiDetaillistRequestDTO.model";
 import {map} from "rxjs/operators";
@@ -21,7 +22,6 @@ import * as lodash from 'lodash';
 import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { formatNumberValue } from "src/sm_client/app/utils/numberUtils";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
-import { IpInspectInspect } from "./ipInspectInspect.component";
 
 @Injectable({
     providedIn: "root"
@@ -43,12 +43,6 @@ export  class IpInspectInspectService {
 
     getAttachment(params: AttachmentRequestDTO) {
         return this.angularDataService.getAttachment(params).pipe(
-            map(response => response.body)
-        );
-    }
-
-    getAdhocAttachment(params: AttachmentRequestDTO) {
-        return this.angularDataService.getAdhocAttachment(params).pipe(
             map(response => response.body)
         );
     }
@@ -395,7 +389,7 @@ export  class IpInspectInspectService {
         return columns;
     }
 
-    getIpInspectInspectionColumns(lang: Map<string, string>, ipType, ipRec, ipPwadmin, self: IpInspectInspect){
+    getIpInspectInspectionColumns(lang: Map<string, string>, ipType, ipRec, ipPwadmin, self){
         let columns: TipGridColumn[] = [
             {
                 "alignment":    "center",
@@ -418,7 +412,7 @@ export  class IpInspectInspectService {
                 "visible":      ipRec.isSerialized == 'T' ? true : false,
                 "lookup": {
                     "dataSource": (options) => {
-                        let serialList = lodash.cloneDeep(self.inspectionData().serialList);
+                        let serialList = lodash.cloneDeep(self.inspectionData.serialList);
                         serialList.push({ "serialNum": '' });
                         let dataSourceConfiguration = {
                             "store": serialList
@@ -571,7 +565,7 @@ export  class IpInspectInspectService {
                 "caption":   lang["CRITERIA_STATUS"],
                 "lookup": {
                     "dataSource": (options) => {
-                        let gOperationStatusList = lodash.cloneDeep(self.inspectionData().gOperationStatusList);
+                        let gOperationStatusList = lodash.cloneDeep(self.inspectionData.gOperationStatusList);
                         gOperationStatusList.push({ "statusCode": '' });
                         let dataSourceConfiguration = {
                             "store": gOperationStatusList
@@ -598,7 +592,7 @@ export  class IpInspectInspectService {
                 "allowEditing": (ipType.allowDefectCode == "T") ? true : false,
                 "lookup": {
                     "dataSource": (options) => {
-                        let defectCodeList = lodash.cloneDeep(self.inspectionData().defectCodeList);
+                        let defectCodeList = lodash.cloneDeep(self.inspectionData.defectCodeList);
                         defectCodeList.push({ "defectCode": '' });
                         let dataSourceConfiguration = {
                             "store": defectCodeList
@@ -647,6 +641,12 @@ export  class IpInspectInspectService {
                 "dataType":  'date',
                 "caption":   lang["DATE_CAPTURE"]
             },
+            // {
+            //     alignment: "center",
+            //     dataField: '',
+            //     caption: lang.CAUSE_CODE,
+            //     visible: ( ipType.allowCauseCode == 'T') ? true : false,
+            // },
             {
                 "alignment":    "center",
                 "dataField":    'defectLocation',
@@ -911,36 +911,6 @@ export  class IpInspectInspectService {
                 "caption":      lang['QUANTITY_OR_PERCENTAGE']
             }
         ];
-
-        // Conditionally add Cause Code column if enabled in IP Type
-        if (ipType?.allowCauseCode == 'T') {
-            // Find the index of dateCapture column to insert Cause Code after it
-            const dateCaptureIndex = columns.findIndex((col: any) => col.dataField === 'dateCapture');
-            const insertIndex = dateCaptureIndex >= 0 ? dateCaptureIndex + 1 : columns.length;
-
-            columns.splice(insertIndex, 0, {
-                "alignment": "center",
-                "dataField": 'causeCode',
-                "caption": lang["CAUSE_CODE"],
-                "allowEditing": true,
-                "lookup": {
-                    "dataSource": (options) => {
-                        let causeCodeList = lodash.cloneDeep(self.inspectionData().causeCodeList);
-                        causeCodeList.push({ "causeCode": '' });
-                        let dataSourceConfiguration = {
-                            "store": causeCodeList
-                        };
-                        return dataSourceConfiguration;
-                    },
-                    "valueExpr": "causeCode",
-                    "displayExpr": (item) => {
-                        if (item) {
-                            return item.causeCode + (item.causeLongDesc ? " - " + item.causeLongDesc : "");
-                        }
-                    }
-                }
-            });
-        }
 
         return columns;
     }

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef, effect } from "@angular/core";
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -52,159 +52,73 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
         RouteCodeFindFormComponent,
         LoginIdFindFormComponent,
         TipInfoDrilldownComponent
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
-})
+    ],})
 export class  WOQueryComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
-    partNumberMRUValuesSignal = signal<string[]>([]);
-    workOrderMRUValuesSignal = signal<string[]>([]);
-    customerNumberMRUValuesSignal = signal<string[]>([]);
-    allOpenStatusSelectedSignal = signal<boolean>(false);
-    toggleBtnSignal = signal<string>("");
-    dataObjectSignal = signal<QueryType>({});
-    selectedWOStatusListSignal = signal<string[]>([]);
-    workOrderQueryResultSignal = signal<WorkOrderQueryResult[]>([]);
-    woFindFieldSignal = signal<string>("");
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    customerNumberMRUValues: string[];
+    allOpenStatusSelected: boolean;
+    toggleBtn: string;
+    dataObject: QueryType = {};
+    selectedWOStatusList: string[];
+    workOrderQueryResult: WorkOrderQueryResult[];
+    woFindField: string;
+    workOrderStatusList: WoStatusType[];
 
-    // Backward-compatible getters and setters
-    get partNumberMRUValues(): string[] { return this.partNumberMRUValuesSignal(); }
-    set partNumberMRUValues(value: string[]) { this.partNumberMRUValuesSignal.set(value); }
-
-    get workOrderMRUValues(): string[] { return this.workOrderMRUValuesSignal(); }
-    set workOrderMRUValues(value: string[]) { this.workOrderMRUValuesSignal.set(value); }
-
-    get customerNumberMRUValues(): string[] { return this.customerNumberMRUValuesSignal(); }
-    set customerNumberMRUValues(value: string[]) { this.customerNumberMRUValuesSignal.set(value); }
-
-    get allOpenStatusSelected(): boolean { return this.allOpenStatusSelectedSignal(); }
-    set allOpenStatusSelected(value: boolean) { this.allOpenStatusSelectedSignal.set(value); }
-
-    get toggleBtn(): string { return this.toggleBtnSignal(); }
-    set toggleBtn(value: string) { this.toggleBtnSignal.set(value); }
-
-    get dataObject(): QueryType { return this.dataObjectSignal(); }
-    set dataObject(value: QueryType) { this.dataObjectSignal.set(value); }
-
-    get selectedWOStatusList(): string[] { return this.selectedWOStatusListSignal(); }
-    set selectedWOStatusList(value: string[]) { this.selectedWOStatusListSignal.set(value); }
-
-    get workOrderQueryResult(): WorkOrderQueryResult[] { return this.workOrderQueryResultSignal(); }
-    set workOrderQueryResult(value: WorkOrderQueryResult[]) { this.workOrderQueryResultSignal.set(value); }
-
-    get woFindField(): string { return this.woFindFieldSignal(); }
-    set woFindField(value: string) { this.woFindFieldSignal.set(value); }
-
-    // Signal-based ViewChild
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
-    workOrderFindFormComponent = viewChild<WorkOrderFindFormComponent>(WorkOrderFindFormComponent);
+    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
+        this.workOrderFindForm.componentSetter(element);
+    }
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    partNumberFindFormComponent = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        this.partNumberFindForm.componentSetter(element);
+    }
 
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
-    contractFindFormComponent = viewChild<ContractFindFormComponent>(ContractFindFormComponent);
+    @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
+        this.contractFindForm.componentSetter(element);
+    }
 
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    projectFindFormComponent = viewChild<ProjectFindFormComponent>(ProjectFindFormComponent);
+    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
+        this.projectFindForm.componentSetter(element);
+    }
 
     productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
-    productGroupFindFormComponent = viewChild<ProductGroupFindFormComponent>(ProductGroupFindFormComponent);
+    @ViewChild(ProductGroupFindFormComponent) set productGroupFindFormInit(element: ProductGroupFindFormComponent) {
+        this.productGroupFindForm.componentSetter(element);
+    }
 
     productSubGroupFindForm = new LazyLoadedChildHelper<ProductSubGroupFindFormComponent>();
-    productSubGroupFindFormComponent = viewChild<ProductSubGroupFindFormComponent>(ProductSubGroupFindFormComponent);
+    @ViewChild(ProductSubGroupFindFormComponent) set productSubGroupFindFormInit(element: ProductSubGroupFindFormComponent) {
+        this.productSubGroupFindForm.componentSetter(element);
+    }
 
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    customerFindFormComponent = viewChild<CustomerFindFormComponent>(CustomerFindFormComponent);
+    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
+        this.customerFindForm.componentSetter(element);
+    }
 
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
-    routeCodeFindFormComponent = viewChild<RouteCodeFindFormComponent>(RouteCodeFindFormComponent);
+    @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(element: RouteCodeFindFormComponent) {
+        this.routeCodeFindForm.componentSetter(element);
+    }
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    loginIdFindFormComponent = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(element);
+    }
 
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
-    infoDrillDownComponent = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDown.componentSetter(element);
+    }
 
-    constructor(
-        public readonly woQueryService: WOQueryService,
-        public readonly domain: MdWorkOrderDomain,
-        readonly tipSharedService: TipSharedService,
-        protected readonly router: Router,
-        private readonly cdr: ChangeDetectorRef
-    ) {
+    constructor(public woQueryService: WOQueryService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
         super('workOrderQuery', domain, tipSharedService, router);
-
-        // Effects needed for LazyLoadedChildHelper pattern
-        effect(() => {
-            const element = this.workOrderFindFormComponent();
-            if (element) this.workOrderFindForm.componentSetter(element);
-        });
-        effect(() => {
-            const element = this.partNumberFindFormComponent();
-            if (element) this.partNumberFindForm.componentSetter(element);
-        });
-        effect(() => {
-            const element = this.contractFindFormComponent();
-            if (element) this.contractFindForm.componentSetter(element);
-        });
-        effect(() => {
-            const element = this.projectFindFormComponent();
-            if (element) this.projectFindForm.componentSetter(element);
-        });
-        effect(() => {
-            const element = this.productGroupFindFormComponent();
-            if (element) this.productGroupFindForm.componentSetter(element);
-        });
-        effect(() => {
-            const element = this.productSubGroupFindFormComponent();
-            if (element) this.productSubGroupFindForm.componentSetter(element);
-        });
-        effect(() => {
-            const element = this.customerFindFormComponent();
-            if (element) this.customerFindForm.componentSetter(element);
-        });
-        effect(() => {
-            const element = this.routeCodeFindFormComponent();
-            if (element) this.routeCodeFindForm.componentSetter(element);
-        });
-        effect(() => {
-            const element = this.loginIdFindFormComponent();
-            if (element) this.loginIdFindForm.componentSetter(element);
-        });
-        effect(() => {
-            const element = this.infoDrillDownComponent();
-            if (element) this.infoDrillDown.componentSetter(element);
-        });
+        
     }
-
-    // Helper functions for signal-based updates
-    onQueryDataChange(property: string, event: any, isCheckbox: boolean = false): void {
-        if (isCheckbox) {
-            this.checkBoxToggled(event);
-            this.updateQueryDataProperty(property, event.value);
-        } else {
-            this.updateQueryDataProperty(property, event);
-        }
-    }
-
-    updateQueryDataProperty(property: string, value: any): void {
-        this.dataObjectSignal.update(q => {
-            q[property] = value;
-            return q;
-        });
-    }
-
-    updateActiveStatus(value: boolean): void {
-        this.dataObjectSignal.update(q => {
-            q.mdActive = value;
-            return q;
-        });
-    }
-
-    updateSelectedWOStatusList(value: string[]): void {
-        this.selectedWOStatusListSignal.set(value);
-    }
-
     ngOnInit(): void {
         super.onInit();
         this.onConstructor();
@@ -226,7 +140,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         this.customerNumberMRUValues = this.angularDataService.getMRUList('customerNumberMRU');
         this.allOpenStatusSelected = true;
-        this.toggleBtn = this.lang().CLEAR;
+        this.toggleBtn = this.vari[0].CLEAR;
 
         let module = this.tipSharedService.navigationService.getCurrentParams().module;
         if (module == "sfeWoPriority" || this.appDomain.currentScreenName === "Work Order Priority") {
@@ -272,19 +186,19 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.workOrderStatusList = [
             {
                 "key":     "REL",
-                "display": this.lang().RELEASED
+                "display": this.vari[0].RELEASED
             },
             {
                 "key":     "WIP",
-                "display": this.lang().STARTED
+                "display": this.vari[0].STARTED
             },
             {
                 "key":     "CLS",
-                "display": this.lang().CANCELLED
+                "display": this.vari[0].CANCELLED
             },
             {
                 "key":     "CMP",
-                "display": this.lang().COMPLETE
+                "display": this.vari[0].COMPLETE
             }
         ];
 
@@ -476,11 +390,11 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
     }
 
     drilldownPlanner(): void {
-        this.viewInfoDrilldown(this.dataObject.mdPlanner, this.lang().PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.viewInfoDrilldown(this.dataObject.mdPlanner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     drilldownSupervisor(): void {
-        this.viewInfoDrilldown(this.dataObject.mdWorkSupervisor, this.lang().WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR);
+        this.viewInfoDrilldown(this.dataObject.mdWorkSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR);
     }
 
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
@@ -626,7 +540,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.dataObject.mdActive = true;
         this.selectedWOStatusList = [ "REL", "WIP"];
         this.allOpenStatusSelected = true;
-        this.toggleBtn = this.lang().CLEAR;
+        this.toggleBtn = this.vari[0].CLEAR;
         this.dataObject.subassembly = "";
         this.dataObject.projAbbrev = "";
         this.dataObject.rawMaterial = "";
@@ -638,10 +552,10 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         if (!this.allOpenStatusSelected) {
             this.selectedWOStatusList = [ "REL", "WIP"];
             this.allOpenStatusSelected = true;
-            this.toggleBtn = this.lang().CLEAR;
+            this.toggleBtn = this.vari[0].CLEAR;
         } else {
             this.selectedWOStatusList = [];
-            this.toggleBtn = this.lang().ALL_OPEN;
+            this.toggleBtn = this.vari[0].ALL_OPEN;
             this.allOpenStatusSelected = false;
         }
     }

@@ -25,6 +25,7 @@ import { Router } from '@angular/router';
   })
 export class DmCategory extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
+    vari: any[];
     domain: DmCategoryDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -35,6 +36,7 @@ export class DmCategory extends BaseComponentController implements OnInit, OnDes
         this.domain = dmCategoryDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {
@@ -47,8 +49,8 @@ export class DmCategory extends BaseComponentController implements OnInit, OnDes
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().DM_CATEGORY);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].DM_CATEGORY);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -72,7 +74,7 @@ export class DmCategory extends BaseComponentController implements OnInit, OnDes
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    warningMessage = warningMessage.replace("%1%", this.lang().DM_CATEGORY);
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].DM_CATEGORY);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();

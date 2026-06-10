@@ -31,6 +31,7 @@ export class ProgramCodeList extends ProgramCodeCommonController implements OnIn
     angularDataService: AngularDataService;
     domain: ProgramCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
+    vari: any[];
     gridListGenericName: string;
     gridListContainer: string;
     gridListConfig: TipGridConfig<any>;
@@ -94,7 +95,7 @@ export class ProgramCodeList extends ProgramCodeCommonController implements OnIn
 
     getListGridConfigs (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer) //Load default config from Grid Component
-        gridConfig.columns = this.programCodeListService.getListGridColumns( this.lang() );
+        gridConfig.columns = this.programCodeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

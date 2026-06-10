@@ -4,19 +4,19 @@
         <li id="generalUiConfig" role="presentation" routerLinkActive="active">
             <a id="tab_0" [attr.title]="generalUiConfig" class="inner_tab wrap-lablel" routerLink="/app/amtype/amtypeuiconfig/identification"
                 aria-controls="" role="tab">
-                {{lang().AUDIT_IDENTIFICATION}}
+                {{vari[0].AUDIT_IDENTIFICATION}}
             </a>
         </li>
         <li id="autoAssign" role="presentation" routerLinkActive="active">
             <a id="tab_0" [attr.title]="autoAssign" class="inner_tab wrap-lablel" routerLink="/app/amtype/amtypeuiconfig/result"
                 aria-controls="" role="tab">
-                {{lang().AUDIT_RESULTS}}
+                {{vari[0].AUDIT_RESULTS}}
             </a>
         </li>
         <tip-language-options 
             [elementId]="'amTypeUiConfigLanguageOptionId'" 
             [localizationService]="domain.localizationService" 
-            [lang]="lang()" 
+            [lang]="vari[0]" 
             [isVisible]="true"
             [className]="languageOptionClassName">
         </tip-language-options>

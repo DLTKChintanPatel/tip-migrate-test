@@ -28,6 +28,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 })
 export class IpSkipLotComponent extends IpSkipLotCommonController implements OnInit, OnDestroy {
     domain: IpSkipLotDomain;
+    vari: any[];
     scope: any;
     ipSkipLotPk: any;
     businessUnit: string;

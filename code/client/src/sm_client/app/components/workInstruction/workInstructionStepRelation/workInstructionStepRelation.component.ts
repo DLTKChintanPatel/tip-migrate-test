@@ -1,17 +1,15 @@
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { CommonModule } from '@angular/common';
-'use strict';
 import { Router, RouterModule } from '@angular/router';
+'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-import { Component, OnInit, signal, viewChild, ChangeDetectionStrategy } from "@angular/core";
-import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { RouterOutlet, RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
 import { AngularSplitModule } from 'angular-split';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { WorkInstructionDomain } from "../workInstruction.domain";
-import { workInstructionService } from "../workInstruction.service";
-import { NotificationService } from "../../../common/notification/notification.service";
+import { WorkInstructionDomain } from "../workInstruction.domain"
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
@@ -19,33 +17,31 @@ import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/object
     selector: 'work-instruction-step-relation',
     templateUrl: './workInstructionStepRelation.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
+        CommonModule,
+        RouterModule,        GridComponent,
         RouterOutlet,
         RouterLink,
-        RouterLinkActive,
-        CommonModule,
-        RouterModule,        
-        GridComponent,
-        GridComponent,
-        GridModule,
-        AngularSplitModule
+        AngularSplitModule,
+        GridModule
     ]
 })
 export class WorkInstructionStepRelationComponent extends WorkInstructionCommonController implements OnInit {
 
-    // Signal properties
-    opListGridData = signal<any>([]);
-    opListGridContainer: string;  // Constant - keep as is
-    firstPaneVisible = signal<boolean>(false);
-    secondPaneVisible = signal<boolean>(false);
-    opListGridConfig = signal<any>(null);
+    opListGridData: any;
+    opListGridContainer: string;
+    firstPaneVisible: boolean;
+    secondPaneVisible: boolean;
+    opListGridConfig: any;
 
-    // ViewChild signals
-    opListGridGrid = viewChild<GridComponent>('opListGridGrid');
+    @ViewChild('opListGridGrid') opListGridGrid : GridComponent
 
-    constructor ( public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router ) {
-        super( 'workInstructionStepRelation', domain, tipSharedService, workInstructionService, notificationService, router );
+    constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router ) {
+        super( 'workInstructionStepRelation', domain, tipSharedService, router );
+
+        if ( !this.vari ) {
+            this.initLanguage( );
+        }
 
         this.subscribeToEventQueueService(this.domain, 'OP_STEP_CHANGED', () => {
             this.opStepChanged();
@@ -56,7 +52,7 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
         } );
 
         this.subscribeToEventQueueService(this.domain, 'WORK_INSTRUCTIONS_CLEARED', () => {
-            this.opListGridData.set([]);
+            this.opListGridData = [];
         } );
 
         this.subscribeToEventQueueService(this.domain, 'WO_RECORD_CHANGED', (isFromNavigation) => {
@@ -70,67 +66,61 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
     }
 
     initiate(isFromNavigation?: boolean) {
-        this.opListGridData.set([]);
+        this.opListGridData = [];
         this.opListGridContainer = 'opListGridContainer';
         if (isFromNavigation) {
             this.loadData();
-        } else if (this.domain.workInstructions().opListGridData) {
-            this.opListGridData.set(this.domain.workInstructions().opListGridData ?? []);
+        } else if (this.domain.workInstructions.opListGridData) {
+            this.opListGridData = this.domain.workInstructions.opListGridData ?? [];
         }
-        this.opListGridConfig.set(this.getOpListGridConfig(this));
+        this.opListGridConfig = this.getOpListGridConfig(this);
         if (this.tipSharedService.stateInfoService.getCurrentState().includes("/app/workinstruction/workinstructionsteprelation")) {
-            this.firstPaneVisible.set(true);
-            this.secondPaneVisible.set(true);
+            this.firstPaneVisible = true;
+            this.secondPaneVisible = true;
         }
     }
 
     getOpListGridConfig (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.opListGridContainer);
-        gridConfig.columns = this.getOpListGridColumns( this.lang() );
+        gridConfig.columns = this.getOpListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            const wi = self.domain.workInstructions();
-            if (keys.length == 0 &&
-                (!wi.selectedOperationStepIndex || wi.selectedOperationStepIndex == -1)) {
+            if (keys.length == 0 && 
+                (!self.domain.workInstructions.selectedOperationStepIndex || self.domain.workInstructions.selectedOperationStepIndex == -1)) {
                 e.component.selectRowsByIndexes([0]);
-                self.domain.workInstructions.update(w => {
-                    w.selectedOperationStepIndex = 0;
-                    w.selectedOperationStep = w.opListGridData[0];
-                    return w;
-                });
-                this.getSpecificInstructionList(self.domain.workInstructions().selectedOperationStep);
+                self.domain.workInstructions.selectedOperationStepIndex = 0;
+                self.domain.workInstructions.selectedOperationStep = self.domain.workInstructions.opListGridData[0];
+                this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
             } else {
-                e.component.selectRowsByIndexes( wi.selectedOperationStepIndex );
+                e.component.selectRowsByIndexes( self.domain.workInstructions.selectedOperationStepIndex );
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            if (self.opListGridData().length > 0) {
-                const wi = self.domain.workInstructions();
-                const selectedIndex = wi.opListGridData.indexOf(e.selectedRowsData[0]);
-                self.domain.workInstructions.update(w => {
-                    w.selectedOperationStepIndex = selectedIndex;
-                    w.selectedOperationStep = w.opListGridData[selectedIndex];
-                    return w;
-                });
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
+            if (self.opListGridData.length > 0) {
+                self.domain.workInstructions.selectedOperationStepIndex = self.domain.workInstructions.opListGridData.indexOf(e.selectedRowsData[0]);
+                self.domain.workInstructions.selectedOperationStep = self.domain.workInstructions.opListGridData[self.domain.workInstructions.selectedOperationStepIndex];
 
                 //clear out specific instructions domain
                 //this.clearSpecificInstructionDomain();
 
-                // this.getSpecificInstructionList(self.domain.workInstructions().selectedWo, self.domain.workInstructions().selectedOperationStep);
+                // this.getSpecificInstructionList(self.domain.workInstructions.selectedWo, self.domain.workInstructions.selectedOperationStep);
             }
         };
         gridConfig.onRowClick = ( e ) => {
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.getSpecificInstructionList(self.domain.workInstructions().selectedOperationStep);
+                    this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
                 } else {
                     setTimeout(() => {
-                        this.getSpecificInstructionList(self.domain.workInstructions().selectedOperationStep);
+                        this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
                     }, 302); // since double click count if diff between consecutive click is less than 300ms
                 }
             }
@@ -139,7 +129,7 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
     }
 
     opStepListChanged() {
-        this.opListGridData.set(this.domain.workInstructions().opListGridData);
+        this.opListGridData = this.domain.workInstructions.opListGridData;
     }
 
     getOpListGridColumns(lang) {
@@ -298,136 +288,112 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
     }
 
     opStepChanged() {
-        const opListGrid = this.opListGridGrid();
-        if (opListGrid && this.domain.workInstructions()) {
-            const dataGrid = opListGrid.getGridInstance();
-            dataGrid.selectRowsByIndexes([this.domain.workInstructions().selectedOperationStepIndex]);
+        let dataGrid = this.opListGridGrid.getGridInstance();;
+        if (dataGrid && this.domain.workInstructions) {
+            dataGrid.selectRowsByIndexes([this.domain.workInstructions.selectedOperationStepIndex]);
         }
     }
 
     //navigation
     prevRecord() {
-        const wi = this.domain.workInstructions();
-        if (wi.opListGridData && wi.opListGridData.length > 1 && wi.selectedOperationStepIndex > 0) {
-            this.domain.workInstructions.update(w => {
-                w.selectedOperationStepIndex--;
-                return w;
-            });
-            const newIndex = this.domain.workInstructions().selectedOperationStepIndex;
-            this.getSpecificInstructionList(this.domain.workInstructions().opListGridData[newIndex]);
+        if (this.domain.workInstructions.opListGridData && this.domain.workInstructions.opListGridData.length > 1 && this.domain.workInstructions.selectedOperationStepIndex > 0) {
+            this.domain.workInstructions.selectedOperationStepIndex--;
+            this.getSpecificInstructionList(this.domain.workInstructions.opListGridData[this.domain.workInstructions.selectedOperationStepIndex]);
         }
     }
 
     nextRecord() {
-        const wi = this.domain.workInstructions();
-        if (wi.opListGridData && wi.opListGridData.length > 1 && wi.selectedOperationStepIndex < wi.opListGridData.length - 1) {
-            this.domain.workInstructions.update(w => {
-                w.selectedOperationStepIndex++;
-                return w;
-            });
-            const newIndex = this.domain.workInstructions().selectedOperationStepIndex;
-            this.getSpecificInstructionList(this.domain.workInstructions().opListGridData[newIndex]);
+        if (this.domain.workInstructions.opListGridData && this.domain.workInstructions.opListGridData.length > 1 && this.domain.workInstructions.selectedOperationStepIndex < this.domain.workInstructions.opListGridData.length - 1) {
+            this.domain.workInstructions.selectedOperationStepIndex++;
+            this.getSpecificInstructionList(this.domain.workInstructions.opListGridData[this.domain.workInstructions.selectedOperationStepIndex]);
         }
     }
 
     firstRecord() {
-        const wi = this.domain.workInstructions();
-        if (wi.opListGridData && wi.opListGridData.length > 1) {
-            this.domain.workInstructions.update(w => {
-                w.selectedOperationStepIndex = 0;
-                return w;
-            });
-            this.getSpecificInstructionList(this.domain.workInstructions().opListGridData[0]);
+        if (this.domain.workInstructions.opListGridData && this.domain.workInstructions.opListGridData.length > 1) {
+            this.domain.workInstructions.selectedOperationStepIndex = 0;
+            this.getSpecificInstructionList( this.domain.workInstructions.opListGridData[this.domain.workInstructions.selectedOperationStepIndex]);
         }
     }
 
     lastRecord() {
-        const wi = this.domain.workInstructions();
-        if (wi.opListGridData && wi.opListGridData.length > 1) {
-            const lastIndex = wi.opListGridData.length - 1;
-            this.domain.workInstructions.update(w => {
-                w.selectedOperationStepIndex = lastIndex;
-                return w;
-            });
-            this.getSpecificInstructionList(wi.opListGridData[lastIndex]);
+        if (this.domain.workInstructions.opListGridData && this.domain.workInstructions.opListGridData.length > 1) {
+            this.domain.workInstructions.selectedOperationStepIndex = this.domain.workInstructions.opListGridData.length - 1;
+            this.getSpecificInstructionList(this.domain.workInstructions.opListGridData[this.domain.workInstructions.selectedOperationStepIndex]);
         }
     }
 
     allowFirst() {
-        let result = (this.domain.workInstructions().selectedOperationStepIndex > 0 ? true : false);
+        let result = (this.domain.workInstructions.selectedOperationStepIndex > 0 ? true : false);
         return result;
     }
 
     allowPrev() {
-        let result = (this.domain.workInstructions().selectedOperationStepIndex > 0 ? true : false);
+        let result = (this.domain.workInstructions.selectedOperationStepIndex > 0 ? true : false);
         return result;
     }
 
     allowNext() {
         let result = false;
-        const wi = this.domain.workInstructions();
-        if ( wi.opListGridData ) {
-            result =  (wi.selectedOperationStepIndex < (wi.opListGridData.length - 1) ? true : false);
+        if ( this.domain.workInstructions.opListGridData ) {
+            result =  (this.domain.workInstructions.selectedOperationStepIndex < (this.domain.workInstructions.opListGridData.length - 1) ? true : false);
         }
         return result;
     }
 
     allowLast() {
         let result = false;
-        const wi = this.domain.workInstructions();
-        if ( wi.opListGridData ) {
-            result =  (wi.selectedOperationStepIndex < (wi.opListGridData.length - 1) ? true : false);
+        if ( this.domain.workInstructions.opListGridData ) {
+            result =  (this.domain.workInstructions.selectedOperationStepIndex < (this.domain.workInstructions.opListGridData.length - 1) ? true : false);
         }
         return result;
     }
 
     hideFirstPane() {
-        if (!this.secondPaneVisible()) {
+        if (!this.secondPaneVisible) {
             // showSecondPane("workInstructionStepSplitter");
-            this.secondPaneVisible.set(true);
+            this.secondPaneVisible = true;
         }
         // hideFirstPane("workInstructionStepSplitter");
-        this.firstPaneVisible.set(false);
+        this.firstPaneVisible = false;
     }
 
     showBothPane() {
-        if (!this.firstPaneVisible()) {
+        if (!this.firstPaneVisible) {
             // showFirstPane("workInstructionStepSplitter");
-            this.firstPaneVisible.set(true);
-        } else if (!this.secondPaneVisible()) {
+            this.firstPaneVisible = true;
+        } else if (!this.secondPaneVisible) {
             // showSecondPane("workInstructionStepSplitter");
-            this.secondPaneVisible.set(true);
+            this.secondPaneVisible = true;
         }
     }
 
     hideSecondPane() {
-        if (!this.firstPaneVisible()) {
+        if (!this.firstPaneVisible) {
             // showFirstPane("workInstructionStepSplitter");
-            this.firstPaneVisible.set(true);
+            this.firstPaneVisible = true;
         }
         // hideSecondPane("workInstructionStepSplitter");
-        this.secondPaneVisible.set(false);
+        this.secondPaneVisible = false;
     }
 
     loadData() {
-        const wi = this.domain.workInstructions();
-        if (isNullOrUndefined(wi.selectedRouting)) {
+        if (isNullOrUndefined(this.domain.workInstructions.selectedRouting)) {
             return;
         }
-        this.getRoutingStepRelation(wi.selectedRouting).then(() => {
-            this.opListGridData.set(this.domain.workInstructions().opListGridData);
-            const opListGrid = this.opListGridGrid();
-            let dataGrid = opListGrid?.getGridInstance();
+        this.getRoutingStepRelation(this.domain.workInstructions.selectedRouting).then(() => {
+            this.opListGridData = this.domain.workInstructions.opListGridData;
+            let dataGrid = this.opListGridGrid?.getGridInstance();
             if (dataGrid) {
                 // deselecting the selected record so that specific instructions get reloaded from onContentReady
                 let selectedKeys = dataGrid.getSelectedRowKeys();
                 dataGrid.deselectRows(selectedKeys);
             }
-            if (objectIsEmpty(this.opListGridData())) {
+            if (objectIsEmpty(this.opListGridData)) {
                 this.clearSpecificInstructionDomain();
                 this.domain.dispatchEvent('SPECIFIC_LIST_GRID_DATA_CLEARED');
                 this.domain.dispatchEvent('SPECIFIC_INSTRUCTION_CHANGED');
             }
         });
     }
-}
+}// Missing CommonModule export

@@ -6,5 +6,4 @@ export interface LoggedInUsersRequestDTO {
     showAllBu?: boolean;
     workflow?: string;
     readOnly?: string;
-    lastActivity?: boolean;
 }

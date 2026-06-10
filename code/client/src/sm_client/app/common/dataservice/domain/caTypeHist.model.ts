@@ -127,7 +127,6 @@ export interface CaTypeHist extends DomainBase, BaseInterface {
     allowPortalViewWoCause?: string;
     priorityRatingValidate?: string;
     forceCaDateIdentified?: string;
-    forceCaDateReq?: string;
     requireCanumber?: string;
     useCaToProcess?: string;
     useCaTypeToFactory?: string;

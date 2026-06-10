@@ -11,7 +11,6 @@ import java.util.Date;
 
 public class GUiAssetSpecData extends DomainBase {
     private long GUiAssetSepecDataPk;
-    @JsonProperty("guiCustomRecordsPk")
     private long GUiCustomRecordsPk;
     @JsonProperty("GUiElementsId")
     private long GUiElementsId;

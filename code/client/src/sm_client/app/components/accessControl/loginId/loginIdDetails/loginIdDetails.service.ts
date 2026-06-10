@@ -281,10 +281,8 @@ export class LoginIdDetailsService {
                 "alignment": 'center',
                 "dataField": 'association',
                 "caption":   lang.ASSOCIATION,
-                "cssClass":  "uppercase",
-                "setCellValue": function(rowData, value) {
-                    rowData.association = value ? value.toUpperCase() : value;
-                }
+                "editCellTemplate": 'associationEditTemplate',
+                "cellTemplate": "associationViewTemplate",
             }
         ];
 

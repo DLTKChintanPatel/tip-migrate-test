@@ -100,7 +100,7 @@ export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, 
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig<any>(this.gridListContainer);
-        gridConfig.columns = this.ipSkipLotListService.getListGridColumns(this.lang());
+        gridConfig.columns = this.ipSkipLotListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;

@@ -25,6 +25,8 @@ export class CaTypeVoidRevisionReassignment extends CaTypeCommonController imple
 	domain: CaTypeDomain;
 	angularDataService: AngularDataService;
 	nmpOptions: any[];
+	vari: any;
+
 	constructor(caTypeVoidRevisionReassignmentService: CaTypeVoidRevisionReassignmentService,
 		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
 		super("voidRevisionReassignment", caTypeService, caTypeDomain, navigationService, tipSharedService, router);

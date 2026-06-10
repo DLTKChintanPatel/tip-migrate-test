@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, viewChild, effect, ChangeDetectionStrategy} from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -24,8 +24,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         TipAttributeDirectivesModule,
         TipTrimSpaceModule,
         PartNumberFindFormComponent
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
 export class ItemMasterSnControl extends ItemMasterCommonController implements OnInit, OnDestroy {
     domain: ItemMasterDomain;
@@ -36,20 +35,15 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
     itemMasterRecord: GetItemMasterQueryResponseObject;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    partNumberFindFormRef = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
+
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
+        this.partNumberFindForm.componentSetter(e);
+    }
 
     constructor(itemMasterSnControlService: ItemMasterSnControlService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
         super("itemMasterSnControl", itemMasterDomain, tipSharedService, router);
         this.itemMasterSnControlService = itemMasterSnControlService;
         this.domain = itemMasterDomain;
-
-        // Reactively initialize lazy loaded components when they appear in DOM
-        effect(() => {
-            const partNumberForm = this.partNumberFindFormRef();
-            if (partNumberForm) {
-                this.partNumberFindForm.componentSetter(partNumberForm);
-            }
-        });
     }
 
     ngOnInit(): void {
@@ -81,7 +75,7 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
     loadDataOnScreen() : void {
         let self = this;
         this.dataLoading = true;
-        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.getCurrentSelectedRecord());
+        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.manageScreenAccess();
         setTimeout(function () {
             self.dataLoading = false;
@@ -168,7 +162,7 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
                 this.itemMasterRecord.endingSerialNumber = "";
                 this.dataChanged();
             } else {
-                this.warningMessage = this.lang().ENTER_VALID_PART_FAMILY;
+                this.warningMessage = this.vari[0].ENTER_VALID_PART_FAMILY;
                 this.showWarningMessage(this.warningMessage);
             }
         }
@@ -198,7 +192,7 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
             };
             this.itemMasterSnControlService.validatePartNum(params).subscribe(data => {
                 if (!data.isValidPartNumber) {
-                    this.showWarningMessage(this.lang().ENTER_VALID_PART_FAMILY);
+                    this.showWarningMessage(this.vari[0].ENTER_VALID_PART_FAMILY);
                 } else {
                     if (this.itemMasterRecord.serialNumberUniqueness == "F" && this.itemMasterRecord.partFamily && (this.itemMasterRecord.partNumber != this.itemMasterRecord.partFamily)) {
                         if (data.gItemMaster.startingSerialNumber != "") {
@@ -207,7 +201,7 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
                             this.itemMasterRecord.endingSerialNumber = "";
                             this.itemMasterRecord.patternNumber = data.gItemMaster.patternNumber;
                         } else {
-                            this.showWarningMessage(this.lang().ENTER_VALID_PART_FAMILY);
+                            this.showWarningMessage(this.vari[0].ENTER_VALID_PART_FAMILY);
                         }
                     } else if (this.itemMasterRecord.serialNumberUniqueness == "F" && this.itemMasterRecord.partFamily && (this.itemMasterRecord.partNumber == this.itemMasterRecord.partFamily)) {
                         this.itemMasterRecord.patternNumber = data.gItemMaster.patternNumber;
@@ -238,7 +232,7 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {

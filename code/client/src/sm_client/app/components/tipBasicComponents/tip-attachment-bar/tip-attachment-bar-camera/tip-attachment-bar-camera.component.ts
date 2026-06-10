@@ -1,4 +1,4 @@
-import { Component, input, output, viewChild, signal, ChangeDetectionStrategy, OnDestroy, TemplateRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
 import { TipAttachmentSettings } from '../tip-attachment-bar.component';
 import $log from 'hlog'
 import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -26,45 +26,32 @@ type TipCameraBarState = {
   selector: 'tip-attachment-bar-camera',
   templateUrl: './tip-attachment-bar-camera.component.html',
   styleUrls: ['./tip-attachment-bar-camera.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [
     CommonModule,
     FormsModule
   ]
 })
-export class TipAttachmentBarCameraComponent implements OnDestroy {
+export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
 
-  // ✨ Signal inputs (backward compatible)
-  lang = input<any>();
-  settings = input<TipAttachmentSettings>();
-  uniqueId = input<string>();
-  attachments = input<ExtendedTipAttachment[]>();
+  @Input() vari: any;
+  @Input() settings: TipAttachmentSettings;
+  @Input() uniqueId: string;
+  @Input() attachments: ExtendedTipAttachment[];
+  @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>();
+  @Output() onOpen = new EventEmitter<any>();
 
-  // ✨ Signal outputs (backward compatible)
-  saveAttachment = output<ExtendedTipAttachment>();
-  onOpen = output<any>();
-
-  // ✨ Signal ViewChild
-  cameraModal = viewChild<TemplateRef<any>>('cameraModal');
-
-  // ✨ Internal state as signals
-  state = signal<TipCameraBarState>({
-    "showImage": false,
-    "showVideo": false,
-    "recording": false,
-    "captured": false,
-    "useFallback": false
-  });
-  modalInput = signal("");
-  selectedDevice = signal<any>(null);
-  devices = signal<any[]>([]);
-  recordedUrl = signal<string>(null);
+  @ViewChild('cameraModal') cameraModal: TemplateRef<any>;
 
   recordVideo: any;
   previewVideo: any;
   imageCanvas: any;
   isCameraAvailable: boolean;
+  state: TipCameraBarState;
+  recordedUrl: string;
+  modalInput: string;
+  selectedDevice: any;
+  devices: any[];
   recorder: any;
   currentStream: any;
   fileData: any;
@@ -75,7 +62,6 @@ export class TipAttachmentBarCameraComponent implements OnDestroy {
     this.isCameraAvailable = window.location.protocol == 'https:' || window.location.hostname == 'localhost' || window.location.hostname == '127.0.0.1';
     this.setDefaults();
   }
-
   ngOnDestroy(): void {
     this.cleanup();
     if (this.restoreTabIndex) {
@@ -84,24 +70,27 @@ export class TipAttachmentBarCameraComponent implements OnDestroy {
   }
 
   setDefaults() {
-    this.modalInput.set("");
-    this.devices.set([]);
+    this.modalInput = "";
+    this.devices = [];
     this.recorder = null;
     this.currentStream = null;
     this.fileData = null;
-    this.selectedDevice.set(null);
-    this.recordedUrl.set(null);
-    this.state.set({
+    this.selectedDevice = null;
+    this.recordedUrl = null;
+    this.state = {
       "showImage": false,
       "showVideo": false,
       "recording": false,
       "captured": false,
       "useFallback": false
-    });
+    };
+  }
+
+  ngOnInit(): void {
   }
 
   startRecord() {
-    if (this.state().useFallback) {
+    if (this.state.useFallback) {
       this.startRecordForFallback();
     } else {
       this.startRecordByDevice();
@@ -116,7 +105,7 @@ export class TipAttachmentBarCameraComponent implements OnDestroy {
       fileElem.remove();
       const fileData = evt.target.files[0];
       if (fileData) {
-        this.modalInput.set(fileData.name);
+        this.modalInput = fileData.name;
         let suffixes = ['.png', '.jpg', '.jpeg'];
         let matches = suffixes.filter(suffix => {
           let index = fileData.name.indexOf(suffix);
@@ -124,11 +113,15 @@ export class TipAttachmentBarCameraComponent implements OnDestroy {
           return ((index != -1) && (index == fileData.name.length - suffix.length)) || ((uppercaseIndex != -1) && (uppercaseIndex == fileData.name.length - suffix.length));
         });
         if (matches.length > 0) {
-          this.state.update(s => ({ ...s, showVideo: false, showImage: false, captured: true }));
+          this.state.showVideo = false;
+          this.state.showImage = false;
+          this.state.captured = true;
         } else {
-          this.recordedUrl.set(URL.createObjectURL(fileData));
-          this.state.update(s => ({ ...s, showImage: false, showVideo: true, captured: true }));
-          this.recordVideo.src = this.recordedUrl();
+          this.recordedUrl = URL.createObjectURL(fileData);
+          this.state.showImage = false;
+          this.state.showVideo = true;
+          this.state.captured = true;
+          this.recordVideo.src = this.recordedUrl;
           this.recordVideo.load();
           this.recordVideo.play();
         }
@@ -148,25 +141,26 @@ export class TipAttachmentBarCameraComponent implements OnDestroy {
         if (this.recorder) {
           // TODO: Fix hlog usage - $log.info('actually handling record stop');
           this.fileData = new Blob(data, { "type": 'video/webm' });
-          const currentRecordedUrl = this.recordedUrl();
-          if (currentRecordedUrl) {
-            URL.revokeObjectURL(currentRecordedUrl);
+          if (this.recordedUrl) {
+            URL.revokeObjectURL(this.recordedUrl);
           }
-          this.recordedUrl.set(URL.createObjectURL(this.fileData));
-          this.state.update(s => ({ ...s, showImage: false, showVideo: true, captured: true }));
+          this.recordedUrl = URL.createObjectURL(this.fileData);
+          this.state.showImage = false;
+          this.state.showVideo = true;
+          this.state.captured = true;
           this.recorder = null;
-          this.recordVideo.src = this.recordedUrl();
+          this.recordVideo.src = this.recordedUrl;
           this.recordVideo.load();
           this.recordVideo.play();
         }
-        this.state.update(s => ({ ...s, recording: false }));
+        this.state.recording = false;
       };
       this.recorder.onstop = handleRecordStop;
       this.recorder.onerror = handleRecordStop;
       this.recorder.ondataavailable = (e) => {
         data.push(e.data);
       };
-      this.state.update(s => ({ ...s, recording: true }));
+      this.state.recording = true;
       this.recorder.start();
     }
   }
@@ -188,14 +182,15 @@ export class TipAttachmentBarCameraComponent implements OnDestroy {
       this.recorder = null;
       oldRecorder.stop();
     }
-    this.state.update(s => ({ ...s, showImage: true, showVideo: false, captured: true }));
+    this.state.showImage = true;
+    this.state.showVideo = false;
+    this.state.captured = true;
     context.drawImage(this.previewVideo, 0, 0, this.imageCanvas.width, this.imageCanvas.height);
   }
 
   cleanup() {
-    const currentRecordedUrl = this.recordedUrl();
-    if (currentRecordedUrl) {
-      URL.revokeObjectURL(currentRecordedUrl);
+    if (this.recordedUrl) {
+      URL.revokeObjectURL(this.recordedUrl);
     }
     if (this.previewVideo && this.previewVideo.srcObject) {
       this.previewVideo.srcObject.getVideoTracks().forEach((track) => {
@@ -205,12 +200,11 @@ export class TipAttachmentBarCameraComponent implements OnDestroy {
   }
 
   deviceChange() {
-    const currentDevice = this.selectedDevice();
-    if (currentDevice && currentDevice.deviceId) {
+    if (this.selectedDevice && this.selectedDevice.deviceId) {
       this.cleanup();
       setTimeout(() => {
         navigator.mediaDevices
-          .getUserMedia({ "video": { "deviceId": { "exact": currentDevice.deviceId } } })
+          .getUserMedia({ "video": { "deviceId": { "exact": this.selectedDevice.deviceId } } })
           .then((stream) => {
             // TODO: Fix hlog usage - $log.info('got user media!');
             this.previewVideo.srcObject = stream;
@@ -228,9 +222,8 @@ export class TipAttachmentBarCameraComponent implements OnDestroy {
   enumerateAllVideoMediaDevices() {
     navigator.mediaDevices.getUserMedia({ "video": true }).then((fullStream) => {
       navigator.mediaDevices.enumerateDevices().then(devices => {
-        const videoDevices = devices.filter(device => device.kind == "videoinput");
-        this.devices.set(videoDevices);
-        this.selectedDevice.set(videoDevices ? (videoDevices.length > 0 ? videoDevices[0] : null) : null);
+        this.devices = devices.filter(device => device.kind == "videoinput");
+        this.selectedDevice = this.devices ? (this.devices.length > 0 ? this.devices[0] : null) : null;
         for (let track of fullStream.getTracks()) {
           track.stop();
         }
@@ -241,8 +234,7 @@ export class TipAttachmentBarCameraComponent implements OnDestroy {
 
   openModal() {
     this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
-    const modalTemplate = this.cameraModal();
-    this.modalRef = this.bsModalService.show(modalTemplate, {
+    this.modalRef = this.bsModalService.show(this.cameraModal, {
       class: "modal-md camera-modal-dialog",
       keyboard: true,
       ignoreBackdropClick: true,
@@ -257,14 +249,13 @@ export class TipAttachmentBarCameraComponent implements OnDestroy {
         }
         this.restoreTabIndex = null;
       });
-    this.onOpen.emit(undefined);
+    this.onOpen.emit();
   }
 
   setModalChildComponents() {
-    const currentUniqueId = this.uniqueId();
-    this.imageCanvas = document.getElementById(currentUniqueId + "imageCanvas");
-    this.previewVideo = document.getElementById(currentUniqueId + "previewVideo");
-    this.recordVideo = document.getElementById(currentUniqueId + "recordVideo");
+    this.imageCanvas = document.getElementById(this.uniqueId + "imageCanvas");
+    this.previewVideo = document.getElementById(this.uniqueId + "previewVideo");
+    this.recordVideo = document.getElementById(this.uniqueId + "recordVideo");
   }
 
   captureImage() {
@@ -272,18 +263,18 @@ export class TipAttachmentBarCameraComponent implements OnDestroy {
     setTimeout(() => {
       this.setDefaults();
       this.setModalChildComponents();
-      this.devices.set([]);
+      this.devices = [];
       if (navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && navigator.mediaDevices.enumerateDevices) {
         this.enumerateAllVideoMediaDevices();
       } else {
-        this.state.update(s => ({ ...s, useFallback: true }));
+        this.state.useFallback = true;
       }
     }, 200)
   }
 
   okButtonClicked() {
     this.modalRef.hide();
-    let fileName = this.modalInput();
+    let fileName = this.modalInput;
     let suffixes = ['.png', '.jpg', '.jpeg', '.webm', '.mov'];
     let matches = suffixes.filter(suffix => {
       let index = fileName.indexOf(suffix);
@@ -315,16 +306,13 @@ export class TipAttachmentBarCameraComponent implements OnDestroy {
   }
 
   uploadAttachment(fileData, filename) {
-    const currentSettings = this.settings();
-    const currentLang = this.lang();
-    const currentAttachments = this.attachments();
     this.attachmentService.uploadFileChecks(
       true,
       null,
       { name: filename, fileData: fileData },
-      currentSettings,
-      currentLang,
-      currentAttachments,
+      this.settings,
+      this.vari,
+      this.attachments,
       (attachment) => this.saveAttachment.emit(attachment)
     );
   }

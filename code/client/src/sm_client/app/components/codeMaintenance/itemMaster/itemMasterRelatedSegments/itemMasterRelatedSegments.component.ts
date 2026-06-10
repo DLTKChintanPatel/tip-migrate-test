@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, signal, effect, ChangeDetectionStrategy} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -40,8 +40,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
         DxTextBoxModule,
         GridComponent,
         DataSegmentFindFormComponent
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
 export class ItemMasterRelatedSegments extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;
@@ -50,12 +49,9 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     relatedSegmentListGridContainer: string;
     relatedSegmentListGenericName: string;
     gridHelper: GridHelper;
-
-    // Signal properties
-    relatedSegmentListGridConfig = signal<TipGridConfig<ItemMasterRelSegmentDTO> | null>(null);
+    relatedSegmentListGridConfig: TipGridConfig<ItemMasterRelSegmentDTO>;
     allRelatedSegmentList: ItemMasterRelSegmentDTO[];
-    relatedSegmentList = signal<ItemMasterRelSegmentDTO[]>([]);
-
+    relatedSegmentList: ItemMasterRelSegmentDTO[];
     itemMasterRecord: GetItemMasterQueryResponseObject;
     isSavingRelatedSegments: boolean;
     isScreenReadOnly: boolean;
@@ -69,22 +65,18 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
 
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     gridCanEdit: boolean;
-    dataSegmentFindFormRef = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
-    dataGrid = viewChild.required<GridComponent>(GridComponent);
 
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(e: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(e);
+    }
+
+    @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(itemMasterRelatedSegmentsService: ItemMasterRelatedSegmentsService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
         super("itemMasterRelatedSegments", itemMasterDomain, tipSharedService, router);
         this.itemMasterRelatedSegmentsService = itemMasterRelatedSegmentsService;
         this.domain = itemMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        // Reactively initialize lazy loaded component when it appears in DOM
-        effect(() => {
-            const dataSegmentForm = this.dataSegmentFindFormRef();
-            if (dataSegmentForm) {
-                this.dataSegmentFindForm.componentSetter(dataSegmentForm);
-            }
-        });
     }
 
     ngOnInit(): void {
@@ -93,7 +85,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
         this.active = true;
         this.deleteReactivateEnabled = false;
         this.allRelatedSegmentList = [];
-        this.relatedSegmentList.set([]);
+        this.relatedSegmentList = [];
 
         this.relatedSegmentListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RELATED_SEGMENTS_LIST_GRID_CONTAINER;
         this.relatedSegmentListGenericName = GRID_CONTAINERS_GENERIC_NAMES.RELATED_SEGMENTS_LIST_GENERIC_NAME;
@@ -125,19 +117,19 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.angularDataService, this.relatedSegmentListGridContainer, this.relatedSegmentListGenericName, this.dataGrid().getGridInstance());
-        this.relatedSegmentListGridConfig.set(this.listGetGridConfig());
+        this.gridHelper = new GridHelper(this.angularDataService, this.relatedSegmentListGridContainer, this.relatedSegmentListGenericName, this.dataGrid.getGridInstance());
+        this.relatedSegmentListGridConfig = this.listGetGridConfig();
     }
 
     loadDataOnScreen(): void {
         let self = this;
         this.dataLoading = true;
-        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.getCurrentSelectedRecord());
+        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
         if (!isObjectNullOrEmpty(this.itemMasterRecord) &&  !this.isSavingRelatedSegments) {
             this.loadRelatedSegmentsData();
         } else {
             this.allRelatedSegmentList = [];
-            this.relatedSegmentList.set([]);
+            this.relatedSegmentList = [];
         }
         this.manageScreenAccess();
         setTimeout(function () {
@@ -173,9 +165,9 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 let found = this.allRelatedSegmentList.find(row1 => row1.elementId == row.elementId && row1.origBusinessUnit == row.businessUnit);
                 if (found) {
                     if (found.rstatus == "I") {
-                        let warningMessage = this.lang().INACTIVE_RELATED_SEGMENT_EXISTS;
+                        let warningMessage = this.vari[0].INACTIVE_RELATED_SEGMENT_EXISTS;
                         warningMessage = warningMessage.replace("%1%", row.label);
-                        this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 found.rstatus = "A";
                                 this.applyRStatusFilter();
@@ -214,7 +206,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     }
 
     deleteClick(): void {
-        this.showMessageBox(this.getVariMessage('CONFIRM_DELETE_RELATION_RECORD'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+        this.messageDialogBoxService.show(this.getVariMessage('CONFIRM_DELETE_RELATION_RECORD'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRecord(false);
             }
@@ -222,7 +214,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     }
 
     reactivateClick(): void {
-        this.showMessageBox(this.getVariMessage('CONFIRM_REACTIVATE_RELATION_RECORD'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+        this.messageDialogBoxService.show(this.getVariMessage('CONFIRM_REACTIVATE_RELATION_RECORD'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRecord(true);
             }
@@ -230,7 +222,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     }
 
     deleteRecord(reactivate): void {
-        let dataGrid = this.dataGrid().getGridInstance();
+        let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.getSelectedRowsData().forEach(row => {
             row.rstatus = reactivate ? 'A' : 'I';
         });
@@ -246,7 +238,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
         };
         this.itemMasterRelatedSegmentsService.getRelatedSegmentList(params).subscribe(data => {
             if (data.message) {
-                this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 data.relatedSegmentList = data.relatedSegmentList ? data.relatedSegmentList : [];
                 this.allRelatedSegmentList.splice(0, this.allRelatedSegmentList.length, ...data.relatedSegmentList);
@@ -256,16 +248,18 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     }
 
     applyRStatusFilter(): void {
-        const filtered = this.allRelatedSegmentList.filter(row => {
-            return (this.active && row.rstatus == 'A') || (!this.active && row.rstatus == 'I');
+        this.relatedSegmentList.splice(0, this.relatedSegmentList.length);
+        this.allRelatedSegmentList.forEach(row => {
+            if ((this.active && row.rstatus == 'A') || (!this.active && row.rstatus == 'I')) {
+                this.relatedSegmentList.push(row);
+            }
         });
-        this.relatedSegmentList.set(filtered);
-        this.dataGrid().getGridInstance().refresh();
+        this.dataGrid.getGridInstance().refresh();
     }
 
     listGetGridConfig(): TipGridConfig<ItemMasterRelSegmentDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.relatedSegmentListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.itemMasterRelatedSegmentsService.getRelatedSegmentsListGridColumns(this.lang());
+        gridConfig.columns = this.itemMasterRelatedSegmentsService.getRelatedSegmentsListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
@@ -276,7 +270,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            let dataGrid = this.dataGrid().getGridInstance();
+            let dataGrid = this.dataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -390,7 +384,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {

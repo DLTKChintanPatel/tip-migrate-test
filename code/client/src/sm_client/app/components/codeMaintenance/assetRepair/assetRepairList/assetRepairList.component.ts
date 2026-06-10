@@ -24,6 +24,7 @@ export class AssetRepairList  extends BaseComponentController implements OnInit,
     assetRepairListService: AssetRepairListService;
     domain: AssetRepairDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     firstLoad: boolean;
     gridInfo: CodeMaintenanceGridInfo<AssetRepairResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;    
@@ -34,6 +35,8 @@ export class AssetRepairList  extends BaseComponentController implements OnInit,
         this.assetRepairListService = assetRepairListService;
         this.domain = assetRepairDomain;
         this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
+
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSET_REPAIR_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSET_REPAIR_LIST_GENERIC_NAME;
     }
@@ -48,7 +51,7 @@ export class AssetRepairList  extends BaseComponentController implements OnInit,
             this.angularDataService, 
             this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.assetRepairListService.getListGridColumns(this.lang()), 
+            this.assetRepairListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

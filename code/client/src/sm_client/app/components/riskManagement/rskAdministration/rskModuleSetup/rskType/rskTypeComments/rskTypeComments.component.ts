@@ -1,4 +1,5 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, ChangeDetectionStrategy, signal, viewChild } from "@angular/core";
+'use strict';
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -24,16 +25,15 @@ import { RskTypeCommentsService } from "./rskTypeComments.svc";
         DxHtmlEditorModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ],    
 })
 export class RskTypeCommentsComponent extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    readonly rskTypeAttachmentSettings = signal<TipAttachmentSettings>(null);
-    rskTypeCommentsEditorComponent = viewChild<DxHtmlEditorComponent>("rskTypeCommentsEditor");
-    rskTypeCommentsAttachmentsComponent = viewChild<TipAttachmentBarComponent>("rskTypeCommentsAttachments");
+    rskTypeAttachmentSettings: TipAttachmentSettings;
+    @ViewChild("rskTypeCommentsEditor") rskTypeCommentsEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("rskTypeCommentsAttachments") rskTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;
 
-    constructor(readonly rskTypeCommentsService: RskTypeCommentsService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
-        super("rskTypeComments", domain, rskTypeService, tipSharedService, router);
+    constructor(public rskTypeCommentsService: RskTypeCommentsService, rskTypeDomain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeComments", rskTypeDomain, rskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -61,53 +61,46 @@ export class RskTypeCommentsComponent extends RskTypeCommonController implements
     }
 
     initializeAttachmentBar(): void {
-        const settings: TipAttachmentSettings = {
-            "isViewOnly":          this.domain.getIsScreenReadOnly(),
+        this.rskTypeAttachmentSettings = {
+            "isViewOnly":          this.domain.isScreenReadOnly,
             "moduleType":          "RSK",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
             "businessUnit":        "",
-            "attachmentGrp":       this.domain.getCurrentSelectedRecord().attachmentGrp,
+            "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
             "viewingDoc":          false
         };
-        this.setupAttachBars(settings);
-        this.rskTypeAttachmentSettings.set(settings);
-        const attachmentComp = this.rskTypeCommentsAttachmentsComponent();
-        if (attachmentComp) {
-            this.domain.setAllAttachmentBars([ attachmentComp ]);
-        }
+        this.setupAttachBars(this.rskTypeAttachmentSettings);
+        this.domain.allAttachmentBars = [ this.rskTypeCommentsAttachmentsComponent ];
     }
 
     saveRskTypeAttachment(attachmentGrp: number): void {
         this.dataModified();
-        const currentRecord = this.domain.getCurrentSelectedRecord();
-        const updatedRecord = {...currentRecord, attachmentGrp: attachmentGrp};
-        this.domain.setCurrentSelectedRecord(updatedRecord);
+        this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
     }
 
     loadRskTypeComments(): void {
-        const currentRecord = this.domain.getCurrentSelectedRecord();
-        if (currentRecord && !this.domain.getIsCommentsUpdated()) {
+        if (this.domain.currentSelectedRecord && !this.domain.isCommentsUpdated) {
             let params: MemoRequestDTO = {
                 "moduleType":   "RSK",
                 "rStatus":      "A",
-                "mtsn":         currentRecord.commentsMtsn,
-                "businessUnit": currentRecord.businessUnit
+                "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             if (params.mtsn != null && params.mtsn != 0) {
                 this.rskTypeCommentsService.getMemoText(params).subscribe(data => {
                     if (data.message) {
                         this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.setIsCommentsUpdated(false);
-                        this.domain.setComments(data.memoHtml);
+                        this.domain.isCommentsUpdated = false;
+                        this.domain.comments = data.memoHtml;
                     }
                 });
             } else {
-                this.domain.setIsCommentsUpdated(false);
-                this.domain.setComments("");
+                this.domain.isCommentsUpdated = false;
+                this.domain.comments = "";
             }
         }
     }
@@ -117,24 +110,14 @@ export class RskTypeCommentsComponent extends RskTypeCommonController implements
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
             let instance: dxHtmlEditor = e.component;
-            let quillInstance = instance.getQuillInstance();
-            quillInstance.on('text-change', (delta, oldDelta, source) => {
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    this.domain.setIsCommentsUpdated(true);
+                    this.domain.isCommentsUpdated = true;
                     this.dataModified();
                 }
             });
         };
-        const editorComp = this.rskTypeCommentsEditorComponent();
-        if (editorComp) {
-            setHtmlConfigToComponent(editorComp, editorConfig);
-        }
+        setHtmlConfigToComponent(this.rskTypeCommentsEditorComponent, editorConfig);
     }
-
-    commentsChanged(e: any): void {
-        // Only update on user interaction (ignore programmatic changes like record switching)
-        if (e?.event) {
-            this.domain.setComments(e.value);
-        }
-    }
-}
+}// Missing CommonModule export

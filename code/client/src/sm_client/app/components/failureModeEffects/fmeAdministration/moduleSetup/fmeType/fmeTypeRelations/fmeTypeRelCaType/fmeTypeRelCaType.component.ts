@@ -71,7 +71,8 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
 
-        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         
@@ -256,7 +257,7 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
     }
 
     openDeleteRelationConfirmation() {
-        this.tipSharedService.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }

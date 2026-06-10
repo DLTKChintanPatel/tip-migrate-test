@@ -24,7 +24,6 @@ public class GUiElements  extends DomainBase {
      private long GUiElementsPk;
      private long elementId;
      private String label;
-     private String defaultSegmentLabel;
      private String elementType;
     
     @Lob 
@@ -159,19 +158,10 @@ public class GUiElements  extends DomainBase {
     public String getLabel() {
         return this.label;
     }
-
+    
     public void setLabel(String label) {
         this.label = label;
     }
-
-    public String getDefaultSegmentLabel() {
-        return this.defaultSegmentLabel;
-    }
-
-    public void setDefaultSegmentLabel(String defaultSegmentLabel) {
-        this.defaultSegmentLabel = defaultSegmentLabel;
-    }
-
     public String getElementType() {
         return this.elementType;
     }

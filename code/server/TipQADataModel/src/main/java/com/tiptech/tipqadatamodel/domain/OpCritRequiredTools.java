@@ -10,8 +10,6 @@ public class OpCritRequiredTools extends DomainBase{
     private String businessUnit;
     private String assetName;
     private String assetType;
-    private long planNumber;
-    private long planRevision;
 
     public OpCritRequiredTools() {
     }
@@ -63,21 +61,5 @@ public class OpCritRequiredTools extends DomainBase{
     public void setAssetType(String assetType) {
         this.assetType = assetType;
     }
-
-    public long getPlanNumber() {
-        return planNumber;
-    }
-
-    public void setPlanNumber(long planNumber) {
-        this.planNumber = planNumber;
-    }
-
-    public long getPlanRevision() {
-        return planRevision;
-    }
-
-    public void setPlanRevision(long planRevision) {
-        this.planRevision = planRevision;
-    }
-
+    
 }

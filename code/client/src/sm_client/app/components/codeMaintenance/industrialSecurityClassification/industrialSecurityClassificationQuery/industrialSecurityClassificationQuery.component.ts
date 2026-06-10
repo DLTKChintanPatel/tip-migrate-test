@@ -28,6 +28,7 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 })
 export class IndustrialSecurityClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
+    vari: any[];
     domain: IndustrialSecurityClassificationDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -38,6 +39,7 @@ export class IndustrialSecurityClassificationQuery extends BaseComponentControll
         this.angularDataService = angularDataService;
         this.domain = industrialSecurityClassificationDomain;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
     }
     ngOnInit(): void {
         super.onInit();
@@ -58,7 +60,7 @@ export class IndustrialSecurityClassificationQuery extends BaseComponentControll
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'industrialSecurityClassificationList: ', data );
                 if (data.message) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.gtIndustrialSecClassList;

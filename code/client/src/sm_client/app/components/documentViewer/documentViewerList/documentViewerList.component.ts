@@ -1,7 +1,7 @@
 'use strict';
 
 import { Router, RouterModule } from '@angular/router';
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DocumentViewerListService } from './documentViewerList.service';
@@ -24,7 +24,7 @@ import { TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponen
 import { DocumentFamilyNodeView } from 'src/sm_client/app/common/dataservice/dto/documentFamilyNodeView.model';
 import { TipChartNode, TipNodeViewComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.component';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { FormsModule } from '@angular/forms';
 type DmDocumentDownloadRequestDTO = {
@@ -52,6 +52,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     domain: DocumentViewerDomain;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<DmDocumentResultDTO> = {};
     chartWidth: string = "col-md-12";
     pageWidth: string = "hide";
@@ -65,7 +66,6 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     treeViewListGridContainer: string = "treeViewListGridContainer";
     isUnauthorizedDmViewer: boolean = false;
     dmViewerGridConfigString: string;
-    previewTreeVisible = signal<boolean>(false);
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -84,6 +84,8 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
 
         this.domain = documentViewerDomain;
         this.angularDataService = tipSharedService.angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('unauthorizeddocumentviewer')) {
             this.isUnauthorizedDmViewer = true;
         }
@@ -94,12 +96,13 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     }
     
     ngAfterViewInit() {
-        if (isObjectNullOrEmpty(this.lang())) {
+        if (this.vari) {
+            this.initiateGrid();
+        } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.initiateGrid();
             });
-        } else {
-            this.initiateGrid();
         }
         if (this.isUnauthorizedDmViewer) {
             this.setGridConfigForUnauthorizedUser();
@@ -109,7 +112,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     initiateGrid() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<DmDocumentResultDTO, DocumentViewerDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.documentViewerListService.getDmViewerListColumns(this.lang()), 
+            this.documentViewerListService.getDmViewerListColumns(this.vari[0]), 
             this.validationBeforeDownload.bind(this));
 
             this.gridInfo.gridConfig['onCellPrepared'] = (e) => {
@@ -179,22 +182,22 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
                 this.dmDocumentDownloadRequestDTO = dmDocumentDownloadRequestDTO;
                 let currDate = new Date();
                 if ((this.domain.currentSelectedRecord.docSuperseded == "T") && (this.dmType.alwViewSupersededDoc == "M")) {
-                    this.warningMessage = this.lang().DM_SUPERSED_DOCUMENT_DOWNLOAD_YES_NO;
+                    this.warningMessage = this.vari[0].DM_SUPERSED_DOCUMENT_DOWNLOAD_YES_NO;
                     this.showDownloadWarning();
                 } else if ((this.domain.currentSelectedRecord.docSuperseded == "T") && (this.dmType.alwViewSupersededDoc == "P")) {
-                    this.warningMessage =  this.lang().DM_SUPERSED_DOCUMENT_DOWNLOAD_OK;
+                    this.warningMessage =  this.vari[0].DM_SUPERSED_DOCUMENT_DOWNLOAD_OK;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else if ((this.domain.currentSelectedRecord.dmStatus == "OBS") && (this.dmType.alwViewObsDoc == "M")) {
-                    this.warningMessage = this.lang().DM_OBS_DOCUMENT_DOWNLOAD_YES_NO;
+                    this.warningMessage = this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_YES_NO;
                     this.showDownloadWarning();
                 } else if ((this.domain.currentSelectedRecord.dmStatus == "OBS") && (this.dmType.alwViewObsDoc == "P")) {
-                    this.warningMessage =  this.lang().DM_OBS_DOCUMENT_DOWNLOAD_OK;
+                    this.warningMessage =  this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_OK;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else if (this.domain.currentSelectedRecord.docReviewDate && (frmtDateToDate(this.domain.currentSelectedRecord.docReviewDate).getTime() < currDate.getTime()) && (this.dmType.alwViewExpReviewDateDoc == "M")) {
-                    this.warningMessage = this.lang().DM_PERIODIC_DOCUMENT_DOWNLOAD_YES_NO;
+                    this.warningMessage = this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_YES_NO;
                     this.showDownloadWarning();
                 } else if (this.domain.currentSelectedRecord.docReviewDate && (frmtDateToDate(this.domain.currentSelectedRecord.docReviewDate).getTime() < currDate.getTime()) && (this.dmType.alwViewExpReviewDateDoc == "P")) {
-                    this.warningMessage =  this.lang().DM_PERIODIC_DOCUMENT_DOWNLOAD_OK;
+                    this.warningMessage =  this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_OK;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else if ((this.domain.currentSelectedRecord.dmStatus == "REL")) {
                     let rptHeader = this.dmType.rptHeader;
@@ -264,14 +267,6 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
                     this.dmNodeView = data.documentFamilyNodeView;
                     this.treeListOptions = this.getTreeListGridConfig();
                     this.showChartView = 'T';
-                    // Destroy any previous tree-list instance so the next one initializes inside a visible modal.
-                    this.previewTreeVisible.set(false);
-                    // Create the tree-list only after the modal has finished its show transition so DxTreeList
-                    // computes its layout against a visible parent. Using a signal triggers CD even outside
-                    // Angular zone, which is needed because jQuery event callbacks run outside zone.
-                    $('#viewDocumentFamily').one('shown.bs.modal', () => {
-                        this.previewTreeVisible.set(true);
-                    });
                     showModal('#viewDocumentFamily');
                 }
             });
@@ -283,7 +278,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
 
     getTreeListGridConfig(): TipTreeListConfig<DocumentFamilyTreeView> {
         let gridConfig = TipTreeListComponent.getTreeListDefaultConfig();
-        gridConfig['columns'] = this.documentViewerListService.getIndentureGridColumns(this.lang());
+        gridConfig['columns'] = this.documentViewerListService.getIndentureGridColumns(this.vari[0]);
         gridConfig['height'] = 550;
         gridConfig['bindingOptions'] =  {
             "dataSource": 'vm.results',

@@ -33,7 +33,8 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
     suppressSave: boolean;
     isScreenReadOnly: boolean;
     dataLoading: boolean;
-
+    
+    commentsAttachSettings: TipAttachmentSettings;
     @ViewChild("commentsAttachment") commentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
@@ -72,22 +73,30 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
     }
 
     initAttachmentBars () {
-        let user = this.getUser();
-        let userData = user.getUserData();
-
-        this.domain.attachmentSettings = {
+        this.commentsAttachSettings = {
             "isViewOnly":          this.isScreenReadOnly,
             "moduleType":          "AM",
-            "canInsertAttachment": (userData.businessUnitObj.attachmentInsert == "T"),
-            "maxAttachmentSize":   userData.setupObj.maxAttachmentSize,
-            "allowProprietary":    (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T"),
-            "canShowProprietary":  (userData.businessUnitObj.proprietaryAttachments == "T"),
-            "businessUnit":        userData.businessUnit,
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
 
+        this.setupAttachBars(this.commentsAttachSettings);
         this.domain.allAttachmentBarComponents = [ this.commentsAttachmentComponent ];
+    }
+
+    setupAttachBars(settings: TipAttachmentSettings) {
+        let user = this.getUser();
+        let userData = user.getUserData();
+        settings.canInsertAttachment = (userData.businessUnitObj.attachmentInsert == "T");
+        settings.maxAttachmentSize = userData.setupObj.maxAttachmentSize;
+        settings.allowProprietary = (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
+        settings.canShowProprietary = (userData.businessUnitObj.proprietaryAttachments == "T");
+        settings.businessUnit = userData.businessUnit;
     }
 
     commentAttachmentSaveEvent(attachmentGrp) {
@@ -104,11 +113,8 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
     }
     
     loadCommentsMemoText () {
-        this.domain.attachmentSettings = {
-            ...this.domain.attachmentSettings,
-            attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit
-        };
+        this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        this.commentsAttachSettings.businessUnit = this.domain.currentSelectedRecord.businessUnit;
         let memoTextReqDto: MemoRequestDTO = {
             "moduleType":   "AM",
             "rStatus":      "A",

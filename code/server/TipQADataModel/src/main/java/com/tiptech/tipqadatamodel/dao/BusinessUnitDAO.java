@@ -164,7 +164,6 @@ public class BusinessUnitDAO extends BaseDAO {
 
         List<Predicate> predicates2 = new ArrayList<>();
         predicates2.add(builder.equal(root.get("businessUnit"), businessUnit));
-        predicates2.add(builder.equal(root.get("RStatus"), "A"));
         predicates2.add(builder.equal(root.get("businessUnitRev"), subquery));
 
         criteria.select(root).where(builder.and(predicates2.toArray(new Predicate[predicates2.size()])));

@@ -46,6 +46,7 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: TmSkillsReportRequestDTO;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -152,7 +153,7 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
     triggerReport() {
         fillUpFromToDatesIfNull(this.record, "dateSkillExpiresFrom", "dateSkillExpiresTo");
         if (this.record.dateSkillExpiresFrom && this.record.dateSkillExpiresTo && !this.isValid(this.record)) {
-            this.warningMessage = this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
+            this.warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return ;
         }

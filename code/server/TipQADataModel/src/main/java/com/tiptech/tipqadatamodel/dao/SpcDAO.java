@@ -1214,15 +1214,12 @@ public class SpcDAO extends BaseDAO {
             if (transaction != null) {
                 transaction.rollback();
             }
+            session.close();
             throw e;
-        } finally {
-            if (session != null && session.isOpen()) {
-                session.close();
-            }
         }
         return response;
     }
-
+    
     public long updateSaveComCriteria(SpcCommCrit criteria, boolean isNew) {
         long response = 0;
         if(criteria.getSpcCommCritPk() == 0 && isNew) {
@@ -1243,11 +1240,8 @@ public class SpcDAO extends BaseDAO {
             if (transaction != null) {
                 transaction.rollback();
             }
+            session.close();
             throw e;
-        } finally {
-            if (session != null && session.isOpen()) {
-                session.close();
-            }
         }
         return response;
     }
@@ -1288,11 +1282,8 @@ public class SpcDAO extends BaseDAO {
             if (transaction != null) {
                 transaction.rollback();
             }
+            session.close();
             throw e;
-        } finally {
-            if (session != null && session.isOpen()) {
-                session.close();
-            }
         }
     }
 
@@ -1311,11 +1302,8 @@ public class SpcDAO extends BaseDAO {
             if (transaction != null) {
                 transaction.rollback();
             }
+            session.close();
             throw e;
-        } finally {
-            if (session != null && session.isOpen()) {
-                session.close();
-            }
         }
     }
 
@@ -1370,11 +1358,9 @@ public class SpcDAO extends BaseDAO {
             if (transaction != null) {
                 transaction.rollback();
             }
+
+            session.close();
             throw e;
-        } finally {
-            if (session != null && session.isOpen()) {
-                session.close();
-            }
         }
     }
 

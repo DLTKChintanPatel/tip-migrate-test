@@ -35,16 +35,6 @@
         <property name="allowAssociationExistingCa" type="string">
             <column name="ALLOW_ASSOCIATION_EXISTING_CA" length="1"/>
         </property>
-        <property name="reqApprRejectReason" type="string">
-            <column length="1" name="REQ_APPR_REJECT_REASON" not-null="true" default="'N'">
-                <comment>The parameter indicates if the document will require Approval Rejection Reason (P=Prompt/Required, M=Message/Warning, N=No validation).</comment>
-            </column>
-        </property>
-        <property name="reqApprRejectComment" type="string">
-            <column length="1" name="REQ_APPR_REJECT_COMMENT" not-null="true" default="'N'">
-                <comment>The parameter indicates if the document will require Approval Rejection Comment (P=Prompt/Required, M=Message/Warning, N=No validation).</comment>
-            </column>
-        </property>
     </class>
 
   <database-object>

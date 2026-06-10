@@ -27,10 +27,6 @@ export const GlobalProductParametersRoute: Routes = [
         loadComponent: () => import('./globalProductParametersDmViewerList/globalProductParametersDmViewerList.component').then(m => m.GlobalProductParametersDmViewerListComponent)
       },
       {
-        path: 'globalproductparametersdelastatus',
-        loadComponent: () => import('./globalProductParametersDelaStatus/globalProductParametersDelaStatus.component').then(m => m.GlobalProductParametersDelaStatusComponent)
-      },
-      {
         path: 'globalproductparametershistory',
         loadComponent: () => import('./globalProductParametersHistory/globalProductParametersHistory.component').then(m => m.GlobalProductParametersHistoryComponent)
       },

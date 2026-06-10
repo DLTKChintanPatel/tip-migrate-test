@@ -10,7 +10,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from 'src/sm_clien
 import { ChAging } from 'src/sm_client/app/common/dataservice/domain/chAging.model';
 import { ComplaintHandlingCommonController } from '../complaintHandlingCommon.controller';
 import * as lodash from 'lodash';
-import { isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { ChBaseDTO } from 'src/sm_client/app/common/dataservice/dto/chBaseDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -96,12 +96,13 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
             this.navigate([this.tipSharedService.stateInfoService.getPreviousState()]);
         } else {
         //if((this.userData.menuAccessMap.CHfrmChProcess65 && this.userData.menuAccessMap.CHfrmChProcess65!='N')){
-            if (isObjectNullOrEmpty(this.lang())) {
+            if ( this.vari ) {
+                this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
+            } else {
                 this.subscribeToEventQueueService(this.tipSharedService.appDomain,  'LANGUAGE_READY', () => {
+                    this.vari = this.tipSharedService.angularDataService.returnLanguage();
                     this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
                 } );
-            } else {
-                this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
             }
             this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
                 this.navigateWithReload(this.router.url);
@@ -116,12 +117,13 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
     }
 
     activate(): void {
-        if (isObjectNullOrEmpty(this.lang())) {
+        if ( this.vari ) {
+            this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
+        } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain,  'LANGUAGE_READY', ()=> {
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
             } );
-        } else {
-            this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
         }
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
             this.navigateWithReload(this.router.url);
@@ -158,7 +160,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
     getActionHistoryGridConfig (): TipGridConfig<ChAging> {
         this.screenIsViewOnly = true;
         let gridConfig: TipGridConfig<ChAging> = GridComponent.getGridDefaultConfig(this.chActionHistoryGridContainer);
-        gridConfig.columns = this.chActionHistoryService.getActionHistoryGridColumns( this.lang() );
+        gridConfig.columns = this.chActionHistoryService.getActionHistoryGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.paging = {
@@ -212,7 +214,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
         if (key) {
             datagrid.byKey(key).then(data => {
                 // this.domain.findFormLoaded.tipinfodrilldownform = true;
-                this.showInfoDrillDown(this.lang().ACTION_BY, {
+                this.showInfoDrillDown(this.vari[0].ACTION_BY, {
                     drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: data.actionBy,
                     businessUnit: data.businessUnit
@@ -268,7 +270,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
     }
 
     dataModified(): void {
-        this.domain.isChUpdating.set(true);
+        this.domain.isChUpdating = true;
     }
 }
 

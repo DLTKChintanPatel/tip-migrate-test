@@ -4,18 +4,19 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 import { DmProcessDomain } from '../../dmProcess.domain';
+import * as lodash from 'lodash';
 import { GDmCustomerRelRequestDTO } from 'src/sm_client/app/common/dataservice/domain/gDmCustomerRelRequestDTO.model';
 import { GDmCustomerRel } from 'src/sm_client/app/common/dataservice/domain/gDmCustomerRel.model';
-import { DmCustomersDTO } from 'src/sm_client/app/common/dataservice/dto/dmCustomersDTO.model';
 
 @Injectable({
     providedIn: 'root',
 })
 export class DmAssociatedCustomerService implements RelationTabServiceInterface {
-    constructor(private angularDataService: AngularDataService, private domain: DmProcessDomain) {}
+    constructor(private angularDataService: AngularDataService, private domain: DmProcessDomain) {
+    }
 
-    getRelationRecordList(): DmCustomersDTO[] {
-        return this.domain.dmData().customers || [];
+    getRelationRecordList() {
+        return lodash.get(this.domain, "dmData.customers", []) ;
     }
 
     updateSaveRelationRecord(params: GDmCustomerRelRequestDTO) {

@@ -42,7 +42,6 @@ export class ReportSetup extends RiParametersCommonController implements OnInit,
     pageFooterLoading: boolean;
     unusedHeaderModel2: string;
     unusedHeaderModel3: string;
-    showFooterTruncationWarning: boolean = false;
     constructor(reportSetupService: ReportSetupService,
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
             riParametersService: RiParametersService, router: Router) {
@@ -57,26 +56,23 @@ export class ReportSetup extends RiParametersCommonController implements OnInit,
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain as any, 'RI_SETUP_LOADED', () => {
-
+            
             this.loadMemoFields();
-            this.showFooterTruncationWarning = false;
         });
 
         this.pageHeaderLoading = false;
-
+        
         this.pageFooterLoading = false;
 
         this.loadMemoFields();
         this.subscribeToEventQueueService(this.domain as any,'CANCEL_RI_PARAMETERS_CHANGES', ()=>{
-
+            
             this.loadMemoFields();
-            this.showFooterTruncationWarning = false;
         });
         this.subscribeToEventQueueService(this.domain as any,'CREATE_RI_PARAMETER_REVISION', () => {
             this.loadMemoFields();
-            this.showFooterTruncationWarning = false;
         });
-
+     
     }
 
     ngAfterViewInit(): void {
@@ -116,7 +112,6 @@ export class ReportSetup extends RiParametersCommonController implements OnInit,
         } else {
             this.unusedHeaderModel2 = "";
             $('#riSetupPageFooter').html('');
-            this.showFooterTruncationWarning = false;
         }
     }
 
@@ -141,8 +136,6 @@ export class ReportSetup extends RiParametersCommonController implements OnInit,
         if (!this.pageFooterLoading && this.unusedHeaderModel3 != this.domain.currentSelectedRevision.pageFooterText) {
             this.domain.pageFooterTextUpdated = true;
             this.domain.currentSelectedRevision.pageFooterText = this.unusedHeaderModel3;
-            this.showFooterTruncationWarning = true;
-         
             this.valueChanged();
         }
     }

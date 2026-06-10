@@ -46,24 +46,24 @@ export class BusinessUnitDeltekInterfaceComponent extends BusinessUnitSetupCommo
        this.dispOptions = [
            {
                "value": 'C',
-               "label": this.lang().CREDIT_DUE
+               "label": this.vari[0].CREDIT_DUE
            },
            {
                "value": 'P',
-               "label": this.lang().PAY_ANYWAY
+               "label": this.vari[0].PAY_ANYWAY
            },
            { "value": 'R',
-               "label": this.lang().REPAIR_REPLACE
+               "label": this.vari[0].REPAIR_REPLACE
            }
        ];
        this.serialAssignOptions = [
            {
                "value": 'Receipt',
-               "label": this.lang().RECEIPT
+               "label": this.vari[0].RECEIPT
            },
            {
                "value": 'Accept',
-               "label": this.lang().ACCEPT
+               "label": this.vari[0].ACCEPT
            }
        ];
     }

@@ -34,6 +34,8 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
     domain: WarehouseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
+
     @ViewChild(LocationFindFormComponent) locationFindForm: LocationFindFormComponent;
 
     constructor(warehouseQueryService: WarehouseQueryService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,
@@ -44,6 +46,7 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
         this.domain = warehouseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

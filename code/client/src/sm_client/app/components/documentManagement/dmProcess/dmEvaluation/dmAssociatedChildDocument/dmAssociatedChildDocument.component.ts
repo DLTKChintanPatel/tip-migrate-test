@@ -1,5 +1,6 @@
+'use strict';
 import * as lodash from 'lodash';
-import { Component, OnDestroy, OnInit, AfterViewInit, viewChild, signal, ChangeDetectionStrategy, effect } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -42,111 +43,61 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAuditTrailComponent,
         DxTextBoxModule,
         TipAttributeDirectivesModule
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
-})
+    ],})
 export class DmAssociatedChildDocument extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmChildDocsResponseDTO, DmProcessDomain, DmAssociatedChildDocumentService> {
 
     domain: DmProcessDomain;
     relationService: DmAssociatedChildDocumentService;
-
-    // Signal properties (internal use)
-    private _selectedRelationIndex = signal<number>(0);
-    private _selectedRelation = signal<DmChildDocsResponseDTO>({});
-    private _selectedRelationOriginalData = signal<DmChildDocsResponseDTO>({});
-    _relationIsScreenReadOnly = signal<boolean>(false);
-    _isCreatingNewRelation = signal<boolean>(false);
-    _disableDeleteButton = signal<boolean>(false);
-    _selectMultipleRelation = signal<boolean>(false);
-    _gridData = signal<DmChildDocsResponseDTO[]>([]);
-    _gridConfig = signal<TipGridConfig<DmChildDocsResponseDTO>>(null);
-
-    // Interface-compatible getters/setters
-    get selectedRelationIndex(): number { return this._selectedRelationIndex(); }
-    set selectedRelationIndex(value: number) { this._selectedRelationIndex.set(value); }
-
-    get selectedRelation(): DmChildDocsResponseDTO { return this._selectedRelation(); }
-    set selectedRelation(value: DmChildDocsResponseDTO) { this._selectedRelation.set(value); }
-
-    get selectedRelationOriginalData(): DmChildDocsResponseDTO { return this._selectedRelationOriginalData(); }
-    set selectedRelationOriginalData(value: DmChildDocsResponseDTO) { this._selectedRelationOriginalData.set(value); }
-
-    get relationIsScreenReadOnly(): boolean { return this._relationIsScreenReadOnly(); }
-    set relationIsScreenReadOnly(value: boolean) { this._relationIsScreenReadOnly.set(value); }
-
-    get isCreatingNewRelation(): boolean { return this._isCreatingNewRelation(); }
-    set isCreatingNewRelation(value: boolean) { this._isCreatingNewRelation.set(value); }
-
-    get disableDeleteButton(): boolean { return this._disableDeleteButton(); }
-    set disableDeleteButton(value: boolean) { this._disableDeleteButton.set(value); }
-
-    get selectMultipleRelation(): boolean { return this._selectMultipleRelation(); }
-    set selectMultipleRelation(value: boolean) { this._selectMultipleRelation.set(value); }
-
-    get gridData(): DmChildDocsResponseDTO[] { return this._gridData(); }
-    set gridData(value: DmChildDocsResponseDTO[]) { this._gridData.set(value); }
-
-    get gridConfig(): TipGridConfig<DmChildDocsResponseDTO> { return this._gridConfig(); }
-    set gridConfig(value: TipGridConfig<DmChildDocsResponseDTO>) { this._gridConfig.set(value); }
-
+    selectedRelationIndex: number;
+    selectedRelation: DmChildDocsResponseDTO;
+    selectedRelationOriginalData: DmChildDocsResponseDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: DmChildDocsResponseDTO[];
     gridHelper: GridHelper;
+    gridConfig: TipGridConfig<DmChildDocsResponseDTO>;
     gridContainer: string;
     gridContainerGenericName: string;
-
-    parentDocument = signal<string>('');
+    parentDocument: string;
     stateName: string;
-    todayDate = signal<Date>(new Date());
-    dataGrid = viewChild.required<GridComponent>("dmAssociatedChildDocumentGrid");
+    todayDate: Date;
+    @ViewChild("dmAssociatedChildDocumentGrid") dataGrid: GridComponent;
     dmNumberFindForm = new LazyLoadedChildHelper<DmNumberFindFormComponent>();
-    dmNumberFindFormRef = viewChild<DmNumberFindFormComponent>(DmNumberFindFormComponent);
+    @ViewChild(DmNumberFindFormComponent) set dmNumberFindFormInit(element: DmNumberFindFormComponent) {
+        this.dmNumberFindForm.componentSetter(element);
+    }
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
-    auditTrailComponentRef = viewChild<TipAuditTrailComponent>(TipAuditTrailComponent);
+    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
+        this.auditTrailComponent.componentSetter(element);
+    }
 
     constructor(relationService: DmAssociatedChildDocumentService, DmProcessDomain: DmProcessDomain, DmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, protected router: Router) {
         super("dmAssociatedChildDocument", DmProcessDomain, tipSharedService, DmProcessService, notificationService, router);
         this.relationService = relationService;
         this.domain = DmProcessDomain;
-
-        // Reactively initialize lazy loaded components when they appear in DOM
-        effect(() => {
-            this.initializeLazyLoadedComponents();
-        });
-    }
-
-    /**
-     * Initialize lazy loaded component references.
-     * Called reactively by effect() when components appear in DOM.
-     */
-    private initializeLazyLoadedComponents(): void {
-        const dmNumberForm = this.dmNumberFindFormRef();
-        if (dmNumberForm) {
-            this.dmNumberFindForm.componentSetter(dmNumberForm);
-        }
-
-        const auditTrail = this.auditTrailComponentRef();
-        if (auditTrail) {
-            this.auditTrailComponent.componentSetter(auditTrail);
-        }
     }
 
     ngOnInit(): void {
         super.onInit();
-        this._gridData.set([]);
-        this._selectedRelation.set({});
+        this.gridData = [];
+        this.selectedRelation = {};
         this.gridContainer = "dmAssociatedChildDocument";
-        this._selectedRelationIndex.set(0);
-        this._isCreatingNewRelation.set(false);
-        this.domain.updateRelationDataEditFlag(false);
-        this.todayDate.set(new Date());
+        this.selectedRelationIndex = 0;
+        this.isCreatingNewRelation = false;
+        this.domain.relationDataEdited = false;
+        this.todayDate = new Date();
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.updateParentDocument();
         this.setEditingAccess();
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this._gridConfig.set(this.getGridConfig());
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.angularDataService.returnLanguage();
+            this.gridConfig = this.getGridConfig();
         });
-
+        
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
             this.selectedRecordChanged();
         });
@@ -164,10 +115,9 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid().getGridInstance());
-        this._gridConfig.set(this.getGridConfig());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridConfig = this.getGridConfig();
         this.loadGridData();
-        this.auditTrailComponent.loadComponent();
     }
 
     ngOnDestroy(): void {
@@ -180,54 +130,43 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     updateParentDocument(): void {
-        const dmData = this.domain.dmData();
-        this.parentDocument.set(dmData.dmRecord.parentDocument);
+        this.parentDocument = this.domain.dmData.dmRecord.parentDocument;
     }
 
     dataUpdated(): void {
-        this.domain.saveDataDisable.set(false);
+        this.domain.saveDataDisable = false;
         this.updateParentDocument();
     }
 
     setEditingAccess(): void {
-        const dmData = this.domain.dmData();
-        const accessType = lodash.get(this.userData, 'menuAccessMap.DMtsEvaluation659.accessType');
-        const dmStatus = dmData.dmRecord.dmStatus;
-        const dmDocBu = dmData.dmRecord.businessUnit;
-
-        const isEditable = accessType === 'E'
-            && !this.domain.screenViewOnly()
-            && this.hasTypeEditAccess()
-            && dmDocBu === this.userData.businessUnit
-            && (dmStatus === "WE" || this.isEditableForDmDocWhereStatusIsNotWE(dmStatus));
-
-        this._relationIsScreenReadOnly.set(!isEditable);
+        let accessType = lodash.get(this.userData, 'menuAccessMap.DMtsEvaluation659.accessType');
+        let dmStatus = lodash.get(this.domain, 'dmData.dmRecord.dmStatus');
+        let dmDocBu = lodash.get(this.domain, 'dmData.dmRecord.businessUnit');
+        this.relationIsScreenReadOnly = !(accessType == 'E' && this.domain.screenViewOnly == false
+            && this.hasTypeEditAccess() && dmDocBu == this.userData.businessUnit
+            && (dmStatus == "WE" || this.isEditableForDmDocWhereStatusIsNotWE(dmStatus)));
     }
 
     isEditableForDmDocWhereStatusIsNotWE(dmStatus: string): boolean {
-        const dmData = this.domain.dmData();
-        const pwAdmin = this.domain.pwAdmin();
-        return [ "WA", "WR", "REL" ].includes(dmStatus) && pwAdmin.alwEditWoRev == 'T'
-            && lodash.get(dmData, 'dmType.editParentdocWoReverse') == 'T'
-            && lodash.get(dmData, 'dmType.useAsFillInTemplate') == 'F';
+        return [ "WA", "WR", "REL" ].includes(dmStatus) && this.domain.pwAdmin.alwEditWoRev == 'T'
+            && lodash.get(this.domain, 'dmData.dmType.editParentdocWoReverse') == 'T'
+            && lodash.get(this.domain, 'dmData.dmType.useAsFillInTemplate') == 'F';
     }
 
     loadGridData(): void {
-        this._gridConfig.set(this.getGridConfig());
-        const dmData = this.domain.dmData();
-        if (this.domain.dmData && dmData.childDocs && dmData.childDocs.length > 0) {
-            this._gridData.set(dmData.childDocs);
+        this.gridConfig = this.getGridConfig();
+        if (this.domain.dmData && this.domain.dmData.childDocs && this.domain.dmData.childDocs.length > 0) {
+            this.gridData = this.domain.dmData.childDocs;
         } else {
-            this._gridData.set([]);
+            this.gridData = [];
         }
     }
 
     process(): void {
-        const dmData = this.domain.dmData();
         let params: DmDocumentRequestDTO = {
-            'dmsn':         dmData.dmRecord.dmsn,
-            'businessUnit': dmData.dmRecord.businessUnit,
-            'dmStatus':     dmData.dmRecord.dmStatus
+            'dmsn':         this.domain.dmData.dmRecord.dmsn,
+            'businessUnit': this.domain.dmData.dmRecord.businessUnit,
+            'dmStatus':     this.domain.dmData.dmRecord.dmStatus
         };
         this.dmProcessService.documentProcessToNextStatus(params)
             .subscribe(data => {
@@ -236,16 +175,12 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
                     this.showWarningMessage(data.message);
                 } else {
                     this.domain.setProcessEnabled(true);
-                    this.domain.dmData.update(dmData => ({
-                        ...dmData,
-                        dmRecord: data.dmDocument
-                    }));
-                    const updatedDmData = this.domain.dmData();
-                    if (updatedDmData.dmRecord.dmStatus === 'WA') {
+                    this.domain.dmData.dmRecord = data.dmDocument;
+                    if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
                         this.navigate(['/app/documentmanagement/dmprocess/dmapprovals'], {});
-                    } else if (updatedDmData.dmRecord.dmStatus === 'WR') {
+                    } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
                         this.navigate(['/app/documentmanagement/dmprocess/dmrelease'], {});
-                    } else if (updatedDmData.dmRecord.dmStatus === 'REL') {
+                    } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
                         this.navigate(['/app/documentmanagement/dmprocess/dmrelease'], {});
                     }
                 }
@@ -253,26 +188,27 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     getGridConfig(): TipGridConfig<DmChildDocsResponseDTO> {
-        let gridColumns = this.relationService.getGridColumns(this.lang());
+        let gridColumns = this.relationService.getGridColumns(this.vari[0]);
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmChildDocsResponseDTO,
             DmProcessDomain, DmAssociatedChildDocumentService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
-            if (this._relationIsScreenReadOnly() || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
-                this._disableDeleteButton.set(true);
+            if (this.relationIsScreenReadOnly || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
+                this.disableDeleteButton = true;
             } else {
-                this._disableDeleteButton.set(false);
+                this.disableDeleteButton = false;
             }
             if (this.domain.relationDataEdited == false) {
                 if (e.data) {
-                    this._selectedRelationIndex.set(this._gridData().indexOf(e.data));
-                    e.component.selectRowsByIndexes([this._selectedRelationIndex()]);
+                    this.selectedRelationIndex = this.gridData.indexOf(e.data);
+                    e.component.selectRowsByIndexes([this.selectedRelationIndex]);
                 }
-                this._selectedRelationOriginalData.set(lodash.cloneDeep(this._selectedRelation()));
+                this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
             }
         };
 
         gridConfig.onRowUpdating = (e) => {
+            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
             if ( ( e.oldData.childDmsn != e.newData.childDmsn ) && e.newData.childDmsn ) {
                 e.cancel = firstValueFrom(this.getDmDocument(e.newData.childDmsn)).then(docTitle => {
                     e.key.childTitile = docTitle;
@@ -287,7 +223,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     showFindFormEllipsis(data: DmChildDocsResponseDTO): boolean {
-        return !(this._relationIsScreenReadOnly() || data.businessUnit !== this.userData.businessUnit);
+        return !(this.relationIsScreenReadOnly || data.businessUnit !== this.userData.businessUnit);
     }
 
     openDmNumberFindForm(): void {
@@ -295,24 +231,10 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     dmNumberFindFormGridClickOK(data: DmNumberFindFormEvent): void {
-        const gridInstance = this.dataGrid().getGridInstance();
-        const currentIndex = this._selectedRelationIndex();
-
-        // Update cells directly in DevExtreme
-        gridInstance.cellValue(currentIndex, 'childDmsn', data[0].dmsn);
-        gridInstance.cellValue(currentIndex, 'childDocRev', data[0].docRev);
-        gridInstance.cellValue(currentIndex, 'childTitile', data[0].docTitle);
-
-        // Update _selectedRelation for validation
-        const updatedRow = {
-            ...this._selectedRelation(),
-            childDmsn: data[0].dmsn,
-            childDocRev: data[0].docRev,
-            childTitile: data[0].docTitle
-        };
-
-        this._selectedRelation.set(updatedRow);
-        this.domain.updateRelationDataEditFlag(true);
+        this.gridData[this.selectedRelationIndex].childDmsn = data[0].dmsn;
+        this.gridData[this.selectedRelationIndex].childDocRev = data[0].docRev;
+        this.gridData[this.selectedRelationIndex].childTitile = data[0].docTitle;
+        this.domain.relationDataEdited = true;
     }
 
     clickAddRelation(): void {
@@ -326,76 +248,71 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     addRelation(ownedByParent: string): void {
-        this._isCreatingNewRelation.set(true);
-        this.domain.updateRelationDataEditFlag(true);
-        const dmData = this.domain.dmData();
+        this.isCreatingNewRelation = true;
+        this.domain.relationDataEdited = true;
         let newRelation: DmChildDocsResponseDTO = {
             "dmChildDocsPk":  0,
-            "dmsn":           dmData.dmRecord.dmsn,
+            "dmsn":           this.domain.dmData.dmRecord.dmsn,
             "childDmsn":      null,
-            "docRev":         dmData.dmRecord.docRev,
+            "docRev":         this.domain.dmData.dmRecord.docRev,
             "childDocRev":    null,
-            "dateModified":   dateToFrmtDate(this.todayDate()),
+            "dateModified":   dateToFrmtDate(this.todayDate),
             "whoModified":    this.userData.loginId,
             "reasonModified": null,
             "childUseGroup":  23,
             "ownedByParent":  ownedByParent,
-            "dmStatus":       dmData.dmRecord.dmStatus,
+            "dmStatus":       this.domain.dmData.dmRecord.dmStatus,
             "businessUnit":   this.userData.businessUnit
         };
-        this._gridData.update(grid => [...grid, newRelation]);
-        this._selectedRelation.set(newRelation);
-        this._selectedRelationIndex.set(this._gridData().length - 1);
-        let dataGrid = this.dataGrid().getGridInstance();
-        dataGrid.selectRowsByIndexes([this._selectedRelationIndex()]);
+        this.gridData.push(newRelation);
+        this.selectedRelation = newRelation;
+        this.selectedRelationIndex = this.gridData.length - 1;
+        let dataGrid = this.dataGrid.getGridInstance();
+        dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
     }
 
     cancelRelationChanges() {
-        if (this._isCreatingNewRelation()) {
-            this._gridData.update(grid => grid.slice(0, -1));
-            if (this._gridData().length > 0) {
-                this._selectedRelationIndex.set(0);
-                this._selectedRelation.set(this._gridData()[this._selectedRelationIndex()]);
-                let dataGrid = this.dataGrid().getGridInstance();
-                dataGrid.selectRowsByIndexes([this._selectedRelationIndex()]);
+        if (this.isCreatingNewRelation) {
+            this.gridData.splice(this.gridData.length - 1, 1);
+            if (this.gridData.length > 0) {
+                this.selectedRelationIndex = 0;
+                this.selectedRelation = this.gridData[this.selectedRelationIndex];
+                let dataGrid = this.dataGrid.getGridInstance();
+                dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
             }
         } else {
-            this._selectedRelation.set(this._selectedRelationOriginalData());
-            this._gridData.update(grid => {
-                const newGrid = [...grid];
-                newGrid[this._selectedRelationIndex()] = this._selectedRelationOriginalData();
-                return newGrid;
-            });
+            this.selectedRelation = this.selectedRelationOriginalData;
+            this.gridData[this.selectedRelationIndex] = this.selectedRelationOriginalData;
         }
-        this._isCreatingNewRelation.set(false);
-        this.domain.updateRelationDataEditFlag(false);
+        this.isCreatingNewRelation = false;
+        this.domain.relationDataEdited = false;
         this.updateParentDocument();
     }
 
     saveRelationChanges(): void {
-        if (!this.domain.saveDataDisable()) {
+        if (!this.domain.saveDataDisable) {
             this.saveData();
         } else {
-            const dmData = this.domain.dmData();
-            let selectedRecord: DmChildDocsResponseDTO = lodash.cloneDeep(this._selectedRelation());
+            let subObject: DmChildDocsResponseDTO[] = [];
+            let selectedRecord: DmChildDocsResponseDTO = {};
+            selectedRecord = lodash.cloneDeep(this.selectedRelation);
             delete selectedRecord.dmStatus;
-            
+            subObject.push(selectedRecord);
+            let params: DmChildDocsRequestDTO = {
+                "dmsn":            this.domain.dmData.dmRecord.dmsn,
+                "businessUnit":    this.domain.dmData.dmRecord.businessUnit,
+                "dmChildDocsList": subObject
+            };
+
             if (selectedRecord.childDmsn) {
-                let params: DmChildDocsRequestDTO = {
-                    "dmsn":            dmData.dmRecord.dmsn,
-                    "businessUnit":    dmData.dmRecord.businessUnit,
-                    "dmChildDocsList": [selectedRecord]
-                };
                 this.tipSharedService.angularDataService.saveOrUpdateDmChildDocument(params).subscribe(data => {
+                    // TODO: Fix hlog usage - $log.info("saveOrUpdateDmChildDocument: ", data);
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
-                        this._isCreatingNewRelation.set(false);
-                        this.domain.updateRelationDataEditFlag(false);
-                        this.domain.dmData.update(dmData => ({
-                            ...dmData,
-                            childDocs: data.childDocs
-                        }));
+                        this.isCreatingNewRelation = false;
+                        this.domain.relationDataEdited = false;
+                        this.domain.dmData.childDocs = data.childDocs;
                         this.loadGridData();
                     }
                 });
@@ -406,7 +323,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     openDeleteRelationConfirmation(): void {
-        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }
@@ -414,7 +331,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     deleteRelation(): void {
-        let params: DmChildDocs = lodash.cloneDeep(this._selectedRelation());
+        let params: DmChildDocs = lodash.cloneDeep(this.selectedRelation);
         params.whoModified = this.userData.loginId;
         params.reasonModified = "D";
         this.tipSharedService.angularDataService.deleteDmChildDocument(params).subscribe(data => {
@@ -427,20 +344,20 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     removeFromRelationGrid(): void {
-        if (this._gridData() && this._gridData().length > 0) {
-            let index = this._gridData().indexOf(this._selectedRelation());
+        if (this.gridData && this.gridData.length > 0) {
+            let index = this.gridData.indexOf(this.selectedRelation);
             if (index != -1) {
-                this._gridData.update(grid => grid.filter((_, i) => i !== index));
-                if (this._gridData().length > 0) {
-                    if (this._gridData().length == index) {
-                        this._selectedRelationIndex.update(i => i - 1);
+                this.gridData.splice(index, 1);
+                if (this.gridData.length > 0) {
+                    if (this.gridData.length == index) {
+                        this.selectedRelationIndex--;
                     }
-                    let dataGrid = this.dataGrid().getGridInstance();
-                    dataGrid.selectRowsByIndexes([this._selectedRelationIndex()]);
-                    this._selectedRelation.set(this._gridData()[this._selectedRelationIndex()]);
+                    let dataGrid = this.dataGrid.getGridInstance();
+                    dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
+                    this.selectedRelation = this.gridData[this.selectedRelationIndex];
                 } else {
-                    this._selectedRelationIndex.set(0);
-                    this._selectedRelation.set({});
+                    this.selectedRelationIndex = 0;
+                    this.selectedRelation = {};
                 }
             }
         }
@@ -452,16 +369,15 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
             case "stateChange":
                 if (transitionInfo) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    const dmData = this.domain.dmData();
-                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable() && dmData.dmRecord && dmData.dmRecord.dmsn) {
+                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
-                        let warningMessage = this.lang().WARN_ON_NAVIGATION;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
-                                        this.domain.saveDataDisable.set(true);
+                                        this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
                                         this.navigate([this.goingToStateWithoutSaving]);
                                     }
@@ -488,63 +404,46 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     dmNumberUpdated(options, event): void {
-        // Let DevExtreme handle the grid cell update
         options.setValue(event.value);
-
-        // Update _selectedRelation for validation
-        const updatedRow = {
-            ...this._selectedRelation(),
-            childDmsn: event.value
-        };
-
-        this._selectedRelation.set(updatedRow);
-        this.domain.updateRelationDataEditFlag(true);
+        this.domain.relationDataEdited = true;
     }
 
     cancelChanges(): void {
-        const dmData = this.domain.dmData();
-        const copyDmData = this.domain.copyDmData();
-        if (this.domain.copyDmData && copyDmData.dmRecord && dmData.dmRecord.dmsn == copyDmData.dmRecord.dmsn) {
-            this.domain.saveDataDisable.set(true);
+        if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.dmData.dmRecord.dmsn == this.domain.copyDmData.dmRecord.dmsn) {
+            this.domain.saveDataDisable = true;
             this.domain.resetDmData();
         } else {
-            this.domain.saveDataDisable.set(true);
+            this.domain.saveDataDisable = true;
         }
         this.cancelRelationChanges();
     }
 
     saveData(): void {
-        const copyDmData = this.domain.copyDmData();
-        if (this.domain.copyDmData && copyDmData.dmRecord && copyDmData.dmRecord.dmsn) {
+        if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn) {
             this.unlockDocument();
         }
-        const dmData = this.domain.dmData();
         let params: DmDocumentManagementRequestDTO = {};
-        copyProperties(dmData.dmRecord, params);
+        copyProperties(this.domain.dmData.dmRecord, params);
         params.keywordsUpdated = false;
-        if (this.domain.dmData && dmData.attachedDocuments && dmData.attachedDocuments.length > 0) {
-            params.filename = dmData.attachedDocuments[0].filename;
+        if (this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
+            params.filename = this.domain.dmData.attachedDocuments[0].filename;
         }
         params.docReviewDate = params.docReviewDate ? dateToFrmtDate(params.docReviewDate) : null;
         this.relationService.saveOrUpdateDmDocument(params).subscribe(data => {
             if (data.message && data.message != "AUTO_PROCESS") {
                 this.handleValidationErrors(data.message);
             } else if (data.dmDocument) {
-                const currentDmData = this.domain.dmData();
-                if (!currentDmData.dmRecord.dmsn) {
-                    this.domain.dmResults.update(results => [...results, data.dmDocument]);
+                if (!this.domain.dmData.dmRecord.dmsn) {
+                    this.domain.dmResults.push(data.dmDocument);
                     this.domain.getCurrentGridResults().push(data.dmDocument);
                     this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
-                    this.domain.selectedListRow.set(data.dmDocument);
+                    this.domain.selectedListRow = data.dmDocument;
                 }
-                this.domain.dmData.update(dmData => ({
-                    ...dmData,
-                    dmRecord: data.dmDocument
-                }));
+                this.domain.dmData.dmRecord = data.dmDocument;
                 //Original copy for use
-                this.domain.createNewDisable.set(false);
-                this.domain.deleteDisable.set(false);
-                this.domain.saveDataDisable.set(true);
+                this.domain.createNewDisable = false;
+                this.domain.deleteDisable = false;
+                this.domain.saveDataDisable = true;
                 this.domain.makeDmCopy();
                 if (this.domain.relationDataEdited) {
                     this.saveRelationChanges();
@@ -554,12 +453,11 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     showAuditTrail(): void {
-        const dmData = this.domain.dmData();
         this.auditTrailComponent.loadComponent()
             .then(element => {
-                element.showAuditTrail("DM", dmData.dmRecord.dmsn, dmData.dmRecord.businessUnit)
+                element.showAuditTrail("DM", this.domain.dmData.dmRecord.dmsn, this.domain.dmData.dmRecord.businessUnit)
             })
-
+        
     }
 
     getDmDocument(childDmsn: number) {
@@ -571,6 +469,6 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     disableAddRelation(): boolean {
-        return this.domain.relationDataEdited || this.relationIsScreenReadOnly || this.parentDocument() == 'F' || isNullOrUndefined(this.parentDocument());
+        return this.domain.relationDataEdited || this.relationIsScreenReadOnly || this.parentDocument == 'F' || isNullOrUndefined(this.parentDocument);
     }
 }

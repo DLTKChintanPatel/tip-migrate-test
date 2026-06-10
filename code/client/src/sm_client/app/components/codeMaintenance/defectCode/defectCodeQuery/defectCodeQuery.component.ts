@@ -32,6 +32,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class DefectCodeQuery extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeQueryService: DefectCodeQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: DefectCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;

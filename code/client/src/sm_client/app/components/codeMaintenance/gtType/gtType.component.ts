@@ -39,6 +39,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
 
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.gtTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_TYPE_LIST_GRID_CONTAINER;
         this.gtTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_TYPE_LIST_GRID_GENERIC_NAME;
         this.domain.allAttachmentBarComponent = [];
@@ -49,6 +50,9 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     ngOnInit(): void {
         super.onInit();
         this.activate();
+        if (!this.vari) {
+            this.initLanguage();
+        }
         this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.gtType = {};
         if (this.userData.menuAccessMap.GTfrmGtType475) {
@@ -238,7 +242,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
 
     deleteRecord(): void {
         if (this.domain.gtType && this.domain.gtType.gtTypePk > 0) {
-            this.messageDialogBoxService.show(getVariMessage(this.lang(), "DELETE_TYPE_WITH_RELATIONS_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxService.show(getVariMessage(this.vari, "DELETE_TYPE_WITH_RELATIONS_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteGTType();
                 }
@@ -311,7 +315,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
         let isValidationPassed = true;
         if (this.domain.gtType.reqReviewScheduled == "T") {
             if (this.domain.gtType.gtype === '' || this.domain.gtType.gtype === null || this.domain.gtType.gtype === undefined ) {
-                this.warningMessage = this.lang().PLEASE_ENTER_TYPE_CODE;
+                this.warningMessage = this.vari[0].PLEASE_ENTER_TYPE_CODE;
                 this.showWarningMessage("PLEASE_ENTER_TYPE_CODE").then(() => {
                     this.doFocus("#gtTypeCode");
                 });
@@ -331,24 +335,12 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponent.forEach((att, index) => {
-            const currentSettings = att.settings();
-            this.domain.allAttachmentSettings[index] = {
-                ...currentSettings,
-                prevAttachGrp: currentSettings.attachmentGrp,
-                attachmentGrp: this.domain.gtType.attachmentGrp,
-                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.domain.gtType.gtype, null,
-                    null, "Type Comments", null)
-            };
+        this.domain.allAttachmentBarComponent.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.gtType.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.gtType.gtype, null,
+                null, "Type Comments", null);
         });
-
-        // Use new method with settings directly (avoids timing issues)
-        if (this.domain.allAttachmentBarComponent.length > 0) {
-            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-                this.domain.allAttachmentSettings,
-                this.domain.allAttachmentBarComponent[0].attachmentService,
-                this.domain.allAttachmentBarComponent[0].lang()
-            );
-        }
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
     }
 }// Missing CommonModule export

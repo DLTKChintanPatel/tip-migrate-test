@@ -26,6 +26,7 @@ import {NcProcessReportTypeRequestDTO} from "src/sm_client/app/common/dataservic
 export class NcProcessReportType extends NcProcessReportTypeCommonController implements OnInit, OnDestroy{
     ncProcessReportTypeService: NcProcessReportTypeService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: NcProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -40,6 +41,7 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncProcessReportTypeService = ncProcessReportTypeService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -116,7 +118,7 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
     }
 
     triggerDelete() {
-        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

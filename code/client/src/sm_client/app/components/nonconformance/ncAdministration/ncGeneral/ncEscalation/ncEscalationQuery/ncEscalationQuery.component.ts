@@ -33,6 +33,7 @@ import { Router } from '@angular/router';
 })
 export class NcEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
+    vari: any[];
     domain: NcEscalationDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -45,6 +46,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
         this.angularDataService = angularDataService;
         this.domain = ncEscalationDomain;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
         this.ncNumberMRUValues = this.angularDataService.getMRUList("ncNumberMRU");
         this.domain.queryData.selectedStatus = [ "NEW", "SPR", "WCA", "WPD", "WD", "WA", "WCL" ];
     }
@@ -77,7 +79,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
 
     queryData(){
         if (!this.domain.queryData.selectedStatus) {
-            let warningMessage = this.lang().SELECT_AT_LEAST_ONE_STATUS;
+            let warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_STATUS;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -97,7 +99,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'ncEscalationList: ', data );
                 if (data.message) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.ncList;

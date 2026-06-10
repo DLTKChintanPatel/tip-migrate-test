@@ -27,8 +27,6 @@ public class DmAppr  extends DomainBase {
      private Date datetimeAppr;
      private String approvalStatus;
      private String businessUnit;
-     private String apprRejectReason;
-     private Long apprRejectCommentMtsn;
 
     public DmAppr(long dmsn, String presp, String docRev, Long asmntOrder, String businessUnit) {
         this.dmsn = dmsn;
@@ -118,22 +116,6 @@ public class DmAppr  extends DomainBase {
     
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
-    }
-
-    public String getApprRejectReason() {
-        return apprRejectReason;
-    }
-
-    public void setApprRejectReason(String apprRejectReason) {
-        this.apprRejectReason = apprRejectReason;
-    }
-
-    public Long getApprRejectCommentMtsn() {
-        return apprRejectCommentMtsn;
-    }
-
-    public void setApprRejectCommentMtsn(Long apprRejectCommentMtsn) {
-        this.apprRejectCommentMtsn = apprRejectCommentMtsn;
     }
 
 

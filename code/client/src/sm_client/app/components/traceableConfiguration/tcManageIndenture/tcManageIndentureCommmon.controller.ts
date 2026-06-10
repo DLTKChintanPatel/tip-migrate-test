@@ -29,8 +29,12 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
 
     setAccess(): void {
         this.validateUnAuthorizedAccess(this.domain.getMenuAccessKey(), "NOT_AUTHORIZED");
-        this.domain.accessType.set(this.userData?.menuAccessMap?.SNfrmSnConfiguration5?.accessType ?? 'V');
-        this.domain.setViewOnly(this.domain.accessType() !== 'E');
+        this.domain.accessType = this.userData.menuAccessMap.SNfrmSnConfiguration5 ? this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType : 'V';
+        if (this.domain.accessType && this.domain.accessType == 'E') {
+            this.domain.setViewOnly(false);
+        } else {
+            this.domain.setViewOnly(true);
+        }
     }
 
     showWarningMessage(msg: string) {
@@ -38,7 +42,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
     }
 
     moveToRelatedScreenOnGridClick(recordSn, moduleName) : void {
-        if (recordSn && !this.domain.isShopFloorTc()) {
+        if (recordSn && !this.domain.isShopFloorTc) {
             let recordSnList = [];
             switch (moduleName) {
                 case "NC":

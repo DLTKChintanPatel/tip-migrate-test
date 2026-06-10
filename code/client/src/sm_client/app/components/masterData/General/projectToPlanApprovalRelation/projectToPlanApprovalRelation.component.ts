@@ -22,6 +22,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 })
 export class ProjectToPlanApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
     projectToPlanApprovalRelationService: ProjectToPlanApprovalRelationService;
+    vari: any[];
     domain: ProjectToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -37,6 +38,7 @@ export class ProjectToPlanApprovalRelation extends BaseComponentController imple
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.projectToPlanApprovalRelationService = projectToPlanApprovalRelationService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 

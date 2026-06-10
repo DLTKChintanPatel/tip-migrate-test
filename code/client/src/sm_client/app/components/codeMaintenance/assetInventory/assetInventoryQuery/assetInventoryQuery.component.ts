@@ -38,6 +38,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 export class AssetInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetinventoryQueryService: AssetInventoryQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: AssetInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -149,7 +150,8 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
             "readOnly":      true,
             "gtype":         this.userData.gtData.gtype,
             "stockRoom":     this.userData.gtData.stockRoom,
-            "stockRoomList": this.userData.gtData.stockRoomList
+            "stockRoomList": this.userData.gtData.stockRoomList,
+            "calStandard":   true
         };
         this.assetNumberFindFormComponent.showFindForm(false, gtData);
     }

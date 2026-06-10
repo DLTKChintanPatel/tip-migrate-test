@@ -1,4 +1,4 @@
-﻿import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { TmPersonnelToSkillRelationCommonController } from "./tmPersonnelToSkillRelationCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TmPersonnelToSkillRelationDomain } from "./tmPersonnelToSkillRelation.domain";
@@ -6,7 +6,7 @@ import { TmPersonnelToSkillRelationService } from "./tmPersonnelToSkillRelation.
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { TipNavigationBarComponent, TipNavigationEvent } from '../../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
+import { TipNavigationEvent } from '../../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -18,8 +18,7 @@ import { FormsModule } from '@angular/forms';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
-        TipNavigationBarComponent
+        FormsModule
     ],
 })
 export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy {
@@ -40,7 +39,15 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
         }
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
+
+        if (!this.vari) {
+            this.initLanguage();
+        }
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        });
 
         this.loadTmPwAdmin();
         super.activate();
@@ -81,7 +88,7 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
     }
 
     deleteWarning() {
-        this.warningYesNoMessage = this.lang().DELETE_RECORD_CONFIRM;
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         showModal( "#tmSkillLevelYesNoParentWarningModal" );
         this.softWarningMessageClickYes = this.deleteRecord;
     }
@@ -102,11 +109,11 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
         let isValid = true;
         this.warningMessage = "";
         if (!this.domain.selectedListRow.skillLevel) {
-            this.warningMessage = this.lang().PLEASE_ENTER_SKILL_LEVEL;
+            this.warningMessage = this.vari[0].PLEASE_ENTER_SKILL_LEVEL;
         } else if (!this.domain.selectedListRow.trainingType) {
-            this.warningMessage = this.lang().PLEASE_ENTER_TRAINING_TYPE;
+            this.warningMessage = this.vari[0].PLEASE_ENTER_TRAINING_TYPE;
         } else if (!this.domain.selectedListRow.skillClass) {
-            this.warningMessage = this.lang().PLEASE_ENTER_SKILL_CLASSIFICATION;
+            this.warningMessage = this.vari[0].PLEASE_ENTER_SKILL_CLASSIFICATION;
         }
 
         if (this.warningMessage) {

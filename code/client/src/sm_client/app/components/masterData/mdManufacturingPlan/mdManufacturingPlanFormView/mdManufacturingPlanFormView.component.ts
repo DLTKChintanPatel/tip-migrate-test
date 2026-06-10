@@ -11,7 +11,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import BaseComponentController from "../../../baseComponent.controller";
-import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, signal, viewChild, effect } from "@angular/core";
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -38,7 +38,6 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 	selector: 'md-manufacturing-plan-form-view',
     templateUrl: './mdManufacturingPlanFormView.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         DxHtmlEditorModule,
@@ -47,14 +46,13 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
         FormsModule,
         TipAttachmentBarComponent,
         PartNumberFindFormComponent
-    ]
-})
+    ],  })
 export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: MdManufacturingPlanDomain;
     mdManufacturingPlanFormViewService: MdManufacturingPlanFormViewService;
-    readonly refreshDataSource = signal<number>(0);
     userData: any;
+    vari: any;
     partNumberMRUValues: any;
     manufacturingPlanListGridData: any[];
     mdManufacturingPlanAuditTrailListGridContainer: string;
@@ -64,52 +62,47 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     summaryChangeGridGenericName: string;
     queryButton: boolean;
     hasSavedAttachmentBars: boolean;
-    loading = signal<boolean>(false);
+    loading: boolean;
     changeCommentsAttachmentSettings: any;
     planCommentsAttachmentSettings: any;
     sfHeaderAttachmentSettings: any;
-    sfHeaderEnableState = signal<boolean>(false);
-    demoModel1 = signal<string>('');
-    demoModel2 = signal<string>('');
-    demoModel3 = signal<string>('');
+    sfHeaderEnableState: any;
+    demoModel1: any;
+    demoModel2: any;
+    demoModel3: any;
     mdManufacturingPlanComponent: MdManufacturingPlanComponent;
-    selectedPlanningApprovalType = signal<string>('');
+    selectedPlanningApprovalType: any;
     mdManufacturingPlanAuditTrailListGridConfig: any;
     summaryChangeGridHelper: GridHelper;
     mdManufactruingAuditTrailHelper: GridHelper;
-    summaryChangeGrid = viewChild.required<GridComponent>('summaryChangeGrid');
-    mdManufactruingAuditGrid = viewChild.required<GridComponent>('mdManufactruingAuditGrid');
+    @ViewChild('summaryChangeGrid') summaryChangeGrid:GridComponent;
+    @ViewChild('mdManufactruingAuditGrid') mdManufactruingAuditGrid:GridComponent;
     gridListConfig: TipGridConfig<unknown>;
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    infoDrillDownComponentRef = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
     checkBoxVal: any;
     changeEventLevel: any;
     checkBoxTitle: string;
-    partNumberFindForm = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
-    sfHeaderEditor = viewChild<DxHtmlEditorComponent>('sfHeaderContainer');
-    changeCommentsEditor = viewChild<DxHtmlEditorComponent>('changeCommentsContainer');
-    planCommentsEditor = viewChild<DxHtmlEditorComponent>('planCommentsContainer');
-    checkBoxTemplate = viewChild<ElementRef>('checkBoxTemplate');
-    sfHeaderAttachmentComponent = viewChild<TipAttachmentBarComponent>('sfHeaderText');
-    changeCommentsAttachmentComponent = viewChild<TipAttachmentBarComponent>('changeComments');
-    planCommentsAttachmentComponent = viewChild<TipAttachmentBarComponent>('planComments');
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
+    }
+    @ViewChild(PartNumberFindFormComponent) partNumberFindForm: PartNumberFindFormComponent;
+    @ViewChild('sfHeaderContainer') sfHeaderEditor: DxHtmlEditorComponent;
+    @ViewChild('changeCommentsContainer') changeCommentsEditor: DxHtmlEditorComponent;
+    @ViewChild('planCommentsContainer') planCommentsEditor: DxHtmlEditorComponent;
+    @ViewChild('checkBoxTemplate') checkBoxTemplate: ElementRef;
+    @ViewChild('sfHeaderText') sfHeaderAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('changeComments') changeCommentsAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('planComments') planCommentsAttachmentComponent: TipAttachmentBarComponent;
 
     constructor(mdManufacturingPlanFormViewService : MdManufacturingPlanFormViewService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, public notificationService: NotificationService, protected router: Router) {
         super("mdManufacturingPlanFormView", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, router);
-
-        // Setup effect for lazy-loaded info drilldown component
-        effect(() => {
-            const component = this.infoDrillDownComponentRef();
-            if (component) {
-                this.infoDrillDownComponent.componentSetter(component);
-            }
-        });
-
+   
         this.angularDataService = angularDataService;
         this.domain = mdManufacturingPlanDomain;
         this.mdManufacturingPlanFormViewService = mdManufacturingPlanFormViewService;
        
         this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.currentSelectedRecord.dateModified = dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified, true);
        
@@ -124,7 +117,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
         this.queryButton = false;
         this.hasSavedAttachmentBars = false;
 
-        // loading signal already initialized to false
+        this.loading = false;
         this.loadSummeryChanges();
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_MANUFACTURING_PLAN_RECORD_CHANGES', () => {
@@ -169,19 +162,19 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
 
     ngOnInit(): void {
         super.onInit();
-        this.domain.isScreenReadOnly.set(this.mdManufacturingPlanComponent.checkScreenReadOnly() || this.domain.getDisableUpdatedPlanStatus());
+        this.domain.isScreenReadOnly = this.mdManufacturingPlanComponent.checkScreenReadOnly() || this.domain.getDisableUpdatedPlanStatus();
     }
 
     ngAfterViewInit(): void {
         this.getLatestManufacturingPlan();
-        this.summaryChangeGridHelper = new GridHelper(this.angularDataService, this.summaryChangeGridContainer, this.summaryChangeGridGenericName, this.summaryChangeGrid().getGridInstance());
+        this.summaryChangeGridHelper = new GridHelper(this.angularDataService, this.summaryChangeGridContainer, this.summaryChangeGridGenericName, this.summaryChangeGrid.getGridInstance());
         this.gridListConfig = this.getListGridConfigs(this);
-        this.mdManufactruingAuditTrailHelper = new GridHelper(this.angularDataService, this.mdManufacturingPlanAuditTrailListGridContainer, this.mdManufacturingPlanAuditTrailListGenericName, this.mdManufactruingAuditGrid().getGridInstance());
+        this.mdManufactruingAuditTrailHelper = new GridHelper(this.angularDataService, this.mdManufacturingPlanAuditTrailListGridContainer, this.mdManufacturingPlanAuditTrailListGenericName, this.mdManufactruingAuditGrid.getGridInstance());
         this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
         this.setSfHeaderEditorConfig();
         this.setChangeCommentsEditorConfig();
-        this.setPlanCommentsEditorConfig();
-        this.initCommentsAndAttachmentBar();
+        this.setPlanCommentsEditorConfig();        
+        this.initCommentsAndAttachmentBar();        
         this.getSfHeaderEnableState();
 
         if (this.domain?.currentSelectedRecord?.planNumber > 0) {
@@ -227,15 +220,15 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
         this.loadManufacturingPlanComments('#sfHeaderText');
         this.initializeSfHeaderAttachmentBar();
         this.domain.allAttachmentBarComponents = [
-            this.changeCommentsAttachmentComponent(),
-            this.planCommentsAttachmentComponent(),
-            this.sfHeaderAttachmentComponent()
+            this.changeCommentsAttachmentComponent,
+            this.planCommentsAttachmentComponent,
+            this.sfHeaderAttachmentComponent
         ];
     }
 
     initializeChangeCommentsAttachmentBar() {
         this.changeCommentsAttachmentSettings = {
-            "isViewOnly":          this.domain.isScreenReadOnly() || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED',
+            "isViewOnly":          this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED',
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -250,7 +243,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
 
     initializePlanCommentsAttachmentBar() {
         this.planCommentsAttachmentSettings = {
-            "isViewOnly":          this.domain.isScreenReadOnly() || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED',
+            "isViewOnly":          this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED',
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -265,7 +258,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
 
     initializeSfHeaderAttachmentBar() {
         this.sfHeaderAttachmentSettings = {
-            "isViewOnly":                      this.domain.isScreenReadOnly() || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !this.sfHeaderEnableState(),
+            "isViewOnly":                      this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !this.sfHeaderEnableState,
             "moduleType":                      "G",
             "canInsertAttachment":             true,
             "maxAttachmentSize":               0,
@@ -303,23 +296,23 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     }
 
     updatememoText(commentsId) {
-        if (commentsId == '#changeComments' && !this.loading() && this.demoModel1() != this.domain.currentSelectedRecord.changeCommentsMemoText) {
-            this.domain.changeCommentsTextEdited.set(true);
-            this.domain.currentSelectedRecord.changeCommentsMemoText = this.demoModel1();
+        if (commentsId == '#changeComments' && !this.loading && this.demoModel1 != this.domain.currentSelectedRecord.changeCommentsMemoText) {
+            this.domain.changeCommentsTextEdited = true;
+            this.domain.currentSelectedRecord.changeCommentsMemoText = this.demoModel1;
             this.recordChanged();
-        } else if (commentsId == '#planComments' && !this.loading() && this.demoModel2() != this.domain.currentSelectedRecord.planCommentsMemoText) {
-            this.domain.planCommentsTextEdited.set(true);
-            this.domain.currentSelectedRecord.planCommentsMemoText = this.demoModel2();
+        } else if (commentsId == '#planComments' && !this.loading && this.demoModel2 != this.domain.currentSelectedRecord.planCommentsMemoText) {
+            this.domain.planCommentsTextEdited = true;
+            this.domain.currentSelectedRecord.planCommentsMemoText = this.demoModel2;
             this.recordChanged();
-        } else if (commentsId == '#sfHeaderText' && !this.loading() && this.demoModel3() != this.domain.currentSelectedRecord.sfHeaderMemoText) {
-            this.domain.sfHeaderTextEdited.set(true);
-            this.domain.currentSelectedRecord.sfHeaderMemoText = this.demoModel3();
+        } else if (commentsId == '#sfHeaderText' && !this.loading && this.demoModel3 != this.domain.currentSelectedRecord.sfHeaderMemoText) {
+            this.domain.sfHeaderTextEdited = true;
+            this.domain.currentSelectedRecord.sfHeaderMemoText = this.demoModel3;
             this.recordChanged();
         }
     }
 
     loadManufacturingPlanComments(commentsId) {
-        //$(commentsId).attr('contenteditable', !(this.domain.isScreenReadOnly() || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'));
+        //$(commentsId).attr('contenteditable', !(this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'));
         if (this.isTextAreaFieldNotEdited(commentsId)) {
             let ManufacturingPlanCommentsRequestDto = {
                 "moduleType":   "G",
@@ -330,45 +323,43 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
             if (ManufacturingPlanCommentsRequestDto.mtsn != null && ManufacturingPlanCommentsRequestDto.mtsn != 0) {
                 this.mdManufacturingPlanFormViewService.getMemoText(ManufacturingPlanCommentsRequestDto).subscribe(data => {
                     if (data.message) {
-                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.loading.set(true);
+                        this.loading = true;
                         if (commentsId == '#changeComments') {
-                            this.domain.changeCommentsTextEdited.set(false);
+                            this.domain.changeCommentsTextEdited = false;
                             this.domain.currentSelectedRecord.changeCommentsMemoText = data.memoHtml;
-                            this.demoModel1.set(data.memoHtml);
+                            this.demoModel1 = data.memoHtml;
                         } else if (commentsId == "#sfHeaderText") {
-                            this.domain.sfHeaderTextEdited.set(false);
+                            this.domain.sfHeaderTextEdited = false;
                             this.domain.currentSelectedRecord.sfHeaderMemoText = data.memoHtml;
-                            this.demoModel3.set(data.memoHtml);
+                            this.demoModel3 = data.memoHtml;
                         } else {
-                            this.domain.planCommentsTextEdited.set(false);
+                            this.domain.planCommentsTextEdited = false;
                             this.domain.currentSelectedRecord.planCommentsMemoText = data.memoHtml;
-                            this.demoModel2.set(data.memoHtml);
+                            this.demoModel2 = data.memoHtml;
                         }
-                        this.refreshDataSource.update(v => v + 1);
                         $(commentsId).html(data.memoHtml);
                         setTimeout(() => {
-                            this.loading.set(false);
+                            this.loading = false;
                         }, 300);
                     }
                 });
             } else {
                 if (commentsId == '#changeComments') {
-                    this.domain.changeCommentsTextEdited.set(false);
+                    this.domain.changeCommentsTextEdited = false;
                     this.domain.currentSelectedRecord.changeCommentsMemoText = '';
-                    this.demoModel1.set("");
+                    this.demoModel1 = "";
                 } else if (commentsId == "#sfHeaderText") {
-                    this.domain.sfHeaderTextEdited.set(false);
+                    this.domain.sfHeaderTextEdited = false;
                     this.domain.currentSelectedRecord.sfHeaderMemoText = '';
-                    this.demoModel3.set("");
+                    this.demoModel3 = "";
                 } else {
-                    this.domain.planCommentsTextEdited.set(false);
+                    this.domain.planCommentsTextEdited = false;
                     this.domain.currentSelectedRecord.planCommentsMemoText = '';
-                    this.demoModel2.set("");
+                    this.demoModel2 = "";
                 }
-                this.refreshDataSource.update(v => v + 1);
                 $(commentsId).html('');
             }
         }
@@ -387,8 +378,8 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
 
     getListGridConfigs(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.summaryChangeGridContainer); //Load default config from Grid Component
-        //When user reload the page then lang is null that's why we are passing empty object to prevent exception
-        gridConfig.columns = this.getListGridColumns(this.lang());
+        //When user reload the page then vari is null that's why we are passing empty object to prevent exception
+        gridConfig.columns = this.getListGridColumns(this.vari ? this.vari[0] : {});
         gridConfig.columnAutoWidth = true;
         gridConfig.height = 200;
         gridConfig.wordWrapEnabled = true;
@@ -452,7 +443,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     }
 
     insertPartNumber() {
-        this.partNumberFindForm()?.showFindForm();
+        this.partNumberFindForm.showFindForm();
     }
 
     handleMessageOnSaveMfgPlan(data) {
@@ -471,14 +462,14 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
             if (!this.domain.currentSelectedRecord.planningApprovalType) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.selectedPlanningApprovalType.set("");
+                        this.selectedPlanningApprovalType = "";
                         showModal("#planningApprovalTypeModal");
                     }
                 });
             } else {
                 this.tipSharedService.messageDialogBoxService.show('MANUFACTURING_PLAN_REQUIRED_DO_YOU_WISH_TO_CONTINUE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.selectedPlanningApprovalType.set(this.domain.currentSelectedRecord.planningApprovalType);
+                        this.selectedPlanningApprovalType = this.domain.currentSelectedRecord.planningApprovalType;
                         this.saveData(true);
                     }
                 });
@@ -494,20 +485,20 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
             "manufacturingPlan":            this.domain.currentSelectedRecord,
             "businessUnit":                 this.domain.currentSelectedRecord.businessUnit,
             "changeCommentsText":           this.domain.currentSelectedRecord.changeCommentsMemoText,
-            "changeCommentsUpdated":        this.domain.changeCommentsTextEdited(),
+            "changeCommentsUpdated":        this.domain.changeCommentsTextEdited,
             "planCommentsText":             this.domain.currentSelectedRecord.planCommentsMemoText,
-            "planCommentsUpdated":          this.domain.planCommentsTextEdited(),
+            "planCommentsUpdated":          this.domain.planCommentsTextEdited,
             "setManufacturingPlanRequired": setManufacturingPlanRequired,
-            "planningApprovalType":         setManufacturingPlanRequired ? this.selectedPlanningApprovalType() : this.domain.currentSelectedRecord.planningApprovalType,
+            "planningApprovalType":         setManufacturingPlanRequired ? this.selectedPlanningApprovalType : this.domain.currentSelectedRecord.planningApprovalType,
             "shopFloorHeaderText":          this.domain.currentSelectedRecord.sfHeaderMemoText,
-            "shopFloorHeaderTextUpdated":   this.domain.sfHeaderTextEdited()
+            "shopFloorHeaderTextUpdated":   this.domain.sfHeaderTextEdited
 
         };
         this.mdManufacturingPlanFormViewService.saveUpdateManufacturingPlan(params).subscribe(data => {
             if (data.message) {
                 this.handleMessageOnSaveMfgPlan(data);
             } else if (data.manufacturingPlan) {
-                if (this.domain.newRecord()) {
+                if (this.domain.newRecord) {
                     this.lockStatusCheck(data.manufacturingPlan.planNumber, this.notificationService, this.domain);
                 } else {
                     this.unlockRecord(data.manufacturingPlan.planNumber, this.domain);
@@ -533,7 +524,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
                     this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);
                 }
                 index = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
-                this.domain.currentRecordIndex.set(index);
+                this.domain.currentRecordIndex = index;
                 this.mdManufacturingPlanComponent.setRecord();
                 this.getSfHeaderEnableState();
                 this.domain.clearFlags();
@@ -543,8 +534,8 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     }
     
     planningApprovalTypeSelected() {
-        if (this.selectedPlanningApprovalType()) {
-            this.domain.currentSelectedRecord.planningApprovalType = this.selectedPlanningApprovalType();
+        if (this.selectedPlanningApprovalType) {
+            this.domain.currentSelectedRecord.planningApprovalType = this.selectedPlanningApprovalType;
             this.saveData(true);
         }
     }
@@ -553,8 +544,8 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                if (this.domain.recordEdited() &&  transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                if (this.domain.recordEdited &&  transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -628,7 +619,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
                         .then(response => {});
                 } else {
                     this.mdManufacturingPlanAuditTrailListGridData = response.manufacturingPlanAudits ? response.manufacturingPlanAudits : [];
-                    let dataGrid = this.mdManufactruingAuditGrid().getGridInstance();
+                    let dataGrid = this.mdManufactruingAuditGrid.getGridInstance();
                     dataGrid.repaint();
 
                     this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
@@ -639,7 +630,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
 
     listAuditTrailGetGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.mdManufacturingPlanAuditTrailListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.mdManufacturingPlanFormViewService.getAuditTrailListGridColumns(this.lang());
+        gridConfig.columns = this.mdManufacturingPlanFormViewService.getAuditTrailListGridColumns(this.vari[0]);
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
@@ -652,11 +643,11 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     isTextAreaFieldNotEdited(commentsId) {
         switch (commentsId) {
             case "#changeComments":
-                return this.domain.currentSelectedRecord && !this.domain.changeCommentsTextEdited();
+                return this.domain.currentSelectedRecord && !this.domain.changeCommentsTextEdited;
             case "#planComments":
-                return this.domain.currentSelectedRecord && !this.domain.planCommentsTextEdited();
+                return this.domain.currentSelectedRecord && !this.domain.planCommentsTextEdited;
             case "#sfHeaderText":
-                return this.domain.currentSelectedRecord && !this.domain.sfHeaderTextEdited();
+                return this.domain.currentSelectedRecord && !this.domain.sfHeaderTextEdited;
             default:
                 return false;
         }
@@ -676,23 +667,23 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     }
 
     getSfHeaderEnableState() {
-        this.sfHeaderEnableState.set(lodash.get(this, 'domain.currentSelectedRecord.shopFloorHeaderEnable', null) === 'T' ? true : false);
+        this.sfHeaderEnableState = lodash.get(this, 'domain.currentSelectedRecord.shopFloorHeaderEnable', null) === 'T' ? true : false;
         this.enableDisableAttachSetting(this.sfHeaderAttachmentSettings);
     }
 
     getStringValueFromBool() {
         this.domain.currentSelectedRecord.priorPlanOnHold = this.domain.currentSelectedRecord.priorPlanOnHoldValue === true ? 'T' : 'F';
-        this.domain.currentSelectedRecord.shopFloorHeaderEnable = this.sfHeaderEnableState() === true ? 'T' : 'F';
+        this.domain.currentSelectedRecord.shopFloorHeaderEnable = this.sfHeaderEnableState === true ? 'T' : 'F';
     }
 
     toggleShopFloorHeaderEnable() {
-        this.sfHeaderEnableState.set(!this.sfHeaderEnableState());
+        this.sfHeaderEnableState = !this.sfHeaderEnableState;
         this.enableDisableAttachSetting(this.sfHeaderAttachmentSettings);
         this.recordChanged();
     }
 
     enableDisableAttachSetting(attachmentSettings) {
-        attachmentSettings.isViewOnly = this.domain.isScreenReadOnly() || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !this.sfHeaderEnableState();
+        attachmentSettings.isViewOnly = this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !this.sfHeaderEnableState;
     }
 
     getMessageForInvalidWidthAndHeight(width, height) {
@@ -717,7 +708,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
                 removeFontOnPasteFromHtml(quillInstane);
             }
         };
-        setHtmlConfigToComponent(this.sfHeaderEditor(), editorConfig);
+        setHtmlConfigToComponent(this.sfHeaderEditor, editorConfig);
     }
 
     setChangeCommentsEditorConfig(){
@@ -734,7 +725,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.changeCommentsEditor(), editorConfig);
+        setHtmlConfigToComponent(this.changeCommentsEditor, editorConfig);
     }
 
     setPlanCommentsEditorConfig(){
@@ -751,40 +742,23 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.planCommentsEditor(), editorConfig);
+        setHtmlConfigToComponent(this.planCommentsEditor, editorConfig);
     }
 
     updateDmWhereUsedList(): void {
-        let dmAttachmentBarComponents = [this.changeCommentsAttachmentComponent(), this.planCommentsAttachmentComponent()];
-
-        const changeSettings = this.changeCommentsAttachmentComponent()?.settings();
-        this.changeCommentsAttachmentSettings = {
-            ...changeSettings,
-            prevAttachGrp: changeSettings?.attachmentGrp,
-            planNumber: this.domain.currentSelectedRecord.planNumber,
-            planRevision: this.domain.currentSelectedRecord.planRevision,
-            attachmentGrp: this.domain.currentSelectedRecord.changeCommentsAttachmentGrp
-        };
-
-        const planSettings = this.planCommentsAttachmentComponent()?.settings();
-        this.planCommentsAttachmentSettings = {
-            ...planSettings,
-            prevAttachGrp: planSettings?.attachmentGrp,
-            planNumber: this.domain.currentSelectedRecord.planNumber,
-            planRevision: this.domain.currentSelectedRecord.planRevision,
-            attachmentGrp: this.domain.currentSelectedRecord.planCommentsAttachmentGrp
-        };
-
-        // Use new method with settings directly (avoids timing issues)
-        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.changeCommentsAttachmentSettings, this.planCommentsAttachmentSettings],
-            this.changeCommentsAttachmentComponent()?.attachmentService,
-            this.changeCommentsAttachmentComponent()?.lang()
-        );
+        let dmAttachmentBarComponents = [this.changeCommentsAttachmentComponent, this.planCommentsAttachmentComponent];
+        dmAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.planNumber = this.domain.currentSelectedRecord.planNumber;
+            att.settings.planRevision = this.domain.currentSelectedRecord.planRevision;
+        });
+        this.changeCommentsAttachmentComponent.settings.attachmentGrp = this.domain.currentSelectedRecord.changeCommentsAttachmentGrp;
+        this.planCommentsAttachmentComponent.settings.attachmentGrp = this.domain.currentSelectedRecord.planCommentsAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 
     setScreenViewOnly(): void {
-        this.domain.isScreenReadOnly.set(true);
+        this.domain.isScreenReadOnly = true;
         this.enableDisableAttachSetting(this.sfHeaderAttachmentSettings);
         this.enableDisableAttachSetting(this.changeCommentsAttachmentSettings);
         this.enableDisableAttachSetting(this.planCommentsAttachmentSettings);
@@ -793,7 +767,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
      // TFS-2506384: Handle Part Revision change - auto-populate Routing Revision for DELTEK during initial insert
     onPartRevisionChange() {
         // For DELTEK interface during initial insert: Auto-populate Routing Revision from Part Revision
-        if (this.doesBuHaveDeltekInterfaceProfile() && this.domain.newRecord() && this.domain.currentSelectedRecord.partRevision) {
+        if (this.doesBuHaveDeltekInterfaceProfile() && this.domain.newRecord && this.domain.currentSelectedRecord.partRevision) {
             this.domain.currentSelectedRecord.routingRevision = this.domain.currentSelectedRecord.partRevision;
         }
         this.recordChanged();

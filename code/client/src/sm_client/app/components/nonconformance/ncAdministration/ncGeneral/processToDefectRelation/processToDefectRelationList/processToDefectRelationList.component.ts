@@ -28,6 +28,7 @@ export class ProcessToDefectRelationList extends ProcessToDefectRelationCommonCo
     processToDefectRelationListService: ProcessToDefectRelationListService;
     domain: ProcessToDefectRelationDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralProcessDataDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -42,6 +43,7 @@ export class ProcessToDefectRelationList extends ProcessToDefectRelationCommonCo
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_PROCESS_TO_DEFECT_RELATION_LIST_GRID_GENERIC_NAME;
         this.domain = processToDefectRelationDomain;
         this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -51,7 +53,7 @@ export class ProcessToDefectRelationList extends ProcessToDefectRelationCommonCo
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralProcessDataDTO, ProcessToDefectRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.processToDefectRelationListService.getListGridColumns(this.lang()), 
+            this.processToDefectRelationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

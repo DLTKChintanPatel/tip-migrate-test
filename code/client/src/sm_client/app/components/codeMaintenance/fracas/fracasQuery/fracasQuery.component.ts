@@ -34,6 +34,8 @@ export class FracasQuery extends FracasCommonController implements OnInit, OnDes
     domain: FracasDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
+
     constructor(fracasQueryService: FracasQueryService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super(angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService, router);

@@ -114,7 +114,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
 
     getCmTypeListGridConfig(): TipGridConfig<CmType> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.cmTypeListGridContainer);
-        gridConfig.columns = this.cmTypeListService.getCmTypeListGridColumns(this.lang());
+        gridConfig.columns = this.cmTypeListService.getCmTypeListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;

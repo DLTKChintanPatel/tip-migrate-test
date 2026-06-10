@@ -1,9 +1,8 @@
-import { Component, EventEmitter, Input, OnInit, Output, input } from "@angular/core";
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../tip-ui-sortable/tip-ui-sortable.component';
 import { TipUiSortableComponent } from '../tip-ui-sortable/tip-ui-sortable.component';
-// MIGRATION: Changed from TipQaUiComponent to TipQaUiSignalComponent
-import { TipQaUiSignalComponent } from '../tip-qa-ui-signal/tip-qa-ui.component';
+import { TipQaUiComponent } from '../tip-qa-ui/tip-qa-ui.component';
 import { CommonModule } from '@angular/common';
 
 export type HandleClickedEvent = { "showPanel": boolean }
@@ -13,15 +12,14 @@ export type HandleClickedEvent = { "showPanel": boolean }
   templateUrl: './tip-admin-ui-drawer.component.html',
   styleUrls: ['./tip-admin-ui-drawer.component.scss'],
   standalone: true,
-  imports: [CommonModule, TipUiSortableComponent, TipQaUiSignalComponent]
+  imports: [CommonModule, TipUiSortableComponent, TipQaUiComponent]
 })
 export class TipAdminUiDrawerComponent implements OnInit {
   @Input() elementsArray: TipQaUiElement[] = [];
-  lang = input<any>();
+  @Input() lang: any;
   @Input() isVisible: boolean;
   @Input() connectWith: string;
   @Input() sortableOptions: TipUiSortableOptions;
-  @Input() refreshDataSource: number;
   @Output() onHandleClicked = new EventEmitter<HandleClickedEvent>();
   @Output() elementsArrayChange = new EventEmitter<TipQaUiElement[]>();
 

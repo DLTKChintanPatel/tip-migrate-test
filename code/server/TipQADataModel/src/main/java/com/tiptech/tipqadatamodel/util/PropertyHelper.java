@@ -220,26 +220,6 @@ public final class PropertyHelper {
     public static void copyProperties(Object source, Object target, String[] ignoreProperties) {
         BeanUtils.copyProperties(source, target, ignoreProperties);
     }
-
-    // Builds the ignore-properties array for a partial update copy
-    public static String[] computeIgnoredProperties(Object source, Set<String> presentFields, String... extraIgnored) {
-        Set<String> ignored = new HashSet<String>();
-        if (extraIgnored != null) {
-            for (String p : extraIgnored) {
-                if (p != null) {
-                    ignored.add(p);
-                }
-            }
-        }
-        if (source != null && presentFields != null && !presentFields.isEmpty()) {
-            for (String prop : getAllPropertyNames(source)) {
-                if (!presentFields.contains(prop)) {
-                    ignored.add(prop);
-                }
-            }
-        }
-        return ignored.toArray(new String[0]);
-    }
     
     //case insensitive compare of property names. if there is more than one property that differs only by case the first matched will be used.
     public static <T> boolean checkPropertyValueByName(Object anObject, String aPropertyName, T aValue) {

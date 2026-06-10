@@ -50,6 +50,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     navigationService: NavigationService;
     newConsumableInventoryRecord: any;
     record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -191,7 +192,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
             if (!this.isNullOrEmpty(params.mtsn)) {
                 this.consumableInventoryFormViewService.getMemoText(params).subscribe(data => {
                     if (data?.message) {
-                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                        let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.setCommentsElement(data?.memoHtml);
@@ -214,7 +215,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
         let qtyOnHand = this.isNullOrEmpty(this.record.qtyOnHand) ? 0 : this.record.qtyOnHand;
         let extendedCost = (parseFloat(cost) * parseFloat(qtyOnHand)).toFixed(4);
         if (parseFloat(extendedCost) > 99999999999.9999 || parseFloat(extendedCost) < -99999999999.9999) {
-            this.messageDialogBoxService.show(this.lang().INVALID_NUMERIC_RANGE_MIN_MAX.replace('%1%', "-99999999999.9999").replace('%2%', "99999999999.9999"), MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.vari[0].INVALID_NUMERIC_RANGE_MIN_MAX.replace('%1%', "-99999999999.9999").replace('%2%', "99999999999.9999"), MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus("qtyOnHand");
             });
         } else {
@@ -335,7 +336,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -354,20 +355,10 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     }
 
     updateDmWhereUsedList(): void {
-        const settings = this.consumableAttachmentsComponent.settings();
-        this.consumableAttachmentSettings = {
-            ...settings,
-            prevAttachGrp: settings.attachmentGrp,
-            attachmentGrp: this.record.attachmentGrp,
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.record.itemNumber,
-                null, "Consumable Inventory Comments", null)
-        };
-
-        // Use new method with settings directly (avoids timing issues)
-        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.consumableAttachmentSettings],
-            this.consumableAttachmentsComponent.attachmentService,
-            this.consumableAttachmentsComponent.lang()
-        );
+        this.consumableAttachmentsComponent.settings.prevAttachGrp = this.consumableAttachmentsComponent.settings.attachmentGrp;
+        this.consumableAttachmentsComponent.settings.attachmentGrp = this.record.attachmentGrp;
+        this.consumableAttachmentsComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.record.itemNumber,
+            null, "Consumable Inventory Comments", null);
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.consumableAttachmentsComponent]);
     }
 }

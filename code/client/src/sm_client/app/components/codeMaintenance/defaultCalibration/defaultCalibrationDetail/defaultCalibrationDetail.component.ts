@@ -37,7 +37,6 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { Router } from '@angular/router';
-import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 type selectType = {
     label?: string,
@@ -55,8 +54,7 @@ type selectType = {
         DxCheckBoxModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent,
-        TipTrueFalseValueDirective
+        TipAttachmentBarComponent
     ],})
 export class DefaultCalibrationDetail extends DefaultCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defaultCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -84,16 +82,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
     EnableDataCapture: Function;
     specificCalibrationQueryWarningMessage: string;
     preloadQtyType: boolean;
-    // Tolerance Control radios/inputs are editable when either Measurement Required (measurementReq)
-    // OR Show Measurement Limit (allowAttributeSpecs) is checked. Derive on every change-detection pass
-    // so we cannot get out of sync with critRecord — previous stored-flag approach got stuck `true`
-    // after un-check/re-check cycles, leaving the section locked.
-    get toleranceControlDisable(): boolean {
-        if (!this.critRecord) {
-            return true;
-        }
-        return !(this.critRecord.measurementReq == "T" || this.critRecord.allowAttributeSpecs == "T");
-    }
+    toleranceControlDisable: boolean;
     measurementReqDisable: boolean;
     measurementShowDisable: boolean;
     critDate: Date;
@@ -215,7 +204,6 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
             this.visibleAttachmentBar
     ];
         this.domain.dmTemplateAttachmentBar = this.dmTemplateAttachmentBar;
-        this.domain.dmTemplateAttachmentSettings = this.dmTemplateAttachmentSettings;
     }
 
     loadDataOnScreen () {
@@ -234,6 +222,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
                 }
                 this.dataLoading = true;
                 this.preloadQtyType = true;
+                this.toleranceControlDisable = true;
                 this.measurementReqDisable = true;
                 this.measurementShowDisable = false;
                 this.specMinDisable = true;
@@ -255,7 +244,9 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
                     this.skillLevelChanged();
                     this.enableDisableMeasurmentReq();
 
-                    // toleranceControlDisable is now a getter that derives from critRecord — no explicit set needed.
+                    if (this.critRecord.measurementReq == "T") {
+                        this.toleranceControlDisable = false;
+                    }
                     this.handleTolearenceTypeSelection();
                     if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
                         this.loadInstructionMemoText();
@@ -286,13 +277,22 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
     }
 
     changeMeasurementReq () {
-        // toleranceControlDisable is a getter — it always reflects current critRecord state, no flag to flip.
-        // Both old branches cleared the same three fields, so the if/else collapsed to a single guarded clear.
-        if ( !this.dataLoading ) {
-            this.critRecord.minimumDecimalPrecision = null;
-            this.critRecord.gdtPrimary = null;
-            this.critRecord.units2 = null;
+        if (this.critRecord.measurementReq == "T" || this.critRecord.allowAttributeSpecs == "T") {
+            this.toleranceControlDisable = false;
+            if ( !this.dataLoading ) {
+                this.critRecord.minimumDecimalPrecision = null;
+                this.critRecord.gdtPrimary = null;
+                this.critRecord.units2 = null;
+            }
+        } else {
+            this.toleranceControlDisable = true;
+            if ( !this.dataLoading ) {
+                this.critRecord.minimumDecimalPrecision = null;
+                this.critRecord.gdtPrimary = null;
+                this.critRecord.units2 = null;
+            }
         }
+
         this.dataChanged();
     }
 
@@ -604,7 +604,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
 
     listGetGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.defaultCalibrationListGridContainer);
-        gridConfig.columns = this.defaultCalibrationDetailService.getListGridColumns( this.lang() );
+        gridConfig.columns = this.defaultCalibrationDetailService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.paging = {
@@ -634,7 +634,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if ( this.checkGoingToStateToSaveModifiedData(transitionInfo) && ( this.isDataModified || this.domain.modifiedCritRecord ) ) {
-                    this.warningMessage = this.lang().SAVE_DATA_WARNING;
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.warnClickOK();
                     });

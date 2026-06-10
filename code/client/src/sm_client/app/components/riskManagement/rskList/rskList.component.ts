@@ -20,7 +20,7 @@ import lodash from 'lodash';
 import { RskListService } from "./rskList.svc";
 import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
 import { storeState } from "src/sm_client/app/utils/tipUtils";
-import { isNullOrUndefined, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
@@ -111,12 +111,13 @@ export class RskListComponent extends RiskManagementCommonController implements 
     
     ngAfterViewInit(): void {
         this.rskListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.rskListGridContainer, this.rskListGenericName, this.rskListGrid.getGridInstance());
-        if (isObjectNullOrEmpty(this.lang())) {
-            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.rskListGridConfig = this.getListGridConfig();
-            });
+        if (this.vari) {
+            this.rskListGridConfig = this.getListGridConfig(this.vari);
         } else {
-            this.rskListGridConfig = this.getListGridConfig();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
+                this.rskListGridConfig = this.getListGridConfig(this.vari);
+            });
         }
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         if (this.passedQuery) {
@@ -141,10 +142,10 @@ export class RskListComponent extends RiskManagementCommonController implements 
         this.loadRskList(queryParams.params);
     }
 
-    getListGridConfig(): TipGridConfig<RskListResultDTO> {
+    getListGridConfig( vari ): TipGridConfig<RskListResultDTO> {
         let self: RskListComponent = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.rskListGridContainer, true);
-        gridConfig.columns = this.rskListService.getSummaryPartListGridColumns(this.lang());
+        gridConfig.columns = this.rskListService.getSummaryPartListGridColumns(vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.selection = {
             "mode": 'multiple'
@@ -260,8 +261,8 @@ export class RskListComponent extends RiskManagementCommonController implements 
         };
         gridConfig.stateStoring = this.rskListGridHelper.initGridStateStoring(this.domain.getGridSettings());
         gridConfig.toolbar = this.rskListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
        
         return gridConfig;
     }
@@ -341,7 +342,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
     addOrRemoveTaskPlanColumns(columns: TipGridColumn[]): TipGridColumn[] {
         let dataGrid = this.rskListGrid.getGridInstance();
         if (this.domain.showTaskPlanningDetail) {
-            columns = columns.concat(this.rskListService.getTaskPlanColumns(this.lang(), this));
+            columns = columns.concat(this.rskListService.getTaskPlanColumns(this.vari[0], this));
         }
         let state = dataGrid.state();
         dataGrid.option("columns", columns);
@@ -372,9 +373,9 @@ export class RskListComponent extends RiskManagementCommonController implements 
 
     buildAdditionalGridColumns(): void {
         let dataGrid = this.rskListGrid.getGridInstance();
-        let columns: TipGridColumn[] = this.rskListService.getSummaryPartListGridColumns(this.lang());
+        let columns: TipGridColumn[] = this.rskListService.getSummaryPartListGridColumns(this.vari[0]);
         columns = this.addOrRemoveTaskPlanColumns(columns);
-        GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.originalRskGridData, columns, []);
+        GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.originalRskGridData, columns, []);
     }
 
     getRiskRatioColor(row: any, rpn: number): string {

@@ -1,6 +1,6 @@
 'use strict';
 import { MachineCodeCommonController } from '../machineCodeCommon.controller';
-import { AfterViewInit, Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -24,8 +24,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         GridComponent,
         FormsModule
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
 export class MachineCodeList extends MachineCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     machineCodeListService: MachineCodeListService;
@@ -33,12 +32,14 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
+    
     machineCodeRowData: any;
-    machineCodeGridData = signal<any[]>([]);
-    machineCodeGridConfig = signal<TipGridConfig<any> | null>(null);
+    machineCodeGridData: any[];
+    machineCodeGridConfig: TipGridConfig<any>;
     machineCodeGridContainer: string;
     machineCodeGridGenericName: string;
-    dataGrid = viewChild.required<GridComponent>(GridComponent);
+    @ViewChild(GridComponent) dataGrid: GridComponent;
     machineCodeGridHelper: GridHelper;
     machineCodeGridDataSource: TipGridDataSource<any>;
 
@@ -50,6 +51,8 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
             this.domain = machineCodeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.navigationService = navigationService;
+            this.vari = this.angularDataService.languageObject;
+
             this.machineCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MACHINE_CODE_GRID_CONTAINER;
             this.machineCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MACHINE_CODE_GRID_GENERIC_NAME;
     }
@@ -66,8 +69,8 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
     }
 
     ngAfterViewInit(): void {
-        this.domain.dataGrid = this.dataGrid();
-        this.machineCodeGridHelper = new GridHelper(this.angularDataService, this.machineCodeGridContainer, this.machineCodeGridGenericName, this.dataGrid().getGridInstance());
+        this.domain.dataGrid = this.dataGrid;
+        this.machineCodeGridHelper = new GridHelper(this.angularDataService, this.machineCodeGridContainer, this.machineCodeGridGenericName, this.dataGrid.getGridInstance());
         this.machineCodeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),
@@ -82,11 +85,11 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
 
     loadData() {
         if (this.domain.originalGridData) {
-            this.machineCodeGridData.set(this.domain.originalGridData);
+            this.machineCodeGridData = this.domain.originalGridData;
         } else {
-            this.machineCodeGridData.set([]);
+            this.machineCodeGridData = [];
         }
-        this.machineCodeGridConfig.set(this.getListGridConfig());
+        this.machineCodeGridConfig = this.getListGridConfig();
     }
 
     changeSelectedRow() {
@@ -97,7 +100,7 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.machineCodeGridContainer);
-        gridConfig.columns = this.machineCodeListService.getListGridColumns(this.lang());
+        gridConfig.columns = this.machineCodeListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

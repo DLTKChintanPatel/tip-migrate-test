@@ -1,5 +1,7 @@
+'use strict';
+import * as lodash from 'lodash';
 import { Router } from '@angular/router';
-import { Component, OnDestroy, OnInit, AfterViewInit, ChangeDetectionStrategy, signal, computed, effect, viewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -26,53 +28,54 @@ import { RskPotAreaOfImpact } from 'src/sm_client/app/common/dataservice/domain/
     selector: 'rsk-type-rel-potential-areas-of-impact',
     templateUrl: './rskTypeRelPotentialAreasOfImpact.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
         FormsModule,
         PotentialAreasOfImpactFindFormComponent
-    ],
+    ],    
 })
 export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<RskTypePotAreaOfImpactRelDTO, RskTypeDomain, RskTypeRelPotentialAreasOfImpactService> {
 
-    readonly selectedRelationIndex = signal(0);
-    readonly selectedRelation = signal<RskTypePotAreaOfImpactRelDTO>({});
-    readonly selectedRelationOriginalData = signal<RskTypePotAreaOfImpactRelDTO>({});
-    readonly relationIsScreenReadOnly = signal(false);
-    readonly isCreatingNewRelation = signal(false);
-    readonly disableDeleteButton = signal(false);
-    readonly selectMultipleRelation = signal(false);
-    readonly gridData = signal<RskTypePotAreaOfImpactRelDTO[]>([]);
-    readonly gridHelper = signal<GridHelper>(null);
-    readonly gridConfig = computed(() => this.getGridConfig());
-    readonly gridContainer = GRID_CONTAINERS_GENERIC_NAMES.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER;
-    readonly gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME;
-    readonly rskTypeAreaOfImpactData = signal<string[]>([]);
+    selectedRelationIndex: number;
+    selectedRelation: RskTypePotAreaOfImpactRelDTO;
+    selectedRelationOriginalData: RskTypePotAreaOfImpactRelDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: RskTypePotAreaOfImpactRelDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<RskTypePotAreaOfImpactRelDTO>;
+    gridContainer: string;
+    gridContainerGenericName: string;
+    rskTypeAreaOfImpactData: string[];
     potentialAreasOfImpactFindForm = new LazyLoadedChildHelper<PotentialAreasOfImpactFindFormComponent>();
-    private readonly potentialAreasOfImpactFindFormComponent = viewChild(PotentialAreasOfImpactFindFormComponent);
-    readonly dataGrid = viewChild<GridComponent>("rskTypeRelPotentialAreasOfImpactGrid");
+    @ViewChild(PotentialAreasOfImpactFindFormComponent) set reassigneeFindFormInit(element: PotentialAreasOfImpactFindFormComponent) {
+        this.potentialAreasOfImpactFindForm.componentSetter(element);
+    }
+    @ViewChild("rskTypeRelPotentialAreasOfImpactGrid") dataGrid: GridComponent;
 
-    constructor(readonly relationService: RskTypeRelPotentialAreasOfImpactService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
-        super("rskTypeRelPotentialAreasOfImpact", domain, rskTypeService, tipSharedService, router);
-
-        effect(() => {
-            const component = this.potentialAreasOfImpactFindFormComponent();
-            if (component) {
-                this.potentialAreasOfImpactFindForm.componentSetter(component);
-            }
-        });
+    constructor(public relationService: RskTypeRelPotentialAreasOfImpactService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeRelPotentialAreasOfImpact", domain, RskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.gridData.set([]);
-        this.selectedRelation.set({});
-        this.selectedRelationIndex.set(0);
-        this.isCreatingNewRelation.set(false);
-        this.domain.setRelationDataEdited(false);
+        this.gridData = [];
+        this.selectedRelation = {};
+        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER;
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME;
+        this.selectedRelationIndex = 0;
+        this.isCreatingNewRelation = false;
+        this.domain.relationDataEdited = false;
         this.setEditingAccess();
+
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+            this.gridConfig = this.getGridConfig();
+        });
         
         this.subscribeToEventQueueService(this.domain, "RSK_TYPE_RECORD_CHANGED", () => {
             this.loadGridData();
@@ -81,7 +84,7 @@ export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController im
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper.set(new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid()?.getGridInstance()));
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.loadData();
     }
 
@@ -91,23 +94,24 @@ export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController im
 
     setEditingAccess(): void {
         if (this.userData?.menuAccessMap?.RSKfrmRskType1124?.accessType == 'E') {
-            if (this.domain.getCurrentSelectedRecord()) {
-                this.relationIsScreenReadOnly.set(this.domain.getShowHistory() || this.userData.businessUnit != this.domain.getCurrentSelectedRecord().businessUnit);
+            if (this.domain.currentSelectedRecord) {
+                this.relationIsScreenReadOnly = this.domain.showHistory || this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit;
             } else {
-                this.relationIsScreenReadOnly.set(true);
+                this.relationIsScreenReadOnly = true;
             }
         } else {
-            this.relationIsScreenReadOnly.set(true);
+            this.relationIsScreenReadOnly = true;
         }
     }
 
     async loadData(): Promise<void> {
         await this.loadPotentialAreasOfImpactList();
+        this.gridConfig = this.getGridConfig();
         this.loadGridData();
     }
 
     async loadPotentialAreasOfImpactList(): Promise<void> {
-        if (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().type) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params: PotentialAreasOfImpactRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
@@ -115,49 +119,49 @@ export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController im
                 if (data.message) {
                     this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.rskTypeAreaOfImpactData.set(data.potentialAreasOfImpactList.map(item => item.potAreaOfImpactName));
+                    this.rskTypeAreaOfImpactData = data.potentialAreasOfImpactList.map(item => item.potAreaOfImpactName);
                 }
             });
         } else {
-            this.rskTypeAreaOfImpactData.set([]);
+            this.rskTypeAreaOfImpactData = [];
         }
     }
 
     loadGridData(): void {
-        if (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().type) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params: RskTypeRequestDTO = {
-                "type": this.domain.getCurrentSelectedRecord().type,
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.getCurrentSelectedRecord().businessUnit : this.userData.businessUnit
+                "type": this.domain.currentSelectedRecord.type,
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
             this.relationService.getRelationRecordList(params).subscribe(data => {
                 if (data.message) {
                     this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.gridData.set(data.rskTypePotAreaOfImpactRelList ?? []);
+                    this.gridData = data.rskTypePotAreaOfImpactRelList ?? [];
                 }
             });
         }
     }
 
     getGridConfig(): TipGridConfig<RskTypePotAreaOfImpactRelDTO> {
-        let gridColumns: TipGridColumn[] = this.relationService.getGridColumns(this.lang(), this.rskTypeAreaOfImpactData());
+        let gridColumns: TipGridColumn[] = this.relationService.getGridColumns(this.vari[0], this.rskTypeAreaOfImpactData);
         let gridConfig: TipGridConfig<RskTypePotAreaOfImpactRelDTO> = GenericRelationTabUtils.getDefaultRelationTabGridConfig<RskTypePotAreaOfImpactRelDTO,
             RskTypeDomain, RskTypeRelPotentialAreasOfImpactService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
-            if (this.relationIsScreenReadOnly() || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
-                this.disableDeleteButton.set(true);
+            if (this.relationIsScreenReadOnly || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
+                this.disableDeleteButton = true;
                 e.component.columnOption("potentialAreasOfImpactName", "allowEditing", false);
             } else {
-                this.disableDeleteButton.set(false);
+                this.disableDeleteButton = false;
                 e.component.columnOption("potentialAreasOfImpactName", "allowEditing", true);
             }
-            if (!this.domain.relationDataEdited()) {
+            if (this.domain.relationDataEdited == false) {
                 if (e.data) {
-                    this.selectedRelationIndex.set(this.gridData().indexOf(e.data));
-                    e.component.selectRowsByIndexes([this.selectedRelationIndex()]);
+                    this.selectedRelationIndex = this.gridData.indexOf(e.data);
+                    e.component.selectRowsByIndexes([this.selectedRelationIndex]);
                 }
-                this.selectedRelationOriginalData.set(structuredClone(this.selectedRelation()));
+                this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
             }
         };
 
@@ -165,7 +169,7 @@ export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController im
             if (e.parentType == 'dataRow') {
                 e.editorOptions.onValueChanged = (args) => {
                     e.row.data[e.dataField] = args.value;
-                    this.domain.setRelationDataEdited(true);
+                    this.domain.relationDataEdited = true;
                 };
             }
         };
@@ -174,7 +178,7 @@ export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController im
     }
 
     openGridPotentialAreasOfImpactFindForm(index: number): void {
-        if (!this.domain.relationDataEdited() || this.gridData()[index] == this.selectedRelation()) {
+        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
             this.potentialAreasOfImpactFindForm.loadComponent().then(element => {
                 element.showFindForm();
             });
@@ -183,17 +187,17 @@ export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController im
 
     potentialAreasOfImpactFindFormGridClickOK(selectedRows: RskPotAreaOfImpact[]) {
         if (selectedRows && selectedRows.length > 0) {
-            let exist: boolean = selectedRows.some(item => this.gridData().some(item2 => item2.potentialAreasOfImpactName == item.potAreaOfImpactName));
+            let exist: boolean = selectedRows.some(item => this.gridData.some(item2 => item2.potentialAreasOfImpactName == item.potAreaOfImpactName));
             if (exist) {
                 this.showMessage('DUPLICATE_RSK_TYPE_TO_POTENTIAL_AREA_OF_IMPACT_REL', MESSAGE_DIALOG_BOX.OK).then (() => {
-                    this.focusOnGridCell(this.dataGrid()?.getGridInstance(), this.selectedRelationIndex(), "potentialAreasOfImpactName");
+                    this.focusOnGridCell(this.dataGrid.getGridInstance(), this.selectedRelationIndex, "potentialAreasOfImpactName");
                 });
             } else {
                 selectedRows.forEach(element => {
                     if (element.potAreaOfImpactName) {
                         let params: RskTypePotAreaOfImpactUpdateSaveRequestDTO = {
                             "rskTypePotAreaOfImpactRelRecord": {
-                                "rskType":                    this.domain.getCurrentSelectedRecord().type,
+                                "rskType":                    this.domain.currentSelectedRecord.type,
                                 "potentialAreasOfImpactName": element.potAreaOfImpactName,
                                 "businessUnit":               this.userData.businessUnit
                             }
@@ -202,21 +206,15 @@ export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController im
                         this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                             if (data.message) {
                                 this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK).then (() => {
-                                    this.focusOnGridCell(this.dataGrid()?.getGridInstance(), this.selectedRelationIndex(), "potentialAreasOfImpactName");
+                                    this.focusOnGridCell(this.dataGrid.getGridInstance(), this.selectedRelationIndex, "potentialAreasOfImpactName");
                                 });
                             } else {
-                                if (this.isCreatingNewRelation()) {
-                                    const index = this.selectedRelationIndex();
-                                    this.selectedRelation.set(data.rskTypePotAreaOfImpactRelRecord);
-                                    this.gridData.update(gridData => {
-                                        const updated = [...gridData];
-                                        updated[index] = data.rskTypePotAreaOfImpactRelRecord;
-                                        return updated;
-                                    });
-                                    this.isCreatingNewRelation.set(false);
-                                    this.domain.setRelationDataEdited(false);
+                                if (this.isCreatingNewRelation) {
+                                    lodash.merge(this.selectedRelation, data.rskTypePotAreaOfImpactRelRecord);
+                                    this.isCreatingNewRelation = false;
+                                    this.domain.relationDataEdited = false;
                                 } else {
-                                    this.gridData.update(gridData => [...gridData, data.rskTypePotAreaOfImpactRelRecord]);
+                                    this.gridData.push(data.rskTypePotAreaOfImpactRelRecord);
                                 }
                             }
                         });
@@ -227,80 +225,72 @@ export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController im
     }
 
     addRelation(): void {
-        this.isCreatingNewRelation.set(true);
-        this.domain.setRelationDataEdited(true);
+        this.isCreatingNewRelation = true;
+        this.domain.relationDataEdited = true;
         let newRelation: RskTypePotAreaOfImpactRelDTO = {
-            "rskType":                    this.domain.getCurrentSelectedRecord().type,
+            "rskType":                    this.domain.currentSelectedRecord.type,
             "potentialAreasOfImpactName": null,
             "businessUnit":               this.userData.businessUnit
         };
-        this.gridData.update(data => [...data, newRelation]);
-        this.selectedRelation.set(newRelation);
-        this.selectedRelationIndex.set(this.gridData().length - 1);
-        let dataGrid: dxDataGrid = this.dataGrid()?.getGridInstance();
-        dataGrid.selectRowsByIndexes([this.selectedRelationIndex()]);
-        this.openGridPotentialAreasOfImpactFindForm(this.selectedRelationIndex());
+        this.gridData.push(newRelation);
+        this.selectedRelation = newRelation;
+        this.selectedRelationIndex = this.gridData.length - 1;
+        let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
+        dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
+        this.openGridPotentialAreasOfImpactFindForm(this.selectedRelationIndex);
     }
 
     cancelRelationChanges(): void {
-        if (this.isCreatingNewRelation()) {
-            this.gridData.update(data => data.slice(0, -1));
-            if (this.gridData().length > 0) {
-                this.selectedRelationIndex.set(0);
-                this.selectedRelation.set(this.gridData()[0]);
-                let dataGrid: dxDataGrid = this.dataGrid()?.getGridInstance();
-                dataGrid.selectRowsByIndexes([0]);
+        if (this.isCreatingNewRelation) {
+            this.gridData.splice(this.gridData.length - 1, 1);
+            if (this.gridData.length > 0) {
+                this.selectedRelationIndex = 0;
+                this.selectedRelation = this.gridData[this.selectedRelationIndex];
+                let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
+                dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
             }
         } else {
-            this.selectedRelation.set(this.selectedRelationOriginalData());
-            this.gridData.update(data => {
-                const updated = [...data];
-                updated[this.selectedRelationIndex()] = this.selectedRelationOriginalData();
-                return updated;
-            });
+            this.selectedRelation = this.selectedRelationOriginalData;
+            this.gridData[this.selectedRelationIndex] = this.selectedRelationOriginalData;
         }
-        this.isCreatingNewRelation.set(false);
-        this.domain.setRelationDataEdited(false);
+        this.isCreatingNewRelation = false;
+        this.domain.relationDataEdited = false;
     }
 
     saveRelationChanges(): void {
-        this.dataGrid()?.getGridInstance().saveEditData().then(() => {
-            if (this.selectedRelation().potentialAreasOfImpactName) {
-                if (!this.isDuplicatePotentialAreaOfImpact(this.selectedRelation().potentialAreasOfImpactName)) {
+        this.dataGrid.getGridInstance().saveEditData().then(() => {
+            if (this.selectedRelation.potentialAreasOfImpactName) {
+                if (!this.isDuplicatePotentialAreaOfImpact(this.selectedRelation.potentialAreasOfImpactName)) {
                     let params: RskTypePotAreaOfImpactUpdateSaveRequestDTO = {
-                        "rskTypePotAreaOfImpactRelRecord": this.selectedRelation()
+                        "rskTypePotAreaOfImpactRelRecord": this.selectedRelation
                     };
                     this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                         if (data.message) {
                             this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            let index: number = this.gridData().indexOf(this.selectedRelation());
+                            let index: number = this.gridData.indexOf(this.selectedRelation);
                             if (index != -1) {
-                                this.gridData.update(gridData => {
-                                    const updated = [...gridData];
-                                    updated[index] = data.rskTypePotAreaOfImpactRelRecord;
-                                    return updated;
-                                });
+                                this.gridData[index] = data.rskTypePotAreaOfImpactRelRecord;
                             }
-                            this.isCreatingNewRelation.set(false);
-                            this.domain.setRelationDataEdited(false);
+                            this.isCreatingNewRelation = false;
+                            this.domain.relationDataEdited = false;
                         }
                     });
                 } else {
                     this.showMessage("DUPLICATE_RSK_TYPE_TO_POTENTIAL_AREA_OF_IMPACT_REL", MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.focusOnGridCell(this.dataGrid()?.getGridInstance(), this.selectedRelationIndex(), "potentialAreasOfImpactName");
+                        this.focusOnGridCell(this.dataGrid.getGridInstance(), this.selectedRelationIndex, "potentialAreasOfImpactName");
                     });
                 }
             } else {
                 this.showMessage("INVALID_RSK_POTENTIAL_AREAS_OF_IMPACT_NAME", MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.focusOnGridCell(this.dataGrid()?.getGridInstance(), this.selectedRelationIndex(), "potentialAreasOfImpactName");
+                    this.focusOnGridCell(this.dataGrid.getGridInstance(), this.selectedRelationIndex, "potentialAreasOfImpactName");
                 });
             }
         });
     }
 
     isDuplicatePotentialAreaOfImpact(potentialAreasOfImpactName: string): boolean {
-        let listOfSamePotentialObject: RskTypePotAreaOfImpactRelDTO[] = this.gridData().filter(item => item.potentialAreasOfImpactName == potentialAreasOfImpactName);
+        let listOfSamePotentialObject: RskTypePotAreaOfImpactRelDTO[] = this.gridData.filter(item => item.potentialAreasOfImpactName == potentialAreasOfImpactName);
         if (!listOfSamePotentialObject || listOfSamePotentialObject.length < 2) {
             return false;
         }
@@ -317,7 +307,7 @@ export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController im
 
     deleteRelation(): void {
         let params: RskTypePotAreaOfImpactUpdateSaveRequestDTO = {
-            "rskTypePotAreaOfImpactRelRecord": this.selectedRelation()
+            "rskTypePotAreaOfImpactRelRecord": this.selectedRelation
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (data.message) {
@@ -329,20 +319,20 @@ export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController im
     }
 
     removeFromRelationGrid(): void {
-        if (this.gridData() && this.gridData().length > 0) {
-            let index: number = this.gridData().indexOf(this.selectedRelation());
+        if (this.gridData && this.gridData.length > 0) {
+            let index: number = this.gridData.indexOf(this.selectedRelation);
             if (index != -1) {
-                this.gridData.update(data => data.filter((_, i) => i !== index));
-                if (this.gridData().length > 0) {
-                    if (this.gridData().length == index) {
-                        this.selectedRelationIndex.update(idx => idx - 1);
+                this.gridData.splice(index, 1);
+                if (this.gridData.length > 0) {
+                    if (this.gridData.length == index) {
+                        this.selectedRelationIndex--;
                     }
-                    let dataGrid: dxDataGrid = this.dataGrid()?.getGridInstance();
-                    dataGrid.selectRowsByIndexes([this.selectedRelationIndex()]);
-                    this.selectedRelation.set(this.gridData()[this.selectedRelationIndex()]);
+                    let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
+                    dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
+                    this.selectedRelation = this.gridData[this.selectedRelationIndex];
                 } else {
-                    this.selectedRelationIndex.set(0);
-                    this.selectedRelation.set({});
+                    this.selectedRelationIndex = 0;
+                    this.selectedRelation = {};
                 }
             }
         }

@@ -34,6 +34,7 @@ export class ExportClassificationQuery extends ExportClassificationCommonControl
     domain: ExportClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     constructor(exportClassificationQueryService: ExportClassificationQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
         super("exportClassificationQuery", angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService, router);
@@ -41,6 +42,7 @@ export class ExportClassificationQuery extends ExportClassificationCommonControl
         this.domain = exportClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject
     }
 
     ngOnInit(): void {

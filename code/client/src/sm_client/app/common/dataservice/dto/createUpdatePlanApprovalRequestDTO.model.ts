@@ -14,5 +14,4 @@ export interface CreateUpdatePlanApprovalRequestDTO extends BaseRequestDTO {
     snSpecInstructionsResponse?: SnSpecInstructions;
     stepsChangedUnderLatestChangeEvent?: WorkOrderOperationStepModifiedResponseDTO[];
     screenName?: string;
-    validatedApproverLoginId?: string;
 }

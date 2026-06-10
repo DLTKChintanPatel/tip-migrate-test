@@ -42,6 +42,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     navigationService: NavigationService;
     newProjectToPlanApprovalRelationRecord: any;
     record: GdProjectToLoginDTO;
+    vari: any[];
     readOnly: boolean;
     loginIdApprovalRelationGridHelper: GridHelper;
     loginIdApprovalRelationGridContainer: string;
@@ -92,10 +93,12 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     }
 
     refreshProjectToPlanApprovalRelGrid() {
-        this.loginIdApprovalGridData = [];
-        this.selectedRelation = {};
-        this.relationDataEdited = false;
         this.loadProjectToApprovalRelation();
+        if (this.loginIdApprovalGridData && this.loginIdApprovalGridData.length > 0) {
+            this.selectedRelation = this.loginIdApprovalGridData[0];
+            this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+        }
+        this.relationDataEdited = false;
     }
 
     loadGridConfigAndData () {
@@ -120,7 +123,6 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
                 }
                 this.selectedRelation = {};
                 this.dataGrid.getGridInstance().clearSelection();
-                this.dataGrid.getGridInstance().refresh();
                 this.isCreatingNewRelation = false;
                 this.relationDataEdited = false;
                 this.selectMultipleRelation = false;
@@ -130,7 +132,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
 
     getApprovalRelationGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdApprovalRelationGridContainer);
-        gridConfig.columns = this.projectToPlanApprovalRelationFormViewService.getListGridColumns(this.lang());
+        gridConfig.columns = this.projectToPlanApprovalRelationFormViewService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -237,7 +239,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
             if (selectedRows && selectedRows.length > 0) {
                 let exist = selectedRows.some(item => this.loginIdApprovalGridData.some(item2 => item2.loginid == item.loginId));
                 if (exist) {
-                    let warningMessage = this.lang().DUPLICATE_LOGIN_ID_APPROVAL_RELATION;
+                    let warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_APPROVAL_RELATION;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let params = this.prepareParams(selectedRows);
@@ -282,11 +284,11 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
                 };
                 this.saveRelations(params);
             } else {
-                let warningMessage = this.lang().DUPLICATE_LOGIN_ID_APPROVAL_RELATION;
+                let warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_APPROVAL_RELATION;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         } else {
-            let warningMessage = this.lang().ENTER_VALID_LOGIN_ID;
+            let warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -304,12 +306,11 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         this.selectedRelation = newRelation;
         let index = this.loginIdApprovalGridData.length - 1;
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.refresh();
         dataGrid.selectRowsByIndexes([index]);
     }
 
     deleteRelation() {
-        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteloginIdRelation();
@@ -344,7 +345,6 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
                     this.selectedRelation = {};
                 }
             }
-            this.dataGrid.getGridInstance().refresh();
         }
     }
 
@@ -359,7 +359,6 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
             this.selectedRelation = this.selectedRelationOriginalData;
             this.loginIdApprovalGridData[index] = this.selectedRelationOriginalData;
         }
-        this.dataGrid.getGridInstance().refresh();
         this.isCreatingNewRelation = false;
         this.relationDataEdited = false;
         this.selectMultipleRelation = false;
@@ -406,7 +405,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

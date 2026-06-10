@@ -26,6 +26,7 @@ import { CommonModule } from '@angular/common';
 export class TmTrainingMethodQuery extends BaseComponentController {
     tmTrainingMethodQueryService: TmTrainingMethodQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: TmTrainingMethodDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -39,6 +40,7 @@ export class TmTrainingMethodQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = tmTrainingMethodDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {

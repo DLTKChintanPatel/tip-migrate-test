@@ -34,6 +34,8 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
     domain: ComplaintCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
+
     constructor( complaintCodeQueryService: ComplaintCodeQueryService, angularDataService: AngularDataService, complaintCodeDomain: ComplaintCodeDomain,
                 navigationService : NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, router: Router) {
         super("complaintCodeQuery", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService, router);
@@ -42,6 +44,7 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
         this.domain = complaintCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject
     }
 
     ngOnInit(): void {

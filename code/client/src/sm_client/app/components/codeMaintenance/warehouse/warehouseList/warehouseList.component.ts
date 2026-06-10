@@ -32,6 +32,8 @@ export class WarehouseList extends WarehouseCommonController implements OnInit, 
     domain: WarehouseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
+
     gridData: GWarehouse[];
     gridContainer: string;
     gridGenericName: string;
@@ -48,6 +50,8 @@ export class WarehouseList extends WarehouseCommonController implements OnInit, 
         this.domain = warehouseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
+
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.WAREHOUSE_LIST_GRID_CONTAINER;
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.WAREHOUSE_LIST_GRID_GENERIC_NAME;
     }
@@ -101,7 +105,7 @@ export class WarehouseList extends WarehouseCommonController implements OnInit, 
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer); 
-        gridConfig.columns = this.warehouseListService.getListGridColumns(this.lang());
+        gridConfig.columns = this.warehouseListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

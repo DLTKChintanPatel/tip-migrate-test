@@ -1,9 +1,10 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, signal } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ChLetterTypeCommonController } from "../chLetterTypeCommon.controller";
 import { ChLetterTypeDomain } from "../chLetterType.domain";
@@ -32,7 +33,10 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
     chLetterTypeListService: ChLetterTypeListService;
     angularDataService: AngularDataService;
     domain: ChLetterTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
+
     chLetterTypeRowData: any;
 
     gridData: any[];
@@ -42,15 +46,17 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
     gridConfig: TipGridConfig<any>;
     gridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    refreshDataSource = signal<number>(0);
 
     constructor(chLetterTypeListService: ChLetterTypeListService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,
-                navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("chLetterTypeList", angularDataService, navigationService, chLetterTypeDomain, tipSharedService, router);
         this.chLetterTypeListService = chLetterTypeListService;
         this.angularDataService = angularDataService;
         this.domain = chLetterTypeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
+
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_LETTER_TYPE_LIST_GRID_CONTAINER;
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_LETTER_TYPE_LIST_GRID_GENERIC_NAME;
     }
@@ -59,13 +65,12 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-            this.refreshDataSource.update(v => v + 1);
             this.changeSelectedRow();
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_DELETE", () => {
-            this.refreshDataSource.update(v => v + 1);
             this.changeSelectedRow();
+            // this.gridData = this.domain.originalGridData;
         });
     }
 
@@ -104,7 +109,7 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
         };
         this.chLetterTypeListService.getChLetterTypeList(params).subscribe(data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let modifiedData = data.chLetterTypeList.map(row => {
                     return this.convertStringToBoolean(row);
@@ -114,7 +119,6 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
                 this.domain.currentSelectedRecord = null;
                 this.domain.gridSettings = {};
                 this.setupGrid();
-                this.refreshDataSource.update(v => v + 1);
             }
         });
     }
@@ -138,7 +142,7 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
 
      getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.chLetterTypeListService.getListGridColumns(this.lang());
+        gridConfig.columns = this.chLetterTypeListService.getListGridColumns(this.vari[0]);
         gridConfig.scrolling = {
             "mode": 'infinite'
         };

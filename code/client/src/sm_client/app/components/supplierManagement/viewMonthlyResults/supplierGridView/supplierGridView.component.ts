@@ -15,7 +15,6 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { ViewMonthlyResultsService } from "../viewMonthlyResults.service";
 import { SupplierMonthlyResult } from "src/sm_client/app/common/dataservice/domain/supplierMonthlyResult.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'supplier-grid-view',
@@ -31,6 +30,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
     supplierGridViewService: SupplierGridViewService;
     angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
+    vari: any[];
     gridContainer: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     gridHelper: GridHelper;
@@ -45,6 +45,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
         this.supplierGridViewService = supplierGridViewService;
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
+        this.vari = this.angularDataService.languageObject;
         this.viewMonthlyResultsService = viewMonthlyResultsService;
 
         this.fromName = tipSharedService.stateInfoService.getPreviousState();
@@ -73,27 +74,30 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.supplierViewMonthListGenericName, this.dataGrid.getGridInstance());
 
-        if (isObjectNullOrEmpty(this.lang())) {
-            this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                this.gridConfig = this.listGridConfig();
-            });
+        let self = this;
+        if (this.vari) {
+            this.gridConfig = this.listGridConfig(this.vari);
         } else {
-            this.gridConfig = this.listGridConfig();
+            this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
+                self.vari = self.angularDataService.returnLanguage();
+                self.gridConfig = self.listGridConfig(self.vari);
+            });
         }
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            this.gridConfig = this.listGridConfig();
+            self.vari = self.angularDataService.returnLanguage();
+            self.gridConfig = self.listGridConfig(self.vari);
         });
   
         this.subscribeToEventQueueService(this.domain, 'SELECTED_SUPPLIER_CHANGED', () => {
-            this.changeSelectedRow();
+            self.changeSelectedRow();
         });
     }
 
-    listGridConfig() {
+    listGridConfig(vari) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
 
-        gridConfig['columns'] = this.supplierGridViewService.getSupplierGridViewColumns(this.lang());
+        gridConfig['columns'] = this.supplierGridViewService.getSupplierGridViewColumns(vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         let superOnContentReady = gridConfig['onContentReady'];

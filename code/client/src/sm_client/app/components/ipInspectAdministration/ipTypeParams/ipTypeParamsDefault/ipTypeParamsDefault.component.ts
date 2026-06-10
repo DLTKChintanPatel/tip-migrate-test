@@ -36,17 +36,21 @@ export class IpTypeParamsDefault extends IpTypeParamsCommonController implements
             "name": ''
         }, {
             "id":   'L',
-            "name": this.lang().INSP_LOT_BY_LOT
+            "name": this.vari[0].INSP_LOT_BY_LOT
         }, {
             "id":   'F',
-            "name": this.lang().INSP_FIRST_ARTICLE
+            "name": this.vari[0].INSP_FIRST_ARTICLE
         }, {
             "id":   'R',
-            "name": this.lang().INSP_REWORK
+            "name": this.vari[0].INSP_REWORK
         }, {
             "id":   'E',
-            "name": this.lang().INSP_ENGINEERING
+            "name": this.vari[0].INSP_ENGINEERING
         } ];
+
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
     }
 
     ngOnDestroy(): void {

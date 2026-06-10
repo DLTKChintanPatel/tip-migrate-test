@@ -7,7 +7,6 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.Date;
 
@@ -24,8 +23,8 @@ public class CertificationLetterDTO {
     private String loginId;
     private Long calMtsn;
     private Date completeDate;
-    private BigDecimal tempature;
-    private BigDecimal humidity;
+    private Long tempature;
+    private Long humidity;
     private String calPassFail;
     private String calAdjReq;
     private String modelNum;
@@ -55,8 +54,8 @@ public class CertificationLetterDTO {
         this.loginId = (String) item[2];
         this.calMtsn = (item[3] != null) ? ((Number)item[3]).longValue() : null;
         this.completeDate = (Date) item[4];
-        this.tempature = (item[5] != null) ? ((BigDecimal)item[5]) : null;
-        this.humidity = (item[6] != null) ? ((BigDecimal)item[6]) : null;
+        this.tempature = (item[5] != null) ? ((Number)item[5]).longValue() : null;
+        this.humidity = (item[6] != null) ? ((Number)item[6]).longValue() : null;
         this.calPassFail = (String) item[7];
         this.calAdjReq = (String) item[8];
         this.modelNum = (String) item[9];
@@ -69,7 +68,7 @@ public class CertificationLetterDTO {
         this.commRefNum = (String) item[16];
         this.manufacturer = (String) item[17];
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            this.inspectorRemarks = TipUtils.clobToStringWithNewLine(item[18]);
+            this.inspectorRemarks = TipUtils.clobToString(item[18]);
         }
         else {
             this.inspectorRemarks = (String) item[18];
@@ -82,7 +81,7 @@ public class CertificationLetterDTO {
         this.frequencyType = (String) item[24];;
     }
 
-    public CertificationLetterDTO(Long gtsn, String toolNum, String loginId, Long calMtsn, Date completeDate, BigDecimal tempature, BigDecimal humidity, String calPassFail, String calAdjReq, String modelNum, String manufacturerSn, String toolNumDesc, String invRefDoc, String poNumber, String category, String unitOfMeasure, String commRefNum, String manufacturer, Long certReportMtsn) {
+    public CertificationLetterDTO(Long gtsn, String toolNum, String loginId, Long calMtsn, Date completeDate, Long tempature, Long humidity, String calPassFail, String calAdjReq, String modelNum, String manufacturerSn, String toolNumDesc, String invRefDoc, String poNumber, String category, String unitOfMeasure, String commRefNum, String manufacturer, Long certReportMtsn) {
         this.gtsn = gtsn;
         this.toolNum = toolNum;
         this.loginId = loginId;
@@ -152,19 +151,19 @@ public class CertificationLetterDTO {
         this.completeDate = completeDate;
     }
 
-    public BigDecimal getTempature() {
+    public Long getTempature() {
         return tempature;
     }
 
-    public void setTempature(BigDecimal tempature) {
+    public void setTempature(Long tempature) {
         this.tempature = tempature;
     }
 
-    public BigDecimal getHumidity() {
+    public Long getHumidity() {
         return humidity;
     }
 
-    public void setHumidity(BigDecimal humidity) {
+    public void setHumidity(Long humidity) {
         this.humidity = humidity;
     }
 

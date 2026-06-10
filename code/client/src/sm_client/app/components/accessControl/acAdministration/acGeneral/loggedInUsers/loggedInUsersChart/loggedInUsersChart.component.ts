@@ -30,6 +30,7 @@ export class LoggedInUsersChartComponent extends LoggedInUsersCommonController i
 
     loggedInUsersChartService: LoggedInUsersChartService;
     domain: LoggedInUsersDomain;
+    vari: any[];
     gridChoice: String;
     userData: any;
     radioItems:string[];
@@ -47,6 +48,7 @@ export class LoggedInUsersChartComponent extends LoggedInUsersCommonController i
         super("loggedInUsersChart", loggedInUsersDomain, tipSharedService, router)
         this.loggedInUsersChartService = loggedInUsersChartService;
         this.domain = loggedInUsersDomain;
+        this.vari = tipSharedService.angularDataService.languageObject;
         this.loadDefaultChartSetup();
     }
 
@@ -78,12 +80,12 @@ export class LoggedInUsersChartComponent extends LoggedInUsersCommonController i
             },
             {
                 "id": "R",
-                "name": this.lang().READ_ONLY
+                "name": this.vari[0].READ_ONLY
             }
     ]
         this.chartSeries = [
-            { "valueField": "peak", "name": this.lang().PEAK },
-            { "valueField": "avg", "name": this.lang().AVERAGE }
+            { "valueField": "peak", "name": this.vari[0].PEAK },
+            { "valueField": "avg", "name": this.vari[0].AVERAGE }
         ];
         this.loginHistData = new Map();
         this.loginHistData.set("T", []);

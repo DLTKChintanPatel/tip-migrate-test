@@ -3,16 +3,15 @@
     <div class="row">
         <div class="col-sm-12">
             <div id="commentsMemoContainer"
-                 (focus)="helpModalListener(lang().COMMENTS, 'Comments_Global', '07e13503927d836db99136b6cb529c8e2d16428793b2bce2925f9597562c83e9:0')">
+                 (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '07e13503927d836db99136b6cb529c8e2d16428793b2bce2925f9597562c83e9:0')">
                 <dx-html-editor id='spcParametersCommentsHTMLEditor1' #commentsTextEditor
-                                [value]="commentsText()"
-                                (valueChange)="onCommentsTextChange($event)"
+                                [(value)]="commentsText"
                                 [readOnly]="isFieldReadOnly()">
                 </dx-html-editor>
             </div>
             <tip-attachment-bar #commentsAttachment
-                                [lang]="lang()"
-                                [(settings)]="domain.attachmentSettings"
+                                [vari]="vari"
+                                [(settings)]="commentsAttachSettings"
                                 (saveAttachmentGrp)="commentsAttachmentSaveEvent($event)">
             </tip-attachment-bar>
         </div>

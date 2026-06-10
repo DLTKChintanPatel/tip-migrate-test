@@ -33,6 +33,8 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
     domain: SnProcessReportTypeDomain;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
+    vari: any[]
+
     gridListConfig: TipGridConfig<any>;
     gridListContainer: string;
     gridListGenericName: string;
@@ -50,6 +52,8 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
         this.domain = snProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
+
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME;
 
@@ -113,7 +117,7 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
 
     getListGridConfigs (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
-        gridConfig.columns = this.snProcessReportTypeListService.getListGridColumns( this.lang() );
+        gridConfig.columns = this.snProcessReportTypeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
         let superOnContentReady = gridConfig.onContentReady;

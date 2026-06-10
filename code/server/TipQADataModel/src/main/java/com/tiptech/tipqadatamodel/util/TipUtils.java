@@ -173,12 +173,7 @@ public final class TipUtils {
     public static long denull(Long obj) {
         return obj == null ? 0 : obj;
     }
-
-    public static long denull(Long obj, long defaultValue) {
-        return (obj == null || obj <= 0L) ? defaultValue : obj;
-    }
-
-
+    
     public static <T> T nullSafeCast(Object obj) {
         return obj == null ? null: (T) obj;
     }

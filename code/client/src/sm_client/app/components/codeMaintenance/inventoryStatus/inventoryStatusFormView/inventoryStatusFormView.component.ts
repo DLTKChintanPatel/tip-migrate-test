@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from '../../../../../app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { InventoryStatusFormViewService } from './inventoryStatusFormView.service';
@@ -25,8 +25,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     FormsModule,
     CommonModule,
     TipAttributeDirectivesModule
-  ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+  ]
 })
 export class InventoryStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
     inventoryStatusFormViewService: InventoryStatusFormViewService;
@@ -35,11 +34,11 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     newInventoryStatusRecord: any;
-    recordSignal = signal<any>({});
-    readOnlySignal = signal<boolean>(false);
-    refreshDataSource = signal<number>(0);
+    record: any;
+    vari: any[];
+    readOnly: boolean;
 
-    codeMaintenanceFormViewComponent = viewChild(GenericCodeMaintenanceFormViewComponent);
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     disabledState: any;
     inActive: boolean;
     preReleaseState: boolean;
@@ -60,6 +59,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         this.domain = inventoryStatusDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
     }
 
     ngOnInit(): void {
@@ -100,7 +100,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         let record = this.domain.currentSelectedRecord;
         this.disabledState.inventoryStatus = true;
 
-        let calculateReadOnly = this.readOnlySignal()
+        let calculateReadOnly = this.readOnly
             || objectIsEmpty(record)
             || this.domain.currentRecordIndex == -1
             || record.rstatus == 'I'
@@ -113,13 +113,12 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         if (record == null) record = {};
 
         setTimeout(() => {
-            this.recordSignal.set(lodash.cloneDeep(record));
+            this.record = lodash.cloneDeep(record);
             this.setInventoryCheckBoxToBoolean();
         }, 0);
     }
 
     setInventoryCheckBoxToBoolean() {
-        const record = this.recordSignal();
         if (this.domain.newRecord) {
             this.domain.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW;
             this.inActive = false;
@@ -132,21 +131,21 @@ export class InventoryStatusFormView extends BaseComponentController implements 
             this.defaultForTraceConfig = false;
             this.preventUseExpiredMaterial = false;
         } else {
-            this.inActive = this.getCheckBoxValue(record.inActive);
-            this.preReleaseState = this.getCheckBoxValue(record.preReleaseState);
-            this.preventCheckIn = this.getCheckBoxValue(record.preventCheckIn);
-            this.preventCheckOut = this.getCheckBoxValue(record.preventCheckOut);
-            this.defaultForNew = this.getCheckBoxValue(record.defaultForNew);
-            this.dfltOpnCntnrTransVal = this.getCheckBoxValue(record.dfltOpnCntnrTransVal);
-            this.alwTransAllocLabWorkOnly = this.getCheckBoxValue(record.alwTransAllocLabWorkOnly);
-            this.defaultForTraceConfig = this.getCheckBoxValue(record.defaultForTraceConfig);
-            this.preventUseExpiredMaterial = this.getCheckBoxValue(record.preventUseExpiredMaterial);
+            this.inActive = this.getCheckBoxValue(this.record.inActive);
+            this.preReleaseState = this.getCheckBoxValue(this.record.preReleaseState);
+            this.preventCheckIn = this.getCheckBoxValue(this.record.preventCheckIn);
+            this.preventCheckOut = this.getCheckBoxValue(this.record.preventCheckOut);
+            this.defaultForNew = this.getCheckBoxValue(this.record.defaultForNew);
+            this.dfltOpnCntnrTransVal = this.getCheckBoxValue(this.record.dfltOpnCntnrTransVal);
+            this.alwTransAllocLabWorkOnly = this.getCheckBoxValue(this.record.alwTransAllocLabWorkOnly);
+            this.defaultForTraceConfig = this.getCheckBoxValue(this.record.defaultForTraceConfig);
+            this.preventUseExpiredMaterial = this.getCheckBoxValue(this.record.preventUseExpiredMaterial);
         }
     }
 
     changeRecordTo(record) {
         setTimeout(() => {
-            this.recordSignal.set(lodash.cloneDeep(record));
+            this.record = lodash.cloneDeep(record);
             this.setInventoryCheckBoxToBoolean();
         }, 0);
     }
@@ -154,7 +153,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     setFormNewMode() {
         //Update model
         setTimeout(() => {
-            this.recordSignal.set({
+            this.record = {
                 "title":                     '',
                 "status":                    'INV',
                 "desc":                      '',
@@ -171,7 +170,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
                 "alwTransAllocLabWorkOnly":  "F",
                 'defaultForTraceConfig':     'F',
                 'preventUseExpiredMaterial': 'F'
-            });
+            };
 
             this.disabledState = {
                 "inventoryStatus":     false,
@@ -186,14 +185,13 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     }
 
     validationCheck() {
-        const record = this.recordSignal();
-        if (!record.title) {
-            let warningMessage = this.lang().PLEASE_ENTER_INVENTORY_STATUS_BEFORE_CONTINUING;
+        if (!this.record.title) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_INVENTORY_STATUS_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
-        if (!record.desc) {
-            let warningMessage = this.lang().PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING;
+        if (!this.record.desc) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -202,20 +200,17 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     }
 
     changeInventoryCheckboxFromBoolean() {
-        this.recordSignal.update(r => ({
-            ...r,
-            inActive:                 this.inActive ? 'T' : 'F',
-            preReleaseState:          this.preReleaseState ? 'T' : 'F',
-            preventCheckIn:           this.preventCheckIn ? 'T' : 'F',
-            preventCheckOut:          this.preventCheckOut ? 'T' : 'F',
-            defaultForNew:            this.defaultForNew ? 'T' : 'F',
-            dfltOpnCntnrTransVal:     this.dfltOpnCntnrTransVal ? 'T' : 'F',
-            alwTransAllocLabWorkOnly: this.alwTransAllocLabWorkOnly ? 'T' : 'F',
-            defaultForTraceConfig:    this.defaultForTraceConfig ? 'T' : 'F',
-            preventUseExpiredMaterial: this.preventUseExpiredMaterial ? 'T' : 'F',
-            rStatus:                  'A',
-            revisedAt:                ""
-        }));
+        this.record.inActive = this.inActive ? 'T' : 'F';
+        this.record.preReleaseState = this.preReleaseState ? 'T' : 'F';
+        this.record.preventCheckIn = this.preventCheckIn ? 'T' : 'F';
+        this.record.preventCheckOut = this.preventCheckOut ? 'T' : 'F';
+        this.record.defaultForNew = this.defaultForNew ? 'T' : 'F';
+        this.record.dfltOpnCntnrTransVal = this.dfltOpnCntnrTransVal ? 'T' : 'F';
+        this.record.alwTransAllocLabWorkOnly = this.alwTransAllocLabWorkOnly ? 'T' : 'F';
+        this.record.defaultForTraceConfig = this.defaultForTraceConfig ? 'T' : 'F';
+        this.record.preventUseExpiredMaterial = this.preventUseExpiredMaterial ? 'T' : 'F';
+        this.record.rStatus = 'A';
+        this.record.revisedAt = "";
     }
 
     saveData(reactiveWhenDuplicate?: boolean) {
@@ -223,12 +218,11 @@ export class InventoryStatusFormView extends BaseComponentController implements 
             return;
         }
         this.changeInventoryCheckboxFromBoolean();
-        const record = this.recordSignal();
         let params = {
-            ...record,
-            "active":                this.domain.newRecord ? "A" : record.active,
+            ...this.record,
+            "active":                this.domain.newRecord ? "A" : this.record.active,
             "reactiveWhenDuplicate": reactiveWhenDuplicate ? 'T' : 'F',
-            "businessUnit": this.domain.newRecord ? this.userData.businessUnit : record.businessUnit
+            "businessUnit": this.domain.newRecord ? this.userData.businessUnit : this.record.businessUnit
         };
         delete params.authoredAt;
         delete params.revisedAt;
@@ -264,11 +258,8 @@ export class InventoryStatusFormView extends BaseComponentController implements 
                     inventoryStatusRecord.revisedAt = dateToFrmtDateDetailed(inventoryStatusRecord.authoredAt);
                     inventoryStatusRecord.revisedBy = inventoryStatusRecord.author;
                     inventoryStatusRecord.desc = inventoryStatusRecord.description;
-                    const formViewComp = this.codeMaintenanceFormViewComponent();
-                    if (formViewComp) {
-                        formViewComp.updateRecordInGrid(inventoryStatusRecord, this.filterBy.bind(this));
-                        formViewComp.changeRecordTo(inventoryStatusRecord);
-                    }
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(inventoryStatusRecord, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(inventoryStatusRecord);
                     this.domain.clearFlags();
                     this.setFormBrowseMode();
                 }
@@ -278,7 +269,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
                 let self = this;
                 if (response.message) {
                     let message = response.message;
-                    let warningMessage = this.lang().DUPLICATE_RECORD;
+                    let warningMessage = this.vari[0].DUPLICATE_RECORD;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (response.tcmInventoryStatus) {
                     this.domain.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
@@ -296,11 +287,8 @@ export class InventoryStatusFormView extends BaseComponentController implements 
                     inventoryStatusRecord.revisedAt = dateToFrmtDateDetailed(inventoryStatusRecord.authoredAt);
                     inventoryStatusRecord.revisedBy = inventoryStatusRecord.author;
                     inventoryStatusRecord.desc = inventoryStatusRecord.description;
-                    const formViewComp = this.codeMaintenanceFormViewComponent();
-                    if (formViewComp) {
-                        formViewComp.updateRecordInGrid(inventoryStatusRecord, this.filterBy.bind(this));
-                        formViewComp.changeRecordTo(inventoryStatusRecord);
-                    }
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(inventoryStatusRecord, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(inventoryStatusRecord);
                     this.domain.clearFlags();
                     this.setFormBrowseMode();
                 }
@@ -309,20 +297,12 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     }
 
     outStatusChanged () {
-        const formViewComp = this.codeMaintenanceFormViewComponent();
-        if (formViewComp) {
-            formViewComp.valueChanged();
-            this.refreshDataSource.update(val => val + 1);
-        }
+        this.codeMaintenanceFormViewComponent.valueChanged();
         this.updateDefaultForTraceConfigValue();
     }
 
     preventCheckOutValueChanged () {
-        const formViewComp = this.codeMaintenanceFormViewComponent();
-        if (formViewComp) {
-            formViewComp.valueChanged();
-            this.refreshDataSource.update(val => val + 1);
-        }
+        this.codeMaintenanceFormViewComponent.valueChanged();
         this.updateDefaultForTraceConfigValue();
     }
 
@@ -341,8 +321,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     }
 
     isDefaultForTraceDisable() {
-        const record = this.recordSignal();
-        return this.disabledState.inventoryStatusDesc  || (record && (record.status !== "OUT" || this.preventCheckOut));
+        return this.disabledState.inventoryStatusDesc  || (this.record && (this.record.status !== "OUT" || this.preventCheckOut));
     }
 
     /**
@@ -362,7 +341,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -376,16 +355,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     }
 
     recordChanged(record: any) {
-        this.recordSignal.set(record);
-        this.readOnlySignal.set(this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()));
-    }
-
-    onRecordPropertyChange(property: string, value: any) {
-        this.recordSignal.update(r => ({ ...r, [property]: value }));
-        const formViewComp = this.codeMaintenanceFormViewComponent();
-        if (formViewComp) {
-            formViewComp.valueChanged();
-            this.refreshDataSource.update(val => val + 1);
-        }
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 }

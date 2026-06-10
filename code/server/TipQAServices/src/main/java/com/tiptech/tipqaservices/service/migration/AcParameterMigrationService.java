@@ -119,7 +119,6 @@ public class AcParameterMigrationService extends BaseMigrationService {
         PropertyHelper.copyProperties(gSetupDTO, gSetup, getGSetupIgnoreProperties());
         gSetup.setRevisionDate(currentDate);
         gSetup.setRevisedBy(userInfo.getLoginId());
-        gSetup.setLoginId(userInfo.getLoginId());
         gSetup.setCommentsMtsn(memoService.saveMemoHtml("AC", dfltAcBuString, gSetupDTO.getCommentsText(), 0L));
         gSetup.setCommentsText(gSetupDTO.getCommentsText());
 

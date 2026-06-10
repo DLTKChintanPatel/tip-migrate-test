@@ -27,6 +27,7 @@ export class DefectLocationToDefectRelationList extends DefectLocationToDefectRe
     defectLocationToDefectRelationListService: DefectLocationToDefectRelationListService;
     domain: DefectLocationToDefectRelationDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralDefectLocationDataDTO> = {};
     messageDialogBoxService: MessageDialogBoxService;
 
@@ -47,6 +48,8 @@ export class DefectLocationToDefectRelationList extends DefectLocationToDefectRe
 
         this.domain = defectLocationToDefectRelationDomain;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -56,7 +59,7 @@ export class DefectLocationToDefectRelationList extends DefectLocationToDefectRe
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralDefectLocationDataDTO, DefectLocationToDefectRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.defectLocationToDefectRelationListService.getListGridColumns(this.lang()), 
+            this.defectLocationToDefectRelationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

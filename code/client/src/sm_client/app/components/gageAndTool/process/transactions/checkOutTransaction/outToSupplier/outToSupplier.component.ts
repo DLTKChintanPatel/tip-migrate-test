@@ -117,7 +117,7 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
     loadTreeList(): void {
         this.convertStringToDateForListData([ "outDate", "dueDate", "calDueDate" ]);
         this.generateTree();
-        this.treeListConfig = this.getTreeListConfig(this.outToSupplierService.getTreeListColumns(this.lang()));
+        this.treeListConfig = this.getTreeListConfig(this.outToSupplierService.getTreeListColumns(this.vari[0]));
     }
 
     openSupplierFindFormModal(): void {

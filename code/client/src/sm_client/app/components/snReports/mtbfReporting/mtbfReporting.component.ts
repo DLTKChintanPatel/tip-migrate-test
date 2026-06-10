@@ -49,6 +49,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: MtbfReportingRecord;
+    vari: any[];
     readOnly: boolean;
     segmentTypeList: { id: string; name: string; }[];
     eventTypeList: string[];
@@ -125,16 +126,12 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
 
     triggerReport() {
         let res = this.validate();
-        if (!res.success) {
+        if (res.success) {
+            this.downloadReport();
+        } else {
             this.warningMessage = res.messages.join("\n");
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-            return;
         }
-        this.validatePartNumber().then(isValid => {
-            if (isValid) {
-                this.downloadReport();
-            }
-        });
     }
 
     validate() {
@@ -220,31 +217,26 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
         });
     }
 
-    validatePartNumber(): Promise<boolean> {
-        if (!this.record.partNumber) {
-            return Promise.resolve(true);
-        }
-        let params: FindPartNumberRequestDTO = {
-            "partNumber":             this.record.partNumber,
-            "intervalControlledItem": 'T',
-            "availableForMtbf":       'T',
-            "businessUnit":           this.userData.businessUnit
-        };
-        return new Promise<boolean>(resolve => {
+    validatePartNumber () {
+        if (this.record.partNumber) {
+            let params : FindPartNumberRequestDTO = {
+                "partNumber":             this.record.partNumber,
+                "intervalControlledItem": 'T',
+                "availableForMtbf":       'T',
+                "businessUnit":           this.userData.businessUnit
+            };
             this.mtbfReportingService.getPartNumberList(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                    resolve(false);
-                } else if (!data.gItemMasterList || data.gItemMasterList.length == 0) {
-                    this.messageDialogBoxService.show(this.getVariMessage('ENTER_A_VALID_PART_NUMBER_WITH_AVAILABLE_FOR_MTBF_REPORTING_SET'), MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.doFocus('#partNumber');
-                    });
-                    resolve(false);
                 } else {
-                    resolve(true);
+                    if (!data.gItemMasterList || data.gItemMasterList.length == 0) {
+                        this.messageDialogBoxService.show(this.getVariMessage('ENTER_A_VALID_PART_NUMBER_WITH_AVAILABLE_FOR_MTBF_REPORTING_SET'), MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.doFocus('#partNumber');
+                        });
+                    }
                 }
             });
-        });
+        }
     }
 
     openModelNumberFindForm() {
@@ -286,7 +278,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
 
     openPartFind () {
         let params = {
-            "forceAvailableForMtbf": 'T'
+            "forceAvailableForMtbf": true
         };
         this.partNumberFindFormComponent.loadComponent()
         .then(component => {

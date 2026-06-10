@@ -35,6 +35,7 @@ export class PartGroupToCommonRelation extends BaseComponentController implement
 
     partGroupToCommonRelationService: PartGroupToCommonRelationService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: PartGroupToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -50,6 +51,7 @@ export class PartGroupToCommonRelation extends BaseComponentController implement
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.partGroupToCommonRelationService = partGroupToCommonRelationService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 

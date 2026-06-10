@@ -55,8 +55,6 @@ public class FmeListResultDTO extends FmeRecord {
     private String taskLastEscLoginid;
     private Date taskLastEscDate;
     private Long taskSequence;
-    private String operation;
-    private String step;
     private Long taskEscsn;
 
     private Long riskPriorityMedThres;
@@ -121,7 +119,6 @@ public class FmeListResultDTO extends FmeRecord {
         this.setFmeType((String) item[index++]);
         this.setTypeRev((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
         index++;
-        this.setFmeStyle((String) item[index++]);
         this.setRevision(((BigDecimal) item[index++]).longValue());
         this.setWhoModified((String) item[index++]);
         this.setDateModified((Date) item[index++]);
@@ -178,8 +175,6 @@ public class FmeListResultDTO extends FmeRecord {
         this.setTaskLastEscDate((Date) item[index++]);
         this.setTaskSequence((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
         index++;
-        this.setOperation((String) item[index++]);
-        this.setStep((String) item[index++]);
         this.setTaskEscsn((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
         index++;
         this.setRiskPriorityMedThres((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
@@ -540,22 +535,6 @@ public class FmeListResultDTO extends FmeRecord {
 
     public void setTaskSequence(Long taskSequence) {
         this.taskSequence = taskSequence;
-    }
-
-    public String getOperation() {
-        return operation;
-    }
-
-    public void setOperation(String operation) {
-        this.operation = operation;
-    }
-
-    public String getStep() {
-        return step;
-    }
-
-    public void setStep(String step) {
-        this.step = step;
     }
 
     public Long getTaskEscsn() {

@@ -19,7 +19,6 @@ import { TmCourseTemplateResponseDTO } from 'src/sm_client/app/common/dataservic
 import { TmCourseTemplates } from 'src/sm_client/app/common/dataservice/domain/tmCourseTemplates.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'tm-course-template-list',
@@ -76,12 +75,13 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
     ngAfterViewInit(): void {
         this.tmCourseTemplateListGridHelper = new GridHelper(this.angularDataService, 
             this.tmCourseTemplateGridContainer, this.tmCourseTemplateGenericName, this.tmCourseTemplateListGrid.getGridInstance());
-        if (isObjectNullOrEmpty(this.lang())) {
+        if ( this.vari ) {
+            this.tmCourseTemplateGridConfig = this.getListGridConfig();
+        } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.tmCourseTemplateGridConfig = this.getListGridConfig();
             } );
-        } else {
-            this.tmCourseTemplateGridConfig = this.getListGridConfig();
         }
     }
 
@@ -126,7 +126,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tmCourseTemplateGridContainer);
-        gridConfig.columns = this.tmCourseTemplateListService.getListGridColumns(this.lang());
+        gridConfig.columns = this.tmCourseTemplateListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {

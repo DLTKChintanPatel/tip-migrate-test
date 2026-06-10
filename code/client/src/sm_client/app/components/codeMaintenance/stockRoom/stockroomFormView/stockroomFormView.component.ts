@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StockroomFormViewService } from './stockroomFormView.service';
@@ -25,35 +25,31 @@ import { Router } from '@angular/router';
         FormsModule,
         CommonModule,
         CapitalizeDirective
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
 export class StockroomFormView extends BaseComponentController implements OnInit, OnDestroy {
+    stockroomFormViewService: StockroomFormViewService;
+    angularDataService: AngularDataService;
+    domain: StockroomDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     newStockroomRecord: any;
+    record: GtStockRoomResponseDTO;
+    vari: any[];
+    readOnly: boolean;
 
-    recordSignal = signal<GtStockRoomResponseDTO>({});
-    readOnlySignal = signal<boolean>(false);
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    codeMaintenanceFormViewComponent = viewChild(GenericCodeMaintenanceFormViewComponent);
+    constructor(stockroomFormViewService: StockroomFormViewService, angularDataService: AngularDataService,
+        stockroomDomain: StockroomDomain, messageDialogBoxService: MessageDialogBoxService,
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("stockroomFormView", angularDataService, navigationService, stockroomDomain, tipSharedService, router);
 
-    get record() {
-        return this.recordSignal();
-    }
-    set record(value: GtStockRoomResponseDTO) {
-        this.recordSignal.set(value);
-    }
-
-    get readOnly() {
-        return this.readOnlySignal();
-    }
-    set readOnly(value: boolean) {
-        this.readOnlySignal.set(value);
-    }
-
-    constructor(readonly stockroomFormViewService: StockroomFormViewService, readonly angularDataService: AngularDataService,
-        readonly domain: StockroomDomain, readonly messageDialogBoxService: MessageDialogBoxService,
-        readonly navigationService: NavigationService, readonly tipSharedService: TipSharedService, readonly router: Router) {
-        super("stockroomFormView", angularDataService, navigationService, domain, tipSharedService, router);
+        this.stockroomFormViewService = stockroomFormViewService;
+        this.domain = stockroomDomain;
+        this.angularDataService = angularDataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
     }
 
     ngOnInit(): void {
@@ -65,8 +61,7 @@ export class StockroomFormView extends BaseComponentController implements OnInit
     }
 
     validationCheck() {
-        const record = this.recordSignal();
-        if(record.stockRoom && record.stockRoom != ""){
+        if(this.record.stockRoom && this.record.stockRoom != ""){
             return true;
         }
         return false;
@@ -78,12 +73,11 @@ export class StockroomFormView extends BaseComponentController implements OnInit
 
     saveData() {
         if (this.validationCheck()) {
-            const record = this.recordSignal();
             let params : GtStockRoomRequestDTO = {
                 isNew: this.domain.newRecord,
                 businessUnit:   this.userData.businessUnit,
-                stockRoom:      record.stockRoom,
-                stockRoomDesc:  record.stockRoomDesc,
+                stockRoom:      this.record.stockRoom,
+                stockRoomDesc:  this.record.stockRoomDesc,
                 rstatus:         "A",
                 empNumScanOnly: "F"
             };
@@ -92,15 +86,12 @@ export class StockroomFormView extends BaseComponentController implements OnInit
                     // TODO: Fix hlog usage - $log.info( 'saveUpdateStockRoom: ', data );
                     if ( data?.message ) {
                         //DUPLICATE_RECORD_IN_OTHER_BU
-                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
-                        this.warningMessage = this.warningMessage.replace("%1%", this.lang().STOCK_ROOM);
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].STOCK_ROOM);
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        const formViewComp = this.codeMaintenanceFormViewComponent();
-                        if (formViewComp) {
-                            formViewComp.updateRecordInGrid(data, this.filterBy.bind(this));
-                            formViewComp.changeRecordTo(data);
-                        }
+                        this.codeMaintenanceFormViewComponent.updateRecordInGrid(data, this.filterBy.bind(this));
+                        this.codeMaintenanceFormViewComponent.changeRecordTo(data);
                         this.domain.clearFlags();
                     }
                 } );
@@ -124,7 +115,7 @@ export class StockroomFormView extends BaseComponentController implements OnInit
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -137,19 +128,8 @@ export class StockroomFormView extends BaseComponentController implements OnInit
         return true;
     }
 
-    onRecordPropertyChange(property: string, value: any): void {
-        this.recordSignal.update(r => {
-            r[property] = value;
-            return r;
-        });
-        const formViewComp = this.codeMaintenanceFormViewComponent();
-        if (formViewComp) {
-            formViewComp.valueChanged();
-        }
-    }
-
     recordChanged(record: any) {
-        this.recordSignal.set(record);
-        this.readOnlySignal.set(this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()));
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 }

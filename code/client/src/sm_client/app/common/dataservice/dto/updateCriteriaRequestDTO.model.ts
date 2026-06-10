@@ -1,6 +1,5 @@
 
 export interface UpdateCriteriaRequestDTO {
-    amResultPk?: number;
     amsn?: number;
     critSn?: number;
     critCode?: string;

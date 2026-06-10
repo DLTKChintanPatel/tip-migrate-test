@@ -23,6 +23,7 @@ export class AuditObjectiveCommentsList extends BaseComponentController implemen
     auditObjectiveCommentsListService: AuditObjectiveCommentsListService;
     domain: AuditObjectiveCommentsDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<AmObjComments> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -39,6 +40,8 @@ export class AuditObjectiveCommentsList extends BaseComponentController implemen
 
         this.domain = auditObjectiveCommentsDomain;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -49,7 +52,7 @@ export class AuditObjectiveCommentsList extends BaseComponentController implemen
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AmObjComments, AuditObjectiveCommentsDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.auditObjectiveCommentsListService.getListGridColumns(this.lang()),
+            this.auditObjectiveCommentsListService.getListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

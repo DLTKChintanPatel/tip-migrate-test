@@ -2,7 +2,7 @@
 export interface OpenWOWaitingOperationRoutingRecordResponseDTO {
     workOrder?: string;
     partNumber?: string;
-    auditTrailRevision?: number;  // TFS-2434522: Renamed from routeRev to match backend OpenWOWaitingOperationRoutingRecordResponseDTO
+    routeRev?: number;
     stepOrder?: number;
     stepOrderDesc?: string;
     stepOrderSub?: number;

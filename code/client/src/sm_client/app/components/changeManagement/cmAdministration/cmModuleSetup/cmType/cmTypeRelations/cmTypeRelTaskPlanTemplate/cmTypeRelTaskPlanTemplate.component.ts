@@ -73,7 +73,8 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
         this.domain.relationDataEdited = false;
         this.setEditingAccess();
 
-        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         
@@ -126,7 +127,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
     }
 
     getGridConfig(): TipGridConfig<CmTypeTaskPlanTempRelDTO> {
-        let gridColumns = this.relationService.getGridColumns(this.lang());
+        let gridColumns = this.relationService.getGridColumns(this.vari[0]);
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeTaskPlanTempRelDTO,
             CmTypeDomain, CmTypeRelTaskPlanTemplateService>(this, gridColumns, this.domain);
 
@@ -233,7 +234,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
     }
 
     openDeleteRelationConfirmation(): void {
-        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }

@@ -47,6 +47,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
     navigationService: NavigationService;
     newContractToProgramRelationRecord: ContractProgramRelDTO;
     record: ContractProgramRelDTO;
+    vari: any[];
     readOnly: boolean;
     relationDataEdited: boolean = false;
     disableDeleteButton: boolean = false;
@@ -106,7 +107,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.contractToProgramRelGridContainer);
-        gridConfig.columns = this.contractToProgramRelationProgramCodeService.getListGridColumns(this.lang());
+        gridConfig.columns = this.contractToProgramRelationProgramCodeService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -227,7 +228,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
     }
 
     deleteProgramCodeRelation() {
-        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -339,7 +340,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
                 }
                 params.contract = lodash.get(this.domain, 'currentSelectedRecord.contract');
             } else {
-                this.messageDialogBoxService.show(this.lang().ENTER_VALID_PROGRAM_CODE, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_PROGRAM_CODE, MESSAGE_DIALOG_BOX.OK);
                 exists = true;
             }
         }
@@ -441,7 +442,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

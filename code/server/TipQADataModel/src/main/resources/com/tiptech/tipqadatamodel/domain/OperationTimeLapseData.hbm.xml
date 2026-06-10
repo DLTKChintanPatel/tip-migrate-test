@@ -52,12 +52,7 @@
         <drop></drop>
     </database-object>
 
-    <database-object>
-        <create>
-            CREATE  INDEX "OPERATION_TIME_LAPSE_DATA002" ON "OPERATION_TIME_LAPSE_DATA" ("OPERATION_CODE_COLLECTION_PK", "DATA_SEGMENT_PK", "STEP_ORDER", "SUB_STEP_ORDER")
-        </create>
-        <drop></drop>
-    </database-object>
+
 
   <database-object>
     <create>

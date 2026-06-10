@@ -31,6 +31,7 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
     domain: InspectionLevelToLotQtyDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     inspectionLevelListGridContainer: string;
     inspectionLevelListGenericName: string;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
@@ -49,6 +50,7 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
         this.domain = inspectionLevelToLotQtyDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngAfterViewInit(): void {
@@ -104,7 +106,7 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
     getInspectionLevelListCurrentGridConfig() {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.inspectionLevelListGridContainer);
-        gridConfig.columns = self.inspectionLevelListService.getInspectionLevelListCurrentGridColumns(this.lang());
+        gridConfig.columns = self.inspectionLevelListService.getInspectionLevelListCurrentGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

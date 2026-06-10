@@ -30,6 +30,8 @@ export class SnProcessReportTypeGeneral extends SnProcessReportTypeCommonControl
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: any;
+    vari: any[];
+
     constructor(snProcessReportTypeGeneralService: SnProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {

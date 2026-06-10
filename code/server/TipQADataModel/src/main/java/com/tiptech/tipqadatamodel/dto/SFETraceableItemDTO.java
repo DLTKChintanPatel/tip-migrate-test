@@ -10,9 +10,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
-import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
-
 import java.util.Date;
 
 /**
@@ -29,8 +26,8 @@ public class SFETraceableItemDTO {
     private Date schCompleteDate;
     private String serialnum;
     private String operator;
-    @JsonSerialize( using = UTCDateSerializer.class )
-    @JsonDeserialize( using = UTCDateDeserializer.class )
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
     private Date opdatetime;
     private String partNumber;
     private String partRevision;
@@ -47,8 +44,8 @@ public class SFETraceableItemDTO {
     private Long ncsn;
     private Long revision;
     private String whoModified;
-    @JsonSerialize( using = UTCDateSerializer.class )
-    @JsonDeserialize( using = UTCDateDeserializer.class )
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
     private Date dateModified;
     private String storedUid;
     private String concatenatedUid;
@@ -86,11 +83,6 @@ public class SFETraceableItemDTO {
 
     private String projectDesc;
     private String nextWorkCenter;
-    private String dynamicKey;
-    private String planApprovalStatus;
-    private Long holdStepOrder;
-    private Long holdStepOrderSub;
-    private Long changeEventNum;
 
     public SFETraceableItemDTO () {
     }
@@ -549,45 +541,5 @@ public class SFETraceableItemDTO {
 
     public void setProjectDesc(String projectDesc) {
         this.projectDesc = projectDesc;
-    }
-
-    public String getDynamicKey() {
-        return dynamicKey;
-    }
-
-    public void setDynamicKey(String dynamicKey) {
-        this.dynamicKey = dynamicKey;
-    }
-
-    public String getPlanApprovalStatus() {
-        return planApprovalStatus;
-    }
-
-    public void setPlanApprovalStatus(String planApprovalStatus) {
-        this.planApprovalStatus = planApprovalStatus;
-    }
-
-    public Long getHoldStepOrder() {
-        return holdStepOrder;
-    }
-
-    public void setHoldStepOrder(Long holdStepOrder) {
-        this.holdStepOrder = holdStepOrder;
-    }
-
-    public Long getHoldStepOrderSub() {
-        return holdStepOrderSub;
-    }
-
-    public void setHoldStepOrderSub(Long holdStepOrderSub) {
-        this.holdStepOrderSub = holdStepOrderSub;
-    }
-
-    public Long getChangeEventNum() {
-        return changeEventNum;
-    }
-
-    public void setChangeEventNum(Long changeEventNum) {
-        this.changeEventNum = changeEventNum;
     }
 }

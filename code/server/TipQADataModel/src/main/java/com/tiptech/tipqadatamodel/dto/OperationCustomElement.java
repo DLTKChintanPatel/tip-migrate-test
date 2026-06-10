@@ -15,7 +15,6 @@ public class OperationCustomElement {
     private String elementType;
     private String displayName;
     private long timeControlElementId;
-    private String dataType;
 
     public String getElementId() {
         return elementId;
@@ -57,14 +56,6 @@ public class OperationCustomElement {
         this.displayName = displayName;
     }
 
-    public String getDataType() {
-        return dataType;
-    }
-
-    public void setDataType(String dataType) {
-        this.dataType = dataType;
-    }
-
     @Override
     public String toString() {
         return "OperationCustomElement{" +
@@ -73,7 +64,6 @@ public class OperationCustomElement {
                 ", elementType='" + elementType + '\'' +
                 ", displayName='" + displayName + '\'' +
                 ", timeControlElementId=" + timeControlElementId +
-                ", dataType='" + dataType + '\'' +
                 '}';
     }
 }

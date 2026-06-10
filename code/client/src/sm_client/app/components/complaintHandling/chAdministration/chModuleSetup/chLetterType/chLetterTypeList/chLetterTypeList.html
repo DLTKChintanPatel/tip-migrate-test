@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<div hidden>{{refreshDataSource()}}</div>
+<!-- Add HTML here -->
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class='col-xs-12'>
@@ -7,7 +7,7 @@
                 [gridContainer]="gridContainer" 
                 [gridConfig]="gridConfig" 
                 [results]="domain.originalGridData"
-                [lang]= "lang()"
+                [lang]= "vari[0]"
                 [stateGenericName]="gridGenericName"
                 [gridHelper]="gridHelper">
             </tip-grid>     

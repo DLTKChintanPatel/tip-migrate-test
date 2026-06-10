@@ -44,6 +44,7 @@ import { FormsModule } from '@angular/forms';
 export class NcVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     ncVoidQueryService: NcVoidQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: NcVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -68,6 +69,8 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
         this.domain = ncVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
+
         this.domain.queryData.statusList = this.buildStatusList();
         this.allOpenNcStatus();
         this.defaultUiFields();
@@ -95,7 +98,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
                 params.ncStatus = [ this.domain.queryData.ncStatus ];
             }
         } else {
-            this.warningMessage = this.lang().MUST_SELECT_STATUS;
+            this.warningMessage = this.vari[0].MUST_SELECT_STATUS;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }

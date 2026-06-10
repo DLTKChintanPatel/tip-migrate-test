@@ -33,8 +33,6 @@ public class DmApprRequestDTO extends BaseRequestDTO {
     private String groupId;
     private boolean byPassPntControl = false;
     private String reassignTo;
-    private String apprRejectReason;
-    private String apprRejectComment;
 
     public boolean isByPassPntControl() {
         return byPassPntControl;
@@ -135,20 +133,4 @@ public class DmApprRequestDTO extends BaseRequestDTO {
     public String getReassignTo() { return reassignTo; }
 
     public void setReassignTo(String reassignTo) { this.reassignTo = reassignTo; }
-
-    public String getApprRejectReason() {
-        return apprRejectReason;
-    }
-
-    public void setApprRejectReason(String apprRejectReason) {
-        this.apprRejectReason = apprRejectReason;
-    }
-
-    public String getApprRejectComment() {
-        return apprRejectComment;
-    }
-
-    public void setApprRejectComment(String apprRejectComment) {
-        this.apprRejectComment = apprRejectComment;
-    }
 }

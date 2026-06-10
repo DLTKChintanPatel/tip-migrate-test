@@ -20,16 +20,12 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 public class ScheduledTaskExecutorService {
     
-    private static volatile ScheduledExecutorService executor;
+    private static ScheduledExecutorService executor;
 
     public static ScheduledExecutorService getInstance(){
         if(executor == null) {
-            synchronized (ScheduledTaskExecutorService.class) {
-                if(executor == null) {
-                    System.out.println("ScheduledExecutor Service instantiated");
-                    executor = Executors.newScheduledThreadPool(25);
-                }
-            }
+            System.out.println("ScheduledExecutor Service instantiated");
+            executor = Executors.newScheduledThreadPool(25);
         }
         return executor;
     }
@@ -54,7 +50,6 @@ public class ScheduledTaskExecutorService {
         try {
             TimeUnit.SECONDS.sleep(seconds);
         } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
             throw new IllegalStateException(e);
         }
     }

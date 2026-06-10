@@ -1,8 +1,6 @@
 // LINT_TAG 8527794155C3923BB35CC03ABDF03B8886FED293FC6EA4276C94ECE70AB5AFFE
 package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.sql.Clob;
@@ -20,11 +18,8 @@ public class StgPoLineItem extends StgMasterBase{
     private long poLine;
     private long shipmentNum;
     private BigDecimal shipmentQty;
-    @JsonSerialize(using = UTCDateSerializer.class)
     private Date scheduleDate;
-    @JsonSerialize(using = UTCDateSerializer.class)
     private Date dateMrpNeeded;
-    @JsonSerialize(using = UTCDateSerializer.class)
     private Date dateOrgPromised;
     private String partNumber;
     private String partRevision;
@@ -56,7 +51,6 @@ public class StgPoLineItem extends StgMasterBase{
     //NON-DB Field
     private String purchaseText;
     
-    @JsonSerialize(using = UTCDateSerializer.class)
     private Date processDate;
     
     public Date getProcessDate() {

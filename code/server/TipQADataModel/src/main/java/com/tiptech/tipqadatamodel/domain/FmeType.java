@@ -15,7 +15,6 @@ public class FmeType extends DomainBase {
     private String type;
     private long typeRev;
     private String typeDesc;
-    private String fmeStyle;
     private String alwVdFromNew;
     private String alwVdFromWp;
     private String alwVdFromWa;
@@ -44,7 +43,6 @@ public class FmeType extends DomainBase {
     private Long escOverdueWcl;
     private String notifiTempltWarnUser;
     private String notifiTempltEscalation;
-    private String notiTempltAssigned;
     private String reqTaskActionDueDate;
     private String sendTaskEmailAssigned;
     private String sendTaskEmailPrior;
@@ -306,14 +304,6 @@ public class FmeType extends DomainBase {
         this.typeDesc = typeDesc;
     }
 
-    public String getFmeStyle() {
-        return fmeStyle;
-    }
-
-    public void setFmeStyle(String fmeStyle) {
-        this.fmeStyle = fmeStyle;
-    }
-
 //    public String getApproveAssignmnt() {
 //        return approveAssignmnt;
 //    }
@@ -552,14 +542,6 @@ public class FmeType extends DomainBase {
 
     public void setNotifiTempltEscalation(String notifiTempltEscalation) {
         this.notifiTempltEscalation = notifiTempltEscalation;
-    }
-
-    public String getNotiTempltAssigned() {
-        return notiTempltAssigned;
-    }
-
-    public void setNotiTempltAssigned(String notiTempltAssigned) {
-        this.notiTempltAssigned = notiTempltAssigned;
     }
 
     public String getReqTaskActionDueDate() {

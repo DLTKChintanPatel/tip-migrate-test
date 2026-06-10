@@ -1,7 +1,6 @@
 import { Router } from '@angular/router';
 'use strict';
 import $log from 'hlog';
-import { signal } from '@angular/core';
 import { NotificationService } from '../../common/notification/notification.service';
 import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain, SkipLotModalResultType } from './receivingInspection.domain';
@@ -32,16 +31,15 @@ import { listNullOrEmpty } from '../../utils/listUtils';
 import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdentificationRequestDTO.model';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
-    refreshDataSource = signal<number>(0);
     loading: boolean;
-    partNumberMRUValues = signal<any>([]);
+    partNumberMRUValues:any;
     validMatchingSiWithReceiver: boolean;
     selectSIDeferResolve: any;
     autoFillWithSelectedSI: boolean;
     selectedSIRecord: any;
     riSelectSIModalHasClosed: boolean;
-    canCreateSiModule = signal<boolean>(false);
-    canCreateSiSetup = signal<boolean>(false);
+    canCreateSiModule: boolean;
+    canCreateSiSetup: boolean;
     isCustomElementUpdated: boolean;
     saveFunction: Function;
     transactList: RiTransactDTO[];
@@ -52,21 +50,21 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     confirmMessage: string;
     messageKey: string;
     processReport: any = {};
-    detailedMeasurementDisable = signal<boolean>(false);
+    detailedMeasurementDisable: boolean;
     srPartStatusData: PartStatusResponseDTO;
     hasCustomElement: boolean;
     customDataDivArray: any;
     isFromRiUIConfig: boolean;
-    criticalView = signal<TipQaUiElement[]>([]);
-    RIDrawerView = signal<TipQaUiElement[]>([]);
-    revisionView = signal<TipQaUiElement[]>([]);
+    criticalView: TipQaUiElement[] = [];
+    RIDrawerView: TipQaUiElement[] = [];
+    revisionView: TipQaUiElement[] = [];
     performNextStep: any;
     isModifyKeyDataOkClicked: boolean;
     keyDataOriginalData: RiTransactDTO[];
     previewCriteriaFields: any = {};
     fromKeyData: boolean;
     purchasingDetailsConfig: TipGridConfig<any>;
-    clauseList = signal<RiClauseDTO[]>([]);
+    clauseList: RiClauseDTO[];
     riPoLineItem: RiPoLineItem;
     disableAttachSettings: any;
     poLineAttachSettings: any;
@@ -81,7 +79,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     zoomElement: TipQaUiElement;
     zoomMemoForm: TipZoomMemoFormComponent;
     recordLockIsProcessing: boolean = false;
-    printOnlyCriteriaDisable = signal<boolean>(false);
+    printOnlyCriteriaDisable: boolean = false;
     isInitiatingRI: boolean;
     perFormNextStepOnSkipLotCancel: (isFromSkipLot: boolean) => void;
 
@@ -93,26 +91,19 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         }
 
         this.userData = this.angularDataService.getUser().getUserData(); this.receivingInspectionService = receivingInspectionService;
-        this.partNumberMRUValues.set(this.angularDataService.getMRUList("partNumberMRU"));
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
 
         if (!this.domain.riPwadmin) {
             this.getRiPwadmin();
         }
+
         this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
-            // Language update handled via lang() linkedSignal in base class
+            this.vari = this.angularDataService.returnLanguage();
         });
 
-        // Performance optimization: Only clear riSetup when FIRST entering RI from outside, not on tab changes
-        // Check if we're truly coming from outside RI module (not just switching between RI tabs)
-        const currentState = this.tipSharedService.stateInfoService.getCurrentState();
-        const previousState = this.tipSharedService.stateInfoService.getPreviousState();
-        const isComingFromOutsideRI = !isNullOrUndefined(previousState)
-            && !previousState.includes('receivinginspection')
-            && !previousState.includes('app.nonconformance');
-        const isStayingWithinRI = currentState?.includes('receivinginspection');
-
-        // Only clear riSetup if coming from outside AND not staying within RI tabs
-        if (isComingFromOutsideRI && !objectIsEmpty(this.domain.riSetup)) {
+        if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState())
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes('/app/nonconformance')) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
             this.clearSourceInspQueryCheckBox();
@@ -125,30 +116,16 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         }
         this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
 
-        // Performance optimization: Si/createBegin should only be called once per RI session (avoids redundant calls during tab navigation and modal loading)
-        // domain.riSetup is a singleton cached at root level, shared across all RI components
-        // Modal components (RIInitiation, RISkipLot, etc.) should NOT make this call - data is already cached from parent/list components
-        const isModalComponent = this.name && (
-            this.name === 'RIInitiation' ||
-            this.name === 'RISkipLot' ||
-            this.name === 'RISerialNumber' ||
-            this.name === 'riTraceableElementSelect' ||
-            this.name === 'RITraceability' ||
-            this.name === 'RiNcHistory' ||
-            this.name === 'riSelectSI' ||
-            this.name === 'riLabel'
-        );
-
-        if (!isModalComponent && (objectIsEmpty(this.domain.riSetup) || this.loadRiSetupData)) {
+        if (objectIsEmpty(this.domain.riSetup) || this.loadRiSetupData) {
                this.riSetupData();
         } else {
-            this.canCreateSiSetup.set(this.domain.riSetup.activateSrcInsp == 'T');
+            this.canCreateSiSetup = this.domain.riSetup.activateSrcInsp == 'T';
         }
 
         if (objectIsEmpty(this.domain.riPwAdmin)) {
             this.getPwAdmin();
         } else {
-            this.canCreateSiModule.set(this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
+            this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
         }
 
         super.activate();
@@ -158,10 +135,10 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
 
     reinspectRecord() {
         this.domain.modifiedRiIdentRec.riRecord.reinspect = 'T';
-        this.criticalView().forEach(obj => {
+        this.criticalView.forEach(obj => {
             if (obj.bindValue == 'reinspect') obj.isReadOnly = true;
         });
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView());
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
     }
 
     /**Called when user click on Add Data segment from NC Type setup */
@@ -182,12 +159,12 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.domain.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
-                   this.tipSharedService.messageDialogBoxService.show(this.lang().DUPLICATE_DATA_SEGMENT_IN_TAB, this.enums.MESSAGE_DIALOG_BOX.OK);
+                   this.tipSharedService.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd = lodash.cloneDeep(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
                     this.prepareElementToDisplay(newElementToAdd, true);
-                    this.RIDrawerView.update(arr => [...arr, newElementToAdd]);
+                    this.RIDrawerView.push(newElementToAdd);
                     this.domain.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
@@ -216,16 +193,6 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         }
     }
 
-    isSegmentLabelEditAllowed(): boolean {
-        return this.isFromRiUIConfig;
-    }
-
-    resetSegmentLabelEditEnabled(): void {
-        this.domain.lookUpUIElementById.forEach((element) => {
-            element.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
-        });
-    }
-
     /**Call this function for each custom element */
     prepareElementToDisplay(elementToView, isFieldReadOnly = false) {
         elementToView.id = elementToView.elementId;
@@ -236,14 +203,6 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
-        elementToView.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
-        if (this.isSegmentLabelEditAllowed()) {
-            elementToView.onSegmentLabelEdit = (newLabel: string) => {
-                elementToView.segmentLabel = newLabel;
-                this.isCustomElementUpdated = true;
-                this.domain.updateRiSetup();
-            };
-        }
 
         if (this.name == "receivingInspectionIdentification") {
             elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
@@ -289,16 +248,16 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 }
             }
         }
-        elementToView.dataSource = this.domain.customElementData();
+        elementToView.dataSource = this.domain.customElementData;
         elementToView.ngChangeEvent = this.valueChanged.bind(this);
         elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
-            this.domain.customElementData.update(d => ({...d, [elementToView.bindValue]: elementToView.defaultSelectedOption}));
+            this.domain.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
         } else {
-            this.domain.customElementData.update(d => ({...d, [elementToView.bindValue]: null}));
+            this.domain.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -348,12 +307,12 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             "screenName":   this.name
         };
         // this.customDataCaptureView = [];
-        this.domain.customElementData.set({});
+        this.domain.customElementData = {};
         if (params.moduleFk && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.receivingInspectionService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.customDataDivArray = [];
@@ -363,7 +322,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i], isFieldReadOnly);
-                            this.RIDrawerView.update(arr => [...arr, data.elements[i]]);
+                            this.RIDrawerView.push(data.elements[i]);
                             this.customDataDivArray.push(data.elements[i].id);
                         }
                     }
@@ -408,7 +367,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             return this.receivingInspectionService.getSavedCustomElementDataForRi( params ).subscribe( data => {
                 let message = data.message;
                 if ( message ) {
-                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( data.customElementsData && data.customElementsData.length > 0) {
@@ -435,24 +394,27 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                         case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
-                            this.domain.customElementData.update(d => ({...d, [elementIdList[i]]: ''}));
+                            this.domain.customElementData[elementIdList[i]] = '';
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            this.domain.customElementData.update(d => ({...d, [elementIdList[i]]: ''}));
+
+                            this.domain.customElementData[elementIdList[i]] = "";
                             if (this.domain.lookUpUIElementById.get(key).attachmentSettings) {
                                 this.domain.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = null;
                             }
                             break;
                         case 'number':
-                            this.domain.customElementData.update(d => ({...d, [elementIdList[i]]: ''}));
+                            this.domain.customElementData[elementIdList[i]] = "";
                             break;
                         case 'date':
                         case 'datetime':
-                            this.domain.customElementData.update(d => ({...d, [elementIdList[i]]: ''}));
+                            this.domain.customElementData[elementIdList[i]] = "";
                             break;
                         case 'timeControlled':
-                            this.domain.customElementData.update(d => ({...d, [elementIdList[i]]: '', [elementIdList[i].elementId + 'ev2']: '', [elementIdList[i].elementId + 'ev3']: ''}));
+                            this.domain.customElementData[elementIdList[i]] = "";
+                            this.domain.customElementData[elementIdList[i].elementId + 'ev2'] = "";
+                            this.domain.customElementData[elementIdList[i].elementId + 'ev3'] = "";
                             break;
                         default:
                             break;
@@ -474,7 +436,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                             case 'dropdown':
                             case 'radiogroup':
                             case 'receiverInterface':
-                                this.domain.customElementData.update(d => ({...d, [dataFromDb[i].elementId]: dataFromDb[i].textValue}));
+                                this.domain.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
@@ -486,13 +448,13 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                                         "mtsn":         dataFromDb[i].textMtsn
                                     };
                                     this.receivingInspectionService.getMemoText(params).subscribe(data => {
-                                        const previousMemoText = this.domain.customElementData()[dataFromDb[i].elementId];
-                                        this.domain.customElementData.update(d => ({...d, [dataFromDb[i].elementId]: data.text}));
-                                        this.domain.lookUpUIElementById.get(key).memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(data.text);
+                                        let previousMemoText = this.domain.customElementData[ dataFromDb[i].elementId ];
+                                        this.domain.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.domain.lookUpUIElementById.get(key).memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.domain.customElementData[ dataFromDb[i].elementId ]);
                                         this.domain.lookUpUIElementById.get(key).textMtsn = dataFromDb[i].textMtsn;
                                     });
                                 } else {
-                                    this.domain.customElementData.update(d => ({...d, [dataFromDb[i].elementId]: ''}));
+                                    this.domain.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
                                     if (isFromOtherModule) {
@@ -506,19 +468,17 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                                 }
                                 break;
                             case 'number':
-                                this.domain.customElementData.update(d => ({...d, [dataFromDb[i].elementId]: dataFromDb[i].numberValue}));
+                                this.domain.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
                                 break;
                             case 'date':
                             case 'datetime':
                             case 'datetimewithstamp':
-                                this.domain.customElementData.update(d => ({...d, [dataFromDb[i].elementId]: frmtDateToDate(dataFromDb[i].dateValue)}));
+                                this.domain.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':
-                                this.domain.customElementData.update(d => ({...d,
-                                    [dataFromDb[i].elementId]: dataFromDb[i].elapsedTime,
-                                    [dataFromDb[i].elementId + 'ev2']: frmtDateToDate(dataFromDb[i].startTime, true),
-                                    [dataFromDb[i].elementId + 'ev3']: frmtDateToDate(dataFromDb[i].endTime, true)
-                                }));
+                                this.domain.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                this.domain.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
+                                this.domain.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
                                 break;
                             default:
                                 break;
@@ -559,7 +519,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 this.receivingInspectionService.saveCustomElementDataForRi(params).subscribe(data => {
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     resolve([]);
@@ -573,20 +533,18 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     /**Create custom element data dto for save request*/
     createCustomElemenetDataDto () {
         let customElementDataDTO = [];
-        let customElementData = this.domain.customElementData();
-        if ( customElementData ) {
-            for ( let key in customElementData ) {
-                if ( key.includes('ev2') && !customElementData[key.replace('ev2', '')]) {
-                    const newKey = key.replace('ev2', '');
-                    this.domain.customElementData.update(d => ({...d, [newKey]: ''}));
+        if ( this.domain.customElementData ) {
+            for ( let key in this.domain.customElementData ) {
+                if ( key.includes('ev2') && !this.domain.customElementData[key.replace('ev2', '')]) {
+                    let newKey = key.replace('ev2', '');
+                    this.domain.customElementData[newKey] = "";
                 }
-                if ( key.includes('ev3') && !customElementData[key.replace('ev3', '')]) {
-                    const newKey = key.replace('ev3', '');
-                    this.domain.customElementData.update(d => ({...d, [newKey]: ''}));
+                if ( key.includes('ev3') && !this.domain.customElementData[key.replace('ev3', '')]) {
+                    let newKey = key.replace('ev3', '');
+                    this.domain.customElementData[newKey] = "";
                 }
             }
-            customElementData = this.domain.customElementData();
-            for ( let key in customElementData ) {
+            for ( let key in this.domain.customElementData ) {
                 const parsedKey = parseInt(key);
                 if (!key.includes('ev2') && !key.includes('ev3') && this.domain.lookUpUIElementById.get(parsedKey)) {
                     let data: any = {};
@@ -597,14 +555,14 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                         case 'dropdown':
                         case 'radiogroup':
                         case 'receiverInterface':
-                            data.textValue = customElementData[key];
+                            data.textValue = this.domain.customElementData[key];
                             break;
                         case 'checkbox':
-                            data.textValue = (customElementData[key] == "T") ? "T" : "F";
+                            data.textValue = (this.domain.customElementData[key] == "T") ? "T" : "F";
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            data.memoText = customElementData[key];
+                            data.memoText = this.domain.customElementData[key];
                             if (data.memoText != this.domain.lookUpUIElementById.get(parsedKey).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             } else {
@@ -615,17 +573,17 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number( customElementData[key] );
+                            data.numberValue = Number( this.domain.customElementData[key] );
                             break;
                         case 'date':
                         case 'datetime':
                         case 'datetimewithstamp':
-                            data.dateValue = customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm( customElementData[key], true ) : null;
+                            data.dateValue = this.domain.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm( this.domain.customElementData[key], true ) : null;
                             break;
                         case 'timeControlled':
-                            data.startTime = customElementData[key + 'ev2'] ? frmtDateToDate( customElementData[key + 'ev2'], true ) : null;
-                            data.endTime = customElementData[key + 'ev3'] ? frmtDateToDate( customElementData[key + 'ev3'], true ) : null;
-                            data.elapsedTime = customElementData[key] ? frmtDateToDate( customElementData[key], true ) : null;
+                            data.startTime = this.domain.customElementData[key + 'ev2']? frmtDateToDate( this.domain.customElementData[key + 'ev2'], true ) : null;
+                            data.endTime = this.domain.customElementData[key + 'ev3']? frmtDateToDate( this.domain.customElementData[key + 'ev3'], true ) : null;
+                            data.elapsedTime = this.domain.customElementData[key]? frmtDateToDate( this.domain.customElementData[key], true ) : null;
                             break;
                         default:
                             break;
@@ -646,7 +604,6 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 spec.isRequired = this.domain.lookUpUIElementById.get(element).isRequired ? "T" : "F";
                 spec.canFlowOver = this.domain.lookUpUIElementById.get(element).canFlowOver ? "T" : "F";
                 spec.isLocked = this.domain.lookUpUIElementById.get(element).isLocked ? "T" : "F";
-                spec.segmentLabel = this.domain.lookUpUIElementById.get(element).segmentLabel;
                 elementSpecData.push(spec);
             }
         }
@@ -664,7 +621,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             this.receivingInspectionService.updateRecordsToElementsRelation(params).subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.lang()[message] ? this.lang()[message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     //
                     this.isCustomElementUpdated = false;
@@ -683,7 +640,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                     this.navigate(['error'], { "data": result.message });
                 } else {
                     this.domain.setRiSetup(result.riSetup);
-                    this.canCreateSiSetup.set(result.riSetup.activateSrcInsp == 'T');
+                    this.canCreateSiSetup = result.riSetup.activateSrcInsp == 'T';
                 }
             });
     }
@@ -700,8 +657,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                     this.navigate(['error'], { "data": this.getVariMessage(data.message) });
                 } else {
                     this.domain.setRiPwAdmin(data.riPwAdmin);
-                    this.canCreateSiModule.set(data.riPwAdmin && data.riPwAdmin.recordSourceInsp == 'T');
-                    this.refreshDataSource.set(this.refreshDataSource() + 1);
+                    this.canCreateSiModule = (data.riPwAdmin && data.riPwAdmin.recordSourceInsp == 'T');
                 }
             });
     }
@@ -888,7 +844,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     }
 
     openSaveCancelWarningModal() {
-        this.warningMessage = this.lang().SAVE_DATA_WARNING;
+        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
@@ -907,15 +863,10 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 if(!this.domain.isInitiationStarted || this.checkStateToSaveModifiedData(transitionInfo.goingToState, true)) {
                     if (this.checkStateToSaveModifiedData(transitionInfo.leavingState, false)) {
                         doLogout = false;
-                        this.warningMessage = this.lang().SAVE_DATA_WARNING;
+                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         this.openSaveCancelWarningModal();
                     } else {
-                        // Performance optimization: Only unlock from the component that's actually leaving (avoids 3 redundant unlockRecord calls per tab change)
-                        // All active components (List, Identification, Criteria, Results) have registered transition hooks that fire on ANY state change
-                        // Check if THIS component's state is the one being left before unlocking
-                        const isLeavingThisComponent = transitionInfo.leavingState?.toLowerCase().includes(this.name.toLowerCase());
-
-                        if (this.name != 'receivingInspection' && isLeavingThisComponent) {
+                        if (this.name != 'receivingInspection') {
                             this.unlockRecord(this.domain.currentSelectedRI.risn);
                             this.domain.lockedByOther = false;
                             if (this.notificationService) { //This is being called from RiInspectionModals so we need to skip the execution if it's not defined
@@ -1018,23 +969,18 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 "deleteMissing":        deleteMissing,
                 "doValidation":         doValidation
             };
-
             this.receivingInspectionService.saveRITransactList(params).subscribe(data => {
                 if (data.message) {
                     return this.handleTransactListValidation(data.message, serialOnly).then((res:any) => {
                         res.yes = this.reinspectionConfirmed;
                         resolve(res);
-                    }).catch(err => {
-                        reject(err);
-                    });
+                    }).catch(err => reject(err));
                 } else {
                     this.domain.modifiedRiIdentRec.transactList = data.transactList;
                     this.domain.modifiedRiIdentRec.userAcceptedWarnings = this.userAcceptedWarnings;
                     this.userAcceptedWarnings = [];
-
                     resolve(data);
                 }
-            }, error => {
             });
         });
     }
@@ -1051,8 +997,8 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 isJson = false;
             }
             if (message.indexOf("exception") >= 0 || !isJson) {
-                if (this.lang()[message]) {
-                    this.warningMessage = this.lang()[message];
+                if (this.vari[0][message]) {
+                    this.warningMessage = this.vari[0][message];
                 } else {
                     this.warningMessage = message;
                 }
@@ -1076,12 +1022,12 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                     if (valType == 'V' || valType == 'N') {
                         this.validData = false;
                         ekey = errors[key][1];
-                        str = this.lang()[ekey];
+                        str = this.vari[0][ekey];
                         dkey = key;
-                        if (this.lang()[dkey]) {
-                            errorMsg += (str.replace("%1%", this.lang()[dkey]) + '\n');
+                        if (this.vari[0][dkey]) {
+                            errorMsg += (str.replace("%1%", this.vari[0][dkey]) + '\n');
                         } else {
-                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => this.lang()[part]).join(', ')) + '\n');
+                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => this.vari[0][part]).join(', ')) + '\n');
                         }
                     } else {
                         ekey = errors[key][1];
@@ -1118,12 +1064,12 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             let str_array = commaSeperatedKeys.split(',');
             for (let i = 0; i < str_array.length; i++) {
                 str_array[i] = str_array[i].replace(" ", "");
-                str_array[i] = this.lang()[str_array[i]] ? this.lang()[str_array[i]] : str_array[i];
+                str_array[i] = this.vari[0][str_array[i]] ? this.vari[0][str_array[i]] : str_array[i];
             }
             let strValue = str_array.join();
             return strValue;
         } else {
-            let value = this.lang()[commaSeperatedKeys] ? this.lang()[commaSeperatedKeys] : commaSeperatedKeys;
+            let value = this.vari[0][commaSeperatedKeys] ? this.vari[0][commaSeperatedKeys] : commaSeperatedKeys;
             return value;
         }
     }
@@ -1136,7 +1082,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 let dkey = key;
                 let messageToReplace = this.generateMessageUsingMultipleKeys(dkey);
                 this.domain.focusId = key;
-                let createWarningMessage = this.lang()[ekey];
+                let createWarningMessage = this.vari[0][ekey];
                 createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
                 this.confirmMessage = createWarningMessage;
                 this.messageKey = ekey;
@@ -1181,9 +1127,9 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     includeInspectionCriteriaChanged() {
         if (this.processReport.includeInspectionCriteria == false) {
             this.processReport.includeDetailedMeasurement = false;
-            this.detailedMeasurementDisable.set(true);
+            this.detailedMeasurementDisable = true;
         } else {
-            this.detailedMeasurementDisable.set(false);
+            this.detailedMeasurementDisable = false;
         }
         this.setPrintOnlyCriteriaState();
     }
@@ -1197,22 +1143,22 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             if (inspStatus == 'W') {
                 if (criteriaLoaded && this.domain.previewCriteriaLoaded) {
                     this.processReport.printOnlyCriteria = true;
-                    this.printOnlyCriteriaDisable.set(false);
+                    this.printOnlyCriteriaDisable = false;
                 } else {
                     this.processReport.printOnlyCriteria = false;
-                    this.printOnlyCriteriaDisable.set(true);
+                    this.printOnlyCriteriaDisable = true;
                 }
             } else if (inspStatus == 'C' || inspStatus == 'S') {
                 this.processReport.printOnlyCriteria = false;
-                this.printOnlyCriteriaDisable.set(false);
+                this.printOnlyCriteriaDisable = false;
             }
             else {
                 this.processReport.printOnlyCriteria = false;
-                this.printOnlyCriteriaDisable.set(true);
+                this.printOnlyCriteriaDisable = true;
             }
         } else {
             this.processReport.printOnlyCriteria = false;
-            this.printOnlyCriteriaDisable.set(true);
+            this.printOnlyCriteriaDisable = true;
         }
         this.printOnlyCriteriaChanged();
     }
@@ -1254,7 +1200,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                         this.srPartStatusData.usesSubTierSuppliers == 'F' ||
                         (this.domain.riSetup.activateSubTierSupplier == "R" &&
                         this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
-                        let msg = this.lang().PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
+                        let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
                         msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
                         this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;
@@ -1341,10 +1287,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             if (data.message) {
                 return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
             } else {
-                this.domain.modifiedRiIdentRec.riRecord.whoModified = lodash.cloneDeep(data.riRecord.whoModified);
-                this.domain.modifiedRiIdentRec.riRecord.revision = lodash.cloneDeep(data.riRecord.revision);
-                this.domain.modifiedRiIdentRec.riRecord.dateModified = lodash.cloneDeep(data.riRecord.dateModified);
-                this.domain.riIdentRec = lodash.cloneDeep(this.domain.modifiedRiIdentRec); 
+                this.domain.riIdentRec = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
                 return true;
             }
         });
@@ -1366,7 +1309,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         return firstValueFrom(this.receivingInspectionService.updateRecordLockWithNewSession(params)).then(data => {
             if (data && data) {
                 if (data.message) {
-                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.recordLock) {
                     this.updateLockStatus(data.recordLock.lockSn);
@@ -1591,7 +1534,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             });
             Promises.push(promise);
         }
-        console.log('ðŸ”§ [DEBUG] About to call Promise.all', {
+        console.log('🔧 [DEBUG] About to call Promise.all', {
             promisesCount: Promises.length,
             preventCancelChanges: preventCancelChanges,
             isInitiationCompleting: this.domain.isInitiationCompleting
@@ -1605,7 +1548,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
 
             // SURGICAL FIX: During initiation completion, always save criteria to enable auto-completion retry
             if (this.domain.isInitiationCompleting || !preventCancelChanges) {
-                console.log('ðŸ”§ [Auto-Completion] Dispatching SAVE_RECEIVING_INSPECTION_CHANGES event');
+                console.log('🔧 [Auto-Completion] Dispatching SAVE_RECEIVING_INSPECTION_CHANGES event');
                 this.domain.dispatchEvent('SAVE_RECEIVING_INSPECTION_CHANGES');
             }
         });
@@ -1650,13 +1593,13 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                     str = this.getVariMessage(ekey);
                     displayLabelID = this.domain.displayLabelID[key] ?? key;
                     if (str) {
-                        if (this.lang()[displayLabelID]) {
-                            errorMsg += (str.replace("%1%", this.lang()[displayLabelID]) + '\n');
+                        if (this.vari[0][displayLabelID]) {
+                            errorMsg += (str.replace("%1%", this.vari[0][displayLabelID]) + '\n');
                         } else {
-                            errorMsg += (str.replace("%1%", displayLabelID.split(', ').map(part => this.lang()[part]).join(', ')) + '\n');
+                            errorMsg += (str.replace("%1%", displayLabelID.split(', ').map(part => this.vari[0][part]).join(', ')) + '\n');
                         }
                     } else {
-                        errorMsg += `${ekey}\n`.replace("%1%", this.lang()[displayLabelID]);
+                        errorMsg += `${ekey}\n`.replace("%1%", this.vari[0][displayLabelID]);
                     }
                     if (this.domain.focusId == "") {
                         this.domain.focusId = key;
@@ -1721,7 +1664,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 if(!isNullOrEmptyString(this.confirmMessage)) {
                     this.confirmMessage += "\n";
                 }
-                this.confirmMessage += prepareSingularMessage(notFoundFieldLabels, this.lang());
+                this.confirmMessage += prepareSingularMessage(notFoundFieldLabels, this.vari);
             }
             if(!this.confirmMessage.includes(this.getVariMessage("DO_YOU_WISH_TO_CONTINUE"))) {
                 this.confirmMessage += ("\n" + this.getVariMessage("DO_YOU_WISH_TO_CONTINUE"));
@@ -1750,57 +1693,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             } else if(this.domain.isInitiationCompleting) {
                 this.domain.dispatchEvent('COMPLETE_RI_INITIATION');
             } else if(this.domain.isInitiationStarted) {
-                // Fix: Dispatch UPDATE_IDENTIFICATION_FIELDS event after all validation warnings are accepted
-                // This ensures program code, location code, and other fields are transferred to the identification tab
-                // even when validation warnings were shown and accepted by the user
-                this.domain.dispatchEvent("UPDATE_IDENTIFICATION_FIELDS");
-
-                // BUGFIX: Save transact data (serials + traceability) before loading criteria when validation warnings are accepted
-                // Background: The transactList contains serial numbers (beginningSn) AND traceability fields (dateCode, heatCode, lotCode)
-                // Previously: When validation warnings existed, transact data was NOT saved - it remained in memory only
-                // Impact: After criteria loading triggered RECEIVING_INSPECTION_RECORD_CHANGED event, transact data was lost
-                // Solution: Save transact data to server BEFORE criteria loading, matching the no-warning flow behavior
-                // Applies to: Both RI and SI, with serials and/or traceability data
-                const serialList = this.domain.modifiedRiIdentRec?.transactList;
-                const hasTransactData = serialList && serialList.length > 0;  // True for serials OR traceability OR both
-
-                if (hasTransactData) {
-                    // Clone and format transact list for server (same logic as RIInitiation.saveSerialNumbersWithErrorHandling)
-                    this.transactList = lodash.cloneDeep(serialList);
-                    let hasSerialNumber = this.transactList.filter(item => item.beginningSn).length > 0;
-
-                    // Format dates for server
-                    this.transactList.forEach(item => {
-                        if (item.shelfLifeExpire != null) {
-                            item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
-                        }
-                    });
-
-                    // Save transact data with validation (same params as RIInitiation flow)
-                    // Parameters: (hasSerialNumber, validateSerialNumber=true, showWarning=true)
-                    // This method works for both RI and SI, and handles serials + traceability together
-                    this.saveRITransactList(hasSerialNumber, true, true).then((res: any) => {
-                        // Handle reinspection case
-                        if (res.yes) {
-                            this.reinspectRecord();
-                        }
-
-                        // Update the transact list with server response (includes server-generated IDs, etc.)
-                        this.domain.modifiedRiIdentRec.transactList = res.transactList;
-                        this.domain.initiationRecordsSavedLocally = false;
-
-                        // Now load criteria with transact data safely persisted to database
-                        this.checkSkipLotAndLoadCriteria();
-                    }).catch((error) => {
-                        // Save failed - log error but don't block criteria loading
-                        console.log("❌ [Validation Warning Flow - LookUp] Transact data save failed:", error);
-                        // Still try to load criteria even if transact save failed (graceful degradation)
-                        this.checkSkipLotAndLoadCriteria();
-                    });
-                } else {
-                    // No transact data to save, proceed directly to criteria loading
-                    this.checkSkipLotAndLoadCriteria();
-                }
+                this.loadCriteriaBeforeInitiation();
             }
         }
     }
@@ -1813,8 +1706,8 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             let messageToReplace = this.generateMessageUsingMultipleKeys(dkey);
             this.domain.focusId = key;
             let createWarningMessage;
-            if (this.lang()[ekey]) {
-                createWarningMessage = this.lang()[ekey];
+            if (this.vari[0][ekey]) {
+                createWarningMessage = this.vari[0][ekey];
             } else {
                 createWarningMessage = ekey ? ekey : 'undefined';
             }
@@ -1854,57 +1747,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             } else if(this.domain.isInitiationCompleting) {
                 this.domain.dispatchEvent('COMPLETE_RI_INITIATION');
             } else if(this.domain.isInitiationStarted) {
-                // Fix: Dispatch UPDATE_IDENTIFICATION_FIELDS event after all validation warnings are accepted
-                // This ensures program code, location code, and other fields are transferred to the identification tab
-                // even when validation warnings were shown and accepted by the user
-                this.domain.dispatchEvent("UPDATE_IDENTIFICATION_FIELDS");
-
-                // BUGFIX: Save transact data (serials + traceability) before loading criteria when validation warnings are accepted
-                // Background: The transactList contains serial numbers (beginningSn) AND traceability fields (dateCode, heatCode, lotCode)
-                // Previously: When validation warnings existed, transact data was NOT saved - it remained in memory only
-                // Impact: After criteria loading triggered RECEIVING_INSPECTION_RECORD_CHANGED event, transact data was lost
-                // Solution: Save transact data to server BEFORE criteria loading, matching the no-warning flow behavior
-                // Applies to: Both RI and SI, with serials and/or traceability data
-                const serialList = this.domain.modifiedRiIdentRec?.transactList;
-                const hasTransactData = serialList && serialList.length > 0;  // True for serials OR traceability OR both
-
-                if (hasTransactData) {
-                    // Clone and format transact list for server (same logic as RIInitiation.saveSerialNumbersWithErrorHandling)
-                    this.transactList = lodash.cloneDeep(serialList);
-                    let hasSerialNumber = this.transactList.filter(item => item.beginningSn).length > 0;
-
-                    // Format dates for server
-                    this.transactList.forEach(item => {
-                        if (item.shelfLifeExpire != null) {
-                            item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
-                        }
-                    });
-
-                    // Save transact data with validation (same params as RIInitiation flow)
-                    // Parameters: (hasSerialNumber, validateSerialNumber=true, showWarning=true)
-                    // This method works for both RI and SI, and handles serials + traceability together
-                    this.saveRITransactList(hasSerialNumber, true, true).then((res: any) => {
-                        // Handle reinspection case
-                        if (res.yes) {
-                            this.reinspectRecord();
-                        }
-
-                        // Update the transact list with server response (includes server-generated IDs, etc.)
-                        this.domain.modifiedRiIdentRec.transactList = res.transactList;
-                        this.domain.initiationRecordsSavedLocally = false;
-
-                        // Now load criteria with transact data safely persisted to database
-                        this.checkSkipLotAndLoadCriteria();
-                    }).catch((error) => {
-                        // Save failed - log error but don't block criteria loading
-                        console.log("❌ [Validation Warning Flow] Transact data save failed:", error);
-                        // Still try to load criteria even if transact save failed (graceful degradation)
-                        this.checkSkipLotAndLoadCriteria();
-                    });
-                } else {
-                    // No transact data to save, proceed directly to criteria loading
-                    this.checkSkipLotAndLoadCriteria();
-                }
+                this.loadCriteriaBeforeInitiation();
             }
         }
     }
@@ -1961,8 +1804,6 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                             }
                         }
                     });
-                } else {
-                    resolve(true);
                 }
             } else {
                 resolve(true);
@@ -2050,7 +1891,9 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                         }
                     });
                 }
-                this.domain.riAssociatedSubTierSuppliersGridData.set([]);
+
+                this.domain.riAssociatedSubTierSuppliersGridData = [];
+                this.riSelectSIModalHasClosed = false;
                 this.domain.initiationRecordsSavedLocally = true;
                 this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
 
@@ -2118,16 +1961,6 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         this.domain.initiationRecordsSavedLocally = false;
         return this.domain.riInitiationModal.loadComponent().then((element) => {
             element.hideModal();
-        });
-    }
-
-    checkSkipLotAndLoadCriteria(): void {
-        this.checkAndShowSkipLotModal().then((result) => {
-            if (result.action === 'none' || result.action === 'continue') {
-                return this.loadCriteriaBeforeInitiation();
-            }
-        }).catch(() => {
-            console.log("[Initiation] Criteria loading failed");
         });
     }
 }

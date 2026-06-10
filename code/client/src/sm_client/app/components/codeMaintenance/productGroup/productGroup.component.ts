@@ -24,6 +24,7 @@ import  { ProductGroupDomain } from './productGroup.domain';
 export class ProductGroup extends ProductGroupCommonController implements OnInit, OnDestroy {
     domain: ProductGroupDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     userData: any;
@@ -35,12 +36,15 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.productGroupService = productGroupService;
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
         super.activate();
         super.setAccess();
 
-        
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
     }
 
     ngOnInit(): void {
@@ -78,7 +82,7 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
     }
 
     triggerDelete() {
-        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(result => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(result => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSegment();
             }
@@ -99,7 +103,7 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.getVariMessage(data.message);
-                    warningMessage = warningMessage.replace("%1%", this.lang().PRODUCT_GROUP);
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PRODUCT_GROUP);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
@@ -108,8 +112,8 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
     }
 
     reactivateSegment() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().PRODUCT_GROUP);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PRODUCT_GROUP);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -127,7 +131,7 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
                                 this.domain.currentSelectedRecord.rstatus = "I";
                                 //DUPLICATE_RECORD_IN_OTHER_BU
                                 let warningMessage = this.getVariMessage(data.message);
-                                warningMessage = warningMessage.replace("%1%", this.lang().PRODUCT_GROUP);
+                                warningMessage = warningMessage.replace("%1%", this.vari[0].PRODUCT_GROUP);
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.removeFromGrid();

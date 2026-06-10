@@ -72,7 +72,8 @@ export class ChTypeRelProcessReportTypeComponent extends ChTypeCommonController 
         this.processReportTypesLookUpData = [];
         this.setEditingAccess();
 
-        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         
@@ -149,7 +150,7 @@ export class ChTypeRelProcessReportTypeComponent extends ChTypeCommonController 
     }
 
     getGridConfig(): TipGridConfig<ChTypeRptTypeRel> {
-        let gridColumns: Array<TipGridColumn> = this.relationService.getGridColumns(this.lang(), this.processReportTypesLookUpData);
+        let gridColumns: Array<TipGridColumn> = this.relationService.getGridColumns(this.vari[0], this.processReportTypesLookUpData);
         let gridConfig: TipGridConfig<ChTypeRptTypeRel> = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ChTypeRptTypeRel,
             ChTypeDomain, ChTypeRelProcessReportTypeService>(this, gridColumns, this.domain);
 

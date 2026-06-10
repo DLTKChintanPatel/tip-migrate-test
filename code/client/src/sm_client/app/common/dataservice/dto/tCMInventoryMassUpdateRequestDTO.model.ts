@@ -1,6 +1,4 @@
-import { TcmInventoryRequalification } from '../domain/tcmInventoryRequalification.model';
 import { BaseRequestDTO } from '../dto/baseRequestDTO.model';
-
 export interface TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO {
     newInvnStatus?: string;
     massComments?: string;
@@ -24,10 +22,11 @@ export interface TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO {
     remainingContainerQtyUpdate?: number;
 	massReasonForAdjustmentOfContainerQty?: string;
 	manufactureDateToCalculateShelfExpDate?: string;
-    newMechanicalLifeMinutes?: number;
-    newHandlingLifeMinutes?: number;
-    newAccumulatedTime?: number;
-    newStagingLifeMinutes?: number;
-    newLifeLimitExpDate?: string;
-    enhancedRequalificationFields?: TcmInventoryRequalification;
+
+	// Enhanced Modal Fields (Bug TFS-2331817)
+	newLifeLimitExpDate?: string;
+	newMechanicalLifeMinutes?: number;
+	newHandlingLifeMinutes?: number;
+	newAccumulatedTime?: number;
+	newStagingLifeMinutes?: number;
 }

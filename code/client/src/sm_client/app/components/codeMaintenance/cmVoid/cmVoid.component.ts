@@ -27,6 +27,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class CmVoid extends BaseComponentController implements OnInit, OnDestroy{
     cmVoidService: CmVoidService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: CmVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -41,6 +42,7 @@ export class CmVoid extends BaseComponentController implements OnInit, OnDestroy
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.cmVoidService = cmVoidService;
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

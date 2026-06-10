@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, effect, viewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -32,7 +32,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     selector: 'gt-master-stock-room-location',
     templateUrl: './gtMasterStockRoomLocation.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -69,33 +68,22 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     gtLocationList: GtLocationResponseDTO[];
     assetToStockRoomLocationGridHelper: GridHelper;
     tabViewOnly: boolean;
-    private checkboxEditPending: boolean = false;
-    private domainWasEditedBeforeCheckboxChange: boolean = false;
 
-    assetToStockRoomLocationGridComponent = viewChild.required<GridComponent>(GridComponent);
-    readonly refreshDataSource = signal<number>(0);
-
-    stockRoomLocFindFormRef = viewChild<StockRoomLocFindFormComponent>(StockRoomLocFindFormComponent);
+    @ViewChild(GridComponent) assetToStockRoomLocationGridComponent: GridComponent;
+    
     stockRoomLocFindForm = new LazyLoadedChildHelper<StockRoomLocFindFormComponent>();
+    @ViewChild(StockRoomLocFindFormComponent) set stockRoomLocFindFormInit(element: StockRoomLocFindFormComponent) {
+        this.stockRoomLocFindForm.componentSetter(element)
+    }
 
-    constructor(private gtMasterStockRoomLocationService: GtMasterStockRoomLocationService,
-        public gtMasterService: GtMasterService,
+    constructor(private gtMasterStockRoomLocationService: GtMasterStockRoomLocationService, 
+        public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain,
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
         public gtTypeDomain: GtTypeDomain,
         router: Router) {
         super("gtMasterStockRoomLocation", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
-        this.setupLazyLoadedComponentEffects();
-    }
-
-    private setupLazyLoadedComponentEffects(): void {
-        effect(() => {
-            const component = this.stockRoomLocFindFormRef();
-            if (component) {
-                this.stockRoomLocFindForm.componentSetter(component);
-            }
-        }, { allowSignalWrites: true });
     }
 
     ngOnInit(): void {
@@ -103,10 +91,13 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.assetToStockRoomLocationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_MASTER_ASSET_TO_STOCK_ROOM_RELATION_GRID_CONTAINER;
         this.assetToStockRoomLocationGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_MASTER_ASSET_TO_STOCK_ROOM_RELATION_GRID_GENERIC_NAMER;
         this.gtAssetToStockRoomLocationGridData = [];
-        this.gridCanEdit = !this.domain.viewOnly();
-        this.tabViewOnly = this.domain.viewOnly();
+        this.gridCanEdit = !this.domain.viewOnly;
+        this.tabViewOnly = this.domain.viewOnly;
         this.gridSettings = {};
         this.originalGridData = [];
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        });
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
             this.saveGtMaster();
@@ -117,9 +108,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         });
 
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
-            this.checkboxEditPending = false;
-            this.domainWasEditedBeforeCheckboxChange = false;
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
         });
         this.firstLoad = true;
         this.loadData();
@@ -135,35 +124,19 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     
     ngAfterViewInit(): void {
         this.assetToStockRoomLocationGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.assetToStockRoomLocationGridContainer, 
-            this.assetToStockRoomLocationGridGenericName, this.assetToStockRoomLocationGridComponent().getGridInstance());
+            this.assetToStockRoomLocationGridGenericName, this.assetToStockRoomLocationGridComponent.getGridInstance());
         this.assetToStockRoomLocationGridConfig = this.getAssetToStockRoomLocationGridConfig();
     }
 
     useAssetToStockLocRelCheckBoxClick() {
-        if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
-            const originalValue = this.domain.currentSelectedRecord().useAssetStockLocRel;
-            const newValue = this.domain.gtMaster.useAssetStockLocRel;
-            if (newValue !== originalValue) {
-                if (!this.checkboxEditPending) {
-                    this.checkboxEditPending = true;
-                    this.domainWasEditedBeforeCheckboxChange = this.domain.recordEdited();
-                }
-                this.domain.recordIsEdited();
-                this.lockGtMasterRecord(this.domain.currentSelectedRecord().toolNum);
-            } else if (this.checkboxEditPending) {
-                this.checkboxEditPending = false;
-                if (!this.domainWasEditedBeforeCheckboxChange) {
-                    this.domain.saveCancel();
-                    this.unlockGtMaster(this.domain.gtMaster.toolNum);
-                }
-            }
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+            this.domain.recordIsEdited();
+            this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
         }
     }
 
     loadData() {
-        this.checkboxEditPending = false;
-        this.domainWasEditedBeforeCheckboxChange = false;
-        this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
+        this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.getAssetToStockRoomLocationRelList();
     }
 
@@ -187,7 +160,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     }
 
     updateGridRow() {
-        let dataGrid = this.assetToStockRoomLocationGridComponent().getGridInstance();
+        let dataGrid = this.assetToStockRoomLocationGridComponent.getGridInstance();
         dataGrid.selectRows([this.currentStockLocationSelectedRecord], false).then(() => {
             GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.currentRecordIndex, this.currentStockLocationSelectedRecord);
         });
@@ -209,7 +182,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     clearGridSelection() {
         this.currentRecordIndex = -1;
         this.currentStockLocationSelectedRecord = null;
-        let dataGrid = this.assetToStockRoomLocationGridComponent().getGridInstance();
+        let dataGrid = this.assetToStockRoomLocationGridComponent.getGridInstance();
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();
             dataGrid.deselectRows(selectedKeys);
@@ -217,10 +190,10 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     }
 
     getAssetToStockRoomLocationRelList() {
-        if (!this.domain.newRecord() &&
-            this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
+        if (!this.domain.newRecord &&
+            this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             let params: GtAssetToStockRoomDTO = {
-                "toolNum":      this.domain.currentSelectedRecord().toolNum,
+                "toolNum":      this.domain.currentSelectedRecord.toolNum,
                 "gtype":        this.userData.gtData.gtype,
                 "stockRoom":    this.userData.gtData.stockRoom,
                 "businessUnit": this.userData.businessUnit,
@@ -243,7 +216,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
 
     recordLockStatusTrigger(): void {
         //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-        this.checkRecordLockStatus(this.domain.currentSelectedRecord().toolNum).then(data => {
+        this.checkRecordLockStatus(this.domain.currentSelectedRecord.toolNum).then(data => {
             if (!objectIsEmpty(data)) {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -256,7 +229,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
                     }
                 } else {
                     if (this.notificationService) {
-                        this.manageSubscription("GT" + this.domain.currentSelectedRecord().toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                        this.manageSubscription("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                     }
                 }
             }
@@ -271,7 +244,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.stockRoomLocFindForm.loadComponent().then(component => {
             this.isMultiSelect = isMultiSelect;
             if (!isMultiSelect) {
-                let datagrid = this.assetToStockRoomLocationGridComponent().getGridInstance();
+                let datagrid = this.assetToStockRoomLocationGridComponent.getGridInstance();
                 this.stockRoomLocationGridKey = datagrid.getKeyByRowIndex(index);
             }
             component.showFindForm(isMultiSelect)
@@ -310,7 +283,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
 
     getAssetToStockRoomLocationGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.assetToStockRoomLocationGridContainer);
-        gridConfig.columns = this.gtMasterStockRoomLocationService.getStockRoomLocationListGridColumns(this.lang());
+        gridConfig.columns = this.gtMasterStockRoomLocationService.getStockRoomLocationListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -366,13 +339,13 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
                     this.currentStockLocationSelectedRecord = e.data;
                     this.currentRecordIndex = this.gtAssetToStockRoomLocationGridData.indexOf(e.data);
                 }
-                let dataGrid = this.assetToStockRoomLocationGridComponent().getGridInstance();
+                let dataGrid = this.assetToStockRoomLocationGridComponent.getGridInstance();
                 dataGrid.selectRows([this.currentStockLocationSelectedRecord], false);
             }
         };
 
         gridConfig.onCellClick = (e) => {
-            if (!this.gridCanEdit || this.domain.isGtMasterRecReadOnly()) {
+            if (!this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
                 e.component.columnOption("location", "allowEditing", false);
             } else {
                 e.component.columnOption("location", "allowEditing", true);
@@ -388,7 +361,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
                 e.cancel = true;
             } else {
                 this.currentStockLocationSelectedRecord = e.data;
-                let dataGrid = this.assetToStockRoomLocationGridComponent().getGridInstance();
+                let dataGrid = this.assetToStockRoomLocationGridComponent.getGridInstance();
                 dataGrid.selectRows([this.currentStockLocationSelectedRecord], false);
             }
         };
@@ -399,7 +372,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     }
 
     addStockRoomLocationRelation()  {
-        if (this.domain.recordEdited()) {
+        if (this.domain.recordEdited) {
             this.messageDialogBoxService.show(this.getVariMessage('PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING'), MESSAGE_DIALOG_BOX.OK);
         } else if (this.domain.gtMaster.useAssetStockLocRel !== "T") {
             this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENABLE_ASSET_TO_STOCK_ROOM_LOCATION_BEFORE_CONTINUING'), MESSAGE_DIALOG_BOX.OK);
@@ -419,9 +392,9 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     }
 
     dataModified() {
-        if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             this.relationDataEdited = true;
-            this.lockGtMasterRecord(this.domain.currentSelectedRecord().toolNum);
+            this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
         }
     }
 
@@ -442,17 +415,14 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.deletedIriginalGridIndex = this.originalGridData.findIndex(row => row === this.currentStockLocationSelectedRecord);
         this.removeCurrentRowFromGrid();
         this.relationDataEdited = true;
-        this.refreshDataSource.update(v => v + 1);
     }
 
     saveStockRoomLocationRel() {
         let data = [];
         if (this.deletedRow && !isNullOrEmptyZeroAsNotNull(this.deletedIndex) && this.deletedIndex >= 0) {
             data.push(this.deletedRow);
-        } else if (this.currentStockLocationSelectedRecord) {
-            data.push(this.currentStockLocationSelectedRecord);
         } else {
-            return;
+            data.push(this.currentStockLocationSelectedRecord);
         }
         this.saveChangesInDb(data);
     }
@@ -467,7 +437,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         let params: GtAssetToStockRoomSaveUpdateDeleteRequestDTO = {
             "gtype":                        this.userData.gtData.gtype,
             "stockRoom":                    this.userData.gtData.stockRoom,
-            "toolNum":                      this.domain.currentSelectedRecord().toolNum,
+            "toolNum":                      this.domain.currentSelectedRecord.toolNum,
             "businessUnit":                 this.userData.businessUnit,
             "creating":                     this.isNewRecord,
             "deleting":                     this.isDeleting,
@@ -507,7 +477,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
                 this.currentRecordIndex--;
             }
             this.currentStockLocationSelectedRecord = this.gtAssetToStockRoomLocationGridData[this.currentRecordIndex];
-            let dataGrid = this.assetToStockRoomLocationGridComponent().getGridInstance();
+            let dataGrid = this.assetToStockRoomLocationGridComponent.getGridInstance();
             dataGrid.selectRows([this.currentStockLocationSelectedRecord], false);
         } else {
             this.currentRecordIndex = -1;
@@ -523,7 +493,6 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.deletedIndex = null;
         this.isMultiSelect = false;
         this.unlockGtMaster(this.domain.gtMaster.toolNum);
-        this.refreshDataSource.update(v => v + 1);
     }
 
     rowCancelChanges() {
@@ -577,11 +546,11 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     }
 
     allowPrev() {
-        return !!(!this.relationDataEdited && this.gtAssetToStockRoomLocationGridData && this.domain.saveDataDisable() && this.currentRecordIndex > 0);
+        return !!(!this.relationDataEdited && this.gtAssetToStockRoomLocationGridData && this.domain.saveDataDisable && this.currentRecordIndex > 0);
     }
 
     allowNext() {
-        return !!(!this.relationDataEdited && this.gtAssetToStockRoomLocationGridData && this.domain.saveDataDisable() && this.currentRecordIndex < (this.gtAssetToStockRoomLocationGridData.length - 1));
+        return !!(!this.relationDataEdited && this.gtAssetToStockRoomLocationGridData && this.domain.saveDataDisable && this.currentRecordIndex < (this.gtAssetToStockRoomLocationGridData.length - 1));
     }
 
     validateStockRoomLocation(location: string, rowIndex: number, cellElement: HTMLElement) {
@@ -606,7 +575,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     }
 
     actualValidateStockRoomLocation(location: string, rowIndex: number, cellElement: HTMLElement) {
-        let dataGrid = this.assetToStockRoomLocationGridComponent().getGridInstance();
+        let dataGrid = this.assetToStockRoomLocationGridComponent.getGridInstance();
         let index = this.gtLocationList.findIndex(row => row.location === location);
         if (index > -1) {
             this.stockRoomLocationGridKey = dataGrid.getKeyByRowIndex(rowIndex);
@@ -620,7 +589,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     }
 
     isGtMasterDisabled() {
-        return this.domain.newRecord() || !this.domain.currentSelectedRecord() || this.domain.viewOnly() || this.domain.isGtMasterRecReadOnly();
+        return this.domain.newRecord || !this.domain.currentSelectedRecord || this.domain.viewOnly || this.domain.isGtMasterRecReadOnly;
     }
 
     onLocationValueChanged(event: ValueChangedEvent, options: ColumnEditCellTemplateData) {
@@ -651,11 +620,5 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     setScreenViewOnly(): void {
         this.tabViewOnly = true;
         this.gridCanEdit = false;
-    }
-
-    updateUseAssetStockLocRel(value: string): void {
-        this.domain.gtMaster.useAssetStockLocRel = value;
-        this.domain.refreshDataSource.update(val => val + 1);
-        this.useAssetToStockLocRelCheckBoxClick();
     }
  }// Missing CommonModule export

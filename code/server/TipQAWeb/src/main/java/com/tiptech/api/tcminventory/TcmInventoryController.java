@@ -6,7 +6,6 @@
  */
 package com.tiptech.api.tcminventory;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
@@ -28,7 +27,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
-import java.util.HashSet;
 import java.util.List;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.Map;
@@ -57,18 +55,10 @@ public class TcmInventoryController {
     @Autowired
     private UserService userservice;
 
-    @Autowired
-    private ObjectMapper objectMapper;
-
 
     @RequestMapping(value = "/api/tcm/createInventoryRecord", method = RequestMethod.PUT)
-    public @ResponseBody TCMInventorySaveOrUpdateResponseDTO createInventoryRecord(@RequestBody Map<String, Object> rawRequest) throws Throwable {
+    public @ResponseBody TCMInventorySaveOrUpdateResponseDTO createInventoryRecord(@RequestBody TCMInventorySaveOrUpdateRequestDTO req) throws Throwable {
         TCMInventorySaveOrUpdateResponseDTO response = null;
-        TCMInventorySaveOrUpdateRequestDTO req = objectMapper.convertValue(rawRequest, TCMInventorySaveOrUpdateRequestDTO.class);
-        Object rawInventory = rawRequest == null ? null : rawRequest.get("inventory");
-        if (rawInventory instanceof Map) {
-            req.setInventoryPresentFields(new HashSet<String>(((Map<String, Object>) rawInventory).keySet()));
-        }
         try {
             if (req != null && req.validate()) {
                 req.setFromAPI(true);

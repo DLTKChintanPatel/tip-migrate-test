@@ -124,42 +124,19 @@ public class GDmCustomerRelDAO extends BaseDAO {
         return result;
     }
     
-     public Boolean deleteGDmCustomersRel(GDmCustomerRel req) throws Exception {
-        // Manage an explicit transaction here (same pattern as saveGDmCustomerRel). The previous
-        // implementation ran the native DELETE on sessionFactory.getCurrentSession() with no commit;
-        // that request-bound (Open-Session-in-View) session does not commit write statements, so the
-        // DELETE executed (executeUpdate reported affected rows, no error) but was rolled back when the
-        // session closed - the row survived in the DB and re-adding the same customer tripped the
-        // duplicate check. Committing our own transaction guarantees the delete is persisted.
-        //
-        // The row identity (primary key) is the composite (G_CUSTOMER_PK, DM_DOCUMENT_PK) - see
-        // GDmCustomerRel.hbm.xml composite-id. SITE_ID is only a property (and the grid's Site Id column
-        // is editable), so it is intentionally NOT part of the WHERE clause; the delete keys on the
-        // primary key, scoped to the business unit, so the intended row is always removed.
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        int affectedRows = 0;
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            StringBuilder sb = new StringBuilder(2000);
-            sb.append("DELETE FROM G_DM_CUSTOMER_REL \n"
-                    + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DM_DOCUMENT_PK = :DM_DOCUMENT_PK AND G_CUSTOMER_PK = :gCutomerPk");
-            NativeQuery query = session.createNativeQuery(sb.toString());
-            query.setParameter("gCutomerPk", req.getgCustomerPk());
-            query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
-            query.setParameter("DM_DOCUMENT_PK", req.getDmDocumentPk());
-            affectedRows = query.executeUpdate();
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        }
-        return affectedRows > 0;
+     public Boolean deleteGDmCustomersRel(GDmCustomerRel req) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_DM_CUSTOMER_REL \n"
+                + "WHERE SITE_ID = :SITE_ID AND BUSINESS_UNIT = :BUSINESS_UNIT  AND DM_DOCUMENT_PK = :DM_DOCUMENT_PK AND G_CUSTOMER_PK = :gCutomerPk");
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("SITE_ID", req.getSiteId());
+        query.setParameter("gCutomerPk", req.getgCustomerPk());
+        query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
+        query.setParameter("DM_DOCUMENT_PK", req.getDmDocumentPk());
+        query.executeUpdate();
+        return true;
     }
       public GCustomerSites getValidCustomer(long siteId,String businessUnit) {
         Session session = sessionFactory.getCurrentSession();

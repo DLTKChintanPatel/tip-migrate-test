@@ -26,6 +26,7 @@ export class NcTaskPlanTemplateList extends BaseComponentController implements O
     ncTaskPlanTemplateListService: NcTaskPlanTemplateListService;
     domain: NcTaskPlanTemplateDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcTaskPlanTemplateUpper> = {};
     messageDialogBoxService: MessageDialogBoxService;
 
@@ -42,6 +43,7 @@ export class NcTaskPlanTemplateList extends BaseComponentController implements O
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME;
         this.domain = ncTaskPlanTemplateDomain;
         this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -51,7 +53,7 @@ export class NcTaskPlanTemplateList extends BaseComponentController implements O
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcTaskPlanTemplateUpper, NcTaskPlanTemplateDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.ncTaskPlanTemplateListService.getListGridColumns(this.lang()),
+            this.ncTaskPlanTemplateListService.getListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

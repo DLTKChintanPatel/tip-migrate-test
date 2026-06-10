@@ -51,16 +51,9 @@ BEGIN
 		
 		  SELECT  MAX(AGENT_OPTIONS_PK) INTO AgentOptionPk FROM G_AGENT_OPTIONS ;
 
-		  -- Bug 2690104: legacy DBs may not have an ASLOut row in G_AGENT_STATUS_V for this BU.
-		  -- Trap NO_DATA_FOUND so the cursor loop continues to the next BU instead of aborting.
-		  BEGIN
-		    SELECT INTERFACE_OPTIONS_PK INTO InterfaceOptionsPk FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = 'ORACLE' AND BUSINESS_UNIT = BusinessUnit AND INTERFACE_TYPE = 'QATOORACLE' AND AGENT_TYPE = 'ASLOut';
-
-		    INSERT INTO G_AGENT_STATUS (AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) VALUES (AgentPk, 'Stopped', InterfaceOptionsPk, AgentOptionPk);
-		  EXCEPTION
-		    WHEN NO_DATA_FOUND THEN
-		      dbms_output.put_line('Skipped G_AGENT_STATUS row for BU ' || BusinessUnit || ': no ASLOut interface options found in G_AGENT_STATUS_V');
-		  END;
+		  SELECT INTERFACE_OPTIONS_PK INTO InterfaceOptionsPk FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = 'ORACLE' AND BUSINESS_UNIT = BusinessUnit AND INTERFACE_TYPE = 'QATOORACLE' AND AGENT_TYPE = 'ASLOut';
+			
+		  INSERT INTO G_AGENT_STATUS (AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) VALUES (AgentPk, 'Stopped', InterfaceOptionsPk, AgentOptionPk);
 
 		 END IF;
 		END;

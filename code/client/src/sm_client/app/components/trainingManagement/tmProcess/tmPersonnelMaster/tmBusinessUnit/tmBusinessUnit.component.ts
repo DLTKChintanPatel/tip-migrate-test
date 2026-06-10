@@ -31,7 +31,6 @@ import { FindSupplierRecordDataDTO } from 'src/sm_client/app/common/dataservice/
 import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { CellClickEvent } from 'devextreme/ui/data_grid';
-import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'tm-business-Unit',
@@ -45,9 +44,8 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
         JobCodeFindFormComponent,
         SupplierFindFormComponent,
         PersonnelIdFindFormComponent,
-        TipInfoDrilldownComponent,
-        TipTrueFalseValueDirective
-    ],
+        TipInfoDrilldownComponent
+    ],    
 })
 export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -226,7 +224,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
 
     tmClassSchedulingSetGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tmBusinessUnitListGridContainer);
-        gridConfig.columns = this.getTmBusinessUnitGridColumns(this.lang());
+        gridConfig.columns = this.getTmBusinessUnitGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {

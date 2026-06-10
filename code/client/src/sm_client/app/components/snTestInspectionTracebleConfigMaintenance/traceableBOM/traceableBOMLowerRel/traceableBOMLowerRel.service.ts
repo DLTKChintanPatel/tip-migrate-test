@@ -16,11 +16,8 @@ export class TraceableBOMLowerRelService {
                 "alignment": 'center',
                 "dataField": 'llPartNumber',
                 "caption":   lang.PART_NUMBER,
-                "allowEditing": true,
                 "editCellTemplate": 'partNumberEditTemplate',
-                "setCellValue": function(rowData, value) {
-                    rowData.llPartNumber = value ? value.toUpperCase() : '';
-                }
+                "cellTemplate": "partNumberViewTemplate",
             },
             {
                 "alignment": 'center',

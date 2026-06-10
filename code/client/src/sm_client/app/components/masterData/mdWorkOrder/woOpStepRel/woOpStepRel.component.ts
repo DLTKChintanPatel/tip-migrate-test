@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef, effect } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -18,7 +18,6 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "s
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
 import { OperationFindFormComponent, OperationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
 import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
-import { DmWhereUsedDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
@@ -62,159 +61,77 @@ export type WoOpStepRelAuditParam = {
         OperationFindFormComponent,
         CapitalizeDirective,
         ValidateNumber
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
-})
+    ],})
 export class WOOpStepRelComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
-
-    // Signal properties (template-reactive properties)
-    isScreenReadOnlySignal = signal<boolean>(true);
-    viewOnlySignal = signal<boolean>(false);
-    stepOrderAttachSettingsSignal = signal<TipAttachmentSettings>({} as TipAttachmentSettings);
-    auditTrailRouteRevSignal = signal<number>(null);
-    maxRouteRevSignal = signal<number>(null);
-    gridListConfigSignal = signal<TipGridConfig<WoOpStepResultTextDTO>>(null);
-    opStepListGridDataSignal = signal<WoOpStepResultTextDTO[]>([]);
-    opRecordedEditedSignal = signal<boolean>(false);
-    opNewRecordSignal = signal<boolean>(false);
-    selectedStepIndexSignal = signal<number>(null);
-    operationNotesSignal = signal<string>('');
-    selectedStepSignal = signal<WoOpStepResultTextDTO>({});
-    workOrderStepGridHelperSignal = signal<GridHelper>(null);
-    isAppliedSignal = signal<boolean>(true);
-
-    // Backward-compatible getters and setters
-    get isScreenReadOnly(): boolean { return this.isScreenReadOnlySignal(); }
-    set isScreenReadOnly(value: boolean) { this.isScreenReadOnlySignal.set(value); }
-
-    get viewOnly(): boolean { return this.viewOnlySignal(); }
-    set viewOnly(value: boolean) { this.viewOnlySignal.set(value); }
-
-    get stepOrderAttachSettings(): TipAttachmentSettings { return this.stepOrderAttachSettingsSignal(); }
-    set stepOrderAttachSettings(value: TipAttachmentSettings) { this.stepOrderAttachSettingsSignal.set(value); }
-
-    get auditTrailRouteRev(): number { return this.auditTrailRouteRevSignal(); }
-    set auditTrailRouteRev(value: number) { this.auditTrailRouteRevSignal.set(value); }
-
-    get maxRouteRev(): number { return this.maxRouteRevSignal(); }
-    set maxRouteRev(value: number) { this.maxRouteRevSignal.set(value); }
-
-    get gridListConfig(): TipGridConfig<WoOpStepResultTextDTO> { return this.gridListConfigSignal(); }
-    set gridListConfig(value: TipGridConfig<WoOpStepResultTextDTO>) { this.gridListConfigSignal.set(value); }
-
-    get opStepListGridData(): WoOpStepResultTextDTO[] { return this.opStepListGridDataSignal(); }
-    set opStepListGridData(value: WoOpStepResultTextDTO[]) { this.opStepListGridDataSignal.set(value); }
-
-    get opRecordedEdited(): boolean { return this.opRecordedEditedSignal(); }
-    set opRecordedEdited(value: boolean) { this.opRecordedEditedSignal.set(value); }
-
-    get opNewRecord(): boolean { return this.opNewRecordSignal(); }
-    set opNewRecord(value: boolean) { this.opNewRecordSignal.set(value); }
-
-    get selectedStepIndex(): number { return this.selectedStepIndexSignal(); }
-    set selectedStepIndex(value: number) { this.selectedStepIndexSignal.set(value); }
-
-    get operationNotes(): string { return this.operationNotesSignal(); }
-    set operationNotes(value: string) { this.operationNotesSignal.set(value); }
-
-    get selectedStep(): WoOpStepResultTextDTO { return this.selectedStepSignal(); }
-    set selectedStep(value: WoOpStepResultTextDTO) { this.selectedStepSignal.set(value); }
-
-    get workOrderStepGridHelper(): GridHelper { return this.workOrderStepGridHelperSignal(); }
-    set workOrderStepGridHelper(value: GridHelper) { this.workOrderStepGridHelperSignal.set(value); }
-
-    get isApplied(): boolean { return this.isAppliedSignal(); }
-    set isApplied(value: boolean) { this.isAppliedSignal.set(value); }
-
-    // Non-signal properties (not used in template or not reactive)
+    
+    isScreenReadOnly: boolean;;
+    viewOnly: boolean;
+    stepOrderAttachSettings: TipAttachmentSettings;
+    auditTrailRouteRev: number;
+    maxRouteRev: number;
     woOpStepRelGridCanEdit: boolean;
     gridCanEdit: boolean;
     workOrderStepGridContainer: string;
     workOrderStepGridGenericName: string;
     operationCodes: GOperation[];
+    gridListConfig: TipGridConfig<WoOpStepResultTextDTO>;
     allowEditRouteFromHost: boolean;
+    opStepListGridData: WoOpStepResultTextDTO[];
     opStepListGridDataCopy: WoOpStepResultTextDTO[];
+    opRecordedEdited: boolean;
+    opNewRecord: boolean;
     newRec: number;
     continueModel: Function;
     updatedOpSteps: WoOpStepResultTextDTO[];
+    selectedStepIndex: number;
+    operationNotes: string;
+    selectedStep: WoOpStepResultTextDTO = {};
+    workOrderStepGridHelper: GridHelper;
     selectedStepCopy: WoOpStepResultTextDTO = {};
     gridKey: WoOpStepResultTextDTO;
     index: number;
     lookUpParams: any = {};
+    isApplied: boolean;
     // We use a negative placeholderGroupId to uniquely track the order of newly added steps, ensuring they don't conflict with the group ids of already saved steps.
     placeholderGroupId: number = -1;
 
-    // Signal-based ViewChild
-    woOpStepGridComponent = viewChild<GridComponent>(GridComponent);
-    stepOrderAttachComponent = viewChild<TipAttachmentBarComponent>("stepOrderAttachment");
+    @ViewChild(GridComponent) woOpStepGridComponent: GridComponent;
+
+    @ViewChild("stepOrderAttachment") stepOrderAttachComponent: TipAttachmentBarComponent;
 
     departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
-    departmentFindFormComponent = viewChild<DepartmentFindFormComponent>(DepartmentFindFormComponent);
+    @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
+        this.departmentFindForm.componentSetter(element);
+    }
 
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
-    workCenterFindFormComponent = viewChild<WorkCenterFindFormComponent>(WorkCenterFindFormComponent);
+    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
+        this.workCenterFindForm.componentSetter(element);
+    }
 
     processCodeFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
-    processCodeFindFormComponent = viewChild<ProcessFindFormComponent>(ProcessFindFormComponent);
+    @ViewChild(ProcessFindFormComponent) set processCodeFindFormInit(element: ProcessFindFormComponent) {
+        this.processCodeFindForm.componentSetter(element);
+    }
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
-    assetNumberFindFormComponent = viewChild<AssetNumberFindFormComponent>(AssetNumberFindFormComponent);
+    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
+        this.assetNumberFindForm.componentSetter(element);
+    }
 
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
-    skillLevelFindFormComponent = viewChild<SkillLevelFindFormComponent>(SkillLevelFindFormComponent);
+    @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormInit(element: SkillLevelFindFormComponent) {
+        this.skillLevelFindForm.componentSetter(element);
+    }
 
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
-    operationFindFormComponent = viewChild<OperationFindFormComponent>(OperationFindFormComponent);
-
-    constructor(
-        public readonly woOpStepRelService: WOOpStepRelService,
-        public readonly domain: MdWorkOrderDomain,
-        readonly tipSharedService: TipSharedService,
-        public readonly nonconformanceService: NonconformanceService,
-        protected readonly router: Router,
-        private readonly cdr: ChangeDetectorRef
-    ) {
+    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
+        this.operationFindForm.componentSetter(element);
+    }
+    
+    constructor(public woOpStepRelService: WOOpStepRelService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService,
+                public nonconformanceService: NonconformanceService, protected router: Router) {
         super("woOpStepRel", domain, tipSharedService, router);
-
-        // Effects needed for LazyLoadedChildHelper pattern
-        effect(() => {
-            const element = this.departmentFindFormComponent();
-            if (element) this.departmentFindForm.componentSetter(element);
-        });
-        effect(() => {
-            const element = this.workCenterFindFormComponent();
-            if (element) this.workCenterFindForm.componentSetter(element);
-        });
-        effect(() => {
-            const element = this.processCodeFindFormComponent();
-            if (element) this.processCodeFindForm.componentSetter(element);
-        });
-        effect(() => {
-            const element = this.assetNumberFindFormComponent();
-            if (element) this.assetNumberFindForm.componentSetter(element);
-        });
-        effect(() => {
-            const element = this.skillLevelFindFormComponent();
-            if (element) this.skillLevelFindForm.componentSetter(element);
-        });
-        effect(() => {
-            const element = this.operationFindFormComponent();
-            if (element) this.operationFindForm.componentSetter(element);
-        });
-    }
-
-    // Helper functions for signal updates
-    updateAuditTrailRouteRev(value: number): void {
-        this.auditTrailRouteRevSignal.set(value);
-    }
-
-    updateOperationNotes(value: string): void {
-        this.operationNotesSignal.set(value);
-        this.updateText();
-    }
-
-    updateStepOrderAttachSettings(settings: TipAttachmentSettings): void {
-        this.stepOrderAttachSettingsSignal.set(settings);
     }
  
     ngOnInit(): void {
@@ -227,12 +144,9 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         
     }
     ngAfterViewInit(): void {
-        this.workOrderStepGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.workOrderStepGridContainer, this.workOrderStepGridGenericName, this.woOpStepGridComponent().getGridInstance());
+        this.workOrderStepGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.workOrderStepGridContainer, this.workOrderStepGridGenericName, this.woOpStepGridComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
-        const attachComp = this.stepOrderAttachComponent();
-        if (attachComp) {
-            this.domain.allAttachmentBarComponents = [attachComp];
-        }
+        this.domain.allAttachmentBarComponents = [ this.stepOrderAttachComponent];
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -285,7 +199,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             if (!this.gridListConfig) {
                 this.gridListConfig = this.getListGridConfigs();
             } else {
-                let datagrid = this.woOpStepGridComponent().getGridInstance();
+                let datagrid = this.woOpStepGridComponent.getGridInstance();
                 let columns: string[] = [
                     'stepOrder',
                     'stepOrderDesc',
@@ -360,7 +274,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.newRec = this.selectedStepIndex;
         this.operationNotes = "";
         this.stepOrderAttachSettings.attachmentGrp = 0;
-        let dataGrid = this.woOpStepGridComponent().getGridInstance();
+        let dataGrid = this.woOpStepGridComponent.getGridInstance();
         dataGrid.selectRowsByIndexes([this.selectedStepIndex]);
     }
 
@@ -377,31 +291,31 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 }
                 if (duplicate > 1) {
                     response = false;
-                    let warningMessage = this.lang().DUPLICATE_ROUTING_STEP;
+                    let warningMessage = this.vari[0].DUPLICATE_ROUTING_STEP;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 response = false;
-                let warningMessage = this.lang().BLANK_OPERATION_CODE;
+                let warningMessage = this.vari[0].BLANK_OPERATION_CODE;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         } else {
             response = false;
-            let warningMessage = this.lang().BLANK_STEP_ORDER;
+            let warningMessage = this.vari[0].BLANK_STEP_ORDER;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
 
         if (data.opControlInspection == "T" && data.launchExternalType != "I") {
             if (data.opControlInspection == "T" && data.launchExternalType != "S") {
                 response = false;
-                let warningMessage = this.lang().OPERATION_CODE_INSPECTION;
+                let warningMessage = this.vari[0].OPERATION_CODE_INSPECTION;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
 
         if (data.opControlInspection != "T" && data.launchExternalType != "N" && data.launchExternalType != "P") {
             response = false;
-            let warningMessage = this.lang().OPERATION_CODE_NOT_INSPECTION;
+            let warningMessage = this.vari[0].OPERATION_CODE_NOT_INSPECTION;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
 
@@ -479,7 +393,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.newRec = this.selectedStepIndex;
                             this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
                         }
-                        let dataGrid = this.woOpStepGridComponent().getGridInstance();
+                        let dataGrid = this.woOpStepGridComponent.getGridInstance();
                         dataGrid.selectRows([this.selectedStep], false);
                         this.getOperationNotesData(this.selectedStep);
                     } else {
@@ -518,7 +432,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                     }
                 }
                 if (doesNcExist) {
-                    this.tipSharedService.messageDialogBoxService.show(this.lang().NC_RECORDS_ASSOCIATED_SO_OPERATION_STEP_CANNOT_BE_DELETED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].NC_RECORDS_ASSOCIATED_SO_OPERATION_STEP_CANNOT_BE_DELETED, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.selectedStep.RStatus = 'I';
                     this.updateSaveStepsList(this.selectedStep);
@@ -531,7 +445,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.newRec = this.selectedStepIndex;
                             this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
                         }
-                        let dataGrid = this.woOpStepGridComponent().getGridInstance();
+                        let dataGrid = this.woOpStepGridComponent.getGridInstance();
                         dataGrid.selectRows([this.selectedStep], false);
                     }
                 }
@@ -539,7 +453,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     applyRequest(): void {
-        let warningMessage = this.lang().APPLY_SESSION_CHANGES;
+        let warningMessage = this.vari[0].APPLY_SESSION_CHANGES;
         this.continueModel = this.applyStepRelation;
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if(response === this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -624,7 +538,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     cancelRequest(): void {
-        let warningMessage = this.lang().CANCEL_SESSION_CHANGES;
+        let warningMessage = this.vari[0].CANCEL_SESSION_CHANGES;
         this.continueModel = this.cancelStepRelation;
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if(response === this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -644,7 +558,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
     getListGridConfigs(): TipGridConfig<WoOpStepResultTextDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.workOrderStepGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.woOpStepRelService.getListGridColumns(this.lang(), this.domain.selectedListRow.planNumber, (this.auditTrailRouteRev == this.domain.selectedListRow.auditTrailRevision));
+        gridConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0], this.domain.selectedListRow.planNumber, (this.auditTrailRouteRev == this.domain.selectedListRow.auditTrailRevision));
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling.mode = "standard";
@@ -925,7 +839,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
     openOperationFindForm(index: number): void {
         if (this.domain.active && !this.isScreenReadOnly) {
-            let datagrid = this.woOpStepGridComponent().getGridInstance();
+            let datagrid = this.woOpStepGridComponent.getGridInstance();
             this.gridKey = datagrid.getKeyByRowIndex(index);
             if (this.opRecordedEdited) {
                 if (this.selectedStep !== this.gridKey) {
@@ -988,7 +902,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.operationNotes = '';
                         }
                         if(isFromNavigation) {
-                            let dataGrid: dxDataGrid = this.woOpStepGridComponent().getGridInstance();
+                            let dataGrid: dxDataGrid = this.woOpStepGridComponent.getGridInstance();
                             dataGrid.refresh();
                         }
                     }
@@ -1149,36 +1063,21 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
      }
 
     updateDmWhereUsedList(): void {
-        // Get current settings by calling the signal function
-        const currentSettings = this.stepOrderAttachComponent().settings();
-        const dmWhereUsedDTOList: DmWhereUsedDTO[] = [];
-
+        this.stepOrderAttachComponent.settings.prevAttachGrp = this.stepOrderAttachComponent.settings.attachmentGrp;
+        this.stepOrderAttachComponent.settings.dmWhereUsedDTOList = [];
         for (let savedOpStep of this.updatedOpSteps) {
             let prevOpStep = this.opStepListGridDataCopy?.find(opStep => opStep.gworkOrderOperStepsPk == savedOpStep.gworkOrderOperStepsPk);
             if (!prevOpStep || savedOpStep.stepOrderAttachmentGrp != prevOpStep.stepOrderAttachmentGrp) {
-                dmWhereUsedDTOList.push({
+                this.stepOrderAttachComponent.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevOpStep ? prevOpStep.stepOrderAttachmentGrp : 0,
                     attachmentGrp: savedOpStep.stepOrderAttachmentGrp,
-                    moduleType:    currentSettings.moduleType,
-                    businessUnit:  currentSettings.businessUnit,
+                    moduleType:    this.stepOrderAttachComponent.settings.moduleType,
+                    businessUnit:  this.stepOrderAttachComponent.settings.businessUnit,
                     operationCode: savedOpStep.operationCode,
                 });
             }
         };
-
-        // Update the local settings object (source) instead of attachment bar's input signal
-        this.stepOrderAttachSettings = {
-            ...currentSettings,
-            prevAttachGrp: currentSettings.attachmentGrp,
-            dmWhereUsedDTOList: dmWhereUsedDTOList
-        };
-
-        // Use new method with settings directly (avoids timing issues)
-        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.stepOrderAttachSettings],
-            this.stepOrderAttachComponent().attachmentService,
-            this.stepOrderAttachComponent().lang()
-        );
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.stepOrderAttachComponent]);
     }
      
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
@@ -1188,7 +1087,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.opRecordedEdited || !this.isApplied) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -1225,7 +1124,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 break;
         }
         this.getRouteCodeData(true);
-        this.gridListConfig.columns = this.woOpStepRelService.getListGridColumns(this.lang(), this.domain.selectedListRow.planNumber, (this.auditTrailRouteRev == this.domain.selectedListRow.auditTrailRevision));
+        this.gridListConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0], this.domain.selectedListRow.planNumber, (this.auditTrailRouteRev == this.domain.selectedListRow.auditTrailRevision));
         this.isAttachmentBarViewOnly();
     }
 
@@ -1235,7 +1134,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     showWoOpStepRelAuditTrailWarningModal(): void {
-        this.tipSharedService.messageDialogBoxService.show(this.lang().SHOW_HISTORY_FOR_SELECTED_ROW, MESSAGE_DIALOG_BOX.YESNOCANCEL).then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].SHOW_HISTORY_FOR_SELECTED_ROW, MESSAGE_DIALOG_BOX.YESNOCANCEL).then(response => {
             if(response == MESSAGE_DIALOG_BOX.YES) {
                 this.loadWoOpStepRelAuditTrailData(true);
             } else if(response == MESSAGE_DIALOG_BOX.NO) {

@@ -3,7 +3,6 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
-import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -19,9 +18,8 @@ import ApqTypeCommonController from '../apqTypeCommonController';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
-        TipTrueFalseValueDirective
-    ],
+        FormsModule
+    ],    
   })
 export class ApqTypeActivation extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeActivationService: ApqTypeActivationService;

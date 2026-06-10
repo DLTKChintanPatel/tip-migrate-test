@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { RelationTabDomainInterface } from "src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import * as lodash from 'lodash';
 import { DmTypeExt } from "src/sm_client/app/common/dataservice/domain/dmTypeExt.model";
 import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
@@ -43,7 +43,6 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     dmTypeListGridData: ExtendedDmType[];
     validNotificationTemplate: boolean;
     allAttachmentBarComponent: TipAttachmentBarComponent[];
-    allAttachmentSettings: TipAttachmentSettings[];
     saveDataWarningModalActive: boolean;
     relationDataEdited: boolean;
     dmTypeOriginal: ExtendedDmType;
@@ -80,7 +79,6 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
         this.dmTypeListGridData = [];
         this.validNotificationTemplate = true;
         this.allAttachmentBarComponent = [];
-        this.allAttachmentSettings = [];
         this.saveDataWarningModalActive = false;
         this.currentRecordIndex = -1;
         this.rptHeaderList = [];
@@ -176,14 +174,11 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
                 "notiTempltEscalation": 'Default DM Escalation Template',
                 "notiTempltReassigned": 'Default DM Notification Template',
                 "requireCompleteCm":    'F',
-                "programValidate":      "O",
-                "reqApprRejectReason":  "N",
-                "reqApprRejectComment": "N"
+                "programValidate":      "O"
             },
             "validateAssignedToDueDateWe": "F",
             "validateAssignedToDueDateWr": "F",
-            "requireCommentOnDateExtended": "F",
-            "includeInDela": "N"
+            "requireCommentOnDateExtended": "F"
 
         };
     }

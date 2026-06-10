@@ -26,6 +26,7 @@ export class QualitativeIndicatorList extends BaseComponentController implements
     qualitativeIndicatorListService: QualitativeIndicatorListService;
     domain: QualitativeIndicatorDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SrQICCodes> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -41,6 +42,8 @@ export class QualitativeIndicatorList extends BaseComponentController implements
 
         this.domain = qualitativeIndicatorDomain;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +53,7 @@ export class QualitativeIndicatorList extends BaseComponentController implements
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SrQICCodes, QualitativeIndicatorDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.qualitativeIndicatorListService.getListGridColumns(this.lang()), 
+            this.qualitativeIndicatorListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

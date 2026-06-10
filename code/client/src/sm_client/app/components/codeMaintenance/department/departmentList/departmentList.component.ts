@@ -33,6 +33,8 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
+
     gridListGenericName: string;
     gridListContainer: string;
     gridListConfig: TipGridConfig<any>;
@@ -95,7 +97,7 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
 
     getListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
-        gridConfig.columns = self.departmentListService.getListGridColumns(this.lang());
+        gridConfig.columns = self.departmentListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

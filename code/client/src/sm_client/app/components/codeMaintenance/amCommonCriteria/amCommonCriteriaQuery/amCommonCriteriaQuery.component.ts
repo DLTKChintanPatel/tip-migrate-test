@@ -33,6 +33,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class AmCommonCriteriaQuery extends AmCommonCriteriaCommonController implements OnInit, OnDestroy {
     amCommonCriteriaQueryService: AmCommonCriteriaQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: AmCommonCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
@@ -47,6 +48,7 @@ export class AmCommonCriteriaQuery extends AmCommonCriteriaCommonController impl
         this.angularDataService = angularDataService;
         this.domain = amCommonCriteriaDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

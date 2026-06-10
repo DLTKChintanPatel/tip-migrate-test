@@ -32,6 +32,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class CauseCodeQuery extends CauseCodeCommonController implements OnInit, OnDestroy {
     causeCodeQueryService: CauseCodeQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: CauseCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -44,6 +45,7 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
         this.causeCodeQueryService = causeCodeQueryService;
         this.domain = causeCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

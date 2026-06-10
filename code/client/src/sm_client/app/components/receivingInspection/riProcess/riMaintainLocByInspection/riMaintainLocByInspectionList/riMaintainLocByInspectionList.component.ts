@@ -26,6 +26,7 @@ export class RiMaintainLocByInspectionList extends BaseComponentController imple
     riMaintainLocByInspectionListService: RiMaintainLocByInspectionListService;
     domain: RiMaintainLocByInspectionDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<RiMaintainLocByInspDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -41,6 +42,8 @@ export class RiMaintainLocByInspectionList extends BaseComponentController imple
 
         this.domain = riMaintainLocByInspectionDomain;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +53,7 @@ export class RiMaintainLocByInspectionList extends BaseComponentController imple
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RiMaintainLocByInspDTO, RiMaintainLocByInspectionDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.riMaintainLocByInspectionListService.getListGridColumns(this.lang()), 
+            this.riMaintainLocByInspectionListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

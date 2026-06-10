@@ -24,6 +24,7 @@ import { Router, RouterModule } from '@angular/router';
   })
 export class DispositionCode extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
+    vari: any[];
     domain: DispositionCodeDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -35,6 +36,7 @@ export class DispositionCode extends BaseComponentController implements OnInit, 
         this.domain = dispositionCodeDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -48,8 +50,8 @@ export class DispositionCode extends BaseComponentController implements OnInit, 
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().DISPOSITION_CODE);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].DISPOSITION_CODE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

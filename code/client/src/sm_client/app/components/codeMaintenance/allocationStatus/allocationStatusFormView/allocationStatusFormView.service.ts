@@ -28,7 +28,7 @@ export class AllocationStatusFormViewService {
     }
 
     getReasonCodeGridColumns(self) {
-        let lang = self.lang();
+        let lang = self.vari[0];
         let columns:Array<TipGridColumn> = [
             {
                 "alignment":        'center',

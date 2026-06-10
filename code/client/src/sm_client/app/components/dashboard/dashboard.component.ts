@@ -11,9 +11,7 @@ import BaseComponentController from "../baseComponent.controller";
 import {
     AfterViewInit,
     Component,
-    DestroyRef,
     ElementRef,
-    inject,
     OnDestroy,
     OnInit,
     QueryList,
@@ -48,7 +46,7 @@ import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipUiSortableComponent } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { SfeDashboard } from "src/sm_client/app/components/sfeDashboard/sfeDashboard.component";
 import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { isNullOrUndefined, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { map } from "rxjs/operators";
 import { MdPwadminResponseDTO } from "src/sm_client/app/common/dataservice/dto/mdPwadminResponseDTO.model";
@@ -68,7 +66,6 @@ import { MdPwadmin } from "src/sm_client/app/common/dataservice/domain/mdPwadmin
 import { DxChartComponent, DxCircularGaugeComponent } from "devextreme-angular";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
     selector: "dashboard",
@@ -89,7 +86,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 export class DashboardComponent
     extends BaseComponentController
     implements OnInit, OnDestroy, AfterViewInit {
-    private destroyRef = inject(DestroyRef);
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     previousStateName: string;
@@ -226,6 +222,7 @@ export class DashboardComponent
         $("#dashboard").addClass("active");
         $("#woStatus,#nonconformance,#tc,#ipInspection").removeClass("active");
         this.userData = this.angularDataService.getUser().getUserData();
+        this.setLanguage();
         this.domain.allowDashboardConfig =
             this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T";
 
@@ -234,6 +231,9 @@ export class DashboardComponent
         this.previousStateName =
             this.tipSharedService.stateInfoService.getPreviousState();
 
+        if (!this.vari) {
+            this.initLanguage();
+        }
         this.actionCountGridContainter =
             GRID_CONTAINERS_GENERIC_NAMES.DASHBOARD_CNT_GRID_CONTAINER;
         this.actionCountGridGenericName =
@@ -282,10 +282,13 @@ export class DashboardComponent
             this.dashboardService.getColumnsForCountAssignedRecords();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.angularDataService.returnLanguage();
             this.prepareGridConfigs();
         });
 
-        
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
 
         this.subscribeToEventQueueService(
             this.tipSharedService.appDomain,
@@ -380,7 +383,7 @@ export class DashboardComponent
         this.initUiSortableOptions();
         this.getSupervisedLoginIdList();
 
-        if (!isObjectNullOrEmpty(this.lang())) {
+        if (this.vari) {
             this.prepareGridConfigs();
         }
     }
@@ -390,7 +393,7 @@ export class DashboardComponent
     }
 
     shouldLoadSfeGrid() {
-        return this.lang()?.[0]?.DEMO_ENVIRONMENT == 'TRUE' && !this.userData.isSupplier 
+        return this.vari?.[0]?.DEMO_ENVIRONMENT == 'TRUE' && !this.userData.isSupplier 
         && this.userData.moduleId == this.enums.MODULE_NAME.SFE;
     }
 
@@ -501,7 +504,6 @@ export class DashboardComponent
         };
         return this.dashboardService
             .getDashboardModuleSetupData(params)
-            .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((data: MdPwadminResponseDTO) => {
                 this.mdSetup = data.mdPwadmin;
             });
@@ -623,7 +625,7 @@ export class DashboardComponent
             this.sfeDashboardGridContainer
         ); //Load default config from Grid Component
         gridConfig.columns = this.dashboardService.getOpListGridColumns(
-            this.lang()
+            this.vari[0]
         );
         gridConfig.editing = {
             texts: {
@@ -660,7 +662,7 @@ export class DashboardComponent
             defaultBusinessUnitSiteCode:
                 this.userData.businessUnitObj.defaultSiteCode,
         };
-        this.dashboardService.getSupplierDashboard(params).pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
+        this.dashboardService.getSupplierDashboard(params).subscribe((data) => {
             let self = this;
             this.allSupplierCharts = data.ratingSummary;
             this.showQualityChart = data.showQualityChart == "T" ? true : false;
@@ -816,12 +818,10 @@ export class DashboardComponent
             .getAllCharts({
                 userType: this.currentUserType,
             })
-            .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((data) => {
                 this.allChartsAvailable = data;
-                // Bug 2698006: null-safe compare — a null chartName previously threw TypeError in the sort.
                 this.allChartsAvailable.sort((chartObject1, chartObject2) =>
-                    (chartObject1.chartName ?? '').localeCompare(chartObject2.chartName ?? '')
+                    chartObject1.chartName.localeCompare(chartObject2.chartName)
                 );
             });
     }
@@ -1036,7 +1036,6 @@ export class DashboardComponent
         // return;
         this.dashboardService
             .getDataForDashboardChart(params, hideLoadPanel)
-            .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((data) => {
                 this.refreshChart(chartDetails, data);
             });
@@ -1134,7 +1133,6 @@ export class DashboardComponent
             .removeChartFromDashboard({
                 chartId: chartToBeRemoved[0].chartId,
             })
-            .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((data) => { });
 
         this.currChartToBeRemoved = null;
@@ -1229,7 +1227,7 @@ export class DashboardComponent
             valueAxis: {
                 title: {
                     text:
-                        this.lang()[chartDetails.yAxisLabel] ||
+                        this.vari[0][chartDetails.yAxisLabel] ||
                         chartDetails.yAxisLabel ||
                         "",
                 },
@@ -1237,7 +1235,7 @@ export class DashboardComponent
             argumentAxis: {
                 title: {
                     text:
-                        this.lang()[chartDetails.xAxisLabel] ||
+                        this.vari[0][chartDetails.xAxisLabel] ||
                         chartDetails.xAxisLabel ||
                         "",
                 },
@@ -1270,7 +1268,6 @@ export class DashboardComponent
                     .getDrillDownData({
                         gDashboardConfigWebPk: dcdata.key,
                     })
-                    .pipe(takeUntilDestroyed(this.destroyRef))
                     .subscribe((data) => {
                         // TODO: Fix hlog usage - $log.info("getDrillDownData: ", data);
                         self.drilldownTable.headerFieldNames = data.headers;
@@ -1715,6 +1712,10 @@ export class DashboardComponent
 
     } */
 
+    setLanguage() {
+        this.vari = this.angularDataService.returnLanguage();
+    }
+
     /* getAllChartsForUserType(userType) {
         this
             .dashboardService
@@ -1795,8 +1796,8 @@ export class DashboardComponent
     }
 
     changeLabelOfuserSupervisedBy(loginId) {
-        if (!isObjectNullOrEmpty(this.lang())) {
-            this.userSupervisedBy = this.lang().USERS_SUPERVISED_BY;
+        if (this.vari) {
+            this.userSupervisedBy = this.vari[0].USERS_SUPERVISED_BY;
             this.userSupervisedBy = this.userSupervisedBy.replace(
                 "%1%",
                 loginId
@@ -1868,7 +1869,7 @@ export class DashboardComponent
             viewSupervised: false,
             supplierSiteCodeMap: this.userData.supplierSiteCodeMap,
         };
-        this.dashboardService.getApprovalGroupGridData(params).pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
+        this.dashboardService.getApprovalGroupGridData(params).subscribe((data) => {
             this.approvalGroupAssginedGridData = [];
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
@@ -1917,7 +1918,7 @@ export class DashboardComponent
 
     loadTrendGrid(params: DashboardCountRequestDTO) {
         let self = this;
-        this.dashboardService.getDashboardTrendData(params).pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
+        this.dashboardService.getDashboardTrendData(params).subscribe((data) => {
             if (data.message) {
                 this.warningMessage = data.message;
                 showModal(this.warningMess.nativeElement);
@@ -1975,7 +1976,7 @@ export class DashboardComponent
             displayOrder: selectedRow.displayOrder,
         };
 
-        this.dashboardService.deleteDashboardTrendRow(params).pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
+        this.dashboardService.deleteDashboardTrendRow(params).subscribe((data) => {
             if (data.message) {
                 this.warningMessage = data.message;
                 showModal(this.warningMess.nativeElement);
@@ -1999,7 +2000,7 @@ export class DashboardComponent
     addTrendRow() {
         let self = this;
         self.selectDashboardConfigGridConfig = this.selectConfigGetGridConfig();
-        this.dashboardService.getDashboardConfigListForCreate().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
+        this.dashboardService.getDashboardConfigListForCreate().subscribe((data) => {
             if (data.message) {
                 this.warningMessage = data.message;
                 showModal(this.warningMess.nativeElement);
@@ -2050,7 +2051,6 @@ export class DashboardComponent
 
             this.dashboardService
                 .insertDashboardTrendRow(params)
-                .pipe(takeUntilDestroyed(this.destroyRef))
                 .subscribe((data) => {
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -2075,7 +2075,7 @@ export class DashboardComponent
             toIndex: toIndex + 1,
             fromIndex: fromIndex + 1,
         };
-        this.dashboardService.reorderDashboardTrendRows(params).pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
+        this.dashboardService.reorderDashboardTrendRows(params).subscribe((data) => {
             if (data.message) {
                 self.warningMessage = data.message;
                 showModal(this.warningMess.nativeElement);
@@ -2098,7 +2098,7 @@ export class DashboardComponent
     drillDownClicked(gridKey) {
         let self = this;
         this.trendDrillDownHeader =
-            this.lang().DRILLDOWN + ": " + gridKey.description;
+            this.vari[0].DRILLDOWN + ": " + gridKey.description;
         let uniqueColumnNavigateInfo =
             self.dashboardService.getUniqueColumnInfoToNavigate(
                 gridKey.drillDownTable
@@ -2106,7 +2106,7 @@ export class DashboardComponent
         let params: DashboardQueryDTO = {
             gDashboardConfigWebPk: gridKey.gDashboardValueWebPk,
         };
-        this.dashboardService.getDrillDownData(params).pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
+        this.dashboardService.getDrillDownData(params).subscribe((data) => {
             if (data.message) {
                 self.warningMessage = data.message;
                 showModal(this.warningMess.nativeElement);
@@ -2117,7 +2117,7 @@ export class DashboardComponent
                         let column: TipGridColumn = {
                             alignment: "center",
                             dataField: header,
-                            caption: self.lang()[header],
+                            caption: self.vari[0][header],
                         };
                         if (
                             data.dataTypes &&
@@ -2170,7 +2170,6 @@ export class DashboardComponent
             let self = this;
             this.dashboardService
                 .refreshParticularTrendData(params)
-                .pipe(takeUntilDestroyed(this.destroyRef))
                 .subscribe((result) => {
                     if (result.message) {
                         let warningMessage = self.getVariMessage(
@@ -2291,7 +2290,6 @@ export class DashboardComponent
 
                 this.dashboardService
                     .saveChartOrdersForDashboard(params)
-                    .pipe(takeUntilDestroyed(this.destroyRef))
                     .subscribe((data) => {
                         if (data.message) {
                             this.messageDialogBoxService.show(
@@ -2360,7 +2358,5 @@ export class DashboardComponent
             this.loadApprovalGroupGridData();
         });
     }
-
-    trackByIndex = (i: number) => i;
 
 }

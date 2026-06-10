@@ -19,7 +19,7 @@ export const RskVoidRoute: Routes = [
         loadComponent: () => import('./rskVoidList/rskVoidList.component').then(m => m.RskVoidList)
       },
       {
-        path: 'rskvoidformview',
+        path: 'rskvoidform',
         loadComponent: () => import('./rskVoidFormView/rskVoidFormView.component').then(m => m.RskVoidFormView)
       }
     ]

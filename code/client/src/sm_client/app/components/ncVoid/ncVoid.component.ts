@@ -25,6 +25,7 @@ import { CommonModule } from '@angular/common';
 export class NcVoid extends BaseComponentController implements OnInit, OnDestroy{
     ncVoidService: NcVoidService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: NcVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -40,6 +41,7 @@ export class NcVoid extends BaseComponentController implements OnInit, OnDestroy
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncVoidService = ncVoidService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -53,8 +55,8 @@ export class NcVoid extends BaseComponentController implements OnInit, OnDestroy
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().NC_VOID);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].NC_VOID);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

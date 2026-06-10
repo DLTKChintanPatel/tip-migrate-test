@@ -28,6 +28,8 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
     domain: ChLetterTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
+
     constructor(chLetterTypeService: ChLetterTypeService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("chLetterType", angularDataService, navigationService, chLetterTypeDomain, tipSharedService, router);
@@ -37,6 +39,8 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
         this.domain = chLetterTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
+
         this.domain.screenReadOnly = true;
         if (this.userData.menuAccessMap["CHfrmChStandardLetter506"].accessType == 'E') {
             this.domain.screenReadOnly = false;
@@ -210,7 +214,7 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
     }
 
     openDeleteConfirmModal() {
-        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecord();

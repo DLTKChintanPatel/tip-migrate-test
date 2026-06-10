@@ -418,12 +418,8 @@ public class LoggingAspect {
         CorrectiveActionResponseDTO caResultInfo = new CorrectiveActionResponseDTO();
         BeanUtils.copyProperties(caResultInfo, result);   
         
-        Correct caInfo = caResultInfo.getCaResults();
-
-        if (caInfo == null) {
-            return logData;
-        }
-
+        Correct caInfo = caResultInfo.getCaResults(); 
+        
         logData.setvNumber(caInfo.getCaSupplier());
         logData.setSiteCode(caInfo.getSiteCode());
         logData.setModuleType("CA");

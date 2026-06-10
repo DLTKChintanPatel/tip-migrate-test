@@ -40,7 +40,6 @@ export class InternalCustSerialNumRelDomain extends EventQueueService<InternalCu
     allAttachmentBarSettings: TipAttachmentSettings[];
     skillLevelHistoryList: any[];
     internalCustRelAttachmentBarComponent:TipAttachmentBarComponent;
-    internalCustRelAttachSettings: TipAttachmentSettings;
     constructor () {
         super();
         SC.set( this, {} );

@@ -10,7 +10,5 @@ export interface NcAppr extends DomainBase {
     approvalStatus?: string;
     businessUnit?: string;
     linkedApprGroup?: string;
-    apprRejectReason?: string;
-    apprRejectCommentMtsn?: number;
     markNoNaAppr?: string;
 }

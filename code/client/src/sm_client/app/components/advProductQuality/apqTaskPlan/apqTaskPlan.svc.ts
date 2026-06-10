@@ -100,7 +100,7 @@ export class ApqTaskPlanService {
     }
 
     getApqTaskPlanGridColumns (self: ApqTaskPlanComponent, apqType: ApqTypeHist) {
-        const lang = self.lang();
+        const lang = self.vari[0];
 
         let columns: TipGridColumn[] = [
             {

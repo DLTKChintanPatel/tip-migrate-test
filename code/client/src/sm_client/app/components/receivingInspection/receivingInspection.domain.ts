@@ -1,5 +1,5 @@
 'use strict';
-import { Injectable, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
 import lodash from 'lodash';
 import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
@@ -55,7 +55,6 @@ export type ReceivingInspectionDomainEventTypes =
 | "SHOW_EDIT_CLOSED_COMMENT_MODAL"
 | "RECEIVING_INSPECTION_IDENTIFICATION_SAVE_CUSTOM_ELEMENTS"
 | "RECORD_REFRESHED"
-| "UPDATE_IDENTIFICATION_FIELDS"
 | "LOAD_CRITERIA_BEFORE_INITIATE"
 | "START_RI_INITIATION"
 | "COMPLETE_RI_INITIATION"
@@ -77,9 +76,9 @@ export interface SkipLotModalResultType {
     action: 'cancel' | 'continue' | 'skip' | 'none';
 }
 
-// Note: Not using providedIn: 'root' here because ProcessDomain extends this
-// and we want everyone to get the ProcessDomain instance via module provider
-@Injectable()
+@Injectable({
+    providedIn: 'root'
+})
 export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInspectionRecordDTO, ReceivingInspectionDomainEventTypes > implements DomainInterface{
      private readonly KEY_NAME = 'compositeKey';
     stateToReturn: string;
@@ -101,7 +100,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     isIdentificationTabEdited: boolean;
     isResultsTabEdited: boolean;
     drawRedBorderRiIdent: any;
-    customElementData = signal<any>({});
+    customElementData: any;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     displayLabelID: any;
     savedDataConfirmMsgs: string[][];
@@ -139,11 +138,11 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     initiationData : any;
 
     //AssociatedSubTierSupplier Modal
-    riAssociatedSubTierSuppliersGridData = signal<any[]>([]);
+    riAssociatedSubTierSuppliersGridData : any[];
     currentSelectedAssociatedSubTierSuppliers : any[];
 
     //keyData grid
-    keyDataCurrentData = signal<keyDataType[]>([]);
+    keyDataCurrentData: keyDataType[];
     currentKeyDataResults: keyDataType[];
     currentSelectedKeyData: keyDataType;
     currentSelectedKeyDataIndex: number;
@@ -187,17 +186,16 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     isInitiationCompleting: boolean;
     isInitiationCanceled: boolean;
     isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
-    riIdentRecCacheInvalidated: boolean; // Flag to invalidate riIdentRec cache after result tab actions
     previewCriteriaLoaded: boolean;
     findFormLoaded: any;
     skipLotModalResolve: ((value: SkipLotModalResultType) => void) | null;
 
     constructor() {
         super();
-
         this.isScreenReadOnly = true;
         this.riSetup = {};
         this.riFirstArticle = {};
+        this.riAssociatedSubTierSuppliersGridData = [];
         this.currentSelectedAssociatedSubTierSuppliers = [];
         this.allowViewEditInspections = false;
         this.lockedSn = 0;
@@ -242,7 +240,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.isIdentificationTabEdited = false;
         this.isResultsTabEdited = false;
         this.drawRedBorderRiIdent = {};
-        this.customElementData.set({});
+        this.customElementData = {};
         this.lookUpUIElementById = new Map<string|number, TipQaUiElement>();
         this.displayLabelID = {
             "supplier":            'SUPPLIER',
@@ -287,7 +285,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.initGridStateInfo();
 
         //AssociatedSubTierSupplier Modal
-        this.riAssociatedSubTierSuppliersGridData.set([]);
+        this.riAssociatedSubTierSuppliersGridData = [];
         this.currentSelectedAssociatedSubTierSuppliers = [];
         this.setIdentificationToEditMode = false;
         this.isInitiationStarted = false;
@@ -296,10 +294,6 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.isPendingInitialization = false;
         this.findFormLoaded = {};
         this.skipLotModalResolve = null;
-
-        // BUGFIX: Flag to invalidate riIdentRec cache after result tab actions
-        // When set to true, forces loadData() to fetch fresh data from server
-        this.riIdentRecCacheInvalidated = false;
     }
 
     clearQueryCheckBoxData() {
@@ -318,19 +312,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.drawRedBorderRiIdent = {};
         this.savedDataConfirmMsgs = [];
         if (this.modifiedRiIdentRec) {
-            // COMMENTED OUT: First fix attempt - this did NOT solve the serial number deletion issue
-            // The actual fix was in initializeRiIdentificationFields() which skips processIdentificationData() during initiation
-            // Keeping this commented out as documentation of what was tried
-            // const preservedTransactList = this.isInitiationStarted || this.isPendingInitialization
-            //     ? lodash.cloneDeep(this.modifiedRiIdentRec.transactList)
-            //     : null;
-
             lodash.merge(this.modifiedRiIdentRec, lodash.cloneDeep(this.riIdentRec));
-
-            // COMMENTED OUT: Restore logic corresponding to preservation above
-            // if (preservedTransactList !== null) {
-            //     this.modifiedRiIdentRec.transactList = preservedTransactList;
-            // }
         } else {
             this.modifiedRiIdentRec = lodash.cloneDeep(this.riIdentRec);
         }
@@ -403,19 +385,19 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     }
 
     getOriginalKeyDataGridResult(){
-        return this.keyDataCurrentData();
+        this.keyDataCurrentData
     }
 
     getCurrentKeyDataGridResult(){
-        return this.currentKeyDataResults;
+        this.currentKeyDataResults;
     }
 
     getCurrentKeyData(){
-        return this.currentSelectedKeyData;
+        this.currentSelectedKeyData;
     }
 
     getCurrentKeyDataIndex(){
-        return this.currentSelectedKeyDataIndex;
+        this.currentSelectedKeyDataIndex;
     }
 
     setCurrentKeyDataGridResult(data): void{

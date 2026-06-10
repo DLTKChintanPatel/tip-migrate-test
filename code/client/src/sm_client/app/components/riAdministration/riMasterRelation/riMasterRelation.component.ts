@@ -50,6 +50,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
     riMasterRelationService: RiMasterRelationService;
     messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: RiMasterRelationDomain;
     navigationService: NavigationService;
     siteCodeArray: string[];
@@ -67,6 +68,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
         this.domain = riMasterRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         // Removed UI-Router reference - replaced with NavigationService
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
@@ -107,24 +109,25 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
     }
 
     getRiSetup(): void {
-        let params: BusinessUnitOnlyRequestDTO = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.riMasterRelationService.getRiSetup( params ).subscribe( data => {
-            if (data.message) {
-                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.riSetup = data.riSetup;
-            }
-        } );
+        if (!this.domain.riSetup?.risetupSn) {
+            let params: BusinessUnitOnlyRequestDTO = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.riMasterRelationService.getRiSetup( params ).subscribe( data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.riSetup = data.riSetup;
+                }
+            } );
+        }
     }
 
     executeNewRecordAction(): void {
-        const currentUrl = this.navigationService.getCurrentState()?.url;
-        if (currentUrl?.includes("rimasterrelationskiplot")) {
+        if (this.navigationService.getCurrentState()?.includes("rimasterrelationskiplot")) {
             this.domain.newRecordNavigationState = "/app/rimasterrelation/rimasterrelationskiplot";
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.skipLotKeyRel);
-        } else if (currentUrl?.includes("rimasterrelationfirstreceipt")) {
+        } else if (this.navigationService.getCurrentState()?.includes("rimasterrelationfirstreceipt")) {
             this.domain.newRecordNavigationState = "/app/rimasterrelation/rimasterrelationfirstreceipt";
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.firstRcptKeyRel);
         } else {
@@ -146,8 +149,8 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
     }
 
     reactivateSelectedRecord(): void {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().RI_MASTER_RELATION);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].RI_MASTER_RELATION);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -178,8 +181,8 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
         this.riMasterRelationService.saveUpdateDeleteRiMasterRecord(params)
             .subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", this.lang().RI_MASTER_RELATION);
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].RI_MASTER_RELATION);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();
@@ -211,8 +214,8 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
             this.domain.record.partRevision = null;
             return;
         }
-        if (this.domain.riSetup.ignorePartRev == "T"
-            || this.navigationService.getCurrentState()?.url?.includes("rimasterrelationsampling")) {
+        if (this.domain.riSetup.ignorePartRev == "T" 
+            || this.navigationService.getCurrentState()?.includes("rimasterrelationsampling")) {
             this.domain.record.partRevision = this.domain.riSetup.substPartRev;
             return;
         }
@@ -280,10 +283,10 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
     }
 
     drilldownPartNumber(partNumber: string): void {
-        this.infoDrilldown.viewInfoDrilldown( partNumber, this.lang().PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER );
+        this.infoDrilldown.viewInfoDrilldown( partNumber, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER );
     }
 
     drilldownSupplier(supplier: string): void {
-        this.infoDrilldown.viewInfoDrilldown( supplier, this.lang().SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER );
+        this.infoDrilldown.viewInfoDrilldown( supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER );
     }
 }

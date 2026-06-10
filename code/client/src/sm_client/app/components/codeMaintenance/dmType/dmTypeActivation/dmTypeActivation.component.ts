@@ -57,7 +57,7 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.frequencyTypeList = frequencyTypeList;
         this.domain.validNotificationTemplate = true;
-        this.allowTypeList = getAllowTypeList(this.lang());
+        this.allowTypeList = getAllowTypeList(this.vari[0]);
 
 	}
 
@@ -65,6 +65,9 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
 		super.onInit();
         this.manageScreenAccess();
         this.loadHeaderList();
+		this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
         });
@@ -82,7 +85,7 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
 	}
 
     useSecuredFileSystemAccess (): boolean {
-        return (this.lang().ACTIVATE_SECURED_FILE_SYSTEM_ACCESS === 'TRUE');
+        return (this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS === 'TRUE');
     }
 
     lookupAssignedTo(): void {

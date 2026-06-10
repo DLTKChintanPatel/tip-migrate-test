@@ -1,10 +1,13 @@
-import { Component, viewChild, ChangeDetectionStrategy, OnInit, OnDestroy, signal } from '@angular/core';
+'use strict';
+
+import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';
-import { RskEscalationQueryService } from './rskEscalationQuery.service';
+import { Router } from '@angular/router';import { RskEscalationQueryService } from './rskEscalationQuery.service';
 import {RskEscalationDomain} from '../rskEscalation.domain';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
@@ -30,26 +33,32 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         TipTrimSpaceModule
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
-export class RskEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    readonly queryComponent = viewChild<GenericCodeMaintenanceQueryComponent>(GenericCodeMaintenanceQueryComponent);
+export class RskEscalationQuery extends BaseComponentController {
+    rskEscalationQueryService: RskEscalationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RskEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
 
-    readonly rskTypeList = signal<RskType[]>([]);
-    readonly allOpenStatusSelected = signal(true);
-    readonly toggleBtn = signal('');
-
-    constructor(
-        readonly rskEscalationQueryService: RskEscalationQueryService,
-        angularDataService: AngularDataService,
-        readonly domain: RskEscalationDomain,
-        navigationService: NavigationService,
-        tipSharedService: TipSharedService,
-        router: Router
-    ) {
-        super("rskEscalationQuery", angularDataService, navigationService, domain, tipSharedService, router);
-        this.toggleBtn.set(this.lang().CLEAR);
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    
+    rskTypeList?: RskType[];
+    allOpenStatusSelected?: boolean = true;
+    toggleBtn?: string;
+    constructor(rskEscalationQueryService: RskEscalationQueryService, angularDataService: AngularDataService, 
+        rskEscalationDomain: RskEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskEscalationQuery", angularDataService, navigationService, rskEscalationDomain, tipSharedService, router);
+        
+        this.rskEscalationQueryService = rskEscalationQueryService;
+        this.angularDataService = angularDataService;
+        this.domain = rskEscalationDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
+        this.toggleBtn = this.vari[0].CLEAR;
         this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
         this.getRSKTypeList();
     }
@@ -58,8 +67,8 @@ export class RskEscalationQuery extends BaseComponentController implements OnIni
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "QUERY_TAB_CLEAR_CLICKED", () => {
-            this.toggleBtn.set(this.lang().ALL_OPEN);
-            this.allOpenStatusSelected.set(false);
+            this.toggleBtn = this.vari[0].ALL_OPEN;
+            this.allOpenStatusSelected = false;
         });
     }
 
@@ -67,37 +76,35 @@ export class RskEscalationQuery extends BaseComponentController implements OnIni
         super.onDestroy();
     }
 
-    queryDataClicked(){
-        const queryData = this.domain.queryData;
-        if (queryData.selectedStatus) {
+    queryData(){
+        if (this.domain.queryData.selectedStatus) {
             let params : RskListForEscRequestDTO = {
-                selectedRSKType:     queryData.rskType ? queryData.rskType : null,
-                rskNumber:           queryData.rskNumber ? queryData.rskNumber : null,
-                nextEscDate:         queryData.nextEscDate ? dateToFrmtDate(queryData.nextEscDate) : null,
+                selectedRSKType:     this.domain.queryData.rskType ? this.domain.queryData.rskType : null,
+                rskNumber:           this.domain.queryData.rskNumber ? this.domain.queryData.rskNumber : null,
+                nextEscDate:         this.domain.queryData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
                 businessUnit:        this.userData.businessUnit,
-                selectedRSKStatus:   queryData.selectedStatus,
+                selectedRSKStatus:   this.domain.queryData.selectedStatus,
                 supplierSiteCodeMap: this.userData.supplierSiteCodeMap
             };
             this.rskEscalationQueryService.getRskListForEscRsk(params)
                 .subscribe(data => {
                     if (data?.message) {
-                        this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+                        let warningMessage = this.getVariMessage(data.message);
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let modifiedData = data.rskList.map(item => {
                             item.nextEscDateObject = item.nextEscDate ? new Date(item.nextEscDate) : null;
                             return item;
                         });
-                        this.domain.setOriginalGridData(modifiedData);
-                        this.domain.setCurrentRecordIndex(0);
-                        this.domain.setCurrentSelectedRecord({} as any);
-                        const queryComp = this.queryComponent();
-                        if (queryComp) {
-                            queryComp.navToTab(CODE_MAINTENANCE_TABS.LIST);
-                        }
+                        this.domain.originalGridData = modifiedData;
+                        this.domain.currentRecordIndex = 0;
+                        this.domain.currentSelectedRecord = {};
+                        this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                     }
                 });
         } else {
-            this.showMessageBox('SELECT_AT_LEAST_ONE_STATUS', MESSAGE_DIALOG_BOX.OK);
+            let warningMessage = this.getVariMessage('SELECT_AT_LEAST_ONE_STATUS');
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -109,30 +116,29 @@ export class RskEscalationQuery extends BaseComponentController implements OnIni
         this.rskEscalationQueryService.getRskTypeListforCurrentBu(request)
             .subscribe(data => {
                 if (data.message) {
-                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    const rskTypeList = data.rskTypeList ? data.rskTypeList : [];
-                    rskTypeList.forEach(rskType => {
+                    this.rskTypeList = data.rskTypeList ? data.rskTypeList : [];
+                    this.rskTypeList.forEach(rskType => {
                         if (!this.isNullOrEmptyZeroAsNotNull(rskType.typeDesc)) {
                             rskType.fullDesc = rskType.type + TYPE_DESCRIPTION_SEPARATOR + rskType.typeDesc;
                         } else {
                             rskType.fullDesc = rskType.type;
                         }
                     });
-                    this.rskTypeList.set(rskTypeList);
                 }
             });
     }
 
     selectAllOpenStatus() {
-        if (!this.allOpenStatusSelected()) {
+        if (!this.allOpenStatusSelected) {
             this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
-            this.allOpenStatusSelected.set(true);
-            this.toggleBtn.set(this.lang().CLEAR);
+            this.allOpenStatusSelected = true;
+            this.toggleBtn = this.vari[0].CLEAR;
         } else {
             this.domain.queryData.selectedStatus = undefined;
-            this.toggleBtn.set(this.lang().ALL_OPEN);
-            this.allOpenStatusSelected.set(false);
+            this.toggleBtn = this.vari[0].ALL_OPEN;
+            this.allOpenStatusSelected = false;
         }
     }
 

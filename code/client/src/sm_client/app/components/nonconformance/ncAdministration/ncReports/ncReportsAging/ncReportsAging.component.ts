@@ -65,6 +65,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 export class NcReportsAging extends NcReportsCommonController implements OnInit, OnDestroy {
     ncReportsAgingService: NcReportsAgingService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -169,6 +170,7 @@ export class NcReportsAging extends NcReportsCommonController implements OnInit,
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncReportsAgingService = ncReportsAgingService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -225,7 +227,7 @@ export class NcReportsAging extends NcReportsCommonController implements OnInit,
         if (dateDifference >= 0) {
             this.chooseDownloadReportType();
         } else {
-            this.messageDialogBoxService.show(this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -341,7 +343,7 @@ export class NcReportsAging extends NcReportsCommonController implements OnInit,
         this.record.reportOption = "R";
         this.record.includeInactive = false;
         this.record.showSqlQuery = false;
-        this.domain.reportType = { 'value': 'PDF', 'text': this.lang().PDF_FILE };
+        this.domain.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;
         }

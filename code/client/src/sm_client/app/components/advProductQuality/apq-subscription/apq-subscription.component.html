@@ -1,16 +1,14 @@
 <!-- --ignore-html-conversion -->
 <!-- Apq Subscription Prompt -->
 <tip-process-subscription
-    [lang]="lang()"
+    [vari]="vari"
     [dataSource]="apqProcessSubscriptionDataSource"
-    [headerTitle]="lang().APQ_SUBSCRIPTIONS"
+    [headerTitle]="vari[0].APQ_SUBSCRIPTIONS"
     [gridContainer]="apqSubscriptionGridContainer"
     [gridGenericName]="apqSubscriptionGridGenericName"
 >
     <div headerFields class="form-inline">
-        <label>{{lang().APQSN}}</label>
-        @if (parentInfo) {
-            <input id='apq-subscription.component1' type="text" class="input-sm form-control" [ngModel]="parentInfo.apqsn" readonly autocomplete="off"/>
-        }
+        <label>{{vari[0].APQSN}}</label>
+        <input id='apq-subscription.component1' type="text" *ngIf="parentInfo" class="input-sm form-control" [ngModel]="parentInfo.apqsn" readonly autocomplete="off"/>
     </div>
 </tip-process-subscription>

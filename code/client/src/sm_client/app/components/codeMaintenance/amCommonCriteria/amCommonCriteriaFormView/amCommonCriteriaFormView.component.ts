@@ -54,6 +54,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: ExtendedAmCommCrit;
+    vari: any[];
     readOnly: boolean;
     skillLevelDesc: string;
     skillLevelList: GInspSkillLevel[];
@@ -79,7 +80,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("auditCommentsHtmlEditor") auditCommentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild('auditTrailModal', { static: false }) auditTrailElement: ElementRef;
-    @ViewChild('historyGrid') historyGrid: GridComponent;
     constructor(amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService, angularDataService: AngularDataService,
         amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, amCommonCrteriaService: AmCommonCriteriaService, router: Router) {
@@ -110,7 +110,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     prepareGridInfo() {
         this.gridInfo = {
             "gridContainer":    'amCommCriteriaHistoryGridContainer',
-            "gridConfig":       this.getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.amCommonCriteriaFormViewService.getGridColumns(this.lang())),
+            "gridConfig":       this.getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.amCommonCriteriaFormViewService.getGridColumns(this.vari[0])),
             "gridData":         []
         }
     }
@@ -158,7 +158,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             this.record.reviewText = this.removeHeadAndBodyTagsFromHTML( this.record.reviewText );
             if ( this.domain.isNewRecord() ) {
                 if ( !this.record.critCode || this.record.critCode.trim() == '' ) {
-                    let warningMessage = this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                    let warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                      return;
                 }
@@ -182,13 +182,13 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                 // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
-                        let warningMessage = this.lang()[data.message];
+                        let warningMessage = this.vari[0][data.message];
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else if ( data.message == "AM_CRIT_NOT_FOUND" ) {
-                        let warningMessage = this.lang()[data.message];
+                        let warningMessage = this.vari[0][data.message];
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else if (data.message == "USE_AM_COMM_HISTORY") {
-                        let warningYesNoMessage = this.lang()[data.message];
+                        let warningYesNoMessage = this.vari[0][data.message];
                         this.messageDialogBoxService.show(warningYesNoMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if(response == MESSAGE_DIALOG_BOX.YES) {
                                 //todo
@@ -234,9 +234,9 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                     this.validData = false;
                     //
                     ekey = errors[key][1];
-                    str = this.lang()[ekey];
+                    str = this.vari[0][ekey];
                     dkey = this.lookupObj[key];
-                    errorMsg += ( str.replace( "%1%", this.lang()[dkey] ) + '\n' );
+                    errorMsg += ( str.replace( "%1%", this.vari[0][dkey] ) + '\n' );
                     if ( this.domain.focusId == "" ) {
                         this.domain.focusId = key;
                     }
@@ -265,8 +265,8 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             let ekey = this.domain.savedDataWarningMsgs[0][1];
             let dkey = this.lookupObj[key];
             this.domain.focusId = key;
-            let createWarningMessage = this.lang()[ekey];
-            let warningYesNoMessage = createWarningMessage.replace( "%1%", this.lang()[dkey] );
+            let createWarningMessage = this.vari[0][ekey];
+            let warningYesNoMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
             this.messageDialogBoxService.show(warningYesNoMessage, MESSAGE_DIALOG_BOX.YESNO);
             return false;
         } else {
@@ -499,10 +499,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                     this.auditMemoText = "";
                     this.prepareGridInfo();
                     this.gridInfo.gridData = data.auditCommonCriteriaList;
-                    // Refresh after modal animation so the DxDataGrid instance is fully initialized on first load.
-                    $(this.auditTrailElement.nativeElement).one('shown.bs.modal', () => {
-                        this.historyGrid?.getGridInstance()?.refresh();
-                    });
                     ($(this.auditTrailElement.nativeElement) as any).modal('show');
                 }
             } );
@@ -515,7 +511,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -547,29 +543,17 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                 || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I');
     }
     updateDmWhereUsedList(): void {
-        const instructionSettings = this.instructionAttachmentBar.settings();
-        const dmTemplateSettings = this.dmTemplateAttachmentBar.settings();
-        this.instructionAttachSettings = {
-            ...instructionSettings,
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
-                this.record.critCode, "Criteria Instructions", null),
-            prevAttachGrp: instructionSettings.attachmentGrp,
-            attachmentGrp: this.record.attachmentGrp
-        };
-        this.dmTemplateAttachmentSettings = {
-            ...dmTemplateSettings,
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
-                this.record.critCode, "Criteria DM Template", null),
-            prevAttachGrp: dmTemplateSettings.attachmentGrp,
-            attachmentGrp: this.record.attachmentGrpTemplate
-        };
-
-        // Use new method with settings directly (avoids timing issues)
-        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.instructionAttachSettings, this.dmTemplateAttachmentSettings],
-            this.instructionAttachmentBar.attachmentService,
-            this.instructionAttachmentBar.lang()
-        );
+        this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
+            this.record.critCode, "Criteria Instructions", null);
+        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
+            this.record.critCode, "Criteria DM Template", null);
+        let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
+        dmAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+        });
+        this.instructionAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.record.attachmentGrpTemplate;
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
     onCriteriaCodeInserted(): void {
         if(!isObjectNullOrEmpty(this.record.critCode)) {

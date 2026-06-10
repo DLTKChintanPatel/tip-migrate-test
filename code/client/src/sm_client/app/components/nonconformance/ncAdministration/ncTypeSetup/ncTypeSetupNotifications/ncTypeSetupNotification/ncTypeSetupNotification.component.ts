@@ -42,6 +42,10 @@ export class NcTypeSetupNotification extends NcTypeSetupCommonController impleme
         this.manageScreenAccess();
         this.moduleType = "NC";
 
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        });
+
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
         });

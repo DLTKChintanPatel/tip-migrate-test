@@ -51,9 +51,7 @@ public class NcTypeExt {
     private String forceSalesOrderNum;
     private String forceSalesOrderLineNum;
     private String forceEndItemSn;
-    private String reqApprRejectComment;
-    private String reqApprRejectReason;
-
+            
     @JsonIgnore
     private NcType ncType;
 
@@ -82,8 +80,6 @@ public class NcTypeExt {
         this.forceSalesOrderNum = "F";
         this.forceSalesOrderLineNum = "F";
         this.forceEndItemSn = "F";
-        this.reqApprRejectComment = "N";
-        this.reqApprRejectReason = "N";
     }
 
     public long getNcTypePk() {
@@ -409,24 +405,8 @@ public class NcTypeExt {
     public String getForceEndItemSn() {
         return forceEndItemSn;
     }
-
+    
     public void setForceEndItemSn(String forceEndItemSn) {
         this.forceEndItemSn = forceEndItemSn;
-    }
-
-    public String getReqApprRejectComment() {
-        return reqApprRejectComment;
-    }
-
-    public void setReqApprRejectComment(String reqApprRejectComment) {
-        this.reqApprRejectComment = reqApprRejectComment;
-    }
-
-    public String getReqApprRejectReason() {
-        return reqApprRejectReason;
-    }
-
-    public void setReqApprRejectReason(String reqApprRejectReason) {
-        this.reqApprRejectReason = reqApprRejectReason;
     }
 }

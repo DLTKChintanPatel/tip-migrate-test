@@ -1,4 +1,4 @@
-﻿import { RouterModule } from '@angular/router';
+import { RouterModule } from '@angular/router';
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -77,6 +77,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingService = mdRoutingService;
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.selectFirstRouteHistory = false;
         this.tipSharedService = tipSharedService;
@@ -84,6 +85,10 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         if(!this.domain.routingData){
             this.domain.routingData = {};
             this.domain.routingData.routeCode = {};
+        }
+
+        if ( !this.vari ) {
+            this.initLanguage();
         }
 
         if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/masterdata/mdrouting")){
@@ -130,7 +135,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     getAccessTypeForCurrentModule(stateParams: any) {
         this.domain.screenIsViewOnly = false;
        // let stateParams = this.activatedRoute.snapshot.params;
-        this.domain.accessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : 'V';
+        //this.domain.accessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : 'V';
 
         if (stateParams && stateParams.accessType) {
             this.domain.accessType = stateParams.accessType;
@@ -299,12 +304,12 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     validateNewRouteCodeData() {
         let warningMessage = "";
         if (!this.newRouteCode || !this.newRouteCode.trim()) {
-            warningMessage = this.lang().PLEASE_ENTER_NEW_ROUTE_CODE_BEFORE;
+            warningMessage = this.vari[0].PLEASE_ENTER_NEW_ROUTE_CODE_BEFORE;
         } else if (!this.newRouteCodeNumber) {
-            warningMessage = this.lang().PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE;
+            warningMessage = this.vari[0].PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE;
         } else if (this.showRoutingRevisionRedBorder && (!this.routingRevision || !this.routingRevision.trim())) {
             // TFS-2093935-JMW-0012.03: If old routing has hostOrganization, require new routingRevision
-            warningMessage = this.lang().ROUTING_REVISION_REQUIRED;
+            warningMessage = this.vari[0].ROUTING_REVISION_REQUIRED;
             // TFS-2093935-JMW-0012.04: Set focus to return to routingRevision field
             this.focusId = "mdRouting17";
         }
@@ -399,10 +404,10 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                 $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_ROUTING" ) {
-                        this.warningMessage = this.lang().DUPLICATE_ROUTING;
+                        this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
                         showModal("#generalRoutingWarningModal");
                     } else if ( data.message == "ROUTING_HISTORY_EXISTS" ) {
-                        this.warningMessage = this.lang().ROUTING_HISTORY_EXISTS;
+                        this.warningMessage = this.vari[0].ROUTING_HISTORY_EXISTS;
                         showModal("#generalRoutingWarningModal");
                     } else {
                         this.warningMessage = this.getVariMessage(data.message);
@@ -468,7 +473,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         // TFS-2093935-JMW-0005.03: Both parameters enabled - show prompt to user
         // Prompt: "Do you wish to make this routing a Host Managed Routing?"
         // with Yes, No, and Cancel buttons
-        this.warningMessage = this.lang().HOST_MANAGED_ROUTING_PROMPT;
+        this.warningMessage = this.vari[0].HOST_MANAGED_ROUTING_PROMPT;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 // TFS-2093935-JMW-0005.06: User selected Yes - enable host managed
@@ -494,7 +499,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         if (this.domain.newRecord) {
             this.saveRouting();
         } else {
-            this.warningMessage = this.lang().APPLY_SESSION_CHANGES;
+            this.warningMessage = this.vari[0].APPLY_SESSION_CHANGES;
            // this.continueModelGen = this.saveRouting;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -505,7 +510,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     }
 
     requestDelete() {
-        this.warningMessage = this.lang().DELETE_ROUTING;
+        this.warningMessage = this.vari[0].DELETE_ROUTING;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRouting();
@@ -547,7 +552,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
 
     reactivateRoutingInit() {
         //this.continueModelGen = this.reactivateRouting;
-        this.warningMessage = this.lang().REACTIVATE_ROUTING;
+        this.warningMessage = this.vari[0].REACTIVATE_ROUTING;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.reactivateRouting();
@@ -655,7 +660,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
 
     getHistoryRouteCodeGridConfig (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.historyRouteCodeGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getHistoryRouteCodeColumns( this.lang() );
+        gridConfig.columns = this.getHistoryRouteCodeColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
@@ -684,7 +689,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
 
     getHistoryOpStepsGridConfig (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.historyOpStepsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getHistoryOpStepsColumns( this.lang() );
+        gridConfig.columns = this.getHistoryOpStepsColumns( this.vari[0] );
         gridConfig.columnMinWidth = 100;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;

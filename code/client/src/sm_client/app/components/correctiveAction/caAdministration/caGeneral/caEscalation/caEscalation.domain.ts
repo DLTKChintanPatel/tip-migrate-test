@@ -1,4 +1,5 @@
-import { Injectable, signal, WritableSignal } from '@angular/core';
+'use strict';
+import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { Correct } from 'src/sm_client/app/common/dataservice/domain/correct.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -14,35 +15,22 @@ export type CaEscalationDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<Correct, CaEscalationDomainEventTypes> {
-    // Signals for reactive properties
-    private currentRecordIndexSignal = signal<number>(0);
-    private currentGridResultsSignal = signal<Correct[]>([]);
-    private recordEditedSignal = signal<boolean>(false);
-    private currentSelectedRecordSignal = signal<Correct>({});
-    originalGridDataSignal = signal<Correct[]>([]);
-    private newRecordSignal = signal<boolean>(false);
-    private businessUnitSignal = signal<string>('');
-    private dataGridSignal = signal<GridComponent | null>(null);
-    private gridSettingsSignal = signal<any>(null);
-    private viewOnlySignal = signal<boolean>(false);
-    caTypeList = signal<CaType[]>([]);
-    allOpenStatusSelected = signal<boolean>(true);
-
-    // Backward compatibility properties (delegates to signals)
-    get originalGridData(): Correct[] {
-        return this.originalGridDataSignal();
-    }
-    set originalGridData(value: Correct[]) {
-        this.originalGridDataSignal.set(value);
-    }
-
-    // Regular property for queryData (no reactivity needed per interface)
-    queryData: CaEscalationQueryData = {};
-
-    // Non-signal properties
+    currentRecordIndex: number;
+    currentGridResults: (Correct) [];
+    recordEdited: boolean;
+    currentSelectedRecord: Correct;
+    originalGridData: (Correct) [];
+    newRecord: boolean;
+    queryData: CaEscalationQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    caTypeList: CaType[];
+    allOpenStatusSelected: boolean;
     dateFields: string[];
 
     constructor () {
@@ -55,61 +43,61 @@ export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEven
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.businessUnitSignal.set(userData.businessUnit);
+        this.businessUnit = userData.businessUnit
     }
 
     shouldClear(userData: any): boolean {
-        return !this.isBuIndependent() && (!userData || !this.businessUnitSignal() || this.businessUnitSignal() !== userData.businessUnit);
+        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {};
 
-        this.recordEditedSignal.set(false);
-        this.newRecordSignal.set(false);
-        this.originalGridDataSignal.set([]);
-        this.currentGridResultsSignal.set([]);
-        this.allOpenStatusSelected.set(true);
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.originalGridData = [];
+        this.currentGridResults = [];
+        this.allOpenStatusSelected = true;
     }
 
     getOriginalGridData() {
-        return this.originalGridDataSignal();
+        return this.originalGridData;
     }
 
     getCurrentGridResults() {
-        return this.currentGridResultsSignal();
+        return this.currentGridResults;
     }
 
     getCurrentSelectedRecord() {
-        return this.currentSelectedRecordSignal();
+        return this.currentSelectedRecord;
     }
 
     getCurrentRecordIndex() {
-        return this.currentRecordIndexSignal();
+        return this.currentRecordIndex;
     }
 
     getGridSetting() {
-        return this.gridSettingsSignal();
+        return this.gridSettings;
     }
 
     setOriginalGridData(originalGridData: Correct[]) {
-        this.originalGridDataSignal.set(originalGridData);
+        this.originalGridData = originalGridData;
     }
 
     setCurrentGridResults(currentGridResults: Correct[]) {
-        this.currentGridResultsSignal.set(currentGridResults);
+        this.currentGridResults = currentGridResults;
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: Correct) {
-        this.currentSelectedRecordSignal.set(currentSelectedRecord);
+        this.currentSelectedRecord = currentSelectedRecord;
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
-        this.currentRecordIndexSignal.set(currentRecordIndex);
+        this.currentRecordIndex = currentRecordIndex;
     }
 
     setGridSetting(gridSetting) {
-        this.gridSettingsSignal.set(gridSetting);
+        this.gridSettings = gridSetting;
     }
 
     isBuIndependent() {
@@ -131,45 +119,45 @@ export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEven
     }
 
     clearFlags() {
-        this.recordEditedSignal.set(false);
-        this.newRecordSignal.set(false);
+        this.recordEdited = false;
+        this.newRecord = false;
     }
 
     setDataGrid(dataGrid: GridComponent) {
-        this.dataGridSignal.set(dataGrid);
+        this.dataGrid = dataGrid;
     }
 
     getDataGrid() {
-        return this.dataGridSignal();
+        return this.dataGrid;
     }
 
     setViewOnly(viewOnly: boolean) {
-        this.viewOnlySignal.set(viewOnly);
+        this.viewOnly = viewOnly;
     }
 
     isViewOnly() {
-        return this.viewOnlySignal();
+        return this.viewOnly;
     }
 
     setRecordEdited(recordEdited: boolean) {
-        this.recordEditedSignal.set(recordEdited);
+        this.recordEdited = recordEdited;
     }
 
     isRecordEdited() {
-        return this.recordEditedSignal();
+        return this.recordEdited;
     }
 
     setNewRecord(newRecord: boolean) {
-        this.newRecordSignal.set(newRecord);
+        this.newRecord = newRecord;
     }
 
     isNewRecord() {
-        return this.newRecordSignal();
+        return this.newRecord;
     }
 
     clearQueryData(){
         this.queryData = {};
-        this.allOpenStatusSelected.set(false);
+        this.allOpenStatusSelected = false;
     }
 
 }

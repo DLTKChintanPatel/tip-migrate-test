@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild , input} from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AmReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amReportRequestDTO.model';
 import { BaseReportDTO } from 'src/sm_client/app/common/dataservice/dto/baseReportDTO.model';
@@ -41,7 +41,7 @@ export type EmailDataType = {
 })
 export class TipEmailReportComponent implements OnInit {
 
-  lang = input<any>();
+  @Input() vari: any[];
   @Output() reportSelectChoice = new EventEmitter<any>()
 
   @ViewChild('emailReport') emailReport: ElementRef;
@@ -53,8 +53,7 @@ export class TipEmailReportComponent implements OnInit {
   private emailClassAndParams: EmailClassParamsType;
 
   constructor(private angularDataService: AngularDataService,
-    private messageDialogBoxService: MessageDialogBoxService,
-    private cdr: ChangeDetectorRef) {
+    private messageDialogBoxService: MessageDialogBoxService) {
     this.userData = this.angularDataService.getUser().getUserData();
   }
 
@@ -63,7 +62,6 @@ export class TipEmailReportComponent implements OnInit {
 
   private initialize(emailData?: EmailDataType) {
     this.emailData = emailData ? emailData : {};
-    this.cdr.detectChanges();
   }
 
   async emailReportSendFunction() {
@@ -94,11 +92,11 @@ export class TipEmailReportComponent implements OnInit {
 
   private async validateInfoAndConfirmProceed(): Promise<boolean> {
     if (this.emailData.emailTo == null || this.emailData.emailTo == undefined || this.emailData.emailTo == "" || !this.validateEmails(this.emailData.emailTo)) {
-      this.messageDialogBoxService.show(this.lang().PLEASE_ENTER_VALID_EMAIL_STRING, this.enums.MESSAGE_DIALOG_BOX.OK);
+      this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_VALID_EMAIL_STRING, this.enums.MESSAGE_DIALOG_BOX.OK);
       return false;
     }
     if (this.emailData.emailCc != null && this.emailData.emailCc != undefined && this.emailData.emailCc != "" && !this.validateEmails(this.emailData.emailCc)) {
-      this.messageDialogBoxService.show(this.lang().PLEASE_ENTER_VALID_EMAIL_STRING, this.enums.MESSAGE_DIALOG_BOX.OK);
+      this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_VALID_EMAIL_STRING, this.enums.MESSAGE_DIALOG_BOX.OK);
       return false;
     }
 
@@ -106,7 +104,7 @@ export class TipEmailReportComponent implements OnInit {
     if (this.emailClassAndParams.listContainer) {
       const recordCount = this.getRecordCountFromListContainer(this.emailClassAndParams.emailParams, this.emailClassAndParams.listContainer);
       if (recordCount > 20) {
-        const response = await this.messageDialogBoxService.show(this.lang().REPORT_GENERATION_DELAY_CONFIRMATION, this.enums.MESSAGE_DIALOG_BOX.YESNO);
+        const response = await this.messageDialogBoxService.show(this.vari[0].REPORT_GENERATION_DELAY_CONFIRMATION, this.enums.MESSAGE_DIALOG_BOX.YESNO);
         if (response != this.enums.MESSAGE_DIALOG_BOX.YES) {
           return false;
         }
@@ -183,16 +181,15 @@ export class TipEmailReportComponent implements OnInit {
   }
 
   public openEmailReport(emailClassAndParams: EmailClassParamsType, emailData?: EmailDataType) {
+    showModal(this.emailReport.nativeElement)
     if (!emailClassAndParams.emailParams) {
       emailClassAndParams.emailParams = {}
     }
-    this.emailClassAndParams = emailClassAndParams;
-    this.initialize(emailData);
     if (!emailClassAndParams.emailClass) {
       hideModal(this.emailReport.nativeElement);
-      return;
     }
-    showModal(this.emailReport.nativeElement)
+    this.emailClassAndParams = emailClassAndParams;
+    this.initialize(emailData);
   }
 
   private getRecordCountFromListContainer(fields: any, listContainer: string): number {

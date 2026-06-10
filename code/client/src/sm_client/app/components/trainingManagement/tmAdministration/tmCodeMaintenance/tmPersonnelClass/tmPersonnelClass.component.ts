@@ -27,6 +27,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 })
 export class TmPersonnelClassComponent extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassService: TmPersonnelClassService;
+    vari: any[];
     domain: TmPersonnelClassDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -40,6 +41,7 @@ export class TmPersonnelClassComponent extends TmPersonnelClassCommonController 
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.tmPersonnelClassService = tmPersonnelClassService;
+        this.vari = this.angularDataService.returnLanguage();
         this.setScreenAccess();
     }
 
@@ -49,7 +51,9 @@ export class TmPersonnelClassComponent extends TmPersonnelClassCommonController 
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
     }
 
     triggerSave() {
@@ -78,7 +82,7 @@ export class TmPersonnelClassComponent extends TmPersonnelClassCommonController 
     }
 
     triggerDelete() {
-        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSegment();
@@ -132,8 +136,8 @@ export class TmPersonnelClassComponent extends TmPersonnelClassCommonController 
     }
 
     reactivateSegment() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().PERSONNEL_CLASS);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PERSONNEL_CLASS);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

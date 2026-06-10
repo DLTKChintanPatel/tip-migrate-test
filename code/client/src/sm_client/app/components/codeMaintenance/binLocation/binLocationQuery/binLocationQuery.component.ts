@@ -1,6 +1,6 @@
 'use strict';
 import { BinLocationCommonController } from '../BinLocationCommon.controller';
-import { Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -24,24 +24,15 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
 export class BinLocationQuery extends BinLocationCommonController implements OnInit, OnDestroy {
     binLocationQueryService: BinLocationQueryService;
     domain: BinLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-
-    // Signal properties
-    queryData = signal<any>({
-        binLocationCode: '',
-        binLocationCodeDesc: '',
-        usingChildren: false
-    });
-    active = signal<boolean>(true);
-
+   
     constructor(binLocationQueryService: BinLocationQueryService , angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-
+       
         super("binLocationQuery",angularDataService, navigationService, binLocationDomain, tipSharedService, router);
         this.binLocationQueryService = binLocationQueryService;
         this.domain = binLocationDomain;
@@ -54,13 +45,6 @@ export class BinLocationQuery extends BinLocationCommonController implements OnI
 
     ngOnInit(): void {
         super.onInit();
-        // Initialize signals from domain
-        this.queryData.set(this.domain.queryData || {
-            binLocationCode: '',
-            binLocationCodeDesc: '',
-            usingChildren: false
-        });
-        this.active.set(this.domain.active !== undefined ? this.domain.active : true);
     }
 
     ngOnDestroy(): void {
@@ -68,61 +52,27 @@ export class BinLocationQuery extends BinLocationCommonController implements OnI
     }
 
     clearQuery() {
-        // Reset signals to default values
-        this.queryData.set({
-            binLocationCode: '',
-            binLocationCodeDesc: '',
-            usingChildren: false
-        });
-        this.active.set(true);
-
-        // Sync with domain
-        this.domain.queryData = this.queryData();
-        this.domain.active = this.active();
+        this.domain.queryData = {};
+        this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
-    // Helper function to update query data properties
-    updateQueryDataProperty(property: string, value: any): void {
-        this.queryData.update(q => {
-            q[property] = value;
-            return q;
-        });
-    }
-
-    // Update active status
-    updateActiveStatus(value: boolean): void {
-        this.active.set(value);
-    }
-
-    // Generic update function for query data
-    onQueryDataChange(property: string, event: any, isCheckbox: boolean = false): void {
-        if (isCheckbox) {
-            this.updateQueryDataProperty(property, event.value);
-        } else {
-            this.updateQueryDataProperty(property, event);
-        }
-    }
-
-    queryDataClicked() {
-        // Sync signals to domain before API call
-        this.domain.queryData = this.queryData();
-        this.domain.active = this.active();
-
+    queryData() {
         let params = {
-            "binLocationCode":     this.queryData().binLocationCode,
-            "binLocationCodeDesc": this.queryData().binLocationCodeDesc,
-            "rStatus":             this.active() == true ? "A" : "I",
+            "binLocationCode":     this.domain.queryData.binLocationCode,
+            "binLocationCodeDesc": this.domain.queryData.binLocationCodeDesc,
+            "rStatus":             this.domain.active == true ? "A" : "I",
             "businessUnit":        this.userData.businessUnit,
-            "queryLbu":            this.queryData().usingChildren
+            "queryLbu":            this.domain.queryData.usingChildren
         };
         this.binLocationQueryService.getBinLocationList( params )
             .subscribe( data => {
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {});
                 } else {
-                    this.domain.originalGridData.set(data.binRecordList);
+                    this.domain.originalGridData = data.binRecordList;
                     this.domain.currentRecordIndex = null;
-                    this.domain.currentSelectedRecord.set({});
+                    this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
                     this.navToListTab();
                 }
