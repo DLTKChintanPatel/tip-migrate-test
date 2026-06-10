@@ -18,7 +18,7 @@
             [results]="partGroupClauseCodeRelationListData" 
             [stateGenericName]="partGroupClauseCodeRelationListGenericName"
             [gridHelper]="partGroupClauseCodeRelationGridHelper"
-            [lang]="vari[0]"
+            [lang]="lang()"
         >
         </tip-grid>
         </div>
@@ -26,7 +26,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" attr.title="{{vari[0].CLAUSE_ID_NOTES}}">{{vari[0].CLAUSE_ID_NOTES}}</label>
+                <label class="wrap-lablel" attr.title="{{lang().CLAUSE_ID_NOTES}}">{{lang().CLAUSE_ID_NOTES}}</label>
             </div>
         </div>
     </div>
@@ -35,10 +35,10 @@
             <dx-html-editor id='partGroupClauseCodeRelationHTMLEditor1' #clauseCodeNotesContainer
                 [(value)]="clauseCodeCommentsModel"
                 [readOnly]="true"
-                (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"
+                (onFocusIn)="helpModalListener(lang().COMMENTS_GLOBAL, 'Comments_Global')"
             ></dx-html-editor>
             <tip-attachment-bar #clauseCodeToolbar
-                [vari]="vari"
+                [lang]="lang()"
                 [(settings)]="clauseCodeAttachmentSettings"
              >
              </tip-attachment-bar>

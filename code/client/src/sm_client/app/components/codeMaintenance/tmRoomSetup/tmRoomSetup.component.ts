@@ -29,7 +29,6 @@ import { CommonModule } from '@angular/common';
 export class TmRoomSetup extends BaseComponentController implements OnInit, OnDestroy{
     tmRoomSetupService: TmRoomSetupService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: TmRoomSetupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -45,12 +44,9 @@ export class TmRoomSetup extends BaseComponentController implements OnInit, OnDe
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.tmRoomSetupService = tmRoomSetupService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     ngOnInit(): void {
@@ -63,8 +59,8 @@ export class TmRoomSetup extends BaseComponentController implements OnInit, OnDe
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].TRAINING_ROOM_SETUP);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().TRAINING_ROOM_SETUP);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

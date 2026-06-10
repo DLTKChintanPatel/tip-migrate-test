@@ -27,7 +27,6 @@ import { FormsModule } from '@angular/forms';
 export class AmAuditTypeToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
     amAuditTypeToCommonRelationService: AmAuditTypeToCommonRelationService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AmAuditTypeToCommonRelationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -39,7 +38,6 @@ export class AmAuditTypeToCommonRelation extends BaseComponentController impleme
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.amAuditTypeToCommonRelationService = amAuditTypeToCommonRelationService;
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

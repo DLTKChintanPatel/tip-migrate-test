@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, viewChild, effect, ChangeDetectionStrategy, signal} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,6 +16,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     selector: 'spc-parameters-control',
     templateUrl: './spcParametersControl.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -27,14 +28,19 @@ export class SpcParametersControl extends SpcParametersCommonController implemen
     domain: SpcParametersDomain;
     loginIdFor: string;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(e);
-    }
+    loginIdFindFormComponent = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
 
     constructor(spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService, protected router: Router) {
         super("spcParametersControl", spcParametersDomain, tipSharedService, router);
         this.domain = spcParametersDomain;
+
+        // Set up effect to call componentSetter when viewChild is available
+        effect(() => {
+            const component = this.loginIdFindFormComponent();
+            if (component) {
+                this.loginIdFindForm.componentSetter(component);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -62,5 +68,19 @@ export class SpcParametersControl extends SpcParametersCommonController implemen
 
     isActiveControlRulesFieldDisabled() {
         return this.isFieldReadOnly() || this.domain.currentSelectedRecord.activateControlRules == "F";
+    }
+
+    // Helper functions for signal-based updates
+    updateControlProperty(property: string, value: any): void {
+        this.domain.currentSelectedRecord[property] = value;
+        this.domain.recordEdited = true;
+    }
+
+    onCheckboxChange(property: string, event: any): void {
+        this.updateControlProperty(property, event);
+    }
+
+    onTextInputChange(property: string, event: any): void {
+        this.updateControlProperty(property, event);
     }
 }

@@ -26,7 +26,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 })
 export class AssetClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AssetClassificationDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -38,7 +37,6 @@ export class AssetClassificationQuery extends BaseComponentController implements
         this.angularDataService = angularDataService;
         this.domain = assetClassificationDomain;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -62,7 +60,7 @@ export class AssetClassificationQuery extends BaseComponentController implements
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'assetClassificationList: ', data );
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     data.gtToolClassList.forEach(gToolClass => gToolClass.RStatus = gToolClass.status);

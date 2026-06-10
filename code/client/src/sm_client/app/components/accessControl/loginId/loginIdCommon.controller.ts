@@ -33,17 +33,15 @@ export class LoginIdCommonController extends BaseComponentController {
     constructor(name: string, public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService, router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
-        this.domain.isScreenReadOnly = false;
+        this.domain.isScreenReadOnly.set(false);
         this.domain.allAttachmentBarComponents = [];
         this.domain.cantAddNewLoginId = !(this.userCanEditPage('ACfrmLoginIdSetup318') && this.userCanEditPage('ACtsFormView319') && this.userCanEditPage('ACtsAccessControlPrivileges319') && this.userCanEditPage('ACtsSecurityGroups319'));
         this.hasSavedAttachmentBars = false;
 
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.loginIdService.returnLanguage();
-        });
+
 
         if (this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V" || this.domain.showingInactiveRecords) {
-            this.domain.isScreenReadOnly = true;
+            this.domain.isScreenReadOnly.set(true);
         }
 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'BUSINESS_UNIT_CHANGED', () => {
@@ -76,15 +74,15 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     loadLoginIdDetails() {
-        if (this.domain.isCreatingNew == false && ((this.domain.currentSelectedLoginIdRecord && this.domain.currentSelectedLoginIdRecord.loginid) || (this.domain.headerData && this.domain.headerData.loginid))) {
+        const currentRecord = this.domain.currentSelectedLoginIdRecord();
+        if (this.domain.isCreatingNew() == false && ((currentRecord && currentRecord.loginid) || (this.domain.headerData && this.domain.headerData.loginid))) {
             this.domain.addedCountryCodeList = [];
             this.domain.deletedCountryCodeList = [];
             this.domain.addedAssociationList = [];
             this.domain.deletedAssociationList = [];
-            this.domain.securityGroupGridData = [];
-            const loginid = this.domain.currentSelectedLoginIdRecord &&
-                        this.domain.currentSelectedLoginIdRecord.loginid ?
-                        this.domain.currentSelectedLoginIdRecord.loginid :
+            this.domain.securityGroupGridData.set([]);
+            const loginid = currentRecord && currentRecord.loginid ?
+                        currentRecord.loginid :
                         this.domain.headerData.loginid;
             let params = {
                 "loginid": loginid
@@ -92,23 +90,23 @@ export class LoginIdCommonController extends BaseComponentController {
 
            return firstValueFrom(this.loginIdService.getLoginIdData(params)).then(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.currentSelectedLoginIdDetail = data.acIds;
+                    this.domain.currentSelectedLoginIdDetail.set(data.acIds);
                     // Legacy convention for no business unit is three question marks
                     this.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
-                    this.domain.digitalSignatureAttachmentSettings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
+                    this.domain.digitalSignatureAttachmentSettings.attachmentGrp = data.acIds.attachmentGrpSignature;
                     this.convertLoginIdDetailsData();
                     this.triggerDisablePersonnelId();
-                    this.domain.preserveCurrentSelectedLoginIdDetail = lodash.cloneDeep(this.domain.currentSelectedLoginIdDetail);
-                    this.domain.loginIdCountryCodeGridData = data.countryCodeList;
-                    this.domain.preserveLoginIdCountryCodeGridData = lodash.cloneDeep(this.domain.loginIdCountryCodeGridData);
-                    this.domain.loginIdAssociationGridData = data.associationList;
-                    this.domain.preserveLoginIdAssociationGridData = lodash.cloneDeep(this.domain.loginIdAssociationGridData);
-                    this.domain.currentBusinessUnitDetail = data.currentBusinessUnit ? data.currentBusinessUnit : {};
+                    this.domain.preserveCurrentSelectedLoginIdDetail = lodash.cloneDeep(this.domain.currentSelectedLoginIdDetail());
+                    this.domain.loginIdCountryCodeGridData.set(data.countryCodeList);
+                    this.domain.preserveLoginIdCountryCodeGridData = lodash.cloneDeep(data.countryCodeList);
+                    this.domain.loginIdAssociationGridData.set(data.associationList);
+                    this.domain.preserveLoginIdAssociationGridData = lodash.cloneDeep(data.associationList);
+                    this.domain.currentBusinessUnitDetail.set(data.currentBusinessUnit ? data.currentBusinessUnit : {});
                     this.convertCurrentBusinessUnitDetailData();
-                    this.domain.preserveCurrentBusinessUnitDetail = lodash.cloneDeep(this.domain.currentBusinessUnitDetail);
+                    this.domain.preserveCurrentBusinessUnitDetail = lodash.cloneDeep(this.domain.currentBusinessUnitDetail());
                     this.loadLoginIdCommentText();
                     this.loadCurrentBusinessUnitCommentText();
                     this.getDigitalSignatureImage();
@@ -122,31 +120,32 @@ export class LoginIdCommonController extends BaseComponentController {
 
     loadSecurityGroupList() {
         let params = {
-            "loginId": this.domain.currentSelectedLoginIdRecord.loginid
+            "loginId": this.domain.currentSelectedLoginIdRecord().loginid
         };
         this.loginIdService.getSecurityGroupListDataForLoginId(params).subscribe(data => {
             if (data.securityGroupList) {
                 data.securityGroupList = data.securityGroupList.map(row => {
-                    row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
+                    row.securityDesc = this.lang()[row.securityDesc] ? this.lang()[row.securityDesc] : row.securityDesc;
                     // row.allowMaintainPublicGrids = (row.allowMaintainPublicGrids == 'T') ? true : false; // to do
                     return row;
                 });
-                this.domain.securityGroupGridData = data.securityGroupList;
+                this.domain.securityGroupGridData.set(data.securityGroupList);
             } else {
-                this.domain.securityGroupGridData = [];
+                this.domain.securityGroupGridData.set([]);
             }
         });
     }
 
        getDigitalSignatureImage() {
-        if (this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature) {
+        const detail = this.domain.currentSelectedLoginIdDetail();
+        if (detail.attachmentGrpSignature) {
             let params: AttachmentRequestDTO = {
                 "moduleType":    'AC',
                 "rStatus":       'A',
                 "businessUnit":  "???",
                 "atSn":          0,
                 "atRev":         0,
-                "attachmentGrp": this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature
+                "attachmentGrp": detail.attachmentGrpSignature
             };
 
             this.loginIdService.getAdhocAttachment(params).subscribe(result => {
@@ -165,9 +164,9 @@ export class LoginIdCommonController extends BaseComponentController {
 
     setMenuItemAccess(menuItem: string) {
         if (this.userCanEditPage(menuItem)) {
-            this.domain.isScreenReadOnly = false;
+            this.domain.isScreenReadOnly.set(false);
         } else {
-            this.domain.isScreenReadOnly = true;
+            this.domain.isScreenReadOnly.set(true);
         }
     }
 
@@ -211,20 +210,20 @@ export class LoginIdCommonController extends BaseComponentController {
         }
     }
       allowPrev() {
-      return (this.domain.isEditMode === false &&
-              this.domain.isCreatingNew === false &&
-              !this.domain.dataChanged);
+      return (this.domain.isEditMode() === false &&
+              this.domain.isCreatingNew() === false &&
+              !this.domain.dataChanged());
   }
     allowNext() {
-      return (this.domain.isEditMode === false &&
-              this.domain.isCreatingNew === false &&
-              !this.domain.dataChanged);
+      return (this.domain.isEditMode() === false &&
+              this.domain.isCreatingNew() === false &&
+              !this.domain.dataChanged());
     }
     createNewLoginId() {
         this.clearHeaderInfo();
-        this.domain.dataChanged = true;
+        this.domain.dataChanged.set(true);
          this.domain.recordCreationInProcess = true;
-        this.domain.currentSelectedLoginIdDetail = {
+        this.domain.currentSelectedLoginIdDetail.set({
             "dfltBusinessUnit":     this.userData.businessUnit,
             "chgPwNextLoginValue":  false,
             "receiveAmEmailValue":  false,
@@ -243,13 +242,13 @@ export class LoginIdCommonController extends BaseComponentController {
             "receiveSfeEmailValue": false,
             "primarySecGroup":      null,
             "rStatus":              "A"
-        };
+        });
 
-        this.domain.currentBusinessUnitDetail = this.createNewBusinessUnit();
+        this.domain.currentBusinessUnitDetail.set(this.createNewBusinessUnit());
         this.domain.currentBusinessUnitDataModified = true;
-        this.domain.securityGroupGridData = [];
-        this.domain.loginIdCountryCodeGridData = [];
-        this.domain.loginIdAssociationGridData = [];
+        this.domain.securityGroupGridData.set([]);
+        this.domain.loginIdCountryCodeGridData.set([]);
+        this.domain.loginIdAssociationGridData.set([]);
         this.domain.addedAssociationList = [];
         this.domain.deletedAssociationList = [];
         this.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
@@ -257,8 +256,8 @@ export class LoginIdCommonController extends BaseComponentController {
         this.getDigitalSignatureImage();
         this.navigate(["/app/accesscontrol/loginid/loginiddetails"]).then(success => {
             if (success) {
-                this.domain.isCreatingNew = true;
-                this.domain.isEditMode = true;
+                this.domain.isCreatingNew.set(true);
+                this.domain.isEditMode.set(true);
                 this.domain.personnelIdLocked = false;
                 this.triggerDisablePersonnelId();
             }
@@ -300,20 +299,24 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     saveData() {
-        if ((!this.domain.securityGroupGridData || !this.domain.securityGroupGridData.length) && (this.domain.currentBusinessUnitDetail && this.domain.currentBusinessUnitDetail.allowBuAccessValue == true)) {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_VALID_SECURITY_GROUP_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
+        const securityGroupData = this.domain.securityGroupGridData();
+        const currentBusinessUnit = this.domain.currentBusinessUnitDetail();
+        const currentDetail = this.domain.currentSelectedLoginIdDetail();
+
+        if ((!securityGroupData || !securityGroupData.length) && (currentBusinessUnit && currentBusinessUnit.allowBuAccessValue == true)) {
+            this.tipSharedService.messageDialogBoxService.show(this.lang().PLEASE_ENTER_A_VALID_SECURITY_GROUP_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        if (this.userData.businessUnitObj.activateTmPm == "T" && this.isNullOrEmpty(this.domain.currentSelectedLoginIdDetail.personnelId)) {
+        if (this.userData.businessUnitObj.activateTmPm == "T" && this.isNullOrEmpty(currentDetail.personnelId)) {
             this.promptCreatingPersonnelIdBasedOnLoginIdInfo();
         } else {
             this.proceedSavingData();
         }
-        this.domain.dataChanged = false;
+        this.domain.dataChanged.set(false);
     }
 
     promptCreatingPersonnelIdBasedOnLoginIdInfo() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].CREATE_PERSONNEL_MASTER_BASED_ON_LOGIN_ID_INFORMATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.lang().CREATE_PERSONNEL_MASTER_BASED_ON_LOGIN_ID_INFORMATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.createPersonnelRecord = true;
                 this.proceedSavingData();
@@ -331,7 +334,7 @@ export class LoginIdCommonController extends BaseComponentController {
                 });
             });
         }
-        if (!this.domain.isCreatingNew) {
+        if (!this.domain.isCreatingNew()) {
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.domain.dispatchEvent('LOGIN_ID_SAVE_CHANGES');
             });
@@ -345,28 +348,31 @@ export class LoginIdCommonController extends BaseComponentController {
         let associationToAdd = null;
         let associationToDelete = null;
         let currentBusinessUnitToSave = null;
-          if (this.domain.isCreatingNew) {
+          if (this.domain.isCreatingNew()) {
             this.domain.isGridUninitializedAfterRecordCreation = true;
             }
         if (this.domain.loginIdDataModified || this.createPersonnelRecord) {
-            this.domain.currentSelectedLoginIdDetail.chgPwNextLogin = this.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue == true ? 'T' : 'F';
+            const currentDetail = this.domain.currentSelectedLoginIdDetail();
+            this.domain.currentSelectedLoginIdDetail.update(detail => ({
+                ...detail,
+                chgPwNextLogin: currentDetail.chgPwNextLoginValue == true ? 'T' : 'F',
+                receiveAmEmail: currentDetail.receiveAmEmailValue == true ? 'T' : 'F',
+                receiveCaEmail: currentDetail.receiveCaEmailValue == true ? 'T' : 'F',
+                receiveChEmail: currentDetail.receiveChEmailValue == true ? 'T' : 'F',
+                receiveDmEmail: currentDetail.receiveDmEmailValue == true ? 'T' : 'F',
+                receiveNcEmail: currentDetail.receiveNcEmailValue == true ? 'T' : 'F',
+                receiveRiEmail: currentDetail.receiveRiEmailValue == true ? 'T' : 'F',
+                receiveSprEmail: currentDetail.receiveSprEmailValue == true ? 'T' : 'F',
+                receiveTmEmail: currentDetail.receiveTmEmailValue == true ? 'T' : 'F',
+                receiveGtEmail: currentDetail.receiveGtEmailValue == true ? 'T' : 'F',
+                receiveFmeEmail: currentDetail.receiveFmeEmailValue == true ? 'T' : 'F',
+                receiveRskEmail: currentDetail.receiveRskEmailValue == true ? 'T' : 'F',
+                receiveCmEmail: currentDetail.receiveCmEmailValue == true ? 'T' : 'F',
+                receiveApqEmail: currentDetail.receiveApqEmailValue == true ? 'T' : 'F',
+                receiveSfeEmail: currentDetail.receiveSfeEmailValue == true ? 'T' : 'F'
+            }));
 
-            this.domain.currentSelectedLoginIdDetail.receiveAmEmail = this.domain.currentSelectedLoginIdDetail.receiveAmEmailValue == true ? 'T' : 'F';
-            this.domain.currentSelectedLoginIdDetail.receiveCaEmail = this.domain.currentSelectedLoginIdDetail.receiveCaEmailValue == true ? 'T' : 'F';
-            this.domain.currentSelectedLoginIdDetail.receiveChEmail = this.domain.currentSelectedLoginIdDetail.receiveChEmailValue == true ? 'T' : 'F';
-            this.domain.currentSelectedLoginIdDetail.receiveDmEmail = this.domain.currentSelectedLoginIdDetail.receiveDmEmailValue == true ? 'T' : 'F';
-            this.domain.currentSelectedLoginIdDetail.receiveNcEmail = this.domain.currentSelectedLoginIdDetail.receiveNcEmailValue == true ? 'T' : 'F';
-            this.domain.currentSelectedLoginIdDetail.receiveRiEmail = this.domain.currentSelectedLoginIdDetail.receiveRiEmailValue == true ? 'T' : 'F';
-            this.domain.currentSelectedLoginIdDetail.receiveSprEmail = this.domain.currentSelectedLoginIdDetail.receiveSprEmailValue == true ? 'T' : 'F';
-            this.domain.currentSelectedLoginIdDetail.receiveTmEmail = this.domain.currentSelectedLoginIdDetail.receiveTmEmailValue == true ? 'T' : 'F';
-            this.domain.currentSelectedLoginIdDetail.receiveGtEmail = this.domain.currentSelectedLoginIdDetail.receiveGtEmailValue == true ? 'T' : 'F';
-            this.domain.currentSelectedLoginIdDetail.receiveFmeEmail = this.domain.currentSelectedLoginIdDetail.receiveFmeEmailValue == true ? 'T' : 'F';
-            this.domain.currentSelectedLoginIdDetail.receiveRskEmail = this.domain.currentSelectedLoginIdDetail.receiveRskEmailValue == true ? 'T' : 'F';
-            this.domain.currentSelectedLoginIdDetail.receiveCmEmail = this.domain.currentSelectedLoginIdDetail.receiveCmEmailValue == true ? 'T' : 'F';
-            this.domain.currentSelectedLoginIdDetail.receiveApqEmail = this.domain.currentSelectedLoginIdDetail.receiveApqEmailValue == true ? 'T' : 'F';
-            this.domain.currentSelectedLoginIdDetail.receiveSfeEmail = this.domain.currentSelectedLoginIdDetail.receiveSfeEmailValue == true ? 'T' : 'F';
-
-            acIdsToSave = this.domain.currentSelectedLoginIdDetail;
+            acIdsToSave = this.domain.currentSelectedLoginIdDetail();
         }
 
         if (this.domain.countryCodeDataModified && this.domain.addedCountryCodeList.length > 0) {
@@ -386,43 +392,49 @@ export class LoginIdCommonController extends BaseComponentController {
         }
 
         if (this.domain.currentBusinessUnitDataModified) {
-            this.domain.currentBusinessUnitDetail.amTrace = this.domain.currentBusinessUnitDetail.amTraceValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.caTrace = this.domain.currentBusinessUnitDetail.caTraceValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.ipTrace = this.domain.currentBusinessUnitDetail.ipTraceValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.gtTrace = this.domain.currentBusinessUnitDetail.gtTraceValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.ncTrace = this.domain.currentBusinessUnitDetail.ncTraceValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.riTrace = this.domain.currentBusinessUnitDetail.riTraceValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.snTrace = this.domain.currentBusinessUnitDetail.snTraceValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.spcTrace = this.domain.currentBusinessUnitDetail.spcTraceValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.srTrace = this.domain.currentBusinessUnitDetail.srTraceValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.chTrace = this.domain.currentBusinessUnitDetail.chTraceValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.tmTrace = this.domain.currentBusinessUnitDetail.tmTraceValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.acTrace = this.domain.currentBusinessUnitDetail.acTraceValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.dmTrace = this.domain.currentBusinessUnitDetail.dmTraceValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.psTrace = this.domain.currentBusinessUnitDetail.psTraceValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.sprTrace = this.domain.currentBusinessUnitDetail.sprTraceValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.sfeTrace = this.domain.currentBusinessUnitDetail.sfeTraceValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.showPartCost = this.domain.currentBusinessUnitDetail.showPartCostValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.printPartCost = this.domain.currentBusinessUnitDetail.printPartCostValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.allowBuAccess = this.domain.currentBusinessUnitDetail.allowBuAccessValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.webAdministrator = this.domain.currentBusinessUnitDetail.webAdministratorValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.mdAccess = this.domain.currentBusinessUnitDetail.mdAccessValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.tcmAccess = this.domain.currentBusinessUnitDetail.tcmAccessValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.apqAccess = this.domain.currentBusinessUnitDetail.apqAccessValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.rskAccess = this.domain.currentBusinessUnitDetail.rskAccessValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.fmeAccess = this.domain.currentBusinessUnitDetail.fmeAccessValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.dmViewerOnly = this.domain.currentBusinessUnitDetail.dmViewerOnlyValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.cmAccess = this.domain.currentBusinessUnitDetail.cmAccessValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.programCodeAccess = this.domain.currentBusinessUnitDetail.programCodeAccess ? this.domain.currentBusinessUnitDetail.programCodeAccess : 'D';
-            currentBusinessUnitToSave = lodash.cloneDeep(this.domain.currentBusinessUnitDetail);
+            const currentBusinessUnit = this.domain.currentBusinessUnitDetail();
+            this.domain.currentBusinessUnitDetail.update(detail => ({
+                ...detail,
+                amTrace: currentBusinessUnit.amTraceValue == true ? 'T' : 'F',
+                caTrace: currentBusinessUnit.caTraceValue == true ? 'T' : 'F',
+                ipTrace: currentBusinessUnit.ipTraceValue == true ? 'T' : 'F',
+                gtTrace: currentBusinessUnit.gtTraceValue == true ? 'T' : 'F',
+                ncTrace: currentBusinessUnit.ncTraceValue == true ? 'T' : 'F',
+                riTrace: currentBusinessUnit.riTraceValue == true ? 'T' : 'F',
+                snTrace: currentBusinessUnit.snTraceValue == true ? 'T' : 'F',
+                spcTrace: currentBusinessUnit.spcTraceValue == true ? 'T' : 'F',
+                srTrace: currentBusinessUnit.srTraceValue == true ? 'T' : 'F',
+                chTrace: currentBusinessUnit.chTraceValue == true ? 'T' : 'F',
+                tmTrace: currentBusinessUnit.tmTraceValue == true ? 'T' : 'F',
+                acTrace: currentBusinessUnit.acTraceValue == true ? 'T' : 'F',
+                dmTrace: currentBusinessUnit.dmTraceValue == true ? 'T' : 'F',
+                psTrace: currentBusinessUnit.psTraceValue == true ? 'T' : 'F',
+                sprTrace: currentBusinessUnit.sprTraceValue == true ? 'T' : 'F',
+                sfeTrace: currentBusinessUnit.sfeTraceValue == true ? 'T' : 'F',
+                showPartCost: currentBusinessUnit.showPartCostValue == true ? 'T' : 'F',
+                printPartCost: currentBusinessUnit.printPartCostValue == true ? 'T' : 'F',
+                allowBuAccess: currentBusinessUnit.allowBuAccessValue == true ? 'T' : 'F',
+                webAdministrator: currentBusinessUnit.webAdministratorValue == true ? 'T' : 'F',
+                mdAccess: currentBusinessUnit.mdAccessValue == true ? 'T' : 'F',
+                tcmAccess: currentBusinessUnit.tcmAccessValue == true ? 'T' : 'F',
+                apqAccess: currentBusinessUnit.apqAccessValue == true ? 'T' : 'F',
+                rskAccess: currentBusinessUnit.rskAccessValue == true ? 'T' : 'F',
+                fmeAccess: currentBusinessUnit.fmeAccessValue == true ? 'T' : 'F',
+                dmViewerOnly: currentBusinessUnit.dmViewerOnlyValue == true ? 'T' : 'F',
+                cmAccess: currentBusinessUnit.cmAccessValue == true ? 'T' : 'F',
+                programCodeAccess: currentBusinessUnit.programCodeAccess ? currentBusinessUnit.programCodeAccess : 'D'
+            }));
+            currentBusinessUnitToSave = lodash.cloneDeep(this.domain.currentBusinessUnitDetail());
 
             if (currentBusinessUnitToSave.restrictCustomer) {
                 this.angularDataService.addMRUEntry('customerNumberMRU', currentBusinessUnitToSave.restrictCustomer);
             }
         }
 
+        const currentDetail = this.domain.currentSelectedLoginIdDetail();
+        const currentBusinessUnit = this.domain.currentBusinessUnitDetail();
         let param: SaveLoginIdRequestDTO = {
-            "loginid":                     this.domain.currentSelectedLoginIdDetail.loginid,
+            "loginid":                     currentDetail.loginid,
             "acIds":                       acIdsToSave,
             "addedCountryCodeList":        countryCodeToAdd,
             "deletedCountryCodeList":      countryCodeToDelete,
@@ -431,11 +443,12 @@ export class LoginIdCommonController extends BaseComponentController {
             "currentBusinessUnit":         currentBusinessUnitToSave,
             "isPersonnelIdRecordModified": this.isPersonnelIdRecordModified,
             "createPersonnelRecord":       this.createPersonnelRecord,
-            "businessUnit":                this.domain.currentBusinessUnitDetail.businessUnit
+            "businessUnit":                currentBusinessUnit.businessUnit
         };
 
-        if (this.domain.isCreatingNew) {
-            param.securityGroups = this.domain.securityGroupGridData.map(item => Object.assign({}, item, {
+        if (this.domain.isCreatingNew()) {
+            const securityGroupData = this.domain.securityGroupGridData();
+            param.securityGroups = securityGroupData.map(item => Object.assign({}, item, {
                 "allowMaintainPublicGrids": item.allowMaintainPublicGrids ? 'T' : 'F'
             }));
         }
@@ -456,23 +469,24 @@ export class LoginIdCommonController extends BaseComponentController {
             'receiveSfeEmailValue'
         ];
         let emailAbsent = false;
-        if (!this.domain.currentSelectedLoginIdDetail.email) {
+        const loginIdDetail = this.domain.currentSelectedLoginIdDetail();
+        if (!loginIdDetail.email) {
             receiveEmailCheckboxes.forEach(item => {
-                emailAbsent = emailAbsent || this.domain.currentSelectedLoginIdDetail[item];
+                emailAbsent = emailAbsent || loginIdDetail[item];
             });
         }
 
-        if (!this.domain.currentSelectedLoginIdDetail.loginid) {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_LOGIN_ID_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
+        if (!loginIdDetail.loginid) {
+            this.tipSharedService.messageDialogBoxService.show(this.lang().PLEASE_ENTER_A_LOGIN_ID_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (emailAbsent) {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].EMAIL_ABSENT_FOR_RECEIVE_EMAIL_MESSAGE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.lang().EMAIL_ABSENT_FOR_RECEIVE_EMAIL_MESSAGE, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
            
             this.loginIdService.saveOrUpdateLoginId(param).subscribe(data => {
                 if (data.message) {
                     let message = data.message.split(":")[0];
                     let erroneousTab = data.message.split(":").length > 1 ? data.message.split(":")[1] : null;
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     if (message === "LOGIN_ID_REACTIVATE_CONFIRM") {
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
@@ -495,7 +509,7 @@ export class LoginIdCommonController extends BaseComponentController {
                                                          ',' + item.associationType +
                                                          ',' + item.association;
                         } else {
-                            this.warningMessage = this.vari[0].MULTIPLE_DUPLICATE_ASSOCIATION;
+                            this.warningMessage = this.lang().MULTIPLE_DUPLICATE_ASSOCIATION;
                             for (var i = 0; i < data.duplicateAssociations.length; i++) {
                                 var currentItem = data.duplicateAssociations[i];
                                 duplicateAssociationsData += currentItem.loginid +
@@ -513,25 +527,27 @@ export class LoginIdCommonController extends BaseComponentController {
                     }
                 } else {
                     if (data.acIds) {
-                        this.domain.currentSelectedLoginIdDetail = data.acIds;
+                        this.domain.currentSelectedLoginIdDetail.set(data.acIds);
                         this.convertLoginIdDetailsData();
-                        this.domain.preserveCurrentSelectedLoginIdDetail = lodash.cloneDeep( this.domain.currentSelectedLoginIdDetail );
+                        this.domain.preserveCurrentSelectedLoginIdDetail = lodash.cloneDeep( this.domain.currentSelectedLoginIdDetail() );
                         this.loadLoginIdCommentText();
                     }
                     if (data.currentBusinessUnit) {
-                        this.domain.currentBusinessUnitDetail = data.currentBusinessUnit;
+                        this.domain.currentBusinessUnitDetail.set(data.currentBusinessUnit);
                         this.convertCurrentBusinessUnitDetailData();
-                        this.domain.preserveCurrentBusinessUnitDetail = lodash.cloneDeep(this.domain.currentBusinessUnitDetail);
+                        this.domain.preserveCurrentBusinessUnitDetail = lodash.cloneDeep(this.domain.currentBusinessUnitDetail());
                         this.loadCurrentBusinessUnitCommentText();
                     }
-                    if (!this.domain.loginIdGridData.some(item => item.loginid === this.domain.currentSelectedLoginIdDetail.loginid)) {
+                    const gridData = this.domain.loginIdGridData();
+                    const currentDetail = this.domain.currentSelectedLoginIdDetail();
+                    if (!gridData.some(item => item.loginid === currentDetail.loginid)) {
                         this.insertNewLoginIdIntoList();
                     }
-                    if (this.domain.isCreatingNew) {
+                    if (this.domain.isCreatingNew()) {
                         if (!this.userData.samlUser || this.userData.samlUser != true) {
                             this.domain.dispatchEvent('MODIFY_PASSWORD');
                         }
-                        this.domain.isCreatingNew = false;
+                        this.domain.isCreatingNew.set(false);
                         this.domain.dispatchEvent("REFRESH_SECURITY_GROUP_DATA");
                     }
                     this.domain.addedCountryCodeList = [];
@@ -542,7 +558,7 @@ export class LoginIdCommonController extends BaseComponentController {
                     this.isPersonnelIdRecordModified = null;
                     this.createPersonnelRecord = false;
                     this.domain.personnelIdLocked = true;
-                    this.domain.preserveLoginIdAssociationGridData = lodash.cloneDeep(this.domain.loginIdAssociationGridData);
+                    this.domain.preserveLoginIdAssociationGridData = lodash.cloneDeep(this.domain.loginIdAssociationGridData());
                     this.updateDmWhereUsedList();
                     this.triggerDisablePersonnelId();
                 }
@@ -554,32 +570,35 @@ export class LoginIdCommonController extends BaseComponentController {
 
     insertNewLoginIdIntoList() {
         let tempLoginIdRecord = null;
-        if (this.domain.currentBusinessUnitDetail) {
+        const currentBusinessUnit = this.domain.currentBusinessUnitDetail();
+        const currentDetail = this.domain.currentSelectedLoginIdDetail();
+        if (currentBusinessUnit) {
             tempLoginIdRecord = {
-                ...this.domain.currentSelectedLoginIdDetail,
-                "supervisor":               this.domain.currentBusinessUnitDetail.supervisor,
-                "businessUnit":             this.domain.currentBusinessUnitDetail.businessUnit,
-                "departmentNum":            this.domain.currentBusinessUnitDetail.deptNum,
-                "restrictAccessToCustomer": this.domain.currentBusinessUnitDetail.restrictCustomer,
-                "customerName":             this.domain.currentBusinessUnitDetail.restrictCustomerName,
-                "workShift":                this.domain.currentBusinessUnitDetail.workShift,
-                "showPartCost":             this.domain.currentBusinessUnitDetail.printPartCost,
-                "printPartCost":            this.domain.currentBusinessUnitDetail.showPartCost
+                ...currentDetail,
+                "supervisor":               currentBusinessUnit.supervisor,
+                "businessUnit":             currentBusinessUnit.businessUnit,
+                "departmentNum":            currentBusinessUnit.deptNum,
+                "restrictAccessToCustomer": currentBusinessUnit.restrictCustomer,
+                "customerName":             currentBusinessUnit.restrictCustomerName,
+                "workShift":                currentBusinessUnit.workShift,
+                "showPartCost":             currentBusinessUnit.printPartCost,
+                "printPartCost":            currentBusinessUnit.showPartCost
             };
         } else {
             tempLoginIdRecord = {
-                ...this.domain.currentSelectedLoginIdDetail
+                ...currentDetail
             };
         }
 
-        this.domain.currentSelectedLoginIdRecord = tempLoginIdRecord;
-        this.domain.loginIdGridData.push(this.domain.currentSelectedLoginIdRecord);
-        this.domain.currentLoginIdGridResults.push(this.domain.currentSelectedLoginIdRecord);
-        this.domain.currentRecordIndex = this.domain.loginIdGridData.length - 1;
+        this.domain.currentSelectedLoginIdRecord.set(tempLoginIdRecord);
+        const recordToAdd = this.domain.currentSelectedLoginIdRecord();
+        this.domain.loginIdGridData.update(data => [...data, recordToAdd]);
+        this.domain.currentLoginIdGridResults.push(recordToAdd);
+        this.domain.currentRecordIndex = this.domain.loginIdGridData().length - 1;
     }
 
     deleteData() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.activateOrDeleteLoginId.call(this);
@@ -588,7 +607,7 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     reactivateLoginId() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].LOGIN_ID_REACTIVATE_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(this.lang().LOGIN_ID_REACTIVATE_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.activateOrDeleteLoginId.call(this);
@@ -597,64 +616,64 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     activateDuplicateLoginIdRecord() {
-  
-        if (this.domain.currentSelectedLoginIdDetail != null && this.domain.currentSelectedLoginIdDetail.loginid) {
+        const currentDetail = this.domain.currentSelectedLoginIdDetail();
+        if (currentDetail != null && currentDetail.loginid) {
             let params: DeleteLoginIdRequestDTO = {
-                "loginid": this.domain.currentSelectedLoginIdDetail.loginid
+                "loginid": currentDetail.loginid
             };
             this.loginIdService.activateOrDeleteLoginId(params).subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.currentSelectedLoginIdDetail = data.acIds;
-                    this.domain.currentBusinessUnitDetail = data.currentBusinessUnit;
-                    this.domain.loginIdCountryCodeGridData = data.countryCodeList;
-                    this.domain.loginIdAssociationGridData = data.associationList || [];
+                    this.domain.currentSelectedLoginIdDetail.set(data.acIds);
+                    this.domain.currentBusinessUnitDetail.set(data.currentBusinessUnit);
+                    this.domain.loginIdCountryCodeGridData.set(data.countryCodeList);
+                    this.domain.loginIdAssociationGridData.set(data.associationList || []);
                     this.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
-                    this.domain.digitalSignatureAttachmentSettings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
+                    this.domain.digitalSignatureAttachmentSettings.attachmentGrp = this.domain.currentSelectedLoginIdDetail().attachmentGrpSignature;
                     this.convertLoginIdDetailsData();
-                    this.domain.preserveCurrentSelectedLoginIdDetail = lodash.cloneDeep(this.domain.currentSelectedLoginIdDetail);
-                    this.domain.preserveLoginIdCountryCodeGridData = lodash.cloneDeep(this.domain.loginIdCountryCodeGridData);
-                    this.domain.preserveLoginIdAssociationGridData = lodash.cloneDeep(this.domain.loginIdAssociationGridData);
+                    this.domain.preserveCurrentSelectedLoginIdDetail = lodash.cloneDeep(this.domain.currentSelectedLoginIdDetail());
+                    this.domain.preserveLoginIdCountryCodeGridData = lodash.cloneDeep(this.domain.loginIdCountryCodeGridData());
+                    this.domain.preserveLoginIdAssociationGridData = lodash.cloneDeep(this.domain.loginIdAssociationGridData());
                     this.convertCurrentBusinessUnitDetailData();
-                    this.domain.preserveCurrentBusinessUnitDetail = lodash.cloneDeep(this.domain.currentBusinessUnitDetail);
+                    this.domain.preserveCurrentBusinessUnitDetail = lodash.cloneDeep(this.domain.currentBusinessUnitDetail());
                     this.loadLoginIdCommentText();
                     this.loadCurrentBusinessUnitCommentText();
                     this.getDigitalSignatureImage();
                     this.resetEditStatus();
                     this.insertNewLoginIdIntoList();
                     this.domain.dispatchEvent('LOGIN_ID_RECORD_CHANGED');
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUCCESSFULLY_DONE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().SUCCESSFULLY_DONE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
         }
     }
 
     activateOrDeleteLoginId() {
-
-        this.domain.currentLoginIdRStatus = this.domain.currentSelectedLoginIdRecord.rstatus;
-        if (this.domain.currentSelectedLoginIdRecord != null && this.domain.currentSelectedLoginIdRecord.loginid) {
+        const currentRecord = this.domain.currentSelectedLoginIdRecord();
+        this.domain.currentLoginIdRStatus = currentRecord.rstatus;
+        if (currentRecord != null && currentRecord.loginid) {
             let params: DeleteLoginIdRequestDTO = {
-                "loginid": this.domain.currentSelectedLoginIdRecord.loginid
+                "loginid": currentRecord.loginid
             };
             this.loginIdService.activateOrDeleteLoginId(params).subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.currentSelectedLoginIdDetail = data.acIds;
+                    this.domain.currentSelectedLoginIdDetail.set(data.acIds);
                     this.updateloginIdGridData();
-                    this.domain.currentSelectedLoginIdDetail = {};
-                    this.domain.currentBusinessUnitDetail = {};
-                    this.domain.loginIdCountryCodeGridData = [];
-                    this.domain.loginIdAssociationGridData = [];
+                    this.domain.currentSelectedLoginIdDetail.set({});
+                    this.domain.currentBusinessUnitDetail.set({});
+                    this.domain.loginIdCountryCodeGridData.set([]);
+                    this.domain.loginIdAssociationGridData.set([]);
                     this.clearPreserveRecords.call(this);
-                    this.domain.setDeletionPerformed(true, this.domain.currentSelectedLoginIdRecord.loginid);
+                    this.domain.setDeletionPerformed(true, currentRecord.loginid);
                     this.domain.dispatchEvent('RELOAD_LOGIN_ID_LIST');
                     this.navigate(['/app/accesscontrol/loginid/loginidlist']);
                     this.updateHeaderInfo(null);
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUCCESSFULLY_DONE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().SUCCESSFULLY_DONE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
         }
@@ -673,8 +692,8 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     resetEditStatus() {
-        this.domain.isEditMode = false;
-        this.domain.isCreatingNew = false;
+        this.domain.isEditMode.set(false);
+        this.domain.isCreatingNew.set(false);
         this.domain.currentBusinessUnitDataModified = false;
         this.domain.loginIdDataModified = false;
         this.domain.countryCodeDataModified = false;
@@ -685,31 +704,34 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     updateloginIdGridData () {
-        if ( this.domain.currentSelectedLoginIdDetail.revision > 1 ) {
-            if ( this.domain.loginIdGridData && this.domain.loginIdGridData.length > 0 ) {
-                let rowIndex = this.domain.loginIdGridData.indexOf( this.domain.currentSelectedLoginIdRecord );
+        const currentDetail = this.domain.currentSelectedLoginIdDetail();
+        const currentRecord = this.domain.currentSelectedLoginIdRecord();
+        if ( currentDetail.revision > 1 ) {
+            const gridData = this.domain.loginIdGridData();
+            if ( gridData && gridData.length > 0 ) {
+                let rowIndex = gridData.indexOf( currentRecord );
                 if ( rowIndex > -1 ) {
-                    if ( this.domain.currentSelectedLoginIdDetail.rstatus != this.domain.currentLoginIdRStatus ) {
-                        let deletedLoginId =  this.domain.currentSelectedLoginIdRecord.loginid;
-                        let loginIdData = this.domain.loginIdGridData.filter( loginId => loginId.loginid != deletedLoginId);
-                        this.domain.loginIdGridData = lodash.cloneDeep(loginIdData);
+                    if ( currentDetail.rstatus != this.domain.currentLoginIdRStatus ) {
+                        let deletedLoginId =  currentRecord.loginid;
+                        let loginIdData = gridData.filter( loginId => loginId.loginid != deletedLoginId);
+                        this.domain.loginIdGridData.set(lodash.cloneDeep(loginIdData));
                     }
                 }
             }
             if ( this.domain.currentLoginIdGridResults && this.domain.currentLoginIdGridResults.length > 0 ) {
-                let rowIndex = this.domain.currentLoginIdGridResults.indexOf( this.domain.currentSelectedLoginIdRecord );
+                let rowIndex = this.domain.currentLoginIdGridResults.indexOf( currentRecord );
                 if ( rowIndex > -1 ) {
-                    if ( this.domain.currentSelectedLoginIdDetail.rstatus != this.domain.currentLoginIdRStatus ) {
-                        let deletedLoginId =  this.domain.currentSelectedLoginIdRecord.loginid;
+                    if ( currentDetail.rstatus != this.domain.currentLoginIdRStatus ) {
+                        let deletedLoginId =  currentRecord.loginid;
                         let loginIdData = this.domain.currentLoginIdGridResults.filter( loginId => loginId.loginid != deletedLoginId);
                         this.domain.currentLoginIdGridResults = lodash.cloneDeep(loginIdData);
                         if (this.domain.currentLoginIdGridResults.length <= rowIndex && this.domain.currentLoginIdGridResults.length > 0) {
                             rowIndex = 0;
                         }
                         if (rowIndex < this.domain.currentLoginIdGridResults.length) {
-                            this.domain.currentSelectedLoginIdRecord = this.domain.currentLoginIdGridResults[rowIndex];
+                            this.domain.currentSelectedLoginIdRecord.set(this.domain.currentLoginIdGridResults[rowIndex]);
                         } else {
-                            this.domain.currentSelectedLoginIdRecord = {};
+                            this.domain.currentSelectedLoginIdRecord.set({});
                         }
                     }
                 }
@@ -718,58 +740,66 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     loadLoginIdCommentText() {
-        if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.commentsMtsn != null && this.domain.currentSelectedLoginIdDetail.commentsMtsn != 0) {
+        const currentDetail = this.domain.currentSelectedLoginIdDetail();
+        if (currentDetail && currentDetail.commentsMtsn != null && currentDetail.commentsMtsn != 0) {
             let loginIdCommentTextParams: MemoRequestDTO = {
                 "moduleType":   "AC",
                 "rStatus":      "A",
-                "mtsn":         this.domain.currentSelectedLoginIdDetail.commentsMtsn,
+                "mtsn":         currentDetail.commentsMtsn,
                 "businessUnit": "???"
             };
 
             this.loginIdService.getMemoText( loginIdCommentTextParams )
                 .subscribe( data => {
-                    this.domain.currentSelectedLoginIdDetail.acIdsCommentTextUpdated = false;
-                    this.domain.currentSelectedLoginIdDetail.acIdsCommentText = data.text;
+                    this.domain.currentSelectedLoginIdDetail.update(detail => ({
+                        ...detail,
+                        acIdsCommentTextUpdated: false,
+                        acIdsCommentText: data.text
+                    }));
                     this.domain.preserveCurrentSelectedLoginIdDetail.acIdsCommentText = data.text;
                 } );
         }
     }
 
     loadCurrentBusinessUnitCommentText() {
-        if (this.domain.currentBusinessUnitDetail && this.domain.currentBusinessUnitDetail.commentsMtsn != null && this.domain.currentBusinessUnitDetail.commentsMtsn != 0) {
+        const currentBusinessUnit = this.domain.currentBusinessUnitDetail();
+        if (currentBusinessUnit && currentBusinessUnit.commentsMtsn != null && currentBusinessUnit.commentsMtsn != 0) {
             let currentBusinessUnitCommentTextParams = {
                 "moduleType":   "AC",
                 "rStatus":      "A",
-                "mtsn":         this.domain.currentBusinessUnitDetail.commentsMtsn,
-                "businessUnit": this.domain.currentBusinessUnitDetail.businessUnit
+                "mtsn":         currentBusinessUnit.commentsMtsn,
+                "businessUnit": currentBusinessUnit.businessUnit
             };
 
             this.loginIdService.getMemoText(currentBusinessUnitCommentTextParams)
                 .subscribe( data => {
-                    this.domain.currentBusinessUnitDetail.commentTextUpdated = false;
-                    this.domain.currentBusinessUnitDetail.commentText = data.text;
+                    this.domain.currentBusinessUnitDetail.update(detail => ({
+                        ...detail,
+                        commentTextUpdated: false,
+                        commentText: data.text
+                    }));
                     this.domain.preserveCurrentBusinessUnitDetail.commentText = data.text;
                 } );
         }
     }
 
     cancelData() {
-        this.domain.isCreatingNew = false;
-        this.domain.dataChanged = false;
+        this.domain.isCreatingNew.set(false);
+        this.domain.dataChanged.set(false);
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            if (this.domain.isCreatingNew) {
-                this.domain.securityGroupGridData = [];
+            if (this.domain.isCreatingNew()) {
+                this.domain.securityGroupGridData.set([]);
             }
             this.resetEditStatus();
-            this.domain.currentSelectedLoginIdDetail = lodash.cloneDeep( this.domain.preserveCurrentSelectedLoginIdDetail );
-            this.domain.loginIdCountryCodeGridData = lodash.cloneDeep( this.domain.preserveLoginIdCountryCodeGridData );
-            this.domain.loginIdAssociationGridData = lodash.cloneDeep( this.domain.preserveLoginIdAssociationGridData );
+            this.domain.currentSelectedLoginIdDetail.set(lodash.cloneDeep( this.domain.preserveCurrentSelectedLoginIdDetail ));
+            this.domain.loginIdCountryCodeGridData.set(lodash.cloneDeep( this.domain.preserveLoginIdCountryCodeGridData ));
+            this.domain.loginIdAssociationGridData.set(lodash.cloneDeep( this.domain.preserveLoginIdAssociationGridData ));
             this.domain.addedAssociationList = [];
             this.domain.deletedAssociationList = [];
-            this.domain.currentBusinessUnitDetail = lodash.cloneDeep(this.domain.preserveCurrentBusinessUnitDetail);
+            this.domain.currentBusinessUnitDetail.set(lodash.cloneDeep(this.domain.preserveCurrentBusinessUnitDetail));
             this.triggerDisablePersonnelId();
             this.domain.dispatchEvent('CANCEL_EDIT_MODE');
-            this.updateHeaderInfo(this.domain.currentSelectedLoginIdRecord)
+            this.updateHeaderInfo(this.domain.currentSelectedLoginIdRecord())
         });
     }
     clearHeaderInfo(){
@@ -782,9 +812,8 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     setRecord(record) {
-        this.domain.currentSelectedLoginIdRecord = record;
+        this.domain.currentSelectedLoginIdRecord.set(record);
         this.domain.gridStateInfo.selectedHeaderRowIndex = this.domain.currentRecordIndex;
-        this.domain.currentSelectedLoginIdRecord = record;
         this.isPersonnelIdRecordModified = null;
         this.domain.recordCreationInProcess = false;
         this.createPersonnelRecord = false;
@@ -799,10 +828,11 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     triggerDisablePersonnelId() {
-        if (this.domain.isCreatingNew) {
+        const detail = this.domain.currentSelectedLoginIdDetail();
+        if (this.domain.isCreatingNew()) {
             this.domain.disablePersonnelId = this.domain.personnelIdLocked || this.userData.businessUnitObj.activateTmPm != 'T';
-        } else if (!this.domain.showingInactiveRecords && this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.loginid) {
-            this.domain.disablePersonnelId = this.isNullOrEmpty(this.domain.currentSelectedLoginIdDetail.personnelId) ? this.userData.businessUnitObj.activateTmPm != 'T' : true;
+        } else if (!this.domain.showingInactiveRecords && detail && detail.loginid) {
+            this.domain.disablePersonnelId = this.isNullOrEmpty(detail.personnelId) ? this.userData.businessUnitObj.activateTmPm != 'T' : true;
         } else {
             this.domain.disablePersonnelId = true;
         }
@@ -811,69 +841,77 @@ export class LoginIdCommonController extends BaseComponentController {
     personnelIdInserted() {
         // Sync personnel ID from headerData to currentSelectedLoginIdDetail for manual typing
         if (this.domain.headerData && this.domain.headerData.personelId) {
-            if (!this.domain.currentSelectedLoginIdDetail) {
-                this.domain.currentSelectedLoginIdDetail = {};
-            }
-            this.domain.currentSelectedLoginIdDetail.personnelId = this.domain.headerData.personelId;
+            this.domain.currentSelectedLoginIdDetail.update(detail => ({
+                ...detail,
+                personnelId: this.domain.headerData.personelId
+            }));
             this.personnelIdValidate();
         }
     }
 
     dataModified() {
-        this.domain.isEditMode = true;
-        this.domain.dataChanged = true;
+        this.domain.isEditMode.set(true);
+        this.domain.dataChanged.set(true);
     }
     convertLoginIdDetailsData() {
-        this.domain.currentSelectedLoginIdDetail.lastLoggedInDateText = this.domain.currentSelectedLoginIdDetail.lastLoggedInDate ? dateToFrmtDateDetailed(this.domain.currentSelectedLoginIdDetail.lastLoggedInDate) : null;
-        this.domain.currentSelectedLoginIdDetail.dateModifiedText = this.domain.currentSelectedLoginIdDetail.dateModified ? dateToFrmtDateDetailed(this.domain.currentSelectedLoginIdDetail.dateModified) : null;
-        this.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue = this.domain.currentSelectedLoginIdDetail.chgPwNextLogin == 'T' ? true : false;
-        this.domain.currentSelectedLoginIdDetail.receiveAmEmailValue = this.domain.currentSelectedLoginIdDetail.receiveAmEmail == 'T' ? true : false;
-        this.domain.currentSelectedLoginIdDetail.receiveCaEmailValue = this.domain.currentSelectedLoginIdDetail.receiveCaEmail == 'T' ? true : false;
-        this.domain.currentSelectedLoginIdDetail.receiveChEmailValue = this.domain.currentSelectedLoginIdDetail.receiveChEmail == 'T' ? true : false;
-        this.domain.currentSelectedLoginIdDetail.receiveDmEmailValue = this.domain.currentSelectedLoginIdDetail.receiveDmEmail == 'T' ? true : false;
-        this.domain.currentSelectedLoginIdDetail.receiveNcEmailValue = this.domain.currentSelectedLoginIdDetail.receiveNcEmail == 'T' ? true : false;
-        this.domain.currentSelectedLoginIdDetail.receiveRiEmailValue = this.domain.currentSelectedLoginIdDetail.receiveRiEmail == 'T' ? true : false;
-        this.domain.currentSelectedLoginIdDetail.receiveSprEmailValue = this.domain.currentSelectedLoginIdDetail.receiveSprEmail == 'T' ? true : false;
-        this.domain.currentSelectedLoginIdDetail.receiveTmEmailValue = this.domain.currentSelectedLoginIdDetail.receiveTmEmail == 'T' ? true : false;
-        this.domain.currentSelectedLoginIdDetail.receiveGtEmailValue = this.domain.currentSelectedLoginIdDetail.receiveGtEmail == 'T' ? true : false;
-        this.domain.currentSelectedLoginIdDetail.receiveFmeEmailValue = this.domain.currentSelectedLoginIdDetail.receiveFmeEmail == 'T' ? true : false;
-        this.domain.currentSelectedLoginIdDetail.receiveRskEmailValue = this.domain.currentSelectedLoginIdDetail.receiveRskEmail == 'T' ? true : false;
-        this.domain.currentSelectedLoginIdDetail.receiveCmEmailValue = this.domain.currentSelectedLoginIdDetail.receiveCmEmail == 'T' ? true : false;
-        this.domain.currentSelectedLoginIdDetail.receiveApqEmailValue = this.domain.currentSelectedLoginIdDetail.receiveApqEmail == 'T' ? true : false;
-        this.domain.currentSelectedLoginIdDetail.receiveSfeEmailValue = this.domain.currentSelectedLoginIdDetail.receiveSfeEmail == 'T' ? true : false;
+        const detail = this.domain.currentSelectedLoginIdDetail();
+        this.domain.currentSelectedLoginIdDetail.update(d => ({
+            ...d,
+            lastLoggedInDateText: detail.lastLoggedInDate ? dateToFrmtDateDetailed(detail.lastLoggedInDate) : null,
+            dateModifiedText: detail.dateModified ? dateToFrmtDateDetailed(detail.dateModified) : null,
+            chgPwNextLoginValue: detail.chgPwNextLogin == 'T' ? true : false,
+            receiveAmEmailValue: detail.receiveAmEmail == 'T' ? true : false,
+            receiveCaEmailValue: detail.receiveCaEmail == 'T' ? true : false,
+            receiveChEmailValue: detail.receiveChEmail == 'T' ? true : false,
+            receiveDmEmailValue: detail.receiveDmEmail == 'T' ? true : false,
+            receiveNcEmailValue: detail.receiveNcEmail == 'T' ? true : false,
+            receiveRiEmailValue: detail.receiveRiEmail == 'T' ? true : false,
+            receiveSprEmailValue: detail.receiveSprEmail == 'T' ? true : false,
+            receiveTmEmailValue: detail.receiveTmEmail == 'T' ? true : false,
+            receiveGtEmailValue: detail.receiveGtEmail == 'T' ? true : false,
+            receiveFmeEmailValue: detail.receiveFmeEmail == 'T' ? true : false,
+            receiveRskEmailValue: detail.receiveRskEmail == 'T' ? true : false,
+            receiveCmEmailValue: detail.receiveCmEmail == 'T' ? true : false,
+            receiveApqEmailValue: detail.receiveApqEmail == 'T' ? true : false,
+            receiveSfeEmailValue: detail.receiveSfeEmail == 'T' ? true : false
+        }));
     }
 
     convertCurrentBusinessUnitDetailData() {
-        if (this.domain.currentBusinessUnitDetail) {
-            this.domain.currentBusinessUnitDetail.dateRevisedText = this.domain.currentBusinessUnitDetail.dateRevised ? dateToFrmtDateDetailed(this.domain.currentBusinessUnitDetail.dateRevised) : null;
-            this.domain.currentBusinessUnitDetail.amTraceValue = this.domain.currentBusinessUnitDetail.amTrace == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.caTraceValue = this.domain.currentBusinessUnitDetail.caTrace == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.ipTraceValue = this.domain.currentBusinessUnitDetail.ipTrace == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.gtTraceValue = this.domain.currentBusinessUnitDetail.gtTrace == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.ncTraceValue = this.domain.currentBusinessUnitDetail.ncTrace == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.riTraceValue = this.domain.currentBusinessUnitDetail.riTrace == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.snTraceValue = this.domain.currentBusinessUnitDetail.snTrace == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.spcTraceValue = this.domain.currentBusinessUnitDetail.spcTrace == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.srTraceValue = this.domain.currentBusinessUnitDetail.srTrace == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.chTraceValue = this.domain.currentBusinessUnitDetail.chTrace == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.tmTraceValue = this.domain.currentBusinessUnitDetail.tmTrace == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.acTraceValue = this.domain.currentBusinessUnitDetail.acTrace == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.dmTraceValue = this.domain.currentBusinessUnitDetail.dmTrace == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.psTraceValue = this.domain.currentBusinessUnitDetail.psTrace == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.sprTraceValue = this.domain.currentBusinessUnitDetail.sprTrace == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.sfeTraceValue = this.domain.currentBusinessUnitDetail.sfeTrace == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.showPartCostValue = this.domain.currentBusinessUnitDetail.showPartCost == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.printPartCostValue = this.domain.currentBusinessUnitDetail.printPartCost == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.allowBuAccessValue = this.domain.currentBusinessUnitDetail.allowBuAccess == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.webAdministratorValue = this.domain.currentBusinessUnitDetail.webAdministrator == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.mdAccessValue = this.domain.currentBusinessUnitDetail.mdAccess == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.tcmAccessValue = this.domain.currentBusinessUnitDetail.tcmAccess == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.apqAccessValue = this.domain.currentBusinessUnitDetail.apqAccess == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.rskAccessValue = this.domain.currentBusinessUnitDetail.rskAccess == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.fmeAccessValue = this.domain.currentBusinessUnitDetail.fmeAccess == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.dmViewerOnlyValue = this.domain.currentBusinessUnitDetail.dmViewerOnly == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.cmAccessValue = this.domain.currentBusinessUnitDetail.cmAccess == 'T' ? true : false;
-            this.domain.currentBusinessUnitDetail.programCodeAccess = this.domain.currentBusinessUnitDetail.programCodeAccess ? this.domain.currentBusinessUnitDetail.programCodeAccess : 'D';
+        const detail = this.domain.currentBusinessUnitDetail();
+        if (detail) {
+            this.domain.currentBusinessUnitDetail.update(d => ({
+                ...d,
+                dateRevisedText: detail.dateRevised ? dateToFrmtDateDetailed(detail.dateRevised) : null,
+                amTraceValue: detail.amTrace == 'T' ? true : false,
+                caTraceValue: detail.caTrace == 'T' ? true : false,
+                ipTraceValue: detail.ipTrace == 'T' ? true : false,
+                gtTraceValue: detail.gtTrace == 'T' ? true : false,
+                ncTraceValue: detail.ncTrace == 'T' ? true : false,
+                riTraceValue: detail.riTrace == 'T' ? true : false,
+                snTraceValue: detail.snTrace == 'T' ? true : false,
+                spcTraceValue: detail.spcTrace == 'T' ? true : false,
+                srTraceValue: detail.srTrace == 'T' ? true : false,
+                chTraceValue: detail.chTrace == 'T' ? true : false,
+                tmTraceValue: detail.tmTrace == 'T' ? true : false,
+                acTraceValue: detail.acTrace == 'T' ? true : false,
+                dmTraceValue: detail.dmTrace == 'T' ? true : false,
+                psTraceValue: detail.psTrace == 'T' ? true : false,
+                sprTraceValue: detail.sprTrace == 'T' ? true : false,
+                sfeTraceValue: detail.sfeTrace == 'T' ? true : false,
+                showPartCostValue: detail.showPartCost == 'T' ? true : false,
+                printPartCostValue: detail.printPartCost == 'T' ? true : false,
+                allowBuAccessValue: detail.allowBuAccess == 'T' ? true : false,
+                webAdministratorValue: detail.webAdministrator == 'T' ? true : false,
+                mdAccessValue: detail.mdAccess == 'T' ? true : false,
+                tcmAccessValue: detail.tcmAccess == 'T' ? true : false,
+                apqAccessValue: detail.apqAccess == 'T' ? true : false,
+                rskAccessValue: detail.rskAccess == 'T' ? true : false,
+                fmeAccessValue: detail.fmeAccess == 'T' ? true : false,
+                dmViewerOnlyValue: detail.dmViewerOnly == 'T' ? true : false,
+                cmAccessValue: detail.cmAccess == 'T' ? true : false,
+                programCodeAccess: detail.programCodeAccess ? detail.programCodeAccess : 'D'
+            }));
         }
     }
 
@@ -883,13 +921,14 @@ export class LoginIdCommonController extends BaseComponentController {
         } else {
             this.currentLoggedInUserAuthenticated = true;
         }
+        const detail = this.domain.currentSelectedLoginIdDetail();
         this.modifyPassword = {
             "loginId":                 this.userData.loginId,
             "password":                "",
             "newpassword":             "",
             "confirmpassword":         "",
             "chgPwNextLogin":          false,
-            "loginIdToChangePassword": this.domain.currentSelectedLoginIdDetail.loginid
+            "loginIdToChangePassword": detail.loginid
         };
         if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
             this.modifyPassword.password = "**SSO Enabled**";
@@ -928,7 +967,7 @@ export class LoginIdCommonController extends BaseComponentController {
                         this.domain.dispatchEvent('LOGIN_ID_RECORD_CHANGED');
                     } else {
                         if (message) {
-                            this.error = this.vari[0][message];
+                            this.error = this.lang()[message];
                         }
                        showModal("#pwChangeFailed");
                     }
@@ -937,11 +976,11 @@ export class LoginIdCommonController extends BaseComponentController {
         } else {
             if (window.localStorage.getItem('ssoapproverlogin')  !==  "true") {
                 if (this.isNullOrEmpty(this.modifyPassword.newpassword) || this.isNullOrEmpty(this.modifyPassword.confirmpassword) || this.modifyPassword.newpassword != this.modifyPassword.confirmpassword) {
-                    this.error = this.vari[0].PASSWORDS_DO_NOT_MATCH;
+                    this.error = this.lang().PASSWORDS_DO_NOT_MATCH;
                     hideModal("#modifyPassword")
                     showModal("#pwChangeFailed")
                 } else if (this.isNullOrEmpty(this.modifyPassword.password)) {
-                    this.error = this.vari[0].PLEASE_ENTER_VALID_LOGINID_PASS_COMBINATION;
+                    this.error = this.lang().PLEASE_ENTER_VALID_LOGINID_PASS_COMBINATION;
                     hideModal("#modifyPassword")
                     showModal("#pwChangeFailed")
                 }
@@ -963,7 +1002,7 @@ export class LoginIdCommonController extends BaseComponentController {
                     "totalCount": 0
                 });
             } else if (!isPivotGridQuery && !params.exportingData) {
-                this.domain.loginIdGridData = lodash.size(data.loginIdList) > 0 ? data.loginIdList : [];
+                this.domain.loginIdGridData.set(lodash.size(data.loginIdList) > 0 ? data.loginIdList : []);
                 this.domain.currentLoginIdGridResults = data.loginIdList || [];
                 this.domain.showingInactiveRecords = !this.domain.loginIdQuery.activeRecords;
             }
@@ -992,17 +1031,21 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     personnelIdValidate() {
-         if (this.domain.headerData.personelId) {
-                this.domain.currentSelectedLoginIdDetail.personnelId = this.domain.headerData.personelId;
-            }
-        if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.personnelId) {
+        if (this.domain.headerData.personelId) {
+            this.domain.currentSelectedLoginIdDetail.update(detail => ({
+                ...detail,
+                personnelId: this.domain.headerData.personelId
+            }));
+        }
+        const detail = this.domain.currentSelectedLoginIdDetail();
+        if (detail && detail.personnelId) {
             let params: PersonnelIdFindFormRequestDTO = {
-                "businessUnit": this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit ? this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit : this.userData.businessUnit,
-                "personnelId":  this.domain.currentSelectedLoginIdDetail.personnelId
+                "businessUnit": detail.dfltBusinessUnit ? detail.dfltBusinessUnit : this.userData.businessUnit,
+                "personnelId":  detail.personnelId
             };
             this.loginIdService.validatePersonnelId(params).subscribe(data =>{
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)                
                 } else {
                     this.personnelIdRecord = data.personnelMasterRecord;
@@ -1013,16 +1056,25 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     updateLoginIdRecord() {
-        if (this.domain.isCreatingNew) {
-            this.domain.currentSelectedLoginIdDetail.firstname = this.personnelIdRecord.firstname ? this.personnelIdRecord.firstname : this.domain.currentSelectedLoginIdDetail.firstname;
-            this.domain.currentSelectedLoginIdDetail.lastname = this.personnelIdRecord.lastname ? this.personnelIdRecord.lastname : this.domain.currentSelectedLoginIdDetail.lastname;
-            this.domain.currentSelectedLoginIdDetail.firstInitial = this.personnelIdRecord.firstInitial ? this.personnelIdRecord.firstInitial : this.domain.currentSelectedLoginIdDetail.firstInitial;
-            this.domain.currentSelectedLoginIdDetail.phoneExtension = this.personnelIdRecord.phoneExtension ? this.personnelIdRecord.phoneExtension : this.domain.currentSelectedLoginIdDetail.phoneExtension;
-            this.domain.currentSelectedLoginIdDetail.phone = this.personnelIdRecord.phone ? this.personnelIdRecord.phone : this.domain.currentSelectedLoginIdDetail.phone;
-            this.domain.currentSelectedLoginIdDetail.email = this.personnelIdRecord.email ? this.personnelIdRecord.email : this.domain.currentSelectedLoginIdDetail.email;
-            this.domain.currentSelectedLoginIdDetail.inspStampId = this.personnelIdRecord.inspStampId ? this.personnelIdRecord.inspStampId : this.domain.currentSelectedLoginIdDetail.inspStampId;
-            this.domain.currentBusinessUnitDetail.deptNum = this.personnelIdRecord.deptNum ? this.personnelIdRecord.deptNum : this.domain.currentBusinessUnitDetail.deptNum;
-            this.domain.currentBusinessUnitDetail.workShift = this.personnelIdRecord.workShift ? this.personnelIdRecord.workShift : this.domain.currentBusinessUnitDetail.workShift;
+        if (this.domain.isCreatingNew()) {
+            const detail = this.domain.currentSelectedLoginIdDetail();
+            this.domain.currentSelectedLoginIdDetail.update(d => ({
+                ...d,
+                firstname: this.personnelIdRecord.firstname ? this.personnelIdRecord.firstname : detail.firstname,
+                lastname: this.personnelIdRecord.lastname ? this.personnelIdRecord.lastname : detail.lastname,
+                firstInitial: this.personnelIdRecord.firstInitial ? this.personnelIdRecord.firstInitial : detail.firstInitial,
+                phoneExtension: this.personnelIdRecord.phoneExtension ? this.personnelIdRecord.phoneExtension : detail.phoneExtension,
+                phone: this.personnelIdRecord.phone ? this.personnelIdRecord.phone : detail.phone,
+                email: this.personnelIdRecord.email ? this.personnelIdRecord.email : detail.email,
+                inspStampId: this.personnelIdRecord.inspStampId ? this.personnelIdRecord.inspStampId : detail.inspStampId
+            }));
+
+            const buDetail = this.domain.currentBusinessUnitDetail();
+            this.domain.currentBusinessUnitDetail.update(d => ({
+                ...d,
+                deptNum: this.personnelIdRecord.deptNum ? this.personnelIdRecord.deptNum : buDetail.deptNum,
+                workShift: this.personnelIdRecord.workShift ? this.personnelIdRecord.workShift : buDetail.workShift
+            }));
         }
         this.isPersonnelIdRecordModified = true;
         this.createPersonnelRecord = false;
@@ -1076,15 +1128,29 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     isDisableDeleteReactive() {
-        return this.domain.loginIdGridData === null || this.domain.loginIdGridData.length === 0;
+        const gridData = this.domain.loginIdGridData();
+        return gridData === null || gridData.length === 0;
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
+        const detail = this.domain.currentSelectedLoginIdDetail();
+        this.domain.allAttachmentBarComponents.forEach((att, index) => {
+            const currentSettings = att.settings();
+            this.domain.allAttachmentSettings[index] = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: detail.attachmentGrpSignature
+            };
         });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+
+        // Use new method with settings directly (avoids timing issues)
+        if (this.domain.allAttachmentBarComponents.length > 0) {
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                this.domain.allAttachmentSettings,
+                this.domain.allAttachmentBarComponents[0].attachmentService,
+                this.domain.allAttachmentBarComponents[0].lang()
+            );
+        }
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo ) {
@@ -1093,9 +1159,9 @@ export class LoginIdCommonController extends BaseComponentController {
             case "stateChange": {
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
-                let shouldPreventStateChange =  this.domain.isEditMode && this.checkShouldPreventStateChange(transitionInfo);
+                let shouldPreventStateChange =  this.domain.isEditMode() && this.checkShouldPreventStateChange(transitionInfo);
                 if ( shouldPreventStateChange ) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                     return false;
                 }

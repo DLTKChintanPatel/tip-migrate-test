@@ -47,8 +47,6 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
     navigationService: NavigationService;
     newCriteriaStatusRecord: any;
     record: GOperationStatus;
-    vari: any[];
-
     criteriaStatusAuditTrailGridContainer: string;
     criteriaStatusAuditTrailGridGenericName: string;
     criteriaStatusAuditTrailGridData: any[];
@@ -167,7 +165,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
     validationCheck() {
         let isValid = true;
         if (!this.record.statusCode) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_CRITERIA_STATUS_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_CRITERIA_STATUS_BEFORE_CONTINUING';
+            let warningMessage = this.lang().PLEASE_ENTER_A_CRITERIA_STATUS_BEFORE_CONTINUING ? this.lang().PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_CRITERIA_STATUS_BEFORE_CONTINUING';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             isValid = false;
         }
@@ -187,8 +185,8 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
 
         this.criteriaStatusFormViewService.updateSaveCriteriaStatus(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                warningMessage = warningMessage.replace("%1%", this.vari[0].CRITERIA_STATUS);
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                warningMessage = warningMessage.replace("%1%", this.lang().CRITERIA_STATUS);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.criteriaStatus) {
                 this.domain.currentSelectedRecord = data.criteriaStatus;
@@ -229,7 +227,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
             };
             this.criteriaStatusFormViewService.getCriteriaStatusHist(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.getVariMessage(this.vari[0][data.message]);
+                    let warningMessage = this.getVariMessage(this.lang()[data.message]);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.criteriaStatusHist != null) {
@@ -244,7 +242,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
 
     getAuditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.criteriaStatusAuditTrailGridContainer);
-        gridConfig.columns = this.criteriaStatusService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.criteriaStatusService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 
@@ -310,7 +308,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

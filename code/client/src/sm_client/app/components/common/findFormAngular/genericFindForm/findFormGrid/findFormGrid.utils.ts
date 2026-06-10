@@ -26,6 +26,10 @@ export class FindFormGridUtils {
 			"pageSize": 100
         }
 
+        gridConfig.scrolling = {
+            "mode": "standard"
+        }
+
         gridConfig.onInitialized = (e) => {
 				const state = e.component?.state();
 				if (!state.pageSize) {
@@ -38,7 +42,7 @@ export class FindFormGridUtils {
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && e.component.option('selection.mode') !== 'multiple' && !isRowSelectionInitialized) {
+            if (keys.length == 0 && e.component.option('selection.mode') !== 'multiple') {
                 e.component.selectRowsByIndexes([0]);
                 if (onRowSelected) {
                     let rowdata = e.component.getSelectedRowsData()[0];
@@ -46,7 +50,6 @@ export class FindFormGridUtils {
                         onRowSelected(rowdata);
                     }
                 }
-                isRowSelectionInitialized = true;
             }
             let headerFilterView = (e.component as any).getView( "headerFilterView" );
             let restoreTabIndex = null

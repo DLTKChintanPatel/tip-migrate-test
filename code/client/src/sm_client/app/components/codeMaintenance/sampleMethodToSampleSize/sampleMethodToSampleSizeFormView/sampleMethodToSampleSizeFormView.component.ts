@@ -125,7 +125,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
     getListGridConfig(): TipGridConfig<GAqlSampleDTO> {
         var self = this;
         let gridConfig: TipGridConfig<GAqlSampleDTO> = GridComponent.getGridDefaultConfig<GAqlSampleDTO>(this.sampleSizeGridContainer);
-        gridConfig.columns = this.sampleMethodToSampleSizeFormViewService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.sampleMethodToSampleSizeFormViewService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

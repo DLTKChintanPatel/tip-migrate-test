@@ -62,6 +62,10 @@ public class GDmItemMasterService {
         GDmItemMasterRel gDmItemMasterRel = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
+        if (dmDocument == null) {
+            response.setMessage("ENTER_VALID_DOCUMENT_NUMBER");
+            return response;
+        }
         DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
 
         for (GDmItemMasterRel gDmItemMasterRelObj : req.getDmItemMasterRelList()) {

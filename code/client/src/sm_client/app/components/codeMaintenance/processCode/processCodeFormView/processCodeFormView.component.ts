@@ -32,7 +32,6 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
     domain: ProcessCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     record: any;
     warningMessOkClickAction = null;
     constructor(processCodeFormViewService: ProcessCodeFormViewService, angularDataService: AngularDataService,
@@ -45,8 +44,6 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
         this.domain = processCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.warningMessOkClickAction = null;
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
@@ -83,7 +80,7 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
                 if (data?.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     if(warningMessage.includes("%1%")) {
-                        warningMessage = warningMessage.replace("%1%", this.vari[0].PROCESS_CODE);
+                        warningMessage = warningMessage.replace("%1%", this.lang().PROCESS_CODE);
                     }
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -118,7 +115,7 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
             if (this.record.processCode && this.record.processCode != "") {
                 this.saveData(this.record);
             } else {
-                this.warningMessage = this.vari[0].ENTER_PROCESS_CODE;
+                this.warningMessage = this.lang().ENTER_PROCESS_CODE;
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => {
                         $('#processcode').focus();
@@ -171,7 +168,7 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

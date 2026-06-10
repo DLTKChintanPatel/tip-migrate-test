@@ -94,8 +94,9 @@ public class GDmVendorRelService {
         GDmVendorRel gDmVendorRel = null;
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         response.setMessage("DEFAULT_MESSAGE");
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         for (GDmVendorRel gDmVendorRelObj : req.getDmVendorRelList()) {
-            GVendor vednor = StringHelper.isNullorEmpty(gDmVendorRelObj.getSupplier()) ? null : gVendorDAO.getGVendor(gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getBusinessUnit());
+            GVendor vednor = StringHelper.isNullorEmpty(gDmVendorRelObj.getSupplier()) ? null : gVendorDAO.getGVendor(gDmVendorRelObj.getSupplier(), businessUnits);
             if(vednor == null){
                 response.setMessage("SUPPLIER_IS_NOT_VALID");
                 return response;
@@ -136,7 +137,6 @@ public class GDmVendorRelService {
 
                 List<DmNotifications> dmNotifications =  updateNotificationGridForGDmVendorRel(req, gDmVendorRel);
                 response.setDmNotifications(dmNotifications);
-                List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
                 List<DmSupplierDTO> suppliers = dmDocumentDAO.getDmSupplierList(req.getDmsn(), req.getDmsnBusinessUnit(), businessUnits);
                 response.setSuppliers(suppliers);
             }

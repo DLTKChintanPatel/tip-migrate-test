@@ -25,7 +25,6 @@ export class ChPersonOrApprovalGroupList extends BaseComponentController impleme
     chPersonOrApprovalGroupListService: ChPersonOrApprovalGroupListService;
     domain: ChPersonOrApprovalGroupDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<RecordType> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -41,7 +40,6 @@ export class ChPersonOrApprovalGroupList extends BaseComponentController impleme
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_PERSON_OR_APPROVAL_GROUP_GRID_GENERIC_NAME;
 
         this.domain = chPersonOrApprovalGroupDomain;
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -52,7 +50,7 @@ export class ChPersonOrApprovalGroupList extends BaseComponentController impleme
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RecordType, ChPersonOrApprovalGroupDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.chPersonOrApprovalGroupListService.getListGridColumns(this.vari[0], this.domain.queriedScreen), 
+            this.chPersonOrApprovalGroupListService.getListGridColumns(this.lang(), this.domain.queriedScreen), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
 
         this.gridInfo. gridConfig.onRowClick = (e) => {

@@ -1,5 +1,5 @@
 'use strict';
-import { Component, ViewChild} from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy, OnInit, OnDestroy } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
@@ -25,31 +25,18 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         CapitalizeDirective
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class RiClauseQuery extends BaseComponentController {
-    riClauseQueryService: RiClauseQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiClauseDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    
-    constructor(riClauseQueryService: RiClauseQueryService, angularDataService: AngularDataService, 
-        riClauseDomain: RiClauseDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("riClauseQuery", angularDataService, navigationService, riClauseDomain, tipSharedService, router);
-        
-        this.riClauseQueryService = riClauseQueryService;
-        this.angularDataService = angularDataService;
-        this.domain = riClauseDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
+export class RiClauseQuery extends BaseComponentController implements OnInit, OnDestroy {
+    queryComponent = viewChild(GenericCodeMaintenanceQueryComponent);
+
+    constructor(readonly riClauseQueryService: RiClauseQueryService, readonly angularDataService: AngularDataService,
+        readonly domain: RiClauseDomain, readonly messageDialogBoxService: MessageDialogBoxService,
+        readonly navigationService : NavigationService, readonly tipSharedService: TipSharedService, readonly router: Router) {
+        super("riClauseQuery", angularDataService, navigationService, domain, tipSharedService, router);
     }
 
-    
-    
     ngOnInit(): void {
         super.onInit();
     }
@@ -58,7 +45,11 @@ export class RiClauseQuery extends BaseComponentController {
         super.onDestroy();
     }
 
-    queryData(){
+    onQueryDataChange(property: string, value: string): void {
+        this.domain.queryData[property] = value;
+    }
+
+    queryData(): void {
         let params : ClauseCodeListRequestDTO = {
             "clauseCode":   this.domain.queryData.clauseCode,
             "clauseDesc":   this.domain.queryData.clauseDesc,
@@ -74,7 +65,10 @@ export class RiClauseQuery extends BaseComponentController {
                     this.domain.originalGridData = data.clauseCodeList;
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    const queryComp = this.queryComponent();
+                    if (queryComp) {
+                        queryComp.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    }
                 }
             } );
     }

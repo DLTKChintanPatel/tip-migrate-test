@@ -31,7 +31,6 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
     domain: DayOfWeekDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     confirmDelete: any;
 
     dayDataEdited: boolean;
@@ -66,8 +65,6 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
             this.domain = dayOfWeekDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.navigationService = navigationService;
-            this.vari = this.angularDataService.languageObject;
-
             this.validateUnAuthorizedAccess("MDfrmDayOfWeek953", "NOT_AUTHORIZED");
             this.screenIsViewOnly = this.userData.menuAccessMap.MDfrmDayOfWeek953.accessType == 'E' ? false : true;
     }
@@ -198,7 +195,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
                     }
                 });
         } else {
-            this.warningMessage = this.vari[0].WARRING_SELECT_DAY_OF_WEEK;
+            this.warningMessage = this.lang().WARRING_SELECT_DAY_OF_WEEK;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -266,25 +263,25 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
 
     setDow(currentSelectedDay) {
         switch(currentSelectedDay.day) {
-            case this.vari[0].SUNDAY:
+            case this.lang().SUNDAY:
                 currentSelectedDay.dow = 1;
                 break;
-            case this.vari[0].MONDAY:
+            case this.lang().MONDAY:
                 currentSelectedDay.dow = 2;
                 break;
-            case this.vari[0].TUESDAY:
+            case this.lang().TUESDAY:
                 currentSelectedDay.dow = 3;
                 break;
-            case this.vari[0].WEDNESDAY:
+            case this.lang().WEDNESDAY:
                 currentSelectedDay.dow = 4;
                 break;
-            case this.vari[0].THURSDAY:
+            case this.lang().THURSDAY:
                 currentSelectedDay.dow = 5;
                 break;
-            case this.vari[0].FRIDAY:
+            case this.lang().FRIDAY:
                 currentSelectedDay.dow = 6;
                 break;
-            case this.vari[0].SATURDAY:
+            case this.lang().SATURDAY:
                 currentSelectedDay.dow = 7;
                 break;
         }
@@ -297,31 +294,31 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
         };
         switch (dow) {
             case 1:
-                data.day = this.vari[0].SUNDAY;
+                data.day = this.lang().SUNDAY;
                 data.dow = dow;
                 break;
             case 2:
-                data.day = this.vari[0].MONDAY;
+                data.day = this.lang().MONDAY;
                 data.dow = dow;
                 break;
             case 3:
-                data.day = this.vari[0].TUESDAY;
+                data.day = this.lang().TUESDAY;
                 data.dow = dow;
                 break;
             case 4:
-                data.day = this.vari[0].WEDNESDAY;
+                data.day = this.lang().WEDNESDAY;
                 data.dow = dow;
                 break;
             case 5:
-                data.day = this.vari[0].THURSDAY;
+                data.day = this.lang().THURSDAY;
                 data.dow = dow;
                 break;
             case 6:
-                data.day = this.vari[0].FRIDAY;
+                data.day = this.lang().FRIDAY;
                 data.dow = dow;
                 break;
             case 7:
-                data.day = this.vari[0].SATURDAY;
+                data.day = this.lang().SATURDAY;
                 data.dow = dow;
         }
         return data;

@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, Input } from "@angular/core";
+import { Component, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -55,9 +55,8 @@ export interface fmePwadminExtended extends Omit<FmePwadmin, fmePwadminBooleanKe
     ]
 })
 export class FailureModeEffectsModuleComponent {
-    @Input() lang: any;
+    lang = input<any>();
     userData: any;
-    vari: any;
     viewOnlyUser: boolean;
     name: string;
     parentScope: any;
@@ -71,7 +70,6 @@ export class FailureModeEffectsModuleComponent {
         this.name = 'failureModeEffectsModule';
         this.angularDataService = angulearDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.failureModeEffectsModuleService = failureModeEffectsModuleService;
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;

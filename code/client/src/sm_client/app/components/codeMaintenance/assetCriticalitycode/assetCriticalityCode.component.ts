@@ -24,7 +24,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   })
 export class AssetCriticalityCode extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AssetCriticalityCodeDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -36,7 +35,6 @@ export class AssetCriticalityCode extends BaseComponentController implements OnI
         this.domain = assetCriticalityCodeDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -50,8 +48,8 @@ export class AssetCriticalityCode extends BaseComponentController implements OnI
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CRITICALITY_CODE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().ASSET_CRITICALITY_CODE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

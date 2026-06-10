@@ -1,5 +1,5 @@
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -28,7 +28,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 })
 
 export class FactoryFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<FactoryFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
@@ -74,47 +74,47 @@ export class FactoryFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'factoryCode',
-                caption:   this.lang.FACTORY_CODE
+                caption:   this.lang()?.FACTORY_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'factoryDesc',
-                caption:   this.lang.DESCRIPTION
+                caption:   this.lang()?.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption:   this.lang()?.BUSINESS_UNIT
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToAm',
-                caption:   this.lang.APPLIES_TO_AM
+                caption:   this.lang()?.APPLIES_TO_AM
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToIp',
-                caption:   this.lang.APPLIES_TO_IP
+                caption:   this.lang()?.APPLIES_TO_IP
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToRi',
-                caption:   this.lang.APPLIES_TO_RI
+                caption:   this.lang()?.APPLIES_TO_RI
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToNc',
-                caption:   this.lang.APPLIES_TO_NC
+                caption:   this.lang()?.APPLIES_TO_NC
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToCa',
-                caption:   this.lang.APPLIES_TO_CA
+                caption:   this.lang()?.APPLIES_TO_CA
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToDm',
-                caption:   this.lang.APPLIES_TO_DM
+                caption:   this.lang()?.APPLIES_TO_DM
             }
     ];
 
@@ -133,7 +133,7 @@ export class FactoryFindFormComponent implements OnInit {
         };
         this.angularDataService.getFactoryList( params ).subscribe( data =>{
             if ( data?.message ) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
             } else {
                 this.gridInfo.gridData = data.gFactoryCodesList;

@@ -15,7 +15,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 
 BEGIN 
-	-- Create the procedure to backfill the DM_WHERE_USED table
+	-- Create the procedure to backfill the DM_WHERE_USED table	
 	EXECUTE IMMEDIATE q'[
 		CREATE OR REPLACE PROCEDURE backfillDmWhereUsed(
 			attachmentModule NVARCHAR2,
@@ -31,15 +31,15 @@ BEGIN
 			v_use_new_names NUMBER := 0;
 			routeRevColumn NVARCHAR2(50);
 		BEGIN
-			-- Conditional logic for renamed column: ROUTE_REV → AUDIT_TRAIL_REVISION
+			-- Conditional logic for renamed column: ROUTE_REV -> AUDIT_TRAIL_REVISION
 			SELECT COUNT(*) INTO v_use_new_names
 			FROM user_tab_columns
-			WHERE table_name = ''G_WORK_ORDERS'' AND column_name = ''AUDIT_TRAIL_REVISION'';
+			WHERE table_name = 'G_WORK_ORDERS' AND column_name = 'AUDIT_TRAIL_REVISION';
 
 			IF v_use_new_names > 0 THEN
-				routeRevColumn := ''AUDIT_TRAIL_REVISION'';
+				routeRevColumn := 'AUDIT_TRAIL_REVISION';
 			ELSE
-				routeRevColumn := ''ROUTE_REV'';
+				routeRevColumn := 'ROUTE_REV';
 			END IF;
 
 			critTable := attachmentModule || '_CRIT_ATTACH';

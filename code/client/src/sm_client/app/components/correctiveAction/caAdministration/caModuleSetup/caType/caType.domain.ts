@@ -7,7 +7,7 @@ import { LocalizationService } from 'src/sm_client/app/common/localizationServic
 import { CaTypeHist } from 'src/sm_client/app/common/dataservice/domain/caTypeHist.model';
 import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
 import DataSource from 'devextreme/data/data_source';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CaTypeDomainEventTypes = 
@@ -48,6 +48,7 @@ export class CaTypeDomain extends EventQueueService<CaTypeDomainEventTypes, any>
     mapSource: any;
     timeOfDayWarn: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    attachmentSettings: TipAttachmentSettings;
     businessUnit: string;
     gridSettings: any;
     dataGrid: any;

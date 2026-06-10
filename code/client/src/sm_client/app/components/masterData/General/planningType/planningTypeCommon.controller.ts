@@ -51,7 +51,7 @@ export class PlanningTypeCommonController extends BaseComponentController {
             .subscribe( data => {
                 if ( data.message ) {
                     console.log('THIS IS HERE');
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     console.log('HERE IT IS');

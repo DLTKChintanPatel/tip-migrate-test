@@ -322,7 +322,7 @@ public class NonconformanceReportService {
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         Session session = sessionFactory.getCurrentSession();
-        
+
         if ("listOfAllNc".equals(request.getReportOption())) {
             response = fillJasperReportForAllNc(session, request.getNcsnList(), request.getBusinessUnit(), request.isShowSqlQueryOnReport());
         } else {
@@ -406,13 +406,13 @@ public class NonconformanceReportService {
                     }
                 }  else {
 //                    response = responsePdf;
-                  // TODO: no selection found.
+                    // TODO: no selection found.
                     response.setFilename("No selection found.pdf");
                 }
             } else {
                 //TODO
                 throw new IOException("No write permission");
-            }  
+            }
         }
         return response;
     }
@@ -2577,13 +2577,13 @@ public class NonconformanceReportService {
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = "";
         if(request.getParetoOption().equals("N")){
-           if("C".equals(request.getReportStyle())){
+            if("C".equals(request.getReportStyle())){
                 compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoChart.jasper";
-           }
-           else{
+            }
+            else{
                 compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncPareto.jasper";
-           }
-           response = this.fillParetoNcCount(compiledReportFilePath, request); 
+            }
+            response = this.fillParetoNcCount(compiledReportFilePath, request);
         } else {
             if("C".equals(request.getReportStyle())){
                 compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoChart2.jasper";
@@ -2927,7 +2927,7 @@ public class NonconformanceReportService {
     }
     
     public ReportResponseDTO generateNcLabel(NcBaseDTO request) throws JRException, IOException, Exception {
-        
+
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "ncLabelReport" + File.separator;
@@ -2982,7 +2982,7 @@ public class NonconformanceReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncToCaRelation" + File.separator + "ncToCaRelReport.jasper";
-        response = this.fillNcToCaRelReport(compiledReportFilePath, request); 
+        response = this.fillNcToCaRelReport(compiledReportFilePath, request);
         return response;
     }
     

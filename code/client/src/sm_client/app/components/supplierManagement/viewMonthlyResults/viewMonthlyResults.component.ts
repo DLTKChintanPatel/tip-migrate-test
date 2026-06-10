@@ -26,7 +26,6 @@ export class ViewMonthlyResults extends ViewMonthlyResultsCommonController imple
     angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    vari: any[];
     userCanEdit: boolean;
 
     constructor(viewMonthlyResultsService: ViewMonthlyResultsService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
@@ -37,8 +36,6 @@ export class ViewMonthlyResults extends ViewMonthlyResultsCommonController imple
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
-
         if (!this.userData.menuAccessMap.SRfrmViewMonthly3) {
             this.userCanEdit = false;
             this.warningMessage = "You are not authorized to access View Monthly Results";
@@ -53,9 +50,7 @@ export class ViewMonthlyResults extends ViewMonthlyResultsCommonController imple
             this.userCanEdit = false;
         }
         let self = this;
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.angularDataService.returnLanguage();
-        });
+        
     }
 
     ngOnInit(): void {

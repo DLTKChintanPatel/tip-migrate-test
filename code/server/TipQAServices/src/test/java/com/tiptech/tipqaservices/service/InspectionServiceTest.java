@@ -107,7 +107,10 @@ class InspectionServiceTest extends BaseServiceTest {
     
     @Mock
     private GProcessCodesDAO gProcessCodesDAO;
-    
+
+    @Mock
+    private com.tiptech.tipqadatamodel.dao.GCauseCodesDAO gCauseCodesDAO;
+
     @Mock
     private BusinessUnitService businessUnitService;
     
@@ -199,14 +202,15 @@ class InspectionServiceTest extends BaseServiceTest {
         when(userInfo.getRestrictCustomer()).thenReturn("F");
         when(userInfo.getConsolidatedSecurityGroup()).thenReturn(consolidatedSecurityGroup);
         when(userInfo.getLoginId()).thenReturn("test_user");
-        
+
         when(consolidatedSecurityGroup.getAllowIpUseCriteriaStatus()).thenReturn("T");
-        
+
         when(businessUnitService.getBusinessUnitList("TEST_BU")).thenReturn(mockBusinessUnits);
         when(securityDAO.getIpPwadmin(mockSecurityGroups, "TEST_BU")).thenReturn(mockIpPwadmin);
         when(inspectionDAO.getIpSetup("TEST_BU")).thenReturn(mockIpSetup);
         when(inspectionDAO.getIPInspect(12345L, "F", mockBusinessUnits)).thenReturn(mockIpRecord);
         when(inspectionDAO.getIpType("IP001", 1L, "TEST_BU")).thenReturn(mockIpType);
+        when(gCauseCodesDAO.getCauseCodeList(anyList(), anyString(), anyString(), anyString())).thenReturn(new ArrayList<>());
     }
 
     @Test

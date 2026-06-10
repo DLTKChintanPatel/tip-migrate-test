@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, effect, OnDestroy, OnInit, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -21,35 +21,39 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         OperationFindFormComponent,
         TipTrueFalseValueDirective,
         CapitalizeDirective
-    ],  })
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class TcSessionVariables extends BaseComponentController implements OnInit, OnDestroy {
 
     localStorage: Storage;
-    screenViewOnly: boolean;
-    sessionVarObj: SessionVarObjType;
+    screenViewOnly = signal<boolean>(false);
+    sessionVarObj = signal<SessionVarObjType>({});
     paramsAppliesTo: any =  {
         "appliesTo": [ "APPLIES_TO_SN", "APPLIES_TO_TC" ]
     };
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
-
-    @ViewChild(OperationFindFormComponent) set operationdFindFormInit(e: OperationFindFormComponent) {
-         this.operationFindForm.componentSetter(e);
-    }
+    operationFindFormComponent = viewChild<OperationFindFormComponent>(OperationFindFormComponent);
 
      constructor(angularDataService: AngularDataService,private tcSessionVariablesService: TcSessionVariablesService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super('tcSessionVariables', angularDataService, navigationService, null, tipSharedService, router);
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
+        effect(() => {
+            const component = this.operationFindFormComponent();
+            if (component) {
+                this.operationFindForm.componentSetter(component);
+            }
         });
+
+        
 
      }
 
      ngOnInit() : void {
         super.onInit();
         this.validateUnAuthorizedAccess('SNfrmSnSessionVars5', "NOT_AUTHORIZED");
-        this.screenViewOnly = this.userData.menuAccessMap.SNfrmSnSessionVars5.accessType == "E" ? false : true;
-        this.sessionVarObj = {};
+        this.screenViewOnly.set(this.userData.menuAccessMap.SNfrmSnSessionVars5.accessType == "E" ? false : true);
+        this.sessionVarObj.set({});
         this.loadDataFromLocalStorage();
      }
 
@@ -58,46 +62,53 @@ export class TcSessionVariables extends BaseComponentController implements OnIni
      }
 
      onSessionVarChanged() {
-        this.sessionVarObj.tcEnableSessionVar == 'F' ? this.sessionVarObj.tcConfirmSessionVarUse = 'F' : null
+        if (this.sessionVarObj().tcEnableSessionVar == 'F') {
+            this.sessionVarObj.update(obj => ({ ...obj, tcConfirmSessionVarUse: 'F' }));
+        }
      }
 
      loadDataFromLocalStorage() {
-        this.sessionVarObj = {};
+        this.sessionVarObj.set({});
         try {
             this.localStorage = window.localStorage;
-            this.sessionVarObj.tcEnableSessionVar = this.localStorage.getItem('tcEnableSessionVar') || 'F' ;
-            this.sessionVarObj.tcConfirmSessionVarUse = this.localStorage.getItem('tcConfirmSessionVarUse') || 'F';
-            this.sessionVarObj.dfltOpCodeForTc = this.localStorage.getItem('dfltOpCodeForTc') || "";
+            this.sessionVarObj.set({
+                tcEnableSessionVar: this.localStorage.getItem('tcEnableSessionVar') || 'F',
+                tcConfirmSessionVarUse: this.localStorage.getItem('tcConfirmSessionVarUse') || 'F',
+                dfltOpCodeForTc: this.localStorage.getItem('dfltOpCodeForTc') || ""
+            });
         } catch (e) {
-            let warningMessage = this.vari[0].ACCESS_DENIED_BY_BROWSER_TO_LOAD_SESSION_DATA;
+            let warningMessage = this.lang().ACCESS_DENIED_BY_BROWSER_TO_LOAD_SESSION_DATA;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.sessionVarObj.tcEnableSessionVar = 'F' ;
-            this.sessionVarObj.tcConfirmSessionVarUse = 'F';
-            this.sessionVarObj.dfltOpCodeForTc = "";
-            this.screenViewOnly = true;
+            this.sessionVarObj.set({
+                tcEnableSessionVar: 'F',
+                tcConfirmSessionVarUse: 'F',
+                dfltOpCodeForTc: ""
+            });
+            this.screenViewOnly.set(true);
         }
     }
 
     updateSessionVars() {
         try {
-            this.localStorage.setItem('tcEnableSessionVar', (this.sessionVarObj.tcEnableSessionVar && this.sessionVarObj.tcEnableSessionVar == 'T') ? "T" : "F" );
-            this.localStorage.setItem('tcConfirmSessionVarUse', (this.sessionVarObj.tcConfirmSessionVarUse && this.sessionVarObj.tcConfirmSessionVarUse == 'T') ? "T" : "F" );
-            this.localStorage.setItem('dfltOpCodeForTc', this.sessionVarObj.dfltOpCodeForTc || "");
-            let warningMessage = this.vari[0].SESSION_VARIABLES_SUCCESSFULLY_UPDATED;
+            const sessionVar = this.sessionVarObj();
+            this.localStorage.setItem('tcEnableSessionVar', (sessionVar.tcEnableSessionVar && sessionVar.tcEnableSessionVar == 'T') ? "T" : "F" );
+            this.localStorage.setItem('tcConfirmSessionVarUse', (sessionVar.tcConfirmSessionVarUse && sessionVar.tcConfirmSessionVarUse == 'T') ? "T" : "F" );
+            this.localStorage.setItem('dfltOpCodeForTc', sessionVar.dfltOpCodeForTc || "");
+            let warningMessage = this.lang().SESSION_VARIABLES_SUCCESSFULLY_UPDATED;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } catch (e) {
             let warningMessage;
             if (e.code == 22) {
-                warningMessage = this.vari[0].UPDATING_SESSION_VARIABLES_FAILED_DUE_TO_INSUFFICIENT_BROWSER_MEMORY;
+                warningMessage = this.lang().UPDATING_SESSION_VARIABLES_FAILED_DUE_TO_INSUFFICIENT_BROWSER_MEMORY;
             } else {
-                warningMessage = this.vari[0].UPDATING_SESSION_VARIABLES_FAILED;
+                warningMessage = this.lang().UPDATING_SESSION_VARIABLES_FAILED;
             }
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
     isScreenViewOnly() {
-        return this.screenViewOnly;
+        return this.screenViewOnly();
     }
 
     openOperationFindFormModal() {
@@ -108,7 +119,19 @@ export class TcSessionVariables extends BaseComponentController implements OnIni
     }
 
     operationFindFormGridClickOk(selectedRows: OperationFindFormEvent) {
-         this.sessionVarObj.dfltOpCodeForTc = selectedRows[0].operationCode;
+         this.sessionVarObj.update(obj => ({ ...obj, dfltOpCodeForTc: selectedRows[0].operationCode }));
+    }
+
+    updateTcEnableSessionVar(value: string) {
+        this.sessionVarObj.update(obj => ({ ...obj, tcEnableSessionVar: value }));
+    }
+
+    updateTcConfirmSessionVarUse(value: string) {
+        this.sessionVarObj.update(obj => ({ ...obj, tcConfirmSessionVarUse: value }));
+    }
+
+    updateDfltOpCodeForTc(value: string) {
+        this.sessionVarObj.update(obj => ({ ...obj, dfltOpCodeForTc: value }));
     }
 }
 

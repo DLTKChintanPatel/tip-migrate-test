@@ -113,7 +113,7 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
         };
         this.specificCalibrationService.getSpecificCalibrationList(params).subscribe(data => {
             if (!lodash.isEmpty(data.message)) {
-                this.specificCalibrationQueryWarningMessage = this.vari[0][data.message] || data.message;
+                this.specificCalibrationQueryWarningMessage = this.lang()[data.message] || data.message;
             } else {
                 this.domain.clear();
                 /*

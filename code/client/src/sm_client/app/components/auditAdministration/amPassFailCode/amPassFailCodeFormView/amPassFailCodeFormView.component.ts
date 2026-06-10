@@ -36,7 +36,6 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
     navigationService: NavigationService;
     newAmPassFailCodeRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -67,14 +66,14 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
             let rec = this.record;
             rec.pfCode = rec.pfCode?.toUpperCase();
             if (!rec.pfCode) {
-                this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_PASSFAIL_TO_CONTINUE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.messageDialogBoxService.show(this.lang().PLEASE_ENTER_PASSFAIL_TO_CONTINUE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     $('#passOrFailCode').focus();
                 });
                 result = false;
                 return result;
             }
             if (!rec.pfCodeStatus) {
-                let warningMessage = this.vari[0].PLEASE_ENTER_STATUS_TO_CONTINUE;
+                let warningMessage = this.lang().PLEASE_ENTER_STATUS_TO_CONTINUE;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 result = false;
                 return result;
@@ -97,8 +96,8 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
             this.amPassFailCodeFormViewService.saveAmPassFailCode(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info("saveAmPassFailCode result: ", data);
                 if (data?.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].PASS_OR_FAIL_CODE);
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.lang().PASS_OR_FAIL_CODE);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         $('#passOrFailCode').focus();
                     });
@@ -140,7 +139,7 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

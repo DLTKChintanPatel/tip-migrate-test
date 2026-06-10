@@ -39,7 +39,6 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
     navigationService: NavigationService;
     newPartGroupRecord: any;
     record: PartGroupDTO;
-    vari: any[];
     readOnly: boolean;
     warningMessOkClickAction: any;
     test: any;
@@ -84,7 +83,7 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
             if (this.record.partGroup && this.record.partGroup != "") {
                 this.saveData(); 
             } else {
-                this.warningMessage = this.vari[0].ENTER_PART_GROUP;
+                this.warningMessage = this.lang().ENTER_PART_GROUP;
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => {
                         $('#partGroup').focus();
@@ -119,7 +118,7 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
         let isValid = true;
         if (isNullOrEmptyZeroAsNotNull(this.record.partGroup)) {
             isValid = false;
-            let warningMessage = this.vari[0].ENTER_PART_GROUP ? this.vari[0].ENTER_PART_GROUP : "Please enter a Part Group before continuing";
+            let warningMessage = this.lang().ENTER_PART_GROUP ? this.lang().ENTER_PART_GROUP : "Please enter a Part Group before continuing";
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.OK) {
                     this.doFocus('partGroup');
@@ -144,8 +143,8 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
         this.partGroupFormViewService.saveUpdatePartGroup( params )
             .subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].PART_GROUP);
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.lang().PART_GROUP);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.OK) {
                             this.doFocus('partGroup');
@@ -177,7 +176,7 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

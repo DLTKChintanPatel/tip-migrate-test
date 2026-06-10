@@ -41,10 +41,6 @@ export class IpTypeParamsCriteria extends IpTypeParamsCommonController implement
         this.commGrpOrdOptions = [ 1, 2, 3, 4, 5 ];
         this.processGrpOrdOptions = [ 1, 2, 3, 4, 5 ];
         this.operationGrpOrdOptions = [ 1, 2, 3, 4, 5 ];
-
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
     }
 
     ngOnDestroy(): void {

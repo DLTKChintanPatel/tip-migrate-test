@@ -35,7 +35,6 @@ import { CommonModule } from '@angular/common';
 export class ChEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     chEscalationQueryService: ChEscalationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ChEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -54,7 +53,6 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
         this.domain = chEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
         // this.chNumberMRUList = this.angularDataService.getMRUList("chNumberMRU");
         this.chNumberMRUList = this.chEscalationQueryService.getMRUList("chNumberMRU", angularDataService);
 
@@ -101,7 +99,7 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
 
     dateChanged(dateField) {
         if (this.domain.queryData.nextEscDateFrom && this.domain.queryData.nextEscDateTo && this.domain.queryData.nextEscDateFrom > this.domain.queryData.nextEscDateTo) {
-            let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
+            let warningMessage = this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.domain.queryData[dateField] = null;
             });
@@ -125,12 +123,12 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
     }
 
     getButtonText() {
-        return this.domain.showClear == true ? this.vari[0].CLEAR : this.vari[0].ALL_OPEN;
+        return this.domain.showClear == true ? this.lang().CLEAR : this.lang().ALL_OPEN;
     }
 
     queryData(){
         if (this.domain.queryData.selectedStatus == null || this.domain.queryData.selectedStatus.length == 0) {
-            let warningMessage = this.vari[0].YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING ? this.vari[0].YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING : 'YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING';
+            let warningMessage = this.lang().YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING ? this.lang().YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING : 'YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING';
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
         } else {
             if (this.domain.queryData.chnumber) {
@@ -148,7 +146,7 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info('chEscalationList: ', data);
                     if ( data.message ) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let modifiedData = data.escalationList.map(item => {

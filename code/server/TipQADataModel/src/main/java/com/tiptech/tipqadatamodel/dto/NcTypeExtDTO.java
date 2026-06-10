@@ -337,6 +337,7 @@ public class NcTypeExtDTO {
     private String gageValidate;
     private String lockGageCode;
     private String forceReferenceDesig;
+    private String requireRefDesig;
     private String editProgramCodeWoReverse;//320
     private String restrictTaskComplete;
     private String reqAssignBeforeComplete;
@@ -424,7 +425,9 @@ public class NcTypeExtDTO {
     private String forceSalesOrderNum;
     private String forceSalesOrderLineNum;
     private String forceEndItemSn;
-    
+    private String reqApprRejectReason;
+    private String reqApprRejectComment;
+
     //Non DB Field
     private String isCommentRevised;
     private String isAttachmentModified;
@@ -3009,6 +3012,14 @@ public class NcTypeExtDTO {
         this.forceReferenceDesig = forceReferenceDesig;
     }
 
+    public String getRequireRefDesig() {
+        return requireRefDesig;
+    }
+
+    public void setRequireRefDesig(String requireRefDesig) {
+        this.requireRefDesig = requireRefDesig;
+    }
+
     public String getEditProgramCodeWoReverse() {
         return editProgramCodeWoReverse;
     }
@@ -3710,10 +3721,27 @@ public class NcTypeExtDTO {
     public String getForceEndItemSn() {
         return forceEndItemSn;
     }
-    
+
     public void setForceEndItemSn(String forceEndItemSn) {
         this.forceEndItemSn = forceEndItemSn;
     }
+
+    public String getReqApprRejectReason() {
+        return reqApprRejectReason;
+    }
+
+    public void setReqApprRejectReason(String reqApprRejectReason) {
+        this.reqApprRejectReason = reqApprRejectReason;
+    }
+
+    public String getReqApprRejectComment() {
+        return reqApprRejectComment;
+    }
+
+    public void setReqApprRejectComment(String reqApprRejectComment) {
+        this.reqApprRejectComment = reqApprRejectComment;
+    }
+
     public String getRequireCommentOnDateExtended() {
         return requireCommentOnDateExtended;
     }

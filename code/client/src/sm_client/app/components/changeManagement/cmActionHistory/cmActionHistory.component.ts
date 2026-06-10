@@ -129,7 +129,7 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
 
     getActionHistoryGridConfig(): TipGridConfig<CmAging> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.cmActionHistoryGridContainer);
-        gridConfig.columns = this.cmActionHistoryService.getActionHistoryGridColumns(this.vari[0]);
+        gridConfig.columns = this.cmActionHistoryService.getActionHistoryGridColumns(this.lang());
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);

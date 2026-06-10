@@ -41,7 +41,7 @@ export class LocationToWorkCenterRelationListComponent extends LocationToWorkCen
     ngAfterViewInit(): void {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GLocationCodes, DOMAIN_EVENT_TYPES>(this.gridInfo, this.angularDataService, 
             this.domain, this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.locationToWorkCenterRelationListService.getLocationCodeListGridColumns(this.vari[0]),
+            this.locationToWorkCenterRelationListService.getLocationCodeListGridColumns(this.lang()),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 }

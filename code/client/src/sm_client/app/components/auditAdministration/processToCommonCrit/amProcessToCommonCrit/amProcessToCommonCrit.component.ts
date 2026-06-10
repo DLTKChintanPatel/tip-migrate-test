@@ -45,7 +45,6 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
     navigationService: NavigationService;
     newProcessToCommonRelationRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     multiSelectCommonCritFindForm: boolean;
@@ -64,6 +63,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
     originalAmProcessToCommonCritListGridData: AmProcessToCrit[];
     oldRecord: AmProcessToCrit;
     commonCritGridkey: AmProcessToCrit;
+    private loadRequestId: number = 0;
 
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent : CommonCriteriaFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -112,6 +112,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
 
     loadGridConfigAndData () {
         this.amProcessToCommonCritGridConfig = this.getProcessToCommonCritGridConfig();
+        this.selectedRelation = null;
         this.loadProcessToCommonCritData();
     }
 
@@ -145,7 +146,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
 
     getProcessToCommonCritGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.amProcessToCommonCritListGridContainer);
-        gridConfig.columns = this.amProcessToCommonCritService.getProcessToCommonCritListGridColumns(this.vari[0]);
+        gridConfig.columns = this.amProcessToCommonCritService.getProcessToCommonCritListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.rowDragging = {
@@ -227,8 +228,11 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
         this.relationDataEdited = false;
         this.relationNewRecord = false;
         this.multiSelectCommonCritFindForm = false;
+        this.amProcessToCommonCritListGridData = [];
+        this.dataGrid?.getGridInstance()?.option('dataSource', this.amProcessToCommonCritListGridData);
         let currentProcessCode = this.domain.getCurrentSelectedRecord();
         if (currentProcessCode) {
+            const requestId = ++this.loadRequestId;
             let params : GetAmProcessCodesToCommonCritListRequestDTO = {
                 "processCode":            currentProcessCode.processCode,
                 "businessUnit":           this.userData.businessUnit,
@@ -240,15 +244,21 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
             };
             this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params)
                 .subscribe(data => {
+                    if (requestId !== this.loadRequestId) return;
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.amProcessToCommonCritListGridData = data.processCodesToCommonCritList;
+                        const newData = data.processCodesToCommonCritList || [];
+                        this.amProcessToCommonCritListGridData.length = 0;
+                        newData.forEach(item => this.amProcessToCommonCritListGridData.push(item));
                         this.originalAmProcessToCommonCritListGridData = lodash.cloneDeep(this.amProcessToCommonCritListGridData);
                         this.relationDataEdited = false;
+                        this.dataGrid.getGridInstance().refresh();
                         if (this.amProcessToCommonCritListGridData.length) {
                             this.selectedRelation = this.amProcessToCommonCritListGridData[0];
                             this.changeSelectedRow();
+                        } else {
+                            this.selectedRelation = null;
                         }
                     }
                 });
@@ -257,7 +267,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
 
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.selectedRelation as any[], false);
+        dataGrid.selectRows([this.selectedRelation], false);
     }
 
     addProcessToCommonCrit() {
@@ -306,7 +316,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
     }
 
     openDeleteConfirmationModal() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -353,7 +363,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
             const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
 
             if (hasDuplicate) {
-                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
             } else if (!this.multiSelectCommonCritFindForm) {
                 this.commonCritGridkey.critCode = selectedCriterias[0].critCode;
@@ -432,7 +442,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

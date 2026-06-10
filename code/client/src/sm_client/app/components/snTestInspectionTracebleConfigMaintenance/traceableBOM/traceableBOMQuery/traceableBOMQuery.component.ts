@@ -96,7 +96,7 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
 
         return this.traceableBOMQueryService.getTraceableBOMList(params).subscribe(data => {
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                let warningMessage = this.vari[0][data.message] || data.message;
+                let warningMessage = this.lang()[data.message] || data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
                 
             } else {

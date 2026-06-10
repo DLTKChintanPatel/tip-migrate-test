@@ -24,7 +24,6 @@ export class RiCommodityCodeList extends BaseComponentController implements OnIn
     riCommodityCodeListService: RiCommodityCodeListService;
     domain: CommodityToCommonCritDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GCommCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -40,8 +39,6 @@ export class RiCommodityCodeList extends BaseComponentController implements OnIn
 
         this.domain = commodityToCommonCritDomain;
         this.angularDataService = tipSharedService.angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -52,7 +49,7 @@ export class RiCommodityCodeList extends BaseComponentController implements OnIn
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GCommCode, CommodityToCommonCritDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.riCommodityCodeListService.getListGridColumns(this.vari[0]), 
+            this.riCommodityCodeListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

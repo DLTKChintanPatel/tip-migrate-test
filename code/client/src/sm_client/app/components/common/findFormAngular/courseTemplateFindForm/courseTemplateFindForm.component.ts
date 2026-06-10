@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -26,7 +26,7 @@ import { TmCourseTemplates } from 'src/sm_client/app/common/dataservice/domain/t
 })
 
 export class CourseTemplateFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<TmCourseTemplates[]>();
     multiSelect: boolean = false;
     findFormData: CourseTemplateFindFormData;
@@ -64,12 +64,12 @@ export class CourseTemplateFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'courseId',
-                "caption":    this.lang.COURSE_ID,
+                "caption":    this.lang()?.COURSE_ID,
             },
             {
                 "alignment": 'center',
                 "dataField": 'courseDesc',
-                "caption":    this.lang.DESCRIPTION,
+                "caption":    this.lang()?.DESCRIPTION,
             },
             // {
             //     alignment: 'center',
@@ -124,7 +124,7 @@ export class CourseTemplateFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":    this.lang.BUSINESS_UNIT,
+                "caption":    this.lang()?.BUSINESS_UNIT,
             }
     ];
 
@@ -141,7 +141,7 @@ export class CourseTemplateFindFormComponent implements OnInit {
 
         this.angularDataService.getTmCourseTemplateList(params).subscribe(data =>{
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.tmCourseTemplateList;

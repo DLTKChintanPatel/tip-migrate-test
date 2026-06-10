@@ -2,13 +2,13 @@
 <div class="container-fluid white-bk">
     <div>
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border" attr.title="{{vari[0].NCTYPE_AUTO_ASSIGN}}">{{vari[0].NCTYPE_AUTO_ASSIGN}}</legend>        
+            <legend class="scheduler-border" attr.title="{{lang().NCTYPE_AUTO_ASSIGN}}">{{lang().NCTYPE_AUTO_ASSIGN}}</legend>        
             <div class="col-xs-12">
                 <div class="row">
                     <div class="col-xs-7">
                     </div>
                     <div class="col-xs-5">
-                        <label class="section-font-size-header ng-binding" (focus)="helpModalListener(vari[0].ALTERNATIVE_ASSIGNMENT, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:0')"  >{{vari[0].ALTERNATIVE_ASSIGNMENT}}</label>
+                        <label class="section-font-size-header ng-binding" (focus)="helpModalListener(lang().ALTERNATIVE_ASSIGNMENT, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:0')"  >{{lang().ALTERNATIVE_ASSIGNMENT}}</label>
                     </div>
                 </div>
                 <div class="row">
@@ -17,30 +17,30 @@
                     </div>
                     <div class="col-xs-3">
                         <div class="equal-margin">
-                            <label (focus)="helpModalListener(vari[0].ASSIGNEE, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:1')" >{{vari[0].ASSIGNEE}}</label>
+                            <label (focus)="helpModalListener(lang().ASSIGNEE, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:1')" >{{lang().ASSIGNEE}}</label>
                         </div>
                     </div>
                     <div class="col-xs-3">
-                            <label (focus)="helpModalListener(vari[0].EMAIL_LOGIN, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:2')" >CC... {{vari[0].EMAIL_LOGIN}}</label>
+                            <label (focus)="helpModalListener(lang().EMAIL_LOGIN, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:2')" >CC... {{lang().EMAIL_LOGIN}}</label>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <label (focus)="helpModalListener(vari[0].AUTHOR, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:3')" >{{vari[0].AUTHOR}}</label>
+                            <label (focus)="helpModalListener(lang().AUTHOR, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:3')" >{{lang().AUTHOR}}</label>
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <label (focus)="helpModalListener(vari[0].BUYER, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:4')" >{{vari[0].BUYER}}</label>
+                            <label (focus)="helpModalListener(lang().BUYER, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:4')" >{{lang().BUYER}}</label>
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <label (focus)="helpModalListener(vari[0].PLANNER, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:5')" >{{vari[0].PLANNER}}</label>
+                            <label (focus)="helpModalListener(lang().PLANNER, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:5')" >{{lang().PLANNER}}</label>
                         </div>
                     </div>
                     <div class="col-xs-2">
                         <div>
-                            <label (focus)="helpModalListener(vari[0].TASK_PLAN, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:6')" >{{vari[0].TASK_PLAN}}</label>
+                            <label (focus)="helpModalListener(lang().TASK_PLAN, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:6')" >{{lang().TASK_PLAN}}</label>
                         </div>
                     </div>
                 </div>
@@ -439,8 +439,8 @@
     </div>
 </div>
 
-<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-reassignee-find-form [lang]="vari[0]"
+<tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-reassignee-find-form [lang]="lang()"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"
     [approvalOnly]="reassignFindFormSettings.approvalOnly"
     (onReassign)="approvalGroupFindFormGridClickOK($event)"

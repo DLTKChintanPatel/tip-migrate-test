@@ -53,7 +53,6 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
     router: Router;
-    vari: any[];
     purchasingDetailService: PurchasingDetailService;
     poLineNoteAttachSettings: TipAttachmentSettings;
     clauseNotesAttachSettings: TipAttachmentSettings;
@@ -110,13 +109,12 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.router = router;
-        this.vari = this.angularDataService.languageObject;
         this.selectedClauseNote = {};
         this.canEditAndIsActivePO = this.purchasingDetailService.userCanEdit && this.purchasingDetailService.activeStatusToggle;
         this.purchaseType = {
-            "":  this.vari[0].BLANK,
-            "O": this.vari[0].PURCHASE_ORDER,
-            "S": this.vari[0].PURCHASE_SCHEDULE,
+            "":  this.lang().BLANK,
+            "O": this.lang().PURCHASE_ORDER,
+            "S": this.lang().PURCHASE_SCHEDULE,
         };
         let userData = this.angularDataService.getUser().getUserData();
         $log.info('this.poLineService.currentPOLine.clauses :' + (this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.clauses : []));
@@ -134,9 +132,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     ngOnInit(): void {
         super.onInit();
         let self = this;
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.angularDataService.returnLanguage();
-        });
+        
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
             $log.info("poLine tip:logout");
             self.removeOrAddListeners(false);
@@ -302,7 +298,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
         let isShipmentReadOnly = (!this.purchasingDetailService.currentPOLine || !this.purchasingDetailService.currentPOLine.shipments || this.purchasingDetailService.currentPOLine.shipments.length == 0);
-        gridConfig['columns'] = this.poLineService.getClausesGridColumns(this.vari[0], isShipmentReadOnly, this.purchasingDetailService);
+        gridConfig['columns'] = this.poLineService.getClausesGridColumns(this.lang(), isShipmentReadOnly, this.purchasingDetailService);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         let superCustomizeColumns = gridConfig['customizeColumns'];
@@ -617,7 +613,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                     // After successful deletion, create the new clause
                     this.createNewClause();
                 } else {
-                    this.messageDialogBoxService.show(this.vari[0].UPDATE_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang().UPDATE_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
         } else {
@@ -640,7 +636,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         if (!isNullOrUndefined(this.purchasingDetailService.currentPOLine.shipments) && this.purchasingDetailService.currentPOLine.shipments.length > 0) {
             let found = this.purchasingDetailService.currentPOLine.shipments.find(element => element.shipmentNumber === params.shipmentNum);
             if (!found) {
-                let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SHIPMENT_NUMBER;
+                let warningMessage = this.lang().PLEASE_ENTER_A_VALID_SHIPMENT_NUMBER;
                 this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 return ;
             }
@@ -768,7 +764,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.purchasingDetailService.canSave || this.purchasingDetailService.activeSave) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

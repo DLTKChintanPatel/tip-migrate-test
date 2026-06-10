@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, OnInit, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,9 +21,8 @@ import { AccessControlModuleService } from "./accessControlModule.service";
     ]
 })
 export class AccessControlModuleComponent {
-    @Input() lang: any;
+    lang = input<any>();
     userData: any;
-    vari: any;
     viewOnlyUser: boolean;
     accessControl: acPwadminExtended;
     name: string;
@@ -39,7 +38,6 @@ export class AccessControlModuleComponent {
         this.accessControlModuleService = accessControlModuleService;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {

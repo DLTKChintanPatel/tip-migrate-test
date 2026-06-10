@@ -29,7 +29,6 @@ import { FormsModule } from '@angular/forms';
 export class AmCommonCriteria extends AmCommonCriteriaCommonController implements OnInit, OnDestroy{
     amCommonCriteriaService: AmCommonCriteriaService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AmCommonCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,11 +42,8 @@ export class AmCommonCriteria extends AmCommonCriteriaCommonController implement
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.amCommonCriteriaService = amCommonCriteriaService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
     ngOnInit(): void {
         super.onInit();
@@ -57,8 +53,8 @@ export class AmCommonCriteria extends AmCommonCriteriaCommonController implement
         super.onDestroy();
     }
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].COMMON_CRITERIA_CODE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().COMMON_CRITERIA_CODE);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -80,7 +76,7 @@ export class AmCommonCriteria extends AmCommonCriteriaCommonController implement
             };
             this.amCommonCriteriaService.deleteAmCommonCriteria( params ).subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] || data.message;
+                    let warningMessage = this.lang()[data.message] || data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();

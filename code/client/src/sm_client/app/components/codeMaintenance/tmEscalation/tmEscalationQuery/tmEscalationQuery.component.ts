@@ -34,7 +34,6 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 export class TmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmEscalationQueryService: TmEscalationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: TmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -51,7 +50,6 @@ export class TmEscalationQuery extends BaseComponentController implements OnInit
         this.domain = tmEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -74,7 +72,7 @@ export class TmEscalationQuery extends BaseComponentController implements OnInit
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info('tmEscalationList: ', data);
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
 
@@ -105,7 +103,7 @@ export class TmEscalationQuery extends BaseComponentController implements OnInit
 
     dateChanged(dateField) {
         if(this.domain.queryData.nextEscDateFrom && this.domain.queryData.nextEscDateTo && this.domain.queryData.nextEscDateFrom > this.domain.queryData.nextEscDateTo) {
-            let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
+            let warningMessage = this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.domain.queryData[dateField] = null;
             });

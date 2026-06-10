@@ -1,15 +1,15 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle={{lang.FIND_ALTERNATE_PART}} >
+<find-form [lang]="lang()"  modalTitle={{lang()?.FIND_ALTERNATE_PART}} >
 
     <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="clickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
         </find-form-button-row>
         <br>
         <!--query fields html starts-->
         <div class="row">
             <div class="col-sm-4 text-right">
-                <label>{{lang.PART_NUMBER}}</label>
+                <label>{{lang()?.PART_NUMBER}}</label>
             </div>
             <div class="col-sm-8">
                 <input id='alternatePartFindForm1' type="text" class="form-control input-sm " list="alternatePartNumberMRUList" [(ngModel)]="findFormData.partNumber"
@@ -19,13 +19,13 @@
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
                 <datalist id="alternatePartNumberMRUList">
-                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    <option *ngFor="let partNumberMRUData of partNumberMRUValues; trackBy: trackByIndex" value="{{partNumberMRUData}}"></option>
                 </datalist>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-4 text-right">
-                <label>{{lang.PREFERRED}}</label>
+                <label>{{lang()?.PREFERRED}}</label>
             </div>
             <div class="col-sm-8">
                 <dx-check-box id="preferred" [(value)]="findFormData.preferred" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
@@ -33,41 +33,41 @@
         </div>
         <div class="row">
             <div class="col-sm-4 text-right">
-                <label>{{lang.SUPPLIER}}</label>
+                <label>{{lang()?.SUPPLIER}}</label>
             </div>
             <div class="col-sm-8">
                 <input id='alternatePartFindForm2' type="text" class="form-control input-sm " list="alternateSupplierMRUList" [(ngModel)]="findFormData.supplier" capitalize="true" name="none" autocomplete="off"/>
                 <datalist id="alternateSupplierMRUList">
-                    <option  *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
+                    <option  *ngFor="let supplierMRUData of supplierMRUValues; trackBy: trackByIndex" value="{{supplierMRUData}}"></option>
                 </datalist>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-4 text-right">
-                <label>{{lang.SUPPLIER_PART_NUMBER}}</label>
+                <label>{{lang()?.SUPPLIER_PART_NUMBER}}</label>
             </div>
             <div class="col-sm-8">
                 <input id='alternatePartFindForm3' type="text" class="form-control input-sm " list="supplierPartNumberMRUList" [(ngModel)]="findFormData.supplierPartNumber" capitalize="true" name="none" autocomplete="off"/>
                 <datalist id="supplierPartNumberMRUList">
-                    <option  *ngFor="let supplierPartNumberMRUData of supplierPartNumberMRUValues" value="{{supplierPartNumberMRUData}}"></option>
+                    <option  *ngFor="let supplierPartNumberMRUData of supplierPartNumberMRUValues; trackBy: trackByIndex" value="{{supplierPartNumberMRUData}}"></option>
                 </datalist>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-4 text-right">
-                <label>{{lang.SUPPLIER_PART_REVISION}}</label>
+                <label>{{lang()?.SUPPLIER_PART_REVISION}}</label>
             </div>
             <div class="col-sm-8">
                 <input id='alternatePartFindForm4' type="text" maxlength = "20"  class="form-control input-sm " list="supplierPartRevisionMRUList"
                        [(ngModel)]="findFormData.supplierPartRevision" capitalize="true" name="none" autocomplete="off"/>
                 <datalist id="supplierPartRevisionMRUList">
-                    <option  *ngFor="let supplierPartRevisionMRUData of supplierPartRevisionMRUValues" value="{{supplierPartRevisionMRUData}}"></option>
+                    <option  *ngFor="let supplierPartRevisionMRUData of supplierPartRevisionMRUValues; trackBy: trackByIndex" value="{{supplierPartRevisionMRUData}}"></option>
                 </datalist>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-4 text-right">
-                <label>{{lang.MANUFACTURER}}</label>
+                <label>{{lang()?.MANUFACTURER}}</label>
             </div>
             <div class="col-sm-8">
                 <input id='alternatePartFindForm5' type="text" class="form-control input-sm " list="manufacturerMRUList" [(ngModel)]="findFormData.manufacturer"
@@ -76,31 +76,31 @@
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
                 <datalist id="manufacturerMRUList">
-                    <option  *ngFor="let manufacturerMRUData of manufacturerMRUValues" value="{{manufacturerMRUData}}"></option>
+                    <option  *ngFor="let manufacturerMRUData of manufacturerMRUValues; trackBy: trackByIndex" value="{{manufacturerMRUData}}"></option>
                 </datalist>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-4 text-right">
-                <label>{{lang.MANUFACTURER_PART_NUMBER}}</label>
+                <label>{{lang()?.MANUFACTURER_PART_NUMBER}}</label>
             </div>
             <div class="col-sm-8">
                 <input id='alternatePartFindForm6' type="text" class="form-control input-sm " list="manufacturerPartNumberMRUList"
                        [(ngModel)]="findFormData.manufacturerPartNumber" capitalize="true" name="none" autocomplete="off"/>
                 <datalist id="manufacturerPartNumberMRUList">
-                    <option  *ngFor="let manufacturerPartNumberMRUData of manufacturerPartNumberMRUValues" value="{{manufacturerPartNumberMRUData}}"></option>
+                    <option  *ngFor="let manufacturerPartNumberMRUData of manufacturerPartNumberMRUValues; trackBy: trackByIndex" value="{{manufacturerPartNumberMRUData}}"></option>
                 </datalist>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-4 text-right">
-                <label>{{lang.MANUFACTURER_PART_REVISION}}</label>
+                <label>{{lang()?.MANUFACTURER_PART_REVISION}}</label>
             </div>
             <div class="col-sm-8 text-right">
                 <input id='alternatePartFindForm7' type="text" class="form-control input-sm " list="manufacturerPartRevisionMRUList"
                        [(ngModel)]="findFormData.manufacturerPartRevision" capitalize="true" name="none" autocomplete="off"/>
                 <datalist id="manufacturerPartRevisionMRUList">
-                    <option  *ngFor="let manufacturerPartRevisionMRUData of manufacturerPartRevisionMRUValues" value="{{manufacturerPartRevisionMRUData}}"></option>
+                    <option  *ngFor="let manufacturerPartRevisionMRUData of manufacturerPartRevisionMRUValues; trackBy: trackByIndex" value="{{manufacturerPartRevisionMRUData}}"></option>
                 </datalist>
             </div>
         </div>
@@ -108,12 +108,12 @@
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && clickOK()">
-        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+        <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
             (onOkClicked)="clickOK()">
             <div class="col-sm-8">
                 <div class="row">
                     <div class="col-sm-6 text-right">
-                        <label>{{lang.PART_NUMBER}}</label>
+                        <label>{{lang()?.PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-6">
                         <input id='alternatePartFindForm8' type="text" class="form-control input-sm" [(ngModel)]="alternatePartRowData.partNumber" readonly name="none" autocomplete="off"/>
@@ -121,7 +121,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-6 text-right">
-                        <label>{{lang.SUPPLIER_PART_NUMBER}}</label>
+                        <label>{{lang()?.SUPPLIER_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-6">
                         <input id='alternatePartFindForm9' type="text" class="form-control input-sm" [(ngModel)]="alternatePartRowData.supplierPartNumber" readonly name="none" autocomplete="off"/>
@@ -129,7 +129,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-6 text-right">
-                        <label>{{lang.MANUFACTURER_PART_NUMBER}}</label>
+                        <label>{{lang()?.MANUFACTURER_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-6">
                         <input id='alternatePartFindForm10' type="text" class="form-control input-sm" [(ngModel)]="alternatePartRowData.mfgPartNumber" readonly name="none" autocomplete="off"/>
@@ -138,7 +138,10 @@
             </div>
         </find-form-button-row>
 
-        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"
+        <find-form-grid
+                        [lang]="lang()"
+                        [gridInfo]="gridInfo"
+                        [multiSelect]="multiSelect"
                         [templates]="[
                             {templateName: 'revisedByViewTemplate', template: revisedByViewTemplate},
                         ]"
@@ -156,7 +159,7 @@
     </div>
 </ng-template>
 
-<tip-part-number-find-form #ff1 [lang]="lang" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-manufacturer-find-form #ff2 [lang]="lang" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+<tip-part-number-find-form #ff1 [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-manufacturer-find-form #ff2 [lang]="lang()" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
 
-<tip-info-drill-down [lang]="lang"></tip-info-drill-down>
+<tip-info-drill-down [lang]="lang()"></tip-info-drill-down>

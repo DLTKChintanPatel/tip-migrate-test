@@ -1,0 +1,51 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+
+.header {
+  background-image: url("./avatar_dela.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 80px;
+  height: 100px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.container p {
+  padding: 16px;
+  font-size: 10pt;
+  font-family: "Roboto", sans-serif;
+  text-align: center;
+}
+
+.security-note {
+  font-weight: bold;
+}
+
+.container button {
+  border: none;
+  border-radius: 16px;
+  background-color: #743de5;
+
+  font-size: 9pt;
+  font-weight: bold;
+  font-family: "Roboto", sans-serif;
+  color: white;
+
+  padding-left: 12px;
+  padding-right: 12px;
+
+  padding-top: 5px;
+  padding-bottom: 5px;
+  cursor: pointer;
+}
+
+.container button:hover {
+  opacity: 80%;
+}

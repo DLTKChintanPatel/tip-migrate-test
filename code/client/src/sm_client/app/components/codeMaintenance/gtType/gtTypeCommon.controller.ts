@@ -73,7 +73,7 @@ export class GtTypeCommonController extends BaseComponentController {
             this.domain.gtType.fillDisSpr == "T" || this.domain.gtType.fillDisWd == "T") {
             return true;
         }
-        let warningMessage = this.vari[0].DISPOSITION_CODE_REQUIRED;
+        let warningMessage = this.lang().DISPOSITION_CODE_REQUIRED;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             this.navigate(['/app/gttype/gttypecodeusage/force'], {});
         });

@@ -432,6 +432,13 @@
         </comment>
       </column>
     </property>
+    <property name="includeInDela" type="string">
+      <column length="1" name="INCLUDE_IN_DELA" default="'N'" not-null="true">
+        <comment>JMW-0006: Include Documents in Dela Search Results. When 'Y', documents of this DM Type
+                are eligible for DELA indexing and will appear in AI-assisted search results.
+                Default 'N' — excluded from DELA unless explicitly enabled by an admin.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

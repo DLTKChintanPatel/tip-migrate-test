@@ -22,7 +22,7 @@
                     {templateName: 'binLocationViewTemplate', template: binLocationViewTemplate},
                     {templateName: 'binLocationEditTemplate', template: binLocationEditTemplate},
                 ]"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>
@@ -50,4 +50,4 @@
     </div>
 </ng-template>
 
-<tip-bin-location-find-form [lang]="vari[0]" (onOkClicked)="binLocFindFormGridClickOK($event)"></tip-bin-location-find-form>
+<tip-bin-location-find-form [lang]="lang()" (onOkClicked)="binLocFindFormGridClickOK($event)"></tip-bin-location-find-form>

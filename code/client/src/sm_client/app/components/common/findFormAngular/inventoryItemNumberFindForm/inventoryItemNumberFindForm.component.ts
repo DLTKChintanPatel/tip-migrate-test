@@ -1,5 +1,5 @@
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -42,7 +42,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class InventoryItemNumberFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
 	@Input() forcedPartNumber: string;
     @Input() statusType: string;
     @Output() onOkClicked= new EventEmitter<InventoryItemNumberFindFormEvent>();
@@ -101,7 +101,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
         this.angularDataService.getInventoryStatusByStatusType(params)
             .subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
                 } else {
                     let inventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList : [];
@@ -115,53 +115,53 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'inventoryItemNumber',
-                "caption":   this.lang.INVENTORY_ITEM_NUMBER
+                "caption":   this.lang()?.INVENTORY_ITEM_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   this.lang.LOT_CODE
+                "caption":   this.lang()?.LOT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'container',
-                "caption":   this.lang.CONTAINER
+                "caption":   this.lang()?.CONTAINER
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolNum',
-                "caption":   this.lang.STORAGE_LOCATION_ASSET_NUMBER
+                "caption":   this.lang()?.STORAGE_LOCATION_ASSET_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'inventoryStatus',
-                "caption":   this.lang.INVENTORY_STATUS
+                "caption":   this.lang()?.INVENTORY_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   this.lang.PO_NUMBER
+                "caption":   this.lang()?.PO_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateOfInventory',
                 "dataType":  'date',
-                "caption":   this.lang.DATE_OF_INVENTORY
+                "caption":   this.lang()?.DATE_OF_INVENTORY
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   this.lang.WORK_ORDER
+                "caption":   this.lang()?.WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'receiverNumber',
-                "caption":   this.lang.RECEIVER_NUMBER
+                "caption":   this.lang()?.RECEIVER_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   this.lang.PART_NUMBER
+                "caption":   this.lang()?.PART_NUMBER
             }
     ];
 
@@ -199,7 +199,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
         };
         this.angularDataService.findInventoryItemNumberList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
             } else {
                 this.gridInfo.gridData = data.inventoryList;

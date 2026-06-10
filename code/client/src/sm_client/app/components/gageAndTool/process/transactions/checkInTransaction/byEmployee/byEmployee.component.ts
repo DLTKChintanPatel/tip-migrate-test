@@ -161,7 +161,7 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
     loadTreeList(): void {
         this.convertStringToDateForListData([ "outDate", "dueDate", "calDueDate" ]);
         this.generateTree();
-        this.domain.treeListConfig = this.getTreeListConfig(this.checkInTransactionbyEmployeeService.getTreeListColumns(this.vari[0]));
+        this.domain.treeListConfig = this.getTreeListConfig(this.checkInTransactionbyEmployeeService.getTreeListColumns(this.lang()));
     }
 
     saveChanges(): void {

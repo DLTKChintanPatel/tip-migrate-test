@@ -23,7 +23,6 @@ export class RepairOrderList extends RepairOrderCommonController implements OnIn
     repairOrderListService: RepairOrderListService;
     domain: RepairOrderDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GRepairOrders> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -35,7 +34,6 @@ export class RepairOrderList extends RepairOrderCommonController implements OnIn
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_REPAIR_ORDER_LIST_GRID_GENERIC_NAME;
         this.domain = repairOrderDomain;
         this.angularDataService = tipSharedService.angularDataService;
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -46,7 +44,7 @@ export class RepairOrderList extends RepairOrderCommonController implements OnIn
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GRepairOrders, RepairOrderDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.repairOrderListService.getListGridColumns(this.vari[0]), 
+            this.repairOrderListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

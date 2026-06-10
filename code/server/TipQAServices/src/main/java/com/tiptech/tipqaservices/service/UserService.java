@@ -481,6 +481,12 @@ public class UserService {
 
         // rjw: don't pass the serial num back to client, security issue
         gSetup.setSerialNum("");
+        // Bug 2685463: don't pass AI provider keys/URLs back to client, security issue
+        gSetup.setCompletionApiKey("");
+        gSetup.setEmbeddingApiKey("");
+        gSetup.setAiAgentApiKey("");
+        gSetup.setCompletionApiUrl("");
+        gSetup.setEmbeddingApiUrl("");
         userLoginResponseDTO.setClientModuleList(globalProductSetupService.modulesToList(gSetup.getClientEnabledModules()));
         userLoginResponseDTO.setSetupObj(gSetup);
         userLoginResponseDTO.setConsolidatedSecurityGroup(PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class));

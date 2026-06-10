@@ -36,7 +36,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class ProcessToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     processToCommonRelationQueryService: AmProcessToCommonRelationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AmProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -52,7 +51,6 @@ export class ProcessToCommonRelationQuery extends BaseComponentController implem
         this.domain = processToCommonRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

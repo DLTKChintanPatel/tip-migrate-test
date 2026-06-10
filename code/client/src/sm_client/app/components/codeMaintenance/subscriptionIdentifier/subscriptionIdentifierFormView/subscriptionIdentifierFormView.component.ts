@@ -114,7 +114,7 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
 
     validationCheck() {
         if ( !this.record.subscriptionIdent ) {
-            let warningMessage = this.vari[0].ENTER_SUBSCRIPTION_IDENTIFIER;
+            let warningMessage = this.lang().ENTER_SUBSCRIPTION_IDENTIFIER;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -146,9 +146,9 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
             .subscribe(data => {
                 if (data.message) {
                     let message = data.message;
-                    let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    let warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].SUBSCRIPTION_IDENTIFIER);
+                    warningMessage = warningMessage.replace("%1%", this.lang().SUBSCRIPTION_IDENTIFIER);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.subscriptionIdentifierRecord) {
                     if (!params.isNew) {
@@ -185,7 +185,7 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

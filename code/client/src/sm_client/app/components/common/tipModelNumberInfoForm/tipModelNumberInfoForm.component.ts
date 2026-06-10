@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import * as lodash from 'lodash';
@@ -17,7 +17,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
     ]
 })
 export class TipModelNumberInfoFormComponent implements OnInit, AfterViewInit {
-  @Input() lang: any; 
+  lang = input<any>(); 
   @ViewChild('modelNumberInfoModal', { static: false }) modelNumberInfoModal: ElementRef;
   loginIdListGridConfig: any;
   loginIdListGridContainer: string;
@@ -61,27 +61,27 @@ export class TipModelNumberInfoFormComponent implements OnInit, AfterViewInit {
       {
           "alignment": "center",
           "dataField": 'loginid',
-          "caption": this.lang['LOGIN_ID']
+          "caption": this.lang()?.['LOGIN_ID']
       },
       {
           "alignment": "center",
           "dataField": 'firstname',
-          "caption": this.lang['FIRST_NAME']
+          "caption": this.lang()?.['FIRST_NAME']
       },
       {
           "alignment": "center",
           "dataField": 'lastname',
-          "caption": this.lang['LAST_NAME']
+          "caption": this.lang()?.['LAST_NAME']
       },
       {
           "alignment": "center",
           "dataField": 'email',
-          "caption": this.lang['EMAIL_ADDRESS']
+          "caption": this.lang()?.['EMAIL_ADDRESS']
       },
       {
           "alignment": "center",
           "dataField": 'phone',
-          "caption": this.lang['PHONE_NUMBER']
+          "caption": this.lang()?.['PHONE_NUMBER']
       }
     ];
     return column;

@@ -27,7 +27,6 @@ import { NavigationService } from '../../../../../services/navigation.service';
   })
   export class TmJobType extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeService: TmJobTypeService;
-    vari: any[];
     domain: TmJobTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -41,7 +40,6 @@ import { NavigationService } from '../../../../../services/navigation.service';
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.tmJobTypeService = tmJobTypeService;
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnDestroy(): void {
@@ -50,9 +48,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     triggerSave() {
@@ -81,7 +77,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSegment();
@@ -135,8 +131,8 @@ import { NavigationService } from '../../../../../services/navigation.service';
     }
 
     reactivateSegment() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].JOB_CODE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().JOB_CODE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

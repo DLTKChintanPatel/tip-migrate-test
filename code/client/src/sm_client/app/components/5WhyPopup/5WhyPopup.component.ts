@@ -1,5 +1,5 @@
 
-import { AfterViewInit, Component, OnInit, ViewChild, Input, EventEmitter, Output } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild, Input, EventEmitter, Output, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -28,7 +28,7 @@ import { WhyPopUpAuditComponent } from '../5WhyPopupAudit/5whyAuditTrail.compone
     ],    
 })
 export class Popup5WhyComponent implements OnInit, AfterViewInit {
-    @Input() lang: any;
+    lang = input<any>();
     @Input() modalTitle: string;
     @Input() moduleType: any;
 	@Output() onOkClicked = new EventEmitter<void>();
@@ -139,7 +139,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     }
 
     showWarningMessage(msg: string) {        
-        return this.tipSharedService.messageDialogBoxService.show(this.lang[msg] ? this.lang[msg] : msg, MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.lang()?.[msg] ? this.lang()?.[msg] : msg, MESSAGE_DIALOG_BOX.OK);
     }
 
     getPopupData() {

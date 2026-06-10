@@ -29,21 +29,14 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
     domain: FracasDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     constructor(fracasService: FracasService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super(angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService, router);
         this.domain = fracasDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.fracasService = fracasService;
-
-        if ( !this.vari ) {
-            this.initLanguage();
-        }
     }
 
     ngOnInit(): void {

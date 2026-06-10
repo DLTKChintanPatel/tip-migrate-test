@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].TASK_CODE}}</h4>
+            <h4>{{ lang().TASK_CODE}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -14,7 +14,7 @@
                 <button id='taskCodeButton6' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.currentSelectedRecord == null || domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="!isRecordInactive()" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button id='taskCodeButton7' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="!isRecordInactive()" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='taskCodeButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="!isRecordInactive()" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                <button id='taskCodeButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="isRecordInactive()" (click)="openReactivateConfirmModal()"> {{ vari[0].REACTIVATE }} </button>                  
+                <button id='taskCodeButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="isRecordInactive()" (click)="openReactivateConfirmModal()"> {{ lang().REACTIVATE }} </button>                  
             </div>
         </div>
     </div>
@@ -25,19 +25,19 @@
             <li role="presentation" routerLinkActive="active">
                 <a id="query"  class="inner_tab wrap-lablel" routerLink="/app/codemaintenance/taskcode/taskcodequery" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].QUERY}}
+                    {{lang().QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="list"  class="inner_tab wrap-lablel" routerLink="/app/codemaintenance/taskcode/taskcodelist" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="taskCode"  class="inner_tab wrap-lablel" routerLink="/app/codemaintenance/taskcode/taskcodeformview" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].TASK_CODE}}
+                    {{lang().TASK_CODE}}
                 </a>
             </li>
         </ul>

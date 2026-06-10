@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Input } from '@angular/core';
+import { Component, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -23,9 +23,8 @@ import { SerialNumberModuleService } from './serialNumberModule.service';
 })
 export class SerialNumberModuleComponent {
 
-    @Input() lang: any;
+    lang = input<any>();
     userData: any;
-    vari: any;
     viewOnlyUser: boolean;
     name: string;
     parentScope: any;
@@ -42,7 +41,6 @@ export class SerialNumberModuleComponent {
         this.name = 'serialNumberModule';
         this.angularDataService = angulearDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.serialNumberModuleService = serialNumberModuleService;
         this.checkBoxesDefaultFalse = [
@@ -125,8 +123,8 @@ export class SerialNumberModuleComponent {
 
     showWarningMessage(keyFori18nTranslation: any): void {
         let translatedi18nPropertyValue = keyFori18nTranslation.trim();
-        if (this.vari[0][translatedi18nPropertyValue]) {
-            translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+        if (this.lang()[translatedi18nPropertyValue]) {
+            translatedi18nPropertyValue = this.lang()[translatedi18nPropertyValue];
         }
         this.messageDialogBoxService.show(translatedi18nPropertyValue, MESSAGE_DIALOG_BOX.OK);
     }

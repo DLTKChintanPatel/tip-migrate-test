@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -25,7 +25,7 @@ import { FindFormGWorkOrderOperationStepsDTO } from 'src/sm_client/app/common/da
     ]
 })
 export class WorkOrderOperationStepsFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<FindFormGWorkOrderOperationStepsDTO[]>();
     multiSelect: boolean = false;
     findFormData: WorkOrderOperationStepsFindFormType;
@@ -63,27 +63,27 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   this.lang.STEP_ORDER,
+                "caption":   this.lang()?.STEP_ORDER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   this.lang.SUB_STEP_ORDER,
+                "caption":   this.lang()?.SUB_STEP_ORDER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   this.lang.OPERATION_CODE,
+                "caption":   this.lang()?.OPERATION_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption":   this.lang()?.DESCRIPTION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption":   this.lang()?.BUSINESS_UNIT,
             }
     ];
 
@@ -102,7 +102,7 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
         this.angularDataService.findWorkOrderOperationStepsList(params)
             .subscribe(data =>{
                 if (data.message) {
-                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.gridInfo.gridData = data.operationCodeList;

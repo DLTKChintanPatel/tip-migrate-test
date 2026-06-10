@@ -102,7 +102,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
             "enabled":  false,
             "pageSize": 16
         };
-        gridConfig.columns = this.businessUnitListService.getBusinessUnitListColumns(this.vari[0]);
+        gridConfig.columns = this.businessUnitListService.getBusinessUnitListColumns(this.lang());
         gridConfig.height = 550;
         gridConfig.allowColumnReordering = true;
         gridConfig.columnAutoWidth = true;

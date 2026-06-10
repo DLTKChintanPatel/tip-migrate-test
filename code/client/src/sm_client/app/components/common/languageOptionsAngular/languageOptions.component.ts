@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Input } from '@angular/core';
+import { Component, Input, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
@@ -17,7 +17,7 @@ export class LanguageOptionsComponent {
     @Input() elementId: string;
     @Input() localizationService: LocalizationService;
     @Input() isVisible: boolean;
-    @Input() lang: any;
+    lang = input<any>();
     @Input() className: string;
     name: string;
 

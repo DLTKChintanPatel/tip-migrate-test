@@ -3,22 +3,22 @@
     <div id="" class="white-bk">
         <div class="row ">
             <div class="col-md-8">
-                <button id='riPartGroupToCommonCritButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(!domain.getCurrentPartGroupData() || relationDataEdited || isScreenReadOnly) || !canEditRelationRecordBasedOnBu(domain.currentPartGroupData.businessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button id='riPartGroupToCommonCritButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(!domain.getCurrentPartGroupData() || relationDataEdited || isScreenReadOnly) || !canEditRelationRecordBasedOnBu(domain.currentPartGroupData.businessUnit)" (click)="openCommonCritQueryModal()">{{lang().INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
-                <button id='riPartGroupToCommonCritButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.getCurrentPartGroupData() || relationDataEdited || isScreenReadOnly) || !canEditRelationRecordBasedOnBu(domain.currentPartGroupData.businessUnit)"
+                <button id='riPartGroupToCommonCritButton2' class="btn" attr.title="{{lang().NEW}}" [disabled]="(!domain.getCurrentPartGroupData() || relationDataEdited || isScreenReadOnly) || !canEditRelationRecordBasedOnBu(domain.currentPartGroupData.businessUnit)"
                         (click)="addPartGroupCommonCrit()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='riPartGroupToCommonCritButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!domain.getCurrentPartGroupData() || relationDataEdited  || isScreenReadOnly) || (domain?.currentSelectedRecord?.businessUnit != userData.businessUnit)"
+                <button id='riPartGroupToCommonCritButton3' class="btn" attr.title="{{lang().DELETE}}" [disabled]="(!domain.getCurrentPartGroupData() || relationDataEdited  || isScreenReadOnly) || (domain?.currentSelectedRecord?.businessUnit != userData.businessUnit)"
                         (click)="openDeleteConfirmationModal()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='riPartGroupToCommonCritButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!relationDataEdited || isScreenReadOnly"
+                <button id='riPartGroupToCommonCritButton4' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!relationDataEdited || isScreenReadOnly"
                         (click)="saveRIPartGroupToCommonCritData()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='riPartGroupToCommonCritButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!relationDataEdited || isScreenReadOnly"
+                <button id='riPartGroupToCommonCritButton5' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!relationDataEdited || isScreenReadOnly"
                         (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
@@ -32,7 +32,7 @@
                 [gridConfig]="riPartGroupToCommonCritListGridConfig"
                 [results]="domain.riPartGroupToCommonCritListGridData"
                 [gridHelper]="riPGCritGridHelper"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [templates]="[
                         {templateName: 'critCodeViewTemplate', template: criteCodeViewTemplate},
                         {templateName: 'criteCodeEditTemplate', template: criteCodeEditTemplate},
@@ -94,9 +94,9 @@
 
 
 <tip-common-criteria-find-form
-    [lang]="vari[0]" *ngIf="commonCriteriaFindForm.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)">
+    [lang]="lang()" *ngIf="commonCriteriaFindForm.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)">
 
 </tip-common-criteria-find-form>
 <tip-warehouse-find-form
-    [lang]="vari[0]" *ngIf="warehouseFindForm.componentLoaded" (onOkClicked)="warehouseFindFormGridClickOK($event)">
+    [lang]="lang()" *ngIf="warehouseFindForm.componentLoaded" (onOkClicked)="warehouseFindFormGridClickOK($event)">
 </tip-warehouse-find-form>

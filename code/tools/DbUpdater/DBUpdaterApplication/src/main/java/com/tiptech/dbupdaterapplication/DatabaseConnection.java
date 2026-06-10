@@ -41,7 +41,9 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Properties;
 import java.util.TimeZone;
 
@@ -240,8 +242,19 @@ public class DatabaseConnection {
                     }
                 }
 
-                if ((file.getName().contains("250318a") && "Update".equals(directoryName))) {
-                    migrateMbuNcTypesToCbu(connectionSettings);
+                // Bug 2690104: re-sequenced from 250318a to 260226a so the migration fires
+                // after m260225a / o260225a adds REQUIRE_REF_DESIG to NC_TYPE and NC_TYPE_HIST.
+                if ((file.getName().contains("260226a") && "Update".equals(directoryName))) {
+                    try {
+                        if (!isFileAlreadyExecuted(file.getName().substring(0, file.getName().length() - 4), connectionSettings)) {
+                            migrateMbuNcTypesToCbu(connectionSettings);
+                        }
+                    } catch (Exception exception) {
+                        Log.appendLog("Error occurred while executing sql file " + file.getName() + ": "
+                                + exception.getMessage(), exception);
+                        exception.printStackTrace();
+                        continue;
+                    }
                 }
 
                 if((file.getName().contains("250325a") && "Update".equals(directoryName))) {
@@ -422,26 +435,52 @@ public class DatabaseConnection {
                 isProcessCompletedWithError = true;
                 throw new Exception(errorMessage, e);
             }
-            
+
+            // Build command arguments as a list (no shell interpretation)
+            // This fixes Bug 2550222: Passwords with special characters (&, |, ;, $, etc.)
+            // were breaking when passed through cmd.exe or bash shell
+            List<String> commandArgs = new ArrayList<>();
+
             if(isMsSQL) {
+                // MSSQL: Build sqlcmd command with separate arguments
+                commandArgs.add("sqlcmd");
+                commandArgs.add("-S");
+                commandArgs.add(serverNameSQL);
+                commandArgs.add("-U");
+                commandArgs.add(connectionSettings.getUserName());
+                commandArgs.add("-P");
+                commandArgs.add(connectionSettings.getPassword());  // Now safe with special chars!
+                commandArgs.add("-d");
+                commandArgs.add(connectionSettings.getDatabaseName());
+
+                // Special handling for m210902b.sql with timeZoneId variable
                 if (file.getName().equals("m210902b.sql")) {
-                    sqlCommand = "sqlcmd -S " + serverNameSQL + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
-                            " -v timeZoneId = \"" + severTimeZoneId + "\" -i \"" + file.getAbsolutePath() + "\" -I  -b -r ";
-                } else {
-                    sqlCommand = "sqlcmd -S " + serverNameSQL + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
-                            " -i \"" + file.getAbsolutePath() + "\" -I  -b -r ";
+                    commandArgs.add("-v");
+                    commandArgs.add("timeZoneId=" + severTimeZoneId);
                 }
-                //Log.appendLog("DB connection string: " + "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName());
+
+                commandArgs.add("-i");
+                commandArgs.add(file.getAbsolutePath());
+                commandArgs.add("-I");
+                commandArgs.add("-b");
+                commandArgs.add("-r");
+
+                //Log.appendLog("DB connection string: sqlcmd -S " + serverNameSQL + " -U " + connectionSettings.getUserName() + " -d " + connectionSettings.getDatabaseName());
             } else {
-                sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName;
-                //Log.appendLog("DB connection string: " + "sqlplus -S " + connectionSettings.getUserName() +"/"+ "<password>" +"@"+ serverName);
+                // Oracle: Build sqlplus command with separate arguments
+                // Note: sqlplus requires username/password@host as a single connect string argument
+                commandArgs.add("sqlplus");
+                commandArgs.add("-S");
+                commandArgs.add(connectionSettings.getUserName() + "/" +
+                               connectionSettings.getPassword() + "@" + serverName);
+
+                //Log.appendLog("DB connection string: sqlplus -S " + connectionSettings.getUserName() + "/<password>@" + serverName);
             }
+
             //Log.appendLog("About to establish DB connection");
-            if(Settings.os.contains("win")) {
-                processBuilder.command("cmd.exe", "/c", sqlCommand);
-            }else{
-                processBuilder.command("bash", "-c", sqlCommand);
-            }
+            // Pass arguments directly to ProcessBuilder (NO shell wrapper!)
+            // This prevents shell from interpreting special characters in passwords
+            processBuilder.command(commandArgs);
             //Log.appendLog("Done establishing DB connection");
             proc = processBuilder.start();
             BufferedReader stdInput = new BufferedReader(new InputStreamReader(proc.getInputStream()));
@@ -578,7 +617,7 @@ public class DatabaseConnection {
         }
 
         prop.setProperty("hibernate.hbm2ddl.auto", "create");
-        prop.setProperty("hibernate.show_sql", "true");
+        prop.setProperty("hibernate.show_sql", "false");
         prop.setProperty("dialect", dialect);
         prop.setProperty("hibernate.connection.driver_class", driverClass);
         prop.setProperty("hibernate.connection.url", connectionUrl);
@@ -685,6 +724,7 @@ public class DatabaseConnection {
         } else {
             throw new IllegalArgumentException("dbType must be Oracle or MSSQL");
         }
+
         prop.setProperty("hibernate.dialect", dialect);
         prop.setProperty("hibernate.connection.driver_class", driverClass);
         prop.setProperty("hibernate.connection.url", connectionUrl);

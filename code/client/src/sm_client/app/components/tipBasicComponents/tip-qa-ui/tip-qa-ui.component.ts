@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges, OnInit, OnDestroy, DoCheck } from '@angular/core';
+import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges, OnInit, OnDestroy, DoCheck, input } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -18,6 +18,8 @@ import { TipQaUiLabelComponent } from './tip-qa-ui-label/tip-qa-ui-label.compone
 import { ValidationSetupComponent } from './validation-setup/validation-setup.component';
 import { TipQaUiDropDownComponent } from './tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
 import { TipQaUiCheckBoxComponent } from './tip-qa-ui-check-box/tip-qa-ui-check-box.component';
+import { removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
+import { setupEditorLinkHandlers } from '../../../utils/dxUtils/dxHtmlUtils';
 
 /**
  * BUG FIX: Part Number Quick Find - Numeric validation error on first character entry
@@ -33,7 +35,16 @@ interface TipQaUiState {
     elementValue: any;
     readOnlyState: any;
     attachmentLen: any;
+    isVisible: any;
+    drawRedBorder: any;
     elementType: string;  // BUG FIX: Track elementType changes for OnPush change detection
+    isRequired: boolean | string;  // BUG FIX: Track isRequired changes for OnPush change detection
+    dropdownSelectionLength: number;  // BUG FIX: Track dropdown list length so OnPush re-renders when async siteCodeList populates
+    subElementValues: string;  // BUG FIX [2620747]: Track recordAsset subElement currentValues for OnPush change detection
+    subElementsLength: number | null;  // BUG FIX: Track subElements population so OnPush re-renders when async getGUiAssetSpecData populates recordAsset groups
+    startTimeValue: any;  // BUG FIX: Track bindValue2 (Start Time) so OnPush re-renders after async stamp handler sets the value
+    endTimeValue: any;    // BUG FIX: Track bindValue3 (End Time) so OnPush re-renders after async stamp handler sets the value
+    attachmentGrp: number | null;  // BUG FIX [2655310]: Track attachmentGrp so OnPush re-renders when navigating between CA letters
 }
 
 @Component({
@@ -58,13 +69,13 @@ interface TipQaUiState {
 
 export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDestroy, DoCheck {
     @Input() element: TipQaUiElement;
-    @Input() lang: Map<string, string>;
+    @Input() refreshDataSource: number;  // BUG FIX [2620747]: Trigger markForCheck when data reloads (e.g. after async getSavedElementsData)
+    lang = input<Map<string, string>>();
     name: string;
     uniqueGroups: string[];
     groupedSelectionOptions: GroupedSelectionOptions[];
     dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
     checkBoxValue: boolean;
-    vari: Array<Map<string, string>>
 
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild(GridComponent) gridComponent: GridComponent;
@@ -76,12 +87,20 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         elementValue: null,
         readOnlyState: null,
         attachmentLen: null,
-        elementType: null  // BUG FIX: Track elementType changes
+        elementType: null,  // BUG FIX: Track elementType changes
+        dropdownSelectionLength: 0,  // BUG FIX: Track dropdown list length changes
+        isRequired: null,  // BUG FIX: Track isRequired changes
+        isVisible: null,
+        drawRedBorder: null,
+        subElementValues: null,  // BUG FIX [2620747]: Track recordAsset subElement currentValues
+        subElementsLength: null,  // BUG FIX: Track subElements population
+        startTimeValue: null,  // BUG FIX: Track start time changes for timeControlled
+        endTimeValue: null,    // BUG FIX: Track end time changes for timeControlled
+        attachmentGrp: null    // BUG FIX [2655310]: Track attachmentGrp changes for CA letter navigation
     };
 
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
         this.name = 'tipQaUi';
-        this.vari = angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;
     }
 
@@ -99,6 +118,11 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     }
 
     ngOnChanges(changes: SimpleChanges): void {
+        if (changes['refreshDataSource']) {
+            // BUG FIX [2620747]: refreshDataSource increments when async data loads (e.g. getSavedElementsData).
+            // Calling markForCheck() here ensures OnPush re-evaluates the template so subElement.currentValue is shown.
+            this.cdr.markForCheck();
+        }
         if (changes['element']) {
             this.updatePreviousState();
             this.cdr.markForCheck();
@@ -190,6 +214,11 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
                 container.setAttribute('spellcheck', 'false');
             }
 
+            const editorContent = container != null ? container.querySelector('.ql-editor') : null;
+            if (editorContent) {
+                setupEditorLinkHandlers(editorContent, () => instance.option('readOnly'));
+            }
+
             // Use debounced change detection to reduce excessive calls
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
@@ -201,6 +230,105 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
                     }, 50); // Small delay to batch rapid typing
                 }
             });
+
+            // Bug #2599197: Store DevExtreme instance so setupEmptyTableCleanup can clear via option() API
+            quillInstane._dxInstance = instance;
+            // Keep dataSource in sync when setupEmptyTableCleanup rewrites option('value').
+            quillInstane._tipUpdateDataSource = (val: string) => {
+                if (this.element && this.element.dataSource && this.element.bindValue) {
+                    this.element.dataSource[this.element.bindValue] = val;
+                    // Also update the backing signal (e.g. customElementData) so that
+                    // syncUiElementsWithDomainData re-reads the clean value when it next runs
+                    // and doesn't recreate elements with the stale pre-cleanup dataSource.
+                    if (this.element.updateDataSignal) {
+                        this.element.updateDataSignal(this.element.bindValue.toString(), val);
+                    }
+                }
+            };
+            // Cancel the pending text-change debounce and fire ngChangeEvent immediately
+            // with the settled clean value.  Called by setupEmptyTableCleanup after it
+            // rewrites option('value') so the parent data model is updated before Angular
+            // CD re-evaluates [value] — prevents empty rows from oscillating back.
+            quillInstane._tipFireChangeEvent = (_val: string) => {
+                clearTimeout(this.changeTimeout);
+                this.element.ngChangeEvent && this.element.ngChangeEvent(new Event('text-change'), this.element);
+            };
+            removeFontOnPasteFromHtml(quillInstane);
+
+            // Bug #2599197: COLGROUP/COL addMatcher (always) + Mso TABLE/TR/TD addMatcher (paste-only).
+            // COLGROUP crashes devextreme-quill's TableBody2.optimize; safe to always zero.
+            // Mso TABLE/TR/TD: zeroed only during Office paste (via _inOfficePaste flag) to avoid
+            // blanking existing saved data that passes through clipboard.convert on data load.
+            if (quillInstane.clipboard && !quillInstane.clipboard._tipOfficeMatcherInstalled) {
+                quillInstane.clipboard._tipOfficeMatcherInstalled = true;
+                ['COLGROUP', 'COL'].forEach(tag => {
+                    quillInstane.clipboard.addMatcher(tag, (_node: Element, delta: any) => {
+                        delta.ops = []; return delta;
+                    });
+                });
+                const officeTableTags = ['TABLE', 'TBODY', 'THEAD', 'TFOOT', 'TR', 'TD', 'TH'];
+                officeTableTags.forEach(tag => {
+                    quillInstane.clipboard.addMatcher(tag, (node: Element, delta: any) => {
+                        if (!quillInstane.clipboard._inOfficePaste) return delta;
+                        const style = node.getAttribute('style') || '';
+                        const cls = node.getAttribute('class') || '';
+                        if (style.includes('mso-') || cls.includes('Mso') || /\bxl\d/.test(cls)) {
+                            delta.ops = []; return delta;
+                        }
+                        return delta;
+                    });
+                });
+            }
+
+            // Bug #2599197: Capture-phase paste interceptor for Office/Excel HTML.
+            if (quillInstane.root && !quillInstane.root._tipPasteFallbackInstalled) {
+                quillInstane.root._tipPasteFallbackInstalled = true;
+                quillInstane.root.addEventListener('paste', (e: ClipboardEvent) => {
+                    const pasteHtml = e.clipboardData?.getData('text/html') || '';
+                    if (!pasteHtml.includes('<table')) return;
+                    const isOfficeHtml = pasteHtml.includes('mso-') ||
+                                         pasteHtml.includes('MsoTable') ||
+                                         /\bxl\d+/.test(pasteHtml);
+                    if (!isOfficeHtml) return;
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    quillInstane.clipboard._inOfficePaste = true;
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = pasteHtml;
+                    Array.from(tempDiv.querySelectorAll('style, script')).forEach(
+                        (el: Element) => el.parentNode?.removeChild(el));
+                    Array.from(tempDiv.querySelectorAll('[class]')).forEach((el: Element) => {
+                        const cls = el.getAttribute('class') || '';
+                        if (cls.includes('Mso') || /\bxl\d/.test(cls)) el.removeAttribute('class');
+                    });
+                    Array.from(tempDiv.querySelectorAll('colgroup, col')).forEach(
+                        (el: Element) => el.parentNode?.removeChild(el));
+                    const cleanHtml = tempDiv.innerHTML;
+                    const selection = quillInstane.getSelection(true);
+                    const insertIndex = selection ? selection.index : quillInstane.getLength();
+                    let pasteSucceeded = false;
+                    try {
+                        quillInstane.clipboard.dangerouslyPasteHTML(insertIndex, cleanHtml, 'user');
+                        pasteSucceeded = !!quillInstane.root.querySelector('table');
+                    } catch (_err) { /* fall through to raw DOM */ }
+                    setTimeout(() => { quillInstane.clipboard._inOfficePaste = false; }, 0);
+                    if (!pasteSucceeded) {
+                        if (this.element && this.element.dataSource && this.element.bindValue) {
+                            this.element.dataSource[this.element.bindValue] = cleanHtml;
+                        }
+                        quillInstane.root.innerHTML = cleanHtml;
+                    }
+                }, true);
+            }
+
+            // OnPush blocks [(value)] updates set programmatically — push directly into the DevExtreme instance.
+            if (this.element.zoomMemoEvent) {
+                // Update dataSource FIRST so Angular CD doesn't push back a stale value.
+                this.element.onZoomClose = (newValue: string) => instance.option('value', newValue);
+                // Capture raw DOM HTML at click time so the zoom form can show tables that are
+                // invisible to getSemanticHTML() (Excel/Office tables not yet in Quill's blot tree).
+                this.element.getCurrentHtml = () => quillInstane.root?.innerHTML ?? '';
+            }
         }
     }
 
@@ -210,11 +338,27 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
 
     // BUG FIX: Include elementType in current state snapshot for change detection
     private getCurrentState(): TipQaUiState {
+        const dropdownSel = this.element?.dropdownselection;
+        const dropdownSelectionLength = this.isString(dropdownSel)
+            ? (this.element?.dataSource?.[dropdownSel.toString()] as any[])?.length ?? 0
+            : (dropdownSel as TipQaDropDownSelectOptions[])?.length ?? 0;
         return {
             elementValue: this.getElementCurrentValue(),
             readOnlyState: this.element?.isReadOnly,
-            attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length,
-            elementType: this.element?.elementType  // BUG FIX: Capture elementType for comparison
+            attachmentLen: this.element?.attachmentBarComponent?.coreComponent()?.attachments?.length,
+            isVisible: this.element?.isVisible,
+            drawRedBorder: this.element?.drawRedBorder,
+            elementType: this.element?.elementType,  // BUG FIX: Capture elementType for comparison
+            isRequired: this.element?.isRequired,  // BUG FIX: Capture isRequired for comparison
+            dropdownSelectionLength,
+            // BUG FIX [2620747]: Track recordAsset subElement currentValues so ngDoCheck detects async load
+            subElementValues: this.element?.elementType === 'recordAsset' && this.element?.subElements?.length
+                ? this.element.subElements.map((s: any) => s.currentValue ?? '').join(',')
+                : null,
+            subElementsLength: this.element?.subElements?.length ?? null,  // BUG FIX: Capture subElements length for comparison
+            startTimeValue: (this.element?.dataSource as any)?.[this.element?.bindValue2] ?? null,  // BUG FIX: Detect async stamp update for Start Time
+            endTimeValue:   (this.element?.dataSource as any)?.[this.element?.bindValue3] ?? null,  // BUG FIX: Detect async stamp update for End Time
+            attachmentGrp:  this.element?.attachmentSettings?.attachmentGrp ?? null  // BUG FIX [2655310]: Detect attachmentGrp change on CA letter navigation
         };
     }
 
@@ -224,9 +368,12 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
 
     // BUG FIX: Compare elementType to detect when field type changes (e.g., QBinputNumber -> QBinputUpper)
     private hasStateChanged(currentState: TipQaUiState): boolean {
-        return currentState.elementValue !== this.previousState.elementValue ||
-               currentState.readOnlyState !== this.previousState.readOnlyState ||
-               currentState.attachmentLen !== this.previousState.attachmentLen ||
-               currentState.elementType !== this.previousState.elementType;  // BUG FIX: Detect elementType changes
+        if (!this.previousState) return true;
+        return (Object.keys(currentState) as (keyof TipQaUiState)[]).some(
+            key => currentState[key] !== this.previousState![key]
+        );
     }
+
+    trackById = (i: number, item: any) => item?.id ?? item;
+    trackByIndex = (i: number) => i;
 }

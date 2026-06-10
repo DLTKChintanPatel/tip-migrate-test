@@ -41,10 +41,12 @@ import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.enums.DataSegmentColumns;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.Pair;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.ListUtils;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.query.Query;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -349,6 +351,18 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public CaCustomData getAlreadyCaSavedDataForElement(long elementId, long casn, String caLetter, String screenName, String businessUnit) {
+        // Bug 2532902: Screens caFollowUp and caIdentification don't use letters
+        // For all other screens, CA_LETTER is required to prevent data mixing between letters A, B, C
+        boolean isNonLetterScreen = "caFollowUp".equals(screenName) || "caIdentification".equals(screenName);
+
+        if(!isNonLetterScreen && isNullorEmpty(caLetter)) {
+            throw new IllegalArgumentException(
+                "Bug 2532902: CA_LETTER is required for screen '" + screenName +
+                "' to prevent data mixing between letters A, B, C. " +
+                "Only caFollowUp and caIdentification screens allow null CA_LETTER."
+            );
+        }
+
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<CaCustomData> criteria = builder.createQuery(CaCustomData.class);
@@ -360,6 +374,7 @@ public class CustomElementDAO extends BaseDAO {
         subPredicates.add(builder.equal(subRoot.get("casn"), casn));
         subPredicates.add(builder.or(builder.equal(subRoot.get("screenName"), screenName),
                 builder.equal(subRoot.get("screenName"), "popup")));
+        // Only filter by CA_LETTER if provided (required for letter-based screens, optional for non-letter screens)
         if(!isNullorEmpty(caLetter)) {
             subPredicates.add(builder.equal(subRoot.get("caLetter"), caLetter));
         }
@@ -371,6 +386,7 @@ public class CustomElementDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("elementId"), elementId));
         predicates.add(builder.equal(root.get("casn"), casn));
         predicates.add(builder.or(builder.equal(root.get("screenName"), screenName), builder.equal(root.get("screenName"), "popup")));
+        // Only filter by CA_LETTER if provided
         if(!isNullorEmpty(caLetter)) {
             predicates.add(builder.equal(root.get("caLetter"), caLetter));
         }
@@ -793,26 +809,40 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public List<CaCustomData> getCaCustomElementsData(long caSn, String caLetter, String screenName, List<Long> elementIdList, String businessUnit) {
+        // Bug 2532902: Screens caFollowUp and caIdentification don't use letters
+        // For all other screens, CA_LETTER is required to prevent data mixing between letters A, B, C
+        boolean isNonLetterScreen = "caFollowUp".equals(screenName) || "caIdentification".equals(screenName);
+
+        if(!isNonLetterScreen && isNullorEmpty(caLetter)) {
+            throw new IllegalArgumentException(
+                "Bug 2532902: CA_LETTER is required for screen '" + screenName +
+                "' to prevent data mixing between letters A, B, C. " +
+                "Only caFollowUp and caIdentification screens allow null CA_LETTER."
+            );
+        }
+
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                         "FROM CA_CUSTOM_DATA A\n" +
                         "LEFT JOIN CA_CUSTOM_DATA B\n" +
                         "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
-                        "AND A.CASN        = B.CASN\n" );
+                        "AND A.CASN        = B.CASN\n");
+        // Only join on CA_LETTER if provided
         if(!isNullorEmpty(caLetter)) {
-            sql.append("AND A.CA_LETTER   = B.CA_LETTER\n ");
+            sql.append("AND A.CA_LETTER   = B.CA_LETTER\n");
         }
         sql.append("AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
                         "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
                         "AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
-                        "AND A.CASN = :caSn \n" +
-                        "AND A.BUSINESS_UNIT = :businessUnit \n" +
-                        "AND (A.SCREEN_NAME = :screenName or A.SCREEN_NAME = 'popup')\n");
+                        "AND A.CASN = :caSn \n");
+        // Only filter by CA_LETTER if provided
         if(!isNullorEmpty(caLetter)) {
-            sql.append(" AND A.CA_LETTER = :caLetter \n ");
+            sql.append("AND A.CA_LETTER = :caLetter \n");
         }
+        sql.append("AND A.BUSINESS_UNIT = :businessUnit \n" +
+                        "AND (A.SCREEN_NAME = :screenName or A.SCREEN_NAME = 'popup')\n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -820,6 +850,7 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameter("caSn", caSn);
         query.setParameter("screenName", screenName);
         query.setParameter("businessUnit", businessUnit);
+        // Only bind CA_LETTER parameter if provided
         if(!isNullorEmpty(caLetter)) {
             query.setParameter("caLetter", caLetter);
         }
@@ -938,6 +969,25 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
 
+    /**
+     * Reads G_UI_ELEMENTS.ATTRIBUTES as a plain String within a single transaction.
+     *
+     * Uses a native SQL query with addScalar(STRING) so Oracle JDBC materialises the
+     * CLOB via ResultSet.getString() during query execution, bypassing Hibernate 6's
+     * ClobJdbcType / LOB-locator proxy entirely.  The previous entity-based approach
+     * still failed on Oracle because Hibernate closes the ResultSet internally before
+     * our code calls getSubString(), invalidating the Oracle LOB locator even inside
+     * a @Transactional method.  SQL Server behaviour is unchanged.
+     */
+    public String getUiElementAttributesString(long elementPk) {
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery<?> query = session.createNativeQuery(
+                "SELECT ATTRIBUTES FROM G_UI_ELEMENTS WHERE G_UI_ELEMENTS_PK = :pk");
+        query.addScalar("ATTRIBUTES", StandardBasicTypes.STRING);
+        query.setParameter("pk", elementPk);
+        return (String) query.uniqueResult();
+    }
+
     public GUiElements getUiElementByElementId(long elementId) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -953,6 +1003,32 @@ public class CustomElementDAO extends BaseDAO {
         Root<GUiElements> root = criteria.from(GUiElements.class);
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GUiElements result = session.createQuery(criteria).uniqueResult();
+        return result;
+    }
+
+    public GUiElements getUiElementByElementIdAndBusinessUnit(long elementId, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getUiElementByElementIdAndBusinessUnit(session, elementId, businessUnit);
+    }
+
+    public GUiElements getUiElementByElementIdAndBusinessUnit(Session session, long elementId, String businessUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GUiElements> criteria = builder.createQuery(GUiElements.class);
+
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<GUiElements> subRoot = subquery.from(GUiElements.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subPredicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<GUiElements> root = criteria.from(GUiElements.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         predicates.add(builder.equal(root.get("revision"), subquery));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         GUiElements result = session.createQuery(criteria).uniqueResult();
@@ -1126,22 +1202,22 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public List<GUiElements> findCustomElements(
-            Session session, String label, String elementType, String businessUnit, String appliesToOperation,
+              Session session, String label, String defaultSegmentLabel, String elementType, String businessUnit, String appliesToOperation,
             String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa,
             String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq,String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit) {
-        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq,appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, "A");
+        return findCustomElements(session, label, defaultSegmentLabel, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq,appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, "A");
     }
 
     public List<GUiElements> findCustomElements(
-            Session session, String label, String elementType, String businessUnit, String appliesToOperation,
+            Session session, String label, String defaultSegmentLabel, String elementType, String businessUnit, String appliesToOperation,
             String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus) {
-        return findCustomElements(session, label, elementType, Arrays.asList(businessUnit), appliesToOperation,
-                appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq, appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, RStatus);
+        return findCustomElements(session, label, defaultSegmentLabel, elementType, Arrays.asList(businessUnit), appliesToOperation,
+                appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq, appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, RStatus, null);
     }
 
     public List<GUiElements> findCustomElements(
-            Session session, String label, String elementType, List<String> businessUnits, String appliesToOperation,
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus) {
+            Session session, String label, String defaultSegmentLabel, String elementType, List<String> businessUnits, String appliesToOperation,
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus, List<String> elementTypeList) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                     "FROM G_UI_ELEMENTS A\n");
@@ -1239,8 +1315,18 @@ public class CustomElementDAO extends BaseDAO {
                 sql.append(" AND UPPER(X.LABEL) = :label \n");
             }
         }
+        if(!isNullorEmpty(defaultSegmentLabel)){
+            if(defaultSegmentLabel.contains("%") || defaultSegmentLabel.contains("_")){
+                sql.append(" AND UPPER(X.DEFAULT_SEGMENT_LABEL) like :defaultSegmentLabel \n");
+            }
+            else{
+                sql.append(" AND UPPER(X.DEFAULT_SEGMENT_LABEL) = :defaultSegmentLabel \n");
+            }
+        }
         if(!isNullorEmpty(elementType)){
             sql.append(" AND X.ELEMENT_TYPE = :elementType \n");
+        } else if(CollectionUtils.isNotEmpty(elementTypeList)){
+            sql.append(" AND X.ELEMENT_TYPE IN (:elementTypeList) \n");
         }
         if(!isNullorEmpty(machineCapable)) {
             if("T".equals(machineCapable)) {
@@ -1277,8 +1363,13 @@ public class CustomElementDAO extends BaseDAO {
         if(!isNullorEmpty(label)){
             query.setParameter("label", label.toUpperCase().trim());
         }
+        if(!isNullorEmpty(defaultSegmentLabel)){
+            query.setParameter("defaultSegmentLabel", defaultSegmentLabel.toUpperCase().trim());
+        }
         if(!isNullorEmpty(elementType)){
             query.setParameter("elementType", elementType);
+        } else if(CollectionUtils.isNotEmpty(elementTypeList)){
+            query.setParameterList("elementTypeList", elementTypeList);
         }
         if(!isNullorEmpty(appliesToOperation)){
             query.setParameter("appliesToOperation", appliesToOperation);
@@ -1339,13 +1430,13 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
 
-    public CteQueryResponseDTO getBaseCustomElementQuery(String cteName, String lockString, 
-            String label, String elementType, List<String> businessUnits, String appliesToOperation,
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, 
-            String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, 
-            String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, 
-            String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, 
-            String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus, 
+    public CteQueryResponseDTO getBaseCustomElementQuery(String cteName, String lockString,
+            String label, String defaultSegmentLabel, String elementType, List<String> businessUnits, String appliesToOperation,
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa,
+            String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq,
+            String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn,
+            String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery,
+            String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus,
             String filterString) {
         
         StringBuilder sql = new StringBuilder(512);
@@ -1445,6 +1536,14 @@ public class CustomElementDAO extends BaseDAO {
                 sql.append(" AND UPPER(X.LABEL) = :label \n");
             }
         }
+        if(!isNullorEmpty(defaultSegmentLabel)){
+            if(defaultSegmentLabel.contains("%") || defaultSegmentLabel.contains("_")){
+                sql.append(" AND UPPER(X.DEFAULT_SEGMENT_LABEL) like :defaultSegmentLabel \n");
+            }
+            else{
+                sql.append(" AND UPPER(X.DEFAULT_SEGMENT_LABEL) = :defaultSegmentLabel \n");
+            }
+        }
         if(!isNullorEmpty(elementType)){
             sql.append(" AND X.ELEMENT_TYPE = :elementType \n");
         }
@@ -1479,7 +1578,7 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public Map<Long, List<GUiElements>> findCustomElementsPagination(
-            Session session, String label, String elementType, List<String> businessUnits, String appliesToOperation,
+            Session session, String label, String defaultSegmentLabel, String elementType, List<String> businessUnits, String appliesToOperation,
             String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus, Map<String, String> loadOptions, Boolean exportingData) {
         
         Map<Long, List<GUiElements>> resultMap = new HashMap<>();
@@ -1515,10 +1614,10 @@ public class CustomElementDAO extends BaseDAO {
         }
         
         // Create the initial CTE using the base method
-        CteQueryResponseDTO initialCustomElementCte = getBaseCustomElementQuery("InitialCustomElementCte", lockString, 
-                label, elementType, businessUnits, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, 
-                appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq, 
-                appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel, 
+        CteQueryResponseDTO initialCustomElementCte = getBaseCustomElementQuery("InitialCustomElementCte", lockString,
+                label, defaultSegmentLabel, elementType, businessUnits, appliesToOperation, appliesToNc, appliesToRi, appliesToIp,
+                appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq,
+                appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel,
                 isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, RStatus, filterString);
 
         StringBuilder sql = new StringBuilder(2048);
@@ -1575,6 +1674,9 @@ public class CustomElementDAO extends BaseDAO {
 
         if(!isNullorEmpty(label)){
             query.setParameter("label", label.toUpperCase().trim());
+        }
+        if(!isNullorEmpty(defaultSegmentLabel)){
+            query.setParameter("defaultSegmentLabel", defaultSegmentLabel.toUpperCase().trim());
         }
         if(!isNullorEmpty(elementType)){
             query.setParameter("elementType", elementType);
@@ -2826,5 +2928,31 @@ public class CustomElementDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "GUiElementsPk", gUiElementsPk));
         return querySingle(session, GUiElements.class, conditions);
+    }
+
+    /**
+     * Bug 2532902: Delete CA Custom Data by CASN and CA letter
+     * This method deletes all CA custom element data for a specific letter
+     * Used when a CA letter is deleted to prevent data orphaning
+     *
+     * @param casn The CA serial number
+     * @param caLetter The CA letter identifier (e.g., "A", "B", "C")
+     * @param businessUnit The business unit
+     * @return Number of records deleted
+     */
+    public int deleteCaCustomDataBySnAndLetter(long casn, String caLetter, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        String hql = "DELETE FROM CaCustomData " +
+                     "WHERE casn = :casn " +
+                     "AND caLetter = :caLetter " +
+                     "AND businessUnit = :businessUnit";
+
+        Query query = session.createQuery(hql);
+        query.setParameter("casn", casn);
+        query.setParameter("caLetter", caLetter);
+        query.setParameter("businessUnit", businessUnit);
+
+        int deletedCount = query.executeUpdate();
+        return deletedCount;
     }
 }

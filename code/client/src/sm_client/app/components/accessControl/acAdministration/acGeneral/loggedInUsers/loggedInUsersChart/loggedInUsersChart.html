@@ -1,9 +1,9 @@
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain">
     <div class=" white-bk" style="padding:20px">
         <div class="row">
             <div class="col-md-6">
                 <div class="pull-left">
-                    <label>{{vari[0].WORKFLOW_LICENSE_USAGE + ":"}}</label>
+                    <label>{{lang().WORKFLOW_LICENSE_USAGE + ":"}}</label>
                     <dx-radio-group id="workflowLicenseUsageRadio" [items]="workflowRadioItems" [value]="workflowChoice" layout="vertical"
                         valueExpr="id" displayExpr="name" (onValueChanged)="onWorkflowValueChanged($event)">
                     </dx-radio-group>
@@ -11,7 +11,7 @@
             </div>
             <div class="col-md-6">
                 <div class="form-group pull-right">
-                    <label>{{vari[0].GRAPH_TYPES + ":"}}</label>
+                    <label>{{lang().GRAPH_TYPES + ":"}}</label>
                     <dx-radio-group id="graphTypesRadio" [items]="radioItems" [value]="gridChoice" layout="horizontal"
                         (onValueChanged)="onValueChanged($event)">
                     </dx-radio-group>

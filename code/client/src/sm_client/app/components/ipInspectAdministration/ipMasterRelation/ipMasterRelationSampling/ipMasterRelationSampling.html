@@ -1,28 +1,28 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     <div class="white-bk">
         <div class="row margin-btn-rows">   
             <div class="col-md-12 col-sm-12 col-xs-12">
                 <div class="row margin-btn-rows" style="margin-bottom: 5px">
                     <div class=" col-md-12 col-sm-12">
                         <div class="pull-right">
-                            <button id='ipMasterRelationSamplingButton1' class="btn btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{vari[0].AUDIT_TRIAL}}" [disabled]="objectIsNullOrEmpty(domain.currentSelectedRecord)"
+                            <button id='ipMasterRelationSamplingButton1' class="btn btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{lang().AUDIT_TRIAL}}" [disabled]="objectIsNullOrEmpty(domain.currentSelectedRecord)"
                                 (click)="getSamplingHistory()">
-                                {{ vari[0].AUDIT_TRAIL }}
+                                {{ lang().AUDIT_TRAIL }}
                             </button>
-                            <button id='ipMasterRelationSamplingButton2' class="btn btn-default" attr.title="{{vari[0].NEW}}" [disabled]="isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rStatus == 'I'"
+                            <button id='ipMasterRelationSamplingButton2' class="btn btn-default" attr.title="{{lang().NEW}}" [disabled]="isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rStatus == 'I'"
                                 (click)="addRow()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
-                            <button id='ipMasterRelationSamplingButton3' class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || selectedRelationIndex > ipMasterRelationSamplingList.length || domain.currentSelectedRecord.rStatus == 'I'"
+                            <button id='ipMasterRelationSamplingButton3' class="btn btn-default" attr.title="{{lang().DELETE}}" [disabled]="isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || selectedRelationIndex > ipMasterRelationSamplingList.length || domain.currentSelectedRecord.rStatus == 'I'"
                                 (click)="deleteRow()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
-                            <button id='ipMasterRelationSamplingButton4' class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="!isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rStatus == 'I'"
+                            <button id='ipMasterRelationSamplingButton4' class="btn btn-default" attr.title="{{lang().SAVE}}" [disabled]="!isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rStatus == 'I'"
                                 (click)="saveData()">
                                 <i class="glyphicon glyphicon-ok noMargin"></i>
                             </button>
-                            <button id='ipMasterRelationSamplingButton5' class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="!isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rStatus == 'I'"
+                            <button id='ipMasterRelationSamplingButton5' class="btn btn-default" attr.title="{{lang().CANCEL}}" [disabled]="!isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rStatus == 'I'"
                                 (mousedown)="cancelChange()">
                                 <i class="glyphicon glyphicon-remove noMargin"></i>
                             </button>
@@ -35,7 +35,7 @@
                     [results]="ipMasterRelationSamplingList"
                     [stateGenericName]="ipMasterRelationSamplingListGenericName"
                     [gridHelper]="ipMasterRelationSamplingListGridHelper"
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
@@ -46,18 +46,18 @@
         <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">{{vari[0].IP_SAMPLING_HISTORY}}</h5>
+                    <h5 class="modal-title">{{lang().IP_SAMPLING_HISTORY}}</h5>
                 </div>
                 <div class="modal-body" >
                     <div class="row margin-btn-rows">  
                         <div class="col-md-2 col-sm-3">
-                            <label class="wrap-lablel" style="float: right" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                            <label class="wrap-lablel" style="float: right" attr.title="{{lang().PART_NUMBER}}">{{lang().PART_NUMBER}}</label>
                         </div>
                         <div class="col-md-3 col-sm-3">
                             <input id='ipMasterRelationSampling1' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.partNumber" readonly name="none" autocomplete="off" >
                         </div>
                         <div class="col-md-2 col-sm-2">
-                            <label class="wrap-lablel" style="float: right" attr.title="{{vari[0].OPERATION_CODE}}">{{ vari[0].OPERATION_CODE }}</label>
+                            <label class="wrap-lablel" style="float: right" attr.title="{{lang().OPERATION_CODE}}">{{ lang().OPERATION_CODE }}</label>
                         </div>
                         <div class="col-md-3 col-sm-4">
                             <input id='ipMasterRelationSampling2' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.operationCode" readonly name="none" autocomplete="off">
@@ -71,13 +71,13 @@
                                 [results]="samplingHistoryList"
                                 [stateGenericName]="samplingHistoryListGenericName"
                                 [gridHelper]="samplingHistoryListGridHelper"
-                                [lang]="vari[0]">
+                                [lang]="lang()">
                         </tip-grid>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button id='ipMasterRelationSamplingButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                    <button id='ipMasterRelationSamplingButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
                 </div>
             </div>
         </div>

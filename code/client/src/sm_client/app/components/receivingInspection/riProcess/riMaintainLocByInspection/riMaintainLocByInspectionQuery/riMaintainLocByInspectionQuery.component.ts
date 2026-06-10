@@ -50,7 +50,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 export class RiMaintainLocByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
     riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RiMaintainLocByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -82,7 +81,6 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
         this.domain = riMaintainLocByInspectionDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

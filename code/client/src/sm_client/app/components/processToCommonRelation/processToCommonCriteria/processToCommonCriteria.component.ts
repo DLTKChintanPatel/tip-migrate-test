@@ -43,8 +43,6 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     domain: ProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     newProcessToCommonRelationRecord: any;
-    vari: any[];
-
     ipProcessToCommonRelationGridContainer: GRID_CONTAINERS_GENERIC_NAMES = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_CRITERIA_GRID_CONTAINER;
     ipProcessToCommonRelationGridGenericName:  GRID_CONTAINERS_GENERIC_NAMES = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_RELATION_GRID_GENERIC_NAME;
     ipProcessToCommonRelationGridConfig: TipGridConfig<IpProcessToCommonCriteriaResponseDTO>;
@@ -142,13 +140,13 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
                 // TODO: Fix hlog usage - $log.info( 'inserting row: ', data );
                 if ( data.message ) {
                     if (data.message == "RELATION_EXIST") {
-                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                        this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
                         row.criteriaCode = "";
                     } else if (data.message == "PLEASE_ENTER_VALID_CRITERIA") {
-                        this.warningMessage = this.vari[0].INVALID_CRITERIA_CODE;
+                        this.warningMessage = this.lang().INVALID_CRITERIA_CODE;
                         row.criteriaCode = "";
                     } else if (data.message == "PLEASE_ENTER_VALID_WAREHOUSE") {
-                        this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_WAREHOUSE;
+                        this.warningMessage = this.lang().PLEASE_ENTER_VALID_WAREHOUSE;
                         row.warehouse = "";
                     } else  {
                         this.warningMessage = this.getVariMessage(data.message);
@@ -209,7 +207,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     getGridConfig(): TipGridConfig<IpProcessToCommonCriteriaResponseDTO> {
         let self: ProcessToCommonCriteria = this;
         let gridConfig = GridComponent.getGridDefaultConfig<IpProcessToCommonCriteriaResponseDTO>(this.ipProcessToCommonRelationGridContainer);
-        gridConfig.columns = this.processToCommonCriteriaService.getCriteriaGridColumns(this.vari[0], this.domain.isViewOnly());
+        gridConfig.columns = this.processToCommonCriteriaService.getCriteriaGridColumns(this.lang(), this.domain.isViewOnly());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -471,7 +469,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

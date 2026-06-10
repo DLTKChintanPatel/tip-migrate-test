@@ -40,21 +40,17 @@ export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController im
 
         this.nmpOptions = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE
+            "name": this.lang().NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE
+            "name": this.lang().NMP_MESSAGE
         }, {
             "id":   'P',
-            "name": this.vari[0].NMP_PREVENT
+            "name": this.lang().NMP_PREVENT
         } ];
         this.statusOptions = [ 'NEW', 'SPR', 'WCA', 'WPD', 'WD', 'WA', 'WCL' ];
         this.manageScreenAccess();
         // this.$stateParams = $stateParams;
-
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();

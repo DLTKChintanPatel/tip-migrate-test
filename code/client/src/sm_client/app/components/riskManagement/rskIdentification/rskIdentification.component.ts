@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import lodash from 'lodash';
@@ -51,8 +51,7 @@ type RskTypeValidationField = { lockField: string; validationField: string; requ
 interface RskIdentificationRskRecord extends ExtendedRskRecord {
     supplierList?: TipQaDropDownSelectOptions[],
     siteCodeList?: TipQaDropDownSelectOptions[],
-    _customerNamePromise?: Promise<void>,
-}
+    _customerNamePromise?: Promise<void>}
 @Component({
     selector: 'rsk-identification',
     templateUrl: './rskIdentification.html',
@@ -97,6 +96,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     originalPOLineNumber: number;
     originalReleaseNumber: number;
     oldPartNumber: string;
+    refreshDataSource = signal<number>(0);
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -177,7 +177,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "rskTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -188,7 +188,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.domain.clear();
             this.rskRecord = {};
             this.oldPartNumber = "";
-            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord());
             this.setLanguageFromUiConfiguration();
         }
 
@@ -209,7 +209,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         });
 
         this.subscribeToEventQueueService(this.rskTypeDomain, "RSK_TYPE_RECORD_CHANGED", (recordSaved) => {
-            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord());
             if (recordSaved.payload) {
                 this.saveConfiguration();
             } else {
@@ -218,7 +218,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         });
 
         this.subscribeToEventQueueService(this.rskTypeDomain, "CANCEL_RSK_TYPE_CHANGES", () => {
-            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord());
             this.initializeUILayout();
         });
 
@@ -227,7 +227,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         });
 
         this.subscribeToEventQueueService(this.rskTypeDomain, "RSK_SHOW_HISTORY_CHANGED", () => {
-            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord());
             this.initializeUILayout();
         });
     }
@@ -247,7 +247,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView);
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
-            if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.rskTypeDomain.isScreenReadOnly) {
+            if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.rskTypeDomain.isScreenReadOnly()) {
                 uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
                 uiLayoutUtils.disableValidationIcons(this.criticalView);
                 uiLayoutUtils.disableValidationIcons(this.partView);
@@ -272,6 +272,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             this.subscribeForRecordLockNotification();
             this.setSupplierAndSiteCodeReadOnlyBasedOnPO();
+            // Trigger change detection for OnPush parent strategy after async layout load
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         });
     }
 
@@ -351,10 +353,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     updateRskType(): void {
-        if (this.isWebAdminAndFromUiConfig() && (this.rskTypeDomain && !this.rskTypeDomain.isScreenReadOnly)) {
+        if (this.isWebAdminAndFromUiConfig() && (this.rskTypeDomain && !this.rskTypeDomain.getIsScreenReadOnly())) {
             this.updateCustomElementsValidations();
-            this.rskTypeDomain.recordEdited = true;
-            this.rskTypeDomain.saveDataDisable = false;
+            this.rskTypeDomain.setRecordEdited(true);
+            this.rskTypeDomain.setSaveDataDisable(false);
             this.setValidationTypeBasedOnPoNumber();
             let uiElementsToRskTypeValidationFields = this.getUiElementsToRskTypeValidationFields();
             let uiElementsForValidation = Object.keys(uiElementsToRskTypeValidationFields);
@@ -445,7 +447,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                let warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -497,7 +499,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties('criticalView');
         this.sortableOptionsPartView = this.getSortableOptionsProperties('partView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly())) {
             this.disableSortableOptions();
         }
     }
@@ -1033,28 +1035,28 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     drilldownBuyer(): void {
-        this.showInfoDrilldownFrom(this.rskRecord.rskBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        this.showInfoDrilldownFrom(this.rskRecord.rskBuyer, this.lang().PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
     }
 
     drilldownPlanner(): void {
-        this.showInfoDrilldownFrom(this.rskRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.showInfoDrilldownFrom(this.rskRecord.planner, this.lang().PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     supplierDrillDownOpen(): void {
-        this.showInfoDrilldownFrom(this.rskRecord.rskSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.rskRecord.siteCode);
+        this.showInfoDrilldownFrom(this.rskRecord.rskSupplier, this.lang().SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.rskRecord.siteCode);
     }
 
     partNumberDrillDownOpen(): void {
-        this.showInfoDrilldownFrom(this.rskRecord.rskPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+        this.showInfoDrilldownFrom(this.rskRecord.rskPn, this.lang().PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
     }
 
     ownerDrillDownOpen(): void {
-        this.showInfoDrilldownFrom(this.rskRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.rskRecord.owner, this.lang().OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     //Author
     drilldownRskInspector(): void {
-        this.showInfoDrilldownFrom(this.rskRecord.rskInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.rskRecord.rskInspector, this.lang().AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string): void {
@@ -1113,8 +1115,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC",
-                "ngChangeEvent":           this.dataModified.bind(this),
-            },
+                "ngChangeEvent":           this.dataModified.bind(this)},
             {
                 "id":                      "customerName",
                 "elementType":             "mixedcasesearchableinputnouserentry",
@@ -1790,7 +1791,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.rskTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin && !this.rskTypeDomain.isScreenReadOnly;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.rskTypeDomain.isScreenReadOnly();
                     }
                 });
         }

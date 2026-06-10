@@ -1,17 +1,18 @@
 'use strict';
 import * as lodash from 'lodash';
-import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
+import { OnInit, AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Output, ViewChild, EventEmitter, input, WritableSignal } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
-import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml, removeEmptyTablesFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
+import { makeModalResizableAndDraggable, showModal, hideModal, removeNegativeTabIndexFromExistingModals } from '../../../utils/htmlComponentUtils';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'tip-zoom-memo-form',
   templateUrl: './tipZoomMemoForm.html',
     standalone: true,
@@ -22,7 +23,7 @@ import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/
     ]
 })
 export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
-    @Input() lang: any;
+    lang = input<any>();
     @Output() onOkClicked= new EventEmitter<any>();
     @ViewChild("zoomMemoHtmlEditor") zoomMemoHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("zoomMemo") zoomMemoComponent: ElementRef;
@@ -33,9 +34,9 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     zoomElement: ZoomElementDataType;
     zoomMemoTextValue: string;
     textChanged: boolean;
+    private restoreTabIndex: (() => void) | null = null;
 
-    constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-		this.angularDataService = angularDataService;
+    constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, private cdr: ChangeDetectorRef) {
 		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;
     }
@@ -46,63 +47,94 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
 
     ngAfterViewInit(): void {
         makeModalResizableAndDraggable(this.zoomMemoComponent.nativeElement);
-
-        // Bug #2372777: Install global keyboard handler for DevExtreme dialog inputs
-        if (!(window as any).tipKeyboardHandlerInstalled) {
-            window.addEventListener('keydown', function(e: KeyboardEvent) {
-                const input = document.activeElement as HTMLInputElement;
-                if (input?.classList.contains('dx-texteditor-input') &&
-                    (input.closest('.dx-formdialog') ||
-                     input.closest('.dx-htmleditor-add-image-popup') ||
-                     input.closest('.dx-popup-content'))) {
-                    const start = input.selectionStart || 0;
-                    const end = input.selectionEnd || 0;
-                    const val = input.value;
-                    if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        input.value = val.substring(0, start) + e.key + val.substring(end);
-                        input.setSelectionRange(start + 1, start + 1);
-                        input.dispatchEvent(new Event('input', { bubbles: true }));
-                    } else if (e.key === 'Backspace' && start > 0) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        input.value = val.substring(0, start - 1) + val.substring(end);
-                        input.setSelectionRange(start - 1, start - 1);
-                        input.dispatchEvent(new Event('input', { bubbles: true }));
-                    } else if (e.key === 'Delete') {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        input.value = val.substring(0, start) + val.substring(end + 1);
-                        input.setSelectionRange(start, start);
-                        input.dispatchEvent(new Event('input', { bubbles: true }));
-                    }
-                }
-            }, true);
-
-            document.addEventListener('focus', function(e: FocusEvent) {
-                const target = e.target as HTMLElement;
-                if (target?.role === 'dialog' && target.tabIndex === -1) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const firstInput = target.querySelector('.dx-texteditor-input') as HTMLInputElement;
-                    if (firstInput) setTimeout(() => firstInput.focus(), 0);
-                }
-            }, true);
-
-            (window as any).tipKeyboardHandlerInstalled = true;
-        }
-
         this.setEditorConfig()
     }
 
-    setElement ( element, header ) {
+    // Helper methods to handle signal or plain dataSource
+    private isSignal<T>(value: T | WritableSignal<T>): value is WritableSignal<T> {
+        return value !== null &&
+               value !== undefined &&
+               typeof value === 'function' &&
+               typeof (value as any).set === 'function';
+    }
+
+    private getDataSourceValue<T>(dataSource: T | WritableSignal<T>): T {
+        return this.isSignal(dataSource) ? dataSource() : dataSource;
+    }
+
+    private updateDataSource<T>(dataSource: T | WritableSignal<T>, field: string, value: any): void {
+        if (this.isSignal(dataSource)) {
+            dataSource.update((ds: any) => ({
+                ...ds,
+                [field]: value
+            }));
+        } else {
+            const existingField = (dataSource as any)[field];
+            if (this.isSignal(existingField)) {
+                existingField.set(value);
+            } else {
+                (dataSource as any)[field] = value;
+            }
+        }
+    }
+
+    setElement ( element, header, snapshotHtml?: string ) {
         this.zoomElement = element;
         this.setEditorConfig();
         this.header = header;
-        this.zoomMemoTextValue = this.zoomElement.dataSource[this.zoomElement.bindValue];
+        const dataSourceValue = this.getDataSourceValue(this.zoomElement.dataSource);
+        const rawValue = dataSourceValue[this.zoomElement.bindValue];
+        const signalValue = this.isSignal(rawValue) ? rawValue() : rawValue;
+        // Prefer the DOM snapshot captured at click time: it includes raw-DOM Excel/Office
+        // tables that getSemanticHTML() can't see, so the signal value may be "" or null
+        // even when the editor visually shows a table.  Fall back to signal when no snapshot.
+        this.zoomMemoTextValue = (snapshotHtml != null) ? snapshotHtml : (signalValue ?? '');
         this.zoomElement.isSummaryElement = element?.isSummaryElement;
-        // TODO: Fix hlog usage - $log.info( this.zoomElement.dataSource[this.zoomElement.bindValue] );
+
+        // OnPush: tell Angular to re-evaluate *ngIf on isSummaryElement so the correct
+        // input (plain textarea vs. HTML editor) is shown before user interaction.
+        this.cdr.markForCheck();
+
+        // Push the value into the DevExtreme instance immediately so the editor renders
+        // the correct content without waiting for Angular's OnPush change detection.
+        // Guard: skip for summary elements — loading plain text into the HTML editor causes
+        // DX to emit valueChange with an HTML-wrapped string (e.g. <p>text</p>), which the
+        // [(value)] binding writes back into zoomMemoTextValue, corrupting the saved value.
+        if (this.zoomMemoHtmlEditorComponent?.instance && !element?.isSummaryElement) {
+            const quillInstance = this.zoomMemoHtmlEditorComponent.instance.getQuillInstance();
+            const hasTable = quillInstance?.root && this.zoomMemoTextValue?.includes('<table');
+
+            if (hasTable) {
+                // Strip COLGROUP/COL before loading: they crash devextreme-quill's
+                // TableBody2.optimize ("Cannot read properties of undefined (reading
+                // 'tableheight')") by landing as undefined row entries in TableBodyBlot.
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = this.zoomMemoTextValue;
+                Array.from(tempDiv.querySelectorAll('colgroup, col')).forEach(
+                    (el: Element) => el.parentNode?.removeChild(el));
+                const cleanedValue = tempDiv.innerHTML;
+
+                // Use option('value') — clipboard.convert on clean HTML runs once,
+                // deterministically. Avoids the double Quill MO pass that root.innerHTML
+                // causes, which scrambles data-row/data-cell attributes on table blots.
+                this.zoomMemoHtmlEditorComponent.instance.option('value', cleanedValue);
+
+                // Raw-DOM fallback: complex Excel/Office HTML often cannot be parsed by
+                // DX's clipboard.convert into Quill blots, leaving the zoom editor empty.
+                // When that happens, inject directly into root so the table is at least
+                // visible and zoomMemoFormClickOk can read it back from root.innerHTML.
+                if (!quillInstance.root.querySelector('table')) {
+                    quillInstance.root.innerHTML = cleanedValue;
+                }
+            } else {
+                // No tables: clear any raw tables from a previous session, then load normally.
+                if (quillInstance?.root) {
+                    Array.from(quillInstance.root.querySelectorAll('table'))
+                        .forEach((t: any) => t.parentNode?.removeChild(t));
+                }
+                this.zoomMemoHtmlEditorComponent.instance.option('value', this.zoomMemoTextValue);
+            }
+        }
     }
 
     setEditorConfig() {
@@ -114,12 +146,11 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
                     this.zoomElement.textValue = lodash.cloneDeep(this.zoomMemoTextValue);
-                    if (typeof this.zoomElement.ngChangeEvent == 'function') {
-                        this.zoomElement.dataSource[this.zoomElement.bindValue] = this.zoomMemoTextValue;
-                        this.zoomElement.ngChangeEvent(null, this.zoomElement);
-                    }
+                    this.textChanged = true;
                 }
             });
+            // Bug #2599197: Store DevExtreme instance so setupEmptyTableCleanup can clear via option() API
+            quillInstane._dxInstance = instance;
             removeFontOnPasteFromHtml(quillInstane);
         }
         editorConfig.readOnly = this.zoomElement?.isReadOnly;
@@ -129,8 +160,26 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     }
 
     zoomMemoFormClickOk () {
-        if (!lodash.isEqual(this.zoomMemoTextValue, this.zoomElement.dataSource[this.zoomElement.bindValue])) {
-            this.zoomElement.dataSource[this.zoomElement.bindValue] = this.zoomMemoTextValue;
+        // setupEmptyTableCleanup runs in setTimeout(0) and may not have fired yet when the user
+        // clicks OK immediately after deleting table content. Synchronously strip empty tables
+        // from the current instance value so the data source and inline editor get clean HTML.
+        if (!this.zoomElement?.isSummaryElement && this.zoomMemoHtmlEditorComponent?.instance) {
+            const raw = this.zoomMemoHtmlEditorComponent.instance.option('value');
+            // Safety fallback: if option('value') is blank but the zoom editor DOM still has
+            // table content (e.g. clipboard.convert failed to parse complex Excel HTML into blots),
+            // read directly from the Quill root DOM so no data is lost on close.
+            const quillInstance = this.zoomMemoHtmlEditorComponent.instance.getQuillInstance();
+            if (!raw && quillInstance?.root?.querySelector('table')) {
+                this.zoomMemoTextValue = removeEmptyTablesFromHtml(quillInstance.root.innerHTML);
+            } else {
+                this.zoomMemoTextValue = removeEmptyTablesFromHtml(raw);
+            }
+        }
+        const dataSourceValue = this.getDataSourceValue(this.zoomElement.dataSource);
+        const existingValue = dataSourceValue[this.zoomElement.bindValue];
+        const currentValue = this.isSignal(existingValue) ? existingValue() : existingValue;
+        if (!lodash.isEqual(this.zoomMemoTextValue, currentValue)) {
+            this.updateDataSource(this.zoomElement.dataSource, this.zoomElement.bindValue as string, this.zoomMemoTextValue);
             this.textChanged = true;
         }
         let zoomMemoFormResponse: ZoomMemoFormResponse = {
@@ -142,28 +191,48 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
             this.onOkClicked.emit(zoomMemoFormResponse);
         }
         hideModal(this.zoomMemoComponent.nativeElement);
+
+        if (this.zoomElement.onZoomClose) {
+            this.zoomElement.onZoomClose(this.zoomMemoTextValue);
+        }
+
+        if (this.restoreTabIndex) {
+            this.restoreTabIndex();
+            this.restoreTabIndex = null;
+        }
     }
 
     openZoomMemoForm(zoomElement: ZoomElementDataType, header?: string) {
-        // TODO: Fix hlog usage - $log.info( "openTipZoomMemoForm" );
         this.textChanged = false;
-        showModal(this.zoomMemoComponent.nativeElement);
-        this.setElement( zoomElement, header );
+
+        // Defer modal open so that any pending removeEmptyTables timeout (scheduled during
+        // the text-change that preceded this click) runs first — that timeout was queued
+        // earlier, so its setTimeout(0) fires before ours.  After it completes, Quill's MO
+        // and our queueMicrotask correction have also run, leaving root.innerHTML in the
+        // correct cleaned state.  We then read the DOM snapshot HERE (inside our timeout)
+        // so we always capture the post-cleanup HTML, not the pre-cleanup one.
+        //
+        // The snapshot captures raw-DOM Excel/Office tables that live outside Quill's blot
+        // tree: getSemanticHTML() returns "" for those, so signal/dataSource may be null/""
+        // even while the editor visually shows a table.  Reading root.innerHTML gives the
+        // true current content.
+        setTimeout(() => {
+            const snapshotHtml = zoomElement.getCurrentHtml?.() ?? null;
+            showModal(this.zoomMemoComponent.nativeElement);
+
+            // TFS-2528907: Remove tabindex=-1 from modals to allow nested DevExtreme dialog inputs to receive focus
+            setTimeout(() => {
+                this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+            }, 100);
+
+            this.setElement( zoomElement, header, snapshotHtml );
+        }, 0);
     }
 }
 
 export interface ZoomElementDataType extends TipQaUiElement {
     textValue?: string;
 }
-// {
-//     id?: string;
-//     dataSource: any;
-//     bindValue: string;
-//     isReadOnly?: boolean;
-//     isSummaryElement?: boolean;
-//     ngChangeEvent?: any;
-//     ngBlurEvent?: any;
-// }
 
 export type ZoomMemoFormResponse = {
     newText?: string;

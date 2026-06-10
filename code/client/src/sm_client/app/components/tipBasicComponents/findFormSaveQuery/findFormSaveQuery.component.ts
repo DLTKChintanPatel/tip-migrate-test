@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -20,7 +20,6 @@ import BaseComponentController from '../../baseComponent.controller';
 
 export class FindFormSaveQueryComponent extends BaseComponentController implements OnInit {
 
-	@Input() lang: any;
     @Input() findFormName: string;
     @Input()  queryObjectVarName: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
@@ -133,13 +132,13 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
         for (let config in this.savedQueries) {
             if (this.savedQueries[config].configName === this.configName) {
                 if (!confirm) {
-                     this.warningMessage = this.lang.CONFIG_OVERWRITE_WARN;
+                     this.warningMessage = this.lang()?.CONFIG_OVERWRITE_WARN;
                     // angular.element('#' + this.findFormName + 'SavePrompt').modal('show');
                      this.openModal(this.savePromptElement.nativeElement);
                     return;
                 } else {
                     if (!this.canEdit) {
-                        this.warningMessage = this.lang.CAN_NOT_CHANGE_WARN;
+                        this.warningMessage = this.lang()?.CAN_NOT_CHANGE_WARN;
                         // angular.element('#' + this.findFormName + 'Warn').modal('show');
                         this.openModal(this.warnPromptElement.nativeElement);
                         return;
@@ -157,7 +156,7 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
             }
         }
         if (this.isPublic && securityGroups.length == 0) {
-            this.warningMessage = this.lang.SELECT_SECURITY_GROUP;
+            this.warningMessage = this.lang()?.SELECT_SECURITY_GROUP;
             this.openModal(this.warnPromptElement.nativeElement);
             return;
         }
@@ -230,7 +229,7 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
     deleteSavedQuery(confirm) {
         this.closeModal(this.deletePromptElement.nativeElement);
         if (!confirm &&  this.savedQueries.length > 0) {
-            this.warningMessage = this.lang.DELETE_SAVED_QUERY;
+            this.warningMessage = this.lang()?.DELETE_SAVED_QUERY;
             this.warningMessage = this.warningMessage.replace("%1%", this.currentSelectedQuery.configName);
             this.openModal(this.deletePromptElement.nativeElement)
             return;

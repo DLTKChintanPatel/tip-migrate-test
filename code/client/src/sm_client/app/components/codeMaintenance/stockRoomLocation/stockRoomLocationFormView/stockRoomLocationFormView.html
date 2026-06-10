@@ -1,13 +1,13 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     <div class="white-bk" style="padding:20px">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" [attr.title]="vari[0].STOCK_ROOM_LOCATION">{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                    <label class="wrap-lablel" [attr.title]="lang().STOCK_ROOM_LOCATION">{{lang().STOCK_ROOM_LOCATION}}</label>
                     <span class="required" [hidden]="!domain.newRecord">*</span>
     		        <input type="text" maxlength="25" id="location" [disabled]="domain.viewOnly || domain.currentSelectedRecord.rstatus == 'I' || domain.newRecord != true" class="form-control" [(ngModel)]="record.location" (change)="codeMaintenanceFormViewComponent.recordIsEdited()" capitalize="true" name="location" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:0')" >
+                    (focus)="helpModalListener(lang().STOCK_ROOM_LOCATION, 'Stock_Room_Location', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:0')" >
                 </div>
             </div>
         </div>
@@ -15,17 +15,17 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
+                        <label class="wrap-lablel" [attr.title]="lang().DESCRIPTION">{{lang().DESCRIPTION}}</label>
                         <input type="text" maxlength="40" class="form-control" [(ngModel)]="record.locationDesc" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" id="locationDesc"
                         [disabled]="domain.viewOnly" name="locationDesc" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:1')" >
+                        (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:1')" >
                     </div>
                 </div>
             </div>
 
             <div class="row">
                 <div class="col-xs-3 col-sm-3 col-lg-2 col-md-2">
-                    <label class="wrap-lablel" [attr.title]="vari[0].STOCK_ROOM">{{vari[0].STOCK_ROOM}}</label>
+                    <label class="wrap-lablel" [attr.title]="lang().STOCK_ROOM">{{lang().STOCK_ROOM}}</label>
                     <span class="required" [hidden]="!domain.newRecord">*</span>
                 </div>
                 <div class="row no-gutters col-sm-12 col-md-12">
@@ -35,13 +35,13 @@
                         </select>
                     </div>
                     <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
-                        <input id='stockRoomLocationFormView1' type="text" class="form-control" [(ngModel)]="stockRoomObj.stockRoomDesc" readonly  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:2')"/>
+                        <input id='stockRoomLocationFormView1' type="text" class="form-control" [(ngModel)]="stockRoomObj.stockRoomDesc" readonly  name="none" autocomplete="off" (focus)="helpModalListener(lang().STOCK_ROOM, 'Stock_Room', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:2')"/>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-3 col-sm-3 col-lg-2 col-md-2">
-                    <label class="wrap-lablel" [attr.title]="vari[0].TOOL_TYPE">{{vari[0].TOOL_TYPE }}</label>
+                    <label class="wrap-lablel" [attr.title]="lang().TOOL_TYPE">{{lang().TOOL_TYPE }}</label>
                     <span class="required" [hidden]="!domain.newRecord">*</span>
                 </div>
                 <div class="row no-gutters col-sm-12 col-md-12">
@@ -52,33 +52,33 @@
                     </div>
                     <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
                         <input id='stockRoomLocationFormView2' type="text" class="form-control" [(ngModel)]="toolTypeObj.gtypeDesc" readonly  name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].TOOL_TYPE, 'Tool_Type', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:3')" />
+                        (focus)="helpModalListener(lang().TOOL_TYPE, 'Tool_Type', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:3')" />
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-6 col-md-6 mb10">
                     <fieldset class="scheduler-border form-group">
-                        <legend class="scheduler-border" [attr.title]="vari[0].LOCATION_CONTACTS">{{vari[0].LOCATION_CONTACTS}}</legend>
+                        <legend class="scheduler-border" [attr.title]="lang().LOCATION_CONTACTS">{{lang().LOCATION_CONTACTS}}</legend>
                         <div class="row">
                                 <div class="col-md-12">
-                                    <label class="wrap-lablel" [attr.title]="vari[0].PRIMARY_CONTACT">{{vari[0].PRIMARY_CONTACT}}</label>
+                                    <label class="wrap-lablel" [attr.title]="lang().PRIMARY_CONTACT">{{lang().PRIMARY_CONTACT}}</label>
                                 
                                     <input id='stockRoomLocationFormView3' type="text" class="form-control" [(ngModel)]="record.primaryGtLocationContact" maxlength="8"
                                         toLowerCase="true" [disabled]="domain.viewOnly" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" name="none" autocomplete="off"
-                                        (focus)="helpModalListener(vari[0].PRIMARY_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:4')" >
+                                        (focus)="helpModalListener(lang().PRIMARY_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:4')" >
                                         <span (click)="openLoginIdFindForm('primary')" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <label class="wrap-lablel" [attr.title]="vari[0].SECONDARY_CONTACT">{{vari[0].SECONDARY_CONTACT}}</label>
+                                    <label class="wrap-lablel" [attr.title]="lang().SECONDARY_CONTACT">{{lang().SECONDARY_CONTACT}}</label>
                                 
                                     <input id='stockRoomLocationFormView4' type="text" class="form-control" [(ngModel)]="record.secondaryGtLocationContact" maxlength="8"
                                         toLowerCase="true" id="secondaryGtLocationContact" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" [disabled]="domain.viewOnly"
                                         name="secondaryGtLocationContact" autocomplete="off"
-                                        (focus)="helpModalListener(vari[0].SECONDARY_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:6')" >
+                                        (focus)="helpModalListener(lang().SECONDARY_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:6')" >
                                         <span (click)="openLoginIdFindForm('secondary')" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
@@ -86,12 +86,12 @@
                         
                             <div class="row">
                                 <div class="col-md-12">
-                                    <label class="wrap-lablel" [attr.title]="vari[0].ALTERNATE_CONTACT">{{vari[0].ALTERNATE_CONTACT}}</label>
+                                    <label class="wrap-lablel" [attr.title]="lang().ALTERNATE_CONTACT">{{lang().ALTERNATE_CONTACT}}</label>
                                 
                                     <input id='stockRoomLocationFormView5' type="text" class="form-control" [(ngModel)]="record.alternateGtLocationContact" maxlength="8"
                                         toLowerCase="true" [disabled]="domain.viewOnly" id="alternateGtLocationContact" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()"
                                         name="alternateGtLocationContact" autocomplete="off"
-                                        (focus)="helpModalListener(vari[0].ALTERNATE_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:8')" >
+                                        (focus)="helpModalListener(lang().ALTERNATE_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:8')" >
                                         <span (click)="openLoginIdFindForm('alternate')" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
@@ -102,16 +102,16 @@
             <div class="row">
                 <div class="col-md-3 col-sm-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" [attr.title]="vari[0].REVISED_BY">{{vari[0].REVISED_BY}}</label>
+                        <label class="wrap-lablel" [attr.title]="lang().REVISED_BY">{{lang().REVISED_BY}}</label>
                         <input id='stockRoomLocationFormView6' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:10')" >
+                        (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:10')" >
                     </div>
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" [attr.title]="vari[0].DATE_REVISED">{{vari[0].DATE_REVISED}}</label>
+                        <label class="wrap-lablel" [attr.title]="lang().DATE_REVISED">{{lang().DATE_REVISED}}</label>
                         <input id='stockRoomLocationFormView7' type="text" class="form-control" [value]="getDate(record.dateRevised)" readonly name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:11')" >
+                        (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:11')" >
                     </div>
                 </div>
             </div>
@@ -120,5 +120,5 @@
 </tip-code-maintenance-form-view>
 
 <tip-login-id-find-form
-    [lang]="vari[0]" (onOkClicked)="loginIdFindFormClickOk($event)">
+    [lang]="lang()" (onOkClicked)="loginIdFindFormClickOk($event)">
 </tip-login-id-find-form>

@@ -174,13 +174,16 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
         }
     }
 
-    public String getNcCountsSubQuerySql(boolean isOperationStepSpecificNC) {
+    public String getNcCountsSubQuerySql(boolean isOperationStepSpecificNC, String cteName) {
         String lockString = "";
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
             lockString = " WITH (NOLOCK) ";
         }
+        if(cteName == null) {
+            cteName = "OpenNcCounts";
+        }
         StringBuilder sb = new StringBuilder();
-        sb.append("OpenNcCounts AS (\n")
+        sb.append(cteName + " AS (\n")
           .append("    SELECT \n")
           .append("        WORK_ORDER,\n")
           .append("        BUSINESS_UNIT");
@@ -214,9 +217,12 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
 
     }
 
-    public String getNcCountsJoinSql(boolean isOperationStepSpecificNC) {
+    public String getNcCountsJoinSql(boolean isOperationStepSpecificNC, String cteName) {
+        if(cteName == null) {
+            cteName = "OpenNcCounts";
+        }
         StringBuilder sb = new StringBuilder();
-        sb.append("LEFT JOIN OpenNcCounts onc ON\n")
+        sb.append("LEFT JOIN "+cteName+" onc ON\n")
           .append("    onc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER\n")
           .append("    AND onc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n");
 

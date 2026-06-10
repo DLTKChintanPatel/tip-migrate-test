@@ -9,7 +9,7 @@ import { TmParametersRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { TmParametersResponseDTO } from "src/sm_client/app/common/dataservice/dto/tmParametersResponseDTO.model";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { removeHeadAndBodyTagsFromHTML } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { TmSkillLevelSaveUpdateDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/tmSkillLevelSaveUpdateDeleteRequestDTO.model";
 import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
@@ -289,22 +289,47 @@ export class TmSkillLevelCommonController extends BaseComponentController {
 
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents = [];
-        if (this.domain.commentTextAttachComponent) {
+        if (this.domain.commentTextAttachComponent && this.domain.commentAttachmentSetting) {
             dmAttachmentBarComponents.push(this.domain.commentTextAttachComponent);
-            this.domain.commentTextAttachComponent.settings.prevAttachGrp = this.domain.commentTextAttachComponent.settings.attachmentGrp;
-            this.domain.commentTextAttachComponent.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-            this.domain.commentTextAttachComponent.settings.whereUsedModule = "TM";
-            this.domain.commentTextAttachComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null,
-                this.domain.currentSelectedRecord.skillLevel, null, "Skill Level Comments", null);
+            const commentSettings = this.domain.commentTextAttachComponent.settings();
+            this.domain.commentAttachmentSetting = {
+                ...commentSettings,
+                prevAttachGrp: commentSettings.attachmentGrp,
+                attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
+                whereUsedModule: "TM",
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null,
+                    this.domain.currentSelectedRecord.skillLevel, null, "Skill Level Comments", null)
+            };
         }
-        if (this.domain.trainingCommentAttachmentComponet) {
+        if (this.domain.trainingCommentAttachmentComponet && this.domain.trainingCommentAttachmentSetting) {
             dmAttachmentBarComponents.push(this.domain.trainingCommentAttachmentComponet);
-            this.domain.trainingCommentAttachmentComponet.settings.prevAttachGrp = this.domain.trainingCommentAttachmentComponet.settings.attachmentGrp;
-            this.domain.trainingCommentAttachmentComponet.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp2;
-            this.domain.trainingCommentAttachmentComponet.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null,
-                this.domain.currentSelectedRecord.skillLevel, null, "Skill Level Training Comments", null);
+            const trainingSettings = this.domain.trainingCommentAttachmentComponet.settings();
+            this.domain.trainingCommentAttachmentSetting = {
+                ...trainingSettings,
+                prevAttachGrp: trainingSettings.attachmentGrp,
+                attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp2,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null,
+                    this.domain.currentSelectedRecord.skillLevel, null, "Skill Level Training Comments", null)
+            };
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+
+        // Build settings array
+        let dmAttachmentSettings: TipAttachmentSettings[] = [];
+        if (this.domain.commentTextAttachComponent && this.domain.commentAttachmentSetting) {
+            dmAttachmentSettings.push(this.domain.commentAttachmentSetting);
+        }
+        if (this.domain.trainingCommentAttachmentComponet && this.domain.trainingCommentAttachmentSetting) {
+            dmAttachmentSettings.push(this.domain.trainingCommentAttachmentSetting);
+        }
+
+        // Use new method with settings directly (avoids timing issues)
+        if (dmAttachmentBarComponents.length > 0) {
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                dmAttachmentSettings,
+                dmAttachmentBarComponents[0].attachmentService,
+                dmAttachmentBarComponents[0].lang()
+            );
+        }
     }
 
     validFrequency(): boolean {

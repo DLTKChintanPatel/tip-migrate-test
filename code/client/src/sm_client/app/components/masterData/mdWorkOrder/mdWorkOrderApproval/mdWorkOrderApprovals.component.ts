@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal, ChangeDetectorRef } from "@angular/core";
 import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
@@ -12,13 +12,28 @@ import { GenericApprovalComponent } from 'src/sm_client/app/components/common/ge
     standalone: true,
     imports: [
         GenericApprovalComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MdWorkOrderApprovalsComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
 
-    approvalViewOnly: boolean;
+    // Signal properties
+    approvalViewOnlySignal = signal<boolean>(true);
+
+    // Backward-compatible getter and setter
+    get approvalViewOnly(): boolean { return this.approvalViewOnlySignal(); }
+    set approvalViewOnly(value: boolean) { this.approvalViewOnlySignal.set(value); }
+
+    // Non-signal properties
     thisContext: any;
-    constructor(mdWorkOrderApprovalsService: MdWorkOrderApprovalsService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+
+    constructor(
+        mdWorkOrderApprovalsService: MdWorkOrderApprovalsService,
+        public readonly domain: MdWorkOrderDomain,
+        readonly tipSharedService: TipSharedService,
+        protected readonly router: Router,
+        private readonly cdr: ChangeDetectorRef
+    ) {
         super("mdWorkOrderApprovals", domain, tipSharedService, router);
     }
     ngOnInit(): void {

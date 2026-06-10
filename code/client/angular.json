@@ -100,10 +100,20 @@
 								"input": "src/assets/plugins/tinymce",
 								"output": "/tinymce/plugins/"
 							},
-              { 
-                "glob": "**/*", 
-                "input": "node_modules/tinymce", 
-                "output": "/tinymce/" 
+              {
+                "glob": "**/*",
+                "input": "node_modules/tinymce",
+                "output": "/tinymce/"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/sm_client/app/components/common/delaAssistant/lib",
+                "output": "dela/"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/sm_client/images/icons/dela_icons",
+                "output": "dela/heroicons/"
               }
             ],
             "styles": [
@@ -113,6 +123,8 @@
               "node_modules/devexpress-gantt/dist/dx-gantt.css",
               "node_modules/jquery-ui-dist/jquery-ui.css",
               "src/sm_client/assets/global/css/dropzone.css",
+              "node_modules/ag-grid-community/styles/ag-grid.css",
+              "node_modules/ag-grid-community/styles/ag-theme-balham.css",
               "src/sm_client/app/sass/app.scss"
             ],
             "scripts": [
@@ -201,6 +213,16 @@
                   "glob": "**/*",
                   "input": "src/sm_client/sfe",
                   "output": "sfe/"
+                },
+                {
+                  "glob": "**/*",
+                  "input": "src/sm_client/app/components/common/delaAssistant/lib",
+                  "output": "dela/"
+                },
+                {
+                  "glob": "**/*",
+                  "input": "src/sm_client/images/icons/dela_icons",
+                  "output": "dela/heroicons/"
                 }
               ]
             }

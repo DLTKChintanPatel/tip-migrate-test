@@ -86,7 +86,7 @@ export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController 
             if (self.domain.currentSelectedRecord.securityGroup) {
                 self.acSecurityGroupComponent.saveSecurityGroup(self.domain.currentSelectedRecord);
             } else {
-                let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
+                let warningMessage = self.lang().ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -197,7 +197,7 @@ export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController 
     getListGridConfigs() {
         var self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
-        gridConfig.columns = self.acSecurityGroupFmETypeRelService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.acSecurityGroupFmETypeRelService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

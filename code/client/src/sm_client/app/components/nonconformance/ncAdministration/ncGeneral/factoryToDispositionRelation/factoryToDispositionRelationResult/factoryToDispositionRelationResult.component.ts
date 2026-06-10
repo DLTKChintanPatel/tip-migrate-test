@@ -234,7 +234,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
-        gridConfig.columns = this.factoryToDispositionRelationResultService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.factoryToDispositionRelationResultService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

@@ -3,7 +3,7 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { TmCourseTemplates } from "src/sm_client/app/common/dataservice/domain/tmCourseTemplates.model";
 import { QueryBuilderConfig, QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { TmSetup } from "src/sm_client/app/common/dataservice/domain/tmSetup.model";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TmCourseTemplateDomainEventType = "RECORD_CHANGED";
@@ -33,7 +33,8 @@ export class TmCourseTemplateDomain extends EventQueueService<TmCourseTemplateDo
     qfQuery: QueryBuilderQueryType;
     firstLoad: boolean;
     memoTextEdited: boolean;
-    
+    attachmentSettings: TipAttachmentSettings;
+
     constructor() {
         super();
         this.isScreenReadOnly = false;

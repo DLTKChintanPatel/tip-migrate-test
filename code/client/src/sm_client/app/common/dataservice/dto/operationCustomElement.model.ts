@@ -5,4 +5,5 @@ export interface OperationCustomElement {
     elementType?: string;
     displayName?: string;
     timeControlElementId?: number;
+    dataType?: string;
 }

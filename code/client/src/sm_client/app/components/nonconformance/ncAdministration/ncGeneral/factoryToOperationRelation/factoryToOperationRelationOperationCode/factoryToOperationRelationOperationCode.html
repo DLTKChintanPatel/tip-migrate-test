@@ -1,24 +1,24 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button id='factoryToOperationRelationOperationCodeButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="((!domain.currentSelectedRecord) || readOnly) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openOperationFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button id='factoryToOperationRelationOperationCodeButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="((!domain.currentSelectedRecord) || readOnly) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openOperationFindForm()">{{lang().INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button id='factoryToOperationRelationOperationCodeButton2' class="btn" [attr.title]="vari[0].NEW" [disabled]="((!domain.currentSelectedRecord) || domain.recordEdited == true || readOnly) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
+                <button id='factoryToOperationRelationOperationCodeButton2' class="btn" [attr.title]="lang().NEW" [disabled]="((!domain.currentSelectedRecord) || domain.recordEdited == true || readOnly) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
                     (click)="addOperationCodeRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='factoryToOperationRelationOperationCodeButton3' class="btn" [attr.title]="vari[0].DELETE" [disabled]="((!domain.currentSelectedRecord) || domain.recordEdited == true  || readOnly || disableDeleteButton)"
+                <button id='factoryToOperationRelationOperationCodeButton3' class="btn" [attr.title]="lang().DELETE" [disabled]="((!domain.currentSelectedRecord) || domain.recordEdited == true  || readOnly || disableDeleteButton)"
                     (click)="deleteOperationCodeRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='factoryToOperationRelationOperationCodeButton4' class="btn" [attr.title]="vari[0].SAVE" [disabled]="domain.recordEdited == false || readOnly"
+                <button id='factoryToOperationRelationOperationCodeButton4' class="btn" [attr.title]="lang().SAVE" [disabled]="domain.recordEdited == false || readOnly"
                     (click)="saveOperationDataRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='factoryToOperationRelationOperationCodeButton5' class="btn" [attr.title]="vari[0].CANCEL" [disabled]="domain.recordEdited == false || readOnly"
+                <button id='factoryToOperationRelationOperationCodeButton5' class="btn" [attr.title]="lang().CANCEL" [disabled]="domain.recordEdited == false || readOnly"
                     (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
@@ -37,7 +37,7 @@
                     {templateName: 'defectCodeViewTemplate', template: defectCodeViewTemplate},
                     {templateName: 'defectCodeEditTemplate', template: defectCodeEditTemplate},
                 ]"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>
@@ -66,5 +66,5 @@
 </ng-template>
 
 <tip-operation-find-form 
-    [lang]="vari[0]" (onOkClicked)="selectOperationFind($event)">
+    [lang]="lang()" (onOkClicked)="selectOperationFind($event)">
 </tip-operation-find-form>

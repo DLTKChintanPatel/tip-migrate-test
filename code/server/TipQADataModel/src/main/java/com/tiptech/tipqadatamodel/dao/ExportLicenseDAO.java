@@ -572,7 +572,7 @@ public class ExportLicenseDAO extends BaseDAO {
                 "                        WHEN EXISTS (\n" +
                 "                            SELECT 1 \n" +
                 "                            FROM " + securityGroupInfoCteName + " " + lockString + " \n" +
-                "                            WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 'T'\n" +
+                "                            WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 1\n" +
                 "                        ) THEN 0 -- Not restricted if allowed\n" +
                 "                        ELSE 1 -- Restricted if not allowed\n" +
                 "                    END\n" +
@@ -617,6 +617,7 @@ public class ExportLicenseDAO extends BaseDAO {
                 "\t\t                            -- Login ID / Country Do Not Match, Do Not Show Part\n" +
                 "\t\t                             ELSE \n" +
                 "\t\t                             \tCASE \n" +
+                "\t\t                             \t\t WHEN "+ itemMasterAlias +".PROPRIETARY <> 'T' THEN 1 -- PER=F always passes (JMW-0002.01) [Bug 2705704]\n" +
                 "\t\t                             \t\t WHEN EXISTS (\n" +
                 "\t\t\t\t                                         SELECT 1 \n" +
                 "\t\t\t\t                                        FROM " + exportLicensesCteName + " EL " + lockString + "\n" +

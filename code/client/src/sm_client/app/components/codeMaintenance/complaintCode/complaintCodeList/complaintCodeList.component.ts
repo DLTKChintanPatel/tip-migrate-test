@@ -30,8 +30,6 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
     domain: ComplaintCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[]
-
     gridListConfig: TipGridConfig<any>;
     gridListContainer: string;
     gridListGenericName: string;
@@ -47,8 +45,6 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
         this.domain = complaintCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_COMPLAINT_CODE_LIST_GENERIC_NAME;
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_COMPLAINT_CODE_LIST_GRID_CONTAINER;
 
@@ -100,7 +96,7 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
 
     getListGridConfigs (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer) //Load default config from Grid Component
-        gridConfig.columns = this.complaintCodeListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.complaintCodeListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
         gridConfig.paging = {

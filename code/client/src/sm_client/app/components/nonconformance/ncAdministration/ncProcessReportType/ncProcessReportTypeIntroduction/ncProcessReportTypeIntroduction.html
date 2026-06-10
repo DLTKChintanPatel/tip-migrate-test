@@ -4,12 +4,12 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="tipitem margin-betn-divs">
-                    <p>{{vari[0].REPORT_HEADER}}</p>
+                    <p>{{lang().REPORT_HEADER}}</p>
                     <div class="row">
                         <div class="col-md-2">
                             <input id='ncProcessReportTypeIntroduction1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.addPageHeader"
-                                   (focus)="helpModalListener(vari[0].SHOW_HEADER, 'Show_Header', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:0')" />
-                            <label>{{vari[0].SHOW_HEADER}}</label>
+                                   (focus)="helpModalListener(lang().SHOW_HEADER, 'Show_Header', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:0')" />
+                            <label>{{lang().SHOW_HEADER}}</label>
                         </div>
                         <div class="col-md-9">
                             <dx-html-editor id='ncProcessReportTypeIntroductionHTMLEditor1' #headerHtmlEditor
@@ -27,18 +27,18 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="tipitem margin-betn-divs">
-                    <p>{{vari[0].TITLE}}</p>
+                    <p>{{lang().TITLE}}</p>
                     <div class="row">
                         <div class="col-md-2">
                             <input id='ncProcessReportTypeIntroduction2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showReportTitle"
-                                   (focus)="helpModalListener(vari[0].SHOW_REPORT_TITLE_APP, 'Show_Report_Title', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:1')" />
-                            <label>{{vari[0].SHOW_REPORT_TITLE_APP}}</label>
+                                   (focus)="helpModalListener(lang().SHOW_REPORT_TITLE_APP, 'Show_Report_Title', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:1')" />
+                            <label>{{lang().SHOW_REPORT_TITLE_APP}}</label>
                         </div>
                         <div class="col-md-9">
-                            <label>{{vari[0].TITLE}}</label>
+                            <label>{{lang().TITLE}}</label>
                             <input id='ncProcessReportTypeIntroduction3' type="text" maxlength="60" class="form-control"  [(ngModel)]="domain.record.reportTitle"
                                    (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
-                                   (focus)="helpModalListener(vari[0].TITLE, 'Title', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:2')" >
+                                   (focus)="helpModalListener(lang().TITLE, 'Title', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:2')" >
                         </div>
                     </div>
                 </div>
@@ -47,17 +47,17 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="tipitem margin-betn-divs">
-                    <p>{{vari[0].ATTENTION}}</p>
+                    <p>{{lang().ATTENTION}}</p>
                     <div class="row">
                         <div class="col-md-2">
                             <input id='ncProcessReportTypeIntroduction4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showAttention"
-                                   (focus)="helpModalListener(vari[0].SHOW_ATTENTION_LINE, 'Show_Attention', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:3')" />
-                            <label>{{vari[0].SHOW_ATTENTION_LINE}}</label>
+                                   (focus)="helpModalListener(lang().SHOW_ATTENTION_LINE, 'Show_Attention', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:3')" />
+                            <label>{{lang().SHOW_ATTENTION_LINE}}</label>
                         </div>
                         <div class="col-md-9">
-                            <label>{{vari[0].ATTENTION_LINE}}</label>
+                            <label>{{lang().ATTENTION_LINE}}</label>
                             <input id='ncProcessReportTypeIntroduction5' type="text" maxlength="30" class="form-control" [(ngModel)]="domain.record.attention" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
-                                   (focus)="helpModalListener(vari[0].ATTENTION_LINE, 'Attention_Line', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:4')" >
+                                   (focus)="helpModalListener(lang().ATTENTION_LINE, 'Attention_Line', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:4')" >
                         </div>
                     </div>
                 </div>
@@ -66,12 +66,12 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="tipitem margin-betn-divs">
-                    <p>{{vari[0].INTRODUCTION}}</p>
+                    <p>{{lang().INTRODUCTION}}</p>
                     <div class="row">
                         <div class="col-md-2">
                             <input id='ncProcessReportTypeIntroduction6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showIntroMtsn"
-                                   (focus)="helpModalListener(vari[0].SHOW_INTRODUCTION_APP, 'Show_Intro', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:5')" />
-                            <label>{{vari[0].SHOW_INTRODUCTION_APP}}</label>
+                                   (focus)="helpModalListener(lang().SHOW_INTRODUCTION_APP, 'Show_Intro', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:5')" />
+                            <label>{{lang().SHOW_INTRODUCTION_APP}}</label>
                         </div>
                         <div class="col-sm-9">
                             <dx-html-editor id='ncProcessReportTypeIntroductionHTMLEditor2' #introHtmlEditor
@@ -88,4 +88,4 @@
         </div>
     </fieldset>
 </div>
-<tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>
+<tip-zoom-memo-form [lang]='lang()'></tip-zoom-memo-form>

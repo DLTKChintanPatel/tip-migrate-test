@@ -3,7 +3,7 @@
 
     <div class="row" style="margin-bottom: 5px">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
+            <legend class="scheduler-border"> {{lang().ITEM_SPECIFIC}} </legend>
             <div class="col-md-4">
                 <div>
                     <button id='fromSupplierButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
@@ -22,8 +22,8 @@
                         class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
                 <div style="margin-top: 5px">
-                    <button id='fromSupplierButton8' class="btn btn-primary" title="{{vari[0].MAINTENANCE_DETAILS}}" [disabled]="!allowMaintenanceDetails()"
-                        (click)="maintenanceDetails()">{{vari[0].MAINTENANCE_DETAILS}}</button>
+                    <button id='fromSupplierButton8' class="btn btn-primary" title="{{lang().MAINTENANCE_DETAILS}}" [disabled]="!allowMaintenanceDetails()"
+                        (click)="maintenanceDetails()">{{lang().MAINTENANCE_DETAILS}}</button>
                 </div>
             </div>
             <div class="col-md-8">
@@ -31,38 +31,38 @@
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vari[0].CERTIFICATION_NUMBER}}</label>
+                                <label>{{lang().CERTIFICATION_NUMBER}}</label>
                                 <input (ngModelChange)="valueChanged()" maxlength="60" class="form-control" type="text" id="certificateNumFromSupplier"
                                     [(ngModel)]="domain.currentSelectedRecord.certificateNum" [disabled]="fieldReadOnly()"  name="certificateNumFromSupplier" autocomplete="off"
-                                    (focus)="helpModalListener(vari[0].CERTIFICATION_NUMBER, 'Certification_Number', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:0')"/>
+                                    (focus)="helpModalListener(lang().CERTIFICATION_NUMBER, 'Certification_Number', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:0')"/>
                             </div>
                         </div>
                     </div>
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vari[0].CALIBRATION_COST}}</label>
+                                <label>{{lang().CALIBRATION_COST}}</label>
                                 <input (ngModelChange)="valueChanged()" class="form-control" type="number" validate-number id="calibrationCostFromSupplier"
                                     [(ngModel)]="domain.currentSelectedRecord.calibrationCost" [disabled]="fieldReadOnly()" min="0" max="99999999999.9999"
-                                    (focus)="helpModalListener(vari[0].CALIBRATION_COST, 'Calibration_Cost', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:1')"/>
+                                    (focus)="helpModalListener(lang().CALIBRATION_COST, 'Calibration_Cost', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:1')"/>
                             </div>
                         </div>
                     </div>
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vari[0].SUPPLIER_AUTHORIZING_DOCUMENT}}</label>
+                                <label>{{lang().SUPPLIER_AUTHORIZING_DOCUMENT}}</label>
                                 <input id='fromSupplier1' (ngModelChange)="valueChanged()" class="form-control" type="text" capitalize="true"
                                     id="supplierAuthDocFromSupplier" [(ngModel)]="domain.currentSelectedRecord.supplierAuthDoc"
                                     [disabled]="fieldReadOnly()"  name="supplierAuthDocFromSupplier" autocomplete="off"
-                                    (focus)="helpModalListener(vari[0].SUPPLIER_AUTHORIZING_DOCUMENT, 'SUPPLIER_AUTHORIZING_DOCUMENT', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:2')"/>
+                                    (focus)="helpModalListener(lang().SUPPLIER_AUTHORIZING_DOCUMENT, 'SUPPLIER_AUTHORIZING_DOCUMENT', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:2')"/>
                             </div>
                         </div>
                     </div>
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
+                                <label>{{lang().DATE_OF_AUTHORIZING_DOCUMENT}}</label>
                                 <tip-date-field
                                     (onValueChanged)="valueChanged()"
                                     className="form-control"
@@ -71,7 +71,7 @@
                                     [readOnly]="fieldReadOnly()"
                                     max="2999-12-31"
                                     min="1753-01-01"
-                                    (onFocusIn)="helpModalListener(vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:3')">
+                                    (onFocusIn)="helpModalListener(lang().DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:3')">
                                 </tip-date-field>
                             </div>
                         </div>
@@ -79,7 +79,7 @@
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                                <label>{{lang().DATE_NEXT_CALIBRATION_DUE}}</label>
                                 <tip-date-field
                                     (onValueChanged)="valueChanged()"
                                     className="form-control"
@@ -88,7 +88,7 @@
                                     [readOnly]="fieldReadOnly() || domain.gtSetup.lockCalDueInSup == 'T'"
                                     max="2999-12-31"
                                     min="1753-01-01"
-                                    (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:4')">
+                                    (onFocusIn)="helpModalListener(lang().DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:4')">
                                 </tip-date-field>
                             </div>
                         </div>
@@ -96,7 +96,7 @@
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vari[0].DATE_CALIBRATION_COMPLETED}}</label>
+                                <label>{{lang().DATE_CALIBRATION_COMPLETED}}</label>
                                 <tip-date-field
                                     (onValueChanged)="valueChanged()"
                                     className="form-control"
@@ -105,7 +105,7 @@
                                     [readOnly]="fieldReadOnly() || domain.gtSetup.lockInDateCompleted == 'T'"
                                     max="2999-12-31"
                                     min="1753-01-01"
-                                    (onFocusIn)="helpModalListener(vari[0].DATE_CALIBRATION_COMPLETED, 'Date_Completed', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:5')">
+                                    (onFocusIn)="helpModalListener(lang().DATE_CALIBRATION_COMPLETED, 'Date_Completed', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:5')">
                                 </tip-date-field>
                             </div>
                         </div>
@@ -113,12 +113,12 @@
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                                <label>{{lang().STOCK_ROOM_LOCATION}}</label>
                                 <span *ngIf="domain.gtSetup.locValidate == 'V'" class="required">*</span>
                                 <select id="locationFromSupplier" [(ngModel)]="domain.currentSelectedRecord.location"
                                     class="form-control" [disabled]="fieldReadOnly()"  (ngModelChange)="valueChanged()"
                                     [ngClass]="{'required-field': domain.gtSetup.locValidate == 'V'}"
-                                    (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:1')">
+                                    (focus)="helpModalListener(lang().STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:1')">
                                     <option *ngFor="let temp of domain.currentSelectedRecord.gtLocationList" [value]="temp.location">
                                         {{(temp.location  + (temp.locationDesc ?  ' - '  + temp.locationDesc : ''))}}
                                     </option>
@@ -139,12 +139,12 @@
                 [treeHelper]="domain.treeHelper"
                 [stateGenericName]="domain.treeListGenericName"
                 [results]="domain.originalTreeListData"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-tree-list>
         </div>
     </div>
 </div>
 
 <tip-stock-room-find-form
-    [lang]="vari[0]" *ngIf="stockRoomFindFormComponent.componentLoaded" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)">
+    [lang]="lang()" *ngIf="stockRoomFindFormComponent.componentLoaded" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)">
 </tip-stock-room-find-form>

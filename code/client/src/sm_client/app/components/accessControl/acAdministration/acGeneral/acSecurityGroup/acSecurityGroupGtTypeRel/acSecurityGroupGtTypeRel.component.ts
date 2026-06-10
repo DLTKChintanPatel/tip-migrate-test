@@ -76,10 +76,6 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         this.disableDeleteButton = false;
         this.multiSelectFindForm = false;
 
-        if (!this.vari) {
-            this.initLanguage();
-        }
-
         super.activate();
         var self = this;
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
@@ -93,7 +89,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             if (self.domain.currentSelectedRecord.securityGroup) {
                 self.acSecurityGroupComponent.saveSecurityGroup(self.domain.currentSelectedRecord);
             } else {
-                let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
+                let warningMessage = self.lang().ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -162,7 +158,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
     }
 
     deleteSecurityGroupRelation() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -244,7 +240,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
     getListGridConfigs() {
         var self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
-        gridConfig.columns = self.acSecurityGroupGtTypeRelService.getListGridColumns(this.vari[0], this.userData);
+        gridConfig.columns = self.acSecurityGroupGtTypeRelService.getListGridColumns(this.lang(), this.userData);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -417,7 +413,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
                     params.secGrpToGtTypeRelList.push(secGrpToGtTypeRel);
                     params.isDeleting = false;
                 } else {
-                    let warningMessage = this.vari[0].DUPLICATE_TOOL_TYPE_STOCK_ROOM_REL_EXIST;
+                    let warningMessage = this.lang().DUPLICATE_TOOL_TYPE_STOCK_ROOM_REL_EXIST;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].acGtAccessPk == 0) {
                         this.setParamOnError();
@@ -429,9 +425,9 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             } else {
                 let warningMessage;
                 if (isNullOrEmptyString(data[i].gtype)) {
-                    warningMessage = this.vari[0].WARN_ENTER_VALID_GT_TYPE;
+                    warningMessage = this.lang().WARN_ENTER_VALID_GT_TYPE;
                 } else {
-                    warningMessage = this.vari[0].WARN_ENTER_VALID_STOCK_ROOM;
+                    warningMessage = this.lang().WARN_ENTER_VALID_STOCK_ROOM;
                 }
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 exists = true;
@@ -443,7 +439,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             .subscribe(result => {
                 if (result.message) {
                     if (result.message == "WARN_ENTER_VALID_GT_TYPE" || result.message == "WARN_ENTER_VALID_STOCK_ROOM") {
-                        let warningMessage = this.vari[0][result.message];
+                        let warningMessage = this.lang()[result.message];
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.acGtAccessPk != 0) {
                             this.loadSecGrpToGtTypeRelationGridData();

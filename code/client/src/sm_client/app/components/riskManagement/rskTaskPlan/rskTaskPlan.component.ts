@@ -39,7 +39,7 @@ import { RskTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
-import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import TaskPlanUtil from 'src/sm_client/app/utils/taskPlan.util';
 import { TaskPlanEmailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/taskPlanEmailRequestDTO.model';
 
@@ -199,7 +199,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
     getRskTaskPlanGridConfig(): TipGridConfig<RskTaskPlanDTO> {
         let gridConfig: TipGridConfig<RskTaskPlanDTO> = GridComponent.getGridDefaultConfig(this.rskTaskPlanGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.rskTaskPlanService.getRskTaskPlanGridColumns(this.vari[0], this);
+        gridConfig.columns = this.rskTaskPlanService.getRskTaskPlanGridColumns(this.lang(), this);
         this.editableColumns = GridHelper.getEditableColumns(gridConfig.columns);
         gridConfig.editing = {
             "mode": 'cell',
@@ -426,7 +426,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
     getRskTaskPlanRecordsForCaGridConfig(): TipGridConfig<RskTaskPlanDTO> {
         let gridConfig: TipGridConfig<RskTaskPlanDTO> = GridComponent.getGridDefaultConfig(this.rskTaskPlanForCaGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.rskTaskPlanService.getTaskPlanRecordsForCaColumns(this.vari[0], this);
+        gridConfig.columns = this.rskTaskPlanService.getTaskPlanRecordsForCaColumns(this.lang(), this);
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": false,
@@ -994,6 +994,9 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             if (success) {
                 return this.dateExtendedValidation().then(res => {
                     if (res) {
+                        // Convert all date strings/numbers to appropriate formats for backend
+                        this.formatRskDatesForBackend();
+
                         let request: RskTaskPlanSaveRequestDTO = {
                             "rsksn":              this.rskRecord.rsksn,
                             "loginId":            this.userData.loginId,
@@ -1379,5 +1382,23 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 }
             });
         }
+    }
+
+    formatRskDatesForBackend(): void {
+        // Convert all date fields to backend-expected formats
+        this.rskTaskPlanGridData.forEach(taskPlan => {
+            // Simple date fields: MM/dd/yyyy
+            ['dateActionDue', 'dateExtended'].forEach(field => {
+                if (taskPlan[field]) taskPlan[field] = dateToFrmtDate(new Date(taskPlan[field]));
+            });
+            // Date-time fields: MM/dd/yyyy HH:mm:ss
+            ['dateCompleted', 'dateModified'].forEach(field => {
+                if (taskPlan[field]) taskPlan[field] = dateToFrmtDateDetailedWithoutAmPm(new Date(taskPlan[field]));
+            });
+            // ISO fields: yyyy-MM-ddTHH:mm:ss.SSSZ
+            ['nextEscDate', 'lastEscDate'].forEach(field => {
+                if (taskPlan[field]) taskPlan[field] = new Date(taskPlan[field]).toISOString();
+            });
+        });
     }
 }

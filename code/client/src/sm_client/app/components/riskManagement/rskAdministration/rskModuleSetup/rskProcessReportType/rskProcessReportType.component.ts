@@ -1,16 +1,12 @@
-import { RouterModule } from '@angular/router';
-import { Router } from '@angular/router';
-'use strict';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 import {RskProcessReportTypeService} from './rskProcessReportType.service';
 import {RskProcessReportTypeDomain} from './rskProcessReportType.domain';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import {RskProcessReportTypeCommonController} from "./rskProcessReportTypeCommon.controller";
 import {RskProcessReportDeleteRequestDTO} from "src/sm_client/app/common/dataservice/dto/rskProcessReportDeleteRequestDTO.model";
 import {RskProcessReportUpdateSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/rskProcessReportUpdateSaveRequestDTO.model";
@@ -24,30 +20,35 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
   })
 export class RskProcessReportType extends RskProcessReportTypeCommonController implements OnInit, OnDestroy{
-    rskProcessReportTypeService: RskProcessReportTypeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RskProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-
     booleanFields: string[]
 
-    constructor(rskProcessReportTypeService: RskProcessReportTypeService, angularDataService: AngularDataService,
-                rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("rskProcessReportType", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
+    readonly allowPrev = computed(() => {
+        const currentGridResults = this.domain.currentGridResults();
+        const saveDataDisable = this.domain.saveDataDisable();
+        const currentRecordIndex = this.domain.currentRecordIndex();
+        return currentGridResults && saveDataDisable && currentRecordIndex > 0;
+    });
 
-        this.domain = rskProcessReportTypeDomain;
-        this.angularDataService = angularDataService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.angularDataService.getUser().getUserData();
-        this.rskProcessReportTypeService = rskProcessReportTypeService;
-        this.vari = this.angularDataService.returnLanguage();
-        this.navigationService = navigationService;
+    readonly allowNext = computed(() => {
+        const currentGridResults = this.domain.currentGridResults();
+        const saveDataDisable = this.domain.saveDataDisable();
+        const currentRecordIndex = this.domain.currentRecordIndex();
+        return currentGridResults && saveDataDisable && currentRecordIndex < currentGridResults.length - 1;
+    });
+
+    constructor(
+        readonly rskProcessReportTypeService: RskProcessReportTypeService,
+        angularDataService: AngularDataService,
+        readonly domain: RskProcessReportTypeDomain,
+        navigationService: NavigationService,
+        tipSharedService: TipSharedService,
+        router: Router
+    ) {
+        super("rskProcessReportType", angularDataService, domain, navigationService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -65,24 +66,25 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
 
     cancelData() {
         this.domain.saveCancel();
-        this.setRecord(this.domain.currentSelectedRecord);
+        this.setRecord(this.domain.getCurrentSelectedRecord());
     }
 
     createNewSegment() {
         this.navToGeneralTab();
         this.domain.createRecord();
-        this.domain.record = this.domain.getNewRecord(this.userData);
+        this.domain.setRecord(this.domain.getNewRecord(this.userData));
     }
 
     validateRecord() {
+        const record = this.domain.getRecord();
         let warningMessage = "";
-        if (this.domain.record.dfltLinesHeader > 7
-            || this.domain.record.dfltLinesBody > 7
-            || this.domain.record.dfltLinesFooter > 7) {
+        if (record.dfltLinesHeader > 7
+            || record.dfltLinesBody > 7
+            || record.dfltLinesFooter > 7) {
             warningMessage = "BLANK_LINE_LIMIT_EXCEEDED";
-        } else if (!this.domain.record.rskRptType) {
+        } else if (!record.rskRptType) {
             warningMessage = "PLEASE_ENTER_A_REPORT_SETUP_TYPE_BEFORE_CONTINUING";
-        } else if (!this.domain.record.rskRptTypeOrder) {
+        } else if (!record.rskRptTypeOrder) {
             warningMessage = "PLEASE_ENTER_A_REPORT_SETUP_ORDER_BEFORE_CONTINUING";
         }
         if (warningMessage != "") {
@@ -93,9 +95,10 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
     }
 
     prepareAllCheckboxParams(checkboxNameList) {
+        const record = this.domain.getRecord();
         let checkBoxParams = {};
         checkboxNameList.forEach((item : string) => {
-            checkBoxParams[item] = prepareCheckboxParams(this.domain.record, item);
+            checkBoxParams[item] = prepareCheckboxParams(record, item);
         });
         return checkBoxParams;
     }
@@ -104,13 +107,14 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
         if (this.validateRecord()) {
             return;
         }
+        const record = this.domain.getRecord();
         let params: RskProcessReportUpdateSaveRequestDTO = {
             "rskProcessReportRecord": {
-                ...this.domain.record,
+                ...record,
                 ...this.prepareAllCheckboxParams(this.booleanFields)
             },
-            "businessUnit":           this.domain.record.businessUnit,
-            "isNew":                  this.domain.newRecord
+            "businessUnit":           record.businessUnit,
+            "isNew":                  this.domain.isNewRecord()
         };
 
         this.rskProcessReportTypeService.updateSaveRskProcessReportRecord( params )
@@ -127,30 +131,37 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
     }
 
     updateRskProcessReportTypeGridData(rskProcessReportRecord) {
-        if (this.domain.newRecord) {
-            this.domain.originalGridData.push(rskProcessReportRecord);
-            this.domain.currentGridResults.push(rskProcessReportRecord);
-            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+        if (this.domain.isNewRecord()) {
+            const originalGridData = this.domain.getOriginalGridData();
+            const currentGridResults = this.domain.getCurrentGridResults();
+            this.domain.setOriginalGridData([...originalGridData, rskProcessReportRecord]);
+            this.domain.setCurrentGridResults([...currentGridResults, rskProcessReportRecord]);
+            this.domain.setCurrentRecordIndex(currentGridResults.length);
         } else {
+            const originalGridData = this.domain.getOriginalGridData();
+            const currentGridResults = this.domain.getCurrentGridResults();
 
-            if (this.domain.originalGridData && this.domain.originalGridData.length > 0) {
-                let rowIndex = this.domain.originalGridData.findIndex(item => item.rskRptType == rskProcessReportRecord.rskRptType);
+            if (originalGridData && originalGridData.length > 0) {
+                let rowIndex = originalGridData.findIndex(item => item.rskRptType == rskProcessReportRecord.rskRptType);
                 if (rowIndex != -1) {
-                    this.domain.originalGridData[rowIndex] = rskProcessReportRecord;
+                    const updatedOriginal = [...originalGridData];
+                    updatedOriginal[rowIndex] = rskProcessReportRecord;
+                    this.domain.setOriginalGridData(updatedOriginal);
                 }
             }
-            if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
-                let rowIndex = this.domain.currentGridResults.findIndex(item => item.rskRptType == rskProcessReportRecord.rskRptType);
+            if (currentGridResults && currentGridResults.length > 0) {
+                let rowIndex = currentGridResults.findIndex(item => item.rskRptType == rskProcessReportRecord.rskRptType);
                 if (rowIndex != -1) {
-                    this.domain.currentGridResults[rowIndex] = rskProcessReportRecord;
+                    const updatedCurrent = [...currentGridResults];
+                    updatedCurrent[rowIndex] = rskProcessReportRecord;
+                    this.domain.setCurrentGridResults(updatedCurrent);
                 }
             }
         }
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_TYPE_WITH_RELATIONS_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.showMessageBox("DELETE_TYPE_WITH_RELATIONS_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
@@ -159,14 +170,14 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
     }
 
     deleteSegment() {
+        const currentSelectedRecord = this.domain.getCurrentSelectedRecord();
         let params: RskProcessReportDeleteRequestDTO = {
-            "rskRptType":   this.domain.currentSelectedRecord.rskRptType,
-            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            "rskRptType":   currentSelectedRecord.rskRptType,
+            "businessUnit": currentSelectedRecord.businessUnit
         };
 
         this.rskProcessReportTypeService.deleteRskProcessReportRecord( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -176,50 +187,59 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
     }
 
     removeFromGrid() {
-        let index = this.domain.originalGridData.findIndex((data) => data.rskProcessReportPk == this.domain.currentSelectedRecord.rskProcessReportPk);
+        const currentSelectedRecord = this.domain.getCurrentSelectedRecord();
+        const originalGridData = this.domain.getOriginalGridData();
+        const currentGridResults = this.domain.getCurrentGridResults();
+        let currentRecordIndex = this.domain.getCurrentRecordIndex();
+
+        let index = originalGridData.findIndex((data) => data.rskProcessReportPk == currentSelectedRecord.rskProcessReportPk);
         if (index != -1) {
-            this.domain.originalGridData.splice(index, 1);
+            const updatedOriginal = [...originalGridData];
+            updatedOriginal.splice(index, 1);
+            this.domain.setOriginalGridData(updatedOriginal);
         }
-        if (this.domain.currentGridResults.length > 0) {
-            this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-            if (this.domain.currentRecordIndex > 0) {
-                this.domain.currentRecordIndex--;
+        if (currentGridResults.length > 0) {
+            const updatedCurrent = [...currentGridResults];
+            updatedCurrent.splice(currentRecordIndex, 1);
+            this.domain.setCurrentGridResults(updatedCurrent);
+
+            if (currentRecordIndex > 0) {
+                currentRecordIndex--;
             }
-            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+            this.domain.setCurrentRecordIndex(currentRecordIndex);
+            this.domain.setCurrentSelectedRecord(updatedCurrent[currentRecordIndex]);
             this.domain.saveCancel();
         }
-        if (this.domain.originalGridData.length == 0) {
-            this.domain.currentSelectedRecord = null;
+        if (originalGridData.length == 0) {
+            this.domain.setCurrentSelectedRecord(null);
             this.domain.saveCancel();
         }
-        this.setRecord(this.domain.currentSelectedRecord);
+        this.setRecord(this.domain.getCurrentSelectedRecord());
     }
 
     prevRecord() {
-        this.domain.currentRecordIndex--;
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        const currentRecordIndex = this.domain.getCurrentRecordIndex();
+        const currentGridResults = this.domain.getCurrentGridResults();
+        this.domain.setCurrentRecordIndex(currentRecordIndex - 1);
+        this.setRecord(currentGridResults[currentRecordIndex - 1]);
     }
 
     nextRecord() {
-        this.domain.currentRecordIndex++;
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        const currentRecordIndex = this.domain.getCurrentRecordIndex();
+        const currentGridResults = this.domain.getCurrentGridResults();
+        this.domain.setCurrentRecordIndex(currentRecordIndex + 1);
+        this.setRecord(currentGridResults[currentRecordIndex + 1]);
     }
 
     firstRecord() {
-        this.domain.currentRecordIndex = 0;
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        const currentGridResults = this.domain.getCurrentGridResults();
+        this.domain.setCurrentRecordIndex(0);
+        this.setRecord(currentGridResults[0]);
     }
 
     lastRecord() {
-        this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-    }
-
-    allowPrev () {
-        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
-    }
-
-    allowNext () {
-        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1;
+        const currentGridResults = this.domain.getCurrentGridResults();
+        this.domain.setCurrentRecordIndex(currentGridResults.length - 1);
+        this.setRecord(currentGridResults[currentGridResults.length - 1]);
     }
 }

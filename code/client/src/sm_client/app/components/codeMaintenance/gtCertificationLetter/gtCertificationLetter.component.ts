@@ -50,7 +50,7 @@ export class GtCertificationLetter extends BaseComponentController implements On
     activate() {
         this.record = {};
         this.record.showImage = false;
-        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.lang().PDF_FILE}}' };
     }
 
     onKeyUp(event) {
@@ -72,7 +72,7 @@ export class GtCertificationLetter extends BaseComponentController implements On
                 if (data.gtCalRecord && data.gtCalRecord.calComplete && data.gtCalRecord.calComplete === "T") {
                     showModal('#downloadCommentsModel');
                 } else {
-                    let warningMessage = this.vari[0].ENTER_VALID_CLOSED_GTSN;
+                    let warningMessage = this.lang().ENTER_VALID_CLOSED_GTSN;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 }
             }
@@ -97,8 +97,8 @@ export class GtCertificationLetter extends BaseComponentController implements On
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
-            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+            { 'value': 'PDF', 'text': this.lang().PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.lang().EXCEL_FILE }
         ];
         return options;
     }

@@ -1,0 +1,39 @@
+<!-- Dela AI Assistant Component Template -->
+<!-- This template integrates the Dela web component into TIP -->
+
+<div
+    #delaContainer
+    class="dela-assistant-wrapper"
+    *ngIf="delaEnabled && userData"
+    [attr.data-user]="userData?.loginId">
+
+    <!-- Dela Web Component -->
+    <!-- The <deltek-assistant> custom element is registered by the Dela JavaScript modules -->
+    <deltek-assistant
+        [attr.endpoint]="delaEndpoint"
+        [attr.fab]="'true'"
+        [attr.guidance]="'You are assisting with the TIP Quality Assurance application for ' + (userData?.businessUnit || 'TIP')">
+
+        <!-- Optional: Add custom buttons to Dela header using slots -->
+        <!-- Uncomment if you want to add TIP-specific actions to the Dela header -->
+        <!--
+        <button
+            slot="header"
+            class="btn btn-sm btn-link text-white"
+            (click)="navigateToHelp()"
+            title="{{vari?.[0]?.HELP || 'Help'}}">
+            <i class="glyphicon glyphicon-question-sign"></i>
+        </button>
+        -->
+    </deltek-assistant>
+
+</div>
+
+<!--
+    Note: The Dela web component is loaded dynamically in the TypeScript file.
+    It provides its own UI including:
+    - Floating action button (FAB) for opening the chat
+    - Chat dialog with conversation history
+    - Message input with file upload support
+    - Disclaimer and settings
+-->

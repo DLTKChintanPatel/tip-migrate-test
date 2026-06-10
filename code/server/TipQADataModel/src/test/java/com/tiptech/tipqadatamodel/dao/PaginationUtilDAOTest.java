@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.Isolated;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -34,6 +35,7 @@ import org.hibernate.query.NativeQuery;
 import java.util.*;
 import java.util.stream.Stream;
 
+@Isolated
 @DisplayName("PaginationUtilDAO Tests")
 class PaginationUtilDAOTest extends BaseDAOTest {
 
@@ -1129,5 +1131,421 @@ class PaginationUtilDAOTest extends BaseDAOTest {
 
         assertThat(result).containsPattern(expectedPattern);
         assertThat(filterParameters).hasSize(1); // Each test case has exactly one parameter
+    }
+
+    @Nested
+    @DisplayName("Choose Count Base CTE Tests")
+    class ChooseCountBaseCteTests {
+
+        private CteQueryResponseDTO baseCte;
+        private CteQueryResponseDTO leanCountCte;
+
+        @BeforeEach
+        void setUp() {
+            baseCte = new CteQueryResponseDTO("baseCte AS (SELECT 1 FROM T WHERE", "baseCte");
+            leanCountCte = new CteQueryResponseDTO("leanCte AS (SELECT 1 FROM T WHERE", "leanCte");
+        }
+
+        @Test
+        @DisplayName("returns baseCte when countBaseCte not set")
+        void returnsBaseCteWhenCountBaseCteNotSet() {
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .build();
+
+            CteQueryResponseDTO chosen = paginationUtilDAO.chooseCountBaseCte(params, new QueryOptionsDTO(), "");
+
+            assertThat(chosen).isSameAs(baseCte);
+        }
+
+        @Test
+        @DisplayName("returns countBaseCte when no unsafe substrings configured")
+        void returnsCountCteWhenNoUnsafeFor() {
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .countBaseCte(leanCountCte)
+                    .build();
+
+            CteQueryResponseDTO chosen = paginationUtilDAO.chooseCountBaseCte(params, new QueryOptionsDTO(), "");
+
+            assertThat(chosen).isSameAs(leanCountCte);
+        }
+
+        @Test
+        @DisplayName("returns countBaseCte when filter does not match any unsafe substring")
+        void returnsCountCteWhenFilterIsSafe() {
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .countBaseCte(leanCountCte)
+                    .countBaseCteUnsafeFor(Arrays.asList("SN_TRANS_CURR.", "onc.OPEN_COUNT"))
+                    .build();
+
+            CteQueryResponseDTO chosen = paginationUtilDAO.chooseCountBaseCte(
+                    params, new QueryOptionsDTO(), "G_WORK_ORDERS.PART_NUMBER = :p0");
+
+            assertThat(chosen).isSameAs(leanCountCte);
+        }
+
+        @Test
+        @DisplayName("falls back to baseCte when filterString matches an unsafe substring")
+        void fallsBackOnFilterMatch() {
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .countBaseCte(leanCountCte)
+                    .countBaseCteUnsafeFor(Arrays.asList("SN_TRANS_CURR.", "onc.OPEN_COUNT"))
+                    .build();
+
+            CteQueryResponseDTO chosen = paginationUtilDAO.chooseCountBaseCte(
+                    params, new QueryOptionsDTO(), "SN_TRANS_CURR.LAST_OPERATION = :p0");
+
+            assertThat(chosen).isSameAs(baseCte);
+        }
+
+        @Test
+        @DisplayName("falls back when qOptions.criteria references an unsafe substring")
+        void fallsBackOnCriteriaMatch() {
+            QueryOptionsDTO qOptions = new QueryOptionsDTO();
+            qOptions.setCriteria(Arrays.asList("AND onc.OPEN_COUNT > 0"));
+
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .countBaseCte(leanCountCte)
+                    .countBaseCteUnsafeFor(Arrays.asList("SN_TRANS_CURR.", "onc.OPEN_COUNT"))
+                    .build();
+
+            CteQueryResponseDTO chosen = paginationUtilDAO.chooseCountBaseCte(params, qOptions, "");
+
+            assertThat(chosen).isSameAs(baseCte);
+        }
+
+        @Test
+        @DisplayName("falls back when qOptions.joins references an unsafe substring")
+        void fallsBackOnJoinsMatch() {
+            QueryOptionsDTO qOptions = new QueryOptionsDTO();
+            qOptions.setJoins(Arrays.asList("INNER JOIN SN_TRANS_HIST ON SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER"));
+
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .countBaseCte(leanCountCte)
+                    .countBaseCteUnsafeFor(Arrays.asList("SN_TRANS_HIST."))
+                    .build();
+
+            CteQueryResponseDTO chosen = paginationUtilDAO.chooseCountBaseCte(params, qOptions, "");
+
+            assertThat(chosen).isSameAs(baseCte);
+        }
+
+        @Test
+        @DisplayName("substring scan matches partial token (e.g. SN_TRANS_CURR.) only when the alias is referenced")
+        void doesNotFalseMatchOnSimilarTableName() {
+            // SN_TRANS_CURR_AUDIT is a different table; SN_TRANS_CURR_AUDIT. should not match
+            // "SN_TRANS_CURR." because the underscore prevents the trailing period from aligning.
+            QueryOptionsDTO qOptions = new QueryOptionsDTO();
+            qOptions.setCriteria(Arrays.asList("AND SN_TRANS_CURR_AUDIT.AUDIT_ID = :p0"));
+
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .countBaseCte(leanCountCte)
+                    .countBaseCteUnsafeFor(Arrays.asList("SN_TRANS_CURR."))
+                    .build();
+
+            CteQueryResponseDTO chosen = paginationUtilDAO.chooseCountBaseCte(params, qOptions, "");
+
+            assertThat(chosen).isSameAs(leanCountCte);
+        }
+
+        @Test
+        @DisplayName("ignores null/empty unsafe substrings")
+        void ignoresNullAndEmptyUnsafeEntries() {
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .countBaseCte(leanCountCte)
+                    .countBaseCteUnsafeFor(Arrays.asList(null, "", "SN_TRANS_CURR."))
+                    .build();
+
+            CteQueryResponseDTO chosen = paginationUtilDAO.chooseCountBaseCte(
+                    params, new QueryOptionsDTO(), "G_WORK_ORDERS.PART_NUMBER = :p0");
+
+            assertThat(chosen).isSameAs(leanCountCte);
+        }
+    }
+
+    @Nested
+    @DisplayName("Split-Count Export Restriction Wrapping Tests")
+    class SplitCountExportRestrictionTests {
+
+        @Test
+        @DisplayName("count SQL wraps lean count CTE, not the data CTE, when export restriction is set")
+        void countSqlWrapsCountCte() {
+            // Count query reads a Number directly from uniqueResult() (single-column SELECT COUNT(*)).
+            // doReturn bypasses the NativeQuery<Object[]> generic so we can stub a raw Long.
+            org.mockito.ArgumentCaptor<String> sqlCaptor = org.mockito.ArgumentCaptor.forClass(String.class);
+            lenient().when(session.createNativeQuery(sqlCaptor.capture(), any(Class.class))).thenReturn(nativeQuery);
+            lenient().doReturn(Long.valueOf(5)).when(nativeQuery).uniqueResult();
+            lenient().when(nativeQuery.list()).thenReturn(new ArrayList<>());
+            lenient().when(exportLicenseDAO.filterExportUnrestrictedQueryString(
+                    anyString(), anyString(), anyString(), anyString(), anyString(), anyString()))
+                    .thenReturn("1 = 1");
+
+            CteQueryResponseDTO dataCte = new CteQueryResponseDTO(
+                    "dataCte AS (SELECT 1 AS PART_NUMBER FROM T WHERE", "dataCte");
+            CteQueryResponseDTO countOnlyCte = new CteQueryResponseDTO(
+                    "countOnlyCte AS (SELECT 1 AS PART_NUMBER FROM T WHERE", "countOnlyCte");
+
+            Map<String, String> loadOptions = new HashMap<>();
+            loadOptions.put("skip", "0");
+            loadOptions.put("take", "10");
+
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .qOptions(new QueryOptionsDTO())
+                    .baseCte(dataCte)
+                    .countBaseCte(countOnlyCte)
+                    .loadOptions(loadOptions)
+                    .defaultOrderByColumn("id")
+                    .splitCountQuery(true)
+                    .exportRestrictionConfig("T", "PART_NUMBER", false)
+                    .build();
+
+            paginationUtilDAO.executePaginationQuery(params);
+
+            List<String> sqls = sqlCaptor.getAllValues();
+            assertThat(sqls).hasSizeGreaterThanOrEqualTo(1);
+            String countSql = sqls.get(0);
+            // The export-restriction wrapper inside the count query must reference the count CTE,
+            // not the data CTE — that's what the production InvalidObjectName error caught.
+            assertThat(countSql).contains("SELECT COUNT(*) FROM exportUnrestrictedCte");
+            assertThat(countSql).contains("FROM countOnlyCte baseRecord");
+            assertThat(countSql).doesNotContain("FROM dataCte baseRecord");
+        }
+
+        @Test
+        @DisplayName("data SQL still wraps the data CTE")
+        void dataSqlWrapsDataCte() {
+            org.mockito.ArgumentCaptor<String> sqlCaptor = org.mockito.ArgumentCaptor.forClass(String.class);
+            lenient().when(session.createNativeQuery(sqlCaptor.capture(), any(Class.class))).thenReturn(nativeQuery);
+            lenient().doReturn(Long.valueOf(5)).when(nativeQuery).uniqueResult();
+            lenient().when(nativeQuery.list()).thenReturn(new ArrayList<>());
+            lenient().when(exportLicenseDAO.filterExportUnrestrictedQueryString(
+                    anyString(), anyString(), anyString(), anyString(), anyString(), anyString()))
+                    .thenReturn("1 = 1");
+
+            CteQueryResponseDTO dataCte = new CteQueryResponseDTO(
+                    "dataCte AS (SELECT 1 AS PART_NUMBER FROM T WHERE", "dataCte");
+            CteQueryResponseDTO countOnlyCte = new CteQueryResponseDTO(
+                    "countOnlyCte AS (SELECT 1 AS PART_NUMBER FROM T WHERE", "countOnlyCte");
+
+            Map<String, String> loadOptions = new HashMap<>();
+            loadOptions.put("skip", "0");
+            loadOptions.put("take", "10");
+
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .qOptions(new QueryOptionsDTO())
+                    .baseCte(dataCte)
+                    .countBaseCte(countOnlyCte)
+                    .loadOptions(loadOptions)
+                    .defaultOrderByColumn("id")
+                    .splitCountQuery(true)
+                    .exportRestrictionConfig("T", "PART_NUMBER", false)
+                    .build();
+
+            paginationUtilDAO.executePaginationQuery(params);
+
+            List<String> sqls = sqlCaptor.getAllValues();
+            // Data query is the second createNativeQuery call (after the count query).
+            assertThat(sqls).hasSizeGreaterThanOrEqualTo(2);
+            String dataSql = sqls.get(1);
+            assertThat(dataSql).contains("FROM dataCte baseRecord");
+            assertThat(dataSql).doesNotContain("FROM countOnlyCte baseRecord");
+        }
+    }
+
+    @Nested
+    @DisplayName("isDeferredJoinEligible")
+    class DeferredJoinEligibilityTests {
+
+        private CteQueryResponseDTO baseCte;
+        private CteQueryResponseDTO leanCountCte;
+
+        @BeforeEach
+        void setUp() {
+            baseCte = new CteQueryResponseDTO("baseCte AS (SELECT 1 FROM T WHERE", "baseCte");
+            leanCountCte = new CteQueryResponseDTO("leanCte AS (SELECT 1 FROM T WHERE", "leanCte");
+        }
+
+        private PaginationQueryParams.Builder eligibleBuilder() {
+            return PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .countBaseCte(leanCountCte)
+                    .deferredJoin(true)
+                    .deferredJoinPkColumn("G_WORK_ORDERS.G_WORK_ORDERS_PK")
+                    .deferredJoinKeyColumn("G_WORK_ORDERS_PK")
+                    .defaultOrderByColumn("G_WORK_ORDERS_PK");
+        }
+
+        @Test
+        @DisplayName("eligible when lean count CTE in use, PK columns set, default PK ordering, no sort/tiebreakers")
+        void eligibleForPkOrderedPage() {
+            PaginationQueryParams params = eligibleBuilder().build();
+            assertThat(paginationUtilDAO.isDeferredJoinEligible(params, leanCountCte, new ArrayList<>())).isTrue();
+        }
+
+        @Test
+        @DisplayName("not eligible when deferredJoin not opted in")
+        void notEligibleWhenNotOptedIn() {
+            PaginationQueryParams params = eligibleBuilder().deferredJoin(false).build();
+            assertThat(paginationUtilDAO.isDeferredJoinEligible(params, leanCountCte, new ArrayList<>())).isFalse();
+        }
+
+        @Test
+        @DisplayName("not eligible when exporting data")
+        void notEligibleWhenExporting() {
+            PaginationQueryParams params = eligibleBuilder().exportingData(true).build();
+            assertThat(paginationUtilDAO.isDeferredJoinEligible(params, leanCountCte, new ArrayList<>())).isFalse();
+        }
+
+        @Test
+        @DisplayName("not eligible when the lean count CTE was not chosen (filter referenced an aggregation)")
+        void notEligibleWhenFullBaseChosenForCount() {
+            PaginationQueryParams params = eligibleBuilder().build();
+            // chooseCountBaseCte fell back to the full base CTE.
+            assertThat(paginationUtilDAO.isDeferredJoinEligible(params, baseCte, new ArrayList<>())).isFalse();
+        }
+
+        @Test
+        @DisplayName("not eligible when a custom sort is present")
+        void notEligibleWithCustomSort() {
+            PaginationQueryParams params = eligibleBuilder().build();
+            List<Pair<String, String>> sort = new ArrayList<>();
+            sort.add(new Pair<>("partNumber", "asc"));
+            assertThat(paginationUtilDAO.isDeferredJoinEligible(params, leanCountCte, sort)).isFalse();
+        }
+
+        @Test
+        @DisplayName("not eligible when default order column is not the PK key column (e.g. DATE_ADDED)")
+        void notEligibleWhenDefaultOrderIsNotPk() {
+            PaginationQueryParams params = eligibleBuilder().defaultOrderByColumn("DATE_ADDED").build();
+            assertThat(paginationUtilDAO.isDeferredJoinEligible(params, leanCountCte, new ArrayList<>())).isFalse();
+        }
+
+        @Test
+        @DisplayName("not eligible when tiebreaker columns are configured")
+        void notEligibleWithTiebreakers() {
+            PaginationQueryParams params = eligibleBuilder()
+                    .tiebreakerOrderByColumns(Arrays.asList("STEP_ORDER")).build();
+            assertThat(paginationUtilDAO.isDeferredJoinEligible(params, leanCountCte, new ArrayList<>())).isFalse();
+        }
+
+        @Test
+        @DisplayName("not eligible when PK columns are not configured")
+        void notEligibleWithoutPkColumns() {
+            PaginationQueryParams params = PaginationQueryParams.builder()
+                    .baseCte(baseCte)
+                    .countBaseCte(leanCountCte)
+                    .deferredJoin(true)
+                    .defaultOrderByColumn("G_WORK_ORDERS_PK")
+                    .build();
+            assertThat(paginationUtilDAO.isDeferredJoinEligible(params, leanCountCte, new ArrayList<>())).isFalse();
+        }
+    }
+
+    @Nested
+    @DisplayName("Deferred-join data query shape")
+    class DeferredJoinDataQueryTests {
+
+        private PaginationQueryParams.Builder deferredParams(CteQueryResponseDTO dataCte, CteQueryResponseDTO countCte,
+                                                             Map<String, String> loadOptions) {
+            return PaginationQueryParams.builder()
+                    .qOptions(new QueryOptionsDTO())
+                    .baseCte(dataCte)
+                    .countBaseCte(countCte)
+                    .loadOptions(loadOptions)
+                    .defaultOrderByColumn("ID")
+                    .orderAscendingByDefault(false)
+                    .splitCountQuery(true)
+                    .deferredJoin(true)
+                    .deferredJoinPkColumn("G_WORK_ORDERS.G_WORK_ORDERS_PK")
+                    .deferredJoinKeyColumn("ID")
+                    .exportRestrictionConfig("T", "PART_NUMBER", false);
+        }
+
+        @Test
+        @DisplayName("runs count, then PK-paging on the lean CTE, then a deferred data query restricted by :deferredPks")
+        void emitsThreePhaseDeferredJoinSql() {
+            org.mockito.ArgumentCaptor<String> sqlCaptor = org.mockito.ArgumentCaptor.forClass(String.class);
+            lenient().when(session.createNativeQuery(sqlCaptor.capture(), any(Class.class))).thenReturn(nativeQuery);
+            lenient().doReturn(Long.valueOf(5)).when(nativeQuery).uniqueResult();
+            // Phase-1 paging query returns two PKs so the data query is actually built.
+            lenient().when(nativeQuery.list()).thenReturn(Arrays.<Object[]>asList(
+                    new Object[]{Long.valueOf(100)}, new Object[]{Long.valueOf(101)}));
+            lenient().when(exportLicenseDAO.filterExportUnrestrictedQueryString(
+                    anyString(), anyString(), anyString(), anyString(), anyString(), anyString()))
+                    .thenReturn("1 = 1");
+
+            CteQueryResponseDTO dataCte = new CteQueryResponseDTO(
+                    "dataCte AS (SELECT 1 AS PART_NUMBER, 1 AS dynamicKey FROM T WHERE", "dataCte");
+            CteQueryResponseDTO countCte = new CteQueryResponseDTO(
+                    "countCte AS (SELECT 1 AS PART_NUMBER, 1 AS dynamicKey FROM T WHERE", "countCte");
+
+            Map<String, String> loadOptions = new HashMap<>();
+            loadOptions.put("skip", "0");
+            loadOptions.put("take", "10");
+
+            paginationUtilDAO.executePaginationQuery(deferredParams(dataCte, countCte, loadOptions).build());
+
+            List<String> sqls = sqlCaptor.getAllValues();
+            assertThat(sqls).hasSize(3);
+
+            String countSql = sqls.get(0);
+            assertThat(countSql).contains("SELECT COUNT(*) FROM exportUnrestrictedCte");
+            assertThat(countSql).contains("FROM countCte baseRecord");
+
+            String pageSql = sqls.get(1);
+            assertThat(pageSql).contains("SELECT PR.dynamicKey");
+            assertThat(pageSql).contains("FROM exportUnrestrictedCte PR");
+            assertThat(pageSql).contains("ORDER BY PR.dynamicKey DESC");
+            assertThat(pageSql).contains("OFFSET");
+            // The PK restriction must NOT be on the lean paging chain.
+            assertThat(pageSql).doesNotContain(":deferredPks");
+
+            String dataSql = sqls.get(2);
+            // The deferred restriction is injected inside the data base CTE, before its closing paren.
+            assertThat(dataSql).contains("G_WORK_ORDERS.G_WORK_ORDERS_PK IN ( :deferredPks )");
+            assertThat(dataSql).contains("AS TotalCount");
+            assertThat(dataSql).contains("ORDER BY PR.dynamicKey DESC");
+            // The page is already limited to the paged keys; the data query must not re-paginate.
+            assertThat(dataSql).doesNotContain("OFFSET");
+        }
+
+        @Test
+        @DisplayName("falls back to the regular split data query when a custom sort makes deferred join ineligible")
+        void fallsBackToSplitWhenSorted() {
+            org.mockito.ArgumentCaptor<String> sqlCaptor = org.mockito.ArgumentCaptor.forClass(String.class);
+            lenient().when(session.createNativeQuery(sqlCaptor.capture(), any(Class.class))).thenReturn(nativeQuery);
+            lenient().doReturn(Long.valueOf(5)).when(nativeQuery).uniqueResult();
+            lenient().when(nativeQuery.list()).thenReturn(new ArrayList<>());
+            lenient().when(exportLicenseDAO.filterExportUnrestrictedQueryString(
+                    anyString(), anyString(), anyString(), anyString(), anyString(), anyString()))
+                    .thenReturn("1 = 1");
+
+            CteQueryResponseDTO dataCte = new CteQueryResponseDTO(
+                    "dataCte AS (SELECT 1 AS PART_NUMBER, 1 AS dynamicKey FROM T WHERE", "dataCte");
+            CteQueryResponseDTO countCte = new CteQueryResponseDTO(
+                    "countCte AS (SELECT 1 AS PART_NUMBER, 1 AS dynamicKey FROM T WHERE", "countCte");
+
+            Map<String, String> loadOptions = new HashMap<>();
+            loadOptions.put("skip", "0");
+            loadOptions.put("take", "10");
+            loadOptions.put("sort", "[{\"selector\":\"partNumber\",\"desc\":false}]");
+
+            PaginationQueryParams params = deferredParams(dataCte, countCte, loadOptions)
+                    .columnMapping(testColumnMapping).build();
+            paginationUtilDAO.executePaginationQuery(params);
+
+            List<String> sqls = sqlCaptor.getAllValues();
+            // Count + single data query (no separate PK-paging phase), and the data query paginates itself.
+            assertThat(sqls).hasSize(2);
+            assertThat(sqls.get(1)).doesNotContain(":deferredPks");
+            assertThat(sqls.get(1)).contains("OFFSET");
+        }
     }
 }

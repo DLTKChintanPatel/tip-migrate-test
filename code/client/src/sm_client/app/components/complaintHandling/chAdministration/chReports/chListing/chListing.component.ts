@@ -20,6 +20,9 @@ import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model
 import { ChReportsService } from "../chReports.service";
 import { ChListingReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/chListingReportRequestDTO.model";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { PartNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
+import { CustomerFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module';
+import { DepartmentFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
@@ -30,8 +33,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         TipDownloadFileComponent,
         TipDateFieldModule,
-        FormsModule
-    ],    
+        FormsModule,
+        LoginIdFindFormModule,
+        PartNumberFindFormModule,
+        CustomerFindFormModule,
+        DepartmentFindFormModule
+    ],
 })
 export class ChListing extends ChReportsCommonController implements OnInit, OnDestroy {
 
@@ -265,21 +272,21 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
         };
         if (!this.chType || this.chType.length < 1) {
             result.success = false;
-            let warn = this.vari[0].PLEASE_SELECT_AT_LEAST_ONE_REP;
-            let rep = this.vari[0].CH_TYPE;
+            let warn = this.lang().PLEASE_SELECT_AT_LEAST_ONE_REP;
+            let rep = this.lang().CH_TYPE;
             warn = warn.replace("%1%", rep);
             result.messages.push(warn);
         }
         if (!this.domain.chNumber && !this.status.length) {
             result.success = false;
-            let warn = this.vari[0].PLEASE_ENTER_STATUS_OR_CHNUMBER;
+            let warn = this.lang().PLEASE_ENTER_STATUS_OR_CHNUMBER;
             result.messages.push(warn);
         }
         if (this.fromDate && this.toDate) {
             let dateDifference = this.validateDateRange(this.fromDate, this.toDate);
             if (dateDifference < 0) {
                 result.success = false;
-                let warn = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
+                let warn = this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
                 result.messages.push(warn);
             }
         }

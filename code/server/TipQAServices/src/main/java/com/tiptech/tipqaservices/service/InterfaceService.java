@@ -139,6 +139,7 @@ import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RefreshSendAndCompleteResponseAndBUDTO;
 import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
+import com.tiptech.tipqadatamodel.util.AESUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
@@ -284,6 +285,9 @@ public class InterfaceService {
     NotificationTemplateService notificationTemplateService;
 
     @Autowired
+    OAuthTokenService oAuthTokenService;
+
+    @Autowired
     StgBomDAO stgBomDAO;
 
     @Autowired
@@ -389,7 +393,7 @@ public class InterfaceService {
     
     public static Connection getDbConnection(String dbType, String dbConnUrl, String schemaName, String schemaPassword) throws Exception {
         // Validate and sanitize the connection URL to prevent Connection String Injection
-        SqlValidationResult validationResult = SqlSecurityUtil.validateConnectionUrl(dbConnUrl, dbType);
+        SqlValidationResult validationResult = SqlSecurityUtil.validateConnectionUrl(dbConnUrl);
         if (!validationResult.isValid()) {
             logger.error("Invalid database connection URL: {}", validationResult.getMessage());
             throw new SecurityException("Connection URL validation failed: " + validationResult.getMessage());
@@ -588,6 +592,17 @@ public class InterfaceService {
             AgentOptions agentOptions = agentInfoIterator.getAgentOptions();
             if("CRONS".equals(agentInfoIterator.getMrpType()) && "EMAIL".equals(agentInfoIterator.getAgentType())) {
                 agentOptions.tEmailOptions.smtpPwd =  agentOptions.tEmailOptions.decryptPassword(agentOptions.tEmailOptions.smtpPwd);
+                if (agentOptions.tEmailOptions.oauthClientSecret != null && !agentOptions.tEmailOptions.oauthClientSecret.isEmpty()) {
+                    // New records store AES-encrypted (all ASCII). Legacy records stored bit-shift-encrypted
+                    // (contains non-ASCII chars that can be corrupted by DB charset encoding). Detect and migrate.
+                    if (agentOptions.tEmailOptions.oauthClientSecret.chars().anyMatch(c -> c > 127)) {
+                        // Legacy bit-shift format — decrypt to plain then AES-encrypt for transport
+                        AESUtil aesUtil = new AESUtil();
+                        String plainSecret = agentOptions.tEmailOptions.decryptPassword(agentOptions.tEmailOptions.oauthClientSecret);
+                        agentOptions.tEmailOptions.oauthClientSecret = aesUtil.encrypt("passphrase", plainSecret);
+                    }
+                    // else: already AES-encrypted — pass through directly to the frontend
+                }
                 ObjectMapper mapper = new ObjectMapper();
                 AgentTEmailOptions res = mapper.readValue((String)agentInfoIterator.getAgentOptionsString(), AgentTEmailOptions.class);
                 res.tEmailOptions.smtpPwd = "";
@@ -692,6 +707,32 @@ public class InterfaceService {
                 ObjectMapper mapper = new ObjectMapper();
                 AgentTEmailOptions res = mapper.readValue((String)request.getAgentOptions(),  AgentTEmailOptions.class);
                 res.tEmailOptions.smtpPwd = res.tEmailOptions.encryptPassword(res.tEmailOptions.smtpPwd);
+                AgentOptions existingOptions = agentStatus.getAgentOptions();
+                TEmailOptions existingEmail = (existingOptions != null) ? existingOptions.tEmailOptions : null;
+
+                // Bug 2647011: when OAuth fields change on save, validate against Azure AD
+                // before persisting so invalid creds can't be saved by clicking Save without
+                // first clicking Test Connection. Uses the same cache-bypassing token fetch
+                // as Test Connection so behavior is consistent.
+                if ("OAUTH".equals(res.tEmailOptions.authMethod)
+                        && oauthFieldsChanged(res.tEmailOptions, existingEmail)) {
+                    String validationError = validateOAuthCredentials(res.tEmailOptions, existingEmail);
+                    if (validationError != null) {
+                        UpdateAgentStatusViewResponseDTO failResponse = new UpdateAgentStatusViewResponseDTO();
+                        failResponse.setMessage(validationError);
+                        return failResponse;
+                    }
+                }
+
+                if (res.tEmailOptions.oauthClientSecret == null || res.tEmailOptions.oauthClientSecret.isEmpty()) {
+                    // Secret not sent — preserve existing value from DB
+                    if (existingEmail != null && existingEmail.oauthClientSecret != null) {
+                        res.tEmailOptions.oauthClientSecret = existingEmail.oauthClientSecret;
+                    }
+                }
+                // If non-empty: the frontend sent the AES-encrypted secret — store it directly in DB.
+                // AES output is all-ASCII (hex + base64), so it is immune to DB charset encoding issues
+                // that corrupted the old bit-shift format (which produced non-ASCII characters).
                 String jsonString = mapper.writeValueAsString(res);
                 request.setAgentOptions(jsonString);
             }
@@ -737,6 +778,17 @@ public class InterfaceService {
         if("CRONS".equals(response.getAgentInfo().getMrpType()) && "EMAIL".equals(response.getAgentInfo().getAgentType())) {
             AgentOptions agentOptions = response.getAgentInfo().getAgentOptions();
             agentOptions.tEmailOptions.smtpPwd = agentOptions.tEmailOptions.decryptPassword(agentOptions.tEmailOptions.smtpPwd);
+            if (agentOptions.tEmailOptions.oauthClientSecret != null && !agentOptions.tEmailOptions.oauthClientSecret.isEmpty()) {
+                // New records store AES-encrypted (all ASCII). Legacy records stored bit-shift-encrypted
+                // (contains non-ASCII chars that can be corrupted by DB charset encoding). Detect and migrate.
+                if (agentOptions.tEmailOptions.oauthClientSecret.chars().anyMatch(c -> c > 127)) {
+                    // Legacy bit-shift format — decrypt to plain then AES-encrypt for transport
+                    AESUtil aesUtil = new AESUtil();
+                    String plainSecret = agentOptions.tEmailOptions.decryptPassword(agentOptions.tEmailOptions.oauthClientSecret);
+                    agentOptions.tEmailOptions.oauthClientSecret = aesUtil.encrypt("passphrase", plainSecret);
+                }
+                // else: already AES-encrypted — pass through directly to the frontend
+            }
             ObjectMapper mapper = new ObjectMapper();
             AgentTEmailOptions res = mapper.readValue((String)response.getAgentInfo().getAgentOptionsString(), AgentTEmailOptions.class);
             res.tEmailOptions.smtpPwd = "";
@@ -752,6 +804,73 @@ public class InterfaceService {
         agentInfoDTO.setAgentType(agentType);
         agentInfoDTO.setAgentOptions(agentInfoDTO.jsonToTypeOptions(AgentOptions.class, agentOptionsString));
         return  agentInfoDTO;
+    }
+
+    /**
+     * Returns true if any OAuth credential field (clientId, tenantId, or the
+     * plain-text client secret) differs from the existing DB value. When existing
+     * is null (e.g. first-time OAuth save), any non-empty incoming value counts as
+     * a change. An empty incoming secret means "preserve existing" and does NOT
+     * count as a secret change.
+     */
+    private boolean oauthFieldsChanged(TEmailOptions incoming, TEmailOptions existing) {
+        String existingClientId = (existing != null) ? existing.oauthClientId : null;
+        String existingTenantId = (existing != null) ? existing.oauthTenantId : null;
+        if (!java.util.Objects.equals(incoming.oauthClientId, existingClientId)) {
+            return true;
+        }
+        if (!java.util.Objects.equals(incoming.oauthTenantId, existingTenantId)) {
+            return true;
+        }
+        if (incoming.oauthClientSecret != null && !incoming.oauthClientSecret.isEmpty()) {
+            // Frontend sends a non-empty AES-encrypted secret only when present in the form.
+            // Compare plain text against existing (which may be AES or legacy bit-shift encrypted).
+            String incomingPlain = new AESUtil().decrypt("passphrase", incoming.oauthClientSecret);
+            String existingPlain = null;
+            if (existing != null && existing.oauthClientSecret != null && !existing.oauthClientSecret.isEmpty()) {
+                if (existing.oauthClientSecret.chars().anyMatch(c -> c > 127)) {
+                    existingPlain = existing.decryptPassword(existing.oauthClientSecret);
+                } else {
+                    existingPlain = new AESUtil().decrypt("passphrase", existing.oauthClientSecret);
+                }
+            }
+            if (!java.util.Objects.equals(incomingPlain, existingPlain)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Validates OAuth credentials by acquiring a fresh token from Azure AD.
+     * Returns null on success or a user-facing error message on failure.
+     *
+     * Uses fetchTokenForTest() so the call bypasses the shared token cache —
+     * identical behavior to Test Connection, ensuring a wrong secret can't be
+     * masked by a valid token sitting in the cache.
+     */
+    private String validateOAuthCredentials(TEmailOptions incoming, TEmailOptions existing) {
+        TEmailOptions validateOptions = new TEmailOptions();
+        validateOptions.oauthClientId = incoming.oauthClientId;
+        validateOptions.oauthTenantId = incoming.oauthTenantId;
+        validateOptions.smtpUserName  = incoming.smtpUserName;
+        if (incoming.oauthClientSecret != null && !incoming.oauthClientSecret.isEmpty()) {
+            validateOptions.oauthClientSecret = incoming.oauthClientSecret;
+        } else if (existing != null) {
+            validateOptions.oauthClientSecret = existing.oauthClientSecret;
+        }
+        if (validateOptions.oauthClientSecret == null || validateOptions.oauthClientSecret.isEmpty()) {
+            return "OAUTH_REQUIRED_FIELDS_MISSING";
+        }
+        try {
+            oAuthTokenService.fetchTokenForTest(validateOptions);
+            return null;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return e.getMessage();
+        } catch (Exception e) {
+            return e.getMessage();
+        }
     }
 
     public GetAgentOverwriteSettingsResponseDTO getAgentOverwriteSettings(GetAgentOverwriteSettingsRequestDTO req) {
@@ -798,13 +917,39 @@ public class InterfaceService {
     
     public BaseDTO testSMTPConnection(SmtpConnectionTestRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-        response.setMessage(NotificationService.testSmtpConnection(request.getSmtpServer(),
-                Long.toString(request.getSmtpPort()),
-                request.getSmtpUsername(),
-                request.getSmtpPassword(),
-                request.isSmtpUserAuth(),
-                request.isSmtpUseTls()
-        ));
+
+        /*
+         * Detect OAuth vs Basic Auth by whether oauthClientId is populated.
+         * The UI sends oauthClientId only when "Open Authorization" is selected.
+         *
+         * Spring Framework lesson: notificationService here is @Autowired — it is
+         * a Spring-managed bean, so its own @Autowired fields (oAuthTokenService)
+         * are fully injected and usable. This is why testOAuthSmtpConnection()
+         * is an instance method on NotificationService and NOT static.
+         */
+        boolean isOAuth = request.getOauthClientId() != null
+                && !request.getOauthClientId().isEmpty();
+
+        if (isOAuth) {
+            // Guard: an empty secret must not silently fall through to the Basic SMTP test.
+            if (request.getOauthClientSecret() == null || request.getOauthClientSecret().isEmpty()) {
+                response.setMessage("OAUTH_REQUIRED_FIELDS_MISSING");
+                return response;
+            }
+            // Frontend sends the secret AES-encrypted — decrypt to plain text before passing on.
+            AESUtil aesUtil = new AESUtil();
+            request.setOauthClientSecret(aesUtil.decrypt("passphrase", request.getOauthClientSecret()));
+            response.setMessage(notificationService.testOAuthSmtpConnection(request));
+        } else {
+            response.setMessage(NotificationService.testSmtpConnection(
+                    request.getSmtpServer(),
+                    Long.toString(request.getSmtpPort()),
+                    request.getSmtpUsername(),
+                    request.getSmtpPassword(),
+                    request.isSmtpUserAuth(),
+                    request.isSmtpUseTls()
+            ));
+        }
         return response;
     }
 
@@ -847,7 +992,7 @@ public class InterfaceService {
             String errorMsgHeader = commonMessage;
             TEmailOptions emailConfig = agentInfo.getAgentOptions().tEmailOptions;
             SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailMsg, emailConfig, errorMsgHeader, successMessage, today, true, false, false, true);
-            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
+            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO, oAuthTokenService);
             ExecutorService executor = executorService.getInstance();
             Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
             emailSendingFuture.get();

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef, effect } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -12,6 +12,7 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { WOPickListService } from "./woPickList.service";
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'work-order-pick-list',
@@ -21,20 +22,42 @@ import { WOPickListService } from "./woPickList.service";
         CommonModule,
         GridComponent,
         FormsModule
-    ],})
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class WOPickListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
-    
+
+    // Signal properties (template-reactive properties)
+    woPickListGridConfigSignal = signal<TipGridConfig<GWorkOrdersPickList>>(null);
+    woPickListGridDataSignal = signal<GWorkOrdersPickList[]>([]);
+    woPickListGridHelperSignal = signal<GridHelper>(null);
+
+    // Backward-compatible getters and setters
+    get woPickListGridConfig(): TipGridConfig<GWorkOrdersPickList> { return this.woPickListGridConfigSignal(); }
+    set woPickListGridConfig(value: TipGridConfig<GWorkOrdersPickList>) { this.woPickListGridConfigSignal.set(value); }
+
+    get woPickListGridData(): GWorkOrdersPickList[] { return this.woPickListGridDataSignal(); }
+    set woPickListGridData(value: GWorkOrdersPickList[]) { this.woPickListGridDataSignal.set(value); }
+
+    get woPickListGridHelper(): GridHelper { return this.woPickListGridHelperSignal(); }
+    set woPickListGridHelper(value: GridHelper) { this.woPickListGridHelperSignal.set(value); }
+
+    // Non-signal properties
     woPickListGridContainer: string;
     woPickListGridCanEdit: boolean;
     gridCanEdit: boolean;
-    woPickListGridConfig: TipGridConfig<GWorkOrdersPickList>;
-    woPickListGridData: GWorkOrdersPickList[];
     woPickListGridGenericName: string;
-    woPickListGridHelper: GridHelper;
 
-    @ViewChild(GridComponent) woPickListGridComponent: GridComponent;
+    // Signal-based ViewChild
+    woPickListGridComponent = viewChild<GridComponent>(GridComponent);
 
-    constructor(private woPickListService: WOPickListService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+    constructor(
+        private readonly woPickListService: WOPickListService,
+        public readonly domain: MdWorkOrderDomain,
+        readonly tipSharedService: TipSharedService,
+        protected readonly router: Router,
+        private readonly cdr: ChangeDetectorRef
+    ) {
         super('workOrderList',  domain, tipSharedService, router);
     }
 
@@ -54,7 +77,7 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
     ngAfterViewInit(): void {
 
         this.woPickListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woPickListGridContainer, this.woPickListGridGenericName,
-            this.woPickListGridComponent.getGridInstance());
+            this.woPickListGridComponent().getGridInstance());
          this.woPickListGridConfig = this.listGetGridConfig();
     }
 
@@ -67,13 +90,12 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
         this.woPickListGridContainer = 'woPickListGridContainer';
         this.woPickListGridCanEdit = this.gridCanEdit;
         
-        if ( this.vari ) {
-            this.woPickListGridConfig = this.listGetGridConfig( );
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain,  'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.woPickListGridConfig = this.listGetGridConfig();
             } );
+        } else {
+            this.woPickListGridConfig = this.listGetGridConfig( );
         }
 
         this.loadPickList();
@@ -107,7 +129,7 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
     
     listGetGridConfig (): TipGridConfig<GWorkOrdersPickList> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.woPickListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.woPickListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.woPickListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

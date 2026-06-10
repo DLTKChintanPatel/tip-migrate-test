@@ -2,11 +2,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a routerLink="/app/dashboard">{{vari[0].HOME}}</a>
+            <a routerLink="/app/dashboard">{{lang().HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a routerLink="/app/riparameters/revisionhistory">{{vari[0].RI_PARAMETERS}}</a>
+            <a routerLink="/app/riparameters/revisionhistory">{{lang().RI_PARAMETERS}}</a>
         </li>
     </ul>
 </div>
@@ -14,10 +14,10 @@
 <h4 class="header-contents" style="margin: 5px;">
     <div class="hidden-xs" style="display: inline-block;">
         <span class="left-menu-icon">
-            <img src="images/icons/black_icons/receiving_inspection_black.png" title="{{vari[0].RECEIVING_INSPECTION}}">
+            <img src="images/icons/black_icons/receiving_inspection_black.png" title="{{lang().RECEIVING_INSPECTION}}">
         </span>
     </div>    
-    <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}
+    <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().REVISION}}">{{lang().REVISION}}
     : &nbsp;</div>
     <div class="blue-text" style="display: inline-block;" attr.title="{{domain.currentSelectedRevision.risetupSn}}">
         {{domain.currentSelectedRevision.risetupSn}}
@@ -26,11 +26,11 @@
         </span>
     </div>
     <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-    <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}} :
+    <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().DATE_REVISED}}">{{lang().DATE_REVISED}} :
         &nbsp;</div>
     <div class="blue-text" style="display: inline-block;" attr.title="{{domain.currentSelectedRevision.revisionDate}}">{{domain.currentSelectedRevision.revisionDate}}</div>
     <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-    <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}} :
+    <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().REVISED_BY}}">{{lang().REVISED_BY}} :
         &nbsp;</div>
     <div class="blue-text" style="display: inline-block;" attr.title="{{domain.currentSelectedRevision.revisedBy}}">{{domain.currentSelectedRevision.revisedBy}}</div>
 
@@ -48,79 +48,79 @@
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="activationTab" role="presentation" routerLinkActive="active" >
-            <a id="tab_2" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/activation"
+            <a id="tab_2" attr.title="{{lang().ACTIVATION}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/activation"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].ACTIVATION}}
+                {{lang().ACTIVATION}}
             </a>
         </li>
         <li id="integrationTab" role="presentation" routerLinkActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/integration"
+            <a id="tab_3" attr.title="{{lang().INTEGRATION}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/integration"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].INTEGRATION}}
+                {{lang().INTEGRATION}}
             </a>
         </li>
         <li id="codeusageTab" role="presentation" routerLinkActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].CODE_USAGE}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/codeusage"
+            <a id="tab_3" attr.title="{{lang().CODE_USAGE}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/codeusage"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].CODE_USAGE}}
+                {{lang().CODE_USAGE}}
             </a>
         </li>
         <li id="criteriaTab" role="presentation" routerLinkActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].CRITERIA}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/criteria"
+            <a id="tab_3" attr.title="{{lang().CRITERIA}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/criteria"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].CRITERIA}}
+                {{lang().CRITERIA}}
             </a>
         </li>
         <li id="skiplotTab" role="presentation" routerLinkActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].SKIP_LOT}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/skiplot"
+            <a id="tab_3" attr.title="{{lang().SKIP_LOT}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/skiplot"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].SKIP_LOT}}
+                {{lang().SKIP_LOT}}
             </a>
         </li>
         <li id="validationTab" role="presentation" routerLinkActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/validation"
+            <a id="tab_3" attr.title="{{lang().VALIDATION}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/validation"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].VALIDATION}}
+                {{lang().VALIDATION}}
             </a>
         </li>
         <li id="uiConfigTab" role="presentation" routerLinkActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/uiconfiguration"
+            <a id="tab_3" attr.title="{{lang().UI_CONFIG}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/uiconfiguration"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].UI_CONFIG}}
+                {{lang().UI_CONFIG}}
             </a>
         </li>
         <li id="samplingTab" role="presentation" [ngClass]="{active: tipSharedService.stateInfoService.getCurrentState().includes('/app/riparameters/sampling')}" >
-            <a id="tab_3" attr.title="{{vari[0].SAMPLING}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/sampling"
+            <a id="tab_3" attr.title="{{lang().SAMPLING}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/sampling"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].SAMPLING}}
+                {{lang().SAMPLING}}
             </a>
         </li>
         <li id="defaultTab" role="presentation" routerLinkActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].DEFAULT}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/default"
+            <a id="tab_3" attr.title="{{lang().DEFAULT}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/default"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].DEFAULT}}
+                {{lang().DEFAULT}}
             </a>
         </li>
         <li id="commentsTab" role="presentation" routerLinkActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/comments"
+            <a id="tab_3" attr.title="{{lang().COMMENTS}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/comments"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].COMMENTS}}
+                {{lang().COMMENTS}}
             </a>
         </li>
         <li id="reportsetupTab" role="presentation" routerLinkActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].REPORT_SETUP}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/reportsetup"
+            <a id="tab_3" attr.title="{{lang().REPORT_SETUP}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/reportsetup"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].REPORT_SETUP}}
+                {{lang().REPORT_SETUP}}
             </a>
         </li>
         <li id="revisionHistory" role="presentation" routerLinkActive="active" >
-            <a id="tab_1" attr.title="{{vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/revisionhistory"
+            <a id="tab_1" attr.title="{{lang().REVISION_HISTORY}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/revisionhistory"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].REVISION_HISTORY}}
+                {{lang().REVISION_HISTORY}}
             </a>
         </li>
     </ul>
     <router-outlet></router-outlet>
 </div>
 
-<download-module-type-settings [lang]="vari[0]"></download-module-type-settings>
+<download-module-type-settings [lang]="lang()"></download-module-type-settings>

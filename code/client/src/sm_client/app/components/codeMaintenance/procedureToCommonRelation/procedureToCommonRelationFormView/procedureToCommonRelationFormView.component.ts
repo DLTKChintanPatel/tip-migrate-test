@@ -141,7 +141,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
     }
 
     deleteCriteriaRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -160,7 +160,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         };
         this.procedureToCommonRelationFormViewService.saveProcedureToCommCode(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.procedureToCommonRelationGridData.splice(this.selectedRelationIndex, 1);
@@ -191,7 +191,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
 
     isValidCriteriaCode(): boolean {
         if (isNullOrEmptyString(this.selectedRelation.critCode)) {
-            let warningMessage = this.vari[0].ENTER_A_VALID_CRITERIA_CODE;
+            let warningMessage = this.lang().ENTER_A_VALID_CRITERIA_CODE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -201,7 +201,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         }).indexOf(this.selectedRelation.critCode) != this.procedureToCommonRelationGridData.map(item => {
             return item.critCode;
         }).lastIndexOf(this.selectedRelation.critCode)) {
-            let warningMessage = this.vari[0].DUPLICATE_PROCEDURE_CODE_EXIST;
+            let warningMessage = this.lang().DUPLICATE_PROCEDURE_CODE_EXIST;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -255,9 +255,12 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
     getListGridConfigs() {
         let self: ProcedureToCommonRelationFormView = this;
         let gridConfig: TipGridConfig<GtCommToCritResponseDTO> = GridComponent.getGridDefaultConfig(this.procedureToCommonCodeRelGridContainer);
-        gridConfig.columns = self.procedureToCommonRelationFormViewService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.procedureToCommonRelationFormViewService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": !self.domain.viewOnly,
@@ -382,7 +385,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
                 this.relationDataEdited = true;
                 this.relationNewRecord = true;
             } else {
-                let warningMessage = this.vari[0].DUPLICATE_PROCEDURE_CODE_EXIST;
+                let warningMessage = this.lang().DUPLICATE_PROCEDURE_CODE_EXIST;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                         
             }
@@ -403,7 +406,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
             }
 
             if (exist) {
-                let warningMessage = this.vari[0].DUPLICATE_PROCEDURE_CODE_EXIST;
+                let warningMessage = this.lang().DUPLICATE_PROCEDURE_CODE_EXIST;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
 
@@ -433,7 +436,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

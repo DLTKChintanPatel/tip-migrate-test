@@ -16,6 +16,7 @@ import { Column } from 'devextreme/ui/data_grid';
 import { FmeListResultDTO } from 'src/sm_client/app/common/dataservice/dto/fmeListResultDTO.model';
 import { storeState } from 'src/sm_client/app/utils/tipUtils';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'fme-list',
@@ -38,10 +39,11 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
     queryArg: QueryBuilderConfig;
     qfQuery: QueryBuilderQueryType;
     fmeListGridConfig: TipGridConfig<FmeListResultDTO>;
-    clickTimer: any;
-    lastRowCLickedId: number;
+    shouldTriggerSelectionChange: boolean = true;
     fmeListGridHelper: GridHelper;
     @ViewChild(GridComponent) fmeListGridComponent: GridComponent;
+    clickTimer: any = null;
+    lastClickedRowKey: any = null;
 
     constructor(public fmeListService: FmeListService, 
             public domain: FailureModeEffectsDomain, 
@@ -72,7 +74,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
 
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
         this.addCol = {};
-        this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_TASK_PLANNING_DETAIL" };
+        this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_FMEA_DETAIL" };
         this.queryArg = {
             "queryType":    'FME',
             "accessName":   '',
@@ -124,19 +126,26 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
 
     ngAfterViewInit(): void {
         this.fmeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.fmeListGridContainer, this.fmeListGenericName, this.fmeListGridComponent.getGridInstance());
-        if ( this.vari ) {
-            this.fmeListGridConfig = this.getListGridConfig(this.vari);
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.angularDataService.returnLanguage();
-                this.fmeListGridConfig = this.getListGridConfig(this.vari);
+                this.fmeListGridConfig = this.getListGridConfig();
             } );
+        } else {
+            this.fmeListGridConfig = this.getListGridConfig();
         }
     }
 
-    getListGridConfig(vari) {
+    isCurrentRowSelected(selectedKey: any): boolean {
+        if (!this.domain.selectedFmeListRow) {
+            return false;
+        }
+        const currentRow = this.domain.selectedFmeListRow;
+        return selectedKey.fmesn === currentRow.fmesn && selectedKey.businessUnit === currentRow.businessUnit;
+    }
+
+    getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeListGridContainer, true);
-        gridConfig.columns = this.fmeListService.getListGridColumns(vari[0], this);
+        gridConfig.columns = this.fmeListService.getListGridColumns(this.lang(), this);
         gridConfig.columnAutoWidth = true;
         gridConfig.selection = {
             "mode": 'multiple'
@@ -191,44 +200,71 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             }
           
            e.component.endUpdate();
-           storeState(e.component, this.domain.setGridSettings.bind(this.domain));           
+           storeState(e.component, this.domain.setGridSettings.bind(this.domain));
+
+           // Clear any stale selections from restored state and select only the current record
+           if (!this.firstLoad && this.domain.selectedFmeListRow) {
+               setTimeout(() => {
+                   let keys = dataGrid.getSelectedRowKeys();
+                   // If multiple rows are selected or wrong row is selected, fix it
+                   if (keys.length > 1 || (keys.length === 1 && !this.isCurrentRowSelected(keys[0]))) {
+                       dataGrid.deselectAll();
+                       dataGrid.selectRows([this.domain.selectedFmeListRow], false);
+                   }
+               }, 0);
+           }
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
+            if (!this.shouldTriggerSelectionChange) {
+                this.shouldTriggerSelectionChange = true;
+                return;
+            }
             this.domain.allSelectedFmeListRows = e.selectedRowsData;
         };
 
         gridConfig.onRowClick = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                // Double Click
-                if (( this.clickTimer && this.lastRowCLickedId === e.rowIndex )) {
-                    // TODO: Fix hlog usage - $log.info("rowIndex: ", e.rowIndex);
+                const rowKey = e.key || (e.data.fmesn + '_' + e.data.businessUnit);
+                if (this.clickTimer && this.lastClickedRowKey === rowKey) {
                     clearTimeout(this.clickTimer);
                     this.clickTimer = null;
-                    this.lastRowCLickedId = e.rowIndex;
+                    this.lastClickedRowKey = null;
                     this.getDataAndGo(e.data);
                 } else {
-                    this.lastRowCLickedId = e.rowIndex;
-                    // TODO: Fix hlog usage - $log.info("lastRowCLickedId: ", this.lastRowCLickedId);
+                    this.lastClickedRowKey = rowKey;
+                    if (this.clickTimer) {
+                        clearTimeout(this.clickTimer);
+                    }
                     this.clickTimer = setTimeout(() => {
-                        //single click
-                        // TODO: Fix hlog usage - $log.info("single");
-                        if (e.data) {
-                            this.setCurrentRecord(e.data);
-                            if (this.userData.restrictSupplier) {
-                                this.getDefaultContacts(e.data);
+                        let dataGrid = this.fmeListGridComponent.getGridInstance();
+                        if (dataGrid) {
+                            this.shouldTriggerSelectionChange = false;
+
+                            dataGrid.beginUpdate();
+                            try {
+                                dataGrid.deselectAll();
+                                dataGrid.selectRows([e.data], false);
+                            } finally {
+                                dataGrid.endUpdate();
                             }
                         }
+                        this.domain.allSelectedFmeListRows = [e.data];
+
+                        this.setCurrentRecord(e.data);
+                        if (this.userData.restrictSupplier) {
+                            this.getDefaultContacts(e.data);
+                        }
+                        this.clickTimer = null;
+                        this.lastClickedRowKey = null;
                     }, 400);
                 }
-                this.lastRowCLickedId = e.rowIndex;
             }
         };
 
         gridConfig.stateStoring = this.fmeListGridHelper.initGridStateStoring(this.domain.getGridSettings());
         gridConfig.toolbar = this.fmeListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
         
         return gridConfig;
     }
@@ -241,6 +277,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             } else if ( data ) {
                 this.domain.currentFmeRecordIndex = this.domain.currentGridResults.findIndex(item => item.fmesn == source.fmesn && item.businessUnit == source.businessUnit);
                 this.domain.selectedFmeListRow = this.domain.currentGridResults[this.domain.currentFmeRecordIndex];
+                this.setOriginalCurrentFmeRecord();
                 this.setFmeDataInScreen(data);
                 if(!this.domain.isRecordRefreshing) {
                     this.navigateToIdentification();
@@ -281,7 +318,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                     this.domain.currentFmeRecordIndex = 0;
                     this.domain.selectedFmeListRow = this.fmeListGridData[0];
                     this.domain.setHeaderInfo(this.domain.selectedFmeListRow);
-                    this.updateColumns(params.showLine, this.vari);
+                    this.updateColumns(params.showLine);
                     if (this.fmeListGridData && this.fmeListGridData.length == 1 && params.previewQuery != true) {
                         this.getDataAndGo(this.domain.selectedFmeListRow);
                     }
@@ -289,11 +326,11 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             } );
     }
 
-    updateColumns(showDetailed: boolean, vari) {
+    updateColumns(showDetailed: boolean) {
         this.domain.showDetailed = showDetailed;
         let dataGrid = this.fmeListGridComponent.getGridInstance();
         dataGrid.beginUpdate();
-        let detailedColumns = this.fmeListService.getDetailedPartListGridColumns(vari[0], this);
+        let detailedColumns = this.fmeListService.getDetailedPartListGridColumns(this.lang(), this);
         detailedColumns.forEach((col) => {
             dataGrid.columnOption(col['dataField'], "visible", showDetailed);
         })
@@ -326,8 +363,8 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
 
     buildAdditionalGridColumns() {
         let dataGrid = this.fmeListGridComponent.getGridInstance();
-        let columns: TipGridColumn[] = this.fmeListService.getListGridColumns(this.vari[0], this);
-        GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.fmeListGridData, columns, []);
+        let columns: TipGridColumn[] = this.fmeListService.getListGridColumns(this.lang(), this);
+        GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.fmeListGridData, columns, []);
     }
 
     getRpnColor(row, rpn) {

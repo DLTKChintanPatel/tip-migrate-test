@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { RouterModule } from '@angular/router';
@@ -37,15 +37,12 @@ import * as lodash from 'lodash';
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.tmPersonnelTypeService = tmPersonnelTypeService;
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
         super.activate();
         super.setAccess();
        
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     ngOnInit(): void {
@@ -83,7 +80,7 @@ import * as lodash from 'lodash';
     }
 
     triggerDelete() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
 			if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 				this.deleteOrReactivateSegment("I");
@@ -92,8 +89,8 @@ import * as lodash from 'lodash';
     }
 
     reactivateSegment() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].PERSONNEL_TYPE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().PERSONNEL_TYPE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
 			if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 				this.deleteOrReactivateSegment("A");

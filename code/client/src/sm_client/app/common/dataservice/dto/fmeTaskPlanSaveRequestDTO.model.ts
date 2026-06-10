@@ -5,4 +5,8 @@ export interface FmeTaskPlanSaveRequestDTO extends BaseRequestDTO {
     loginId?: string;
     recordBusinessUnit?: string;
     fmeTaskPlans?: FmeTaskPlanDTO[];
+    taskPlanComplete?: string;       
+    taskPlanCompletedBy?: string;    
+    taskPlanDateCompleted?: Date;    
+    taskPlanReopening?: string;      
 }

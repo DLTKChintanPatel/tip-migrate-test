@@ -1,9 +1,11 @@
-import { Component, Input, OnInit, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef, SimpleChanges, OnChanges} from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef, SimpleChanges, OnChanges, signal} from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { TipBooleanType } from '../../../types/tipBasicTypes';
+import { Router } from '@angular/router';
+import { TipBooleanType } from '../../../types/tipBasicTypes';
+import { TipTrueFalseValueDirective } from '../../../common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -61,7 +63,7 @@ import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from 'src/sm_c
 import { ReassigneeFindFormComponent, ReassignFindFormPersonApprovalEvent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ProcessFindFormComponent, ProcessFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CommodityFindFormComponent, CommodityFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { isTraceableElement } from 'src/sm_client/app/utils/tipUtils';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
@@ -76,6 +78,7 @@ import { QSavedQueryAcIdRelDTO } from 'src/sm_client/app/common/dataservice/dto/
         DxCheckBoxModule,
         FormsModule,
         NgMultiSelectDropDownModule,
+        TipTrueFalseValueDirective,
         BinLocationFindFormComponent,
         CaCodeFindFormComponent,
         CategoryCodeFindFormComponent,
@@ -104,11 +107,16 @@ import { QSavedQueryAcIdRelDTO } from 'src/sm_client/app/common/dataservice/dto/
         KeywordFindFormComponent,
         ContractFindFormComponent,
         WorkShiftFindFormComponent,
+        ReassigneeFindFormComponent,
+        DmCategoryFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        AssetNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        OperationFindFormComponent,
         TipQaUiComponent
     ]
 })
 export class QueryBuilderComponent extends BaseComponentController implements OnInit, AfterViewInit, OnChanges {
-    @Input() lang: Map<string, string>;
     @Input() queryBuilderConfig: QueryBuilderConfig = {};
     @Input() quickFindQuery: QueryBuilderQueryType;
 
@@ -201,6 +209,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     rows: QueryBuilderRowType[];
     level: number;
     savedQueries: QueryRecord[];
+    refreshDataSource = signal<number>(0);
     queryDdList: QueryRecord[];
     quickFindDetails: QueryDetailsType;
     supplierField: number;
@@ -246,23 +255,18 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         $log.info("delimiters: " + this.delimiters);
         this.splitRegEx = new RegExp(this.delimiters);
         $log.info("splitRegEx: " + this.splitRegEx);
-
-        this.vari = this.angularDataService.returnLanguage();
     }
 
 	ngOnInit(): void {
-        if (this.vari) {
-            this.buildRelations();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.buildRelations();
             });
+        } else {
+            this.buildRelations();
         }
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-            this.lang = this.vari[0];
             this.buildRelations();
         });
 
@@ -297,9 +301,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     buildRelations(): void {
-        $log.info("buildRelations", this.vari[0].ALL_MET);
+        $log.info("buildRelations", this.lang().ALL_MET);
         this.relationSrc.relations = [];
-        this.relationSrc.relations.push({"id": "OR", "name": this.vari[0].ANY_MET}, {"id": "AND", "name": this.vari[0].ALL_MET});
+        this.relationSrc.relations.push({"id": "OR", "name": this.lang().ANY_MET}, {"id": "AND", "name": this.lang().ALL_MET});
     }
 
     getSpace(row: QueryBuilderRowType): object {
@@ -1105,7 +1109,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     getSavedQueryByName(name: string): QueryRecord|null {
-        return this.savedQueries.find((q) => q.name === name);
+        let trimmedName = name ? name.trim() : name;
+        return this.savedQueries.find((q) => (q.name ? q.name.trim() : q.name) === trimmedName);
     }
 
     applyMenuItemAccess() {
@@ -1647,6 +1652,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     saveQuery(): void {
+        this.newQuery.name = this.newQuery.name ? this.newQuery.name.trim() : this.newQuery.name;
+
         if (!this.newQuery.name) {
 			this.showWarningMessage("QUERY_NAME_IS_BLANK");
             return;
@@ -1724,6 +1731,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             } else {
                 $log.info('query deleted successfully');
                 this.getUserSavedQueries().then((data) => {
+                    this.refreshDataSource.update(v => v + 1);
                     if (data) {
                         if (this.defaultQuery && this.defaultQuery.details && this.defaultQuery.details.conditions) {
                             this.runQuery(this.defaultQuery, 'QB');

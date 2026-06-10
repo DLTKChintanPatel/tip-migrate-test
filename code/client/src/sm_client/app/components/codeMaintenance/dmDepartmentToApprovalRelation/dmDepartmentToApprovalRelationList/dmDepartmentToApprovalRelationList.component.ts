@@ -25,7 +25,6 @@ export class DmDepartmentToApprovalRelationList extends BaseComponentController 
     dmDepartmentToApprovalRelationListService: DmDepartmentToApprovalRelationListService;
     domain: DmDepartmentToApprovalRelationDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GDepartments> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -42,8 +41,6 @@ export class DmDepartmentToApprovalRelationList extends BaseComponentController 
 
         this.domain = dmDepartmentToApprovalRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -54,7 +51,7 @@ export class DmDepartmentToApprovalRelationList extends BaseComponentController 
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GDepartments, DmDepartmentToApprovalRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.dmDepartmentToApprovalRelationListService.getListGridColumns(this.vari[0]), 
+            this.dmDepartmentToApprovalRelationListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

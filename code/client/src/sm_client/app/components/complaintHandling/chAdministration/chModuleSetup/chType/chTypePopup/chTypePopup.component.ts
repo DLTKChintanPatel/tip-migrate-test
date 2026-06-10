@@ -57,44 +57,44 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
         this.popupListforCa = [
             {
                 "value": 0,
-                "label": "<" + this.vari[0].NONE + ">"
+                "label": "<" + this.lang().NONE + ">"
             },
             {
                 "value": 83,
-                "label": this.vari[0].FIVE_WHY_POPUP
+                "label": this.lang().FIVE_WHY_POPUP
             }
     ];
 
         this.popupListforEval = [
             {
                 "value": 0,
-                "label": "<" + this.vari[0].NONE + ">"
+                "label": "<" + this.lang().NONE + ">"
             },
             {
                 "value": 83,
-                "label": this.vari[0].FIVE_WHY_POPUP
+                "label": this.lang().FIVE_WHY_POPUP
             }
     ];
 
         this.popupListforComplaint = [
             {
                 "value": 0,
-                "label": "<" + this.vari[0].NONE + ">"
+                "label": "<" + this.lang().NONE + ">"
             },
             {
                 "value": 83,
-                "label": this.vari[0].FIVE_WHY_POPUP
+                "label": this.lang().FIVE_WHY_POPUP
             }
     ];
 
         this.popupListforCLS = [
             {
                 "value": 0,
-                "label": "<" + this.vari[0].NONE + ">"
+                "label": "<" + this.lang().NONE + ">"
             },
             {
                 "value": 83,
-                "label": this.vari[0].FIVE_WHY_POPUP
+                "label": this.lang().FIVE_WHY_POPUP
             }
     ];
     }

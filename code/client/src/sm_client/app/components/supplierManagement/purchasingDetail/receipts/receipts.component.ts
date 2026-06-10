@@ -14,6 +14,7 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'receipts',
@@ -31,7 +32,6 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     purchasingDetailService: PurchasingDetailService;
     receiptsList: any[];
     gridContainer: string;
@@ -50,15 +50,12 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
         this.receiptsList = this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.receipts : [];
         this.gridContainer = 'gridContainer';
         this.purchaseReceiptsGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME;
         let self = this;
         this.getRecieptData();
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.angularDataService.returnLanguage();
-        });
+        
         this.subscribeToEventQueueService(this.domain, 'PO_RECORD_CHANGED', () => {
             this.getRecieptData();
         });
@@ -75,19 +72,18 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.purchaseReceiptsGenericName, this.dataGrid.getGridInstance());
         let self = this;
-        if (this.vari) {
-            this.gridConfig = this.listGridConfig();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                self.vari = self.angularDataService.returnLanguage();
                 self.gridConfig = self.listGridConfig();
             });
+        } else {
+            this.gridConfig = this.listGridConfig();
         }
     }
 
     listGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig['columns'] = this.receiptsService.getReceiptsGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.receiptsService.getReceiptsGridColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
@@ -102,7 +98,7 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 }
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                

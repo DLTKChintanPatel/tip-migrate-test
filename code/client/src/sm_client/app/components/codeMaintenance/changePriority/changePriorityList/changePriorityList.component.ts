@@ -25,7 +25,6 @@ export class ChangePriorityList extends BaseComponentController implements OnIni
     changePriorityListService: ChangePriorityListService;
     domain: ChangePriorityDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<CmChangePriority> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -41,8 +40,6 @@ export class ChangePriorityList extends BaseComponentController implements OnIni
 
         this.domain = changePriorityDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -52,7 +49,7 @@ export class ChangePriorityList extends BaseComponentController implements OnIni
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<CmChangePriority, ChangePriorityDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.changePriorityListService.getListGridColumns(this.vari[0]), 
+            this.changePriorityListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

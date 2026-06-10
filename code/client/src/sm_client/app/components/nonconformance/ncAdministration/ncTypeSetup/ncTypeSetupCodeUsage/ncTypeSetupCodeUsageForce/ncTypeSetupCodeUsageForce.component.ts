@@ -51,10 +51,6 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
         this.loadProcessCodeList();
         this.manageScreenAccess();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
-
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
         });

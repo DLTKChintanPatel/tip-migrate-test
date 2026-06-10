@@ -2,23 +2,23 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_factoryToOperation">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button id='factoryToDispositionRelationResultButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(!domain.currentSelectedRecord || relationDataEdited == true || domain.viewOnly)" (click)="openStandardDispositionFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button id='factoryToDispositionRelationResultButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(!domain.currentSelectedRecord || relationDataEdited == true || domain.viewOnly)" (click)="openStandardDispositionFindForm()">{{lang().INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button id='factoryToDispositionRelationResultButton2' class="btn" [attr.title]="vari[0].NEW" [disabled]="(!domain.currentSelectedRecord || relationDataEdited == true || domain.viewOnly)"
+                <button id='factoryToDispositionRelationResultButton2' class="btn" [attr.title]="lang().NEW" [disabled]="(!domain.currentSelectedRecord || relationDataEdited == true || domain.viewOnly)"
                     (click)="addDispCommentRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='factoryToDispositionRelationResultButton3' class="btn" [attr.title]="vari[0].DELETE" [disabled]="(!domain.currentSelectedRecord || relationDataEdited == true  || domain.viewOnly || disableDeleteButton || userData.businessUnit != selectedRelation?.businessUnit)"
+                <button id='factoryToDispositionRelationResultButton3' class="btn" [attr.title]="lang().DELETE" [disabled]="(!domain.currentSelectedRecord || relationDataEdited == true  || domain.viewOnly || disableDeleteButton || userData.businessUnit != selectedRelation?.businessUnit)"
                     (click)="deleteDispCommentRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='factoryToDispositionRelationResultButton4' class="btn" [attr.title]="vari[0].SAVE" [disabled]="relationDataEdited == false || domain.viewOnly"
+                <button id='factoryToDispositionRelationResultButton4' class="btn" [attr.title]="lang().SAVE" [disabled]="relationDataEdited == false || domain.viewOnly"
                     (click)="saveDispCommentRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='factoryToDispositionRelationResultButton5' class="btn" [attr.title]="vari[0].CANCEL" [disabled]="relationDataEdited == false || domain.viewOnly"
+                <button id='factoryToDispositionRelationResultButton5' class="btn" [attr.title]="lang().CANCEL" [disabled]="relationDataEdited == false || domain.viewOnly"
                     (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
@@ -37,7 +37,7 @@
                     {templateName: 'standardDispositionViewTemplate', template: standardDispositionViewTemplate},
                     {templateName: 'standardDispositionEditTemplate', template: standardDispositionEditTemplate},
                 ]"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>
@@ -48,7 +48,7 @@
             style="height:83px; overflow: auto;">
         </dx-html-editor>
         <tip-attachment-bar
-            [vari]="vari"
+            [lang]="lang()"
             [(settings)]="dispCommentAttachSettings">
         </tip-attachment-bar>
         
@@ -80,5 +80,5 @@
 
 <!-- Find Form -->
 <tip-standard-disposition-find-form 
-    [lang]="vari[0]" (onOkClicked)="standardDispositionFindFormGridClickOK($event)">
+    [lang]="lang()" (onOkClicked)="standardDispositionFindFormGridClickOK($event)">
 </tip-standard-disposition-find-form>

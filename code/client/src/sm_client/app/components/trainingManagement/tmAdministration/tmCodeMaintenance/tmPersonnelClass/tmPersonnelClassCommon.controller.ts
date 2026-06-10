@@ -67,7 +67,7 @@ export class TmPersonnelClassCommonController extends BaseComponentController {
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
                     // DUPLICATE_RECORD_IN_OTHER_BU
-                    message = message.replace("%1%", this.vari[0].PERSONNEL_CLASS);
+                    message = message.replace("%1%", this.lang().PERSONNEL_CLASS);
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.currentSelectedRecord = data.personnelClassRecord;

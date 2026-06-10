@@ -6,74 +6,74 @@
             <ul class="nav nav-tabs" role="tablist">
                 <li id="query" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:20em">
                     <span style="display: none"></span>
-                    <a id="nav_sub_tab_outbound_interface" attr.title="{{vari[0].SR_MONTHLY_RESULT}}"
+                    <a id="nav_sub_tab_outbound_interface" attr.title="{{lang().SR_MONTHLY_RESULT}}"
                         class="inner_tab wrap-lablel"
                         [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitsrmonthlyresult']"
                         aria-controls="tab_disposition" role="tab">
-                        {{vari[0].SR_MONTHLY_RESULT}}
+                        {{lang().SR_MONTHLY_RESULT}}
                     </a>
                 </li>
                 <li id="query" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:20em">
                     <span style="display: none"></span>
-                    <a id="nav_sub_tab_outbound_interface" attr.title="{{vari[0].LETTER_DISTRIBUTION}}"
+                    <a id="nav_sub_tab_outbound_interface" attr.title="{{lang().LETTER_DISTRIBUTION}}"
                         class="inner_tab wrap-lablel"
                         [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitletterdistribution']"
                         aria-controls="tab_disposition" role="tab">
-                        {{vari[0].LETTER_DISTRIBUTION}}
+                        {{lang().LETTER_DISTRIBUTION}}
                     </a>
                 </li>
                 <li id="query" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:10em">
                     <span style="display: none"></span>
-                    <a id="nav_sub_tab_approval_group" attr.title="{{vari[0].EMAIL}}"
+                    <a id="nav_sub_tab_approval_group" attr.title="{{lang().EMAIL}}"
                         class="inner_tab wrap-lablel"
                         [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitemailintegration']"
                         aria-controls="tab_disposition" role="tab">
-                        {{vari[0].EMAIL}}
+                        {{lang().EMAIL}}
                     </a>
                 </li>
                 <li id="query" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:20em">
                     <span style="display: none"></span>
-                    <a id="nav_sub_tab_outbound_interface" attr.title="{{vari[0].DPM_RESULTS}}"
+                    <a id="nav_sub_tab_outbound_interface" attr.title="{{lang().DPM_RESULTS}}"
                         class="inner_tab wrap-lablel"
                         [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitdpmresults']"
                         aria-controls="tab_disposition" role="tab">
-                        {{vari[0].DPM_RESULTS}}
+                        {{lang().DPM_RESULTS}}
                     </a>
                 </li>
                 <li id="RiRoutings" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:20em">
                     <span style="display: none"></span>
-                    <a id="nav_sub_tab_outbound_interface" attr.title="{{vari[0].RI_ROUTINGS}}"
+                    <a id="nav_sub_tab_outbound_interface" attr.title="{{lang().RI_ROUTINGS}}"
                        class="inner_tab wrap-lablel"
                        [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitriroutings']"
                        aria-controls="tab_disposition" role="tab">
-                        {{vari[0].RI_ROUTINGS}}
+                        {{lang().RI_ROUTINGS}}
                     </a>
                 </li>
                 <li id="PoDetail" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:20em">
                     <span style="display: none"></span>
-                    <a id="nav_sub_tab_outbound_interface" attr.title="{{vari[0].PO_DETAIL}}"
+                    <a id="nav_sub_tab_outbound_interface" attr.title="{{lang().PO_DETAIL}}"
                         class="inner_tab wrap-lablel"
                         [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitpodetail']"
                         aria-controls="tab_disposition" role="tab">
-                        {{vari[0].PO_DETAIL}}
+                        {{lang().PO_DETAIL}}
                     </a>
                 </li>
                 <li id="AutoSampling" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:20em">
                     <span style="display: none"></span>
-                    <a id="nav_sub_tab_outbound_interface" attr.title="{{vari[0].AUTO_SAMPLING}}"
+                    <a id="nav_sub_tab_outbound_interface" attr.title="{{lang().AUTO_SAMPLING}}"
                        class="inner_tab wrap-lablel"
                        [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitautosampling']"
                        aria-controls="tab_disposition" role="tab">
-                        {{vari[0].AUTO_SAMPLING}}
+                        {{lang().AUTO_SAMPLING}}
                     </a>
                 </li>
                 <li id="LaborDataSync" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:20em" *ngIf="showLaborDataSyncTab()">
                     <span style="display: none"></span>
-                    <a id="nav_sub_tab_outbound_interface" attr.title="{{vari[0].LABOR_DATA_SYNC}}"
+                    <a id="nav_sub_tab_outbound_interface" attr.title="{{lang().LABOR_DATA_SYNC}}"
                        class="inner_tab wrap-lablel"
                        [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitlabordatasync']"
                        aria-controls="tab_disposition" role="tab">
-                        {{vari[0].LABOR_DATA_SYNC}}
+                        {{lang().LABOR_DATA_SYNC}}
                     </a>
                 </li>
             </ul>

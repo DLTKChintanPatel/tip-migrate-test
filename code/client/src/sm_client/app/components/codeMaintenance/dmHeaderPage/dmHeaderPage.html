@@ -2,9 +2,9 @@
 <div class="white-bk">
         <div class="row margin-btn-rows">
             <div class="col-md-4 col-sm-4">
-                <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
+                <label>{{lang().REPORT_SETUP_TYPE}}</label>
                 <input id='dmHeaderPage1' type="text" maxlength="10" class="form-control col-md-5 col-sm-5 uppercase" readonly [(ngModel)]="domain.currentSelectedRecord.rptHeader"
-                name="none" capitalize="true" autocomplete="off" (focus)="helpModalListener(vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', '39f6ef736f8937818937762538aead0324987e7071876dec9f8358aa31053618:0')" >
+                name="none" capitalize="true" autocomplete="off" (focus)="helpModalListener(lang().REPORT_SETUP_TYPE, 'Report_Setup_Type', '39f6ef736f8937818937762538aead0324987e7071876dec9f8358aa31053618:0')" >
             </div>
             <div class="col-sm-5">
                 <div class="pull-right">
@@ -28,19 +28,19 @@
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_list" class="inner_tab wrap-label" routerLink="/app/dmheaderpage/dmheaderpagelist" aria-controls="tab_disposition"
                    role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_general" class="inner_tab wrap-label" routerLink="/app/dmheaderpage/dmheaderpagegeneral" aria-controls="tab_disposition"
                    role="tab">
-                    {{vari[0].GENERAL}}
+                    {{lang().GENERAL}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_body_and_closing" class="inner_tab wrap-label" routerLink="/app/dmheaderpage/dmheaderpagebody" aria-controls="tab_disposition"
                    role="tab">
-                    {{vari[0].BODY}}
+                    {{lang().BODY}}
                 </a>
             </li>
         </ul>

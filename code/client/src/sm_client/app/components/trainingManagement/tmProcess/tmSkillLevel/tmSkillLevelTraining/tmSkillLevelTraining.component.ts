@@ -39,6 +39,7 @@ import { TmCourseTemplates } from "src/sm_client/app/common/dataservice/domain/t
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import dxDataGrid from "devextreme/ui/data_grid";
 import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 
 interface TypeCodeDropDownItem {
     id: string;
@@ -60,7 +61,8 @@ type TmSkillLevelTrainingGridRecord = TmSkillToProc | TmSkillToPrereqSkill | TmS
         SkillLevelFindFormComponent,
         TrainingTypeFindFormComponent,
         SkillClassificationFindFormComponent,
-        CourseTemplateFindFormComponent
+        CourseTemplateFindFormComponent,
+        TipTrueFalseValueDirective
     ],
 })
 export class TmSkillLevelTraining extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -181,11 +183,11 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
             },
             {
                 "id":   'M',
-                "name": this.vari[0].MANDATORY
+                "name": this.lang().MANDATORY
             },
             {
                 "id":   'O',
-                "name": this.vari[0].OPTIONAL
+                "name": this.lang().OPTIONAL
             }
         ];
 
@@ -196,23 +198,23 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
             },
             {
                 "id":   'H',
-                "name": this.vari[0].HOURS
+                "name": this.lang().HOURS
             },
             {
                 "id":   'D',
-                "name": this.vari[0].DAYS
+                "name": this.lang().DAYS
             },
             {
                 "id":   'W',
-                "name": this.vari[0].WEEKS
+                "name": this.lang().WEEKS
             },
             {
                 "id":   'M',
-                "name": this.vari[0].MONTHS
+                "name": this.lang().MONTHS
             },
             {
                 "id":   'Y',
-                "name": this.vari[0].YEARS
+                "name": this.lang().YEARS
             }
         ];
 
@@ -223,11 +225,11 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
             },
             {
                 "id":   'T',
-                "name": this.vari[0].TRUE
+                "name": this.lang().TRUE
             },
             {
                 "id":   'F',
-                "name": this.vari[0].FALSE
+                "name": this.lang().FALSE
             }
         ];
 
@@ -238,19 +240,19 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
             },
             {
                 "id":   'D',
-                "name": this.vari[0].DAYS
+                "name": this.lang().DAYS
             },
             {
                 "id":   'W',
-                "name": this.vari[0].WEEKS
+                "name": this.lang().WEEKS
             },
             {
                 "id":   'M',
-                "name": this.vari[0].MONTHS
+                "name": this.lang().MONTHS
             },
             {
                 "id":   'Y',
-                "name": this.vari[0].YEARS
+                "name": this.lang().YEARS
             }
         ];
     }
@@ -272,6 +274,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         this.setupAttachBars( this.trainingCommentAttachmentSetting );
         this.domain.allAttachmentBarComponents = [ this.trainingCommentAttachmentComponet ];
         this.domain.trainingCommentAttachmentComponet = this.trainingCommentAttachmentComponet;
+        this.domain.trainingCommentAttachmentSetting = this.trainingCommentAttachmentSetting;
     }
 
     loadCommentData (): void {
@@ -380,7 +383,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
 
     getApplicableProcGridConfig(self: TmSkillLevelTraining): TipGridConfig<TmSkillToProc> {
         let gridConfig: TipGridConfig<TmSkillToProc> = GridComponent.getGridDefaultConfig(this.applicableProcListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.tmSkillLevelTrainingService.getApplicableColumnList( this.vari[0] );
+        gridConfig.columns = this.tmSkillLevelTrainingService.getApplicableColumnList( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -519,7 +522,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
 
     getPreqSkillsReqGridConfig(self: TmSkillLevelTraining): TipGridConfig<TmSkillToPrereqSkill> {
         let gridConfig: TipGridConfig<TmSkillToPrereqSkill> = GridComponent.getGridDefaultConfig(this.preqSkillsReqListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.tmSkillLevelTrainingService.getPreqSkillGridColumnsList( this.vari[0] );
+        gridConfig.columns = this.tmSkillLevelTrainingService.getPreqSkillGridColumnsList( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -667,7 +670,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
 
     getCourseTempListGridConfig(self: TmSkillLevelTraining): TipGridConfig<TmSkillToCourseTemplate> {
         let gridConfig: TipGridConfig<TmSkillToCourseTemplate> = GridComponent.getGridDefaultConfig(this.courseTempListGridContainer);//Load default config from Grid Component
-        gridConfig.columns = this.tmSkillLevelTrainingService.getCourseTempGridColumnsList( this.vari[0] );
+        gridConfig.columns = this.tmSkillLevelTrainingService.getCourseTempGridColumnsList( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

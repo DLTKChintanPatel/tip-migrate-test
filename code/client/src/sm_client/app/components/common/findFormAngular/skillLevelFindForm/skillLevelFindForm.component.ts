@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -26,7 +26,7 @@ import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gIn
 })
 
 export class SkillLevelFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() moduleType: string = null;
     @Output() onOkClicked= new EventEmitter<SkillLevelFindFormEvent>();
     multiSelect: boolean = false;
@@ -66,67 +66,67 @@ export class SkillLevelFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   this.lang.SKILL_LEVEL,
+                "caption":   this.lang()?.SKILL_LEVEL,
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption":   this.lang()?.DESCRIPTION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToAm',
-                "caption":   this.lang.APPLIES_TO_AM,
+                "caption":   this.lang()?.APPLIES_TO_AM,
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToCa',
-                "caption":   this.lang.APPLIES_TO_CA,
+                "caption":   this.lang()?.APPLIES_TO_CA,
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToGt',
-                "caption":   this.lang.APPLIES_TO_GT,
+                "caption":   this.lang()?.APPLIES_TO_GT,
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToIp',
-                "caption":   this.lang.APPLIES_TO_IP,
+                "caption":   this.lang()?.APPLIES_TO_IP,
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToNc',
-                "caption":   this.lang.APPLIES_TO_NC,
+                "caption":   this.lang()?.APPLIES_TO_NC,
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToRi',
-                "caption":   this.lang.APPLIES_TO_RI,
+                "caption":   this.lang()?.APPLIES_TO_RI,
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToSn',
-                "caption":   this.lang.APPLIES_TO_SN,
+                "caption":   this.lang()?.APPLIES_TO_SN,
             },
             {
                 "alignment": 'center',
                 "dataField": 'trainingTypeCode',
-                "caption":   this.lang.TRAINING_TYPE_CODE,
+                "caption":   this.lang()?.TRAINING_TYPE_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'trainingType',
-                "caption":   this.lang.TRAINING_TYPE,
+                "caption":   this.lang()?.TRAINING_TYPE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillClass',
-                "caption":   this.lang.SKILL_CLASSIFICATION,
+                "caption":   this.lang()?.SKILL_CLASSIFICATION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption":   this.lang()?.BUSINESS_UNIT,
             }
     ];
 
@@ -149,7 +149,7 @@ export class SkillLevelFindFormComponent implements OnInit {
 
         this.angularDataService.findSkillLevelList(params).subscribe(data =>{
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.skillLevelList;

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -27,7 +27,7 @@ import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseC
 })
 
 export class CauseCodeFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<CauseCodeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: CauseCodeFindFormDataType;
@@ -69,32 +69,32 @@ export class CauseCodeFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'causeCode',
-                caption:   this.lang.CAUSE_CODE,
+                caption:   this.lang()?.CAUSE_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'causeLongDesc',
-                caption:   this.lang.DESCRIPTION,
+                caption:   this.lang()?.DESCRIPTION,
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption:   this.lang()?.BUSINESS_UNIT,
             },
             {
                 alignment: 'center',
                 dataField: 'chargeV',
-                caption:   this.lang.CHARGE_SUPPLIER_WITH_FAILURE,
+                caption:   this.lang()?.CHARGE_SUPPLIER_WITH_FAILURE,
             },
             {
                 alignment: 'center',
                 dataField: 'resetSkipLot',
-                caption:   this.lang.RESET_RI_SKIP_LOT_VALUES,
+                caption:   this.lang()?.RESET_RI_SKIP_LOT_VALUES,
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToSampling',
-                caption:   this.lang.APPLIES_TO_AUTO,
+                caption:   this.lang()?.APPLIES_TO_AUTO,
             }
     ];
 
@@ -119,7 +119,7 @@ export class CauseCodeFindFormComponent implements OnInit {
 
         this.angularDataService.findCauseCodeList(params).subscribe(data =>{
             if (data?.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
             } else {
                 this.gridInfo.gridData = data.causeCodeList;

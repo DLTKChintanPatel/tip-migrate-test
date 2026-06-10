@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FindFormService } from '../findForm.service';
@@ -13,7 +13,7 @@ import { FindFormService } from '../findForm.service';
     ]
 })
 export class FindFormButtonRowComponent {
-    @Input() lang: any;
+    lang = input<any>();
     @Input() forTab: string;
     @Input() isOkDisable: boolean;
     @Input() isTipTreeList: boolean = false;

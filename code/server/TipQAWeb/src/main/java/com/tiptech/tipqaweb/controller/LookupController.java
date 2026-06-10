@@ -833,7 +833,11 @@ public class LookupController {
         //this end-point is being called from tip-receiver-find-form
         try {
             if (req != null && req.validate()) {
-                response = lookupService.getReceiverListWithPagination(req);
+                // Use optimized service method for 3-4x performance improvement
+                // Selects only ~35 columns actually needed instead of 115+
+                // (21 grid columns + 14 fields used by inventory component)
+                // See Bug 2565697 - TCM Inventory Master Performance
+                response = lookupService.getReceiverListWithPaginationOptimized(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);

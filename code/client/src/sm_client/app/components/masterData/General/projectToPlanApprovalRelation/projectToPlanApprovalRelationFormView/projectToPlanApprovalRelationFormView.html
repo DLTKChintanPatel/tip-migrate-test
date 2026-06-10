@@ -2,19 +2,19 @@
 <div class="tab-pane active white-bk">
     <div class="row">
         <div class="col-md-3">
-            <label>{{vari[0].PROJECT}}</label>
+            <label>{{lang().PROJECT}}</label>
             <input id='projectToPlanApprovalRelationFormView1' type="text" class="form-control input-sm" readonly [(ngModel)]="domain.currentSelectedRecord.project"  
-                (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '92155a971f920dfb8f23ab1b7f62bd33a634c859109e65a319fe5638314275db:0')" >
+                (focus)="helpModalListener(lang().PROJECT, 'Project_Number', '92155a971f920dfb8f23ab1b7f62bd33a634c859109e65a319fe5638314275db:0')" >
         </div>
         <div class="col-md-3">
-            <label>{{vari[0].CONTRACT}}</label>
+            <label>{{lang().CONTRACT}}</label>
             <input id='projectToPlanApprovalRelationFormView2' type="text" class="form-control input-sm" readonly [(ngModel)]="domain.currentSelectedRecord.contract"
-                (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', '92155a971f920dfb8f23ab1b7f62bd33a634c859109e65a319fe5638314275db:1')" >
+                (focus)="helpModalListener(lang().CONTRACT, 'Contract', '92155a971f920dfb8f23ab1b7f62bd33a634c859109e65a319fe5638314275db:1')" >
         </div>
         <div class="col-md-3">
-            <label>{{vari[0].BUSINESS_UNIT}}</label>
+            <label>{{lang().BUSINESS_UNIT}}</label>
             <input id='projectToPlanApprovalRelationFormView3' type="text" class="form-control input-sm" readonly [(ngModel)]="domain.currentSelectedRecord.businessUnit"
-                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '92155a971f920dfb8f23ab1b7f62bd33a634c859109e65a319fe5638314275db:2')" >
+                (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', '92155a971f920dfb8f23ab1b7f62bd33a634c859109e65a319fe5638314275db:2')" >
         </div>
     </div>
     <br>
@@ -23,7 +23,7 @@
             <div class="row">
                 <div class="col-md-3">
                     <button id='projectToPlanApprovalRelationFormViewButton1' class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="disabledCreateRelation()" 
-                        (click)="openLoginIdFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+                        (click)="openLoginIdFindForm()">{{lang().INSERT_MULTIPLE}}</button>
                 </div>
             </div>
             <div class="row">
@@ -65,7 +65,7 @@
                     {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
                     {templateName: 'loginIdEditTemplate', template: loginIdEditTemplate},
                 ]"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>
@@ -93,6 +93,6 @@
     </div>
 </ng-template>
 
-<tip-login-id-find-form [lang]="vari[0]" 
+<tip-login-id-find-form [lang]="lang()" 
     (onOkClicked)="loginIdFindFormOkClicked($event)">
 </tip-login-id-find-form>

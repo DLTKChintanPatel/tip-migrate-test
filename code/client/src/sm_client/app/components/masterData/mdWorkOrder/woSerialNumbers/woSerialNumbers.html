@@ -1,13 +1,13 @@
 <div id="woSerialNumbersGrid" class="white-bk margin-betn-divs">
     <div style="margin-top: 5px;">
-        
+
         <tip-grid
         [gridContainer]="woSerialNumbersGridContainer"
-        [gridConfig]="woSerialNumbersGridConfig"
-        [results]="woSerialNumbersGridData"
+        [gridConfig]="woSerialNumbersGridConfigSignal()"
+        [results]="woSerialNumbersGridDataSignal()"
         [stateGenericName]="woSerialNumbersGridGenericName"
-        [gridHelper]="woSerialNumbersGridHelper"
-        [lang]="vari[0]"
+        [gridHelper]="woSerialNumbersGridHelperSignal()"
+        [lang]="lang()"
         >
         </tip-grid>
     </div>

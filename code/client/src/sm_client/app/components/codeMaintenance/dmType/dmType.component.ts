@@ -45,7 +45,6 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
 
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.dmTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_LIST_GRID_CONTAINER;
         this.dmTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_LIST_GRID_GENERIC_NAME;
         this.newDMType = false;
@@ -53,9 +52,6 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = domain;
 
-        if (!this.vari) {
-            this.initLanguage();
-        }
     }
 
     ngOnInit(): void {
@@ -142,7 +138,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
                         if (data.message == "DUPLICATE_DMTYPE_CODE") {
                             this.showWarningMessage("DUPLICATE_DMTYPE_CODE");
                         } else if (data.message == "DUPLICATE_DMTYPE_CODE_IN_HIST") {
-                            this.messageDialogBoxService.show(getVariMessage(this.vari, "DUPLICATE_DMTYPE_CODE_IN_HIST"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            this.messageDialogBoxService.show(getVariMessage(this.lang(), "DUPLICATE_DMTYPE_CODE_IN_HIST"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.setHistoryToData();
                                 } else {
@@ -185,7 +181,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     validateDmType(): Promise<boolean> {
         if (!this.domain.dmType.dmTypePk) {
             if (!this.domain.dmType.dmTypeCode || this.domain.dmType.dmTypeCode.length < 2) {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_DM_TYPE;
+                this.warningMessage = this.lang().PLEASE_ENTER_VALID_DM_TYPE;
                 this.showWarningMessage("PLEASE_ENTER_VALID_DM_TYPE").then(() => {
                     this.doFocus("#dmTypeCode");
                 });
@@ -277,7 +273,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
 
     deleteRecord(): void {
         if (this.domain.dmType && this.domain.dmType.dmTypePk > 0) {
-            this.messageDialogBoxService.show(getVariMessage(this.vari, "DELETE_TYPE_WITH_RELATIONS_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxService.show(getVariMessage(this.lang(), "DELETE_TYPE_WITH_RELATIONS_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteDMType();
                 }
@@ -400,7 +396,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         let isValidationPassed = true;
         if (this.domain.dmType.reqReviewScheduled == "T") {
             if (this.domain.dmType.dmTypeCode === '' || this.domain.dmType.dmTypeCode === null || this.domain.dmType.dmTypeCode === undefined ) {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_TYPE_CODE;
+                this.warningMessage = this.lang().PLEASE_ENTER_TYPE_CODE;
                 this.showWarningMessage("PLEASE_ENTER_TYPE_CODE").then(() => {
                     this.doFocus("#dmTypeCode");
                 });
@@ -411,12 +407,24 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponent.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.dmType.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.dmType.dmTypeCode, null,
-                null, "Type Comments", null);
+        this.domain.allAttachmentBarComponent.forEach((att, index) => {
+            const currentSettings = att.settings();
+            this.domain.allAttachmentSettings[index] = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: this.domain.dmType.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.domain.dmType.dmTypeCode, null,
+                    null, "Type Comments", null)
+            };
         });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
+
+        // Use new method with settings directly (avoids timing issues)
+        if (this.domain.allAttachmentBarComponent.length > 0) {
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                this.domain.allAttachmentSettings,
+                this.domain.allAttachmentBarComponent[0].attachmentService,
+                this.domain.allAttachmentBarComponent[0].lang()
+            );
+        }
     }
 }// Missing CommonModule export

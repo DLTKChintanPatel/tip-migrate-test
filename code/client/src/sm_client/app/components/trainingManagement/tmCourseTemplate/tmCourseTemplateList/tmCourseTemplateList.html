@@ -5,7 +5,7 @@
             <tip-query-builder
                 [queryBuilderConfig]="domain.queryArg" 
                 [quickFindQuery]="domain.qfQuery"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 (query)="queryData($event)">
             </tip-query-builder>
         </div>
@@ -19,7 +19,7 @@
                 [results]="domain.tmCourseTemplateListData"
                 [stateGenericName]="tmCourseTemplateGenericName"
                 [gridHelper]="tmCourseTemplateListGridHelper"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>

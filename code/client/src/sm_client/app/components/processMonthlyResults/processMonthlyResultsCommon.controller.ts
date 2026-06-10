@@ -1,4 +1,5 @@
 import { Router } from '@angular/router';
+import { signal } from '@angular/core';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
@@ -15,6 +16,7 @@ import { SpSettings } from "src/sm_client/app/common/dataservice/domain/spSettin
 
 export class ProcessMonthlyResultsCommonController extends BaseComponentController {
     domain: ProcessMonthlyResultsDomain;
+    refreshDataSource = signal<number>(0);
 
     fromDateFormat: string;
     toDateFormat: string;
@@ -175,9 +177,10 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
                         this.domain.month12Summary = spRatingResult.blendMonth12Summary;
 
                         if (params.supplier == "%") {
-                            this.warningMessage = this.vari[0].CALC_MASS_SUPPLIER_PERFORM;
+                            this.warningMessage = this.lang().CALC_MASS_SUPPLIER_PERFORM;
                             this.showWarningMessage(this.warningMessage);
                         }
+                        this.refreshDataSource.update(v => v + 1);
                     }
                 });
         }

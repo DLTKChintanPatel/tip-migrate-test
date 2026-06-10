@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -37,6 +37,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     selector: 'login-id-list',
     templateUrl: './loginIdList.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
     TipPivotGridComponent,
     LoginIdFindFormModule,
@@ -47,14 +48,13 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     LoginIdFindFormComponent,
     DepartmentFindFormComponent
   ],
-    
 })
 export class LoginIdListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy  {
     loginIdListGridContainer: string;
     loginIdListGenericName: string;
     mapSource: DataSource;
     gridHelper: GridHelper;
-    loginIdListGridConfig: TipGridConfig<LoginIdDTO>;
+    loginIdListGridConfig = signal<TipGridConfig<LoginIdDTO>>(null);
     loginIdGridData: LoginIdDTO[];
     loginIdRowData: LoginIdDTO;
     selectedLoginids: LoginIdDTO[];
@@ -68,26 +68,36 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     customStore: CustomStore;
     pivotGridContainer: string;
     pivotGridGenericName: string;
-    pivotGridConfig: TipPivotGridConfig = {};
+    pivotGridConfig = signal<TipPivotGridConfig>({});
     pivotGridHelper: TipPivotGridHelper;
-    pivotDataSource: PivotGridDataSource;
-    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
+    pivotDataSource = signal<PivotGridDataSource>(null);
+    pivotGridComponent = viewChild.required<TipPivotGridComponent>(TipPivotGridComponent);
 
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
 
     departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
-    @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
-    this.departmentFindForm.componentSetter(element);
-    }
+    departmentFindFormViewChild = viewChild(DepartmentFindFormComponent);
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-    this.loginIdFindForm.componentSetter(element);
-    }
+    loginIdFindFormViewChild = viewChild(LoginIdFindFormComponent);
 
     constructor(public loginIdListService: LoginIdListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
         super("loginIdList", loginIdService, domain, tipSharedService, router);
         this.initiate();
+
+        effect(() => {
+            const departmentComponent = this.departmentFindFormViewChild();
+            if (departmentComponent) {
+                this.departmentFindForm.componentSetter(departmentComponent);
+            }
+        });
+
+        effect(() => {
+            const loginIdComponent = this.loginIdFindFormViewChild();
+            if (loginIdComponent) {
+                this.loginIdFindForm.componentSetter(loginIdComponent);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -98,27 +108,25 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         this.subscribeToEventQueueService(this.domain, 'RELOAD_LOGIN_ID_LIST', () => {
            this.refreshList();
         });
-    
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdListGridContainer, this.loginIdListGenericName, this.dataGrid.getGridInstance());
-        this.loginIdListGridConfig = this.listGetGridConfig();
+        this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdListGridContainer, this.loginIdListGenericName, this.dataGrid().getGridInstance());
+        this.loginIdListGridConfig.set(this.listGetGridConfig());
 
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent().getPivotInstance());
         this.setupGrid();
-
     }
     setupGrid() {
-        this.domain.dataGrid = this.dataGrid;
+        this.domain.dataGrid = this.dataGrid();
         this.loadData();
     }
 
     setPivotGridConfig() {
-        let columns = this.loginIdListService.getListGridColumns(this.vari[0]);
+        let columns = this.loginIdListService.getListGridColumns(this.lang());
         let pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
         pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
-        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.loginIdGridData, columns);
+        this.pivotDataSource.set(TipPivotGridComponent.makePivotGridDataSource(this.loginIdGridData, columns));
 
         return pivotGridConfig;
     }
@@ -142,7 +150,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         this.setMenuItemAccess("ACfrmLoginIdSetup318");
 
         this.mapSource = new DataSource({
-            "store":    this.domain.loginIdGridData.slice(),
+            "store":    this.domain.loginIdGridData().slice(),
             "paginate": false
         });
     }
@@ -158,9 +166,9 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
             if (!this.domain.shouldPerformOpenQueryOnGridLoad() && this.domain.gridStateInfo.loadOptions && Object.keys(this.domain.gridStateInfo.loadOptions).length > 0) {
                 params.loadOptions = { ...params.loadOptions, ...this.domain.gridStateInfo.loadOptions };
             }
-            if (this.dataGrid && this.dataGrid.getGridInstance() && !listNullOrEmpty(this.dataGrid.getGridInstance().getCombinedFilter())) {
-                let loadoption = { filter: this.dataGrid.getGridInstance().getCombinedFilter() };
-                params.loadOptions = this.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
+            if (this.dataGrid && this.dataGrid().getGridInstance() && !listNullOrEmpty(this.dataGrid().getGridInstance().getCombinedFilter())) {
+                let loadoption = { filter: this.dataGrid().getGridInstance().getCombinedFilter() };
+                params.loadOptions = this.dataGrid().extractValidLoadOptionsAsPlainObject(loadoption);
             }
         
         this.loginIdGridData = [];
@@ -168,7 +176,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
             this.setupCustomStoreForQuery(params);
         }
         setTimeout(() => {
-            this.setPivotGridConfig();
+            this.pivotGridConfig.set(this.setPivotGridConfig());
         }, 100);
     }
     prepareParamsForQuery() {
@@ -178,7 +186,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         return params;
     }
   setupCustomStoreForQuery(params: QueryBuilderQueryType) {
-      this.customStore = this.dataGrid.setupCustomStoreForQuery(this.domain.getKeyName(), params,
+      this.customStore = this.dataGrid().setupCustomStoreForQuery(this.domain.getKeyName(), params,
           (queryParams) => this.performQuery(queryParams));
   }
       listGridSelect(rowData: LoginIdDTO, navigateToPage: boolean): void {
@@ -202,8 +210,8 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 		} as TipGridConfigPreparationParams;
 	}
     listGetGridConfig() : TipGridConfig<LoginIdDTO> {
-    let gridConfig = this.dataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
-        gridConfig.columns = this.loginIdListService.getListGridColumns(this.vari[0]);
+    let gridConfig = this.dataGrid().getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
+        gridConfig.columns = this.loginIdListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
@@ -232,13 +240,13 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
            
         } 
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent,(() => this.openPivotGrid())));
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent(),(() => this.openPivotGrid())));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshList.bind(this)));
 
         return gridConfig;
     }
       async refreshGridWithStateAndUpdates(updatedRecords: any[]) {
-      const grid = this.dataGrid.getGridInstance();
+      const grid = this.dataGrid().getGridInstance();
       const dataSource = grid.getDataSource();
       const store = dataSource.store() as CustomStore;
 
@@ -284,7 +292,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
   }
     openPivotGrid() {
 		if(!this.domain.isPivotGridUpdated) {
-			this.setPivotGridConfig();
+			this.pivotGridConfig.set(this.setPivotGridConfig());
 			this.updatePivotDataSource();
 		}
 	}
@@ -292,11 +300,11 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         const params = this.prepareParamsForQuery();
         params.loadOptions.requireTotalCount = true;
 		this.performQuery(params, true).then((data) => {
-			this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns());
+			this.pivotDataSource.set(TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns()));
 		});
     }
     changeSelectedRow(shouldUpdateDatagrid: boolean = false, navigateToPage?): void {
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid().getGridInstance();
 		const allSelectedListRows = this.domain.getAllSelectedListRows();
         if (dataGrid && shouldUpdateDatagrid) {
             if (allSelectedListRows && allSelectedListRows.length > 1) {
@@ -322,7 +330,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
   openMassUpdateModal(): void {
-      const dataGrid = this.dataGrid.getGridInstance();
+      const dataGrid = this.dataGrid().getGridInstance();
       const keys = dataGrid.getSelectedRowKeys();
 
       if (keys && keys.length > 1) {
@@ -330,7 +338,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
           this.selectedLoginids = dataGrid.getSelectedRowsData();
           showModal("#loginIdMassUpdateModal");
       } else {
-          this.warningMessage = this.vari[0].SELECT_MORE_THAN_ONE_RECORDS;
+          this.warningMessage = this.lang().SELECT_MORE_THAN_ONE_RECORDS;
           this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
       }
   }
@@ -374,7 +382,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         this.massUpdateDepartmentNumber = null;
         this.massUpdateWhenViewingScreen = null;
         this.massUpdateWhenPrintingReport = null;
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid().getGridInstance();
         if (dataGrid) {
             dataGrid.deselectRows(this.selectedLoginids);
         }
@@ -382,10 +390,10 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     }
 
     massUpdateClickOk() {
-          let dataGrid = this.dataGrid.getGridInstance();
+          let dataGrid = this.dataGrid().getGridInstance();
       let keys = dataGrid.getSelectedRowKeys();
       if (!keys || keys.length < 1) {
-          this.warningMessage = this.vari[0].SELECT_MORE_THAN_ONE_RECORDS;
+          this.warningMessage = this.lang().SELECT_MORE_THAN_ONE_RECORDS;
           this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
           return;
       }
@@ -455,8 +463,8 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 
     refreshList() {
         if (this.domain.savedQuery) {
-            if (this.dataGrid && this.dataGrid.getGridInstance()) {
-                this.dataGrid.getGridInstance().clearSelection();
+            if (this.dataGrid && this.dataGrid().getGridInstance()) {
+                this.dataGrid().getGridInstance().clearSelection();
                 //this.domain.currentSelectedLoginIdRecord = {};
             }           
             this.loadData();
@@ -468,10 +476,10 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         triStateCheckBoxToggled(event);
     }
     buildAdditionalGridColumns() {
-        let dataGrid = this.dataGrid.getGridInstance();
-        let columns = this.loginIdListService.getListGridColumns(this.vari[0]);
+        let dataGrid = this.dataGrid().getGridInstance();
+        let columns = this.loginIdListService.getListGridColumns(this.lang());
 
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }

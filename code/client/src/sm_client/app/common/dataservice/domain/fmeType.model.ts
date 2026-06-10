@@ -5,6 +5,7 @@ export interface FmeType extends BaseInterface {
      type?: string;
      typeRev?: number;
      typeDesc?: string;
+     fmeStyle?: string;
      alwVdFromNew?: string;
      alwVdFromWp?: string;
      alwVdFromWa?: string;
@@ -33,6 +34,7 @@ export interface FmeType extends BaseInterface {
      escOverdueWcl?: number;
      notifiTempltWarnUser?: string;
      notifiTempltEscalation?: string;
+     notiTempltAssigned?: string;
      reqTaskActionDueDate?: string;
      sendTaskEmailAssigned?: string;
      sendTaskEmailPrior?: string;

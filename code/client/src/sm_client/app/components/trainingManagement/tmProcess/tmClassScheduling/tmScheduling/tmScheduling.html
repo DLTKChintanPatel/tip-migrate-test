@@ -4,9 +4,9 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <div class="pull-right">
-                <label >{{vari[0].NUMBER_REGISTERED}}</label> <input id='tmScheduling1' type="text" validate-number [(ngModel)]="numRegisted" readonly class="form-control" style="width: 60px;display: inline-block" (focus)="helpModalListener(vari[0].NUMBER_REGISTERED, 'Number_Registered', '610420d81a855a1d04c003cc74ebda0d7d8925f6493b22cf58f5514f85190988:0')">
-                <label >{{vari[0].NUMBER_SCHEDULED}}</label> <input id='tmScheduling2' type="text" validate-number [(ngModel)]="numScheduled" readonly class="form-control" style="width: 60px;display: inline-block" (focus)="helpModalListener(vari[0].NUMBER_SCHEDULED, 'Number_Scheduled', '610420d81a855a1d04c003cc74ebda0d7d8925f6493b22cf58f5514f85190988:1')">
-                <button id='tmSchedulingButton1' class="btn btn-primary" [disabled]="domain.recordEdited || isScreenReadOnly()" (click)="openExpiredSkillSearchFormModal()">{{ vari[0].EXPIRED_SKILLS_SEARCH}}</button>
+                <label >{{lang().NUMBER_REGISTERED}}</label> <input id='tmScheduling1' type="text" validate-number [(ngModel)]="numRegisted" readonly class="form-control" style="width: 60px;display: inline-block" (focus)="helpModalListener(lang().NUMBER_REGISTERED, 'Number_Registered', '610420d81a855a1d04c003cc74ebda0d7d8925f6493b22cf58f5514f85190988:0')">
+                <label >{{lang().NUMBER_SCHEDULED}}</label> <input id='tmScheduling2' type="text" validate-number [(ngModel)]="numScheduled" readonly class="form-control" style="width: 60px;display: inline-block" (focus)="helpModalListener(lang().NUMBER_SCHEDULED, 'Number_Scheduled', '610420d81a855a1d04c003cc74ebda0d7d8925f6493b22cf58f5514f85190988:1')">
+                <button id='tmSchedulingButton1' class="btn btn-primary" [disabled]="domain.recordEdited || isScreenReadOnly()" (click)="openExpiredSkillSearchFormModal()">{{ lang().EXPIRED_SKILLS_SEARCH}}</button>
                 <button id='tmSchedulingButton2' class="btn" title="New" [disabled]="domain.recordEdited || isScreenReadOnly()  " (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button id='tmSchedulingButton3' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.tmPwadmin.removePersonnelFromSchedule == 'F' || isScreenReadOnly() || tmClassSchedulingListData.length == 0" (click)="triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button id='tmSchedulingButton4' class="btn" title="Save" [disabled]="domain.saveDataDisable || isScreenReadOnly() " (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -22,7 +22,7 @@
                 [results]="tmClassSchedulingListData" 
                 [stateGenericName]="tmClassSchedulingListGenericName"
                 [gridHelper]="tmClassSchedulingListGridHelper"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [templates]="[
                     {templateName: 'personnelIdViewTemplate', template: personnelIdViewTemplate},
                     {templateName: 'personnelIdEditTemplate', template: personnelIdEditTemplate},
@@ -31,7 +31,7 @@
         </div>
     </div>
     <fieldset class="scheduler-border">
-        <legend class="scheduler-border">{{vari[0].COMMENTS}}</legend>
+        <legend class="scheduler-border">{{lang().COMMENTS}}</legend>
         <div class="row">
             <div class="col-sm-12 col-md-12 col-lg-12" id="commentsContainer">
                 <dx-html-editor id='tmSchedulingHTMLEditor1' #tmSchedulingHtmlEditor [(value)]="memoText" [readOnly]="isScreenReadOnly() || domain.currentSelectedRecord.businessUnit != userData.businessUnit || isObjectNullOrEmpty(selectedRelationKey)"></dx-html-editor>
@@ -41,7 +41,7 @@
             <div class="col-sm-12 col-md-12 col-lg-12">
                 <tip-attachment-bar 
                     #tmSchedulingAttachment
-                    [vari]="vari"
+                    [lang]="lang()"
                     [(settings)]="tmSchedulingAttachmentSettings"
                     (saveAttachmentGrp)="tmSchedulingAttachmentSaveEvent($event)"
                 ></tip-attachment-bar>
@@ -75,5 +75,5 @@
     </div>
 </ng-template>
 
-<tip-personnel-id-find-form *ngIf="personnelIdFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="personnelIdFindFormGridClickOK($event)"></tip-personnel-id-find-form>
-<tip-expired-skill-search-form *ngIf="expiredSkillSearchForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="expiredSkillSearchFormGridClickOK($event)"></tip-expired-skill-search-form>
+<tip-personnel-id-find-form *ngIf="personnelIdFindForm.componentLoaded" [lang]="lang()" (onOkClicked)="personnelIdFindFormGridClickOK($event)"></tip-personnel-id-find-form>
+<tip-expired-skill-search-form *ngIf="expiredSkillSearchForm.componentLoaded" [lang]="lang()" (onOkClicked)="expiredSkillSearchFormGridClickOK($event)"></tip-expired-skill-search-form>

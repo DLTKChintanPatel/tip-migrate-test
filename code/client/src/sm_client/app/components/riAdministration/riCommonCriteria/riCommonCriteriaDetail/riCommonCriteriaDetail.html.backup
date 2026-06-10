@@ -1,0 +1,880 @@
+<!-- --ignore-html-conversion -->
+<div id="specificCritDetailScreen" class=" white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">   
+        <div class="col-md-3">
+            <label class="wrap-lablel" style="width:160px;"  [attr.title]="lang().SPECIFIC_CRIT_CODE">{{lang().COMMON_CRITERIA_CODE }}</label>
+            <input type="text" id="critCode" [disabled]="!domain.recordCreationInProcess" [(ngModel)]="domain.selectedListRow.critCode" class="form-control"
+            (ngModelChange)="dataChanged()"  capitalize="true" name="critCode" autocomplete="off" maxlength="20"
+            (blur)="onCritCodeFocusOut()"
+            (focus)="helpModalListener(lang().COMMON_CRITERIA_CODE, 'Common_Criteria_Code', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:0')" />
+        </div>
+        <div class="col-md-3">
+            <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().DESCRIPTION">{{lang().DESCRIPTION }}</label>
+            <input id='riCommonCriteriaDetail1' type="text" [(ngModel)]="domain.selectedListRow.critDesc" [disabled]="isScreenReadOnly" class="form-control" (ngModelChange)="dataChanged()"
+             name="none" autocomplete="off" maxlength="30"
+            (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:1')" />
+        </div>
+        <div class="col-md-3">
+            <label>{{ lang().CLASSIFICATION_CODE }}</label>
+            <div class="row no-gutters">
+                <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                    <select id="classification" [(ngModel)]="domain.selectedListRow.classification" [disabled]="isScreenReadOnly" (ngModelChange)="classCodeChanged()"
+                    class="form-control" 
+                    (focus)="helpModalListener(lang().CLASSIFICATION_CODE, 'Classification_Code', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:2')" >
+                        <option *ngFor="let temp of classCodeElementArrayList" [value]="temp.value">{{temp.label}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <label>{{ lang().SKILL_LEVEL }}</label>
+            <div class="row no-gutters">
+                <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                    <select id='riCommonCriteriaDetailDropdown1' [(ngModel)]="domain.selectedListRow.skillLevel" (ngModelChange)="skillLevelChanged()" class="form-control"
+                    [disabled]="isScreenReadOnly" (focus)="helpModalListener(lang().SKILL_LEVEL, 'Skill_Level', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:3')" >
+                    <option *ngFor="let temp of skillLevelElementArrayList" [value]="temp.value">{{temp.label}}</option>
+                </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">   
+        <div class="col-md-3">
+            <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().DEFECT_LOCATION">{{lang().DEFECT_LOCATION }}</label>
+            <select id='riCommonCriteriaDetailDropdown2' class="form-control" [(ngModel)]="domain.selectedListRow.defectLocation" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+            (focus)="helpModalListener(lang().DEFECT_LOCATION, 'Defect_Location', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:4')">
+            <option *ngFor="let temp of defectLocationElementArrayList" [value]="temp.value">{{temp.label}}</option>
+            </select> 
+        </div>
+        <div class="col-md-3">
+            <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().REFERENCE_LOCATION">{{lang().REFERENCE_LOCATION }}</label>
+            <input id='riCommonCriteriaDetail2' type="text" [(ngModel)]="domain.selectedListRow.referenceLocation" [disabled]="isScreenReadOnly" class="form-control" (ngModelChange)="dataChanged()"
+            name="none" autocomplete="off" maxlength="20"  (focus)="helpModalListener(lang().REFERENCE_LOCATION, 'Reference_Location', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:5')"/>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">   
+        <div class="col-md-3">
+            <label class="fixed-length" style="width:160px;" [attr.title]="lang().ACCOUNTABILITY_TYPE">{{lang().ACCOUNTABILITY_TYPE }}</label>
+            <select id='riCommonCriteriaDetailDropdown3' class="form-control" [(ngModel)]="domain.selectedListRow.accountability" [disabled]="isScreenReadOnly" (ngModelChange)="dataChanged()"
+                (focus)="helpModalListener(lang().ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:6')" >
+                <option *ngFor="let temp of accountabilityValues" [value]="temp.value">{{temp.label}}</option>
+            </select>             
+        </div>
+        <div class="col-md-3">
+            <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().BUSINESS_UNIT">{{lang().BUSINESS_UNIT }}</label>
+            <input id='riCommonCriteriaDetail3' type="text" [(ngModel)]="domain.selectedListRow.businessUnit" class="form-control" readonly  name="none" autocomplete="off"
+            (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:7')" />
+        </div>
+    </div>
+    <div class="row margin-btn-rows">   
+        <div class="col-md-6">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header" (focus)="helpModalListener(lang().CRITERIA_APPLIES_TO_INSPECTION_TYPE, 'Criteria_Applies_to_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:8')" >{{ lang().CRITERIA_APPLIES_TO_INSPECTION_TYPE }}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input id='riCommonCriteriaDetail4' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.firstarticle" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (ngModelChange)="dataChanged()" (focus)="helpModalListener(lang().FIRST_ARTICLE, 'First_Article', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:9')" >
+                                {{lang().FIRST_ARTICLE}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input id='riCommonCriteriaDetail5' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.lotByLot" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (ngModelChange)="dataChanged()" (focus)="helpModalListener(lang().STANDARD_LOT, 'Standard_Lot', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:10')" >
+                                {{lang().STANDARD_LOT}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input id='riCommonCriteriaDetail6' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.periodicInsp" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (ngModelChange)="dataChanged()" (focus)="helpModalListener(lang().PERIODIC_INSP, 'Periodic', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:11')" >
+                                {{lang().PERIODIC_INSP}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input id='riCommonCriteriaDetail7' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.engineering" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (ngModelChange)="dataChanged()" (focus)="helpModalListener(lang().ENGINEERING, 'Engineering', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:12')" >
+                                {{lang().ENGINEERING}}
+                            </label>
+                        </div>
+                    </div>
+                </div>   
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input id='riCommonCriteriaDetail8' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.sourceInsp" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (ngModelChange)="dataChanged()" (focus)="helpModalListener(lang().SOURCE_INSPECTION, 'Source_Inspection', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:13')" >
+                                {{lang().SOURCE_INSPECTION}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input id='riCommonCriteriaDetail9' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.appliesToCertify" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (ngModelChange)="dataChanged()" (focus)="helpModalListener(lang().CERTIFIED, 'Certified', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:14')" >
+                                {{lang().CERTIFIED}}
+                            </label>
+                        </div>
+                    </div>
+                </div>          
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="row margin-btn-rows">
+                <div class="col-sm-6" style="height:58px;">
+                    <label>{{ lang().DM_TEMPLATE_TOOLBAR }}</label>
+                    <tip-attachment-bar #dmTemplateAttachment
+                        [lang]="lang()"
+                        [(settings)]="dmTemplateAttachmentSettings"
+                        (saveAttachmentGrp)="dmTemplateAttachmentSaveEvent($event)"
+                        (focus)="helpModalListener(lang().DM_TEMPLATE_TOOLBAR, 'DM_Template_Toolbar', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:14')" 
+                    ></tip-attachment-bar>
+                </div>
+                <div class="col-sm-6" style="height:58px;">
+                    <label>{{ lang().VISIBLE_ATTACHMENT }}</label>
+                    <tip-attachment-bar #visibleAttachment
+                        [lang]="lang()"
+                        [(settings)]="visibleAttachmentSettings"
+                        (saveAttachmentGrp)="visibleAttachmentSaveEvent($event)"
+                        (focus)="helpModalListener(lang().VISIBLE_ATTACHMENT, 'Visible_Attachment', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:15')" 
+                    ></tip-attachment-bar>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-6">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header">{{ lang().SAMPLING }}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label>{{ lang().METHOD }}</label>
+                        <div class="row no-gutters">
+                            <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                                <select id='riCommonCriteriaDetailDropdown4'   [(ngModel)]="domain.selectedListRow.planCode" (ngModelChange)="methodChanged()" class="form-control"
+                                
+                                [disabled]="isScreenReadOnly" (focus)="helpModalListener(lang().METHOD, 'Sample_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:17')" >
+                                <option *ngFor="let temp of methodElementArrayList" [value]="temp.value">{{temp.label}}</option>
+                            </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().QUANTITY_OR_PERCENTAGE">{{lang().QUANTITY_OR_PERCENTAGE }}</label>
+                        <input id='riCommonCriteriaDetail10' max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="text" validate-number [(ngModel)]="domain.selectedListRow.percentQty"
+                        [disabled]="isScreenReadOnly || percentQtyDisable" (ngModelChange)="dataChanged()" class="form-control"
+                         (focus)="helpModalListener(lang().QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:18')"/>    
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().AQL">{{lang().AQL }}</label>
+                        <select id='riCommonCriteriaDetailDropdown5' class="form-control" [(ngModel)]="domain.selectedListRow.aql" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || aqlDisable"
+                        (focus)="helpModalListener(lang().AQL, 'AQL', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:19')" >
+                        <option *ngFor="let temp of aqlArrayList" [value]="temp.aql">{{temp.aql}}</option>
+                    </select>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label>{{ lang().INSPECTION_LEVEL }}</label>
+                        <div class="row no-gutters">
+                            <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                                <select id="inspectionLevel" [(ngModel)]="domain.selectedListRow.inspectionLevel" (ngModelChange)="inspectLevelChanged()" class="form-control"
+                                
+                                [disabled]="isScreenReadOnly || inspectionLevelDisable"
+                                (focus)="helpModalListener(lang().INSPECTION_LEVEL, 'Inspection_Level', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:20')" >
+                                <option *ngFor="let temp of levelElementArrayList" [value]="temp.value">{{temp.label}}</option>
+                            </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>          
+            </div>
+            <div class="tipitem margin-betn-divs">
+                    <label class="section-font-size-header" (focus)="helpModalListener(lang().TOOL_USAGE_CONTROL, 'Tool_Usage_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:21')" >{{lang().TOOL_USAGE_CONTROL}}</label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-6">
+                            <div>
+                                <label>
+                                    <input id='riCommonCriteriaDetail11' [disabled]="isScreenReadOnly" type="checkbox" [(ngModel)]="domain.selectedListRow.toolNumbersRequired" tipTrueFalseValue trueValue="T" falseValue="F"
+                                    (ngModelChange)="handleRequiredToolChanged()" (focus)="helpModalListener(lang().REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:22')" >
+                                    {{lang().REQUIRE_TOOL_NUMBER_ENTRY}}</label>
+                            </div>
+                            <div class="col-sm-12" >
+                                <label class="fixed-length" [attr.title]="lang().MINIMUM_NUMBER_OF_TOOL_REQUIRED">{{lang().MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
+                                <input id='riCommonCriteriaDetail12' max="9999999999" min="0" maxlength="10"
+                                onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode >= 48 && event.charCode <= 57 && this.value.length < 10"
+                                type="text" validate-number [(ngModel)]="domain.selectedListRow.minimumNumberToolsRequired" [disabled]="isScreenReadOnly"
+                                class="form-control" (ngModelChange)="dataChanged()"
+                                (focus)="helpModalListener(lang().MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Unit_of_Measure', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:23')" />                     
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <fieldset class="scheduler-border">
+                            <legend> {{lang().REQUIRED_TOOLS}}</legend>
+                                <div class="row">
+                                    <div id="navBar"class="col-sm-12">
+                                        <button id='riCommonCriteriaDetailButton1' class="btn" title="New" (click)="addNewRequiredTool()"
+                                            [disabled]=" isScreenReadOnly || toolNumberBtnDisable.add"><i class=" glyphicon glyphicon-plus
+                                            noMargin"></i></button>
+                                        <button id='riCommonCriteriaDetailButton2' class="btn" title="Delete" (click)="deleteRequiredTool()"
+                                            [disabled]=" isScreenReadOnly || toolNumberBtnDisable.delete"><i
+                                                class="glyphicon glyphicon-minus noMargin"></i></button>
+                                        <button id='riCommonCriteriaDetailButton3' class="btn" title="Save" (click)="saveRequiredToolRecord()"
+                                            [disabled]="toolNumberBtnDisable.save" ><i class=" glyphicon glyphicon-ok
+                                            noMargin"></i></button>
+                                        <button id='riCommonCriteriaDetailButton4' class="btn" title="Cancel" (mousedown)="cancelEdit()"
+                                            [disabled]="toolNumberBtnDisable.cancel" ><i class=" glyphicon glyphicon-remove
+                                            noMargin"></i></button>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 col-sm-12 col-xs-12">
+                                        <tip-grid #requiredToolsGrid
+                                            [gridContainer]="requiredToolsGridContainer"
+                                            [gridConfig]="requiredToolsGridConfig"
+                                            [results]="domain.requiredToolsList"
+                                            [stateGenericName]="requiredToolsGenericName"
+                                            [templates]="[{templateName: 'assetNameEditTemplate', template: assetNameEditTemplate}]"
+                                            [lang]="lang()">
+                                        </tip-grid>    
+                                        
+                                    </div>
+                                </div>
+                                
+                            </fieldset>
+                        </div>
+                       
+                    </div>
+                </div>
+        </div>
+        <div class="col-md-6">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header" (focus)="helpModalListener(lang().SPECIFICATION, 'Specification', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:24')" >{{lang().SPECIFICATION}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-6">
+                        <label [attr.title]="lang().ATTRIBUTE " class="fixed-length">
+                            <input id='riCommonCriteriaDetail13' type="radio"  (change)="measurementTypeChanged()" [disabled]="isScreenReadOnly || isToleranceTypeCustom" name="specification"
+                            [(ngModel)]="domain.selectedListRow.measurementType" value="A"
+                            (focus)="helpModalListener(lang().ATTRIBUTE, 'Attribute_Variable', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:25')" >
+                            {{ lang().ATTRIBUTE }}
+                        </label>              
+                    </div>
+                    <div class="col-sm-6" >
+                        <div>
+                            <label>
+                                <input id='riCommonCriteriaDetail14' type="checkbox" [(ngModel)]="domain.selectedListRow.measurementReq" [disabled]="isScreenReadOnly || measurementReqDisable || isToleranceTypeCustom"
+                                tipTrueFalseValue trueValue="T" falseValue="F" (change)="changeMeasurementReq()"
+                                (focus)="helpModalListener(lang().MEASUREMENT_REQUIRED_FIELD, 'Measurements_Required', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:26')">
+                                {{lang().MEASUREMENT_REQUIRED_FIELD}}</label>
+                        </div>                 
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-6" >
+                        <label [attr.title]="lang().VARIABLE " class="fixed-length">
+                            <input id='riCommonCriteriaDetail15' type="radio"  name="specification" (change)="measurementTypeChanged()" [disabled]="isScreenReadOnly || isToleranceTypeCustom"
+                            [(ngModel)]="domain.selectedListRow.measurementType" value="V" (focus)="helpModalListener(lang().VARIABLE, 'Attribute_Variable', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:27')" >
+                            {{ lang().VARIABLE }}
+                        </label>                
+                    </div>
+                    <div class="col-sm-6" >
+                        <div>
+                            <label>
+                                <input id='riCommonCriteriaDetail16' type="checkbox" [disabled]="isScreenReadOnly"
+                                [(ngModel)]="domain.selectedListRow.allowAttributeSpecs" tipTrueFalseValue trueValue="T" falseValue="F" (change)="changeMeasurementReq()"
+                                (focus)="helpModalListener(lang().SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:28')" >
+                                {{lang().SHOW_MEASUREMENT_LIMITS}}</label>
+                        </div>                 
+                    </div>
+                </div>
+                <label class="section-font-size-header">{{ lang().MACHINE_DATA }}</label>
+                <div class="tipitem margin-betn-divs">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <label><input id='riCommonCriteriaDetail17' type="checkbox" [disabled]="isScreenReadOnly || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.machineCapable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="setDfltMachineDataTestName()" (focus)="helpModalListener(lang().MACHINE_CAPABLE, 'Capability', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:29')"> {{ lang().MACHINE_CAPABLE }}</label><br>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="wrap-lablel">{{ lang().TEST_NAME }}</label>
+                            <input id='riCommonCriteriaDetail18' type="text" [(ngModel)]="domain.selectedListRow.machineDataTestName" (focus)="helpModalListener(lang().TEST_NAME, 'Test_Name')" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" (ngModelChange)="dataChanged()" capitalize="true" class="form-control" maxlength="40"/>
+                        </div>
+                    </div>
+                    <label>{{ lang().RETRIEVAL_METHOD }}</label>
+                    <div class="tipitem margin-betn-divs">
+                        <div class="col-sm-4" >
+                            <label class="fixed-length">
+                                <input id='riCommonCriteriaDetail19' type="radio" name="retrievalMethod" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="S" (change)="dataChanged()" (focus)="helpModalListener(lang().STATIC, 'Static_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:30')"> {{ lang().STATIC }}
+                            </label>                
+                        </div>
+                        <div class="col-sm-4" >
+                            <label class="fixed-length">
+                                <input id='riCommonCriteriaDetail20' type="radio" name="retrievalMethod" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="P" (change)="dataChanged()" (focus)="helpModalListener(lang().POLLING, 'Polling_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:31')"> {{ lang().POLLING }}
+                            </label>                
+                        </div>
+                        <div class="col-sm-4" >
+                            <label class="fixed-length">
+                                <input id='riCommonCriteriaDetail21' type="radio" name="retrievalMethod" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="A" (change)="dataChanged()" (focus)="helpModalListener(lang().AUTO_ACCEPT, 'Auto_Accept_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:32')"> {{ lang().AUTO_ACCEPT }}
+                            </label>                
+                        </div>
+                    </div>
+                    <div>
+                        <label class="wrap-lablel">{{ lang().DEVICE_ID }}</label>
+                        <input id='riCommonCriteriaDetail22' type="text" [(ngModel)]="domain.selectedListRow.machineDataDeviceId" (focus)="helpModalListener(lang().DEVICE_ID, 'Device_ID', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:33')" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" (ngModelChange)="dataChanged()" class="form-control" maxlength="40"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-6">
+                        <button id='riCommonCriteriaDetailButton5' class="btn btn-md btn-primary" [disabled]="isScreenReadOnly || disableCustomFunction() || !domain.selectedListRow.riCommCritPk" (click)="loadCustomElements()">
+                            {{lang().CUSTOM}}
+                        </button>
+                    </div>
+                    <div class="col-md-3" style="padding-left: 0">
+                        <button id='riCommonCriteriaDetailButton6' type="button" class="btn btn-primary" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" (click)="testConnection()" [attr.title]="lang().TEST_CONNECTION">
+                            {{lang().TEST_CONNECTION}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="tipitem margin-betn-divs">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6">
+                                    <label class="section-font-size-header" (focus)="helpModalListener(lang().GD_AND_T, 'GD_T', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:29')" >{{ lang().GD_AND_T }}</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().POS_TOLERANCE">{{lang().UNIT_OF_MEASURE }}</label>
+                                    <input id='riCommonCriteriaDetail23' type="text" [disabled]="isScreenReadOnly || toleranceControlDisable"
+                                    [(ngModel)]="domain.selectedListRow.units2" (ngModelChange)="dataChanged()" class="form-control"  name="none" autocomplete="off" maxlength="4"
+                                    (focus)="helpModalListener(lang().UNIT_OF_MEASURE, 'Unit_of_Measure', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:34')" /> 
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6">
+                                    <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().GD_AND_T">{{lang().GD_AND_T }}</label>
+                                    <select id='riCommonCriteriaDetailDropdown6' class="form-control" style="font-family: verisurfgdt;" [(ngModel)]="domain.selectedListRow.gdtPrimary" (ngModelChange)="dataChanged()"
+                                    [disabled]="isScreenReadOnly || toleranceControlDisable"
+                                    (focus)="helpModalListener(lang().GD_AND_T, 'GD_T', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:35')" >
+                                    <option *ngFor="let temp of gdtPrimaryList" [value]="temp">{{temp}}</option>
+                                </select>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().DESCRIPTION">{{lang().DESCRIPTION }}</label>
+                                    <input id='riCommonCriteriaDetail24' type="text" [(ngModel)]="domain.selectedListRow.gdtDescription" (ngModelChange)="dataChanged()" style="font-family: verisurfgdt;"
+                                    [disabled]="isScreenReadOnly || toleranceControlDisable" class="form-control" name="none" autocomplete="off" maxlength="30"
+                                    (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:36')" /> 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tipitem margin-betn-divs">
+                    <label class="section-font-size-header">{{lang().FLOW_RESULTS_TO_SPC}}</label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-6">
+                            <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().DESCRIPTION">{{lang().SPC_CRITERIA_SN }}</label>
+                            <input id='riCommonCriteriaDetail25' type="text" validate-number [(ngModel)]="domain.selectedListRow.spcCritSn" class="form-control" [disabled]="true"  (ngModelChange)="dataChanged()"
+                            (focus)="helpModalListener(lang().SPC_CRITERIA_SN, 'SPC_Criteria_SN', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:37')" />            
+                            <span 
+                                (click)="showInfoDrilldownFrom(domain.selectedListRow.spcCritSn, lang().SPC_CRITERIA, enums.INFO_DRILLDOWN_TYPE.SPCCRITERIA)" 
+                                [hidden]="!(domain.selectedListRow.spcCritSn != null && domain.selectedListRow.spcCritSn > 0)" 
+                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                                class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                            </span>
+                        </div>
+                        <div class="col-sm-6" >
+                            <button id='riCommonCriteriaDetailButton7' class="btn btn-md btn-primary" (click)="toggleSpcCriteria()" [disabled]="isScreenReadOnly || toleranceControlDisable || domain.selectedListRow.spcCritSn != null ">{{ lang().CREATE_SPC_CRITERIA }}</button>              
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header" (focus)="helpModalListener(lang().PRELOAD_DATA_CAPTURE_GRID, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:38')" >{{ lang().PRELOAD_DATA_CAPTURE_GRID }}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label [attr.title]="lang().ONE_ROW_PER_CRITERIA " class="fixed-length">
+                            <input id='riCommonCriteriaDetail26' type="radio" name="preLoadData" (change)="preloadQtyTypeChanged()"  [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="1"
+                            (focus)="helpModalListener(lang().ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:39')">
+                            {{ lang().ONE_ROW_PER_CRITERIA }}
+                        </label>  
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12"> 
+                        <label [attr.title]="lang().MINIMUM_SMAPLE_QUANTITY " class="fixed-length">
+                            <input id='riCommonCriteriaDetail27' type="radio" name="preLoadData" (change)="preloadQtyTypeChanged()" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="M"
+                            (focus)="helpModalListener(lang().MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:40')">
+                            {{ lang().MINIMUM_SMAPLE_QUANTITY }}
+                        </label>                     
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label [attr.title]="lang().SPECIFIC_NUMBER_OF_ROWS_PER_PIECE " class="fixed-length">
+                            <input id='riCommonCriteriaDetail28' type="radio" name="preLoadData" (change)="preloadQtyTypeChanged()" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="S"
+                            (focus)="helpModalListener(lang().SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:41')">
+                            {{ lang().SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
+                        </label> 
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <input type="text" validate-number id="numberRowsPerPiece" max="9999999999" min="1" step="1" [(ngModel)]="domain.selectedListRow.numberRowsPerPiece" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || domain.selectedListRow.preloadQtyType != 'S'" class="form-control"  name="none" autocomplete="off" maxlength="10"/>
+                    </div>
+                </div>          
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="tipitem margin-betn-divs">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label class="section-font-size-header" (focus)="helpModalListener(lang().TOLERANCE_CONTROL, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:42')" >{{lang().TOLERANCE_CONTROL}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label [attr.title]="lang().BI_LATETERAL ">
+                            <input id='riCommonCriteriaDetail29' type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()"
+                            [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
+                            value="B" (focus)="helpModalListener(lang().BI_LATETERAL, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:43')" >
+                            {{ lang().BI_LATETERAL }}
+                        </label>                      
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label [attr.title]="lang().UNILATERAL ">
+                            <input id='riCommonCriteriaDetail30' type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()"
+                            [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
+                            value="U"  (focus)="helpModalListener(lang().UNILATERAL, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:44')" >
+                            {{ lang().UNILATERAL }}
+                        </label> 
+
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <label [attr.title]="lang().UNILATERAL_MAX_ONLY ">
+                            <input id='riCommonCriteriaDetail31' type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()"
+                            [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
+                            value="X" (focus)="helpModalListener(lang().UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:45')">
+                            {{ lang().UNILATERAL_MAX_ONLY }}
+                        </label>                   
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label [attr.title]="lang().UNILATERAL_MIN_ONLY ">
+                            <input id='riCommonCriteriaDetail32' type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()"
+                            [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
+                            value="N" (focus)="helpModalListener(lang().UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:46')">
+                            {{ lang().UNILATERAL_MIN_ONLY }}
+                        </label> 
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <label [attr.title]="lang().UNILATERAL_MIN_MAX ">
+                            <input id='riCommonCriteriaDetail33' type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()"
+                            [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
+                            value="M"  (focus)="helpModalListener(lang().UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:47')">
+                            {{ lang().UNILATERAL_MIN_MAX }}
+                        </label>                   
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label [attr.title]="lang().TARGET_ONLY ">
+                            <input id='riCommonCriteriaDetail34' type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()"
+                            [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
+                            value="T" (focus)="helpModalListener(lang().TARGET_ONLY, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:48')">
+                            {{ lang().TARGET_ONLY }}
+                        </label> 
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <label [attr.title]="lang().DATA_COLLECTION ">
+                            <input id='riCommonCriteriaDetail35' type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()"
+                            [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
+                            value="D" (focus)="helpModalListener(lang().DATA_COLLECTION, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:49')">
+                            {{ lang().DATA_COLLECTION }}
+                        </label>                   
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <label [attr.title]="lang().CUSTOM ">
+                            <input id='riCommonCriteriaDetail36' type="radio"name="toleranceControl"  (change)="handleTolearenceTypeSelection()"
+                            [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
+                            value="C" (focus)="helpModalListener(lang().CUSTOM, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:50')" >
+                            {{ lang().CUSTOM }}
+                        </label>                   
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="tipitem margin-betn-divs">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="section-font-size-header" (focus)="helpModalListener(lang().CHARECTERISTIC, 'Characteristic', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:51')" >{{ lang().CHARECTERISTIC }}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().MINIMUM_NUMBER_OF_TOOL_REQUIRED">{{lang().MINIMUM_DECIMAL_PRECISION }}</label>
+                        <input type="text" validate-number (keyup)="precisionDataChanged()" id="minDecimalPrecision"
+                        [disabled]="isScreenReadOnly || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.minimumDecimalPrecision"
+                        class="form-control" (focus)="helpModalListener(lang().MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:52')" />                      
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().MINIMUM">{{lang().MINIMUM }}</label>
+                        <input id='riCommonCriteriaDetail37' type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
+                        (blur)="validateNumberValue('specMin')"
+                        [disabled]="isScreenReadOnly ||specMinDisable || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.specMin"
+                        class="form-control"  name="none" autocomplete="off" (focus)="helpModalListener(lang().MINIMUM, 'Minimum_Measurement', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:53')"/>                      
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().NEGATIVE_TOLERANCE">{{lang().NEGATIVE_TOLERANCE }}</label>
+                        <input id='riCommonCriteriaDetail38' type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
+                        (blur)="calculateToleranceFieldValues(); validateNumberValue('negativeTolerance')" [disabled]="isScreenReadOnly || negativeToleranceDisable || toleranceControlDisable"
+                        [(ngModel)]="domain.selectedListRow.negativeTolerance" class="form-control"  name="none" autocomplete="off"
+                        (focus)="helpModalListener(lang().NEGATIVE_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:54')" />                      
+                    </div>
+                </div>    
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().TARGET">{{lang().TARGET }}</label>
+                        <input id='riCommonCriteriaDetail39' type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
+                        (blur)="calculateToleranceFieldValues(); validateNumberValue('target')" [disabled]="isScreenReadOnly ||targetDisable || toleranceControlDisable"
+                        [(ngModel)]="domain.selectedListRow.target" class="form-control"  name="none" autocomplete="off"
+                        (focus)="helpModalListener(lang().TARGET, 'Target', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:55')" />                      
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().BILETERAL_TOLERANCE">{{lang().BILETERAL_TOLERANCE }}</label>
+                        <input id='riCommonCriteriaDetail40' type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
+                        (blur)="calculateToleranceFieldValues(); validateNumberValue('bilateralTolerance')" [disabled]="isScreenReadOnly ||bilateralToleranceDisable || toleranceControlDisable"
+                        [(ngModel)]="domain.selectedListRow.bilateralTolerance" class="form-control"  name="none" autocomplete="off"
+                        (focus)="helpModalListener(lang().BILETERAL_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:56')" />                      
+                    </div>
+                </div>      
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().MAXIMUM">{{lang().MAXIMUM }}</label>
+                        <input id='riCommonCriteriaDetail41' type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
+                        (blur)="validateNumberValue('specMax')"
+                        [disabled]="isScreenReadOnly ||specMaxDisable || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.specMax" 
+                        class="form-control"  name="none" autocomplete="off"  (focus)="helpModalListener(lang().MAXIMUM, 'Maximum_Measurement', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:57')" />                      
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().POSITIVE_TOLERANCE">{{lang().POSITIVE_TOLERANCE }}</label>
+                        <input id='riCommonCriteriaDetail42' type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
+                        (blur)="calculateToleranceFieldValues(); validateNumberValue('positiveTolerance')" [disabled]="isScreenReadOnly ||positiveToleranceDisable || toleranceControlDisable"
+                        [(ngModel)]="domain.selectedListRow.positiveTolerance" class="form-control"  name="none" autocomplete="off" 
+                        (focus)="helpModalListener(lang().POSITIVE_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:58')" />                      
+                    </div>
+                </div>  
+            </div>
+        </div>
+    </div>
+    <div class="margin-btn-rows">
+        <div class="row">
+            <div class="col-sm-12">
+                <label>{{ lang().INSTRUCTIONS }}</label>
+                <span class="pull-right">
+                    <button id='riCommonCriteriaDetailButton8' class="btn btn-md btn-sm btn-default" (click)="changeExpand()">
+                        <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
+                        <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
+                    </button>
+                </span>
+                    <dx-html-editor id='riCommonCriteriaDetailHTMLEditor1' #instructionsMemoContainer
+                    [(value)]="instructionMemoText"
+                    [readOnly]="isScreenReadOnly"
+                    [disabled]="false"
+                    [height]="250"
+                    (onFocusIn)="helpModalListener(lang().INSTRUCTIONS, 'Instructions', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:60')"
+                ></dx-html-editor>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12" style="height:24px;">
+                <tip-attachment-bar #instructionAttachment
+                [lang]="lang()"
+                [(settings)]="instructionAttachSettings"
+                (saveAttachmentGrp)="instAttachmentSaveEvent($event)"
+                (focus)="helpModalListener(lang().INSTRUCTIONS, 'Instructions', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:60')" 
+             ></tip-attachment-bar>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-sm-3">
+            <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().DATE_REVISED">{{lang().DATE_REVISED }}</label>
+            <tip-date-field
+                inputId="riCommonCriteriaDetail43"
+                className="form-control"
+                [(value)]="critDate"
+                (onFocusIn)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:61')" 
+                readOnly="true">
+            </tip-date-field>                
+        </div>
+        <div class="col-sm-3">
+            <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().REVISED_BY">{{lang().REVISED_BY }}</label>
+            <input id='riCommonCriteriaDetail44' type="text" [(ngModel)]="domain.selectedListRow.whoModified" [disabled]="isScreenReadOnly" class="form-control"  readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:62')" />                
+        </div>
+        <div class="col-sm-3">
+            <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().REVISION">{{lang().REVISION }}</label>
+            <input id='riCommonCriteriaDetail45' type="text" [(ngModel)]="domain.selectedListRow.critRev" [disabled]="isScreenReadOnly"  class="form-control"  readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(lang().REVISION, 'Revision', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:63')" />                
+        </div>
+        <div class="col-sm-3">
+            <button id='riCommonCriteriaDetailButton9' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openRiCommonCriteriaHistory()">{{ lang().AUDIT_TRAIL }}</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- Audit Trail Modal -->
+<div class="modal" id="riCommonCriteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal-dialog" role="document" style="margin-top: 40px; width: 80%;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{lang().RI_COMMON_CRITERIA_HISTORY}}</h5>
+        </div>
+        <div class="modal-body" >
+                <div class="row">   
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <tip-grid #riCommonCritHistGrid
+                            [gridContainer]="riCommonCriteriaHistoryListGridContainer"
+                            [gridConfig]="riCommonCriteriaHistoryListGridConfig"
+                            [results]="riCommonCriteriaHistoryList"
+                            [gridHelper]="riCommonCritHistGridHelper"
+                            [stateGenericName]="riCommonCriteriaHistoryListGenericName"
+                            [lang]="lang()">
+                        </tip-grid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <dx-html-editor id='riCommonCriteriaDetailHTMLEditor2' #memoTextContainer
+                            [(value)]="auditMemoText"
+                            [readOnly]="true"
+                            [disabled]="false"
+                            [height]="200"
+                        ></dx-html-editor>
+                    </div>
+                    <div class="col-sm-12">
+                        <tip-attachment-bar #auditTrailAttachment
+                        [lang]="lang()"
+                        [(settings)]="auditTextAttachSettings"
+                     ></tip-attachment-bar>
+                    </div>
+                </div>
+        </div>
+        <div class="modal-footer">
+            <button id='riCommonCriteriaDetailButton10' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="lang().OK" (click)="closeRiCommonCriteriaHistory()"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- Search Asset Type Modal -->
+<div class="modal2" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal-dialog" role="document" style="margin-top: 160px;">
+    <div class="modal-content">
+        <div class="modal-header" style="white-space:pre-line;">
+            {{lang().SELECT_FIND_FORM}}
+        </div>
+        <div class="modal-body">
+            <div class="col-md-6">
+                {{lang().SEARCH_ON}}:
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="col-md-6">
+                <label [attr.title]="lang().ASSET_NUMBER ">
+                    <input id='riCommonCriteriaDetail46' type="radio" name="assentModal" (change)="handleAssetType()" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetNumber"
+                    (focus)="helpModalListener(lang().ASSET_NUMBER, 'Asset_Number', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:64')">
+                    {{ lang().ASSET_NUMBER }}
+                </label>                      
+            </div>
+            <div class="col-md-6">
+                <label [attr.title]="lang().ASSET_FAMILY " >
+                    <input id='riCommonCriteriaDetail47' type="radio" name="assentModal" (change)="handleAssetType()" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetFamily"
+                    (focus)="helpModalListener(lang().ASSET_FAMILY, 'ASSET_FAMILY', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:65')">
+                    {{ lang().ASSET_FAMILY }}
+                </label>                      
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button id='riCommonCriteriaDetailButton11' type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="lang().CANCEL" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 90px;">{{lang().CANCEL}}</div></button>
+            <button id='riCommonCriteriaDetailButton12' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="lang().OK" (click)="openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- SPC Criteria -->
+<div class="modal2" id="commonCriteriaSpcCritModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal-dialog modal-md" role="document" style="margin-top: 50px;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{lang().NEW_SPC_CRITERIA_CREATION}}</h5>
+        </div>
+        <div class="modal-body">
+            <table class="table table-borderless">
+                <tr>
+                    <th scope="row">{{lang().CRITERIA_SN}}</th>
+                    <td >{{domain.selectedListRow.spcCritSn}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().PART_NUMBER}}</th>
+                    <td >{{domain.selectedListRow.partNumber}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().PART_REVISION}}</th>
+                    <td>{{domain.selectedListRow.partRevision}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().OPERATION_CODE}}</th>
+                    <td>{{domain.selectedListRow.operationCode}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().CRITERIA}}</th>
+                    <td>{{domain.selectedListRow.critCode}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().CRITERIA_DESCRIPTION}}</th>
+                    <td >{{domain.selectedListRow.critDesc}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().CRITERIA_REVISION}}</th>
+                    <td >{{domain.selectedListRow.critRev}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().AQL}}</th>
+                    <td >{{domain.selectedListRow.aql}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().MEASUREMENT_REQUIRED_FIELD}}</th>
+                    <td >{{domain.selectedListRow.measurementReq}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().DATE_REVISED}}</th>
+                    <td >{{domain.selectedListRow.critDate}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().LOGIN_ID}}</th>
+                    <td >{{domain.selectedListRow.whoModified}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().MINIMUM}}</th>
+                    <td >{{domain.selectedListRow.specMin}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().TARGET}}</th>
+                    <td >{{domain.selectedListRow.target}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().MAXIMUM}}</th>
+                    <td >{{domain.selectedListRow.specMax}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().UNIT_OF_MEASURE}}</th>
+                    <td >{{domain.selectedListRow.units2}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().CHART_UCL_LCL}}</th>
+                    <td>N</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().CHART_TYPE}}</th>
+                    <td>X</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().CHART_SUBTYPE}}</th>
+                    <td>V</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{lang().MODULE_LINK}}</th>
+                    <td [attr.title]="lang().RECEIVING_INSPECTION" >RI</td>
+                </tr>
+            </table>
+        </div>
+        <div class="modal-footer">
+            <div class="row">
+                <div class="col-sm-11">
+                    <button id='riCommonCriteriaDetailButton13' type="button" class="btn btn-primary btn-md" data-dismiss="modal" [attr.title]="lang().OK">{{lang().CANCEL}}</button>
+                    <button id='riCommonCriteriaDetailButton14' type="button" class="btn btn-primary btn-md" (click)="createSpcCriteria()" data-dismiss="modal" [attr.title]="lang().OK">{{lang().OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- Custom Data Calculation Modal-->
+<div class="modal" id="customDataCalcModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal-dialog modal-md" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:60%;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class = "row">
+                <div class = "col-md-6">
+                    <label > {{lang().CUSTOM_DATA_CALCULATION}} </label>
+                </div>
+                <div class = "col-md-2"></div>
+                <div class = "col-mid-4">
+                    <button id='riCommonCriteriaDetailButton15' class="btn" title="New" (click)="addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button id='riCommonCriteriaDetailButton16' class="btn" title="Delete"  (click)="clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button id='riCommonCriteriaDetailButton17' class="btn" title="Save" [disabled]="!editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='riCommonCriteriaDetailButton18' class="btn" title="Cancel" [disabled]=" !editCustomDataRow" (mousedown)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button id='riCommonCriteriaDetailButton19' type="button" class="btn btn-primary center-block" [attr.title]="lang().OK " (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ lang().OK }}</div></button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                    <div class='col-xs-12'>
+                        <tip-grid #customDataCalcGrid
+                            [gridContainer]="customDataCalcGridContainer"
+                            [gridConfig]="customDataCalcGridConfig"
+                            [results]="customDataCalcGridData"
+                            [lang]="lang()">
+                        </tip-grid>
+                    </div>
+                </div>
+        </div>
+        <div class="modal-footer">
+        </div>
+    </div>
+</div>
+</div>
+
+<ng-template #assetNameEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="customEditField.assetName" disabled="true"></dx-text-box>
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openSearchOnTypeFindForm('show')"></i>
+    </div>
+</ng-template>
+
+<tip-asset-number-find-form  [lang]="lang()"
+(onOkClicked)="assetNumberFindFormGridClickOK($event)"
+*ngIf="assetNumberFindForm.componentLoaded"
+></tip-asset-number-find-form>
+
+<tip-asset-family-find-form  [lang]="lang()"
+(onOkClicked)="assetFamilyFindFormGridClickOK($event)"
+*ngIf="assetFamilyFindForm.componentLoaded">
+</tip-asset-family-find-form>
+
+<tip-info-drill-down [lang]="lang()"
+*ngIf="infoDrillDown.componentLoaded">
+</tip-info-drill-down>

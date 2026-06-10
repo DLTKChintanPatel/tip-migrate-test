@@ -5,7 +5,7 @@
             <div class="modal-header text-center">
                 <div class="center-text">
                     <h5 class="modal-title ">
-                        {{lang.VIEW_OVERRIDE}}
+                        {{lang()?.VIEW_OVERRIDE}}
                     </h5>
                 </div>
             </div>
@@ -14,7 +14,7 @@
                     <div class="col-md-12">
                             <tip-grid [gridContainer]="skillLevelOverrideListGridContainer" [gridConfig]="skillLevelOverrideListGridConfig"
                                 [results]="skillLevelOverrideListGridData" [stateGenericName]="skillLevelOverrideGenericName"
-                                 [lang]="lang">
+                                 [lang]="lang()">
                             </tip-grid>
                     </div>
                 </div>
@@ -22,15 +22,15 @@
                     <div class="col-md-12">
                         <tip-attachment-bar #skillLevelOverrideAttachment
                             [(settings)]="skillLevelOverrideAttachSettings"
-                            [vari] = "vari"
+                            [lang]="lang()"
                         ></tip-attachment-bar>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <div class="pull-right">
-                    <button id='tipSkillLevelOverrideButton1' type="button" class="btn btn-primary" (click)="okClicked()" [attr.title]="lang.OK">
-                        <div class="fixed-length" style="width: 30px;">{{lang.OK }}</div>
+                    <button id='tipSkillLevelOverrideButton1' type="button" class="btn btn-primary" (click)="okClicked()" [attr.title]="lang()?.OK">
+                        <div class="fixed-length" style="width: 30px;">{{lang()?.OK }}</div>
                     </button>
                 </div>
             </div>

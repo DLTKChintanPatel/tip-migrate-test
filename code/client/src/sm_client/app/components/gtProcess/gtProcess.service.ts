@@ -201,7 +201,7 @@ export class GtProcessService {
     }
 
     lockGtRecord(params: RecordLockingRequestDTO): Observable<RecordLockingResponseDTO> {
-        return this.angularDataService.lockRecord(params)
+        return this.angularDataService.lockRecordWithValue(params)
             .pipe(map(response => response.body));
     }
 }

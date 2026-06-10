@@ -87,7 +87,7 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
     loadTreeList(): void {
         this.convertStringToDateForListData([ "outDate", "dueDate", "calDueDate" ]);
         this.generateTree();
-        this.treeListConfig = this.getTreeListConfig(this.outToTransferService.getTreeListColumns(this.vari[0]));
+        this.treeListConfig = this.getTreeListConfig(this.outToTransferService.getTreeListColumns(this.lang()));
     }
 
     loadToolTypeStockRoomCombination(): void {

@@ -321,6 +321,7 @@ export interface NcTypeExtDTO extends BaseDTO {
     gageValidate?: string;
     lockGageCode?: string;
     forceReferenceDesig?: string;
+    requireRefDesig?: string;
     editProgramCodeWoReverse?: string;
     restrictTaskComplete?: string;
     reqAssignBeforeComplete?: string;
@@ -404,6 +405,8 @@ export interface NcTypeExtDTO extends BaseDTO {
     forceSalesOrderNum?: string;
     forceSalesOrderLineNum?: string;
     forceEndItemSn?: string;
+    reqApprRejectComment?: string;
+    reqApprRejectReason?: string;
     // Non DB fields
     isCommentRevised?: string;
     isAttachmentModified?: string;

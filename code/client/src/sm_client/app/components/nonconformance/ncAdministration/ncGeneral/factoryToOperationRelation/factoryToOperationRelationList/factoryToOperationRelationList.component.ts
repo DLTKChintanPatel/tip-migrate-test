@@ -24,7 +24,6 @@ export class FactoryToOperationRelationList extends BaseComponentController impl
     factoryToOperationRelationListService: FactoryToOperationRelationListService;
     domain: FactoryToOperationRelationDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralFactoryDataDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -41,8 +40,6 @@ export class FactoryToOperationRelationList extends BaseComponentController impl
 
         this.domain = factoryToOperationRelationDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -53,7 +50,7 @@ export class FactoryToOperationRelationList extends BaseComponentController impl
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralFactoryDataDTO, FactoryToOperationRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.factoryToOperationRelationListService.getListGridColumns(this.vari[0]), 
+            this.factoryToOperationRelationListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

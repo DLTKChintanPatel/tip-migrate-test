@@ -116,7 +116,6 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
 
     ngOnInit(): void {
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.caSupplierRecoveryPopupData = {};
         this.selectedRecord = {};
     }
@@ -540,7 +539,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
 
     getCaSupplierRecoveryPopUpGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.caSupplierRecoveryContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getCaSupplierRecoveryPopUpGridColumns(this.vari[0]);
+        gridConfig.columns = this.getCaSupplierRecoveryPopUpGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 250;
@@ -974,13 +973,33 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
 
     updateDmWhereUsedList(itemRemarks: boolean): void {
         if (itemRemarks) {
-            this.itemRemarksAttachmentComponent.settings.prevAttachGrp = this.itemRemarksAttachmentComponent.settings.attachmentGrp;
-            this.itemRemarksAttachmentComponent.settings.attachmentGrp = this.selectedRecord.itemAttachmentGrp;
-            TipAttachmentBarComponent.updateDmWhereUsedList([this.itemRemarksAttachmentComponent]);
+            const itemSettings = this.itemRemarksAttachmentComponent.settings();
+            this.itemRemarksAttachmentSettings = {
+                ...itemSettings,
+                prevAttachGrp: itemSettings.attachmentGrp,
+                attachmentGrp: this.selectedRecord.itemAttachmentGrp
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.itemRemarksAttachmentSettings],
+                this.itemRemarksAttachmentComponent.attachmentService,
+                this.itemRemarksAttachmentComponent.lang()
+            );
         } else {
-            this.summaryRemarksAttachmentComponent.settings.prevAttachGrp = this.summaryRemarksAttachmentComponent.settings.attachmentGrp;
-            this.summaryRemarksAttachmentComponent.settings.attachmentGrp = this.caSupplierRecoveryPopupData.summaryAttachmentGrp;
-            TipAttachmentBarComponent.updateDmWhereUsedList([this.summaryRemarksAttachmentComponent]);
+            const summarySettings = this.summaryRemarksAttachmentComponent.settings();
+            this.summaryRemarksAttachmentSettings = {
+                ...summarySettings,
+                prevAttachGrp: summarySettings.attachmentGrp,
+                attachmentGrp: this.caSupplierRecoveryPopupData.summaryAttachmentGrp
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.summaryRemarksAttachmentSettings],
+                this.summaryRemarksAttachmentComponent.attachmentService,
+                this.summaryRemarksAttachmentComponent.lang()
+            );
         }
     }
 }

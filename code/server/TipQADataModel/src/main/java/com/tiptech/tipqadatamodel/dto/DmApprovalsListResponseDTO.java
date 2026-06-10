@@ -2,11 +2,13 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.DmAppr;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
 
 import java.util.List;
 public class DmApprovalsListResponseDTO extends BaseDTO{
 
     private List<DmAppr> ApprovalsResponseDTO;
+    private DmDocument dmDocument;
 
     public List<DmAppr> getApprovalsResponseDTO() {
         return ApprovalsResponseDTO;
@@ -16,8 +18,16 @@ public class DmApprovalsListResponseDTO extends BaseDTO{
         this.ApprovalsResponseDTO = ApprovalsResponseDTO;
     }
 
+    public DmDocument getDmDocument() {
+        return dmDocument;
+    }
+
+    public void setDmDocument(DmDocument dmDocument) {
+        this.dmDocument = dmDocument;
+    }
+
     @Override
     public String toString() {
-        return "NcApprovalsListResponseDTO{" + "ApprovalsResponseDTO=" + ApprovalsResponseDTO + '}';
+        return "DmApprovalsListResponseDTO{" + "ApprovalsResponseDTO=" + ApprovalsResponseDTO + ", dmDocument=" + dmDocument + '}';
     }
 }

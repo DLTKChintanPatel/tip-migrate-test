@@ -253,8 +253,8 @@ public class MemoService {
 
     public static String preProcessRTFText(String rtfText) {
         rtfText = rtfText.replaceAll("\\\\viewkind[0-9]", "");
-        rtfText = rtfText.replaceAll("\\\\pard\\b", "\\\\ ");
-        rtfText = rtfText.replace("\\par", "\\line ");
+        rtfText = rtfText.replaceAll("\\\\pard\\b", "");
+        rtfText = rtfText.replaceAll("\\\\par(?!\\s*\\\\trowd)", "\\\\line ");
         return rtfText;
     }
     

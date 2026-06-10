@@ -5,7 +5,8 @@ import { SfeMaterialAllocationDTO } from '../dto/sfeMaterialAllocationDTO.model'
 import { CustomDataFieldDTO } from './customDataFieldDTO.model';
 export interface SFEWorkOrderListResponseDTO extends BaseDTO {
     list?: SfeWorkOrderDTO[];
-    customDataFields?: Map<String, CustomDataFieldDTO>;
+    customDataFields?: { [key: string]: CustomDataFieldDTO };
     workOrderBatchs?: WorkOrderOperationStepBatchDTO[];
     sfeMaterialAllocationList?: SfeMaterialAllocationDTO[];
+    totalCount?: number;
 }

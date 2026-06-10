@@ -14,7 +14,7 @@
                 [results]="failedCriteria" 
                 gridcanedit="sourceNcgridCanEdit"
                 [stateGenericName]= "sourceNCGenericName"
-                [lang]= "vari[0]"
+                [lang]= "lang()"
               >
                 </tip-grid>
             <!-- <div id="gridContainer" dx-data-grid="gridConfiguration"></div> -->
@@ -33,7 +33,7 @@
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_AN_NC_TYPE}}</h5>
+                    <h5 class="modal-title text-center">{{lang().PLEASE_SELECT_AN_NC_TYPE}}</h5>
                 </div>
                 <div class="modal-body">
                     <div class="row">
@@ -49,8 +49,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button id='sourceNcCriteriaSelectButton2' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button id='sourceNcCriteriaSelectButton3' type="button" class="btn-sm btn-primary" data-dismiss="modal" [hidden]="ncPwAdmin.allowDocumentCreation =='F'" (click)="ncTypeSelectOkClick()">{{vari[0].OK}}</button>
+                    <button id='sourceNcCriteriaSelectButton2' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
+                    <button id='sourceNcCriteriaSelectButton3' type="button" class="btn-sm btn-primary" data-dismiss="modal" [hidden]="ncPwAdmin.allowDocumentCreation =='F'" (click)="ncTypeSelectOkClick()">{{lang().OK}}</button>
                 </div>
             </div>
         </div>

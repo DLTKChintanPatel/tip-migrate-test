@@ -1,5 +1,4 @@
-'use strict';
-import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, signal, viewChild, effect } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,6 +15,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     selector: 'rsk-type-notifications-escalation',
 	templateUrl: './rskTypeEscalation.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -24,14 +24,19 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ],
 })
 export class RskTypeEscalationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
-    templateFindFormDataField: string;
+    readonly templateFindFormDataField = signal<string>('');
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
-    @ViewChild(NotificationTemplateFindFormComponent) set notificationTemplateFindFormInit(element: NotificationTemplateFindFormComponent) {
-        this.notificationTemplateFindForm.componentSetter(element);
-    }
+    private readonly notificationTemplateFindFormComponent = viewChild(NotificationTemplateFindFormComponent);
 
-    constructor(public rskTypeEscalationService: RskTypeEscalationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+    constructor(readonly rskTypeEscalationService: RskTypeEscalationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
         super("rskTypeEscalation", domain, rskTypeService, tipSharedService, router);
+
+        effect(() => {
+            const component = this.notificationTemplateFindFormComponent();
+            if (component) {
+                this.notificationTemplateFindForm.componentSetter(component);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -43,7 +48,7 @@ export class RskTypeEscalationComponent extends RskTypeCommonController implemen
     }
 
     openNotificationTemplateFindForm(dataField: string): void {
-        this.templateFindFormDataField = dataField;
+        this.templateFindFormDataField.set(dataField);
         this.notificationTemplateFindForm.loadComponent().then(element => {
             element.showFindForm(false);
         });
@@ -51,8 +56,10 @@ export class RskTypeEscalationComponent extends RskTypeCommonController implemen
 
     notificationTemplateGridClickOK(template: NotificationTemplateFindFormEvent): void {
         if (template) {
-            this.domain.currentSelectedRecord[this.templateFindFormDataField] = template.description;
+            const currentRecord = this.domain.getCurrentSelectedRecord();
+            const updatedRecord = {...currentRecord, [this.templateFindFormDataField()]: template.description};
+            this.domain.setCurrentSelectedRecord(updatedRecord);
             this.dataModified();
         }
     }
-}// Missing CommonModule export
+}

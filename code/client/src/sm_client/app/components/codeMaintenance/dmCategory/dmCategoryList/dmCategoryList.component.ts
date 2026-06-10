@@ -25,7 +25,6 @@ export class DmCategoryList extends BaseComponentController implements OnInit, O
     dmCategoryListService: DmCategoryListService;
     domain: DmCategoryDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<DmCategory> = {};
     messageDialogBoxService: MessageDialogBoxService;
 
@@ -42,7 +41,6 @@ export class DmCategoryList extends BaseComponentController implements OnInit, O
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_CATEGORY_GRID_GENERIC_NAME;
         this.domain = dmCategoryDomain;
         this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -52,7 +50,7 @@ export class DmCategoryList extends BaseComponentController implements OnInit, O
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<DmCategory, DmCategoryDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.dmCategoryListService.getListGridColumns(this.vari[0]),
+            this.dmCategoryListService.getListGridColumns(this.lang()),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

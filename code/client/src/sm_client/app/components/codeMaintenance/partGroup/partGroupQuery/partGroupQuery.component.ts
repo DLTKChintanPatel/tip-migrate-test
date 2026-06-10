@@ -29,7 +29,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class PartGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
     partGroupQueryService: PartGroupQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;    
@@ -42,7 +41,6 @@ export class PartGroupQuery extends BaseComponentController implements OnInit, O
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = partGroupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

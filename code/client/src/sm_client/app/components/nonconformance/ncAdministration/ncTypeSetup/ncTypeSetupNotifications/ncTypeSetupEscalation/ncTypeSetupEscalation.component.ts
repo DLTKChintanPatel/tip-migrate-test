@@ -44,10 +44,6 @@ export class NcTypeSetupEscalation extends NcTypeSetupCommonController implement
         this.moduleType = "NC";
         this.templateFindFormDataField = "";
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
-
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
         });

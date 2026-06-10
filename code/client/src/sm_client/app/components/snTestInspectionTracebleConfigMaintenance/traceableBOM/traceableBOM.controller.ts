@@ -145,7 +145,7 @@ export class TraceableBOMCommonController extends BaseComponentController {
 
             return this.traceableBOMService.getTraceableConfiguration(params).subscribe(data => {
                 if (data.message) {
-                    const message = this.vari[0][data.message] || data.message;
+                    const message = this.lang()[data.message] || data.message;
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     Object.assign(this.domain.currentSelectedRecord, data.upperLevel);

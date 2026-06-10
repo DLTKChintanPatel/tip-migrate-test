@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,7 +26,7 @@ import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGr
 })
 
 export class ApprovalIdsComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() fromModuleScreen: string;
     @Input() isApproval: boolean;
     @Output() onOkClicked= new EventEmitter<any[]>();
@@ -71,42 +71,42 @@ export class ApprovalIdsComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   this.lang.LOGIN_ID,
+                "caption":   this.lang()?.LOGIN_ID,
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstname',
-                "caption":   this.lang.FIRST_NAME,
+                "caption":   this.lang()?.FIRST_NAME,
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastname',
-                "caption":   this.lang.LAST_NAME,
+                "caption":   this.lang()?.LAST_NAME,
             },
             {
                 "alignment": 'center',
                 "dataField": 'personnelTitle',
-                "caption":   this.lang.PERSONNEL_TITLE,
+                "caption":   this.lang()?.PERSONNEL_TITLE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'phone',
-                "caption":   this.lang.TELEPHONE_NUMBER,
+                "caption":   this.lang()?.TELEPHONE_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'phoneExtension',
-                "caption":   this.lang.TELEPHONE_NUMBER_EXTENSION,
+                "caption":   this.lang()?.TELEPHONE_NUMBER_EXTENSION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'email',
-                "caption":   this.lang.EMAIL,
+                "caption":   this.lang()?.EMAIL,
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption":   this.lang()?.BUSINESS_UNIT,
             }
     ];
 
@@ -138,7 +138,7 @@ export class ApprovalIdsComponent implements OnInit {
             };
             this.angularDataService.getApprGroupsIds(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.gridInfo.gridData = data.approvalGroupRelOverview;

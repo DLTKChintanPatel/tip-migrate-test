@@ -29,7 +29,6 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
 export class ApqProcessReportType extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy{
     apqProcessReportTypeService: ApqProcessReportTypeService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ApqProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -44,7 +43,6 @@ export class ApqProcessReportType extends ApqProcessReportTypeCommonController i
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.apqProcessReportTypeService = apqProcessReportTypeService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -150,7 +148,7 @@ export class ApqProcessReportType extends ApqProcessReportTypeCommonController i
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_TYPE_WITH_RELATIONS_CONFIRM;
+        this.warningMessage = this.lang().DELETE_TYPE_WITH_RELATIONS_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

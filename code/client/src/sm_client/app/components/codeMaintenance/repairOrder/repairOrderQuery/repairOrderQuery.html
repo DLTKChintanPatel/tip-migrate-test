@@ -1,26 +1,26 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].REPAIR_NUMBER}}</label>
+                    <label class="wrap-lablel">{{lang().REPAIR_NUMBER}}</label>
                     <input id='repairOrderQuery1' type="text" maxlength="30" class="form-control" [(ngModel)]="domain.queryData.repairNumber"
-                    capitalize="true" name="repairNumber" autocomplete="off" (focus)="helpModalListener(vari[0].REPAIR_NUMBER, 'Repair_Number_Order', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:1')" >
+                    capitalize="true" name="repairNumber" autocomplete="off" (focus)="helpModalListener(lang().REPAIR_NUMBER, 'Repair_Number_Order', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:1')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].PART_NUMBER}}</label>
+                    <label class="wrap-lablel">{{lang().PART_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" maxlength="50" class="form-control input" id="partNumberInput" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" capitalize="true" name="partNumber" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:2')" >
+                        (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:2')" >
                         <datalist id="partNumberMRUList">
                             <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
                         </datalist>
@@ -34,37 +34,37 @@
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].PART_REVISION}}</label>
+                    <label class="wrap-lablel">{{lang().PART_REVISION}}</label>
                     <input id='repairOrderQuery2' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.partRevision" capitalize="true" name="partRevision" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:3')" >
+                    (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:3')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].SERIAL_NUMBER}}</label>
+                    <label class="wrap-lablel">{{lang().SERIAL_NUMBER}}</label>
                     <input id='repairOrderQuery3' type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.serialNumber" capitalize="true" name="serialNumber" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:4')" >
+                    (focus)="helpModalListener(lang().SERIAL_NUMBER, 'Serial_Number_Global', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:4')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].PROBLEM_DESCRIPTION}}</label>
+                    <label class="wrap-lablel">{{lang().PROBLEM_DESCRIPTION}}</label>
                     <input id='repairOrderQuery4' type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.problemDescription" capitalize="true" name="problemDescription" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].PROBLEM_DESCRIPTION, 'Description', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:5')" >
+                    (focus)="helpModalListener(lang().PROBLEM_DESCRIPTION, 'Description', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:5')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].CUSTOMER_NUMBER}}</label>
+                    <label class="wrap-lablel">{{lang().CUSTOMER_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input id='repairOrderQuery5' type="text" maxlength="50" class="form-control input" list="customerNumberMRUList" [(ngModel)]="domain.queryData.customerNumber" [disabled]="userData.restrictCustomer"
-                        capitalize="true" name="customerNumber" autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER_NUMBER, 'Customer', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:6')" >
+                        capitalize="true" name="customerNumber" autocomplete="off" (focus)="helpModalListener(lang().CUSTOMER_NUMBER, 'Customer', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:6')" >
                         <datalist id="customerNumberMRUList">
                             <option *ngFor="let mruData of domain.customerNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
                         </datalist>
@@ -78,31 +78,31 @@
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].SERVICE_REQUEST_NUMBER}}</label>
+                    <label class="wrap-lablel">{{lang().SERVICE_REQUEST_NUMBER}}</label>
                     <input id='repairOrderQuery6' type="text" maxlength="64" class="form-control" [(ngModel)]="domain.queryData.serviceRequestNumber" capitalize="true" name="serviceRequestNumber" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].SERVICE_REQUEST_NUMBER, 'Service_Request_Number', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:7')" >
+                    (focus)="helpModalListener(lang().SERVICE_REQUEST_NUMBER, 'Service_Request_Number', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:7')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].REQUEST_TYPE}}</label>
+                    <label class="wrap-lablel">{{lang().REQUEST_TYPE}}</label>
                     <input id='repairOrderQuery7' type="text" maxlength="90" class="form-control" [(ngModel)]="domain.queryData.requestType" capitalize="true" name="requestType" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].REQUEST_TYPE, 'Request_Type', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:8')" >
+                    (focus)="helpModalListener(lang().REQUEST_TYPE, 'Request_Type', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:8')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].DATE_CREATED}}</label>
+                    <label class="wrap-lablel">{{lang().DATE_CREATED}}</label>
                     <tip-date-field
                         type="datetime"
                         inputId="repairOrderQuery8"
                         className="form-control"
                         [(value)]="domain.queryData.dateCreated"
-                        (onFocusIn)="helpModalListener(vari[0].DATE_CREATED, 'Date_Created', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:9')">
+                        (onFocusIn)="helpModalListener(lang().DATE_CREATED, 'Date_Created', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:9')">
                     </tip-date-field>
                 </div>
             </div>
@@ -110,13 +110,13 @@
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].DATE_CLOSED}}</label>
+                    <label class="wrap-lablel">{{lang().DATE_CLOSED}}</label>
                     <tip-date-field
                         type="datetime"
                         inputId="repairOrderQuery9"
                         className="form-control"
                         [(value)]="domain.queryData.dateClosed"
-                        (onFocusIn)="helpModalListener(vari[0].DATE_CLOSED, 'Date_Closed', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:10')">
+                        (onFocusIn)="helpModalListener(lang().DATE_CLOSED, 'Date_Closed', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:10')">
                     </tip-date-field>
                 </div>
             </div>
@@ -124,13 +124,13 @@
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].RESOLVE_BY_DATE}}</label>
+                    <label class="wrap-lablel">{{lang().RESOLVE_BY_DATE}}</label>
                     <tip-date-field
                         type="datetime"
                         inputId="repairOrderQuery10"
                         className="form-control"
                         [(value)]="domain.queryData.resolveByDate"
-                        (onFocusIn)="helpModalListener(vari[0].RESOLVE_BY_DATE, 'Resolve_By_Date', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:11')">
+                        (onFocusIn)="helpModalListener(lang().RESOLVE_BY_DATE, 'Resolve_By_Date', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:11')">
                     </tip-date-field>
                 </div>
             </div>
@@ -138,13 +138,13 @@
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].PROMISE_DATE}}</label>
+                    <label class="wrap-lablel">{{lang().PROMISE_DATE}}</label>
                     <tip-date-field
                         type="datetime"
                         inputId="repairOrderQuery11"
                         className="form-control"
                         [(value)]="domain.queryData.promiseDate"
-                        (onFocusIn)="helpModalListener(vari[0].PROMISE_DATE, 'Promise_Date', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:12')">
+                        (onFocusIn)="helpModalListener(lang().PROMISE_DATE, 'Promise_Date', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:12')">
                     </tip-date-field>
                 </div>
             </div>
@@ -152,45 +152,45 @@
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].UNIT_OF_MEASURE}}</label>
+                    <label class="wrap-lablel">{{lang().UNIT_OF_MEASURE}}</label>
                     <input id='repairOrderQuery12' type="text" maxlength="3" class="form-control" [(ngModel)]="domain.queryData.unitOfMeasure" name="unitOfMeasure" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:13')" >
+                    (focus)="helpModalListener(lang().UNIT_OF_MEASURE, 'Unit_of_Measure', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:13')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].QUANTITY}}</label>
+                    <label class="wrap-lablel">{{lang().QUANTITY}}</label>
                     <input id='repairOrderQuery13' type="text" validate-number class="form-control" makeValidFloatingPointData [integerLen]="10" [floatLen]="4" [(ngModel)]="domain.queryData.quantity"
-                    (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:14')" >
+                    (focus)="helpModalListener(lang().QUANTITY, 'Quantity', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:14')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].QUANTITY_RECEIVED}}</label>
+                    <label class="wrap-lablel">{{lang().QUANTITY_RECEIVED}}</label>
                     <input id='repairOrderQuery14' type="text" validate-number class="form-control" makeValidFloatingPointData [integerLen]="10" [floatLen]="4" [(ngModel)]="domain.queryData.qtyReceived"
-                    (focus)="helpModalListener(vari[0].QUANTITY_RECEIVED, 'Quantity_Received', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:15')" >
+                    (focus)="helpModalListener(lang().QUANTITY_RECEIVED, 'Quantity_Received', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:15')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].QUANTITY_SHIPPED}}</label>
+                    <label class="wrap-lablel">{{lang().QUANTITY_SHIPPED}}</label>
                     <input id='repairOrderQuery15' type="text" validate-number class="form-control" makeValidFloatingPointData [integerLen]="10" [floatLen]="4" [(ngModel)]="domain.queryData.qtyShipped"
-                    (focus)="helpModalListener(vari[0].QUANTITY_SHIPPED, 'Quantity_Shipped', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:16')" >
+                    (focus)="helpModalListener(lang().QUANTITY_SHIPPED, 'Quantity_Shipped', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:16')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].QUANTITY_IN_WIP}}</label>
+                    <label class="wrap-lablel">{{lang().QUANTITY_IN_WIP}}</label>
                     <input id='repairOrderQuery16' type="text" validate-number class="form-control" makeValidFloatingPointData [integerLen]="10" [floatLen]="4" [(ngModel)]="domain.queryData.qtyInWip"
-                    (focus)="helpModalListener(vari[0].QUANTITY_IN_WIP, 'Quantity_WIP', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:17')" >
+                    (focus)="helpModalListener(lang().QUANTITY_IN_WIP, 'Quantity_WIP', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:17')" >
                 </div>
             </div>
         </div>
@@ -198,5 +198,5 @@
     
 </tip-code-maintenance-query>
 
-<tip-part-number-find-form [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-customer-find-form [lang]="vari[0]" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-customer-find-form [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>

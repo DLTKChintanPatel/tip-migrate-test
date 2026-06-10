@@ -1,5 +1,4 @@
-'use strict';
-import { OnInit, OnDestroy, Component } from '@angular/core';
+import { OnInit, OnDestroy, Component, ChangeDetectionStrategy, signal, computed } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -19,28 +18,28 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         TipAttributeDirectivesModule
     ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RskTypeActivationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
-    nmpOptions: { id: string; name: string; }[];
+    readonly nmpOptions = computed(() => [
+        {
+            "id":   'N',
+            "name": this.lang().NMP_NO_MESSAGE
+        }, {
+            "id":   'M',
+            "name": this.lang().NMP_MESSAGE
+        }, {
+            "id":   'P',
+            "name": this.lang().NMP_PREVENT
+        }
+    ]);
 
-    constructor(public rskTypeActivationService: RskTypeActivationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+    constructor(readonly rskTypeActivationService: RskTypeActivationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
         super("rskTypeActivation", domain, rskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.nmpOptions = [
-            {
-                "id":   'N',
-                "name": this.vari[0].NMP_NO_MESSAGE
-            }, {
-                "id":   'M',
-                "name": this.vari[0].NMP_MESSAGE
-            }, {
-                "id":   'P',
-                "name": this.vari[0].NMP_PREVENT
-            }
-        ];
     }
 
     ngOnDestroy(): void {
@@ -48,8 +47,10 @@ export class RskTypeActivationComponent extends RskTypeCommonController implemen
     }
 
     validateSpecifiedRatio () {
-        if (!this.domain.currentSelectedRecord.riskPrioritySpecRatio) {
-            this.domain.currentSelectedRecord.riskPrioritySpecRatio = 0;
+        const currentRecord = this.domain.getCurrentSelectedRecord();
+        if (!currentRecord.riskPrioritySpecRatio) {
+            const updatedRecord = {...currentRecord, riskPrioritySpecRatio: 0};
+            this.domain.setCurrentSelectedRecord(updatedRecord);
         }
     }
 }

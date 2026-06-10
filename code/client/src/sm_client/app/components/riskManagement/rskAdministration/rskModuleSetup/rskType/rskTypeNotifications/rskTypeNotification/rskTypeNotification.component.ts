@@ -1,5 +1,4 @@
-'use strict';
-import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, viewChild, effect } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,6 +15,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     selector: 'rsk-type-notifications-notification',
 	templateUrl: './rskTypeNotification.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -25,12 +25,17 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 })
 export class RskTypeNotificationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
-    @ViewChild(NotificationTemplateFindFormComponent) set notificationTemplateFindFormInit(element: NotificationTemplateFindFormComponent) {
-        this.notificationTemplateFindForm.componentSetter(element);
-    }
+    private readonly notificationTemplateFindFormComponent = viewChild(NotificationTemplateFindFormComponent);
 
-    constructor(public rskTypeNotificationService: RskTypeNotificationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+    constructor(readonly rskTypeNotificationService: RskTypeNotificationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
         super("rskTypeNotification", domain, rskTypeService, tipSharedService, router);
+
+        effect(() => {
+            const component = this.notificationTemplateFindFormComponent();
+            if (component) {
+                this.notificationTemplateFindForm.componentSetter(component);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -49,8 +54,10 @@ export class RskTypeNotificationComponent extends RskTypeCommonController implem
 
     notificationTemplateGridClickOK(template: NotificationTemplateFindFormEvent): void {
         if (template) {
-            this.domain.currentSelectedRecord.notifiTempltReassigned = template.description;
+            const currentRecord = this.domain.getCurrentSelectedRecord();
+            const updatedRecord = {...currentRecord, notifiTempltReassigned: template.description};
+            this.domain.setCurrentSelectedRecord(updatedRecord);
             this.dataModified();
         }
     }
-}// Missing CommonModule export
+}

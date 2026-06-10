@@ -3,31 +3,31 @@
     <div class="white-bk" id="ipInspectIdentId">
         <div class="row col-sm-12">
             <div class="form-group col-md-4">
-                <label>{{vari[0].DATE_REVISED}}</label>
-                <input id='ipMainIdent1' type="text" class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.dateModified"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed')"/>
+                <label>{{lang().DATE_REVISED}}</label>
+                <input id='ipMainIdent1' type="text" class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.dateModified"  name="none" autocomplete="off" (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed')"/>
             </div>
             <div class="form-group  col-md-4">
-                <label>{{vari[0].REVISED_BY}}</label>
+                <label>{{lang().REVISED_BY}}</label>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input id='ipMainIdent2' type="text" class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.whoModified"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By')"/>
-                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(domain.inspectDetails.ipRec.whoModified, vari[0].REVISED_BY, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                        <input id='ipMainIdent2' type="text" class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.whoModified"  name="none" autocomplete="off" (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By')"/>
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(domain.inspectDetails.ipRec.whoModified, lang().REVISED_BY, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                 </div>
             </div>
             <div class="form-group col-md-2">
-                <label>{{vari[0].REVISION}}</label>
-                <input id='ipMainIdent3' type="number" class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.revision" (focus)="helpModalListener(vari[0].REVISION, 'Revision')"/>
+                <label>{{lang().REVISION}}</label>
+                <input id='ipMainIdent3' type="number" class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.revision" (focus)="helpModalListener(lang().REVISION, 'Revision')"/>
             </div>
             <div class="form-group col-md-2">
-                <button id='ipMainIdentButton1' class="btn btn-md btn-primary"  attr.title="{{vari[0].AUDIT_TRAIL}}" 
+                <button id='ipMainIdentButton1' class="btn btn-md btn-primary"  attr.title="{{lang().AUDIT_TRAIL}}" 
                         [disabled]="domain.createIP" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"  
-                        (click)="showAuditTrail()" style="margin-top:25px">{{vari[0].AUDIT_TRAIL}}</button>
+                        (click)="showAuditTrail()" style="margin-top:25px">{{lang().AUDIT_TRAIL}}</button>
             </div>
         </div>
         <div>
             <div class="div-display-inline">
-                <button id='ipMainIdentButton2' class="btn btn-md btn-primary" (click)="inpspectionIdentProcessCodeModal()">{{vari[0].PROCESS_CODES}}</button>
+                <button id='ipMainIdentButton2' class="btn btn-md btn-primary" (click)="inpspectionIdentProcessCodeModal()">{{lang().PROCESS_CODES}}</button>
             </div>
         </div>
         <div id="ipInspectIdentParentId" class="white-bk">
@@ -40,7 +40,7 @@
 
            <div *ngFor="let element of criticalView">
             <div [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}" *ngIf="element.isVisible" >
-                <tip-qa-ui [lang]="vari[0]" 
+                <tip-qa-ui [lang]="lang()" 
                 [element]="element" 
                 *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
 
@@ -62,7 +62,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='ipMainIdentButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='ipMainIdentButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"><div class="fixed-length" style="width: 30px;">{{lang().OK }}</div></button>
             </div>
         </div>
     </div>
@@ -76,8 +76,8 @@
                 {{ipInspectYesNoMessage}}
             </div>
             <div class="modal-footer">
-                <button id='ipMainIdentButton4' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button id='ipMainIdentButton5' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button id='ipMainIdentButton4' type="button" class="btn btn-default"  attr.title="{{lang().YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ lang().YES}}</div></button>
+                <button id='ipMainIdentButton5' type="button" class="btn btn-primary" attr.title="{{lang().NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{lang().NO}}</div></button>
             </div>
         </div>
     </div>
@@ -85,23 +85,23 @@
 
 
 <!-- Audit Trail modal -->
-<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
+<tip-audit-trail [lang]="lang()" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
 
 <!-- Process Code -->
 <div class="modal2" id="inspectionIdentProcessCodeModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vari[0].INSPECTION_PROCESS_CODE}}</h5>
+                <h5 class="modal-title">{{lang().INSPECTION_PROCESS_CODE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <button id='ipMainIdentButton6' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.readOnly || processCodeEditing" (click)="openProcessCodeGridFindForm()">
+                            <button id='ipMainIdentButton6' class="btn" attr.title="{{lang().NEW}}" [disabled]="domain.readOnly || processCodeEditing" (click)="openProcessCodeGridFindForm()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
-                            <button id='ipMainIdentButton7' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.readOnly || processCodeEditing" (click)="removeProcessCode()">
+                            <button id='ipMainIdentButton7' class="btn" attr.title="{{lang().DELETE}}" [disabled]="domain.readOnly || processCodeEditing" (click)="removeProcessCode()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
                         </div>
@@ -116,32 +116,32 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ipMainIdentButton8' type="button" class="btn btn-primary" [disabled]="processCodeEditing" data-dismiss="modal" >{{vari[0].OK}}</button>
+                <button id='ipMainIdentButton8' type="button" class="btn btn-primary" [disabled]="processCodeEditing" data-dismiss="modal" >{{lang().OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
 
-<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
-<tip-program-find-form [lang]="vari[0]" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
-<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-commodity-find-form [lang]="vari[0]" *ngIf="commodityFindForm.componentLoaded" (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>
-<tip-part-group-find-form [lang]="vari[0]" *ngIf="partGroupFindForm.componentLoaded" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>
-<tip-product-group-find-form [lang]="vari[0]" *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
-<tip-product-sub-group-find-form [lang]="vari[0]" *ngIf="productSubGroupFindForm.componentLoaded" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
-<tip-project-find-form [lang]="vari[0]" *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)" ></tip-project-find-form>
-<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)" ></tip-work-order-find-form>
-<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)" ></tip-contract-find-form>
-<tip-work-center-find-form [lang]="vari[0]" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)" ></tip-work-center-find-form>
-<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)" ></tip-customer-find-form>
-<tip-process-find-form [lang]="vari[0]" *ngIf="processCodeFindForm.componentLoaded" (onOkClicked)="processCodeFindFormGridClickOK($event)" ></tip-process-find-form>
-<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)" ></tip-supplier-find-form>
-<tip-fracas-identifier-find-form [lang]="vari[0]" *ngIf="fracasIdentifierFindForm.componentLoaded" (onOkClicked)="fracasIdentifierFindFormGridClickOK($event)" ></tip-fracas-identifier-find-form>
-<tip-part-criticality-find-form [lang]="vari[0]" *ngIf="partCriticalityFindForm.componentLoaded" (onOkClicked)="partCriticalityFindFormGridClickOK($event)" ></tip-part-criticality-find-form>
-<tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" [lookupParams]="lookUpParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
-<tip-factory-find-form [lang]="vari[0]" *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
-<tip-location-find-form [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded" moduleType="IP" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+<tip-program-find-form [lang]="lang()" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-part-number-find-form [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-commodity-find-form [lang]="lang()" *ngIf="commodityFindForm.componentLoaded" (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>
+<tip-part-group-find-form [lang]="lang()" *ngIf="partGroupFindForm.componentLoaded" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>
+<tip-product-group-find-form [lang]="lang()" *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
+<tip-product-sub-group-find-form [lang]="lang()" *ngIf="productSubGroupFindForm.componentLoaded" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
+<tip-project-find-form [lang]="lang()" *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)" ></tip-project-find-form>
+<tip-work-order-find-form [lang]="lang()" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)" ></tip-work-order-find-form>
+<tip-contract-find-form [lang]="lang()" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)" ></tip-contract-find-form>
+<tip-work-center-find-form [lang]="lang()" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)" ></tip-work-center-find-form>
+<tip-customer-find-form [lang]="lang()" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)" ></tip-customer-find-form>
+<tip-process-find-form [lang]="lang()" *ngIf="processCodeFindForm.componentLoaded" (onOkClicked)="processCodeFindFormGridClickOK($event)" ></tip-process-find-form>
+<tip-supplier-find-form [lang]="lang()" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)" ></tip-supplier-find-form>
+<tip-fracas-identifier-find-form [lang]="lang()" *ngIf="fracasIdentifierFindForm.componentLoaded" (onOkClicked)="fracasIdentifierFindFormGridClickOK($event)" ></tip-fracas-identifier-find-form>
+<tip-part-criticality-find-form [lang]="lang()" *ngIf="partCriticalityFindForm.componentLoaded" (onOkClicked)="partCriticalityFindFormGridClickOK($event)" ></tip-part-criticality-find-form>
+<tip-operation-find-form [lang]="lang()" *ngIf="operationFindForm.componentLoaded" [lookupParams]="lookUpParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-factory-find-form [lang]="lang()" *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+<tip-location-find-form [lang]="lang()" *ngIf="locationFindForm.componentLoaded" moduleType="IP" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
 

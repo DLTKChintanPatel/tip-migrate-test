@@ -50,6 +50,13 @@ public class TcmInventoryMassUpdateRespObj {
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfInvManRecShi;
     private String shelfLifeCalcDateType;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date lifeLimitExpDate;
+    private Long handlingLifeMinutes;
+    private Long mechanicalLifeMinutes;
+    private Long stagingLifeMinutes;
+    private Long accumulatedTime;
 
 
     public String getInventoryItemNumber() {
@@ -194,5 +201,45 @@ public class TcmInventoryMassUpdateRespObj {
 
     public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
         this.shelfLifeCalcDateType = shelfLifeCalcDateType;
+    }
+
+    public Date getLifeLimitExpDate() {
+        return lifeLimitExpDate;
+    }
+
+    public void setLifeLimitExpDate(Date lifeLimitExpDate) {
+        this.lifeLimitExpDate = lifeLimitExpDate;
+    }
+
+    public Long getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(Long handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public Long getMechanicalLifeMinutes() {
+        return mechanicalLifeMinutes;
+    }
+
+    public void setMechanicalLifeMinutes(Long mechanicalLifeMinutes) {
+        this.mechanicalLifeMinutes = mechanicalLifeMinutes;
+    }
+
+    public Long getStagingLifeMinutes() {
+        return stagingLifeMinutes;
+    }
+
+    public void setStagingLifeMinutes(Long stagingLifeMinutes) {
+        this.stagingLifeMinutes = stagingLifeMinutes;
+    }
+
+    public Long getAccumulatedTime() {
+        return accumulatedTime;
+    }
+
+    public void setAccumulatedTime(Long accumulatedTime) {
+        this.accumulatedTime = accumulatedTime;
     }
 }

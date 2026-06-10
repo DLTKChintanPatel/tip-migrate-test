@@ -25,7 +25,6 @@ export class ManufacturerSiteList extends BaseComponentController implements OnI
     manufacturerSiteListService: ManufacturerSiteListService;
     domain: ManufacturerSiteDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<ChManufacturerSite> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -41,8 +40,6 @@ export class ManufacturerSiteList extends BaseComponentController implements OnI
 
         this.domain = manufacturerSiteDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -52,7 +49,7 @@ export class ManufacturerSiteList extends BaseComponentController implements OnI
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ChManufacturerSite, ManufacturerSiteDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.manufacturerSiteListService.getListGridColumns(this.vari[0]), 
+            this.manufacturerSiteListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

@@ -46,7 +46,6 @@ import { CommonModule } from '@angular/common';
   })
 export class AmSpecificCriteria extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AmSpecificCriteriaDomain;
     navigationService: NavigationService;
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
@@ -67,7 +66,6 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
         this.domain = amSpecificCriteriaDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -81,8 +79,8 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].SPECIFIC_CRITERIA);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().SPECIFIC_CRITERIA);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -109,7 +107,7 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
         this.amSpecificCriteriaService.updateAmSpecificCriteria(params)
             .subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();
@@ -171,7 +169,7 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
     }
 
     drilldownPartNumber (partNumber: string) {
-        this.infoDrilldown.viewInfoDrilldown( partNumber, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER );
+        this.infoDrilldown.viewInfoDrilldown( partNumber, this.lang().PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER );
     }
 
     openProcessFindForm() {

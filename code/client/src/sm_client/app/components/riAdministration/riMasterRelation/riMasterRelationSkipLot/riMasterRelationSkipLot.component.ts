@@ -36,7 +36,6 @@ export class RiMasterRelationSkipLot extends RiMasterRelationCommonController im
     angularDataService: AngularDataService;
     domain: RiMasterRelationDomain;
     navigationService: NavigationService;
-    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild('historyDataGrid') historyDataGrid: GridComponent;
@@ -81,7 +80,7 @@ export class RiMasterRelationSkipLot extends RiMasterRelationCommonController im
         };
         this.riMasterRelationSkipLotService.getRiSkipLotHistoryList(params).subscribe(data =>{
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.skipLotHistoryListGridConfig = this.skipLotHistoryListGetGridConfig();
@@ -93,7 +92,7 @@ export class RiMasterRelationSkipLot extends RiMasterRelationCommonController im
 
     skipLotHistoryListGetGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.auditRiMasterRelationSkipLotGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.riMasterRelationSkipLotService.getSkipLotAuditGridColumns(this.vari[0]);
+        gridConfig.columns = this.riMasterRelationSkipLotService.getSkipLotAuditGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;

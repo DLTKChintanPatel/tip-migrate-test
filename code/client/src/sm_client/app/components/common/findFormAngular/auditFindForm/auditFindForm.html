@@ -1,15 +1,15 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="{{lang.FIND_AUDIT_TYPE}}" >
+<find-form [lang]="lang()"  modalTitle="{{lang()?.FIND_AUDIT_TYPE}}" >
 
     <div query (keyup)="$event.keyCode == 13 && findAudits()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="auditGridClickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="auditGridClickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="findAudits()" >
         </find-form-button-row>
         <br>
 
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.SEQUENCE_NUMBER}}</label>
+                <label>{{lang()?.SEQUENCE_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='auditFindForm1' type="text" validate-number class="form-control input-sm uppercase"
@@ -18,7 +18,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.SUPPLIER}}</label>
+                <label>{{lang()?.SUPPLIER}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='auditFindForm2' type="text" capitalize="true" class="form-control input-sm" list="auditSupplierMRUList"
@@ -33,7 +33,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.FACTORY_CODE}}</label>
+                <label>{{lang()?.FACTORY_CODE}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='auditFindForm3' type="text" capitalize="true" class="form-control input-sm"
@@ -45,7 +45,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.LOCATION_CODE}}</label>
+                <label>{{lang()?.LOCATION_CODE}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='auditFindForm4' type="text" capitalize="true" class="form-control input-sm"
@@ -57,7 +57,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.DATE_STARTED_FROM}}</label>
+                <label>{{lang()?.DATE_STARTED_FROM}}</label>
             </div>
             <div class="col-sm-9">
                 <tip-date-field
@@ -69,7 +69,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.DATE_STARTED_TO}}</label>
+                <label>{{lang()?.DATE_STARTED_TO}}</label>
             </div>
             <div class="col-sm-9">
                 <tip-date-field
@@ -81,7 +81,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.DATE_COMPLETED_FROM}}</label>
+                <label>{{lang()?.DATE_COMPLETED_FROM}}</label>
             </div>
             <div class="col-sm-9">
                 <tip-date-field
@@ -93,7 +93,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.DATE_COMPLETED_TO}}</label>
+                <label>{{lang()?.DATE_COMPLETED_TO}}</label>
             </div>
             <div class="col-sm-9">
                 <tip-date-field
@@ -105,7 +105,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.DATE_MODIFIED_FROM}}</label>
+                <label>{{lang()?.DATE_MODIFIED_FROM}}</label>
             </div>
             <div class="col-sm-9">
                 <tip-date-field
@@ -117,7 +117,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.DATE_MODIFIED_TO}}</label>
+                <label>{{lang()?.DATE_MODIFIED_TO}}</label>
             </div>
             <div class="col-sm-9">
                 <tip-date-field
@@ -129,7 +129,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.CUSTOMER}}</label>
+                <label>{{lang()?.CUSTOMER}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='auditFindForm11' type="text" capitalize="true" class="form-control input-sm"
@@ -141,7 +141,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.PROGRAM_CODE}}</label>
+                <label>{{lang()?.PROGRAM_CODE}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='auditFindForm12' type="text" capitalize="true" class="form-control input-sm"
@@ -153,7 +153,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.PROJECT}}</label>
+                <label>{{lang()?.PROJECT}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='auditFindForm13' type="text" capitalize="true" class="form-control input-sm"
@@ -165,7 +165,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.PART_NUMBER}}</label>
+                <label>{{lang()?.PART_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='auditFindForm14' type="text" capitalize="true" class="form-control input-sm" list="auditPartNumberMRUList"
@@ -180,7 +180,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.PART_GROUP}}</label>
+                <label>{{lang()?.PART_GROUP}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='auditFindForm15' type="text" capitalize="true" class="form-control input-sm" list="commodityMRUList"
@@ -192,7 +192,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.COMMODITY_CODE}}</label>
+                <label>{{lang()?.COMMODITY_CODE}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='auditFindForm16' type="text" capitalize="true" class="form-control input-sm" list="commodityMRUList"
@@ -209,47 +209,47 @@
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && clickAuditOkFunction()">
-        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="auditGridClickCancel()"
+        <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="auditGridClickCancel()"
             (onOkClicked)="clickAuditOkFunction()">
         </find-form-button-row>
-        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-grid [lang]="lang()" [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
         <!-- <find-form-text-attachment></find-form-text-attachment>-->
     </div>
 
 </find-form>
 
 <tip-location-find-form 
-    [lang]="lang" (onOkClicked)="locationFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="locationFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-location-find-form>
 
 <tip-factory-find-form 
-    [lang]="lang" (onOkClicked)="factoryFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="factoryFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-factory-find-form>
 
 <tip-customer-find-form 
-    [lang]="lang" (onOkClicked)="customerFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="customerFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-customer-find-form>
 
 <tip-program-find-form 
-    [lang]="lang" (onOkClicked)="programFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="programFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-program-find-form>
 
 <tip-project-find-form 
-    [lang]="lang" (onOkClicked)="projectFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="projectFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-project-find-form>
 
 <tip-part-group-find-form 
-    [lang]="lang" (onOkClicked)="partGroupFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)">
+    [lang]="lang()" (onOkClicked)="partGroupFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)">
 </tip-part-group-find-form>
 
 <tip-supplier-find-form 
-    [lang]="lang" (onOkClicked)="supplierFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="supplierFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-supplier-find-form>
 
 <tip-part-number-find-form 
-    [lang]="lang" (onOkClicked)="partNumberFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="partNumberFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-part-number-find-form>
 
 <tip-commodity-find-form 
-    [lang]="lang" (onOkClicked)="commodityFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="commodityFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-commodity-find-form>

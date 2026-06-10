@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -36,14 +36,13 @@ var parentScope:any = {};
     ]
 })
 export class TipUidFormComponent implements OnInit {
-     @Input() lang: any;
+     lang = input<any>();
     // @Input() parentScope: any;
     name: string;
     angularDataService: AngularDataService;
     serialNumberListGridContainer: string;
     tipSharedService: TipSharedService;
     messageDialogBoxService: MessageDialogBoxService;
-    vari: any;
     form: any;
     gVendor: any;
     gVendorSitesList: any[];
@@ -84,7 +83,6 @@ export class TipUidFormComponent implements OnInit {
         this.serialNumberListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.UID_FORM_SERIAL_NUMBER_LIST_GRID_CONTAINER;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.returnLanguage();
         this.userData = this.angularDataService.getUser().getUserData();
         this.enums = new Enums();
         this.form = {};
@@ -339,7 +337,7 @@ export class TipUidFormComponent implements OnInit {
 
     clickGenerate() {
         if (!this.enterpriseIdentifier || !this.issuingAgencyCode) {
-            this.messageDialogBoxService.show(this.vari[0].ENTERPRISE_IDENTIFIER_AND_AGENCY_CODE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().ENTERPRISE_IDENTIFIER_AND_AGENCY_CODE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         let dataGrid = this.serialNumberGridComponent.getGridInstance();
@@ -394,7 +392,7 @@ export class TipUidFormComponent implements OnInit {
         let rows = dataGrid.getSelectedRowsData();
         for (let row of rows) {
             if (this.form.storedUid == this.form.scannedUid) {
-                this.messageDialogBoxService.show(this.vari[0].UID_BARCODE_DOES_MATCH, this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                this.messageDialogBoxService.show(this.lang().UID_BARCODE_DOES_MATCH, this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
                     row.saved = lodash.cloneDeep(row);
                     row.saved.uidConfirmed = 'T';
                     row.saved.whoUidConfirmed = this.userData.loginId;
@@ -409,7 +407,7 @@ export class TipUidFormComponent implements OnInit {
                     
                 });
             } else {
-                this.messageDialogBoxService.show(this.vari[0].UID_BARCODE_DOES_NOT_MATCH, this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                this.messageDialogBoxService.show(this.lang().UID_BARCODE_DOES_NOT_MATCH, this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
                         $('#scannedUid').focus();
                         this.confirmFailed = true;
                         this.updateStateForRow();
@@ -419,7 +417,7 @@ export class TipUidFormComponent implements OnInit {
     }
 
     clickClear() {
-        this.messageDialogBoxService.show(this.vari[0].DO_YOU_WISH_TO_CLEAR_UID, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+        this.messageDialogBoxService.show(this.lang().DO_YOU_WISH_TO_CLEAR_UID, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let dataGrid = this.serialNumberGridComponent.getGridInstance();
                 let rows = dataGrid.getSelectedRowsData();
@@ -502,7 +500,7 @@ export class TipUidFormComponent implements OnInit {
     getSerialNumberListGridConfig() {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.serialNumberListGridContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.getSerialNumberListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getSerialNumberListGridColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] = {

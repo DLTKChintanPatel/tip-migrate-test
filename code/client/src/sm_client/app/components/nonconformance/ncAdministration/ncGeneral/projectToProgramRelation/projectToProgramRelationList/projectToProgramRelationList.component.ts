@@ -27,7 +27,6 @@ export class ProjectToProgramRelationList extends ProjectToProgramRelationCommon
     projectToProgramRelationListService: ProjectToProgramRelationListService;
     domain: ProjectToProgramRelationDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralProjectDataDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -43,8 +42,6 @@ export class ProjectToProgramRelationList extends ProjectToProgramRelationCommon
 
         this.domain = projectToProgramRelationDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -54,7 +51,7 @@ export class ProjectToProgramRelationList extends ProjectToProgramRelationCommon
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralProjectDataDTO, ProjectToProgramRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.projectToProgramRelationListService.getListGridColumns(this.vari[0]),
+            this.projectToProgramRelationListService.getListGridColumns(this.lang()),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

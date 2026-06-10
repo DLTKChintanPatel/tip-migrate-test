@@ -49,7 +49,7 @@ public class SamlExtensionUrlForwardingFilter implements Filter {
                     } else if((httpServletRequest.getServletPath().contains("/saml/metadata"))){
                         return httpServletRequest.getServletPath().replaceAll("/saml/metadata", "/saml2/service-provider-metadata/" + registrationId);
                     }
-                   return null;
+                   return httpServletRequest.getServletPath();
                 }
                 
             };

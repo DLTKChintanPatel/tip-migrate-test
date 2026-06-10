@@ -35,7 +35,6 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
     domain: InspectionLevelToLotQtyDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     originalGridData: GSampleLettersDTO[];
     gridCanUpdate: boolean;
     inspectionLevelLotQtyRelListGridConfig: TipGridConfig<GSampleLettersDTO>;
@@ -59,7 +58,6 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
         this.domain = inspectionLevelToLotQtyDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -98,7 +96,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
 
             return this.inspectionLevelLotQtyRelService.getInspToLotQtyList(params).subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] || data.message;
+                    this.warningMessage = this.lang()[data.message] || data.message;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.inspectionLevelLotQtyRelGridData = data.sampleLetterList;
@@ -122,7 +120,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
     getLotQtyRelCurrentGridConfig() {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.inspectionLevelLotQtyRelListGridContainer);
-        gridConfig.columns = self.inspectionLevelLotQtyRelService.getLotQtyRelCurrentGridColumns(this.vari[0]);
+        gridConfig.columns = self.inspectionLevelLotQtyRelService.getLotQtyRelCurrentGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -315,7 +313,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
                         }
                     });
                 } else {
-                    this.warningMessage = this.vari[0][data.message] || data.message;
+                    this.warningMessage = this.lang()[data.message] || data.message;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
@@ -333,7 +331,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -364,7 +362,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
         };
         this.inspectionLevelLotQtyRelService.inspToLotQtySaveOrUpdate(params).subscribe(data =>{
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] || data.message;
+                this.warningMessage = this.lang()[data.message] || data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.relationDataEdited = false;
@@ -400,7 +398,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

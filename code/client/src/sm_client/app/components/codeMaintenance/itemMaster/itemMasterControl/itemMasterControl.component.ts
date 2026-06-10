@@ -1,4 +1,4 @@
-import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, OnDestroy, OnInit, viewChild, signal, effect, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -47,7 +47,8 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         TipAttributeDirectivesModule,
         TipTrimSpaceModule,
         TipInfoDrilldownComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ItemMasterControl extends ItemMasterCommonController implements OnInit, OnDestroy {
     domain: ItemMasterDomain;
@@ -85,25 +86,30 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     auditTrailGridSetting: any;
     itemMasterControlGridSetting: any;
 
-    @ViewChild('itemMasterControlAuditModal', {static: false}) itemMasterControlAuditModal: ElementRef;
-    @ViewChild("itemHoldAttachment") itemHoldAttachment: TipAttachmentBarComponent;
-    @ViewChild("itemHoldAuditAttachment") itemHoldAuditAttachment: TipAttachmentBarComponent;
+    itemMasterControlAuditModal = viewChild.required<ElementRef>('itemMasterControlAuditModal');
+    itemHoldAttachment = viewChild.required<TipAttachmentBarComponent>('itemHoldAttachment');
+    itemHoldAuditAttachment = viewChild.required<TipAttachmentBarComponent>('itemHoldAuditAttachment');
 
-    @ViewChild("itemMasterControlEditor") itemMasterControlHtmlEditorComponent: DxHtmlEditorComponent;
-    @ViewChild("reasonForHoldAuditEditor") itemMasterControlAuditHtmlEditorComponent: DxHtmlEditorComponent;
+    itemMasterControlHtmlEditorComponent = viewChild.required<DxHtmlEditorComponent>('itemMasterControlEditor');
+    itemMasterControlAuditHtmlEditorComponent = viewChild.required<DxHtmlEditorComponent>('reasonForHoldAuditEditor');
 
-    @ViewChild("itemMasterControlGrid") itemMasterControlDataGrid: GridComponent;
-    @ViewChild("auditTrailGrid") auditTrailDataGrid: GridComponent;
+    itemMasterControlDataGrid = viewChild.required<GridComponent>('itemMasterControlGrid');
+    auditTrailDataGrid = viewChild.required<GridComponent>('auditTrailGrid');
     auditTrailInfoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
-        this.auditTrailInfoDrillDown.componentSetter(e);
-    }
+    auditTrailInfoDrillDownRef = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
 
     constructor(itemMasterControlService: ItemMasterControlService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
         super("itemMasterControl", itemMasterDomain, tipSharedService, router);
         this.domain = itemMasterDomain;
         this.itemMasterControlService = itemMasterControlService;
+
+        // Reactively initialize lazy loaded component when it appears in DOM
+        effect(() => {
+            const infoDrillDown = this.auditTrailInfoDrillDownRef();
+            if (infoDrillDown) {
+                this.auditTrailInfoDrillDown.componentSetter(infoDrillDown);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -143,8 +149,8 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.angularDataService, this.itemMasterControlListGridContainer, this.itemMasterControlListGenericName, this.itemMasterControlDataGrid.getGridInstance());
-        this.auditTrailGridHelper = new GridHelper(this.angularDataService, this.itemMasterControlAuditListGridContainer, this.itemMasterControlAuditListGenericName, this.auditTrailDataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.itemMasterControlListGridContainer, this.itemMasterControlListGenericName, this.itemMasterControlDataGrid().getGridInstance());
+        this.auditTrailGridHelper = new GridHelper(this.angularDataService, this.itemMasterControlAuditListGridContainer, this.itemMasterControlAuditListGenericName, this.auditTrailDataGrid().getGridInstance());
         this.loadGridConfigs();
     }
 
@@ -160,7 +166,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     loadDataOnScreen(): void {
         let self = this;
         this.dataLoading = true;
-        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
+        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.getCurrentSelectedRecord());
         if (!isObjectNullOrEmpty(this.itemMasterRecord)) {
             this.itemMasterHoldListData();
         }
@@ -231,7 +237,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
 
     listGetGridConfig(): TipGridConfig<GItemMasterHold> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.itemMasterControlListGridContainer);
-        gridConfig.columns = this.getItemMasterControlListGridColumns(this.vari[0], false);
+        gridConfig.columns = this.getItemMasterControlListGridColumns(this.lang(), false);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -248,7 +254,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            let dataGrid = this.itemMasterControlDataGrid.getGridInstance();
+            let dataGrid = this.itemMasterControlDataGrid().getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -305,7 +311,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
 
     listGetAuditGridConfig(): TipGridConfig<GItemMasterHoldAudit> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.itemMasterControlAuditListGridContainer);
-        gridConfig.columns = this.getItemMasterControlListGridColumns(this.vari[0], true);
+        gridConfig.columns = this.getItemMasterControlListGridColumns(this.lang(), true);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -322,7 +328,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            let dataGrid = this.auditTrailDataGrid.getGridInstance();
+            let dataGrid = this.auditTrailDataGrid().getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -380,7 +386,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
                     this.showWarningMessage(data.message);
                 } else {
                     this.itemMasterControlAuditList = data.gItemMasterHoldAuditList ? data.gItemMasterHoldAuditList : [];
-                    showModal(this.itemMasterControlAuditModal.nativeElement);
+                    showModal(this.itemMasterControlAuditModal().nativeElement);
                     this.itemMasterControlAuditListGridConfig = this.listGetAuditGridConfig();
                 }
             });
@@ -396,13 +402,13 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     setEditorConfigForReason(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        setHtmlConfigToComponent(this.itemMasterControlHtmlEditorComponent, editorConfig);
+        setHtmlConfigToComponent(this.itemMasterControlHtmlEditorComponent(), editorConfig);
     }
 
     setEditorConfigForReasonAudit(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        setHtmlConfigToComponent(this.itemMasterControlAuditHtmlEditorComponent, editorConfig);
+        setHtmlConfigToComponent(this.itemMasterControlAuditHtmlEditorComponent(), editorConfig);
     }
 
     getItemMasterControlListGridColumns(lang: Map<string, string>, isFromAudit: boolean) {
@@ -465,15 +471,15 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     }
 
     drilldownRevisedBy() : void {
-        this.showInfoDrilldownFrom(this.currentAuditRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.currentAuditRecord.whoModified, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownHeldBy() : void {
-        this.showInfoDrilldownFrom(this.currentAuditRecord.whoHeld, this.vari[0].HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.currentAuditRecord.whoHeld, this.lang().HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownReleasedBy() : void {
-        this.showInfoDrilldownFrom(this.currentAuditRecord.whoReleased, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.currentAuditRecord.whoReleased, this.lang().RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type): void {

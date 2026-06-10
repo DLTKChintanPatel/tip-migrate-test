@@ -34,7 +34,6 @@ export class InspectionLevelFormView extends BaseComponentController {
     navigationService: NavigationService;
     newInspectionLevelRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
     focusId: string = null;
 
@@ -134,7 +133,7 @@ export class InspectionLevelFormView extends BaseComponentController {
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

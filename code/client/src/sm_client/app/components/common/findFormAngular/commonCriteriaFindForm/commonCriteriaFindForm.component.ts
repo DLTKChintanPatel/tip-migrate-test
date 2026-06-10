@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -33,7 +33,7 @@ import { IpCommCrit } from 'src/sm_client/app/common/dataservice/domain/ipCommCr
 })
 
 export class CommonCriteriaFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<CommonCriteriaFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -76,32 +76,32 @@ export class CommonCriteriaFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   this.lang.COMMON_CRITERIA_CODE,
+                "caption":   this.lang()?.COMMON_CRITERIA_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'critDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption":   this.lang()?.DESCRIPTION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'critRev',
-                "caption":   this.lang.CRITERIA_REVISION
+                "caption":   this.lang()?.CRITERIA_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'classification',
-                "caption":   this.lang.CLASSIFICATION_CODE
+                "caption":   this.lang()?.CLASSIFICATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   this.lang.SKILL_LEVEL
+                "caption":   this.lang()?.SKILL_LEVEL
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption":   this.lang()?.BUSINESS_UNIT,
             }
     ];
 
@@ -185,7 +185,7 @@ export class CommonCriteriaFindFormComponent implements OnInit {
     }
 
     showWarningMessage(message) {
-        let warningMessage = this.lang[message] ? this.lang[message] : message;
+        let warningMessage = this.lang()?.[message] ? this.lang()?.[message] : message;
         this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
     }
 

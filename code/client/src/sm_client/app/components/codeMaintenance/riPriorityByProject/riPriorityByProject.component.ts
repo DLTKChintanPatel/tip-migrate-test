@@ -26,7 +26,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class RiPriorityByProject extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByProjectService: RiPriorityByProjectService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RiPriorityByProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -42,12 +41,9 @@ export class RiPriorityByProject extends BaseComponentController implements OnIn
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.riPriorityByProjectService = riPriorityByProjectService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     ngOnInit(): void {

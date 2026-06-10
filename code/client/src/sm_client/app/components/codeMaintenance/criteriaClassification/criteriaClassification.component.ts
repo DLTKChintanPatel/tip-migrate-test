@@ -25,7 +25,6 @@ import * as lodash from 'lodash'
 export class CriteriaClassification extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
     domain: CriteriaClassificationDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     userData: any;
@@ -37,15 +36,12 @@ export class CriteriaClassification extends CriteriaClassificationCommonControll
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.criteriaClassificationService = criteriaClassificationService;
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
         super.activate();
         super.setAccess();
 
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     ngOnInit(): void {
@@ -58,7 +54,7 @@ export class CriteriaClassification extends CriteriaClassificationCommonControll
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -68,8 +64,8 @@ export class CriteriaClassification extends CriteriaClassificationCommonControll
     }
 
     openReactiveConfirmModal() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].CRITERIA_CLASSIFICATION);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().CRITERIA_CLASSIFICATION);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -90,8 +86,8 @@ export class CriteriaClassification extends CriteriaClassificationCommonControll
 
         this.criteriaClassificationService.deleteOrReactivateCriteriaClassification(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message];
-                warningMessage = warningMessage.replace("%1%", this.vari[0].CRITERIA_CLASSIFICATION);
+                let warningMessage = this.lang()[data.message];
+                warningMessage = warningMessage.replace("%1%", this.lang().CRITERIA_CLASSIFICATION);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();

@@ -29,7 +29,6 @@ export class FederalSupplyCodeFormView extends BaseComponentController implement
     domain: FederalSupplyCodeDomain;
     navigationService: NavigationService;
     record: GtFedSupplyCodeResponseDTO;
-    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
@@ -53,7 +52,7 @@ export class FederalSupplyCodeFormView extends BaseComponentController implement
 
     validationCheck() {
         if (!this.record.fedSupplyCode || !this.record.fedSupplyCode.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_FEDERAL_SUPPLY_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ENTER_FEDERAL_SUPPLY_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('fedSupplyCode');
             });
             return true;
@@ -77,8 +76,8 @@ export class FederalSupplyCodeFormView extends BaseComponentController implement
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateFederalSupplyCode: ', data);
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CODE);
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.lang().FEDERAL_SUPPLY_CODE);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(data, this.filterBy.bind(this));
@@ -99,7 +98,7 @@ export class FederalSupplyCodeFormView extends BaseComponentController implement
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

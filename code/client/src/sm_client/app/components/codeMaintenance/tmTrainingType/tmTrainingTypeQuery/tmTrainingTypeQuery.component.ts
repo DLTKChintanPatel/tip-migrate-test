@@ -24,7 +24,6 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 export class TmTrainingTypeQuery extends BaseComponentController {
     tmTrainingTypeQueryService: TmTrainingTypeQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: TmTrainingTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -37,7 +36,6 @@ export class TmTrainingTypeQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = tmTrainingTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     queryData(): void {

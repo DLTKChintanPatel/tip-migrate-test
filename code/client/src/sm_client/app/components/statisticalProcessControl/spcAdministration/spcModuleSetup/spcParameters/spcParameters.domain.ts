@@ -1,6 +1,6 @@
 'use strict';
 
-import {Injectable} from '@angular/core';
+import {Injectable, signal} from '@angular/core';
 import {GridComponent} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import {TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {
@@ -35,6 +35,8 @@ export class SpcParametersDomain extends EventQueueService<ImSetupDomainEventTyp
     latestSpcSetupSn?: number;
 
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    attachmentSettings: TipAttachmentSettings;
+    refreshDataSource = signal<number>(0);
 
     constructor() {
         super();

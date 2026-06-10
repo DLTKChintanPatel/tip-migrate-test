@@ -2,12 +2,12 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{vari[0].FIRST_PASS_YIELD}}</h4>
+            <h4>{{lang().FIRST_PASS_YIELD}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button id='firstPassYieldButton1' class="btn" attr.title="{{vari[0].CLEAR}}" (click)="clearFields()">{{vari[0].CLEAR}}</button>
-                <button id='firstPassYieldButton2' class="btn" attr.title="{{vari[0].DOWNLOAD}}" (click)="runReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button id='firstPassYieldButton1' class="btn" attr.title="{{lang().CLEAR}}" (click)="clearFields()">{{lang().CLEAR}}</button>
+                <button id='firstPassYieldButton2' class="btn" attr.title="{{lang().DOWNLOAD}}" (click)="runReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -16,10 +16,10 @@
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" attr.title="{{vari[0].DATE_INSPECTION_COMPLETED}}">{{vari[0].DATE_INSPECTION_COMPLETED}}</legend>
+                        <legend class="scheduler-border" attr.title="{{lang().DATE_INSPECTION_COMPLETED}}">{{lang().DATE_INSPECTION_COMPLETED}}</legend>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().FROM}}">{{lang().FROM}}</label>
                                 <tip-date-field 
                                     [elementId]="'dateInspCmpltFromId'"
                                     [inputId]="'dateInspCmpltFromInputId'"
@@ -28,7 +28,7 @@
                                 </tip-date-field>
                             </div>
                             <div class="col-md-6">
-                                <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().TO}}">{{lang().TO}}</label>
                                 <tip-date-field 
                                     [elementId]="'dateInspCmpltToId'"
                                     [inputId]="'dateInspCmpltToInputId'"
@@ -45,7 +45,7 @@
                     <fieldset class="scheduler-border">
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().WORK_ORDER}}">{{lang().WORK_ORDER}}</label>
                                 <input id='firstPassYield1' type="text" class="form-control" list="workOrderMRUList" [(ngModel)]="params.workOrder" capitalize="true" name="none" autocomplete="off">
                                 <datalist id="workOrderMRUList">
                                     <option *ngFor="let workOrderMRUData of workOrderMRUValues" [value]="workOrderMRUData"></option>
@@ -55,7 +55,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().PART_NUMBER}}">{{lang().PART_NUMBER}}</label>
                                 <input id='firstPassYield2' type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="params.partNumber" capitalize="true" name="none" autocomplete="off">
                                 <datalist id="partNumberMRUList">
                                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData"></option>
@@ -65,21 +65,21 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].OPERATION_CODE}}">{{vari[0].OPERATION_CODE}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().OPERATION_CODE}}">{{lang().OPERATION_CODE}}</label>
                                 <input id='firstPassYield3' type="text" class="form-control" [(ngModel)]="params.operationCode" capitalize="true" name="none" autocomplete="off">
                                 <span (click)="openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].FACTORY_CODE}}">{{vari[0].FACTORY_CODE}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().FACTORY_CODE}}">{{lang().FACTORY_CODE}}</label>
                                 <input id='firstPassYield4' type="text" class="form-control" [(ngModel)]="params.factoryCode" capitalize="true" name="none" autocomplete="off">
                                 <span (click)="openFactoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().WORK_CENTER}}">{{lang().WORK_CENTER}}</label>
                                 <input id='firstPassYield5' type="text" class="form-control" list="workCenterMRUList" [(ngModel)]="params.workCenter" capitalize="true" name="none" autocomplete="off">
                                 <datalist id="workCenterMRUList">
                                     <option *ngFor="let workCenterMRUData of workCenterMRUValues" [value]="workCenterMRUData"></option>
@@ -89,7 +89,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].PART_COMMODITY_CODE}}">{{vari[0].PART_COMMODITY_CODE}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().PART_COMMODITY_CODE}}">{{lang().PART_COMMODITY_CODE}}</label>
                                 <input id='firstPassYield6' type="text" class="form-control" list="commodityCodeMRUList" [(ngModel)]="params.commodityCode" capitalize="true" name="none" autocomplete="off">
                                 <datalist id="commodityCodeMRUList">
                                     <option *ngFor="let commodityCodeMRUData of commodityCodeMRUValues" [value]="commodityCodeMRUData"></option>
@@ -99,28 +99,28 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].PART_GROUP}}">{{vari[0].PART_GROUP}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().PART_GROUP}}">{{lang().PART_GROUP}}</label>
                                 <input id='firstPassYield7' type="text" class="form-control" [(ngModel)]="params.partGroup" capitalize="true" name="none" autocomplete="off">
                                 <span (click)="openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].PROJECT}}">{{vari[0].PROJECT}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().PROJECT}}">{{lang().PROJECT}}</label>
                                 <input id='firstPassYield8' type="text" class="form-control" [(ngModel)]="params.project" capitalize="true" name="none" autocomplete="off">
                                 <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].PROJECT}}">{{vari[0].LOCATION_CODE}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().PROJECT}}">{{lang().LOCATION_CODE}}</label>
                                 <input id='firstPassYield9' type="text" class="form-control" [(ngModel)]="params.locationCode" capitalize="true" name="none" autocomplete="off">
                                 <span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].PROJECT}}">{{vari[0].PROGRAM_CODE}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().PROJECT}}">{{lang().PROGRAM_CODE}}</label>
                                 <input id='firstPassYield10' type="text" class="form-control" [(ngModel)]="params.programCode" capitalize="true" name="none" autocomplete="off">
                                 <span (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -133,31 +133,31 @@
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" attr.title="{{vari[0].GROUP_BY}}">{{vari[0].GROUP_BY}}</legend>
+                        <legend class="scheduler-border" attr.title="{{lang().GROUP_BY}}">{{lang().GROUP_BY}}</legend>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='firstPassYield11' type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="partNumber"/>
-                                        <label>{{vari[0].PART_NUMBER }}</label>
+                                        <label>{{lang().PART_NUMBER }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='firstPassYield12' type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="partNumberOperation" />
-                                        <label>{{vari[0].PART_NUMBER_OPERATION }}</label>
+                                        <label>{{lang().PART_NUMBER_OPERATION }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='firstPassYield13' type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="workCenter"/>
-                                        <label>{{vari[0].WORK_CENTER}}</label>
+                                        <label>{{lang().WORK_CENTER}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='firstPassYield14' type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="locationCode"/>
-                                        <label>{{vari[0].LOCATION_CODE}}</label>
+                                        <label>{{lang().LOCATION_CODE}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -165,19 +165,19 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='firstPassYield15' type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="factoryCode"/>
-                                        <label>{{vari[0].FACTORY_CODE}}</label>
+                                        <label>{{lang().FACTORY_CODE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='firstPassYield16' type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="programCode"/>
-                                        <label>{{vari[0].PROGRAM_CODE}}</label>
+                                        <label>{{lang().PROGRAM_CODE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='firstPassYield17' type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="project"/>
-                                        <label>{{vari[0].PROJECT}}</label>
+                                        <label>{{lang().PROJECT}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -190,19 +190,19 @@
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" attr.title="{{vari[0].SUMMARY_YIELD_GROUPING}}">{{vari[0].SUMMARY_YIELD_GROUPING}}</legend>
+                        <legend class="scheduler-border" attr.title="{{lang().SUMMARY_YIELD_GROUPING}}">{{lang().SUMMARY_YIELD_GROUPING}}</legend>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='firstPassYield18' type="radio" [(ngModel)]="params.yieldBy" name="yieldBySection" value="none"/>
-                                        <label>{{vari[0].NONE }}</label>
+                                        <label>{{lang().NONE }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='firstPassYield19' type="radio" [(ngModel)]="params.yieldBy" name="yieldBySection" value="daily" />
-                                        <label>{{vari[0].DAILY }}</label>
+                                        <label>{{lang().DAILY }}</label>
                                     </div>
                                 </div>
                             </div>
@@ -210,13 +210,13 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='firstPassYield20' type="radio" [(ngModel)]="params.yieldBy" name="yieldBySection" value="weekly"/>
-                                        <label>{{vari[0].WEEKLY}}</label>
+                                        <label>{{lang().WEEKLY}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='firstPassYield21' type="radio" [(ngModel)]="params.yieldBy" name="yieldBySection" value="monthly"/>
-                                        <label>{{vari[0].MONTHLY}}</label>
+                                        <label>{{lang().MONTHLY}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -228,13 +228,13 @@
     </div>
 </div>
 
-<tip-part-number-find-form [lang]="vari[0]" (onOkClicked)="partNumberFindFormClickOK($event)"></tip-part-number-find-form>
-<tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="workOrderFindFormClickOK($event)"></tip-work-order-find-form>
-<tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationFindFormParams" (onOkClicked)="operationFindFormClickOK($event)"></tip-operation-find-form>
-<tip-factory-find-form [lang]="vari[0]" (onOkClicked)="factoryFindFormClickOK($event)"></tip-factory-find-form>
-<tip-work-center-find-form [lang]="vari[0]" (onOkClicked)="workCenterFindFormClickOK($event)"></tip-work-center-find-form>
-<tip-commodity-find-form [lang]="vari[0]" (onOkClicked)="commodityFindFormClickOK($event)"></tip-commodity-find-form>
-<tip-part-group-find-form [lang]="vari[0]" (onOkClicked)="partGroupFindFormClickOK($event)"></tip-part-group-find-form>
-<tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFindFormClickOK($event)"></tip-location-find-form>
-<tip-program-find-form [lang]="vari[0]" (onOkClicked)="programFindFormClickOK($event)"></tip-program-find-form>
-<tip-project-find-form [lang]="vari[0]" (onOkClicked)="projectFindFormClickOK($event)"></tip-project-find-form>
+<tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormClickOK($event)"></tip-part-number-find-form>
+<tip-work-order-find-form [lang]="lang()" (onOkClicked)="workOrderFindFormClickOK($event)"></tip-work-order-find-form>
+<tip-operation-find-form [lang]="lang()" [lookupParams]="operationFindFormParams" (onOkClicked)="operationFindFormClickOK($event)"></tip-operation-find-form>
+<tip-factory-find-form [lang]="lang()" (onOkClicked)="factoryFindFormClickOK($event)"></tip-factory-find-form>
+<tip-work-center-find-form [lang]="lang()" (onOkClicked)="workCenterFindFormClickOK($event)"></tip-work-center-find-form>
+<tip-commodity-find-form [lang]="lang()" (onOkClicked)="commodityFindFormClickOK($event)"></tip-commodity-find-form>
+<tip-part-group-find-form [lang]="lang()" (onOkClicked)="partGroupFindFormClickOK($event)"></tip-part-group-find-form>
+<tip-location-find-form [lang]="lang()" (onOkClicked)="locationFindFormClickOK($event)"></tip-location-find-form>
+<tip-program-find-form [lang]="lang()" (onOkClicked)="programFindFormClickOK($event)"></tip-program-find-form>
+<tip-project-find-form [lang]="lang()" (onOkClicked)="projectFindFormClickOK($event)"></tip-project-find-form>

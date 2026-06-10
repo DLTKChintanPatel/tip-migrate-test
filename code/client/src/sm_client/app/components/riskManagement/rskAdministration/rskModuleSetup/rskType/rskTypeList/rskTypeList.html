@@ -1,14 +1,13 @@
-<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row eqaul-margin">
         <div class='col-sm-12'>
-            <tip-grid 
+            <tip-grid
                 [gridContainer]="rskTypeListGridContainer"
-                [gridConfig]="rskTypeListGridConfig"
-                [results]="domain.rskTypeGridData"
+                [gridConfig]="rskTypeListGridConfig()"
+                [results]="domain.getRskTypeGridData()"
                 [stateGenericName]="rskTypeListGenericName"
-                [gridHelper]="rskTypeListGridHelper"
-                [lang]="vari[0]"
+                [gridHelper]="rskTypeListGridHelper()"
+                [lang]="lang()"
                 [templates]="[{templateName: 'downloadModuleTypeSettingsTemplate', template: downloadModuleTypeSettingsTemplate}]">
             </tip-grid>
         </div>
@@ -18,10 +17,12 @@
 <ng-template #downloadModuleTypeSettingsTemplate let-options="options">
     <div style="display: flex; align-items: center;">
         <div style="flex-grow: 1;">{{options.value}}</div>
-        <span *ngIf="!domain.showHistory" title="Export" (click)="openDownloadModuleTypeSettingsModal(options.data.type, options.data.businessUnit)" style="pointer-events: auto; cursor: pointer; margin-right: 5%;">
-            <i class="glyphicon glyphicon-download-alt noMargin"></i>
-        </span>
+        @if (!domain.showHistory()) {
+            <span title="Export" (click)="openDownloadModuleTypeSettingsModal(options.data.type, options.data.businessUnit)" style="pointer-events: auto; cursor: pointer; margin-right: 5%;">
+                <i class="glyphicon glyphicon-download-alt noMargin"></i>
+            </span>
+        }
     </div>
 </ng-template>
 
-<download-module-type-settings [lang]="vari[0]"></download-module-type-settings>
+<download-module-type-settings [lang]="lang()"></download-module-type-settings>

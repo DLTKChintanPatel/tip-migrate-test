@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, NgZone, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import * as lodash from 'lodash';
@@ -43,7 +43,7 @@ export class ApqRiskStatusGanttChartComponent {
     currentDbDate: Date;
     parentIdxList: number[];
 
-    @Input() lang: any;
+    lang = input<any>();
 
     @ViewChild(TipGanttComponent) ganttComponent: TipGanttComponent;
     apqRecordWithDetails: ApqProcessHeaderInfo;
@@ -53,7 +53,7 @@ export class ApqRiskStatusGanttChartComponent {
     startDateOfRange: Date;
     completionDateOfRange: Date;
     TIP_GANTT_THEME: { RED_AND_BLUE: string; BLACK_AND_BLUE: string; };
-    constructor(private tipSharedService: TipSharedService) {
+    constructor(private tipSharedService: TipSharedService, private ngZone: NgZone, private cdr: ChangeDetectorRef) {
         this.ganttContainer = "APQ_RISK_STATUS_GANTT_CONTAINER";
         this.chartVisible = false;
         this.currentDbDate = null;
@@ -128,12 +128,44 @@ export class ApqRiskStatusGanttChartComponent {
         this.apqTaskList = apqTaskList ? apqTaskList : [];
         this.childTaskListMap = childTaskListMap ? childTaskListMap : new Map();
         this.getCurrentDbDate().then(() => {
-            this.ganttChartConfig = this.getGanttConfig();
-            this.showGanttChartModal();
-            if(this.ganttComponent) {
-                this.ganttComponent.getGanttInstance().refresh();
-            }
+            // Bug 2698119: on the first open the DB-time HTTP call resolves and this
+            // continuation runs OUTSIDE the Angular zone (legacy hybrid app behaviour),
+            // so chartVisible = true never triggers change detection. <tip-gantt> is
+            // therefore never created and the modal body is never laid out (container
+            // stays 0x0), leaving a blank chart. On later opens the date is cached so
+            // the promise resolves synchronously inside the zone and it works. Force the
+            // work back into the Angular zone and run change detection so the view
+            // renders and the modal lays out before we refresh the gantt.
+            this.ngZone.run(() => {
+                this.ganttChartConfig = this.getGanttConfig();
+                this.showGanttChartModal();
+                // Force the @if (chartVisible) block to render <tip-gantt> now so the
+                // ViewChild resolves and the modal body has real dimensions.
+                this.cdr.detectChanges();
+                this.refreshGanttWhenReady();
+            });
         });
+    }
+
+    /**
+     * Bug 2698119: on the first open (clear cache / fresh login) the DxGantt renders
+     * blank. By the time this.showGanttChartModal() flips chartVisible to true, Angular
+     * has not yet created <tip-gantt>, so the @ViewChild is undefined and the gantt's
+     * container has no dimensions. A single synchronous/0ms refresh fires before the
+     * component exists and the modal is laid out, so DxGantt measures a zero-sized
+     * container and stays blank until a subsequent open. Poll briefly until both the
+     * ViewChild is resolved and the container has real dimensions, then refresh once.
+     */
+    refreshGanttWhenReady(attempt: number = 0) {
+        const MAX_ATTEMPTS = 40;
+        const RETRY_DELAY_MS = 50;
+        const container = document.getElementById(this.ganttContainer);
+        const isContainerSized = !!container && container.offsetWidth > 0 && container.offsetHeight > 0;
+        if (this.ganttComponent && isContainerSized) {
+            this.ganttComponent.getGanttInstance().refresh();
+        } else if (attempt < MAX_ATTEMPTS) {
+            setTimeout(() => this.refreshGanttWhenReady(attempt + 1), RETRY_DELAY_MS);
+        }
     }
 
     getTaskListForGantt(apqTaskList: ApqTaskPlan[], childTaskListMap: Map<number, ApqTaskPlan[]>) {
@@ -273,14 +305,14 @@ export class ApqRiskStatusGanttChartComponent {
 
     getHeaderFields(): LabelValuePairDTO[] {
         return [
-            {fieldLabel: this.lang.APQ_NUMBER, fieldValue: this.apqRecordWithDetails.apqnumber},
-            {fieldLabel: this.lang.PART_NUMBER, fieldValue: this.getPartNumberAndDescription()}
+            {fieldLabel: this.lang()?.APQ_NUMBER, fieldValue: this.apqRecordWithDetails.apqnumber},
+            {fieldLabel: this.lang()?.PART_NUMBER, fieldValue: this.getPartNumberAndDescription()}
     ];
     }
 
     getFooterFields(): LabelValuePairDTO[] {
         return [
-            {fieldLabel: this.lang.APQ_SCHEDULED_COMPLETION_DATE, fieldValue: this.getApqScheduledDate()}
+            {fieldLabel: this.lang()?.APQ_SCHEDULED_COMPLETION_DATE, fieldValue: this.getApqScheduledDate()}
     ];
     }
 
@@ -313,13 +345,13 @@ export class ApqRiskStatusGanttChartComponent {
         ganttChartConfig.columns = [
             {
                 "dataField": "title",
-                "caption":   this.lang.TASK,
+                "caption":   this.lang()?.TASK,
                 "width":     180,
                 "alignment": "center"
             },
             {
                 "dataField":    "schedule",
-                "caption":      this.lang.SCHEDULE,
+                "caption":      this.lang()?.SCHEDULE,
                 "width":        120,
                 "alignment":    "center",
                 "cellTemplate": (cellElement, options) => {
@@ -372,7 +404,7 @@ export class ApqRiskStatusGanttChartComponent {
 
     exportToPdfModalClickedOk() {
         if (this.validateDateRange(this.startDateOfRange, this.completionDateOfRange) < 0) {
-            this.tipSharedService.messageDialogBoxService.show(this.lang.STARTDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_COMPLETIONDATE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.lang()?.STARTDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_COMPLETIONDATE, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let filteredTaskPlans = this.filterTaskPlanRowsBasedOnDateRange();
             TipGanttComponent.exportGanttToPdf(this.ganttComponent, {

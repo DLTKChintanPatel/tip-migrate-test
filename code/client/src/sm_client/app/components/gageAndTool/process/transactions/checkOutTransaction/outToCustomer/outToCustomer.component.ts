@@ -112,7 +112,7 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
     loadTreeList(): void {
         this.convertStringToDateForListData([ "outDate", "dueDate", "calDueDate" ]);
         this.generateTree();
-        this.treeListConfig = this.getTreeListConfig(this.outToCustomerService.getTreeListColumns(this.vari[0]));
+        this.treeListConfig = this.getTreeListConfig(this.outToCustomerService.getTreeListColumns(this.lang()));
     }
 
     openCustomerFindFormModal (): void {

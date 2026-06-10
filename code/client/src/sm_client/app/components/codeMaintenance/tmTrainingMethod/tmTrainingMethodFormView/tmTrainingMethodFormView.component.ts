@@ -30,7 +30,6 @@ export class TmTrainingMethodFormView extends BaseComponentController implements
     navigationService: NavigationService;
     newTmTrainingMethodRecord: any;
     record: TmTrainingMethod;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -57,7 +56,7 @@ export class TmTrainingMethodFormView extends BaseComponentController implements
 
     validationCheck() {
         if (!this.record.trainingMethod || !this.record.trainingMethod.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_TRAINING_METHOD, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ENTER_VALID_TRAINING_METHOD, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#trainingMethod').focus();
             });
             return true;
@@ -81,7 +80,7 @@ export class TmTrainingMethodFormView extends BaseComponentController implements
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmTrainingMethod: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
-                    message = message.replace("%1%", this.vari[0].TRAINING_METHOD);
+                    message = message.replace("%1%", this.lang().TRAINING_METHOD);
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.record = data.trainingMethodRecord;
@@ -108,7 +107,7 @@ export class TmTrainingMethodFormView extends BaseComponentController implements
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

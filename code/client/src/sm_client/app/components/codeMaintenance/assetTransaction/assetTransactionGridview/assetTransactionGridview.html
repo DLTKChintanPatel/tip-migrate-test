@@ -4,7 +4,7 @@
         <div id="QueryParentId" class="white-bk">
             <tip-query-builder 
                         [queryBuilderConfig]="queryArg" 
-                        [lang]='vari[0]'
+                        [lang]='lang()'
                         (query)="queryData($event)"
                         >
                         <!--  -->
@@ -21,7 +21,7 @@
             [stateGenericName]="gridListGenericName"
             [results]="routingListGridCustomStore"
             [currentGridState]="domain.gridStateInfo"
-            [lang]= "vari[0]"></tip-grid>     
+            [lang]= "lang()"></tip-grid>     
         </div>
     </div>
 </div>
@@ -33,7 +33,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='assetTransactionGridviewButton1' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='assetTransactionGridviewButton1' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>

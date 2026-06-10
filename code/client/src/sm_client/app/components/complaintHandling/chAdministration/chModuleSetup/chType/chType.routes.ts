@@ -42,6 +42,10 @@ export const ChTypeRoute: Routes = [
         loadComponent: () => import('./chDefaults/chDefaults.component').then(m => m.ChDefaultsComponent)
       },
       {
+        path: 'chvalidation',
+        loadComponent: () => import('./chValidation/chValidation.component').then(m => m.ChValidation)
+      },
+      {
         path: 'chescalation',
         loadComponent: () => import('./chEscalation/chEscalation.component').then(m => m.ChEscalationComponent)
       },

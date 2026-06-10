@@ -94,8 +94,7 @@ export class TmLoginIdRelationComponent extends ApprovalGroupCommonController im
         super.onInit();
         this.onConstructor();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
             this.gridConfig = this.getGridConfig();
         });
         
@@ -174,7 +173,7 @@ export class TmLoginIdRelationComponent extends ApprovalGroupCommonController im
     }
 
     getGridConfig() {
-        let gridColumns = this.relationService.getListGridColumns(this.vari[0]);
+        let gridColumns = this.relationService.getListGridColumns(this.lang());
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<GApprGroupsToLoginRel,
             ApprovalGroupDomain, TmLoginIdRelationService>(this, gridColumns, this.domain);
 
@@ -354,13 +353,13 @@ export class TmLoginIdRelationComponent extends ApprovalGroupCommonController im
                 "drilldownType":  this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO
             };
             this.infoDrillDown.loadComponent().then(element => {
-                element.showInfoDrilldown(this.vari[0].LOGIN_ID, params);
+                element.showInfoDrilldown(this.lang().LOGIN_ID, params);
             })
         }
     }
 
     openDeleteRelationConfirmation() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }
@@ -439,7 +438,7 @@ export class TmLoginIdRelationComponent extends ApprovalGroupCommonController im
                     let tmLoginIdRel = lodash.cloneDeep(data[i]);
                     params.relations.push(tmLoginIdRel);
                 } else {
-                    let warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_REL_EXIST;
+                    let warningMessage = this.lang().DUPLICATE_LOGIN_ID_REL_EXIST;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].gapprGroupsToLoginRelPk == 0) {
                         this.setParamOnError();
@@ -450,7 +449,7 @@ export class TmLoginIdRelationComponent extends ApprovalGroupCommonController im
                 }
                 params.approvalGroup = this.domain.currentSelectedRecord.approvalGroup;
             } else {
-                let warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
+                let warningMessage = this.lang().ENTER_VALID_LOGIN_ID;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 exists = true;
                 this.setParamOnError();
@@ -461,13 +460,13 @@ export class TmLoginIdRelationComponent extends ApprovalGroupCommonController im
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                 if (data.message) {
                     if (data.message == "ENTER_VALID_LOGIN_ID") {
-                        let warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
+                        let warningMessage = this.lang().ENTER_VALID_LOGIN_ID;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gapprGroupsToLoginRelPk != 0) {
                             this.loadgridData();
                         }
                     } else if (data.message == "LOGIN_ID_NOT_CONFIGURED") {
-                        let warningMessage = this.vari[0].LOGIN_ID_NOT_CONFIGURED;
+                        let warningMessage = this.lang().LOGIN_ID_NOT_CONFIGURED;
                         warningMessage = warningMessage.replace( "%1%", this.appliesToModule );
                         for (let k = 0; k < data.invalidLoginIds.length; k++) {
                              warningMessage = warningMessage.concat( "\n" + data.invalidLoginIds[k] );

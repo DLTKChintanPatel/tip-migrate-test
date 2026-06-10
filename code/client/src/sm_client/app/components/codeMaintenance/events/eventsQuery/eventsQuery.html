@@ -1,14 +1,14 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" [attr.title]="vari[0].EVENT_TYPE">{{vari[0].EVENT_TYPE}}</label>
+                    <label class="wrap-lablel" [attr.title]="lang().EVENT_TYPE">{{lang().EVENT_TYPE}}</label>
                     <input id='eventsQuery1' type="text" maxlength="50" class="form-control uppercase" [(ngModel)]="domain.queryData.eventType" capitalize="true" name="none" autocomplete="off" >
                 </div>
             </div>
@@ -16,7 +16,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
+                    <label class="wrap-lablel" [attr.title]="lang().DESCRIPTION">{{lang().DESCRIPTION}}</label>
                     <input id='eventsQuery2' type="text" maxlength="255" class="form-control" [(ngModel)]="domain.queryData.description" name="none" autocomplete="off" >
                 </div>
             </div>
