@@ -351,7 +351,9 @@ public class InspectionUtilService {
             qtyAcceptedAndQtyScrappedCount = operationStep.getQtyAccepted().add(scrapQtyCount);
         }
         qtyAcceptedAndQtyScrappedCount = qtyAcceptedAndQtyScrappedCount.add(scrapSerialNumberCount).add(additionalNcSerialNumberCount);
-
+        if(qtyAcceptedAndQtyScrappedCount.compareTo(orderQty)>0){
+            qtyAcceptedAndQtyScrappedCount = orderQty;
+        }
         if(("T".equals(operationStep.getOpControlManufacturing()) &&
                 (orderQty != null && operationStep.getQtyMfg() != null && orderQty.compareTo(operationStep.getQtyMfg().add(scrapQtyCount)) == 0) &&
                 "F".equals(operationStep.getOpControlInspection()))) {
