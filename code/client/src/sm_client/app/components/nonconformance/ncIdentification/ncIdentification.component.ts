@@ -4858,6 +4858,24 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "helpdoc_key":       "LOT_CODE"
         },
         {
+            "id":                      "traceCode",
+            "elementType":             "input",
+            "displayLabelID":          "TRACE_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // system-generated (Business Unit + Receiver Number + sequence)
+            "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "traceCode",
+            "maxlength":               60,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "TRACE_CODE"
+        },
+        {
             "id":                      "owner",
             "elementType":             "lowercasesearchableinput",
             "displayLabelID":          "OWNER",
