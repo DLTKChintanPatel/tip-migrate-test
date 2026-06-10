@@ -18,10 +18,14 @@ public class SQLQueryHelper {
         String timeZoneOffset = null;
         Connection connection = DatabaseConnection.makeConnection(connectionSettings);
         String sql = null;
-        if(connectionSettings.getDatabaseType().equals(Enums.DATABASE_TYPE.MSSQL.getValue())) {
-            sql = "SELECT  FORMAT(SYSDATETIMEOFFSET(), 'zzz')";
-        } else {
+        // Match the database-type detection used elsewhere (DatabaseConnection sets the type
+        // to lower-case "oracle"/"mssql" for saved connections), so compare case-insensitively
+        // and only run the Oracle-specific TO_CHAR when the DB is actually Oracle. Anything else
+        // (MSSQL) uses the SQL Server equivalent. (Bug 2624669)
+        if(Enums.DATABASE_TYPE.ORACLE.getValue().equalsIgnoreCase(connectionSettings.getDatabaseType())) {
             sql = "SELECT TO_CHAR(SYSTIMESTAMP, 'TZR') FROM dual";
+        } else {
+            sql = "SELECT FORMAT(SYSDATETIMEOFFSET(), 'zzz')";
         }
         ResultSet queryResult = DatabaseConnection.runSqlQuery(connection, sql);
         if(queryResult.next()) {
