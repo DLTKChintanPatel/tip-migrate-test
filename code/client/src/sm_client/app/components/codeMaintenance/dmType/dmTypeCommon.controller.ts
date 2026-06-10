@@ -1,6 +1,6 @@
 import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { DmTypeDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeDeleteRequestDTO.model";
 import { DmTypeService } from "./dmType.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
@@ -55,14 +55,6 @@ export class DmTypeCommonController extends BaseComponentController {
                 }
             }
         });
-    }
-
-    checkGoingIsTotallyNewState(transitionInfo: StateTransitionInfo): boolean {
-        let goingToState = transitionInfo.goingToState;
-        if (!goingToState.includes("/app/dmtype")) {
-            return true;
-        }
-        return false;
     }
 
     validateNotificationTemplate(field: string): Promise<void> {
@@ -124,5 +116,38 @@ export class DmTypeCommonController extends BaseComponentController {
 
     formatDate(): void {
         this.domain.dmType.revisionDate = this.domain.dmType.revisionDate ? frmtDateToDate( this.domain.dmType.revisionDate ) : null;
+    }
+    
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        switch (eventType) {
+            case "stateChange": {
+                super.cleanup();
+                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
+                if (shouldPreventStateChange) {
+                    this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            }
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    checkShouldPreventStateChange(transitionInfo: StateTransitionInfo): boolean {
+        let leavingState = transitionInfo.leavingState;
+        let goingToState = transitionInfo.goingToState;
+        let allowedState = [ '/app/dmtype/dmtypeactivation', '/app/dmtype/dmtypecodeusage', 
+            '/app/dmtype/dmtypecomments', '/app/dmtype/dmtypeescalation', '/app/dmtype/dmtypeintegration', 
+            '/app/dmtype/dmtypevalidation', '/app/dmtype/dmtypevoidrevreassign' ];
+        return (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) 
+            && (!allowedState.includes(goingToState) || leavingState.startsWith('/app/dmtype/dmtypeuiconfig'));
+    }
+
+    isLanguageEdited(): boolean {
+        return this.domain.localizationService?.edited;
     }
 }

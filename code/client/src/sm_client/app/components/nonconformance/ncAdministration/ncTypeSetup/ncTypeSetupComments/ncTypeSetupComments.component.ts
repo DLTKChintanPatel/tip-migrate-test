@@ -186,7 +186,6 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            // this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
                             this.navigate([goingToState], goingToStateParams);
                         });
                         

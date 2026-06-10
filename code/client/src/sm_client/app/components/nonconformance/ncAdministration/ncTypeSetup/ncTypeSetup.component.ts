@@ -277,9 +277,12 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     }
 
     createNewNcType() {
-        this.domain.setDefaults(this.userData);
-        this.dataModified();
-        this.navigate(['/app/nctypesetup/nctypesetupactivation/general'], { "focus": "ncTypeFld" });
+        this.navigate(['/app/nctypesetup/nctypesetupactivation/general'], { "focus": "ncTypeFld" }).then(success => {
+            if (success) {
+                this.domain.setDefaults(this.userData);
+                this.dataModified();
+            }
+        });
     }
 
     deleteRecord() {

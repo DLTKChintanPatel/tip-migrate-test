@@ -1,0 +1,27 @@
+import { Routes } from '@angular/router';
+
+export const FmeTypeRelationsRoutes: Routes = [
+  {
+    path: '',
+    loadComponent: () => import('./fmeTypeRelations.component').then(m => m.FmeTypeRelationsComponent),
+    children: [
+      {
+        path: '',
+        redirectTo: 'fmetyperelapprovalgroup',
+        pathMatch: 'full'
+      },
+      {
+        path: 'fmetyperelapprovalgroup',
+        loadComponent: () => import('./fmeTypeRelApprovalGroup/fmeTypeRelApprovalGroup.component').then(m => m.FmeTypeRelApprovalGroupComponent)
+      },
+      {
+        path: 'fmetyperelcatype',
+        loadComponent: () => import('./fmeTypeRelCaType/fmeTypeRelCaType.component').then(m => m.FmeTypeRelCaTypeComponent)
+      },
+      {
+        path: 'fmetyperelprocessreport',
+        loadComponent: () => import('./fmeTypeRelProcessReport/fmeTypeRelProcessReport.component').then(m => m.FmeTypeRelProcessReportComponent)
+      }
+    ]
+  }
+];

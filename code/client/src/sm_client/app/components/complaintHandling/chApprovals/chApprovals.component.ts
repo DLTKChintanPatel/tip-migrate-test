@@ -588,15 +588,12 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     changeState (): void {
         if ( this.chRecord.chStatus == 'WA' ) {
             super.navigateToPage( 'chapprovals' );
-            // this.navigate([this.convertStateToRoute('app.complainthandling.chapprovals')]);
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS') {
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chTypeObject.typeClsPopup == 83 && this.chRecord.chStatus == 'WCL') : false;
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
-            // this.navigate([this.convertStateToRoute('app.complainthandling.chclosure')]);
         } else if ( this.chRecord.chStatus == 'WCA' ) {
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCaPop == 'T' && this.chTypeObject.typeCaPopup == 83) : false;
             super.navigateToPage( 'chcausecorrectiveaction' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
-            // this.navigate([this.convertStateToRoute('app.complainthandling.chcausecorrectiveaction')]);
         }
     }
 
@@ -1055,7 +1052,6 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     clickOkWarnModal (): void {
         hideModal('#warningMessChAppr');
         if ( this.warningMessage == this.getVariMessage('SAVE_IDENTIFICATION_FIRST') ) {
-            // this.navigate([this.convertStateToRoute('app.complainthandling.chidentification')]);
             super.navigateToPage( 'chidentification' );
         }
     }

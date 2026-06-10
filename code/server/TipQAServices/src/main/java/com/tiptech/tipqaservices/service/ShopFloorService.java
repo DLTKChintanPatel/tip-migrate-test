@@ -9325,6 +9325,7 @@ public class ShopFloorService {
             actionItem.setAuthor(userInfo.getLoginId());
             actionItem.setBusinessUnit(userInfo.getBusinessUnit());
             actionItem.setActionItemNumber(shopFloorDAO.getNext("ACTION_ITEM", request.getBusinessUnit(), "ACTION_ITEM_NUMBER").getNextId());
+            actionItem.setRStatus("A");  // Set R_STATUS to Active for new records
         } else {
             actionItem.setActionItemPk(0);
         }

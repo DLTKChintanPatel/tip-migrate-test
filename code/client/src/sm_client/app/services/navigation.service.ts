@@ -121,31 +121,6 @@ export class NavigationService {
     }
 
     /**
-     * Reload current route (compatibility method)
-     * Replaces UI-Router's $state.reload() functionality
-     */
-    reload(): Promise<boolean> {
-        const currentUrl = this.router.url;
-        return this.router.navigateByUrl('/', { skipLocationChange: true })
-            .then(() => this.router.navigate([currentUrl]));
-    }
-
-    /**
-     * Convert Angular Router path to UI-Router state name
-     * Used for backwards compatibility
-     */
-    private routeToStateName(route: string): string {
-        // Convert route path back to state name format
-        //, Example: '/app/code-maintenance' -> 'app.codeMaintenance'
-
-        if (route.startsWith('/app')) {
-            return route.replace(/\//g, '.').substring(1);
-        }
-
-        return route;
-    }
-
-    /**
      * Get Angular Router path for a given UI-Router state name
      * @param stateName The UI-Router state name
      * @returns The corresponding Angular Router path
@@ -180,61 +155,40 @@ export class NavigationService {
     }
 
     /**
-     * Check if two URLs share the same parent (sibling routes)
-     * Example: /app/charmanagement/query and /app/charmanagement/list → true
-     */
-    private hasSameParent(currentUrl: string, targetUrl: string): boolean {
-        // Clean URLs (remove query params and fragments)
-        const cleanCurrent = currentUrl.split('?')[0].split('#')[0];
-        const cleanTarget = targetUrl.split('?')[0].split('#')[0];
-
-        // Get parent paths by removing last segment
-        const currentParent = cleanCurrent.substring(0, cleanCurrent.lastIndexOf('/'));
-        const targetParent = cleanTarget.substring(0, cleanTarget.lastIndexOf('/'));
-
-        // Return true if parents match and are not empty
-        return currentParent === targetParent && currentParent.length > 0;
-    }
-
-    /**
      * Navigate to URL and reload specific component
      * Integrates with ComponentReloadService for targeted reloading
      */
-    navigateWithReload(url: string, stateData?: any, inherit: boolean = true): Promise<boolean> {
+    navigateWithReload(url: string, stateData?: any, inherit: boolean = false): Promise<boolean> {
         const [basePath] = url.split('?');
-        // Schedule reload logic if needed
         this.scheduleComponentReload(basePath);
         const finalStateData = this.getStateData(basePath, stateData, inherit);
         return this.router.navigate([basePath], { state: finalStateData });
     }
 
-    navigate(url: any[], queryParams?: any, inherit: boolean = true): Promise<boolean> {
-        inherit!!;
+    /**
+     * Navigate to a route with optional state params
+     * @param url Route segments array
+     * @param queryParams State params to pass (optional)
+     * @param inherit Whether to inherit current state params (default: false)
+     */
+    navigate(url: any[], queryParams?: any, inherit: boolean = false): Promise<boolean> {
         const targetUrl = Array.isArray(url) ? url.join('/') : url;
         const stateData = this.getStateData(targetUrl, queryParams, inherit);
         return this.router.navigate(url, { state: stateData });
     }
 
-    getStateData(url: string, queryParams?: any, inherit: boolean = true): any {
-        const currentUrl = this.router.url;
-        const targetUrl = url;
+    /**
+     * Build state data for navigation based on inherit flag
+     * @param inherit true: merge current params with new params, false: use only new params
+     */
+    getStateData(url: string, queryParams?: any, inherit: boolean = false): any {
         const storedParams = this.stateInfoService.getCurrentStateParams() || {};
-
         const newParams = queryParams || {};
 
-        // Check if navigating between sibling routes
-        const areSiblings = this.hasSameParent(currentUrl, targetUrl);
-
-        let finalState: any;
-
-        if (areSiblings || inherit) {
-            finalState = {
-                ...storedParams,  // Base: stored params
-                ...newParams      // Override: new params
-            };
+        if (inherit) {
+            return { ...storedParams, ...newParams };
         } else {
-            finalState = { ...newParams };
+            return { ...newParams };
         }
-        return finalState;
     }
 }

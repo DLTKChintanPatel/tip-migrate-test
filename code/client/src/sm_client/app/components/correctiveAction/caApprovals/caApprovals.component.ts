@@ -135,10 +135,6 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 	}
 
-    protected convertStateToRoute(stateName: string): string {
-        return stateName.replace(/\./g, '/');
-    }
-
 	ngOnInit(): void {
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();

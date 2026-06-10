@@ -72,8 +72,8 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
         this.navigate(['/app/trainingmanagement/tmpersonnelmaster/tmpersonnelmasterlist']);
     }
 
-    navToFormViewTab() {
-        this.navigate(['/app/trainingmanagement/tmpersonnelmaster/personnelmaster']);
+    navToFormViewTab(): Promise<boolean> {
+        return this.navigate(['/app/trainingmanagement/tmpersonnelmaster/personnelmaster']);
     }
 
     auditTrailBtnClicked() {
