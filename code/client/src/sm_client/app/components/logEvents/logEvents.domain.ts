@@ -23,7 +23,6 @@ export type LogEventsDomainEventTypes = DomainEventTypes
     | "OPEN_VIEW_EVENT"
     | "UPDATE_HEADER"
     | "REQUEST_RELOAD_EVENT_HISTORY"
-    | "RELOAD_EVENT_HISTORY"
     | "UI_CONFIG_EDITED";
 
 @Injectable({

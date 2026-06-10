@@ -28,6 +28,7 @@ import { CommonModule } from '@angular/common';
 export class CapabilityCode extends BaseComponentController implements OnInit, OnDestroy{
     capabilityCodeService: CapabilityCodeService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: CapabilityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -42,6 +43,7 @@ export class CapabilityCode extends BaseComponentController implements OnInit, O
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.capabilityCodeService = capabilityCodeService;
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {
@@ -54,8 +56,8 @@ export class CapabilityCode extends BaseComponentController implements OnInit, O
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().CAPABILITY_CODE);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].CAPABILITY_CODE);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -87,7 +89,7 @@ export class CapabilityCode extends BaseComponentController implements OnInit, O
             .subscribe( data => {
                 if ( data.message && data.message == "CAPABILITY_CODE_BEING_USED") {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().CAPABILITY_CODE_BEING_USED);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CAPABILITY_CODE_BEING_USED);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -112,7 +114,7 @@ export class CapabilityCode extends BaseComponentController implements OnInit, O
             .subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().CAPABILITY_CODE);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CAPABILITY_CODE);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();

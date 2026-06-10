@@ -25,6 +25,7 @@ export class EventLocationList extends BaseComponentController implements OnInit
     eventLocationListService: EventLocationListService;
     domain: EventLocationDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -40,6 +41,8 @@ export class EventLocationList extends BaseComponentController implements OnInit
 
         this.domain = eventLocationDomain;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -49,7 +52,7 @@ export class EventLocationList extends BaseComponentController implements OnInit
     ngAfterViewInit() {
        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, EventLocationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.eventLocationListService.getListGridColumns(this.lang()), 
+            this.eventLocationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

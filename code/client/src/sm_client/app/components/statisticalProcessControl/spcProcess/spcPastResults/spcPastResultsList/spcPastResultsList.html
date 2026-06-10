@@ -4,10 +4,10 @@
         <div class='col-sm-12'>
             <tip-grid #spcPastResultsGridComponent
                 [gridContainer]="spcPastResultsGridContainer"
-                [gridConfig]="spcPastResultsGridConfig()"
-                [results]="gridData()"
+                [gridConfig]="spcPastResultsGridConfig"
+                [results]="domain.gridData"
                 [stateGenericName]="spcPastResultsGridGenericName"
-                [lang]="lang()"
+                [lang]="vari[0]"
                 [templates]="[
                     { templateName: 'inspectionSnTemplate', template: inspectionSnTemplate }
                 ]"

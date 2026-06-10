@@ -11,8 +11,7 @@ import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZo
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-// MIGRATION: TipQaUiModule removed - standalone component now uses TipQaUiSignalComponent
-// import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -25,7 +24,7 @@ import { DataSegmentFindFormModule } from 'src/sm_client/app/components/common/f
         GridModule,
         FormsModule,
         TipAdminUiDrawerModule,
-        // TipQaUiModule removed - standalone component now uses TipQaUiSignalComponent
+        TipQaUiModule,
         TipUiSortableModule,
         TipAttachmentBarModule,
         TipZoomMemoFormModule,

@@ -169,11 +169,6 @@ export class FailureModeEffectsService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'fmeStyle',
-                "caption":   lang.FME_STYLE
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
             }

@@ -36,6 +36,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
     constructor(cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, router: Router) {
         super("cmType", cmTypeDomain, cmTypeService, tipSharedService, router);
         this.domain = cmTypeDomain;
+        this.domain.isStyleEngineering = false;
     }
 
     ngOnInit(): void {
@@ -358,23 +359,12 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
     }
 
     updateDmWhereUsedList(): void {
-        if (this.domain.allAttachmentBars && this.domain.allAttachmentBars.length > 0) {
-            const firstAttachment = this.domain.allAttachmentBars[0];
-            const currentSettings = firstAttachment.settings();
-            this.domain.attachmentSettings = {
-                ...currentSettings,
-                prevAttachGrp: currentSettings.attachmentGrp,
-                attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
-                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.type, null,
-                    null, "Type Comments", null)
-            };
-
-            // Use new method with settings directly (avoids timing issues)
-            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-                [this.domain.attachmentSettings],
-                this.domain.allAttachmentBars[0].attachmentService,
-                this.domain.allAttachmentBars[0].lang()
-            );
-        }
+        this.domain.allAttachmentBars.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.type, null,
+                null, "Type Comments", null);
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBars);
     }
 }

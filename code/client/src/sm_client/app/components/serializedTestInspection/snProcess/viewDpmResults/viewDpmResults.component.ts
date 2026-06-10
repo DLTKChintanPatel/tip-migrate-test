@@ -26,6 +26,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class ViewDpmResults extends BaseComponentController implements OnInit, OnDestroy{
     viewDpmResultsService: ViewDpmResultsService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: ViewDpmResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -40,6 +41,7 @@ export class ViewDpmResults extends BaseComponentController implements OnInit, O
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.viewDpmResultsService = viewDpmResultsService;
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

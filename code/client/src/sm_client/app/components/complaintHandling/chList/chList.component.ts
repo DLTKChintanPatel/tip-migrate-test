@@ -122,12 +122,13 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     ngAfterViewInit(): void {
         this.chListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.chListGridContainer, 
             this.chListGenericName, this.chListDataGrid.getGridInstance())
-        if (isObjectNullOrEmpty(this.lang())) {
+        if (this.vari) {
+            this.chListGridConfig = this.listGetGridConfig();
+        } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.chListGridConfig = this.listGetGridConfig();
             });
-        } else {
-            this.chListGridConfig = this.listGetGridConfig();
         }
 
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, 
@@ -138,10 +139,10 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
 
     listGetGridConfig(): TipGridConfig<ChListDTO> {
         let gridConfig = this.chListDataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
-        gridConfig.columns = this.chListService.getListGridColumns(this.lang());
+        gridConfig.columns = this.chListService.getListGridColumns(this.vari[0]);
         gridConfig.toolbar = this.chListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent, () => this.openPivotGrid()));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, () => this.openPivotGrid()));
         return gridConfig;
     }
     
@@ -159,9 +160,9 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
 
     buildAdditionalGridColumns(): TipGridColumn[] {
         let dataGrid = this.chListDataGrid.getGridInstance();
-        let columns: TipGridColumn[] = this.chListService.getListGridColumns(this.lang());
+        let columns: TipGridColumn[] = this.chListService.getListGridColumns(this.vari[0]);
 
-        let additionalColumns: TipGridColumn[] = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, 
+        let additionalColumns: TipGridColumn[] = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, 
             this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = lodash.size(additionalColumns) > 0 ? additionalColumns : columns;
 

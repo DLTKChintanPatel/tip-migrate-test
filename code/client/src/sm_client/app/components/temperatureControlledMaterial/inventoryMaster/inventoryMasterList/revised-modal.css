@@ -1,0 +1,275 @@
+/* Enhanced TCM Requalification Modal Styles - TFS-2331817 */
+
+.revised-modal {
+    z-index: 1050;
+}
+
+.revised-modal .modal-dialog {
+    width: 95%;
+    max-width: 1400px;
+    margin: 30px auto;
+}
+
+.revised-modal .modal-content {
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.revised-modal .modal-header {
+    padding: 6px 12px;
+    border-bottom: 1px solid #ddd;
+    background-color: #f8f9fa;
+    border-radius: 4px 4px 0 0;
+}
+
+.revised-modal .modal-header h4 {
+    margin: 0;
+    color: #333;
+    font-weight: normal;
+    font-size: 16px;
+}
+
+.revised-modal .modal-body {
+    padding: 8px;
+    background-color: #fff;
+}
+
+.revised-modal .modal-footer {
+    padding: 8px 15px;
+    border-top: 1px solid #ddd;
+    background-color: #f8f9fa;
+    border-radius: 0 0 4px 4px;
+}
+
+/* Section containers within modal */
+.revised-modal .row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.revised-modal .col-md-6 {
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+/* Form field containers */
+.revised-modal .form-control {
+    height: 20px;
+    font-size: 10px;
+    padding: 1px 4px;
+    border-radius: 3px;
+    border: 1px solid #ccc;
+}
+
+.revised-modal .form-control:focus {
+    border-color: #337ab7;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.revised-modal .form-control[readonly] {
+    background-color: #f0f0f0;
+    cursor: not-allowed;
+}
+
+/* Blue text for date and number inputs */
+.revised-modal input[type="date"],
+.revised-modal input[type="datetime-local"],
+.revised-modal input[type="number"] {
+    color: #007bff !important;
+}
+
+/* Labels styling */
+.revised-modal label {
+    font-size: 10px;
+    font-weight: normal;
+    margin-bottom: 2px;
+    display: block;
+}
+
+.revised-modal .required {
+    color: #d9534f;
+}
+
+/* Section borders and backgrounds */
+.revised-modal .section-container {
+    border: 1px solid #ddd;
+    background-color: #fafafa;
+    padding: 8px;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Radio button styling */
+.revised-modal input[type="radio"] {
+    margin-right: 4px;
+}
+
+/* Switch styling for toggle buttons */
+.revised-modal .switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+}
+
+.revised-modal .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.revised-modal .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    border-radius: 18px;
+    transition: .4s;
+}
+
+.revised-modal .slider.checked {
+    background-color: #2196F3 !important;
+}
+
+.revised-modal .slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    border-radius: 50%;
+    transition: .4s;
+}
+
+.revised-modal .slider.checked:before {
+    transform: translateX(16px);
+}
+
+/* Textarea styling */
+.revised-modal textarea.form-control {
+    resize: vertical;
+    font-size: 10px;
+    padding: 4px;
+}
+
+/* Input group styling */
+.revised-modal .input-group {
+    display: flex;
+    align-items: stretch;
+}
+
+.revised-modal .input-group .form-control {
+    flex: 1;
+}
+
+.revised-modal .input-group-btn {
+    display: table-cell;
+    width: 1%;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.revised-modal .input-group-btn .btn {
+    height: 20px;
+    padding: 1px 4px;
+    font-size: 10px;
+    border: 1px solid #ccc;
+    margin-left: -1px;
+}
+
+/* Button styling */
+.revised-modal .btn {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 3px;
+}
+
+.revised-modal .btn-sm {
+    font-size: 10px;
+    padding: 2px 6px;
+}
+
+.revised-modal .btn-primary {
+    background-color: #337ab7;
+    border-color: #2e6da4;
+    color: white;
+}
+
+.revised-modal .btn-default {
+    background-color: #fff;
+    border-color: #ccc;
+    color: #333;
+}
+
+/* Grid container styling */
+.revised-modal .panel {
+    margin-bottom: 0;
+}
+
+.revised-modal .panel-body {
+    padding: 8px;
+}
+
+/* Alert styling */
+.revised-modal .alert {
+    padding: 6px;
+    margin-bottom: 8px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+
+.revised-modal .alert-warning {
+    color: #8a6d3b;
+    background-color: #fcf8e3;
+    border-color: #faebcc;
+}
+
+/* Spacing utilities */
+.revised-modal .margin-bottom-8 {
+    margin-bottom: 8px;
+}
+
+.revised-modal .margin-top-8 {
+    margin-top: 8px;
+}
+
+.revised-modal .padding-5 {
+    padding: 5px;
+}
+
+/* Flex utilities for layout */
+.revised-modal .flex-1 {
+    flex: 1;
+}
+
+.revised-modal .flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Color utilities */
+.revised-modal .text-blue {
+    color: #007bff !important;
+}
+
+.revised-modal .bg-light {
+    background-color: #fafafa;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .revised-modal .modal-dialog {
+        width: 95%;
+        margin: 10px auto;
+    }
+
+    .revised-modal .section-container {
+        min-height: auto;
+    }
+}

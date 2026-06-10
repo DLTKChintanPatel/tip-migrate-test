@@ -9,7 +9,6 @@ import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataserv
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { DmSortApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmSortApprovalRequestDTO.model';
 import { DmApprovalsListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmApprovalsListRequestDTO.model';
-import { ApprRejectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apprRejectListRequestDTO.model';
 
 @Injectable({
     providedIn: "root"
@@ -40,10 +39,6 @@ export class DmApprovalsService {
 
     saveOrUpdateDmDocument(params: DmDocumentManagementRequestDTO)  {
         return this.angularDataService.saveOrUpdateDmDocument(params).pipe(map(result => result.body));
-    }
-
-    getApprRejectList(request: ApprRejectListRequestDTO) {
-        return this.angularDataService.getApprRejectList(request).pipe(map(result => result.body));
     }
 
     getApprovalsGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -77,11 +72,6 @@ export class DmApprovalsService {
                 "dataField": 'approvalStatus',
                 "dataType":  'string',
                 "caption":   lang["APPROVAL_STATUS"],
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'apprRejectReason',
-                "caption":   lang['APPROVAL_REJECTION_REASON']
             }];
         return columns;
     }

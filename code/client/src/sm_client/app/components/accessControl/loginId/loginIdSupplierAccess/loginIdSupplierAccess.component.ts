@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -26,7 +26,6 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
     selector: 'login-id-supplier-access',
     templateUrl: './loginIdSupplierAccess.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -40,40 +39,35 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
     loginIdSupplierAccessGenericName: string;
     supplierHistoryGridContainer: string;
     supplierHistoryGenericName : string;
-    supplierHistoryData = signal<LoginIdSupplierAccessHistoryDTO[]>([]);
+    supplierHistoryData: LoginIdSupplierAccessHistoryDTO[];
     allBusinessUnitsGridContainer: string
     allBusinessUnitsGenericName: string;
-    allBusinessUnitsData = signal<LoginIdSupplierAccessBusinessUnitDTO[]>([]);
+    allBusinessUnitsData: LoginIdSupplierAccessBusinessUnitDTO[];
     activateBySiteCode: boolean;
     loginIdSupplierAccessGridCanEdit: boolean;
     mapSource: DataSource;
-    loginIdSupplierAccessGridConfig = signal<TipGridConfig<any>>(null);
+    loginIdSupplierAccessGridConfig: TipGridConfig<any>;
     supplierAccessRowData: LoginIdSupplierAccessDTO;
     loginIdSupplierAccessGridHelper: GridHelper;
-    loginIdSupplierAccessGridData = signal<LoginIdSupplierAccessDTO[]>([]);
+    loginIdSupplierAccessGridData: LoginIdSupplierAccessDTO[];
     supplierHistoryGridHelper: GridHelper;
-    supplierHistoryGridConfig = signal<TipGridConfig<any>>(null);
+    supplierHistoryGridConfig: TipGridConfig<any>;
     allBusinessUnitsGridHelper: GridHelper;
-    allBusinessUnitsGridConfig = signal<TipGridConfig<any>>(null);
+    allBusinessUnitsGridConfig: TipGridConfig<any>;
 
-    loginIdSupplierAccessDataGrid = viewChild.required<GridComponent>(GridComponent);
-    supplierHistoryGridData = viewChild.required<GridComponent>(GridComponent);
-    allBusinessUnitsDataGrid = viewChild.required<GridComponent>(GridComponent);
+    @ViewChild(GridComponent) loginIdSupplierAccessDataGrid: GridComponent;
+    @ViewChild(GridComponent) supplierHistoryGridData: GridComponent;
+    @ViewChild(GridComponent) allBusinessUnitsDataGrid: GridComponent;
 
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    supplierFindFormViewChild = viewChild(SupplierFindFormComponent);
+    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
+          this.supplierFindForm.componentSetter(element);
+    }
 
     constructor(public loginIdSupplierAccessService: LoginIdSupplierAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
         super("loginIdSupplierAccess", loginIdService, domain, tipSharedService, router);
 
         super.activate();
-
-        effect(() => {
-            const component = this.supplierFindFormViewChild();
-            if (component) {
-                this.supplierFindForm.componentSetter(component);
-            }
-        });
     }
 
     ngOnInit(): void {
@@ -90,18 +84,20 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         this.subscribeToEventQueueService(this.domain, "CANCEL_EDIT_MODE", () => {
             this.cancelEditMode();
         })
+
     }
 
     ngAfterViewInit(): void {
-        this.loginIdSupplierAccessGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdSupplierAccessGridContainer,
-            this.loginIdSupplierAccessGenericName, this.loginIdSupplierAccessDataGrid().getGridInstance());
-        this.loginIdSupplierAccessGridConfig.set(this.listGetGridConfig());
+        this.loginIdSupplierAccessGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdSupplierAccessGridContainer, 
+            this.loginIdSupplierAccessGenericName, this.loginIdSupplierAccessDataGrid.getGridInstance());
+        this.loginIdSupplierAccessGridConfig = this.listGetGridConfig();
 
          this.supplierHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService,this.supplierHistoryGridContainer,
-            this.allBusinessUnitsGenericName, this.supplierHistoryGridData().getGridInstance());
-
-        this.allBusinessUnitsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.allBusinessUnitsGridContainer,
-            this.allBusinessUnitsGenericName, this.allBusinessUnitsDataGrid().getGridInstance());
+            this.allBusinessUnitsGenericName, this.supplierHistoryGridData.getGridInstance());
+        
+        this.allBusinessUnitsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.allBusinessUnitsGridContainer, 
+            this.allBusinessUnitsGenericName, this.allBusinessUnitsDataGrid.getGridInstance());
+        
     }
 
     ngOnDestroy(): void {
@@ -112,21 +108,21 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
         this.loginIdSupplierAccessGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_SUPPLIER_ACCESS_GRID_CONTAINER;
         this.loginIdSupplierAccessGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_SUPPLIER_ACCESS_GENERIC_NAME;
-        this.loginIdSupplierAccessGridData.set([]);
+        this.loginIdSupplierAccessGridData = [];
         this.supplierHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_SUPPLIER_HISTORY_GRID_CONTAINER;
         this.supplierHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_SUPPLIER_HISTORY_GENERIC_NAME;
-        this.supplierHistoryData.set([]);
+        this.supplierHistoryData = [];
         this.domain.defaultSupplier = {};
         this.allBusinessUnitsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_ALL_BUSINESS_UNITS_GRID_CONTAINER;
         this.allBusinessUnitsGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_ALL_BUSINESS_UNITS_GENERIC_NAME;
-        this.allBusinessUnitsData.set([]);
+        this.allBusinessUnitsData = [];
         this.userData = this.loginIdService.getUser().getUserData();
         this.setMenuItemAccess("ACtsSupplierAccess319");
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T';
         this.loadData();
-        this.loginIdSupplierAccessGridCanEdit = !(this.domain.isScreenReadOnly());
+        this.loginIdSupplierAccessGridCanEdit = !(this.domain.isScreenReadOnly);
         this.mapSource = new DataSource({
-            "store":    this.loginIdSupplierAccessGridData().slice(),
+            "store":    this.loginIdSupplierAccessGridData.slice(),
             "paginate": false
         });
 
@@ -139,7 +135,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
     listGetGridConfig() {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdSupplierAccessGridContainer);
-        gridConfig.columns = this.loginIdSupplierAccessService.getListGridColumns(this.lang());
+        gridConfig.columns = this.loginIdSupplierAccessService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -158,14 +154,14 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = this.loginIdSupplierAccessDataGrid().getGridInstance();
+            let dataGrid = this.loginIdSupplierAccessDataGrid.getGridInstance();
 
             if (this.activateBySiteCode) {
                 if (!dataGrid.columnOption('siteCode')) {
                     dataGrid.addColumn({
                         "alignment":    'center',
                         "dataField":    'siteCode',
-                        "caption":      this.lang().SITE_CODE,
+                        "caption":      this.vari[0].SITE_CODE,
                         "visibleIndex": 3,
                         "allowEditing": false
                     });
@@ -180,7 +176,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                 
             }
 
-            if (this.loginIdSupplierAccessGridData().length > 0) {
+            if (this.loginIdSupplierAccessGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -200,15 +196,15 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.loginIdSupplierAccessGridData.set(this.mapSource.store() ? (this.mapSource.store() as any)._array : []);
+                this.domain.loginIdSupplierAccessGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
-                            this.domain.loginIdSupplierAccessGridData.set(items);
+                            this.domain.loginIdSupplierAccessGridData = items;
                             if (!this.domain.firstLoad) {
-                                this.domain.currentSelectedSupplierAccessRecord = this.loginIdSupplierAccessGridData()[0];
+                                this.domain.currentSelectedSupplierAccessRecord = this.loginIdSupplierAccessGridData[0];
                                 this.changeSelectedRow();
                             } else {
                                 this.domain.firstLoad = false;
@@ -235,20 +231,19 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.column && e.column.dataField === "isDefault" && e.data.isDefault === "F" && !this.domain.isScreenReadOnly()) {
+            if (e.column && e.column.dataField === "isDefault" && e.data.isDefault === "F" && !this.domain.isScreenReadOnly) {
                 // Set the other items to false as there can only be one default
-                this.loginIdSupplierAccessGridData().forEach(row => {
+                this.loginIdSupplierAccessGridData.forEach(row => {
                     row.isDefault = 'F';
                 });
                 e.data.isDefault = 'T';
 
-                const currentRecord = this.domain.currentSelectedLoginIdRecord();
                 // Save the data in domain for use when "Save" is pressed
                 this.domain.defaultSupplier.current = e.data;
                 this.domain.defaultSupplier.requestData = {
                     "acIdSupplierRelPk": e.data.acIdSupplierRelPk,
-                    "loginId":           currentRecord.loginid,
-                    "businessUnit":      currentRecord.businessUnit
+                    "loginId":           this.domain.currentSelectedLoginIdRecord.loginid,
+                    "businessUnit":      this.domain.currentSelectedLoginIdRecord.businessUnit
                 };
                 this.dataModified();
 
@@ -269,11 +264,10 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
     }
 
     loadLoginIdSupplierAccess() {
-        const currentRecord = this.domain.currentSelectedLoginIdRecord();
-        if (currentRecord && currentRecord.loginid) {
+        if (this.domain.currentSelectedLoginIdRecord && this.domain.currentSelectedLoginIdRecord.loginid) {
             const params: BaseLoginIdRequestDTO = {
-                "loginId":      currentRecord.loginid,
-                "businessUnit": currentRecord.businessUnit
+                "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+                "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
 
           return  firstValueFrom(this.loginIdSupplierAccessService.getLoginIdSupplierAccess(params))
@@ -283,14 +277,14 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.loginIdSupplierAccessList) {
-                            this.loginIdSupplierAccessGridData.set(data.loginIdSupplierAccessList);
+                            this.loginIdSupplierAccessGridData = data.loginIdSupplierAccessList;
 
                             if (data.loginIdSupplierAccessList.length) {
                                 this.domain.defaultSupplier.original = data.loginIdSupplierAccessList
                                     .find(supplier => supplier.isDefault === 'T');
                             }
                         } else {
-                            this.loginIdSupplierAccessGridData.set([]);
+                            this.loginIdSupplierAccessGridData = [];
                         }
                     }
                 });
@@ -300,7 +294,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
     }
 
     changeSelectedRow() {
-        let dataGrid =this.loginIdSupplierAccessDataGrid().getGridInstance();
+        let dataGrid =this.loginIdSupplierAccessDataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedSupplierAccessRecord], false);
     }
 
@@ -315,8 +309,8 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         const deletedSupplierAccess = this.domain.currentSelectedSupplierAccessRecord;
 
         if (deletedSupplierAccess.isDefault === "T") {
-            if (this.loginIdSupplierAccessGridData() && this.loginIdSupplierAccessGridData().length > 1) {
-                let warningMessage = this.lang().DEFAULT_SUPPLIER_DELETE_WARNING_WHEN_MULTIPLE_SUPPLIER_EXIST;
+            if (this.loginIdSupplierAccessGridData && this.loginIdSupplierAccessGridData.length > 1) {
+                let warningMessage = this.vari[0].DEFAULT_SUPPLIER_DELETE_WARNING_WHEN_MULTIPLE_SUPPLIER_EXIST;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
@@ -330,11 +324,8 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
             }
         }
 
-        const deletedRowIndex = this.loginIdSupplierAccessGridData().indexOf(deletedSupplierAccess);
-        this.loginIdSupplierAccessGridData.update(data => {
-            data.splice(deletedRowIndex, 1);
-            return [...data];
-        });
+        const deletedRowIndex = this.loginIdSupplierAccessGridData.indexOf(deletedSupplierAccess);
+        this.loginIdSupplierAccessGridData.splice(deletedRowIndex, 1);
 
         if (Array.isArray(this.domain.newSupplierAccessList)) {
             const deletedNewSupplierIndex = this.domain.newSupplierAccessList.indexOf(deletedSupplierAccess);
@@ -343,8 +334,8 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
             }
         }
 
-        if (this.loginIdSupplierAccessGridData().length) {
-            this.domain.currentSelectedSupplierAccessRecord = this.loginIdSupplierAccessGridData()[0];
+        if (this.loginIdSupplierAccessGridData.length) {
+            this.domain.currentSelectedSupplierAccessRecord = this.loginIdSupplierAccessGridData[0];
             this.changeSelectedRow();
         }
 
@@ -354,16 +345,15 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
     supplierFindFormGridClickOK(rows: SupplierFindFormEvent) {
         let data = rows[0];
         this.loginIdSupplierAccessService.getCurrentDBTime().subscribe(result => {
-            const isDuplicate = this.loginIdSupplierAccessGridData() &&
-                this.loginIdSupplierAccessGridData().some(row => (row.supplier === data.supplierNumber && row.siteCode === data.siteCode));
-            const isFirst = this.loginIdSupplierAccessGridData() && this.loginIdSupplierAccessGridData().length;
+            const isDuplicate = this.loginIdSupplierAccessGridData &&
+                this.loginIdSupplierAccessGridData.some(row => (row.supplier === data.supplierNumber && row.siteCode === data.siteCode));
+            const isFirst = this.loginIdSupplierAccessGridData && this.loginIdSupplierAccessGridData.length;
 
             if (isDuplicate) {
-                let warningMessage = this.lang().DUPLICATE_SUPPLIER_FOR_LOGIN;
+                let warningMessage = this.vari[0].DUPLICATE_SUPPLIER_FOR_LOGIN;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data && data.supplierNumber) {
-                    const currentRecord = this.domain.currentSelectedLoginIdRecord();
                     const newSupplierAccess: any = {
                         "isDefault":    isFirst ? 'F' : 'T',
                         "supplier":     data.supplierNumber,
@@ -372,8 +362,8 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                         "dateModified": result.currentDate,
                         "siteCode":     data.siteCode,
                         "new":          true,
-                        "loginId":      currentRecord.loginid,
-                        "businessUnit": currentRecord.businessUnit
+                        "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+                        "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
                     };
 
                     if (Array.isArray(this.domain.newSupplierAccessList)) {
@@ -382,7 +372,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                         this.domain.newSupplierAccessList = [ newSupplierAccess ];
                     }
 
-                    this.loginIdSupplierAccessGridData.update(data => [...data, newSupplierAccess]);
+                    this.loginIdSupplierAccessGridData.push(newSupplierAccess);
 
                     if (isFirst) {
                         this.domain.currentSelectedSupplierAccessRecord = newSupplierAccess;
@@ -390,7 +380,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                     }
 
                     this.dataModified();
-                    this.loginIdSupplierAccessDataGrid().getGridInstance().refresh();
+                    this.loginIdSupplierAccessDataGrid.getGridInstance().refresh();
                 }
             }
         });
@@ -398,7 +388,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
     getAuditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.supplierHistoryGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.loginIdSupplierAccessService.getHistoryGridColumns(this.lang());
+        gridConfig.columns = this.loginIdSupplierAccessService.getHistoryGridColumns(this.vari[0]);
         gridConfig.height = 350;
         gridConfig.stateStoring = this.supplierHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.supplierHistoryGridHelper.getToolBarConfig(gridConfig.columns);
@@ -406,13 +396,13 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         gridConfig['onContentReady'] = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = this.supplierHistoryGridData().getGridInstance();
+            let dataGrid = this.supplierHistoryGridData.getGridInstance();
 
             if (this.activateBySiteCode && !dataGrid.columnOption('siteCode')) {
                 dataGrid.addColumn({
                     "alignment":    'center',
                     "dataField":    'siteCode',
-                    "caption":      this.lang().SITE_CODE,
+                    "caption":      this.vari[0].SITE_CODE,
                     "visibleIndex": 4
                 });
             }
@@ -422,20 +412,19 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
     }
 
     openAuditTrailModal() {
-        this.supplierHistoryGridConfig.set(this.getAuditTrailGridConfig());
-        const currentRecord = this.domain.currentSelectedLoginIdRecord();
+        this.supplierHistoryGridConfig = this.getAuditTrailGridConfig();
         const params: BaseLoginIdRequestDTO = {
-            "loginId":      currentRecord.loginid,
-            "businessUnit": currentRecord.businessUnit
+            "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+            "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
         };
-        this.supplierHistoryData.set([]);
+        this.supplierHistoryData = [];
         this.loginIdSupplierAccessService.getLoginIdSupplierAccessAuditTrail(params).subscribe(data => {
             let message = data.message;
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.loginIdSupplierAccessHistoryList) {
-                    this.supplierHistoryData.set(data.loginIdSupplierAccessHistoryList);
+                    this.supplierHistoryData = data.loginIdSupplierAccessHistoryList;
                 }
             }
         });
@@ -444,7 +433,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
     getAllBusinessUnitsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.allBusinessUnitsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.loginIdSupplierAccessService.getAllBusinessUnitsGridColumns(this.lang());
+        gridConfig.columns = this.loginIdSupplierAccessService.getAllBusinessUnitsGridColumns(this.vari[0]);
         gridConfig.height = 350;
         gridConfig.stateStoring = this.allBusinessUnitsGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.allBusinessUnitsGridHelper.getToolBarConfig(gridConfig.columns);
@@ -452,13 +441,13 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         gridConfig['onContentReady'] = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = this.allBusinessUnitsDataGrid().getGridInstance();
+            let dataGrid = this.allBusinessUnitsDataGrid.getGridInstance();
 
             if (this.activateBySiteCode && !dataGrid.columnOption('siteCode')) {
                 dataGrid.addColumn({
                     "alignment":    'center',
                     "dataField":    'siteCode',
-                    "caption":      this.lang().SITE_CODE,
+                    "caption":      this.vari[0].SITE_CODE,
                     "visibleIndex": 4
                 });
             }
@@ -468,20 +457,19 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
     }
 
     openAllBusinessUnitsModal() {
-        this.allBusinessUnitsGridConfig.set(this.getAllBusinessUnitsGridConfig());
-        const currentRecord = this.domain.currentSelectedLoginIdRecord();
+        this.allBusinessUnitsGridConfig = this.getAllBusinessUnitsGridConfig();
         const params: BaseLoginIdRequestDTO = {
-            "loginId": currentRecord.loginid
+            "loginId": this.domain.currentSelectedLoginIdRecord.loginid
         };
-        this.allBusinessUnitsData.set([]);
+        this.allBusinessUnitsData = [];
         this.loginIdSupplierAccessService.getLoginIdSupplierAccessAllBusinessUnits(params).subscribe(data => {
             let message = data.message;
             if (message) {
-                message = this.lang()[message] ? this.lang()[message] : message;
+                message = this.vari[0][message] ? this.vari[0][message] : message;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.loginIdSupplierAccessBusinessUnitList) {
-                    this.allBusinessUnitsData.set(data.loginIdSupplierAccessBusinessUnitList);
+                    this.allBusinessUnitsData = data.loginIdSupplierAccessBusinessUnitList;
                 }
             }
         });
@@ -492,7 +480,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         const supplierAccessPromises = [];
 
         if (this.domain.newSupplierAccessList && this.domain.newSupplierAccessList.length) {
-            const { areAllNewItems, defaultItem } = this.loginIdSupplierAccessGridData().reduce((result: any, item: any) => {
+            const { areAllNewItems, defaultItem } = this.loginIdSupplierAccessGridData.reduce((result: any, item: any) => {
                 result.areAllNewItems = result.areAllNewItems && item.new;
                 if (item.isDefault === 'T') {
                     result.defaultItem = item;
@@ -502,20 +490,19 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
             let supplierAccessSavePromise;
 
-            const currentDetail = this.domain.currentSelectedLoginIdDetail();
             if (this.domain.newSupplierAccessList.length && areAllNewItems) {
                 supplierAccessSavePromise = this.loginIdSupplierAccessService
-                    .addSupplierAccess([ defaultItem ], currentDetail.loginid)
+                    .addSupplierAccess([ defaultItem ], this.domain.currentSelectedLoginIdDetail.loginid)
                     .then(() => this.loginIdSupplierAccessService
                         .addSupplierAccess(this.domain.newSupplierAccessList.filter(item => {
                             return item.isDefault !== 'T';
-                        }), currentDetail.loginid))
+                        }), this.domain.currentSelectedLoginIdDetail.loginid))
                     .catch(error => {
                         // TODO: Fix hlog usage - $log.info(error);
                         return Promise.reject(error);
                     });
             } else {
-                supplierAccessSavePromise = this.loginIdSupplierAccessService.addSupplierAccess(this.domain.newSupplierAccessList, currentDetail.loginid);
+                supplierAccessSavePromise = this.loginIdSupplierAccessService.addSupplierAccess(this.domain.newSupplierAccessList, this.domain.currentSelectedLoginIdDetail.loginid);
             }
             supplierAccessPromises.push(supplierAccessSavePromise);
         }
@@ -538,7 +525,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                 }
             })
             .then(() => {
-                this.domain.isEditMode.set(false);
+                this.domain.isEditMode = false;
                 this.domain.newSupplierAccessList = [];
                 this.domain.deletedSupplierAccessList = [];
                 this.loadLoginIdSupplierAccess();
@@ -548,10 +535,10 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
     cancelEditMode() {
         this.domain.newSupplierAccessList = [];
         this.domain.deletedSupplierAccessList = [];
-        this.domain.isEditMode.set(false);
+        this.domain.isEditMode = false;
 
         this.loadLoginIdSupplierAccess().then(() => {
-            this.loginIdSupplierAccessDataGrid().getGridInstance().refresh();
+            this.loginIdSupplierAccessDataGrid.getGridInstance().refresh();
         });
 
     }

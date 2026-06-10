@@ -25,6 +25,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class RiMaintainLocByInspection extends BaseComponentController implements OnInit, OnDestroy{
     riMaintainLocByInspectionService: RiMaintainLocByInspectionService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: RiMaintainLocByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -40,6 +41,7 @@ export class RiMaintainLocByInspection extends BaseComponentController implement
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.riMaintainLocByInspectionService = riMaintainLocByInspectionService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 

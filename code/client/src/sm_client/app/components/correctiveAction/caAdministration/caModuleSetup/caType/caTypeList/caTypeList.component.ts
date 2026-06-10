@@ -44,6 +44,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
     caTypeGridHelper: GridHelper;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
+    vari: any[];
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -103,7 +104,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
         };
         this.caTypeListService.getCaTypeCurrentList(params).subscribe(data => {
             if (data?.message) {
-                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data?.caTypeList) {
@@ -124,9 +125,9 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
 
 	getCaTypeListCurrentGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.caTypeListGridContainer);
-        gridConfig.columns = self.caTypeListService.getCaTypeListCurrentGridColumns(this.lang());
+        gridConfig.columns = self.caTypeListService.getCaTypeListCurrentGridColumns(this.vari[0]);
         if (this.domain.showHistory) {
-            let additionalColumns = this.caTypeListService.getAdditionalGridColumnsForHistory(this.lang());
+            let additionalColumns = this.caTypeListService.getAdditionalGridColumnsForHistory(this.vari[0]);
             gridConfig.columns?.push(...additionalColumns);
         }
         gridConfig.columnAutoWidth = true;

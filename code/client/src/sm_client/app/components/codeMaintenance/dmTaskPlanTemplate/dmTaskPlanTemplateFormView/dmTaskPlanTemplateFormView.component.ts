@@ -65,6 +65,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     domain: DmTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     relationDataEdited: boolean;
     dmTaskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>;
     dmTaskPlanTemplateLowerGridHelper: GridHelper;
@@ -205,12 +206,9 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     setMemoAndAttachment() : void {
         this.getMemo();
-        this.instructionAttachmentSettings = {
-            ...this.instructionAttachmentSettings,
-            isViewOnly:    this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited(),
-            businessUnit:  lodash.get(this.selectedRelation, 'businessUnit', this.userData.businessUnit),
-            attachmentGrp: lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0),
-        };
+        this.instructionAttachmentSettings.isViewOnly = this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited();
+        this.instructionAttachmentSettings.businessUnit = lodash.get(this.selectedRelation, 'businessUnit', this.userData.businessUnit);
+        this.instructionAttachmentSettings.attachmentGrp = lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0);
     }
 
     getAttachmentSettings() {
@@ -239,7 +237,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             this.dmTaskPlanTemplateFormViewService.getMemo( params )
                 .subscribe( data => {
                     if ( data.message ) {
-                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.setCommentsElement(append ? this.memoText + '<br/>' + data?.memoHtml : data?.memoHtml);
@@ -252,11 +250,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     setCommentsElement(memoHtml: string) {
         this.memoLoading = true;
-        this.memoText = memoHtml ?? "";
-        // Force dx-html-editor (Quill) to render the new memo on task selection change.
-        // [(value)] alone does not reliably push the value into Quill's blot tree after
-        // the editor has been mounted, so the previous task's text would otherwise stick.
-        this.instructionHtmlEditorComponent?.instance?.option('value', this.memoText);
+        this.memoText = memoHtml;
         setTimeout(() => {
             this.memoLoading = false;
         }, 100);
@@ -303,7 +297,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmTaskPlanTemplateLowerGridContainer);
-        gridConfig.columns = this.dmTaskPlanTemplateFormViewService.getListGridColumns(this.lang(), this.readOnly);
+        gridConfig.columns = this.dmTaskPlanTemplateFormViewService.getListGridColumns(this.vari[0], this.readOnly);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -377,10 +371,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     descriptionChanged() {
         this.codeMaintenanceFormViewComponent.valueChanged();
-        this.instructionAttachmentSettings = {
-            ...this.instructionAttachmentSettings,
-            isViewOnly: this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited(),
-        };
+        this.instructionAttachmentSettings.isViewOnly = this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited();
     }
 
     updateTrailingRows(lastSequence: number, trailingSequence: number) {
@@ -420,7 +411,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -436,7 +427,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         };
         this.dmTaskPlanTemplateFormViewService.saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(params).subscribe(data => {
             if (data.message && data.messageType != 'INFO') {
-                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.dmTaskPlanTemplateRelationList = lodash.get(data, 'lowerTemplateList', []);
@@ -491,7 +482,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 };
                 params.lowerTemplateList.push(loginIdRelation);
             } else {
-                warningMessage = this.getVariMessage(this.lang().INVALID_TASK_CODE);
+                warningMessage = this.getVariMessage(this.vari[0].INVALID_TASK_CODE);
                 valid = false;
                 break;
             }
@@ -522,7 +513,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 .then(() => {
                     this.dmTaskPlanTemplateFormViewService.saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(params).subscribe(data => {
                         if (data.message) {
-                            let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                            let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);                    
                             if (!this.multiSelectFormViewFindForm) {
                                 this.setParamOnError();
@@ -530,7 +521,6 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                         } else {
                             this.updateDmWhereUsedList(data.lowerTemplateList);
                             this.loadData(lodash.get(data, 'lowerTemplateList', []));
-                            this.setMemoAndAttachment();
                             this.updatedDmTaskPlanTemplateRelationGridData = [];
                             this.relationDataEdited = false;
                             this.relationNewRecord = false;
@@ -575,7 +565,6 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             this.selectedRelation = this.currentDmTaskPlanTemplateRelationGridData.filter((item) => item.templateLLSN == this.selectedRelation.templateLLSN)[0];
             this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         }
-        this.dataGrid.getGridInstance().refresh();
     }
 
     rowCancelChanges() {
@@ -700,7 +689,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     clickResequence() {
-        let warningMessage = this.getVariMessage(this.lang().YOU_ARE_ABOUT_TO_RESEQUENCE_TASK_PLAN_DO_YOU_WISH_TO_CONTINUE);
+        let warningMessage = this.getVariMessage(this.vari[0].YOU_ARE_ABOUT_TO_RESEQUENCE_TASK_PLAN_DO_YOU_WISH_TO_CONTINUE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.resequence();
@@ -823,15 +812,12 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     checkBoxToggled(): void {
         this.codeMaintenanceFormViewComponent.valueChanged();
-        this.instructionAttachmentSettings = {
-            ...this.instructionAttachmentSettings,
-            isViewOnly: this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited(),
-        };
+        this.instructionAttachmentSettings.isViewOnly = this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited();
     }
 
     validationCheck() {
         if (!this.record.templateName || !this.record.templateName.trim()) {
-            this.messageDialogBoxService.show(this.lang().INVALID_TASK_PLAN_TEMPLATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.vari[0].INVALID_TASK_PLAN_TEMPLATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('templateName');
             });
             return true;
@@ -862,7 +848,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             };
 
             if(isNullOrEmptyString(params.taskTemplate.templateName)) {
-                let warningMessage = this.lang().PLEASE_ENTER_VALID_TASK_PLAN_TEMP;
+                let warningMessage = this.vari[0].PLEASE_ENTER_VALID_TASK_PLAN_TEMP;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
@@ -883,7 +869,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     showWarningMessage(message) {
         message = this.getVariMessage(message);
-        message = message.replace("%1%", this.lang().TASK_PLAN_TEMPLATE);
+        message = message.replace("%1%", this.vari[0].TASK_PLAN_TEMPLATE);
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
     
@@ -898,7 +884,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -924,7 +910,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
         // let exist = relationList.some(item => this.gridListData.some(item2 => item2.taskCode == item.taskCode));
         // if (exist) {
-        //     let warningMessage = this.lang().A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER;
+        //     let warningMessage = this.vari[0].A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER;
         //     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         //     return false;
         // }
@@ -933,11 +919,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     updateDmWhereUsedList(savedData: GTaskPlanTemplateLowerDetailsDTO[]): void {
-        const instructionSettings = this.instructionAttachment.settings();
-        this.instructionAttachmentSettings = {
-            ...instructionSettings,
-            dmWhereUsedDTOList: []
-        };
+        this.instructionAttachment.settings.dmWhereUsedDTOList = [];
         if (this.record.appliesToAPQ === "T") {
             this.addToDmWhereUsedDTOList(savedData, MODULE_NAME.APQ);
         }
@@ -947,25 +929,19 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         if (this.record.appliesToDM === "T") {
             this.addToDmWhereUsedDTOList(savedData, MODULE_NAME.DM);
         }
-
-        // Use new method with settings directly (avoids timing issues)
-        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.instructionAttachmentSettings],
-            this.instructionAttachment.attachmentService,
-            this.instructionAttachment.lang()
-        );
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.instructionAttachment]);
     }
 
     addToDmWhereUsedDTOList(savedData: GTaskPlanTemplateLowerDetailsDTO[], whereUsedModule: string): void {
         for (let savedRow of savedData) {
             let prevRow = this.domain.dmTaskPlanTemplateRelationList?.find(row => row.templateLLSN == savedRow.templateLLSN);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
-                this.instructionAttachmentSettings.dmWhereUsedDTOList.push({
+                this.instructionAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp:   prevRow ? prevRow.attachGrpTaskPlan : 0,
                     attachmentGrp:   savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:      this.instructionAttachmentSettings.moduleType,
+                    moduleType:      this.instructionAttachment.settings.moduleType,
                     whereUsedModule: whereUsedModule,
-                    businessUnit:    this.instructionAttachmentSettings.businessUnit,
+                    businessUnit:    this.instructionAttachment.settings.businessUnit,
                     critTaskSerial:  savedRow.taskCode,
                     attachBarName:   "Task Instructions",
                 });

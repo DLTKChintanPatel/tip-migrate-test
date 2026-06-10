@@ -47,16 +47,16 @@ export class GtTypeActivation extends GtTypeCommonController implements OnInit, 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.frequencyTypeList = frequencyTypeList;
         this.domain.validNotificationTemplate = true;
-        this.allowTypeList = getAllowTypeList(this.lang());
+        this.allowTypeList = getAllowTypeList(this.vari[0]);
         this.alwChkoutLtZeroList = [ {
             "id":   'N',
-            "name": this.lang()['NMP_NO_MESSAGE']
+            "name": this.vari[0]['NMP_NO_MESSAGE']
         }, {
             "id":   'M',
-            "name": this.lang()['NMP_MESSAGE']
+            "name": this.vari[0]['NMP_MESSAGE']
         }, {
             "id":   'P',
-            "name": this.lang()['NMP_PREVENT']
+            "name": this.vari[0]['NMP_PREVENT']
         } ];
 	}
 

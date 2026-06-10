@@ -35,6 +35,7 @@ import { Router } from '@angular/router';
 export class CmVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     cmVoidQueryService: CmVoidQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: CmVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
@@ -53,6 +54,7 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
         this.angularDataService = angularDataService;
         this.domain = cmVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -155,7 +157,7 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
 
     runQuery() {
         if (this.query.cmStatus.length <= 0) {
-            let warningMessage = this.lang().MUST_SELECT_STATUS;
+            let warningMessage = this.vari[0].MUST_SELECT_STATUS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }

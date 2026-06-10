@@ -24,6 +24,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   })
 export class IndustrialSecurityClassification extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
+    vari: any[];
     domain: IndustrialSecurityClassificationDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -35,6 +36,7 @@ export class IndustrialSecurityClassification extends BaseComponentController im
         this.domain = industrialSecurityClassificationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -48,8 +50,8 @@ export class IndustrialSecurityClassification extends BaseComponentController im
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().INDUSTRIAL_SECURITY_CLASSIFICATION);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

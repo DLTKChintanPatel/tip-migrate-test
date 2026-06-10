@@ -1,6 +1,8 @@
 import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
-import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from "@angular/core";
+'use strict';
+import * as lodash from 'lodash';
+import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RskTypeHist } from "src/sm_client/app/common/dataservice/domain/rskTypeHist.model";
@@ -24,13 +26,12 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         CommonModule,
         RouterModule,
         FormsModule
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ],    
 })
 export class RskTypeComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     useHistory: boolean;
 
-    constructor(domain: RskTypeDomain, readonly rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+    constructor(domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
         super("rskType", domain, rskTypeService, tipSharedService, router);
     }
 
@@ -47,36 +48,36 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
     }
 
     disablePrevRecord(): boolean {
-        return this.domain.getCurrentRecordIndex() < 1 || this.domain.getRskTypeGridResults().length == 0;
+        return this.domain.currentRecordIndex < 1 || this.domain.rskTypeGridResults.length == 0;
     }
 
     prevRecord(): void {
-        this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
-        this.setRecord(this.domain.getRskTypeGridResults()[this.domain.getCurrentRecordIndex()]);
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
     }
 
     disableNextRecord(): boolean {
-        return this.domain.getCurrentRecordIndex() >= this.domain.getRskTypeGridResults().length - 1 || this.domain.getRskTypeGridResults().length == 0;
+        return this.domain.currentRecordIndex >= this.domain.rskTypeGridResults.length - 1 || this.domain.rskTypeGridResults.length == 0;
     }
 
     nextRecord(): void {
-        this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() + 1);
-        this.setRecord(this.domain.getRskTypeGridResults()[this.domain.getCurrentRecordIndex()]);
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
     }
 
     firstRecord(): void {
-        this.domain.setCurrentRecordIndex(0);
-        this.setRecord(this.domain.getRskTypeGridResults()[this.domain.getCurrentRecordIndex()]);
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
     }
 
     lastRecord(): void {
-        this.domain.setCurrentRecordIndex(this.domain.getRskTypeGridResults().length - 1);
-        this.setRecord(this.domain.getRskTypeGridResults()[this.domain.getCurrentRecordIndex()]);
+        this.domain.currentRecordIndex = this.domain.rskTypeGridResults.length - 1;
+        this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
     }
 
     createNewRskType(): void {
-        this.domain.setNewRecord(true);
-        this.domain.setCurrentSelectedRecord(this.domain.getNewRecord(this.userData));
+        this.domain.newRecord = true;
+        this.domain.currentSelectedRecord = this.domain.getNewRecord(this.userData);
         this.setAccess();
         this.navigateToActivationTab();
         this.dataModified();
@@ -91,10 +92,9 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
     }
 
     deleteSelectedRecord(override: boolean): void {
-        const currentRecord = this.domain.getCurrentSelectedRecord();
         let params: RskTypeDeleteRequestDTO = {
-            "type":         currentRecord.type,
-            "businessUnit": currentRecord.businessUnit,
+            "type":         this.domain.currentSelectedRecord.type,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "override":     override
         };
         this.rskTypeService.deleteRskType(params).subscribe(data => {
@@ -113,60 +113,49 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
     }
 
     removeFromGrid(): void {
-        const gridData = this.domain.getRskTypeGridData();
-        const currentRecord = this.domain.getCurrentSelectedRecord();
-
-        if (gridData.length > 0) {
-            let index: number = gridData.findIndex(item => item.type === currentRecord.type);
+        if (this.domain.rskTypeGridData.length > 0) {
+            let index: number = this.domain.rskTypeGridData.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
             if (index != -1) {
-                const updatedGridData = [...gridData];
-                updatedGridData.splice(index, 1);
-                this.domain.setRskTypeGridData(updatedGridData);
-
-                const gridResults = this.domain.getRskTypeGridResults();
-                index = gridResults.findIndex(item => item.type === currentRecord.type);
-                const updatedGridResults = [...gridResults];
-                updatedGridResults.splice(index, 1);
-                this.domain.setRskTypeGridResults(updatedGridResults);
-
-                if (updatedGridResults.length > 0) {
-                    if (updatedGridResults.length == index) {
+                this.domain.rskTypeGridData.splice(index, 1);
+                index = this.domain.rskTypeGridResults.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
+                this.domain.rskTypeGridResults.splice(index, 1);
+                if (this.domain.rskTypeGridResults.length > 0) {
+                    if (this.domain.rskTypeGridResults.length == index) {
                         index--;
                     }
-                    this.domain.setCurrentRecordIndex(index);
-                    this.domain.setCurrentSelectedRecord(updatedGridResults[index]);
+                    this.domain.currentRecordIndex = index;
+                    this.domain.currentSelectedRecord = this.domain.rskTypeGridResults[this.domain.currentRecordIndex];
                     this.domain.dispatchEvent('RSK_TYPE_RECORD_DELETED');
                 } else {
-                    this.domain.setCurrentRecordIndex(-1);
-                    this.domain.setCurrentSelectedRecord({});
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = {};
                 }
             }
         }
     }
 
     saveAllChanges(): void {
-        const saveDisabled = this.domain.getSaveDataDisable();
-        let languageUpdatePromise: Promise<boolean> = Promise.resolve(!saveDisabled);
+        let languageUpdatePromise: Promise<boolean> = Promise.resolve(!this.domain.saveDataDisable);
         if (this.isLanguageEdited()) {
             languageUpdatePromise = this.domain.localizationService.saveChanges();
         }
-        if (!saveDisabled) {
+        if (!this.domain.saveDataDisable) {
             languageUpdatePromise.then(moveForward => moveForward && this.saveChanges());
         }
     }
 
     saveChanges(): void {
         let params: RskTypeSaveOrUpdateRequestDTO = {
-            "rskType":           structuredClone(this.domain.getCurrentSelectedRecord()),
-            "isNew":             this.domain.isNewRecord(),
+            "rskType":           lodash.cloneDeep(this.domain.currentSelectedRecord),
+            "isNew":             this.domain.newRecord,
             "useHistory":        this.useHistory,
-            "isCommentsUpdated": this.domain.getIsCommentsUpdated(),
-            "comments":          this.domain.getComments(),
+            "isCommentsUpdated": this.domain.isCommentsUpdated,
+            "comments":          this.domain.comments,
             "businessUnit":      this.userData.businessUnit
         };
 
         if (this.validateRskType(params.rskType)) {
-            TipAttachmentBarComponent.saveAttachmentBars(this.domain.getAllAttachmentBars()).then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
                 this.rskTypeService.saveOrUpdateRskType(params).subscribe(data => {
                     if (data.message == "RSK_TYPE_ALREADY_EXISTS_IN_HISTORY") {
                         this.showMessage(data.message, MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -228,9 +217,8 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
             "riskEvalProbable"
         ];
 
-        const currentRecord = this.domain.getCurrentSelectedRecord();
         for (let indicator of evaluationIndicatorFields) {
-            if (currentRecord && isNullOrEmpty(currentRecord[indicator])) {
+            if (this.domain.currentSelectedRecord && isNullOrEmpty(this.domain.currentSelectedRecord[indicator])) {
                 this.showMessage("RISK_EVALUATION_INDICATOR_WARNING", MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus(indicator);
                 });
@@ -241,126 +229,93 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
     }
 
     updateRskTypeGridData(rskTypeRecord: RskTypeHist, afterRecordSaved: boolean): void {
-        if (this.domain.isNewRecord() == true) {
-            const updatedGridData = [...this.domain.getRskTypeGridData(), rskTypeRecord];
-            const updatedGridResults = [...this.domain.getRskTypeGridResults(), rskTypeRecord];
-            this.domain.setRskTypeGridData(updatedGridData);
-            this.domain.setRskTypeGridResults(updatedGridResults);
-            this.domain.setCurrentRecordIndex(updatedGridResults.length - 1);
+        if (this.domain.newRecord == true) {
+            this.domain.rskTypeGridData.push(rskTypeRecord);
+            this.domain.rskTypeGridResults.push(rskTypeRecord);
+            this.domain.currentRecordIndex = this.domain.rskTypeGridResults.length - 1;
         } else {
-            const gridData = this.domain.getRskTypeGridData();
-            let index: number = gridData.findIndex(row => row.type == rskTypeRecord.type && row.businessUnit == rskTypeRecord.businessUnit);
+            let index: number = this.domain.rskTypeGridData.findIndex(row => row.type == rskTypeRecord.type && row.businessUnit == rskTypeRecord.businessUnit);
             if (index != -1) {
-                const updatedGridData = [...gridData];
-                updatedGridData[index] = rskTypeRecord;
-                this.domain.setRskTypeGridData(updatedGridData);
+                this.domain.rskTypeGridData[index] = rskTypeRecord;
             }
-            const gridResults = this.domain.getRskTypeGridResults();
-            const currentIndex = this.domain.getCurrentRecordIndex();
-            const updatedGridResults = [...gridResults];
-            updatedGridResults[currentIndex] = rskTypeRecord;
-            this.domain.setRskTypeGridResults(updatedGridResults);
+            this.domain.rskTypeGridResults[this.domain.currentRecordIndex] = rskTypeRecord;
         }
         this.domain.clearFlags();
         this.setRecord(rskTypeRecord, afterRecordSaved);
     }
 
     cancelChanges(): void {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.getAllAttachmentBars()).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.useHistory = null;
             this.domain.clearFlags();
             this.domain.localizationService?.cancelChanges();
-            const originalData = this.domain.getCurrentSelectedRecordOriginalData();
-            if(originalData) {
-                const gridData = this.domain.getRskTypeGridData();
-                let rowIndex = gridData.findIndex(rskType => rskType.rskTypePk == originalData.rskTypePk);
+            if(this.domain.currentSelectedRecordOriginalData) {
+                let rowIndex = this.domain.rskTypeGridData.findIndex(rskType => rskType.rskTypePk == this.domain.currentSelectedRecordOriginalData.rskTypePk);
                 if(rowIndex > -1) {
-                    const updatedGridData = [...gridData];
-                    updatedGridData[rowIndex] = structuredClone(originalData);
-                    this.domain.setRskTypeGridData(updatedGridData);
+                    this.domain.rskTypeGridData[rowIndex] = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
                 }
-                const gridResults = this.domain.getRskTypeGridResults();
-                rowIndex = gridResults.findIndex(rskType => rskType.rskTypePk == originalData.rskTypePk);
+                rowIndex = this.domain.rskTypeGridResults.findIndex(rskType => rskType.rskTypePk == this.domain.currentSelectedRecordOriginalData.rskTypePk);
                 if(rowIndex > -1) {
-                    const updatedGridResults = [...gridResults];
-                    updatedGridResults[rowIndex] = structuredClone(originalData);
-                    this.domain.setRskTypeGridResults(updatedGridResults);
+                    this.domain.rskTypeGridResults[rowIndex] = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
                 }
             }
-            this.setRecord(originalData);
+            this.setRecord(this.domain.currentSelectedRecordOriginalData);
         });
     }
 
     toggleHistory(): void {
-        const currentRecord = this.domain.getCurrentSelectedRecord();
-        if (!this.domain.getShowHistory()) {
-            if (!isObjectNullOrEmpty(currentRecord)) {
+        if (!this.domain.showHistory) {
+            if (!isObjectNullOrEmpty(this.domain.currentSelectedRecord)) {
                 let params: RskTypeRequestDTO = {
-                    "type":         currentRecord.type,
-                    "businessUnit": currentRecord.businessUnit
+                    "type":         this.domain.currentSelectedRecord.type,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit
                 };
                 this.rskTypeService.getRskTypeHistList(params).subscribe(data => {
                     if (data.message) {
                         this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.setShowHistory(true);
-                        const gridData = this.domain.getRskTypeGridData();
-                        this.domain.setSavedCurrentRecordIndex(gridData.findIndex(rskType => rskType.rskTypePk == currentRecord.rskTypePk));
-                        this.domain.setSavedCurrentSelectedRecord(structuredClone(currentRecord));
-                        this.domain.setSavedRskTypeGridData(structuredClone(gridData));
-                        this.domain.setSavedRskTypeGridResults(structuredClone(gridData));
-                        this.domain.setSavedIsScreenReadOnly(this.domain.getIsScreenReadOnly());
-                        this.domain.setSavedGridSettings(structuredClone(this.domain.getGridSetting()));
-                        this.domain.setRskTypeGridData(structuredClone(data.rskTypeHistList));
-                        this.domain.setRskTypeGridResults(structuredClone(data.rskTypeHistList));
-                        this.domain.setCurrentRecordIndex(0);
-                        this.domain.setCurrentSelectedRecord(data.rskTypeHistList[0]);
-                        this.domain.setIsScreenReadOnly(true);
-                        this.domain.setGridSetting({});
+                        this.domain.showHistory = true;
+                        this.domain.savedCurrentRecordIndex = this.domain.rskTypeGridData.findIndex(rskType => rskType.rskTypePk == this.domain.currentSelectedRecord.rskTypePk);
+                        this.domain.savedCurrentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        this.domain.savedRskTypeGridData = lodash.cloneDeep(this.domain.rskTypeGridData);
+                        this.domain.savedRskTypeGridResults = lodash.cloneDeep(this.domain.rskTypeGridData);
+                        this.domain.savedIsScreenReadOnly = lodash.cloneDeep(this.domain.isScreenReadOnly);
+                        this.domain.savedGridSettings = lodash.cloneDeep(this.domain.gridSettings);
+                        this.domain.rskTypeGridData = lodash.cloneDeep(data.rskTypeHistList);
+                        this.domain.rskTypeGridResults = lodash.cloneDeep(data.rskTypeHistList);
+                        this.domain.currentRecordIndex = 0;
+                        this.domain.currentSelectedRecord = this.domain.rskTypeGridResults[0];
+                        this.domain.isScreenReadOnly = true;
+                        this.domain.gridSettings = {};
                         this.navigateToListTab();
                         this.domain.dispatchEvent('RSK_SHOW_HISTORY_CHANGED');
                     }
                 });
             }
         } else {
-            this.domain.setShowHistory(false);
-            this.domain.setCurrentRecordIndex(this.domain.getSavedCurrentRecordIndex());
-            const savedGridData = this.domain.getSavedRskTypeGridData();
-            this.domain.setRskTypeGridData(savedGridData);
-            const savedSelectedRecord = this.domain.getSavedCurrentSelectedRecord();
-            const foundRecord = savedGridData.find(row => {
-                return row.type == savedSelectedRecord.type &&
-                    row.typeRev == savedSelectedRecord.typeRev &&
-                    row.businessUnit == savedSelectedRecord.businessUnit;
+            this.domain.showHistory = false;
+            this.domain.currentRecordIndex = this.domain.savedCurrentRecordIndex;
+            this.domain.rskTypeGridData = this.domain.savedRskTypeGridData;
+            this.domain.currentSelectedRecord = this.domain.rskTypeGridData.find(row => {
+                return row.type == this.domain.savedCurrentSelectedRecord.type && 
+                    row.typeRev == this.domain.savedCurrentSelectedRecord.typeRev && 
+                    row.businessUnit == this.domain.savedCurrentSelectedRecord.businessUnit;
             });
-            this.domain.setCurrentSelectedRecord(foundRecord);
-            this.domain.setRskTypeGridResults(this.domain.getSavedRskTypeGridResults());
-            this.domain.setIsScreenReadOnly(this.domain.getSavedIsScreenReadOnly());
-            this.domain.setGridSetting(this.domain.getSavedGridSettings());
+            this.domain.rskTypeGridResults = this.domain.savedRskTypeGridResults;
+            this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
+            this.domain.gridSettings = this.domain.savedGridSettings;
             this.navigateToListTab();
             this.domain.dispatchEvent('RSK_SHOW_HISTORY_CHANGED');
         }
     }
 
     updateDmWhereUsedList(): void {
-        if (this.domain.allAttachmentBars && this.domain.allAttachmentBars.length > 0) {
-            const currentRecord = this.domain.getCurrentSelectedRecord();
-            const firstAttachment = this.domain.allAttachmentBars[0];
-            const currentSettings = firstAttachment.settings();
-            this.domain.attachmentSettings = {
-                ...currentSettings,
-                prevAttachGrp: currentSettings.attachmentGrp,
-                attachmentGrp: currentRecord.attachmentGrp,
-                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(currentRecord.type, null,
-                    null, "Type Comments", null)
-            };
-
-            // Use new method with settings directly (avoids timing issues)
-            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-                [this.domain.attachmentSettings],
-                firstAttachment.attachmentService,
-                firstAttachment.lang()
-            );
-        }
+        this.domain.allAttachmentBars.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.type, null,
+                null, "Type Comments", null);
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBars);
     }
 }

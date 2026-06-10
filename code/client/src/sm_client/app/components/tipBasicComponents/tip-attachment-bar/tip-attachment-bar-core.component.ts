@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { Component, input, output, viewChild, effect, signal, computed, ChangeDetectionStrategy, untracked } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { AttachmentResponseDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentResponseDTO.model';
@@ -41,7 +41,6 @@ export interface ExtendedTipAttachment extends AttachmentResponseDTO {
   selector: 'tip-attachment-bar-core',
   templateUrl: './tip-attachment-bar-core.component.html',
   styleUrls: ['./tip-attachment-bar-core.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [
     TipAttachmentBarMaintenanceComponent,
@@ -51,160 +50,119 @@ export interface ExtendedTipAttachment extends AttachmentResponseDTO {
     TipDownloadFileComponent,
   ]
 })
-export class TipAttachmentBarCoreComponent {
+export class TipAttachmentBarCoreComponent implements OnChanges {
   static numberOfAttachmentBar = 1;
 
-  // ✨ Signal inputs (backward compatible)
-  allowedFileTypes = input<TipAttachmentSettings["allowedFileTypes"]>();
-  allowProprietary = input<TipAttachmentSettings["allowProprietary"]>();
-  attachmentGrp = input<TipAttachmentSettings["attachmentGrp"]>();
-  attachmentGrpList = input<TipAttachmentSettings["attachmentGrpList"]>();
-  businessUnit = input<TipAttachmentSettings["businessUnit"]>();
-  canInsertAttachment = input<TipAttachmentSettings["canInsertAttachment"]>();
-  canShowProprietary = input<TipAttachmentSettings["canShowProprietary"]>();
-  excludeDocRev = input<TipAttachmentSettings["excludeDocRev"]>();
-  insertFileOnly = input<TipAttachmentSettings["insertFileOnly"]>();
-  invalidFileMessage = input<TipAttachmentSettings["invalidFileMessage"]>();
-  invalidWidthAndHeightMessage = input<TipAttachmentSettings["invalidWidthAndHeightMessage"]>();
-  isViewOnly = input<TipAttachmentSettings["isViewOnly"]>();
-  moduleType = input<TipAttachmentSettings["moduleType"]>();
-  maxAttachmentSize = input<TipAttachmentSettings["maxAttachmentSize"]>();
-  maxHeightSizeOfAttachment = input<TipAttachmentSettings["maxHeightSizeOfAttachment"]>();
-  maxNumberOfAttachments = input<TipAttachmentSettings["maxNumberOfAttachments"]>();
-  maxWidthSizeOfAttachment = input<TipAttachmentSettings["maxWidthSizeOfAttachment"]>();
-  refreshCount = input<number>();
-  requirePagesForPdfFiles = input<TipAttachmentSettings["requirePagesForPdfFiles"]>();
-  reuseAttachGrp = input<TipAttachmentSettings["reuseAttachGrp"]>();
-  useDmTemplate = input<TipAttachmentSettings["useDmTemplate"]>();
-  lang = input<any>();
-  validateAttachmentDimension = input<TipAttachmentSettings["validateAttachmentDimension"]>();
-  viewingDoc = input<TipAttachmentSettings["viewingDoc"]>();
+  @Input() allowedFileTypes?: TipAttachmentSettings["allowedFileTypes"];
+  @Input() allowProprietary?: TipAttachmentSettings["allowProprietary"];
+  @Input() attachmentGrp?: TipAttachmentSettings["attachmentGrp"];
+  @Input() attachmentGrpList?: TipAttachmentSettings["attachmentGrpList"];
+  @Input() businessUnit?: TipAttachmentSettings["businessUnit"];
+  @Input() canInsertAttachment?: TipAttachmentSettings["canInsertAttachment"];
+  @Input() canShowProprietary?: TipAttachmentSettings["canShowProprietary"];
+  @Input() excludeDocRev?: TipAttachmentSettings["excludeDocRev"];
+  @Input() insertFileOnly?: TipAttachmentSettings["insertFileOnly"];
+  @Input() invalidFileMessage?: TipAttachmentSettings["invalidFileMessage"];
+  @Input() invalidWidthAndHeightMessage?: TipAttachmentSettings["invalidWidthAndHeightMessage"];
+  @Input() isViewOnly?: TipAttachmentSettings["isViewOnly"];
+  @Input() moduleType?: TipAttachmentSettings["moduleType"];
+  @Input() maxAttachmentSize?: TipAttachmentSettings["maxAttachmentSize"];
+  @Input() maxHeightSizeOfAttachment?: TipAttachmentSettings["maxHeightSizeOfAttachment"];
+  @Input() maxNumberOfAttachments?: TipAttachmentSettings["maxNumberOfAttachments"];
+  @Input() maxWidthSizeOfAttachment?: TipAttachmentSettings["maxWidthSizeOfAttachment"];
+  @Input() refreshCount?: number;
+  @Input() requirePagesForPdfFiles?: TipAttachmentSettings["requirePagesForPdfFiles"];
+  @Input() reuseAttachGrp?: TipAttachmentSettings["reuseAttachGrp"];
+  @Input() useDmTemplate?: TipAttachmentSettings["useDmTemplate"];
+  @Input() vari: any;
+  @Input() validateAttachmentDimension?: TipAttachmentSettings["validateAttachmentDimension"];
+  @Input() viewingDoc?: TipAttachmentSettings["viewingDoc"];
 
-  // ✨ Signal outputs (backward compatible)
-  saveAttachmentGrp = output<number>();
-  updateViewingDoc = output<boolean>();
-  attachmentsChanged = output<ExtendedTipAttachment[]>();
+  @Output() saveAttachmentGrp = new EventEmitter<number>()
+  @Output() updateViewingDoc = new EventEmitter<boolean>();
 
-  // ✨ Signal ViewChildren
-  maintenanceComponent = viewChild<TipAttachmentBarMaintenanceComponent>(TipAttachmentBarMaintenanceComponent);
-  downloadFileComponent = viewChild<TipDownloadFileComponent>(TipDownloadFileComponent);
+  @ViewChild(TipAttachmentBarMaintenanceComponent) maintenanceComponent: TipAttachmentBarMaintenanceComponent;
+  @ViewChild(TipDownloadFileComponent) downloadFileComponent: TipDownloadFileComponent;
 
-  // ✨ Internal state as signals
-  maintenanceVisible = signal(false);
-  attachments = signal<ExtendedTipAttachment[]>([]);
-  settings = signal<TipAttachmentSettings>({} as TipAttachmentSettings);
-
+  maintenanceVisible: boolean = false;
+  attachments: ExtendedTipAttachment[] = [];
   userData: any;
-  private lastLoadingRequestId = signal(0);
-  private loadedAttachmentCoreSettings = signal<TipAttachmentCoreSetting>({
-    businessUnit: "",
-    attachmentGrp: 0,
-    moduleType: "G"
-  });
+  settings: TipAttachmentSettings;
+  private lastLoadingRequestId: number = 0;
+  private loadedAttachmentCoreSettings: TipAttachmentCoreSetting;
   uniqueId: string;
-
   constructor(private tipAttachmentBarService: TipAttachmentBarService, private angularDataService: AngularDataService) {
     this.uniqueId = "tip-attachment-bar-unique-" + TipAttachmentBarCoreComponent.numberOfAttachmentBar++;
     if (angularDataService.getUser()) {
       this.userData = angularDataService.getUser().getUserData();
     }
+    this.loadedAttachmentCoreSettings = {
+      businessUnit: "",
+      attachmentGrp: 0,
+      moduleType: "G"
+    }
     this.changeSettings();
-
-    // ✨ Effect 1: Track core fields for loading attachments from server
-    effect(() => {
-      // Track only the fields that trigger attachment reload
-      this.refreshCount();
-      this.attachmentGrp();
-      this.attachmentGrpList();
-      this.businessUnit();
-      this.moduleType();
-
-      // Check if we should load attachments (use untracked to prevent circular dependencies)
-      untracked(() => {
-        if (this.shouldLoadSettingsFromSignals()) {
-          this.lastLoadingRequestId.update(id => id + 1);
-          this.getFile(this.lastLoadingRequestId());
-        }
-      });
-    });
-
-    // ✨ Effect 2: Track ALL inputs to update local settings object
-    effect(() => {
-      // Track ALL input signals - when any changes, update settings
-      this.allowedFileTypes();
-      this.allowProprietary();
-      this.attachmentGrp();
-      this.attachmentGrpList();
-      this.businessUnit();
-      this.canInsertAttachment();
-      this.canShowProprietary();
-      this.excludeDocRev();
-      this.insertFileOnly();
-      this.invalidFileMessage();
-      this.invalidWidthAndHeightMessage();
-      this.isViewOnly();
-      this.maxAttachmentSize();
-      this.maxHeightSizeOfAttachment();
-      this.maxNumberOfAttachments();
-      this.maxWidthSizeOfAttachment();
-      this.moduleType();
-      this.refreshCount();
-      this.requirePagesForPdfFiles();
-      this.reuseAttachGrp();
-      this.useDmTemplate();
-      this.validateAttachmentDimension();
-      this.viewingDoc();
-
-      // Update local settings object (use untracked to prevent circular dependencies)
-      untracked(() => {
-        this.changeSettings();
-      });
-    });
   }
 
   changeSettings() {
-    this.settings.set({
-      allowedFileTypes: this.allowedFileTypes(),
-      allowProprietary: this.allowProprietary(),
-      attachmentGrp: this.attachmentGrp(),
-      attachmentGrpList: this.attachmentGrpList(),
-      businessUnit: this.businessUnit(),
-      canInsertAttachment: this.canInsertAttachment(),
-      canShowProprietary: this.canShowProprietary(),
-      excludeDocRev: this.excludeDocRev(),
-      insertFileOnly: this.insertFileOnly(),
-      invalidFileMessage: this.invalidFileMessage(),
-      invalidWidthAndHeightMessage: this.invalidWidthAndHeightMessage(),
-      isViewOnly: this.isViewOnly(),
-      maxAttachmentSize: this.maxAttachmentSize(),
-      maxHeightSizeOfAttachment: this.maxHeightSizeOfAttachment(),
-      maxNumberOfAttachments: this.maxNumberOfAttachments(),
-      maxWidthSizeOfAttachment: this.maxWidthSizeOfAttachment(),
-      moduleType: this.moduleType(),
-      requirePagesForPdfFiles: this.requirePagesForPdfFiles(),
-      reuseAttachGrp: this.reuseAttachGrp(),
-      useDmTemplate: this.useDmTemplate(),
-      validateAttachmentDimension: this.validateAttachmentDimension(),
-      viewingDoc: this.viewingDoc(),
-    });
+    this.settings = {
+      allowedFileTypes: this.allowedFileTypes,
+      allowProprietary: this.allowProprietary,
+      attachmentGrp: this.attachmentGrp,
+      attachmentGrpList: this.attachmentGrpList,
+      businessUnit: this.businessUnit,
+      canInsertAttachment: this.canInsertAttachment,
+      canShowProprietary: this.canShowProprietary,
+      excludeDocRev: this.excludeDocRev,
+      insertFileOnly: this.insertFileOnly,
+      invalidFileMessage: this.invalidFileMessage,
+      invalidWidthAndHeightMessage: this.invalidWidthAndHeightMessage,
+      isViewOnly: this.isViewOnly,
+      maxAttachmentSize: this.maxAttachmentSize,
+      maxHeightSizeOfAttachment: this.maxHeightSizeOfAttachment,
+      maxNumberOfAttachments: this.maxNumberOfAttachments,
+      maxWidthSizeOfAttachment: this.maxWidthSizeOfAttachment,
+      moduleType: this.moduleType,
+      requirePagesForPdfFiles: this.requirePagesForPdfFiles,
+      reuseAttachGrp: this.reuseAttachGrp,
+      useDmTemplate: this.useDmTemplate,
+      validateAttachmentDimension: this.validateAttachmentDimension,
+      viewingDoc: this.viewingDoc,
+    };
   }
 
-  shouldLoadSettingsFromSignals(): boolean {
-    const loaded = this.loadedAttachmentCoreSettings();
-    return (this.moduleType() != loaded.moduleType
-      || this.businessUnit() != loaded.businessUnit
-      || this.attachmentGrpList() != loaded.attachmentGrpList
-      || this.attachmentGrp() != loaded.attachmentGrp);
+  ngOnChanges(changes: SimpleChanges): void {
+    if (this.shouldLoadSettings(changes)) {
+      this.lastLoadingRequestId++;
+      this.getFile(this.lastLoadingRequestId);
+    }
+
+    // this should be the last one
+    if (this.shouldChangeSettings(changes)) {
+      this.changeSettings();
+    }
+  }
+
+  shouldChangeSettings(changes: SimpleChanges) {
+    return changes["refreshCount"] || Boolean(Object.keys(this.settings).find(field => Boolean(changes[field])))
+  }
+
+  shouldLoadSettings(changes: SimpleChanges): boolean {
+    const fieldsToCheck: (keyof TipAttachmentSettings)[] = ["attachmentGrp", "attachmentGrpList", "businessUnit", "moduleType"];
+    return (changes["refreshCount"] || Boolean(fieldsToCheck.find(field => Boolean(changes[field]))))
+      && (this.moduleType != this.loadedAttachmentCoreSettings.moduleType
+        || this.businessUnit != this.loadedAttachmentCoreSettings.businessUnit
+        || this.attachmentGrpList != this.loadedAttachmentCoreSettings.attachmentGrpList
+        || this.attachmentGrp != this.loadedAttachmentCoreSettings.attachmentGrp);
   }
 
   hideMaintenance() {
-    const maintenance = this.maintenanceComponent();
-    maintenance?.closeMaintenanceMenu();
+    this.maintenanceComponent.closeMaintenanceMenu();
   }
 
   async loadAttachmentsAfterDelay(requestId: number) {
     setTimeout(() => {
-      if (requestId === this.lastLoadingRequestId()) {
+      if (requestId === this.lastLoadingRequestId) {
         this.getFile(requestId);
       }
     }, ATTACHMENT_LOAD_DELAY_IN_MS)
@@ -212,37 +170,31 @@ export class TipAttachmentBarCoreComponent {
 
   async getFile(requestId: number) {
     let attachments: ExtendedTipAttachment[] = [];
-    const currentModuleType = this.moduleType();
-    const currentBusinessUnit = this.businessUnit();
-    const currentAttachmentGrp = this.attachmentGrp();
-    const currentAttachmentGrpList = this.attachmentGrpList();
-    const currentSettings = this.settings();
-
-    if (currentModuleType
-      && currentBusinessUnit
-      && (currentAttachmentGrp
-        || currentAttachmentGrpList)) {
+    if (this.moduleType
+      && this.businessUnit
+      && (this.attachmentGrp
+        || this.attachmentGrpList)) {
       let request: AttachmentRequestDTO = {};
 
-      request.moduleType = (currentModuleType == "CA_SUPREC") ? "CA" : currentModuleType;
-      request.businessUnit = currentBusinessUnit;
-      request.attachmentGrp = currentAttachmentGrp;
+      request.moduleType = (this.moduleType == "CA_SUPREC") ? "CA" : this.moduleType;
+      request.businessUnit = this.businessUnit;
+      request.attachmentGrp = this.attachmentGrp;
       request.rStatus = "A";
       request.atSn = 0;
       request.atRev = 0;
       //rjs: attachmentGrpList for concatenated views is view only
-      if (currentAttachmentGrpList) {
-        request.attachmentGrpList = currentAttachmentGrpList;
+      if (this.attachmentGrpList) {
+        request.attachmentGrpList = this.attachmentGrpList;
       }
       try {
         const response = await this.tipAttachmentBarService.getAttachmentList(request).toPromise();
-        if (requestId !== this.lastLoadingRequestId()) {
+        if (requestId !== this.lastLoadingRequestId) {
           return attachments;
         }
         const promises: Promise<ExtendedTipAttachment[]>[] = [];
         for (let attachment of response.body) {
           if (attachment.dmsn && attachment.dmsnBusinessUnit) {
-            promises.push(this.tipAttachmentBarService.loadDmAttachment(attachment, Boolean(this.userData), currentSettings.useDmTemplate))
+            promises.push(this.tipAttachmentBarService.loadDmAttachment(attachment, Boolean(this.userData), this.settings.useDmTemplate))
           } else {
             const extendedAttachment: ExtendedTipAttachment = {
               filenameShort: "",
@@ -252,7 +204,7 @@ export class TipAttachmentBarCoreComponent {
             promises.push(Promise.resolve([extendedAttachment]));
           }
         }
-        if (requestId !== this.lastLoadingRequestId()) {
+        if (requestId !== this.lastLoadingRequestId) {
           return attachments;
         }
         this.setLoadedAttachmentCoreSettings(request);
@@ -261,57 +213,45 @@ export class TipAttachmentBarCoreComponent {
       } catch (ex) {
         console.log(ex);
       }
-    } else if(currentAttachmentGrp == 0) {
-      this.loadedAttachmentCoreSettings.update(settings => ({
-        ...settings,
-        attachmentGrp: 0
-      }));
+    } else if(this.attachmentGrp == 0) {
+      this.loadedAttachmentCoreSettings.attachmentGrp = 0;
     }
-    this.attachments.set(attachments);
-      this.attachmentsChanged.emit(attachments);
-      return attachments;
+    this.attachments = attachments;
+    return attachments;
   }
 
   setLoadedAttachmentCoreSettings(request: AttachmentRequestDTO) {
-    this.loadedAttachmentCoreSettings.set({
-      attachmentGrp: request.attachmentGrp,
-      moduleType: request.moduleType,
-      attachmentGrpList: request.attachmentGrpList,
-      businessUnit: request.businessUnit
-    });
+    this.loadedAttachmentCoreSettings.attachmentGrp = request.attachmentGrp;
+    this.loadedAttachmentCoreSettings.moduleType = request.moduleType;
+    this.loadedAttachmentCoreSettings.attachmentGrpList = request.attachmentGrpList;
+    this.loadedAttachmentCoreSettings.businessUnit = request.businessUnit;
   }
 
   saveAttachment(attachment: ExtendedTipAttachment) {
-    const currentAttachments = this.attachments();
-    const attachments = currentAttachments.filter(r => r.filename != attachment.filename);
+    const attachments = this.attachments.filter(r => r.filename != attachment.filename);
 
     attachments.push(attachment);
     attachments.forEach(r => r.attachmentGrp = attachment.attachmentGrp);
-    this.attachments.set(attachments);
+    this.attachments = attachments;
     this.emitAttachmentGrp(attachment.attachmentGrp)
-    // ✨ Emit event to notify parent that attachments have changed (save)
-    this.attachmentsChanged.emit(this.attachments());
   }
 
-  emitAttachmentGrp(grp: number) {
-    this.settings.update(s => ({ ...s, attachmentGrp: grp }));
-    this.loadedAttachmentCoreSettings.update(s => ({ ...s, attachmentGrp: grp }));
+  emitAttachmentGrp(grp) {
+    this.settings.attachmentGrp = grp;
+    this.loadedAttachmentCoreSettings.attachmentGrp = grp;
     this.saveAttachmentGrp.emit(grp);
   }
 
   deleteAttachment(attachment: ExtendedTipAttachment) {
-    const currentAttachments = this.attachments();
-    const attachments = currentAttachments.filter(r => r.filename != attachment.filename);
+    const attachments = this.attachments.filter(r => r.filename != attachment.filename);
     const attachmentGrp = attachments.length > 0 ? attachment.attachmentGrp : 0;
     attachments.forEach((element) => {
       element.attachmentGrp = attachmentGrp;
     });
-    this.attachments.set(attachments);
-    this.settings.update(s => ({ ...s, attachmentGrp }));
-    this.loadedAttachmentCoreSettings.update(s => ({ ...s, attachmentGrp }));
+    this.attachments = attachments;
+    this.settings.attachmentGrp = attachmentGrp;
+    this.loadedAttachmentCoreSettings.attachmentGrp = attachmentGrp;
     this.saveAttachmentGrp.emit(attachmentGrp);
-    // ✨ Emit event to notify parent that attachments have changed (delete)
-    this.attachmentsChanged.emit(this.attachments());
   }
 
   triggerUpdateViewingDoc(viewingDoc: boolean) {
@@ -324,28 +264,24 @@ export class TipAttachmentBarCoreComponent {
 
   doesApplicationSupportSecureFileSystem() {
     return (window as any).showDirectoryPicker
-      && (this.lang()?.ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE');
+      && (this.vari && this.vari[0] && this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE');
   }
 
   async downloadAttachment(attachment: ExtendedTipAttachment) {
     let att = lodash.cloneDeep(attachment);
-    const maintenance = this.maintenanceComponent();
-    maintenance?.closeMaintenanceMenu();
-    const currentSettings = this.settings();
-    const currentLang = this.lang();
-
+    this.maintenanceComponent.closeMaintenanceMenu();
     if (attachment.storeDoc != 'T' && attachment.storeFile != 'T' && !attachment.dmsn) {
-      this.tipAttachmentBarService.redirectToUrl(attachment, currentLang)
-    } else if (await this.tipAttachmentBarService.checkDmRecordBeforeDownload(attachment, currentLang)) {
+      this.tipAttachmentBarService.redirectToUrl(attachment, this.vari)
+    } else if (await this.tipAttachmentBarService.checkDmRecordBeforeDownload(attachment, this.vari)) {
       if (attachment.storeDoc == 'T' && attachment.storeFile == 'T') {
         att.dmsn = 0; // setting dmsn to 0 so that attachment is downloaded from the CRIT_ATTACH table instead of the DM_REPOSITORY
-        if (!currentSettings.isViewOnly) {
-          await this.tipAttachmentBarService.warmDmTemplate(currentLang);
+        if (!this.settings.isViewOnly) {
+          await this.tipAttachmentBarService.warmDmTemplate(this.vari);
         }
       }
       if (attachment.page || this.moduleTypeUsesLegacy() || !this.doesApplicationSupportSecureFileSystem()) {
         this.triggerUpdateViewingDoc(true);
-        this.tipAttachmentBarService.downloadFileAsLegacy(att, currentSettings);
+        this.tipAttachmentBarService.downloadFileAsLegacy(att, this.settings);
       } else {
         this.downloadFileUsingComponent(attachment);
       }
@@ -353,9 +289,8 @@ export class TipAttachmentBarCoreComponent {
   }
 
   downloadFileUsingComponent(attachment: ExtendedTipAttachment) {
-    const currentSettings = this.settings();
     const fields = {
-      moduleType: currentSettings.moduleType,
+      moduleType: this.settings.moduleType,
       atSn: attachment.atSn,
       atRev: attachment.atRev,
       businessUnit: attachment.businessUnit,
@@ -363,18 +298,17 @@ export class TipAttachmentBarCoreComponent {
       docRev: attachment.docRev,
       dmsnBusinessUnit: attachment.dmsnBusinessUnit
     };
-    const downloadComponent = this.downloadFileComponent();
-    downloadComponent
-      ?.downloadFileFromServer(
+    this.downloadFileComponent
+      .downloadFileFromServer(
         { method: "POST", name: "downloadAttachment", fields },
         attachment.filename,
         false,
-        !currentSettings.isViewOnly,
+        !this.settings.isViewOnly,
         attachment,
         (forEdit) => {
           this.triggerUpdateViewingDoc(true);
           if (forEdit) {
-            this.emitAttachmentGrp(currentSettings.attachmentGrp);
+            this.emitAttachmentGrp(this.settings.attachmentGrp);
           }
         }
       );
@@ -382,13 +316,9 @@ export class TipAttachmentBarCoreComponent {
 
   async saveFilesInSecuredFileSystem() {
     const attachmentGrps = [];
-    const currentAttachments = this.attachments();
-    const currentSettings = this.settings();
-    const downloadComponent = this.downloadFileComponent();
-
-    const promises = downloadComponent
-      ?.getEditedFiles()
-      .map(file => this.tipAttachmentBarService.uploadSecuredFileSystemFile(file, currentAttachments, currentSettings, (grp) => attachmentGrps.push(grp))) || [];
+    const promises = this.downloadFileComponent
+      .getEditedFiles()
+      .map(file => this.tipAttachmentBarService.uploadSecuredFileSystemFile(file, this.attachments, this.settings, (grp) => attachmentGrps.push(grp)));
     const updated = await Promise.all(promises);
     if (updated.find(r => r)) {
       const maxAttachmentGrp = attachmentGrps.reduce((a, b) => Math.max(a, b), 0);
@@ -397,23 +327,7 @@ export class TipAttachmentBarCoreComponent {
   }
 
   cancelAttachmentBar() {
-    const downloadComponent = this.downloadFileComponent();
-    downloadComponent?.clearLocalStore();
-    // Also wipe the in-memory attachment list and the loaded-core marker so an
-    // unsaved insert isn't left visible after the parent cancels. Previously
-    // this method only cleared the download local store; the chip / Remove
-    // popover are driven by the `attachments` signal, which is populated by
-    // saveAttachment() the moment the user inserts a file. Resetting
-    // loadedAttachmentCoreSettings forces the next settings-input change to
-    // re-fetch via getFile(), so screens that had genuinely persisted
-    // attachments before the cancelled edit will reload them from the server
-    // through the normal effect chain.
-    this.attachments.set([]);
-    this.loadedAttachmentCoreSettings.set({
-      businessUnit:  "",
-      attachmentGrp: 0,
-      moduleType:    "G"
-    });
+    this.downloadFileComponent.clearLocalStore();
   }
 
 }

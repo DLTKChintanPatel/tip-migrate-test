@@ -9,6 +9,4 @@ export interface DmTypeExt extends DomainBase {
     notiTempltEscalation?: string;
     requireCompleteCm?: string;
     programValidate?: string;
-    reqApprRejectReason?: string;
-    reqApprRejectComment?: string;
 }

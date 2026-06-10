@@ -784,11 +784,14 @@ public class NonconformSplitService {
                             nonconformanceDAO.moveNclineDHist(session, busUnit, ncOrig.getNcsn(), rec.ncRec.getNcsn(), dlet, newLetter, dlineNum, didx);
 //                            nonconformanceDAO.deleteNclineD(session, curLineD);
                         } else {
+                            //need new ncSerialDisp.setQuantity
                             List<Long> dkeyList = curDispLetters.get(key);
-                            BigDecimal updQty = getTotal(origSmList.stream()
-                                .filter(c -> dkeyList.contains(c.getNcTransactSn()))
-                                .map(c -> c.getQuantity())
-                                .collect(Collectors.toList()));
+                            List<BigDecimal> letDecList = new ArrayList<>();
+                            for(Long transId : dkeyList) {
+                                NcSerialDisp res = getSerialDisp(curDisps, let, dlineNum, transId);
+                                letDecList.add(res.getQuantity());
+                            }
+                            BigDecimal updQty = getTotal(letDecList);
                             curLineD.setLineQty(updQty);
                         }
                         
@@ -886,29 +889,24 @@ public class NonconformSplitService {
 
         //update splitToNcnumber and description message
         if (req.isSplitFromDisposition()) {
-            for (String key : moveDispList) {
-                String dlet = key.substring(0, 1);
-                String dnumStr = StringHelper.extractEndingNumber(key);
-                long dlineNum = Long.parseLong(dnumStr);
-                NclineD nclineD = getLetterLineD(curDLines, dlet, dlineNum);
-                if (nclineD != null) {
-                    String message = (nclineD.getDispMtsn() != null ?
-                            memoService.getMemoText(new MemoRequestDTO("NC", "A", nclineD.getDispMtsn()), req.getBusinessUnit()).getText() : "");
-                    message = getDiscripancyText(message, ncNew, ncOrig);
-                    long dispMtsn = memoService.saveMemo("NC", req.getBusinessUnit(), message, 0L);
-                    if (ncNew.size() > 1) {
-                        nclineD.setSplitToNcnumber("MULTIPLE");
+            NclineD nclineD = nonconformanceDAO.getNclineD(req.getNcsn(), req.getBusinessUnit(), "A", 1);
+            String message = ((nclineD != null && nclineD.getDispMtsn() !=null) ?
+                    memoService.getMemoText(new MemoRequestDTO("NC", "A", nclineD.getDispMtsn()), req.getBusinessUnit()).getText() : "");
+            message = getDiscripancyText(message, ncNew, ncOrig);
+            long dispMtsn = memoService.saveMemo("NC", req.getBusinessUnit(), message, 0L);
+            if(nclineD != null) {
+                if (ncNew.size() > 1) {
+                    nclineD.setSplitToNcnumber("MULTIPLE");
+                } else {
+                    if (nclineD.getSplitToNcnumber() == null) {
+                        nclineD.setSplitToNcnumber(ncNew.get(0).ncRec.getNcnumber());
                     } else {
-                        if (nclineD.getSplitToNcnumber() == null) {
-                            nclineD.setSplitToNcnumber(ncNew.get(0).ncRec.getNcnumber());
-                        } else {
-                            nclineD.setSplitToNcnumber("MULTIPLE");
-                        }
+                        nclineD.setSplitToNcnumber("MULTIPLE");
                     }
-                    nclineD.setDispMtsn(dispMtsn);
-                    nclineD.setRevision(nclineD.getRevision() + 1);
-                    nonconformanceDAO.updateNclineD(session, nclineD);
                 }
+                nclineD.setDispMtsn(dispMtsn);
+                nclineD.setRevision(nclineD.getRevision() + 1);
+                nonconformanceDAO.updateNclineD(session, nclineD);
             }
         } else {
             Ncline ncline = nonconformanceDAO.getNcline(req.getNcsn(), "A", req.getBusinessUnit());

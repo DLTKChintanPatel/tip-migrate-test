@@ -36,6 +36,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class FmeProcessReportTypeIntroduction extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeProcessReportTypeIntroductionService: FmeProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: FmeProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -53,6 +54,7 @@ export class FmeProcessReportTypeIntroduction extends FmeProcessReportTypeCommon
         this.domain = fmeProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

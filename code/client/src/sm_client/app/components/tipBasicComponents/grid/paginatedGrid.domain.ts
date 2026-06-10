@@ -64,9 +64,8 @@ export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<E
 		const selectedRowIndexes = this.gridStateInfo.selectedRowIndexesInPage?.has(currentPageIndex) ? this.gridStateInfo.selectedRowIndexesInPage.get(currentPageIndex) : [];
 
 		const selectedRowsData = [];
-		const selectedIndexSet = new Set(selectedRowIndexes);
 		currentPageData.forEach((data, index) => {
-			if(selectedIndexSet.has(index)) {
+			if(selectedRowIndexes.includes(index)) {
 				selectedRowsData.push(data);
 			}
 		});

@@ -1,4 +1,4 @@
-import { Component, ElementRef, input, output, viewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
@@ -15,23 +15,22 @@ export type TipAttachmentFileRef = {
 @Component({
   selector: 'tip-attachment-bar-file-insert',
   templateUrl: './tip-attachment-bar-file-insert.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true
 })
-export class TipAttachmentBarFileInsertComponent {
-  // ✨ Signal inputs (backward compatible)
-  settings = input<TipAttachmentSettings>();
-  lang = input<any>();
-  attachments = input<ExtendedTipAttachment[]>();
-
-  // ✨ Signal outputs (backward compatible)
-  saveAttachment = output<ExtendedTipAttachment>();
-
-  // ✨ Signal ViewChild
-  fileInput = viewChild<ElementRef>('fileInput');
+export class TipAttachmentBarFileInsertComponent implements OnInit {
+  @Input() settings: TipAttachmentSettings;
+  @Input() vari: any;
+  @Input() attachments: ExtendedTipAttachment[];
+  
+  @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>()
+  
+  @ViewChild("fileInput") fileInput: ElementRef;
 
   enums = new Enums();
   constructor(private messageDialogBoxService: MessageDialogBoxService, private attachmentService: TipAttachmentBarService) { }
+
+  ngOnInit(): void {
+  }
 
   isImageFile(file: File) {
     let filenameSplit = file.name.split(".");
@@ -41,8 +40,7 @@ export class TipAttachmentBarFileInsertComponent {
   }
 
   isEligibleToCheckImageDimension() {
-    const currentSettings = this.settings();
-    return currentSettings.validateAttachmentDimension && currentSettings.maxWidthSizeOfAttachment > 0 && currentSettings.maxHeightSizeOfAttachment > 0;
+    return this.settings.validateAttachmentDimension && this.settings.maxWidthSizeOfAttachment > 0 && this.settings.maxHeightSizeOfAttachment > 0;
   }
 
   isImageDimensionValid(selectedFile: File) {
@@ -50,8 +48,7 @@ export class TipAttachmentBarFileInsertComponent {
       let img = new Image();
       img.src = window.URL.createObjectURL(selectedFile);
       img.onload = () => {
-        const currentSettings = this.settings();
-        if (img.width <= currentSettings.maxWidthSizeOfAttachment && img.height <= currentSettings.maxHeightSizeOfAttachment) {
+        if (img.width <= this.settings.maxWidthSizeOfAttachment && img.height <= this.settings.maxHeightSizeOfAttachment) {
           resolve(true);
         } else {
           resolve(false);
@@ -62,18 +59,14 @@ export class TipAttachmentBarFileInsertComponent {
   }
 
   defaultMessageForInvalidDimension() {
-    const currentLang = this.lang();
-    const currentSettings = this.settings();
-    let message: string = currentLang?.THE_ATTACHED_FILE_SIZE_EXCEEDS_THE_MAXIMUM_PIXELS;
-    return message.replace("%1%", '' + currentSettings.maxWidthSizeOfAttachment)
-      .replace("%2%", '' + currentSettings.maxHeightSizeOfAttachment)
+    let message: string = this.vari[0].THE_ATTACHED_FILE_SIZE_EXCEEDS_THE_MAXIMUM_PIXELS;
+    return message.replace("%1%", '' + this.settings.maxWidthSizeOfAttachment)
+      .replace("%2%", '' + this.settings.maxHeightSizeOfAttachment)
   }
 
   showMessageForInvalidWidthAndHeight() {
-    const currentSettings = this.settings();
-    const currentLang = this.lang();
-    const message = currentSettings.invalidWidthAndHeightMessage ? currentSettings.invalidWidthAndHeightMessage: this.defaultMessageForInvalidDimension();
-    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, currentLang?.ERROR + ":")
+    const message = this.settings.invalidWidthAndHeightMessage ? this.settings.invalidWidthAndHeightMessage: this.defaultMessageForInvalidDimension();
+    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].ERROR + ":")
   }
 
   fileSelected($event) {
@@ -99,9 +92,9 @@ export class TipAttachmentBarFileInsertComponent {
           false,
           fileRefList,
           null,
-          this.settings(),
-          this.lang(),
-          this.attachments(),
+          this.settings,
+          this.vari,
+          this.attachments,
           (attachment) => this.saveAttachment.emit(attachment)
         );
       }
@@ -110,7 +103,6 @@ export class TipAttachmentBarFileInsertComponent {
   }
 
   openInput() {
-    const fileInputElement = this.fileInput();
-    fileInputElement?.nativeElement.click();
+    this.fileInput.nativeElement.click();
   }
 }

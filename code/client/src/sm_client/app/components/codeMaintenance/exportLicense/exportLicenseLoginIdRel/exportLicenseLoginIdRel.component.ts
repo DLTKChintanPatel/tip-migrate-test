@@ -36,6 +36,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
     domain: ExportLicenseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     multiSelectLoginIdFindForm: boolean;
     loginIdRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
     loginIdRelationListGridHelper: GridHelper;
@@ -48,7 +49,6 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
     disableDeleteButton: boolean;
     selectedRelationIndex: number;
     loginIdGridkey: AcExportLicenseDetailDTO;
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent : LoginIdFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     loginIdRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -108,14 +108,13 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
         this.loadExportLicenseData().then(resolved => {
             if (resolved) {
                 this.refreshExportLicenseLoginIdRelGrid();
-                this.codeMaintenanceFormViewComponent?.changeRecordTo(this.domain.record);
             }
         });
     }
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdRelationListGridContainer);
-        gridConfig.columns = this.exportLicenseLoginIdRelService.getListGridColumns(this.lang());
+        gridConfig.columns = this.exportLicenseLoginIdRelService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
@@ -197,7 +196,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
                 e.data.loginId = lodash.toUpper(e.data.loginId);
             }
             if (this.isNewLoginIdAlreadyExists(e.data.loginId)) {
-                let warningMessage = this.getVariMessage(this.lang().DUPLICATE_LOGINID_RECORD_EXPORT_REL_EXIST);
+                let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_LOGINID_RECORD_EXPORT_REL_EXIST);
                 warningMessage = warningMessage.replace("%1%", e.data.loginId);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 if (this.relationNewRecord) {
@@ -217,7 +216,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
     }
 
     deleteLoginIdRelation() {
-        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -279,7 +278,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
             }
         }
         if (duplicateList.length > 0) {
-            let warningMessage = this.getVariMessage(this.lang().DUPLICATE_LOGIN_RECORD_EXPORT_REL_EXIST);
+            let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_LOGIN_RECORD_EXPORT_REL_EXIST);
             warningMessage = warningMessage.replace("%1%", duplicateList.join());
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             if (this.relationNewRecord) {
@@ -301,9 +300,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
             let alreadyAdded = new Map<string, boolean>();
             for (let i = 0;i < this.loginIdRelationList.length;i++) {
                 if (this.loginIdRelationList[i].acExportLicenseDetailPk == 0 && this.loginIdRelationList[i].loginid && !alreadyAdded.get(this.loginIdRelationList[i].loginid)) {
-                    if (!this.domain.exportLicenseRelations.includes(this.loginIdRelationList[i])) {
-                        this.domain.exportLicenseRelations.push(this.loginIdRelationList[i]);
-                    }
+                    this.domain.exportLicenseRelations.push(this.loginIdRelationList[i]);
                     alreadyAdded.set(this.loginIdRelationList[i].loginid, true);
                 } else if (this.loginIdRelationList[i].acExportLicenseDetailPk > 0) {
                     this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk", this.loginIdRelationList[i].acExportLicenseDetailPk, "L")] = this.loginIdRelationList[i];
@@ -338,7 +335,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
                 this.domain.setRecordEdited(true);
                 this.updateDomainRelationRecords();
             } else {
-                let warningMessage = this.getVariMessage(this.lang().DUPLICATE_LOGINID_RECORD_EXPORT_REL_EXIST);
+                let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_LOGINID_RECORD_EXPORT_REL_EXIST);
                 warningMessage = warningMessage.replace("%1%", rows[0].loginId);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             }

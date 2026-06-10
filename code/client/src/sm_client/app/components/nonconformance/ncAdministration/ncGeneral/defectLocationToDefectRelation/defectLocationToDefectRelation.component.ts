@@ -26,6 +26,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class DefectLocationToDefectRelation extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy{
     defectLocationToDefectRelationService: DefectLocationToDefectRelationService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: DefectLocationToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -41,6 +42,7 @@ export class DefectLocationToDefectRelation extends DefectLocationToDefectRelati
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.defectLocationToDefectRelationService = defectLocationToDefectRelationService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 

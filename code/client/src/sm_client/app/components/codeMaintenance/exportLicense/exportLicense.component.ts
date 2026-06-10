@@ -33,6 +33,7 @@ export class ExportLicense extends ExportLicenseCommonController implements OnIn
     exportLicenseService: ExportLicenseService;
     messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: ExportLicenseDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -44,6 +45,7 @@ export class ExportLicense extends ExportLicenseCommonController implements OnIn
         this.domain = exportLicenseDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         // Removed UI-Router reference - replaced with NavigationService
     }
 
@@ -57,8 +59,8 @@ export class ExportLicense extends ExportLicenseCommonController implements OnIn
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().EXPORT_LICENSE);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].EXPORT_LICENSE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -87,8 +89,8 @@ export class ExportLicense extends ExportLicenseCommonController implements OnIn
         this.exportLicenseService.saveUpdateExportLicenseData(params)
             .subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", this.lang().EXPORT_LICENSE);
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].EXPORT_LICENSE);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();

@@ -28,6 +28,7 @@ export class SupplierTypeList extends BaseComponentController implements OnInit,
     supplierTypeListService: SupplierTypeListService;
     domain: SupplierTypeDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SrVendorType> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -43,6 +44,8 @@ export class SupplierTypeList extends BaseComponentController implements OnInit,
 
         this.domain = supplierTypeDomain;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -52,7 +55,7 @@ export class SupplierTypeList extends BaseComponentController implements OnInit,
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SrVendorType, SupplierTypeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.supplierTypeListService.getListGridColumns(this.lang()), 
+            this.supplierTypeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

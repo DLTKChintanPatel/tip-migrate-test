@@ -24,6 +24,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class Action extends BaseComponentController implements OnInit, OnDestroy{
     actionService: ActionService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: ActionDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -38,6 +39,7 @@ export class Action extends BaseComponentController implements OnInit, OnDestroy
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.actionService = actionService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -51,8 +53,8 @@ export class Action extends BaseComponentController implements OnInit, OnDestroy
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().ACTION);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].ACTION);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

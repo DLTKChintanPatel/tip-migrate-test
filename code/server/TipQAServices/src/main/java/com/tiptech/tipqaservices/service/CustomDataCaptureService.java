@@ -22,8 +22,6 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
-import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
-import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
@@ -68,8 +66,6 @@ import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
 import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SrCustomData;
 import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
@@ -94,7 +90,6 @@ import com.tiptech.tipqadatamodel.dto.OperationStepBatchDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
-import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqadatamodel.interfaces.CustomData;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -264,15 +259,6 @@ public class CustomDataCaptureService {
     private QueryService queryService;
 
     @Autowired
-    private SnSetupDAO snSetUpDAO;
-
-    @Autowired
-    private SnSpecInstDAO snSpecInstDAO;
-
-    @Autowired
-    private ZGlobalIdDAO zGlobalIdDAO;
-
-    @Autowired
     private SessionFactory sessionFactory;
 
     @Autowired
@@ -280,6 +266,9 @@ public class CustomDataCaptureService {
 
     @Autowired
     private SpcService spcService;
+
+    @Autowired
+    private ZGlobalIdDAO zGlobalIdDAO;
 
     @Autowired
     private UserInfo userInfo;
@@ -319,9 +308,6 @@ public class CustomDataCaptureService {
 
     @Autowired
     private ToolDAO toolDAO;
-
-    @Autowired
-    private ShopFloorService shopFloorService;
 
     public class AttributeClass {
 
@@ -552,33 +538,15 @@ public class CustomDataCaptureService {
         return typeField;
     }
 
-    private void updateQueryBuilder(Session session, long elementID, String module, String screenName, Long maxRev, String businessUnit,String segmentLabel) throws Throwable {
+    private void updateQueryBuilder(Session session, long elementID, String module, String screenName, Long maxRev) throws Throwable {
         GUiElements elem;
         if(maxRev != null) {
-            // Pass session to use the correct transaction context and see uncommitted changes
-            elem = customElementDao.getGUiElementOfSpecificRevision(session, elementID, maxRev);
-
-            // Validate business unit matches to catch data inconsistencies
-            // Since G_UI_ELEMENTS001 unique index is on (ELEMENT_ID, REVISION) without BUSINESS_UNIT,
-            // an element revision should only exist in one business unit
-            if(elem != null && !businessUnit.equals(elem.getBusinessUnit())) {
-                LOGGER.warn("Element {} revision {} belongs to BU '{}' but expected '{}'. Skipping query builder update.",
-                           elementID, maxRev, elem.getBusinessUnit(), businessUnit);
-                return;
-            }
+            elem = customElementDao.getGUiElementOfSpecificRevision(elementID, maxRev);
         } else {
-            elem = customElementDao.getUiElementByElementIdAndBusinessUnit(session, elementID, businessUnit);
+            elem = customElementDao.getUiElementByElementId(elementID);
         }
 
         LOGGER.debug("The element retrieved for the session is : "+ elem);
-
-        // Check for null element - may have been deleted (R_STATUS='D') or doesn't exist
-        if(elem == null) {
-            LOGGER.warn("UI Element not found for elementID: {}, module: {}, screenName: {}, maxRev: {}, businessUnit: {}. " +
-                       "Element may have been deleted or doesn't exist. Skipping query builder update.",
-                       elementID, module, screenName, maxRev, businessUnit);
-            return;
-        }
 
         String fieldName = buildFieldName(elem, module, screenName);
         LOGGER.debug("The field name built is : "+ fieldName);
@@ -588,27 +556,8 @@ public class CustomDataCaptureService {
         }
         QField field = queryDAO.getCustomField ( session, fieldName );
         LOGGER.debug("The QField retrieved is : "+ field);
-
-
         if(field == null) {
-            // Create new Q_FIELD record
-            // Priority: segmentLabel (edited) -> defaultSegmentLabel -> label (segment name)
-            String labelToDisplay;
-            if(segmentLabel != null && !segmentLabel.trim().isEmpty()) {
-                labelToDisplay = segmentLabel;
-            } else if(elem.getDefaultSegmentLabel() != null &&
-                    !elem.getDefaultSegmentLabel().trim().isEmpty()) {
-                labelToDisplay = elem.getDefaultSegmentLabel();
-            } else {
-                labelToDisplay = elem.getLabel();
-            }
-
-            // Safety check: ensure we have a valid label
-            if(labelToDisplay == null || labelToDisplay.trim().isEmpty()) {
-                return;
-            }
-
-            String displayKey = labelToDisplay + ("shopData".equals(screenName) ? "" : "-" + screenName);
+            String displayKey = elem.getLabel() + ("shopData".equals(screenName) ? "" : "-" + screenName);
             if(displayKey.length() > 50) {
                 displayKey = displayKey.substring(0, 50);
             }
@@ -617,10 +566,9 @@ public class CustomDataCaptureService {
             field.setId(newId);
             field.setDbField(fieldName);
             field.setDisplayKey(displayKey);
-            LOGGER.debug("Creating new QField with DISPLAY_KEY: " + displayKey);
+            LOGGER.debug("The QField to be saved is : "+ field);
             queryDAO.saveField(session, field, true);
         }
-
 
         QOpGroup opGroup = getQOpGroup(session, elem);
         session.flush();
@@ -740,25 +688,6 @@ public class CustomDataCaptureService {
         }
     }
 
-    /**
-     * Public wrapper method for updateQueryBuilder to allow external services to register
-     * elements with Query Builder (e.g., during Data Segment import).
-     *
-     * @param elementID Element ID to register
-     * @param moduleName Module name (NC, CA, AM, etc.)
-     * @param screenName Screen name (shopData, identification, etc.)
-     * @param maxRev Maximum revision (can be null)
-     * @param businessUnit Business unit of the element
-     * @throws Throwable if registration fails
-     */
-    @Transactional
-    public void registerElementWithQueryBuilder(long elementID, String moduleName,
-                                                 String screenName, Long maxRev, String businessUnit) throws Throwable {
-        Session session = sessionFactory.getCurrentSession();
-        this
-                .updateQueryBuilder(session, elementID, moduleName, screenName, maxRev, businessUnit, null);
-    }
-
     public CustomElementActivationResponseDTO updateRecordsToElementsRelation(EnableCustomDataCaptureRequestDTO request) throws Throwable {
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
 
@@ -843,23 +772,16 @@ public class CustomDataCaptureService {
                 GUiRecordsToElements operationToCustomRecordRelation = null;
                 for(ElementSpecificDataDTO specData : request.getElementSpecData()) {
                     long elmentId = specData.getElementId();
-                    GUiElements gUiElement = customElementDao.getUiElementByElementId(elmentId);
-                    Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? gUiElement.getRevision() : null;
+                    Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(elmentId).getRevision() : null;
                     operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, specData.getIsRequired(), specData.getIsLocked(), specData.getCanFlowOver(), request.getScreenName(), maxRev);
                     operationToCustomRecordRelation.setCanPrint(specData.getCanPrint());
-                    // Set segmentLabel: use provided value or auto-init from defaultSegmentLabel
-                    String segmentLabel = specData.getSegmentLabel();
-                    if (segmentLabel == null || segmentLabel.trim().isEmpty()) {
-                        segmentLabel = gUiElement.getDefaultSegmentLabel();
-                    }
-                    operationToCustomRecordRelation.setSegmentLabel(segmentLabel);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
 
                     LOGGER.debug("The operation to custom record relation is : "+ operationToCustomRecordRelation);
 
                     if ("T".equals(customRecordToSave.getEnableCustomDataCapture())) {
                         // This call adds the pieces to the query builder tables to make the item searchable
-                        this.updateQueryBuilder(session, elmentId, request.getModuleName(), request.getScreenName(), maxRev, request.getBusinessUnit(), segmentLabel);
+                        this.updateQueryBuilder(session, elmentId, request.getModuleName(), request.getScreenName(), maxRev);
                     }
 
                     if (specData.getRecordAssetGroupsGrid() != null && !specData.getRecordAssetGroupsGrid().isEmpty()) {
@@ -912,50 +834,6 @@ public class CustomDataCaptureService {
                         operationDAO.updateOperationCode(session, operation, results);
                         response.setOperationRecord(operation);
                         response.setOperationUpdated(Boolean.TRUE);
-
-                        // Automatically create specific instructions for each data segment added
-                        // This allows data segments to appear in the Specific Instructions tab
-                        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
-                        for(ElementSpecificDataDTO specData : request.getElementSpecData()) {
-                            try {
-                                // Get the element details
-                                GUiElements element = customElementDao.getUiElementByElementId(specData.getElementId());
-                                if(element != null) {
-                                    // Create a new specific instruction for this data segment
-                                    SnSpecInstructions specInstruction = new SnSpecInstructions();
-                                    specInstruction.setSpecInstSn(0L); // 0 indicates new record
-                                    specInstruction.setOperationCode(operation.getOperationCode());
-                                    specInstruction.setBusinessUnit(operation.getBusinessUnit());
-                                    specInstruction.setPartNumber(snSetup.getSubstPartNumber()); // Generic - not part-specific
-                                    specInstruction.setPartRevision(snSetup.getSubstPartRevSpecInst());
-                                    specInstruction.setRStatus("A");
-                                    specInstruction.setWhoModified(request.getLoginId());
-                                    specInstruction.setDateModified(currentDate);
-                                    specInstruction.setStepOrder(0L);
-                                    specInstruction.setStepOrderSub(0L);
-                                    specInstruction.setAttachmentGrp(0L);
-                                    specInstruction.setAttachmentGrpViewable(0L);
-                                    specInstruction.setSpecInstRev(1L);
-                                    specInstruction.setWorkOrder(snSetup.getSubstWorkOrder());
-
-                                    // Set plan fields - the DAO will copy these to SnSpecInstructionsExt automatically
-                                    specInstruction.setPlanNumber(operation.getPlanNumber());
-                                    specInstruction.setPlanRevision(operation.getPlanRevision());
-                                    specInstruction.setPlanApprovalStatus("APPROVED");
-
-                                    // Save the specific instruction - the DAO handles creating the EXT record
-                                    snSpecInstDAO.saveOrUpdateSnSpecInstruction(session, specInstruction);
-
-                                    LOGGER.info("Automatically created specific instruction for data segment: " + element.getLabel() +
-                                               " on operation code: " + operation.getOperationCode() +
-                                               " (Plan " + operation.getPlanNumber() + " Rev " + operation.getPlanRevision() + ")");
-                                }
-                            } catch (Exception e) {
-                                LOGGER.warn("Failed to auto-create specific instruction for element " + specData.getElementId() +
-                                           " on operation " + operation.getOperationCode(), e);
-                                // Don't fail the entire transaction if one specific instruction fails
-                            }
-                        }
                     }
                 }
             }
@@ -985,12 +863,8 @@ public class CustomDataCaptureService {
         List<CustomElementGetResponseDTO> responseDTOS = new ArrayList<>();
         List<CustomElementGetRequestDTO> requestDTOS = request.getRequestDTOs();
         if(requestDTOS != null && requestDTOS.size() > 0) {
-            Map<String, GUiCustomRecords> customRecordCache = new HashMap<>();
             for(CustomElementGetRequestDTO req: requestDTOS) {
-                String cacheKey = req.getModuleFk() + "_" + req.getModuleRev() + "_" + req.getModuleName();
-                GUiCustomRecords cachedRecord = customRecordCache.computeIfAbsent(cacheKey,
-                        k -> customElementDao.getMaxVersionedCustomRecord(req.getModuleFk(), req.getModuleRev(), req.getModuleName()));
-                CustomElementGetResponseDTO res = getElementsByCustomRecordInternal(null, req, cachedRecord);
+                CustomElementGetResponseDTO res = getElementsByCustomRecord(null, req);
                 responseDTOS.add(res);
             }
         }
@@ -999,17 +873,13 @@ public class CustomDataCaptureService {
     }
 
     public CustomElementGetResponseDTO getElementsByCustomRecord(Session session, CustomElementGetRequestDTO request) throws SQLException {
+        CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
         GUiCustomRecords latestCustomRecord = null;
         if (session != null) {
             latestCustomRecord = customElementDao.getMaxVersionedCustomRecord(session, request.getModuleFk(), request.getModuleRev(), request.getModuleName());
         } else {
             latestCustomRecord = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev(), request.getModuleName());
         }
-        return getElementsByCustomRecordInternal(session, request, latestCustomRecord);
-    }
-
-    private CustomElementGetResponseDTO getElementsByCustomRecordInternal(Session session, CustomElementGetRequestDTO request, GUiCustomRecords latestCustomRecord) throws SQLException {
-        CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
         //Get all elements within module type
         List<GUiRecordsToElements> recordsToElementsRel = new ArrayList<>();
         if(latestCustomRecord != null) {
@@ -1113,7 +983,6 @@ public class CustomDataCaptureService {
                 customElement.setCanFlowOver(recordToElementRel.getCanFlowOver());
                 customElement.setScreenName(recordToElementRel.getScreenName());
                 customElement.setCanPrint(!isNull(recordToElementRel.getCanPrint()) && recordToElementRel.getCanPrint().equals("T"));
-                customElement.setSegmentLabel(recordToElementRel.getSegmentLabel());
                 customElementsDto.add(customElement);
             }
         }
@@ -1164,8 +1033,7 @@ public class CustomDataCaptureService {
             List<GUiElements> customElements = customElementDao.findCustomElements(
                     session,
                     request.getLabel(),
-                    null, // defaultSegmentLabel
-                    null, // elementType
+                    null,
                     businessUnits,
                     null,
                     null,
@@ -1188,8 +1056,7 @@ public class CustomDataCaptureService {
                     null,
                     null,
                     null,
-                    null,
-                    null); // elementTypeList
+                    null);
 
             if(!customElements.isEmpty()) {
                 response.setMessage("DUPLICATE_ACTIVE_INACTIVE_DATA_SEGMENT_ALREADY_EXIST");
@@ -1239,7 +1106,7 @@ public class CustomDataCaptureService {
         customElementCreateReq.setNonUpdateRevision(true);
         if(customElementCreateReq.getGUiElementsPk() == 0) {
             List<GUiElements> customElements = customElementDao.findCustomElements(
-                    session, customElementCreateReq.getLabel(), null, customElementCreateReq.getElementType(),
+                    session, customElementCreateReq.getLabel(), customElementCreateReq.getElementType(),
                     customElementCreateReq.getBusinessUnit(), customElementCreateReq.getAppliesToOperation(),
                     customElementCreateReq.getAppliesToNC(), customElementCreateReq.getAppliesToRI(),
                     customElementCreateReq.getAppliesToIP(), customElementCreateReq.getAppliesToCH(),
@@ -1483,16 +1350,16 @@ public class CustomDataCaptureService {
 
     public CustomElementSaveResponseDTO saveSnCustomData(CustomElementSaveRequestDto req) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
-        LOGGER.trace("TWJ-8833: sn custom data with batch record save is started ");
+        LOGGER.error("TWJ-8833: sn custom data with batch record save is started ");
         boolean success = true;
         SfeBatchRecords batchRecord = null;
         SfeBatchRecordsDTO batchRecordDTO = req.getBatchRecordDTO();
         Date now = dateUtils.getCurrentUTCDate();
         String whoModified = userInfo.getLoginId();
         if(batchRecordDTO != null) {
-            LOGGER.trace("TWJ-8833: batch record save is started ");
+            LOGGER.error("TWJ-8833: batch record save is started ");
             batchRecord = updateOrSaveBatchRecordOnCustomDataSave(batchRecordDTO, req.isWorkOrderSerializable(), false, now, whoModified);
-            LOGGER.trace("TWJ-8833: batch record save is completed ");
+            LOGGER.error("TWJ-8833: batch record save is completed ");
         }
 
         if(req.getGroupRecord() != null) {
@@ -1504,17 +1371,9 @@ public class CustomDataCaptureService {
                 && req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty();
         List<SnCustomElementDataDTO> customElementData = req.getCustomElementsData();
 
-        // Use batchNumber from request if provided, otherwise use batchNumber from batchRecord
-        String batchNumberToUse = req.getBatchNumber() != null
-                ? req.getBatchNumber()
-                : batchRecord != null
-                ? batchRecord.getBatchNumber()
-                : null;
-
-        success = initiateCustomDataSave(needToSaveCustomElementData, customElementData, req.getLoginId(), req.getModuleSn(),
-                req.getWorkOrder(), req.getWorkCenter(), req.getOperationCode(), req.getStepOrder(), req.getOperationStatus(),
-                req.getPartNumber(), req.getModuleType(), req.getBusinessUnit(), req.getModuleFk(), req.getModuleRev(),
-                req.getScreenName(), batchNumberToUse);
+        success = initiateCustomDataSave(needToSaveCustomElementData, customElementData, req.getLoginId(), req.getModuleSn(), req.getWorkOrder(), req.getWorkCenter(), req.getOperationCode(), req.getStepOrder(), req.getOperationStatus(), req.getPartNumber(), req.getModuleType(),
+                req.getBusinessUnit(), req.getModuleFk(), req.getModuleRev(), req.getScreenName(),
+                batchRecord != null ? batchRecord.getBatchNumber(): null);
 
         response.setSuccess(success);
         return response;
@@ -1552,19 +1411,19 @@ public class CustomDataCaptureService {
         List<SfeBatchToSerialNums> reqSerialNums = batchRecordDTO.getSerialNumbersAssociatedToBatch();
         batchRecord.setWhoModified(whoModified);
         batchRecord.setDateModified(now);
-        LOGGER.trace("TWJ-8833: batchRecords to be saved: " + batchRecord.toString());
+        LOGGER.error("TWJ-8833: batchRecords to be saved: " + batchRecord.toString());
         List<SfeBatchToSerialNums> relationsToSave = new ArrayList();
         if(batchRecord.getSfeBatchRecordsPk() != 0) {
             isNew = false;
             batchRecord.setRevision(batchRecord.getRevision()+1);
-            LOGGER.trace("TWJ-8833: batch record is not new therefore the revision being incremented to " + batchRecord.getRevision());
+            LOGGER.error("TWJ-8833: batch record is not new therefore the revision being incremented to " + batchRecord.getRevision());
             //For group management shop data, only custom elements will be saved, serials will be assigned from outside shop data modal
             if(isWorkOrderSerializable && !updatingBatchFromGroupManagementShopData) {
                 relationsToSave = getBatchToSerialRelationsToSave(batchRecord, reqSerialNums, now);
             }
         } else {
             batchRecord.setRevision(1);
-            LOGGER.trace("TWJ-8833: batch record is new therefore the revision being set to " + batchRecord.getRevision());
+            LOGGER.error("TWJ-8833: batch record is new therefore the revision being set to " + batchRecord.getRevision());
             if(isWorkOrderSerializable && reqSerialNums != null && reqSerialNums.size() > 0) {
                 updateBatchToSerialRelRecordsToHaveUpdatedDateAndWhoModified(reqSerialNums, null, whoModified, now, relationsToSave);
             }
@@ -1572,16 +1431,16 @@ public class CustomDataCaptureService {
         //Check if SFE Batch Records Hist Exists for the new Revision record
         SfeBatchRecordsHist histRecord = shopFloorDAO.getMaxSfeBatchRecordsHistByRevision(batchRecord.getSnsn(), batchRecord.getBusinessUnit(), batchRecord.getBatchNumber());
         if(histRecord != null && histRecord.getRevision() >= batchRecord.getRevision()) {
-            LOGGER.trace("TWJ-8833: Bad history record with greater revision being found which is: ");
-            LOGGER.trace("TWJ-8833: " + histRecord.toString());
+            LOGGER.error("TWJ-8833: Bad history record with greater revision being found which is: ");
+            LOGGER.error("TWJ-8833: " + histRecord.toString());
             batchRecord.setRevision(histRecord.getRevision()+1);
-            LOGGER.trace("TWJ-8833: Revision of current batch has been incremented dut to bad history record. New revision is: " + batchRecord.getRevision());
+            LOGGER.error("TWJ-8833: Revision of current batch has been incremented dut to bad history record. New revision is: " + batchRecord.getRevision());
         }
 
         OpTimeLapseBatchRel newTimeLapseBatchRel = getUpdatedTimeLapseBatchRelOnCustomElementUpdate(batchRecordDTO, batchRecord, now);
-        LOGGER.trace("TWJ-8833: Actual batch update dao call being started");
+        LOGGER.error("TWJ-8833: Actual batch update dao call being started");
         shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, relationsToSave, newTimeLapseBatchRel);
-        LOGGER.trace("TWJ-8833: Actual batch update dao call ended");
+        LOGGER.error("TWJ-8833: Actual batch update dao call ended");
         return batchRecord;
     }
 
@@ -1805,20 +1664,13 @@ public class CustomDataCaptureService {
         uiElement.setSegmentStyleFormData(request.getSegmentStyleFormData());
         uiElement.setSegmentStyleHours(request.getSegmentStyleHours());
         uiElement.setSegmentStyleUse(request.getSegmentStyleUse());
-        uiElement.setDefaultSegmentLabel(request.getDefaultSegmentLabel());
     }
 
     public void updateElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException{
         GUiElements uiElement = customElementDao.getUiElementByPk(session, request.getGUiElementsPk());
         if(!request.isNonUpdateRevision()) {
             //Create new element with updated data
-            // TFS-2445402: Detach the entity from Hibernate session and create a new instance
-            // This ensures Hibernate INSERTs a new row instead of UPDATing the existing one
-            session.evict(uiElement);  // Detach from session
-            long oldElementId = uiElement.getElementId();
-            uiElement.setGUiElementsPk(0);  // Force Hibernate to INSERT new row instead of UPDATE
             this.setElementProperties(uiElement, request);
-            uiElement.setElementId(oldElementId);  // Keep same ELEMENT_ID across revisions
         }
         boolean success = customElementDao.createCustomElement(session, uiElement, request.getAttributes());
         // custom Logic for timeLapse
@@ -2013,10 +1865,7 @@ public class CustomDataCaptureService {
 
     }
 
-    public boolean saveCustomElementData(List<SnCustomElementDataDTO> elementDataList, String whoModified, long moduleSn,
-                                         String workOrder, String workCenter, String operationCode, long stepOrder,
-                                         String operationStatus, String partNumber, String moduleType, String businessUnit,
-                                         long operationPk, long operationRev, String screenName, String batchNumber) throws Exception {
+    public boolean saveCustomElementData(List<SnCustomElementDataDTO> elementDataList, String whoModified, long moduleSn, String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, String moduleType, String businessUnit, long operationPk, long operationRev, String screenName, String batchNumber) throws Exception {
         boolean success = true;
         //Check for locked revisions of element
         List<GUiElementsRevisions> elementsSavedRevisionList = new ArrayList();
@@ -2099,12 +1948,7 @@ public class CustomDataCaptureService {
             snCustomData.setTextValue(elementData.getTextValue());
             snCustomData.setNumberValue(elementData.getNumberValue());
             snCustomData.setDateValue(elementData.getDateValue());
-            // Bug 2661733: the UI attachment bar maintains a separate transient model;
-            // an incoming 0 means "not committed" rather than "user cleared", so preserve
-            // the BeanUtils-copied prior value instead of zeroing the FK.
-            if (elementData.getAttachmentGrp() != 0) {
-                snCustomData.setAttachmentGrp(elementData.getAttachmentGrp());
-            }
+            snCustomData.setAttachmentGrp(elementData.getAttachmentGrp());
             snCustomData.setStartTime(elementData.getStartTime());
             snCustomData.setEndTime(elementData.getEndTime());
             snCustomData.setElapsedTime(elementData.getElapsedTime());
@@ -2118,7 +1962,6 @@ public class CustomDataCaptureService {
             success = customElementDao.saveOrUpdateCustomData(snCustomData);
 
             GUiElements gUiElement = customElementDao.getUiElementByElementId(elementData.getElementId());
-
             if(gUiElement != null && gUiElement.getElementType().equals("timeControlled") &&
                     !formatConditions.isEmpty() ) {
 
@@ -2263,12 +2106,6 @@ public class CustomDataCaptureService {
                 updateGTAssetUsageRecordIfAssetChanged(oldSnAssetCustomDataPkNewAssetCustomDataList);
             }
         }
-
-        // Save all custom data summaries at the end in a single operation
-        if ("shopData".equals(screenName)) {
-            shopFloorService.saveCustomDataSummaries(elementDataList, businessUnit, moduleSn, batchNumber, workOrder, operationPk, operationRev);
-        }
-
         return success;
     }
 
@@ -2757,12 +2594,12 @@ public class CustomDataCaptureService {
             businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
         List<GUiElements> customElements = customElementDao.findCustomElements(
-                session, request.getLabel(), request.getDefaultSegmentLabel(), request.getElementType(), businessUnits,
+                session, request.getLabel(), request.getElementType(), businessUnits,
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(),
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
                 request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToCM(), request.getAppliesToSN(),
 		request.getAppliesToFleetManagement(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(),
-                request.getForEventType(), request.getForEventBusinessUnit(), request.getRStatus(), request.getElementTypeList());
+                request.getForEventType(), request.getForEventBusinessUnit(), request.getRStatus());
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiElements element : customElements){
             CustomElementDTO customElement = new CustomElementDTO();
@@ -3920,7 +3757,7 @@ public class CustomDataCaptureService {
         
         // Call the paginated DAO method
         Map<Long, List<GUiElements>> resultMap = customElementDao.findCustomElementsPagination(
-                session, request.getLabel(), request.getDefaultSegmentLabel(), request.getElementType(), businessUnits,
+                session, request.getLabel(), request.getElementType(), businessUnits,
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(),
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
                 request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToCM(), request.getAppliesToSN(),

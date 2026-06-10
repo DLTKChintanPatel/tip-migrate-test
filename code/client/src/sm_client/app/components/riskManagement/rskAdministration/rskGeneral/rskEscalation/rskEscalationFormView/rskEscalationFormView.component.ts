@@ -1,8 +1,9 @@
-import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal, computed } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RskEscalationFormViewService } from './rskEscalationFormView.service';
 import { RskEscalationDomain } from '../rskEscalation.domain';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -33,30 +34,33 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         TipInfoDrilldownComponent,
         TipTrimSpaceModule
   ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    
 })
 export class RskEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    readonly record = signal<any>({});
+    rskEscalationFormViewService: RskEscalationFormViewService;
+    angularDataService: AngularDataService;
+    domain: RskEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newRskEscalationRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
 
-    readonly codeMaintenanceFormViewComponent = viewChild<GenericCodeMaintenanceFormViewComponent>(GenericCodeMaintenanceFormViewComponent);
-    readonly loginIdFindFormComponent = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
-    readonly infoDrilldown = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
+    @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 
-    readOnly = computed(() => {
-        const currentRecord = this.record();
-        return this.domain.viewOnly() || (objectIsEmpty(currentRecord) && !this.domain.newRecord());
-    });
+    constructor(rskEscalationFormViewService: RskEscalationFormViewService, angularDataService: AngularDataService,
+        rskEscalationDomain: RskEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskEscalationFormView", angularDataService, navigationService, rskEscalationDomain, tipSharedService, router);
 
-    constructor(
-        readonly rskEscalationFormViewService: RskEscalationFormViewService,
-        angularDataService: AngularDataService,
-        readonly domain: RskEscalationDomain,
-        navigationService: NavigationService,
-        tipSharedService: TipSharedService,
-        router: Router
-    ) {
-        super("rskEscalationFormView", angularDataService, navigationService, domain, tipSharedService, router);
-        this.record.set({});
+        this.rskEscalationFormViewService = rskEscalationFormViewService;
+        this.domain = rskEscalationDomain;
+        this.angularDataService = angularDataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
     }
 
     ngOnInit(): void {
@@ -68,43 +72,29 @@ export class RskEscalationFormView extends BaseComponentController implements On
     }
 
     saveData() {
-        // Update nextEscDate before saving
-        this.record.update(current => ({
-            ...current,
-            nextEscDate: dateToFrmtDate(current.nextEscDateObject)
-        }));
-
+        this.record.nextEscDate = dateToFrmtDate(this.record.nextEscDateObject);
         let deffered = $.Deferred();
         this.validateEscalationId(deffered);
         deffered.then(() => {
-            const queryData = this.domain.queryData;
-            const currentRecord = this.record();
             let params : SaveRskEscalationDataRequestDTO = {
                 rskRecord:      {
-                    ...currentRecord
+                    ...this.record
                 },
-                rskType:        queryData.rskType ? queryData.rskType : null,
-                rskNumber:      queryData.rskNumber ? queryData.rskNumber : null,
-                nextEscDate:    currentRecord.nextEscDate ? dateToFrmtDate(currentRecord.nextEscDate) : null,
+                rskType:        this.domain.queryData.rskType ? this.domain.queryData.rskType : null,
+                rskNumber:      this.domain.queryData.rskNumber ? this.domain.queryData.rskNumber : null,
+                nextEscDate:    this.record.nextEscDate ? dateToFrmtDate(this.record.nextEscDate) : null,
                 businessUnit:   this.userData.businessUnit,
-                selectedStatus: queryData.selectedStatus,
+                selectedStatus: this.domain.queryData.selectedStatus,
             };
             this.rskEscalationFormViewService.saveRskEscalationData(params)
                 .subscribe(data => {
                     if (data.message) {
-                        this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+                        let warningMessage = data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        // Update record after successful save
-                        this.record.update(current => ({
-                            ...current,
-                            nextEscDateObject: current.nextEscDate ? new Date(current.nextEscDate) : null
-                        }));
-
-                        const formViewComp = this.codeMaintenanceFormViewComponent();
-                        if (formViewComp) {
-                            formViewComp.updateRecordInGrid(this.record(), this.filterBy.bind(this));
-                            formViewComp.changeRecordTo(this.record());
-                        }
+                        this.record.nextEscDateObject = this.record.nextEscDate ? new Date(this.record.nextEscDate) : null;
+                        this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                        this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
                         this.domain.clearFlags();
                     }
                 });
@@ -112,15 +102,16 @@ export class RskEscalationFormView extends BaseComponentController implements On
     }
 
     validateEscalationId(deffered) {
-        if (this.domain.recordEdited() && this.record().lastEscLoginid) {
+        if (this.domain.isRecordEdited() && this.record.lastEscLoginid) {
             let params : NcBaseDTO = {
-                loginId:      this.record().lastEscLoginid,
+                loginId:      this.record.lastEscLoginid,
                 businessUnit: this.userData.businessUnit
             };
             this.rskEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
                 if ( data.message ) {
                     if ( data.message.includes( "INVALID" ) ) {
-                        this.showMessageBox('ENTER_VALID_LOGINID', MESSAGE_DIALOG_BOX.OK);
+                        let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         deffered.reject();
                     }
                 } else {
@@ -148,8 +139,9 @@ export class RskEscalationFormView extends BaseComponentController implements On
             case "stateChange":
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited() && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;
@@ -162,32 +154,20 @@ export class RskEscalationFormView extends BaseComponentController implements On
     }
 
     recordChanged(record: any) {
-        this.record.set(record);
-    }
-
-    updateField(fieldName: string, value: any) {
-        this.record.update(current => ({
-            ...current,
-            [fieldName]: value
-        }));
-        this.codeMaintenanceFormViewComponent()?.valueChanged();
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 
     drilldownEscalationId () {
-        const infoDrilldownComp = this.infoDrilldown();
-        if (infoDrilldownComp) {
-            infoDrilldownComp.viewInfoDrilldown( this.record().lastEscLoginid, this.lang().LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }
+        this.infoDrilldown.viewInfoDrilldown( this.record.lastEscLoginid, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     openLoginIdFindForm() {
-        const loginIdFindFormComp = this.loginIdFindFormComponent();
-        if (loginIdFindFormComp) {
-            loginIdFindFormComp.showFindForm();
-        }
+        this.loginIdFindFormComponent.showFindForm()
     }
 
     loginIdFindFormClickOk(data) {
-        this.updateField('lastEscLoginid', data[0].loginId);
+        this.record.lastEscLoginid = data[0].loginId;
+        this.codeMaintenanceFormViewComponent.valueChanged();
     }
 }

@@ -1,6 +1,6 @@
 
 'use strict';
-import { Component, OnInit, OnDestroy, AfterViewInit, ChangeDetectionStrategy, signal, viewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,20 +21,18 @@ import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain"
         CommonModule,
         GridComponent,
         FormsModule
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
-})
+    ],})
 
 export class TcManageIndentureDmComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureDmService : TcManageIndentureDmService;
     domain : TraceableConfigurationDomain;
     gridContainer: string;
     gridGenericName: string;
-    gridConfig = signal<TipGridConfig<any> | null>(null);
+    gridConfig: TipGridConfig<any>;
     gridHelper: GridHelper;
-    traceableConfigDmList = signal<any[]>([]);
+    traceableConfigDmList: [];
 
-    dataGrid = viewChild.required<GridComponent>(GridComponent);
+    @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(tcManageIndentureDmService : TcManageIndentureDmService,
                 traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService, protected router: Router) {
@@ -47,7 +45,7 @@ export class TcManageIndentureDmComponent extends TcManageIndentureCommmonContro
 
     ngOnInit(): void {
         super.onInit();
-        this.traceableConfigDmList.set([]);
+        this.traceableConfigDmList = [];
 
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.TC_MI_DM_LIST_GRID_CONTAINER;
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TC_MI_DM_LIST_GENERIC_NAME;
@@ -58,13 +56,13 @@ export class TcManageIndentureDmComponent extends TcManageIndentureCommmonContro
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid().getGridInstance());
-        this.gridConfig.set(this.getDmListGridConfig());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridConfig = this.getDmListGridConfig();
     }
 
     getDmListGridConfig () : TipGridConfig<any>{
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.tcManageIndentureDmService.getTcDmListGridColumns( this.lang() );
+        gridConfig.columns = this.tcManageIndentureDmService.getTcDmListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'

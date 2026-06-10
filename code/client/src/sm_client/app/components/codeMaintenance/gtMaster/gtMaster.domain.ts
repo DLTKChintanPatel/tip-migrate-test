@@ -1,4 +1,4 @@
-import { Injectable, QueryList, signal, computed } from "@angular/core";
+import { Injectable, QueryList } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import DataSource from "devextreme/data/data_source";
@@ -21,6 +21,7 @@ import { GtTstStationResponseDTO } from "src/sm_client/app/common/dataservice/dt
 import { GtStdUsedResponeDTO } from "src/sm_client/app/common/dataservice/dto/gtStdUsedResponeDTO.model";
 import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model";
 import { GtMasterHistResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtMasterHistResponseDTO.model";
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
@@ -92,39 +93,36 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
     private readonly KEY_NAME = 'toolNum';
     userData: any;
     mapSource: DataSource;
-    readonly active = signal<boolean>(true);
-    readonly recordEdited = signal<boolean>(false);
-    readonly newRecord = signal<boolean>(false);
-    readonly saveDataDisable = signal<boolean>(true);
-    readonly currentSelectedRecord = signal<ExtendedGtMaster>({} as ExtendedGtMaster);
-    readonly activeRecords = signal<boolean>(true);
-    readonly isGtMasterRecReadOnly = signal<boolean>(false);
+    active: boolean;
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    currentSelectedRecord: ExtendedGtMaster;
+    activeRecords: boolean;
+    isGtMasterRecReadOnly: boolean;
     copyWizardNewRecordAssetNumber: string;
-    readonly copyWizardNewRecordList = signal<GtMasterRequestDTO[]>([]);
+    copyWizardNewRecordList: GtMasterRequestDTO[];
     lockedToolNum: number | string;
-    readonly enablePrintLable = signal<boolean>(false);
-    gtMaster: ExtendedGtMaster = { calStandard: 'F' } as ExtendedGtMaster;
+    enablePrintLable: boolean;
+    gtMaster: ExtendedGtMaster;
     allAttachmentBarSettings: TipAttachmentSettings[];
-    commentAttachmentSettings: TipAttachmentSettings;
-    toolLimitationAttachmentSettings: TipAttachmentSettings;
     commentUpdated: boolean;
     attachmentUpdated: boolean;
     lookUpField: {[key: string]: string};
     gtType: GtType;
-    readonly viewOnly = signal<boolean>(false);
-    readonly userHasEditAccess = signal<boolean>(false);
+    viewOnly: boolean;
+    userHasEditAccess: boolean;
     userHasViewAccess: boolean;
     userHasViewAccessGtType: boolean;
-    readonly gtDescriptionList = signal<string[]>([]);
+    gtDescriptionList: string[];
     addCol: {[key: string]: QueryBuilderField;};
-    readonly assetClassificationList = signal<GtToolClass[] | GtToolClassResponseDTO[]>([]);
+    assetClassificationList: GtToolClass[] | GtToolClassResponseDTO[];
     GtMasterStnRelationData: GtStdUsedResponeDTO[];
-    readonly assetStatusList = signal<GtStatus[]>([]);
+    assetStatusList: GtStatus[];
     fedSupplyCodeList: GtFedSupplyCodeResponseDTO[];
     fedSupplyClassificationList: GtFedSupplyClassResponseDTO[];
     securityClassificationList: GtIndustrialSecClassResponseDTO[];
-    readonly multipleSelectedRecords = signal<ExtendedGtMaster[]>([]);
-    readonly refreshDataSource = signal<number>(0);
+    multipleSelectedRecords: ExtendedGtMaster[];
     currentRecordIndex: number;
     gtMasterOrig: ExtendedGtMaster;
     lockedByOther: boolean;
@@ -175,20 +173,20 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
     initialize() {
         this.initGridStateInfo();
         this.mapSource = null;
-        this.active.set(true);
-        this.recordEdited.set(false);
-        this.newRecord.set(false);
-        this.saveDataDisable.set(true);
-        this.currentSelectedRecord.set({} as ExtendedGtMaster);
-        this.activeRecords.set(true);
-        this.isGtMasterRecReadOnly.set(false);
+        this.active = true;
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
+        this.currentSelectedRecord = {};
+        this.activeRecords = true;
+        this.isGtMasterRecReadOnly = false;
         this.copyWizardNewRecordAssetNumber = "";
-        this.copyWizardNewRecordList.set([]);
+        this.copyWizardNewRecordList = [];
         this.lockedToolNum = 0;
-        this.enablePrintLable.set(false);
+        this.enablePrintLable = false;
         this.gtMaster = {
             "calStandard" : "F"
-        } as ExtendedGtMaster;
+        };
         this.allAttachmentBarSettings = [];
         this.initLookUpElement();
     }
@@ -198,23 +196,23 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
     }
 
     createRecord() {
-        this.recordEdited.set(true);
-        this.newRecord.set(true);
-        this.saveDataDisable.set(false);
-        this.isGtMasterRecReadOnly.set(false);
+        this.recordEdited = true;
+        this.newRecord = true;
+        this.saveDataDisable = false;
+        this.isGtMasterRecReadOnly = false;
     }
 
     recordIsEdited() {
-        this.recordEdited.set(true);
-        this.saveDataDisable.set(false);
+        this.recordEdited = true;
+        this.saveDataDisable = false;
     }
 
     saveCancel() {
-        this.recordEdited.set(false);
-        this.newRecord.set(false);
+        this.recordEdited = false;
+        this.newRecord = false;
         this.commentUpdated = false;
         this.attachmentUpdated = false;
-        this.saveDataDisable.set(true);
+        this.saveDataDisable = true;
         if ( this.gtMaster ) {
             this.gtMaster.isInitilized = false;
         }

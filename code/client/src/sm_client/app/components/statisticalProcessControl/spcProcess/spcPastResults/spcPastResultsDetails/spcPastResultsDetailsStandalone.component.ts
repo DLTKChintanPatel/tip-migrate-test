@@ -1,6 +1,6 @@
 // LINT_TAG E4A689A2C685E9FF21F61B5B4B4E08445CBAEB784A43760A0C69BE1D1590BB3F
 'use strict';
-import { Component, ElementRef, OnDestroy, OnInit, viewChild , input} from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxChartModule } from 'devextreme-angular/ui/chart';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,15 +30,15 @@ import { NavigationService } from '../../../../../services/navigation.service';
     ],
 })
 export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestroy{
-    lang = input<any>();
      showWorkCenter: boolean;
      spcPastResultsDetailsService: SpcPastResultsDetailsService;
      domain: SpcPastResultsDomain;
      messageDialogBoxService: MessageDialogBoxService;
      angularDataService: AngularDataService;
+     vari:any;
      tipSharedService: any;
      enums : Enums;
-    standalonewSpcPartResultsDetails = viewChild<ElementRef>('standalonewSpcPartResultsDetails');
+    @ViewChild('standalonewSpcPartResultsDetails', { static: false }) standalonewSpcPartResultsDetails: ElementRef;
    // @ViewChild(SpcPastResultsDetailsComponent) spcPastResultDetailsComponent: SpcPastResultsDetailsComponent;
     userData: any;
     setup: any;
@@ -87,14 +87,14 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
     adaptiveLayoutXbarData: any;
     zoomAndPanXbar: any;
     adaptiveLayoutXbarDataExtended: any;
-    xbarChartComponent = viewChild<DxChartComponent>('xbarChart');
-    xbarChartExpandedComponent = viewChild<DxChartComponent>('xbarChartExpanded');
-    histogramChartComponent = viewChild<DxChartComponent>('histogramChart');
-    histogramChartExpandedComponent = viewChild<DxChartComponent>('histogramChartExpanded');
-    rangeChartComponent = viewChild<DxChartComponent>('rangeChart');
-    rangeChartExpandedComponent = viewChild<DxChartComponent>('rangeChartExpanded');
-    runChartComponent = viewChild<DxChartComponent>('runChart');
-    runChartExpandedComponent = viewChild<DxChartComponent>('runChartExpanded');
+    @ViewChild('xbarChart', { static: false }) xbarChartComponent: DxChartComponent;
+    @ViewChild('xbarChartExpanded', { static: false }) xbarChartExpandedComponent: DxChartComponent;
+    @ViewChild('histogramChart', { static: false }) histogramChartComponent: DxChartComponent;
+    @ViewChild('histogramChartExpanded', { static: false }) histogramChartExpandedComponent: DxChartComponent;
+    @ViewChild('rangeChart', { static: false }) rangeChartComponent: DxChartComponent;
+    @ViewChild('rangeChartExpanded', { static: false }) rangeChartExpandedComponent: DxChartComponent;
+    @ViewChild('runChart', { static: false }) runChartComponent: DxChartComponent;
+    @ViewChild('runChartExpanded', { static: false }) runChartExpandedComponent: DxChartComponent;
     commonSeriesSettingsHistogramBins: any;
     legendHistogramBins: any;
     seriesHistogramBins: any[];
@@ -127,6 +127,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
          this.angularDataService = angularDataService;
          this.spcPastResultsDetailsService = spcPastResultsDetailsService
      // super(spcPastResultsDetailsService, angularDataService, spcPastResultsDomain, navigationService,  tipSharedService);
+         this.vari = this.angularDataService.returnLanguage();
          this.messageDialogBoxService = messageDialogBoxService;
          spcPastResultsDomain.standalone = true;
          this.enums = new Enums();
@@ -155,13 +156,13 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             this.spcPastResultsDetailsService.listSpcSubgroups(params).subscribe(data => {
                 $log.info('spcPastResultList: ', data);
                 if (data.message) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     resolve(false);
                 } else {
                     this.spcPastResultsDetailsService.listSpcPoints(params).subscribe(pointsData => {
                         if (pointsData.message) {
-                            let warningMessage = this.lang()[pointsData.message] ? this.lang()[pointsData.message] : pointsData.message;
+                            let warningMessage = this.vari[0][pointsData.message] ? this.vari[0][pointsData.message] : pointsData.message;
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             resolve(false);
                         } else {
@@ -241,14 +242,14 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             let params = { "businessUnit": this.userData.businessUnit };
             firstValueFrom(this.spcPastResultsDetailsService.getSpcSetup(params)).then(data => {
                 if (data.message) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     resolve(false);
                 } else if (data.spcSetupList.length > 0) {
                     this.setup = data.spcSetupList[0];
                     resolve(true);
                 } else {
-                    this.messageDialogBoxService.show(this.lang().NO_SPC_SETUP_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.vari[0].NO_SPC_SETUP_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
                     resolve(false);
                 }
             }).catch(err => reject(err));
@@ -509,7 +510,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                     "label":     {
                         "position":            'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.lang().SPEC_MAX} ${this.specMax}`
+                        "text":                `${this.vari[0].SPEC_MAX} ${this.specMax}`
                     }
                 };
                 histogramConstantLines.push(maxLine);
@@ -523,7 +524,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                     "label":     {
                         "position":            'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.lang().SPEC_MIN} ${this.specMin}`
+                        "text":                `${this.vari[0].SPEC_MIN} ${this.specMin}`
                     }
                 };
                 histogramConstantLines.push(minLine);
@@ -537,7 +538,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                     "label":     {
                         "position":            'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.lang().TARGET} ${this.target}`
+                        "text":                `${this.vari[0].TARGET} ${this.target}`
                     }
                 };
                 histogramConstantLines.push(targetLine);
@@ -587,8 +588,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         }
         this.adaptiveLayoutHistogramBinsExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.histogramChartComponent()?.instance.render();
-            this.histogramChartExpandedComponent()?.instance.render();
+            this.histogramChartComponent?.instance.render();
+            this.histogramChartExpandedComponent?.instance.render();
         }, 10);
     }
     isHistogramBinsEmpty () {
@@ -619,7 +620,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.lang().RUCL} ${this.rucl}`
+                            "text":                `${this.vari[0].RUCL} ${this.rucl}`
                         }
                     });
                 }
@@ -632,7 +633,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.lang().RLCL} ${this.rlcl}`
+                            "text":                `${this.vari[0].RLCL} ${this.rlcl}`
                         }
                     });
                 }
@@ -646,7 +647,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.lang().ZONE_A} ${this.rucl}`
+                            "text":                `${this.vari[0].ZONE_A} ${this.rucl}`
                         }
                     });
                 }
@@ -659,7 +660,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.lang().ZONE_A} ${this.rlcl}`
+                            "text":                `${this.vari[0].ZONE_A} ${this.rlcl}`
                         }
                     });
                 }
@@ -672,7 +673,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.lang().ZONE_B} ${zoneBUpper}`
+                            "text":                `${this.vari[0].ZONE_B} ${zoneBUpper}`
                         }
                     });
                 }
@@ -685,7 +686,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.lang().ZONE_B} ${zoneBLower}`
+                            "text":                `${this.vari[0].ZONE_B} ${zoneBLower}`
                         }
                     });
                 }
@@ -698,7 +699,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.lang().ZONE_C} ${zoneCUpper}`
+                            "text":                `${this.vari[0].ZONE_C} ${zoneCUpper}`
                         }
                     });
                 }
@@ -711,7 +712,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.lang().ZONE_C} ${zoneCLower}`
+                            "text":                `${this.vari[0].ZONE_C} ${zoneCLower}`
                         }
                     });
                 }
@@ -725,7 +726,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             "label":     {
                 "position":            'outside',
                 "horizontalAlignment": 'right',
-                "text":                `${this.lang().RBAR} ${this.rbar}`
+                "text":                `${this.vari[0].RBAR} ${this.rbar}`
             }
         });
         this.commonSeriesSettingsRangeData = {
@@ -779,8 +780,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
 
         this.adaptiveLayoutRangeDataExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.rangeChartComponent()?.instance.render();
-            this.rangeChartExpandedComponent()?.instance.render();
+            this.rangeChartComponent?.instance.render();
+            this.rangeChartExpandedComponent?.instance.render();
         }, 10);
     }
 
@@ -799,7 +800,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                     "label":     {
                         "position":            'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.lang().SPEC_MAX} ${this.specMax}`
+                        "text":                `${this.vari[0].SPEC_MAX} ${this.specMax}`
                     }
                 };
                 runChartConstantLines.push(maxLine);
@@ -813,7 +814,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                     "label":     {
                         "position":            'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.lang().SPEC_MIN} ${this.specMin}`
+                        "text":                `${this.vari[0].SPEC_MIN} ${this.specMin}`
                     }
                 };
                 runChartConstantLines.push(minLine);
@@ -827,7 +828,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                     "label":     {
                         "position":            'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.lang().TARGET} ${this.target}`
+                        "text":                `${this.vari[0].TARGET} ${this.target}`
                     }
                 };
                 runChartConstantLines.push(targetLine);
@@ -885,8 +886,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         };
         this.adaptiveLayoutRunDataExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.runChartComponent()?.instance.render();
-            this.runChartExpandedComponent()?.instance.render();
+            this.runChartComponent?.instance.render();
+            this.runChartExpandedComponent?.instance.render();
         }, 10);
     }
 
@@ -910,7 +911,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.lang().XUCL} ${this.xucl}`
+                            "text":                `${this.vari[0].XUCL} ${this.xucl}`
                         }
                     });
                 }
@@ -923,7 +924,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.lang().XLCL} ${this.xlcl}`
+                            "text":                `${this.vari[0].XLCL} ${this.xlcl}`
                         }
                     });
                 }
@@ -937,7 +938,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.lang().ZONE_A} ${this.xucl}`
+                            "text":                `${this.vari[0].ZONE_A} ${this.xucl}`
                         }
                     });
                 }
@@ -950,7 +951,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.lang().ZONE_A} ${this.xlcl}`
+                            "text":                `${this.vari[0].ZONE_A} ${this.xlcl}`
                         }
                     });
                 }
@@ -963,7 +964,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.lang().ZONE_B} ${zoneBUpper}`
+                            "text":                `${this.vari[0].ZONE_B} ${zoneBUpper}`
                         }
                     });
                 }
@@ -976,7 +977,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.lang().ZONE_B} ${zoneBLower}`
+                            "text":                `${this.vari[0].ZONE_B} ${zoneBLower}`
                         }
                     });
                 }
@@ -989,7 +990,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.lang().ZONE_C} ${zoneCUpper}`
+                            "text":                `${this.vari[0].ZONE_C} ${zoneCUpper}`
                         }
                     });
                 }
@@ -1002,7 +1003,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.lang().ZONE_C} ${zoneCLower}`
+                            "text":                `${this.vari[0].ZONE_C} ${zoneCLower}`
                         }
                     });
                 }
@@ -1016,7 +1017,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             "label":     {
                 "position":            'outside',
                 "horizontalAlignment": 'right',
-                "text":                `${this.lang().XBARBAR} ${this.xbarBar}`
+                "text":                `${this.vari[0].XBARBAR} ${this.xbarBar}`
             }
         });
 
@@ -1071,8 +1072,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         this.adaptiveLayoutXbarDataExtended = { "width": 1000, "height": 600 };
 
         setTimeout(() => {
-            this.xbarChartComponent()?.instance.render();
-            this.xbarChartExpandedComponent()?.instance.render();
+            this.xbarChartComponent?.instance.render();
+            this.xbarChartExpandedComponent?.instance.render();
           }, 10);
      }
 

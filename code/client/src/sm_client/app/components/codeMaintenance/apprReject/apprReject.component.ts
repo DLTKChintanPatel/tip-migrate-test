@@ -25,6 +25,7 @@ import { map } from 'rxjs/operators';
 export class ApprReject extends ApprRejectCommonController implements OnInit, OnDestroy {
     domain: ApprRejectDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     userData: any;
@@ -37,12 +38,15 @@ export class ApprReject extends ApprRejectCommonController implements OnInit, On
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.apprRejectService = apprRejectService;
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
 
         super.activate();
         super.setAccess();
 
-        
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
     }
 
     ngOnInit(): void {
@@ -80,7 +84,7 @@ export class ApprReject extends ApprRejectCommonController implements OnInit, On
     }
 
     triggerDelete() {
-        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteOrReactivateSegment("I");
             }
@@ -88,8 +92,8 @@ export class ApprReject extends ApprRejectCommonController implements OnInit, On
     }
 
     reactivateSegment() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().APPROVAL_REJECTION_REASON);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_REJECTION_REASON);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteOrReactivateSegment("A");
@@ -111,7 +115,7 @@ export class ApprReject extends ApprRejectCommonController implements OnInit, On
             .subscribe( data => {
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
-                    warningMessage = warningMessage.replace("%1%", this.lang().APPROVAL_REJECTION_REASON);
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_REJECTION_REASON);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);

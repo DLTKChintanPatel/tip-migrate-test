@@ -29,6 +29,7 @@ import { CommonModule } from '@angular/common';
 export class RiSkipLotGeneral extends BaseComponentController implements OnInit, OnDestroy{
     riSkipLotGeneralService: RiSkipLotGeneralService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: RiSkipLotGeneralDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -44,9 +45,12 @@ export class RiSkipLotGeneral extends BaseComponentController implements OnInit,
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.riSkipLotGeneralService = riSkipLotGeneralService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
-        
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
     }
 
     ngOnInit(): void {
@@ -83,7 +87,7 @@ export class RiSkipLotGeneral extends BaseComponentController implements OnInit,
         this.riSkipLotGeneralService.updateSaveRiSkipLotTmpl(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
-                warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.lang().PART_GROUP));
+                warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].PART_GROUP));
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.headerButtonRowComponent.removeFromGrid();

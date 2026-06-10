@@ -27,8 +27,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/ap
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent, 
-        LoginIdFindFormComponent
+        GridComponent
     ]
 })
 export class EndUsePartModelList extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -98,7 +97,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.endUsePartModelGridContainer);
-        gridConfig.columns = this.endUsePartModelListService.getListGridColumns(this.lang());
+        gridConfig.columns = this.endUsePartModelListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling.mode = 'infinite';
@@ -168,7 +167,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
         this.endUsePartModelListService.massUpdateEndUsePartModelLoginIdRel(params).subscribe(data => {
             if (data.message) {
                 if (data.message == "YOU_ARE_ABOUT_TO_UPDATE_RECORDS_DO_YOU_WISH_TO_CONTINUE") {
-                    let message = this.lang()[data.message];
+                    let message = this.vari[0][data.message];
                     message = message.replace("%1%", data.numberOfRecordsToBeAffected);
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -176,7 +175,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
                         }
                     });
                 } else {
-                    let message = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }

@@ -33,6 +33,8 @@ export class ProgramCodeQuery extends ProgramCodeCommonController implements OnI
     angularDataService: AngularDataService;
     domain: ProgramCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
+    vari: any[];
+
     constructor(programCodeQueryService: ProgramCodeQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
         super("programCodeQuery", angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService, router);
@@ -40,6 +42,7 @@ export class ProgramCodeQuery extends ProgramCodeCommonController implements OnI
         this.domain = programCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject
     }
 
     ngOnInit(): void {

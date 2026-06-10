@@ -1,10 +1,9 @@
 'use strict';
-import { Component, viewChild, ChangeDetectionStrategy, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';
-import { RepairQueryService } from './repairQuery.service';
+import { Router } from '@angular/router';import { RepairQueryService } from './repairQuery.service';
 import {RepairDomain} from '../repair.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
@@ -25,16 +24,25 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         CapitalizeDirective
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
 export class RepairQuery extends BaseComponentController implements OnInit, OnDestroy {
-    queryComponent = viewChild(GenericCodeMaintenanceQueryComponent);
-
-    constructor(readonly repairQueryService: RepairQueryService, readonly angularDataService: AngularDataService,
-        readonly domain: RepairDomain, readonly messageDialogBoxService: MessageDialogBoxService,
-        readonly navigationService : NavigationService, readonly tipSharedService: TipSharedService, readonly router: Router) {
-        super("repairQuery", angularDataService, navigationService, domain, tipSharedService, router);
+    repairQueryService: RepairQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RepairDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    constructor(repairQueryService: RepairQueryService, angularDataService: AngularDataService, 
+        repairDomain: RepairDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("repairQuery", angularDataService, navigationService, repairDomain, tipSharedService, router);
+        
+        this.repairQueryService = repairQueryService;
+        this.angularDataService = angularDataService;
+        this.domain = repairDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     
@@ -46,11 +54,7 @@ export class RepairQuery extends BaseComponentController implements OnInit, OnDe
         super.onDestroy();
     }
 
-    onQueryDataChange(property: string, value: string): void {
-        this.domain.queryData[property] = value;
-    }
-
-    queryData(): void {
+    queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "repairCode":   this.domain.queryData.repairCode,
@@ -63,16 +67,13 @@ export class RepairQuery extends BaseComponentController implements OnInit, OnDe
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'actionList: ', data );
                 if (data.message) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.gtRepairCdList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
-                    const queryComp = this.queryComponent();
-                    if (queryComp) {
-                        queryComp.navToTab(CODE_MAINTENANCE_TABS.LIST);
-                    }
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             } );
     }

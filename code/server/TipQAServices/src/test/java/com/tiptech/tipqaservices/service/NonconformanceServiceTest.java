@@ -75,7 +75,6 @@ import com.tiptech.tipqaservices.enums.NonconformanceStatus;
 
 // Services
 import com.tiptech.tipqaservices.test.BaseServiceTest;
-import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 
 // Hibernate and SQL
 import org.hibernate.Session;
@@ -228,9 +227,6 @@ class NonconformanceServiceTest extends BaseServiceTest {
     
     @Mock
     private RiSetupDAO riSetupDAO;
-
-    @Mock
-    private CommonCodeMaintService commonCodeMaintService;
 
     @InjectMocks
     private NonconformanceService nonconformanceService;
@@ -1555,13 +1551,10 @@ class NonconformanceServiceTest extends BaseServiceTest {
                 // ValidationService is already mocked in the class
                 testNonconform.setNcStatus("WD");
                 
-                List<NclineD> ncLinesD = new ArrayList<>();
-                NclineD nclineD = new NclineD();
-                nclineD.setDispPn("PART001");
-                ncLinesD.add(nclineD);
-                when(nonconformanceDAO.getNclinesD(testNonconform.getNcsn(), testNonconform.getBusinessUnit()))
-                    .thenReturn(ncLinesD);
-
+                List<Ncline> ncLines = createTestNclines();
+                when(nonconformanceLineDao.getOrderedNCLineDiscrepancy(testNonconform.getNcsn(), testNonconform.getBusinessUnit()))
+                    .thenReturn(ncLines);
+                
                 ResultAndMessage validResult = new ResultAndMessage();
                 validResult.isSuccessful = true;
                 when(validationService.validatePart(anyString(), anyString(), any(ValidationType.class)))
@@ -2101,9 +2094,6 @@ class NonconformanceServiceTest extends BaseServiceTest {
         
         // Stub the boolean returning methods with Session (12 parameters)
         lenient().when(notificationTemplateService.writeEmailRecordForNc(any(Session.class), any(Nonconform.class), anyString(), anyString(), anyBoolean(), anyString(), anyString(), anyString(), anyBoolean(), anyBoolean(), anyBoolean(), any(), any())).thenReturn(true);
-
-        // Add stubbing for CommonCodeMaintService - needed for processToNextNcState
-        lenient().when(commonCodeMaintService.getDepartmentResponsibleValuesForNcPreDispPopup13(anyLong(), anyString())).thenReturn(new ArrayList<>());
     }
 
     private void setupValidProcessingMocks() throws Exception {

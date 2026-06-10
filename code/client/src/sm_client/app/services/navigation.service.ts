@@ -71,16 +71,6 @@ export class NavigationService {
         // Form/FormView name mismatches
         ['app.chvoidcomplaint.chvoidcomplaintform', '/app/chvoidcomplaint/chvoidcomplaintformview'],
         ['app.cmvoid.cmvoidform', '/app/cmvoid/cmvoidformview'],
-
-        // Advanced Product Quality module
-        ['app.advproductquality', '/app/advproductquality'],
-        ['app.advproductquality.apqlist', '/app/advproductquality/apqlist'],
-        ['app.advproductquality.apqidentification', '/app/advproductquality/apqidentification'],
-        ['app.advproductquality.apqprocessing', '/app/advproductquality/apqprocessing'],
-        ['app.advproductquality.apqapprovals', '/app/advproductquality/apqapprovals'],
-        ['app.advproductquality.apqclosure', '/app/advproductquality/apqclosure'],
-        ['app.advproductquality.apqtaskplan', '/app/advproductquality/apqtaskplan'],
-        ['app.advproductquality.apqactionhistory', '/app/advproductquality/apqactionhistory'],
     ]);
 
     constructor(private router: Router, private route: ActivatedRoute, private location: Location,
@@ -111,10 +101,8 @@ export class NavigationService {
      * Replaces UI-Router's $stateParams functionality
      */
     getCurrentParams(): any {
-        const activeNavState = this.router.getCurrentNavigation()?.extras?.state;
         return {
-            ...this.stateInfoService.getCurrentStateParams(),
-            ...(activeNavState || {})
+            ...this.stateInfoService.getCurrentStateParams()
         };
     }
 
@@ -186,7 +174,7 @@ export class NavigationService {
     navigate(url: any[], queryParams?: any, inherit: boolean = false): Promise<boolean> {
         const targetUrl = Array.isArray(url) ? url.join('/') : url;
         const stateData = this.getStateData(targetUrl, queryParams, inherit);
-        return this.router.navigate(url.map(s => typeof s === 'string' && !s.startsWith('/') && s.includes('.') ? this.getRouteForState(s) : s), { state: stateData });
+        return this.router.navigate(url, { state: stateData });
     }
 
     /**

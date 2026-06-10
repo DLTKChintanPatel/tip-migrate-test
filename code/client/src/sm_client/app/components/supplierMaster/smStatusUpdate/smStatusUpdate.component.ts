@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal, viewChild, effect } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -32,7 +32,6 @@ import lodash from "lodash";
     selector: 'sm-status-update',
     templateUrl: './smStatusUpdate.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -43,30 +42,24 @@ import lodash from "lodash";
 export class SmStatusUpdateComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smSupStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     smSupStatusGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smSupStatusGridConfig = signal<TipGridConfig<any>>(null);
+    smSupStatusGridConfig: TipGridConfig<any>;
     smSupStatusGridHelper: GridHelper;
-    smSupplierStatusGridData = signal<SupplierStatusDTO[]>([]);
+    smSupplierStatusGridData: SupplierStatusDTO[];
     suppliermasterSelectedRow: any;
     statusCodes: SrValidStatus[];
     userCanEdit: boolean;
-    isSmStatusUpdateViewOnly = signal<boolean>(false);
-    gridCanEdit = signal<boolean>(false);
+    isSmStatusUpdateViewOnly: boolean;
+    gridCanEdit: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    infoDrillDownViewChild = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
     statusToBeSaved: SupplierStatusDTO;
     originalGridData: SupplierStatusDTO[];
-    smSupStatusGrid = viewChild.required<GridComponent>('smSupStatusGrid');
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDown.componentSetter(element);
+    }
+    @ViewChild('smSupStatusGrid') smSupStatusGrid: GridComponent;
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierMasterService: SupplierMasterService, public smStatusUpdateService: SmStatusUpdateService, router: Router) {
         super('smStatusUpdate', domain, tipSharedService, notificationService, supplierMasterService, router);
-
-        // Effect for LazyLoadedChildHelper initialization
-        effect(() => {
-            const element = this.infoDrillDownViewChild();
-            if (element) {
-                this.infoDrillDown.componentSetter(element);
-            }
-        });
     }
 
     ngOnInit(): void {
@@ -76,7 +69,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         if (!this.domain.accessMap.tsPartStatus7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
-            this.warningMessage = this.lang().NOT_AUTHORIZED;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
             this.navigate(['error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsPartStatus7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
@@ -84,7 +77,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             this.userCanEdit = false;
         }
         this.statusCodes = [];
-        this.smSupplierStatusGridData.set([]);
+        this.smSupplierStatusGridData = [];
         this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
         this.handleStaeParams();
 
@@ -95,11 +88,11 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                 this.setScreenViewOnly();
             } else {
                 this.domain.setSupplierReadOnly(false);
-                this.isSmStatusUpdateViewOnly.set(!this.userCanEdit);
-                if (this.isSmStatusUpdateViewOnly()) {
+                this.isSmStatusUpdateViewOnly = !this.userCanEdit;
+                if (this.isSmStatusUpdateViewOnly) {
                     this.setScreenViewOnly();
                 } else {
-                    this.gridCanEdit.set(true);
+                    this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
                     this.navigateWithReload(this.navigationService.getCurrentState());
@@ -127,9 +120,9 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     }
 
     ngAfterViewInit(): void {
-        this.smSupStatusGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.smSupStatusGridContainer, this.smSupStatusGridGenericName, this.smSupStatusGrid().getGridInstance());
+        this.smSupStatusGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.smSupStatusGridContainer, this.smSupStatusGridGenericName, this.smSupStatusGrid.getGridInstance());
         this.loadData().then(() => {
-            this.smSupStatusGridConfig.set(this.getListGridConfig());
+            this.smSupStatusGridConfig = this.getListGridConfig();
         });
     }
 
@@ -143,8 +136,8 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     }
 
     setScreenViewOnly(): void {
-        this.isSmStatusUpdateViewOnly.set(true);
-        this.gridCanEdit.set(false);
+        this.isSmStatusUpdateViewOnly = true;
+        this.gridCanEdit = false;
     }
 
     async loadData(): Promise<void> {
@@ -170,8 +163,8 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                     }
                 });
             } else {
-                this.smSupplierStatusGridData.set(data.supplierStatusList);
-                this.originalGridData = lodash.cloneDeep(this.smSupplierStatusGridData());
+                this.smSupplierStatusGridData = data.supplierStatusList;
+                this.originalGridData = lodash.cloneDeep(this.smSupplierStatusGridData);
             }
         });
     }
@@ -191,12 +184,12 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     }
 
     isGridEditable(): boolean {
-        return this.gridCanEdit();
+        return this.gridCanEdit;
     }
 
     getListGridConfig(): TipGridConfig<SupplierStatusDTO> {
         let gridConfig: TipGridConfig<SupplierStatusDTO> = GridComponent.getGridDefaultConfig(this.smSupStatusGridContainer, true);
-        gridConfig.columns = this.smStatusUpdateService.getSupplierStatusGridColumns(this.lang(), this.statusCodes);
+        gridConfig.columns = this.smStatusUpdateService.getSupplierStatusGridColumns(this.vari[0], this.statusCodes);
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.isGridEditable.bind(this),
@@ -232,12 +225,12 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     validateNewStatus(rowData: SupplierStatusDTO): boolean {
         this.warningMessage = '';
         if (!rowData.supplierStatus) {
-            this.warningMessage = this.lang().SUPPLIER_STATUS_BLANK_WARN;
+            this.warningMessage = this.vari[0].SUPPLIER_STATUS_BLANK_WARN;
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         if (!rowData.creason) {
-            this.warningMessage = this.lang().REASON_STATUS_CHANGED_BLANK_WARN;
+            this.warningMessage = this.vari[0].REASON_STATUS_CHANGED_BLANK_WARN;
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -245,7 +238,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     }
 
     onStatusCodeChange(val: string, e: EditorPreparingEvent<SupplierStatusDTO, SupplierStatusDTO>): void {
-        let dataGrid: dxDataGrid = this.smSupStatusGrid().getGridInstance();
+        let dataGrid: dxDataGrid = this.smSupStatusGrid.getGridInstance();
         const focusedRowKey = dataGrid.option("focusedRowKey");
         const rowIndex = dataGrid.getRowIndexByKey(focusedRowKey);
 
@@ -271,10 +264,10 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             "defaultBusinessUnitSiteCode": "",
             "supplierStatus":              ""
         };
-        this.smSupplierStatusGridData.update(data => [...data, newSupplierStatus]);
+        this.smSupplierStatusGridData.push(newSupplierStatus);
         this.statusToBeSaved = newSupplierStatus;
-        let index = this.smSupplierStatusGridData().length - 1;
-        let dataGrid = this.smSupStatusGrid().getGridInstance();
+        let index = this.smSupplierStatusGridData.length - 1;
+        let dataGrid = this.smSupStatusGrid.getGridInstance();
         dataGrid.selectRowsByIndexes([index]);
         this.domain.dataEdited = true;
     }
@@ -283,7 +276,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         $log.info("rowData: " + rowData);
         if(this.validateNewStatus(rowData)) {
 
-            this.smSupStatusGrid().getGridInstance().saveEditData().then(() => {
+            this.smSupStatusGrid.getGridInstance().saveEditData().then(() => {
                 if (rowData) {
                     if(this.userData.businessUnitObj.activateSupplierBySiteCode === 'F') {
                         rowData.siteCode = this.userData.businessUnitObj.defaultSiteCode;
@@ -305,16 +298,12 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                         if (data.message) {
                             this.showWarningMessage(data.message);
                             if (data.messageType == 'INFO') {
-                                this.smSupplierStatusGridData.set(data.supplierStatusList);
+                                this.smSupplierStatusGridData = data.supplierStatusList;
                                 this.domain.dataEdited = false;
                             }
                         } else {
-                            let index: number = this.smSupplierStatusGridData().indexOf(rowData);
-                            this.smSupplierStatusGridData.update(gridData => {
-                                const newData = [...gridData];
-                                newData[index] = data.supplierStatusList[0];
-                                return newData;
-                            });
+                            let index: number = this.smSupplierStatusGridData.indexOf(rowData);
+                            this.smSupplierStatusGridData[index] = data.supplierStatusList[0];
                             this.domain.dataEdited = false;
                             if (this.domain.currentSupplier) {
                                 this.domain.currentSupplier.supplierStatus = rowData.supplierStatus;
@@ -322,7 +311,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                                     this.domain.currentSupplier.mrp_Status = rowData.newStatus;
                                 }
                             }
-                            this.originalGridData = lodash.cloneDeep(this.smSupplierStatusGridData());
+                            this.originalGridData = lodash.cloneDeep(this.smSupplierStatusGridData);
                         }
                     });
                 }
@@ -357,11 +346,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             this.domain.doneReturn = stateParams.returnDest;
 
             if (this.domain.doneReturn == "/app/auditprocess/auditresult") {
-                // readOnly is a top-level key on the navigation params (set by AuditResult.gotoSupplierStatus()),
-                // not nested at data.params.readOnly. Persisting it in the singleton domain ensures it survives
-                // intra-supplier-master tab navigation — on returning to this tab there is no amsn in the route
-                // params, so without this the read-only flag would be lost and the grid's + button would re-enable.
-                this.domain.setSupplierReadOnly(!!stateParams.readOnly);
+                this.domain.setSupplierReadOnly(lodash.get(this.navigationService.getCurrentParams(), 'data.params.readOnly'));
             }
 
             promise = firstValueFrom(this.supplierMasterService.getSupplierListData(params)).then(data => {
@@ -386,8 +371,8 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         }
 
         promise.then(() => {
-            this.isSmStatusUpdateViewOnly.set(this.domain.getSupplierReadOnly() || !this.userCanEdit);
-            this.gridCanEdit.set(!this.isSmStatusUpdateViewOnly());
+            this.isSmStatusUpdateViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
+            this.gridCanEdit = !this.isSmStatusUpdateViewOnly;
             this.loadStatusCodeList();
 
             this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
@@ -399,9 +384,9 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     }
 
     clickCancel(): void {
-        this.smSupStatusGrid().getGridInstance().cancelEditData();
-        this.smSupplierStatusGridData.set(lodash.cloneDeep(this.originalGridData));
-        this.smSupStatusGrid().getGridInstance().repaint();
+        this.smSupStatusGrid.getGridInstance().cancelEditData();
+        this.smSupplierStatusGridData = lodash.cloneDeep(this.originalGridData);
+        this.smSupStatusGrid.getGridInstance().repaint();
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
@@ -431,7 +416,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         return true;
     }
     addButtonDisable() {
-        return (this.isSmStatusUpdateViewOnly() || this.domain.dataEdited);
+        return (this.isSmStatusUpdateViewOnly || this.domain.dataEdited);
     }
 
 }

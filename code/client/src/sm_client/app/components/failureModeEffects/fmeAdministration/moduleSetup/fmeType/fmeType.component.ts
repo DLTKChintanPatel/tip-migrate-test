@@ -338,7 +338,6 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
             "type":                      "",
             "typeRev":                   0,
             "typeDesc":                  null,
-            "fmeStyle":                  "DFMEA",
             "typeOrder":                 null,
             "autoAssignAuthorWa":        false,
             "autoAssignAuthorWcl":       false,
@@ -363,7 +362,6 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
             "notifiTempltWarnUser":      'Default FME Warn User Template',
             "notifiTempltEscalation":    'Default FME Escalation Template',
             "notifiTempltTaskCompleted": 'Default FME Task Plan Template',
-            "notiTempltAssigned":        'Default FME Task Plan Template',
             "escNotifyNew":              null,
             "escOverdueNew":             null,
             "escNotifyWp":               null,
@@ -428,23 +426,12 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
     }
 
     updateDmWhereUsedList(): void {
-        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
-            const firstAttachment = this.domain.allAttachmentBarComponents[0];
-            const currentSettings = firstAttachment.settings();
-            this.domain.attachmentSettings = {
-                ...currentSettings,
-                prevAttachGrp: currentSettings.attachmentGrp,
-                attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
-                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.type, null,
-                    null, "Type Comments", null)
-            };
-
-            // Use new method with settings directly (avoids timing issues)
-            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-                [this.domain.attachmentSettings],
-                firstAttachment.attachmentService,
-                firstAttachment.lang()
-            );
-        }
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.type, null, 
+                null, "Type Comments", null);
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }// Missing CommonModule export

@@ -35,6 +35,7 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
     domain: CmEscalationDomain;
     navigationService: NavigationService;
     record: CmRecord;
+    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
@@ -69,7 +70,7 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
                     .subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
-                                let warningMessage = this.lang().ENTER_VALID_LOGINID;
+                                let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 resolve(false);
                             }
@@ -101,8 +102,8 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
                         .subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('saveUpdateCmEscalation: ', data);
                             if (data.message) {
-                                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
-                                warningMessage = warningMessage.replace("%1%", this.lang().CM_ESCALATION);
+                                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                warningMessage = warningMessage.replace("%1%", this.vari[0].CM_ESCALATION);
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
@@ -130,7 +131,7 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -162,6 +163,6 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
      }
 
      drilldownEscalationId () {
-        this.infoDrilldown.viewInfoDrilldown( this.record.lastEscLoginid, this.lang().LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.infoDrilldown.viewInfoDrilldown( this.record.lastEscLoginid, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 }

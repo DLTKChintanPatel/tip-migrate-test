@@ -42,7 +42,7 @@ export class GlobalProductParametersActivationComponent extends GlobalProductPar
     ngOnInit(): void {
         super.onInit();
         if ( !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn) {
-            this.getGSetup(() => this.domain.refreshDataSource.update(v => v + 1));
+            this.getGSetup();
         }
     }
 
@@ -71,7 +71,7 @@ export class GlobalProductParametersActivationComponent extends GlobalProductPar
 
     transactionLogWarning() : void {
         if (this.domain.currentSelectedRecord.enableExternalTransLogging == 'T') {
-            this.showWarningMessage(this.lang().ENABLE_TRANSACTION_LOG_WARNING_MESSAGE);
+            this.showWarningMessage(this.vari[0].ENABLE_TRANSACTION_LOG_WARNING_MESSAGE);
         }
     }
 

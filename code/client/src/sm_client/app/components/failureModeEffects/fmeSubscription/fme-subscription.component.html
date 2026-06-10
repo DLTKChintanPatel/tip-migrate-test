@@ -1,14 +1,14 @@
 <!-- --ignore-html-conversion -->
 <!-- Fme Subscription Prompt -->
 <tip-process-subscription
-    [lang]="lang()"
+    [vari]="vari"
     [dataSource]="fmeProcessSubscriptionDataSource"
-    [headerTitle]="lang().FME_SUBSCRIPTIONS"
+    [headerTitle]="vari[0].FME_SUBSCRIPTIONS"
     [gridContainer]="fmeSubscriptionGridContainer"
     [gridGenericName]="fmeSubscriptionGridGenericName"
 >
     <div headerFields class="form-inline">
-        <label>{{lang().FMESN}}</label>
+        <label>{{vari[0].FMESN}}</label>
         <input id='fme-subscription.component1' type="text" *ngIf="parentInfo" class="input-sm form-control" [ngModel]="parentInfo.fmesn" readonly autocomplete="off"/>
     </div>
 </tip-process-subscription>

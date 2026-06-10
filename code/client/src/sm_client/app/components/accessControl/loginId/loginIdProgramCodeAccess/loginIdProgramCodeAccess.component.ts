@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import DataSource from "devextreme/data/data_source";
@@ -27,7 +27,6 @@ import { Router } from '@angular/router';
     selector: 'login-id-program-code-access',
     templateUrl: './loginIdProgramCodeAccess.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -39,38 +38,33 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     
     loginIdProgramCodeAccessGridContainer: string;
     loginIdProgramCodeAccessGenericName: string;
-    loginIdProgramCodeAccessGridData = signal<ProgramCodeAccessLoginIdDTO[]>([]);
+    loginIdProgramCodeAccessGridData:  ProgramCodeAccessLoginIdDTO[];
     programCodeHistoryGridContainer: string;
     programCodeHistoryGenericName : string
-    programCodeHistoryData = signal<ProgramCodeAccessHistoryDTO[]>([]);
+    programCodeHistoryData: ProgramCodeAccessHistoryDTO[];
     allBusinessUnitsGridContainer: string;
     allBusinessUnitsGenericName: string;
-    allBusinessUnitsData = signal<ProgramCodeAccessBusinessUnitDTO[]>([]);
+    allBusinessUnitsData: ProgramCodeAccessBusinessUnitDTO[];
     loginIdProgramCodeAccessGridCanEdit: boolean;
     mapSource: DataSource;
-    loginIdProgramCodeAccessGridConfig = signal<TipGridConfig<ProgramCodeAccessLoginIdDTO>>(null);
+    loginIdProgramCodeAccessGridConfig: TipGridConfig<ProgramCodeAccessLoginIdDTO>;
     loginIdProgramCodeAccessGridHelper: GridHelper;
     programCodeHistoryGridHelper: GridHelper;
-    programCodeHistoryGridConfig = signal<TipGridConfig<ProgramCodeAccessHistoryDTO>>(null);
+    programCodeHistoryGridConfig: TipGridConfig<ProgramCodeAccessHistoryDTO>;
     allBusinessUnitsGridHelper: GridHelper;
-    allBusinessUnitsGridConfig = signal<TipGridConfig<ProgramCodeAccessBusinessUnitDTO>>(null);
+    allBusinessUnitsGridConfig: TipGridConfig<ProgramCodeAccessBusinessUnitDTO>;
 
-    loginIdProgramCodeAccessDataGrid = viewChild.required<GridComponent>(GridComponent);
-    programCodeHistoryDataGrid = viewChild.required<GridComponent>(GridComponent);
-    allBusinessUnitsDataGrid = viewChild.required<GridComponent>(GridComponent);
+    @ViewChild(GridComponent) loginIdProgramCodeAccessDataGrid: GridComponent;
+    @ViewChild(GridComponent) programCodeHistoryDataGrid: GridComponent;
+    @ViewChild(GridComponent) allBusinessUnitsDataGrid: GridComponent;
 
     programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
-    programFindFormViewChild = viewChild(ProgramFindFormComponent);
+    @ViewChild(ProgramFindFormComponent) set programCodeFindFormInit(element: ProgramFindFormComponent) {
+         this.programFindForm.componentSetter(element);
+    }
 
     constructor(public loginIdProgramCodeAccessService: LoginIdProgramCodeAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
         super("loginIdProgramCodeAccess", loginIdService, domain, tipSharedService, router);
-
-        effect(() => {
-            const component = this.programFindFormViewChild();
-            if (component) {
-                this.programFindForm.componentSetter(component);
-            }
-        });
     }
     ngOnInit(): void {
         super.onInit();
@@ -88,15 +82,12 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
     ngAfterViewInit(): void {
         this.loginIdProgramCodeAccessGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdProgramCodeAccessGridContainer, this.loginIdProgramCodeAccessGenericName,
-            this.loginIdProgramCodeAccessDataGrid().getGridInstance());
-
-        this.loginIdProgramCodeAccessGridConfig.set(this.listGetGridConfig());
-
+            this.loginIdProgramCodeAccessDataGrid.getGridInstance());
+        
+        this.loginIdProgramCodeAccessGridConfig = this.listGetGridConfig();
+        
         this.programCodeHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.programCodeHistoryGridContainer, this.programCodeHistoryGenericName,
-                this.programCodeHistoryDataGrid().getGridInstance());
-
-        this.allBusinessUnitsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.allBusinessUnitsGridContainer, this.allBusinessUnitsGenericName,
-            this.allBusinessUnitsDataGrid().getGridInstance());
+                this.programCodeHistoryDataGrid.getGridInstance());
     }
 
     ngOnDestroy(): void {
@@ -107,19 +98,19 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
         this.loginIdProgramCodeAccessGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_PROGRAM_CODE_ACCESS_GRID_CONTAINER;
         this.loginIdProgramCodeAccessGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_PROGRAM_CODE_ACCESS_GENERIC_NAME;
-        this.loginIdProgramCodeAccessGridData.set([]);
+        this.loginIdProgramCodeAccessGridData = [];
         this.programCodeHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_PROGRAM_CODE_HISTORY_GRID_CONTAINER;
         this.programCodeHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_PROGRAM_CODE_HISTORY_GENERIC_NAME;
-        this.programCodeHistoryData.set([]);
+        this.programCodeHistoryData = [];
         this.allBusinessUnitsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GRID_CONTAINER;
         this.allBusinessUnitsGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GENERIC_NAME;
-        this.allBusinessUnitsData.set([]);
+        this.allBusinessUnitsData = [];
         this.loadData();
         this.setMenuItemAccess("ACtsProgAccess319");
         this.loginIdProgramCodeAccessGridCanEdit = false;
 
         this.mapSource = new DataSource({
-            "store":    this.loginIdProgramCodeAccessGridData().slice(),
+            "store":    this.loginIdProgramCodeAccessGridData.slice(),
             "paginate": false
         });
     }
@@ -132,7 +123,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     listGetGridConfig() {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdProgramCodeAccessGridContainer);
-        gridConfig.columns = this.loginIdProgramCodeAccessService.getListGridColumns(this.lang());
+        gridConfig.columns = this.loginIdProgramCodeAccessService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
@@ -144,7 +135,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = this.loginIdProgramCodeAccessDataGrid().getGridInstance();
+            let dataGrid = this.loginIdProgramCodeAccessDataGrid.getGridInstance();
 
             if (this.loginIdProgramCodeAccessGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -167,13 +158,13 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.loginIdSupplierAccessGridData.set(this.mapSource.store() ? (this.mapSource.store() as any)._array : []);
+                this.domain.loginIdSupplierAccessGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
-                            this.domain.loginIdSupplierAccessGridData.set(items);
+                            this.domain.loginIdSupplierAccessGridData = items;
                             if (!this.domain.firstLoad) {
                                 this.domain.currentSelectedProgramCodeAccessRecord = this.loginIdProgramCodeAccessGridData[0];
                                 this.domain.currentSelectedProgramCodeAccessRecordIndex = 0;
@@ -191,7 +182,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.domain.currentSelectedProgramCodeAccessRecord = e.data;
                 this.domain.currentSelectedProgramCodeAccessRecordIndex =
-                this.loginIdProgramCodeAccessGridData().findIndex(element => element.programCode === this.domain.currentSelectedProgramCodeAccessRecord.programCode);
+                this.loginIdProgramCodeAccessGridData.findIndex(element => element.programCode === this.domain.currentSelectedProgramCodeAccessRecord.programCode);
                 this.changeSelectedRow();
             }
         };
@@ -203,11 +194,10 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     }
 
     loadLoginIdProgramCodeAccess() {
-        const currentRecord = this.domain.currentSelectedLoginIdRecord();
-        if (currentRecord?.loginid) {
+        if (lodash.get(this, "domain.currentSelectedLoginIdRecord.loginid")) {
             const params: BaseLoginIdRequestDTO = {
-                "loginId":      currentRecord.loginid,
-                "businessUnit": currentRecord.businessUnit
+                "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+                "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
 
             return firstValueFrom(this.loginIdProgramCodeAccessService.getLoginIdProgramCodeAccess(params))
@@ -216,15 +206,15 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (lodash.get(data, "programCodeAccessLoginIdList.length", 0) > 0) {
-                            this.loginIdProgramCodeAccessGridData.set(data.programCodeAccessLoginIdList);
-                            if (this.domain.currentSelectedProgramCodeAccessRecordIndex == -1 || this.domain.currentSelectedProgramCodeAccessRecordIndex >= this.loginIdProgramCodeAccessGridData().length) {
+                            this.loginIdProgramCodeAccessGridData = data.programCodeAccessLoginIdList;
+                            if (this.domain.currentSelectedProgramCodeAccessRecordIndex == -1 || this.domain.currentSelectedProgramCodeAccessRecordIndex >= this.loginIdProgramCodeAccessGridData.length) {
                                 this.domain.currentSelectedProgramCodeAccessRecordIndex = 0;
-                                this.domain.currentSelectedProgramCodeAccessRecord = this.loginIdProgramCodeAccessGridData()[0];
+                                this.domain.currentSelectedProgramCodeAccessRecord = this.loginIdProgramCodeAccessGridData[0];
                             } else {
-                                this.domain.currentSelectedProgramCodeAccessRecord = this.loginIdProgramCodeAccessGridData()[this.domain.currentSelectedProgramCodeAccessRecordIndex];
+                                this.domain.currentSelectedProgramCodeAccessRecord = this.loginIdProgramCodeAccessGridData[this.domain.currentSelectedProgramCodeAccessRecordIndex];
                             }
                         } else {
-                            this.loginIdProgramCodeAccessGridData.set([]);
+                            this.loginIdProgramCodeAccessGridData = [];
                         }
                     }
                 });
@@ -234,7 +224,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     }
 
     changeSelectedRow() {
-        let dataGrid = this.loginIdProgramCodeAccessDataGrid().getGridInstance();
+        let dataGrid = this.loginIdProgramCodeAccessDataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedProgramCodeAccessRecord], false);
     }
 
@@ -249,15 +239,14 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
         this.loginIdProgramCodeAccessService.getCurrentDBTime().subscribe(result => {
             let isDuplicate = false;
             lodash.forEach(data, (element) => {
-                let record = this.loginIdProgramCodeAccessGridData() && this.loginIdProgramCodeAccessGridData().find(row => row.programCode === element.programCode)
+                let record = this.loginIdProgramCodeAccessGridData && this.loginIdProgramCodeAccessGridData.find(row => row.programCode === element.programCode)
                 isDuplicate = isDuplicate || record?.programCode === element.programCode;
             });
             if (isDuplicate) {
                 let warningMessage = this.getVariMessage("DUPLICATE_PROGRAM_CODE_FOR_LOGIN");
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                const currentRecord = this.domain.currentSelectedLoginIdRecord();
-                lodash.forEach(data, (element) => {
+                lodash.forEach(data, (element) => {  
                     let newElement: ProgramCodeAccessLoginIdDTO = {
                         "programCode":         element.programCode,
                         "programDesc":         element.programDesc,
@@ -267,14 +256,14 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
                         "revisedBy":           this.loginIdService.getUser().getUserData().loginId,
                         "dateRevised":         dateToFrmtDateDetailed(result.currentDate)
                     };
-                    this.loginIdProgramCodeAccessGridData.update(data => [...data, newElement]);
-                    this.domain.currentSelectedProgramCodeAccessRecordIndex = this.loginIdProgramCodeAccessGridData().length - 1;
+                    this.loginIdProgramCodeAccessGridData.push(newElement);
+                    this.domain.currentSelectedProgramCodeAccessRecordIndex = this.loginIdProgramCodeAccessGridData.length - 1;
                     this.domain.currentSelectedProgramCodeAccessRecord = newElement;
                     let newProgramCodeAccess = {
                         "programCode":       element.programCode,
-                        "loginId":           currentRecord.loginid,
+                        "loginId":           this.domain.currentSelectedLoginIdRecord.loginid,
                         "gProgramCodeRelPk": 0,
-                        "businessUnit":      currentRecord.businessUnit
+                        "businessUnit":      this.domain.currentSelectedLoginIdRecord.businessUnit
                     };
                     this.domain.addOrDeleteProgramCodeAccessList.push(newProgramCodeAccess);
                 });
@@ -284,27 +273,23 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     }
 
     deleteProgramCodeAccess() {
-        const currentRecord = this.domain.currentSelectedLoginIdRecord();
         let warningMessage = this.getVariMessage("DELETE_REC_YES_NO");
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let deletedProgramCodeAccess = {
                         "programCode":       this.domain.currentSelectedProgramCodeAccessRecord.programCode,
-                        "loginId":           currentRecord.loginid,
+                        "loginId":           this.domain.currentSelectedLoginIdRecord.loginid,
                         "gProgramCodeRelPk": this.domain.currentSelectedProgramCodeAccessRecord.gProgramCodeRelPk,
-                        "businessUnit":      currentRecord.businessUnit
+                        "businessUnit":      this.domain.currentSelectedLoginIdRecord.businessUnit
                     };
                     this.domain.addOrDeleteProgramCodeAccessList.push(deletedProgramCodeAccess);
-                    this.loginIdProgramCodeAccessGridData.update(data => {
-                        data.splice(this.domain.currentSelectedProgramCodeAccessRecordIndex, 1);
-                        return [...data];
-                    });
-                    if (this.domain.currentSelectedProgramCodeAccessRecordIndex === this.loginIdProgramCodeAccessGridData().length) {
+                    this.loginIdProgramCodeAccessGridData.splice(this.domain.currentSelectedProgramCodeAccessRecordIndex, 1);
+                    if (this.domain.currentSelectedProgramCodeAccessRecordIndex === this.loginIdProgramCodeAccessGridData.length) {
                         this.domain.currentSelectedProgramCodeAccessRecordIndex--;
                     }
                     this.domain.currentSelectedProgramCodeAccessRecord = (this.domain.currentSelectedProgramCodeAccessRecordIndex >= 0)
-                        ? this.loginIdProgramCodeAccessGridData()[this.domain.currentSelectedProgramCodeAccessRecordIndex]
+                        ? this.loginIdProgramCodeAccessGridData[this.domain.currentSelectedProgramCodeAccessRecordIndex]
                         : null;
                     this.dataModified();
                 }
@@ -313,7 +298,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
     getAuditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.programCodeHistoryGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.loginIdProgramCodeAccessService.getHistoryGridColumns(this.lang());
+        gridConfig.columns = this.loginIdProgramCodeAccessService.getHistoryGridColumns(this.vari[0]);
         gridConfig.height = 350;
         gridConfig.stateStoring = this.programCodeHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.programCodeHistoryGridHelper.getToolBarConfig(gridConfig.columns);
@@ -321,20 +306,19 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     }
 
     openAuditTrailModal() {
-        const currentRecord = this.domain.currentSelectedLoginIdRecord();
-        this.programCodeHistoryGridConfig.set(this.getAuditTrailGridConfig());
+        this.programCodeHistoryGridConfig = this.getAuditTrailGridConfig();
         const params: BaseLoginIdRequestDTO = {
-            "loginId":      currentRecord.loginid,
-            "businessUnit": currentRecord.businessUnit
+            "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+            "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
         };
-        this.programCodeHistoryData.set([]);
+        this.programCodeHistoryData = [];
         this.loginIdProgramCodeAccessService.getLoginIdProgramCodeAccessAuditTrail(params).subscribe(data => {
             let message = data.message;
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.programCodeAccessHistoryData) {
-                    this.programCodeHistoryData.set(data.programCodeAccessHistoryData);
+                    this.programCodeHistoryData = data.programCodeAccessHistoryData;
                 }
                 showModal("#programCodeAccessAuditTrail");
             }
@@ -343,7 +327,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
     getAllBusinessUnitsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.allBusinessUnitsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.loginIdProgramCodeAccessService.getAllBusinessUnitsGridColumns(this.lang());
+        gridConfig.columns = this.loginIdProgramCodeAccessService.getAllBusinessUnitsGridColumns(this.vari[0]);
         gridConfig.height = 350;
         gridConfig.stateStoring = this.allBusinessUnitsGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.allBusinessUnitsGridHelper.getToolBarConfig(gridConfig.columns);
@@ -351,20 +335,19 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     }
 
     openAllBusinessUnitsModal() {
-        const currentRecord = this.domain.currentSelectedLoginIdRecord();
-        this.allBusinessUnitsGridConfig.set(this.getAllBusinessUnitsGridConfig());
+        this.allBusinessUnitsGridConfig = this.getAllBusinessUnitsGridConfig();
         const params: BaseLoginIdRequestDTO = {
-            "loginId":      currentRecord.loginid,
-            "businessUnit": currentRecord.businessUnit
+            "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+            "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
         };
-        this.allBusinessUnitsData.set([]);
+        this.allBusinessUnitsData = [];
         this.loginIdProgramCodeAccessService.getLoginIdProgramCodeAccessAllBusinessUnits(params).subscribe(data => {
             let message = data.message;
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.programCodeAccessBusinessUnitList) {
-                    this.allBusinessUnitsData.set(data.programCodeAccessBusinessUnitList);
+                    this.allBusinessUnitsData = data.programCodeAccessBusinessUnitList;
                 }
                 showModal("#programCodeAccessAllBusinessUnits");
             }
@@ -373,10 +356,9 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
     handleChanges() {
         if (lodash.size(this.domain.addOrDeleteProgramCodeAccessList) > 0) {
-            const currentRecord = this.domain.currentSelectedLoginIdRecord();
             let params = {
                 "programCodeList": this.domain.addOrDeleteProgramCodeAccessList,
-                "businessUnit":    currentRecord.businessUnit
+                "businessUnit":    this.domain.currentSelectedLoginIdRecord.businessUnit
             };
             this.domain.addOrDeleteProgramCodeAccessList = [];
             this.loginIdProgramCodeAccessService
@@ -386,7 +368,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
                     if (message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.isEditMode.set(false);
+                        this.domain.isEditMode = false;
                         this.loadLoginIdProgramCodeAccess();
                     }
                 });
@@ -395,9 +377,9 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
     cancelEditMode() {
         this.domain.addOrDeleteProgramCodeAccessList = [];
-        this.domain.isEditMode.set(false);
+        this.domain.isEditMode = false;
         this.loadLoginIdProgramCodeAccess().then(() => {
-            this.loginIdProgramCodeAccessDataGrid().getGridInstance().refresh();
+            this.loginIdProgramCodeAccessDataGrid.getGridInstance().refresh();
         });
     }
 

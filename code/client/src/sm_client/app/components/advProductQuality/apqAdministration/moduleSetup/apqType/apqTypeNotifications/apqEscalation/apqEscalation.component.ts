@@ -11,7 +11,6 @@ import { ApqTypeService } from '../../apqType.service';
 import { ApqTypeDomain } from '../../apqType.domain';
 import  ApqTypeCommonController from '../../apqTypeCommonController';
 import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
-import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'apq-escalation',
@@ -20,9 +19,8 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
     imports: [
         CommonModule,
         FormsModule,
-        NotificationTemplateFindFormComponent,
-        TipTrueFalseValueDirective
-    ]
+        NotificationTemplateFindFormComponent
+    ]    
   })
 export class ApqEscalation extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqEscalationService: ApqEscalationService;

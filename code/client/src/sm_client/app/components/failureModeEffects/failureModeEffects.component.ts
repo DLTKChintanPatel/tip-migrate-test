@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 import { Router, RouterModule } from '@angular/router';
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
@@ -121,6 +121,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
 
     ngOnInit(): void {
         super.onInit();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.domain.setUserData(this.userData);
         this.fmeTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_LIST_GRID_CONTAINER;
@@ -241,7 +242,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
 
     getFmeTypeListGrid () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeTypeListGridContainer);
-        gridConfig.columns = this.failureModeEffectsService.getFmeTypeListGridColumns( this.lang() );
+        gridConfig.columns = this.failureModeEffectsService.getFmeTypeListGridColumns( this.vari[0] );
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -348,7 +349,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     deleteFmeRecord() {
-        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.doDeleteRecord();
             }
@@ -752,7 +753,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         const { newWhoResp, reassignComntText, ccLoginId } = event;
         let fmeRecord = this.domain.getFmeRecord();
         if (!isNullOrEmpty(fmeRecord.fmeWhoResp) && fmeRecord.fmeWhoResp == newWhoResp) {
-            this.warningMessage = this.lang().SAME_WHO_RESP_REASSIGN_WARN;
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
             showModal('#warningMessFme');
             this.cancelReassignModal();
         } else if (!isNullOrEmpty(fmeRecord.fmesn)) {
@@ -770,7 +771,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.cancelReassignModal();
                 } else if (!data?.valid) {
-                    this.warningMessage = this.lang().INVALID_REASSIGNMENT;
+                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.cancelReassignModal();
                 } else {
@@ -824,7 +825,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     generateRecordLockInfoMessage(recordLockInfoObj) {
-        let message = !isNullOrEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.lang().RECORD_LOCK_INFO_MESSAGE;
+        let message = !isNullOrEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.vari[0].RECORD_LOCK_INFO_MESSAGE;
         message = message.replace('%1%', recordLockInfoObj.lockedBy);
         message = message.replace('%2%', recordLockInfoObj.lockedByName);
         message = message.replace('%3%', dateToFrmtDateDetailedCorrectHours(frmtDateToDate(recordLockInfoObj.dateLocked)));

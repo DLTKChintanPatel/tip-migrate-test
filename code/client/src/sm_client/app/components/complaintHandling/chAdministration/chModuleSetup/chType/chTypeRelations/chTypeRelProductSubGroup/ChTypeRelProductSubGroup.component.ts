@@ -78,7 +78,8 @@ export class ChTypeRelProductSubgroupComponent extends ChTypeCommonController im
         this.domain.relationDataEdited = false;
         this.setEditingAccess();
 
-        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         
@@ -138,7 +139,7 @@ export class ChTypeRelProductSubgroupComponent extends ChTypeCommonController im
     }
 
     getGridConfig(): TipGridConfig<ChTypeToProductSubgroupDTO> {
-        let gridColumns: Array<TipGridColumn> = this.relationService.getGridColumns(this.lang());
+        let gridColumns: Array<TipGridColumn> = this.relationService.getGridColumns(this.vari[0]);
         let gridConfig: TipGridConfig<ChTypeToProductSubgroupDTO> = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ChTypeToProductSubgroupDTO,
             ChTypeDomain, ChTypeRelProductSubgroupService>(this, gridColumns, this.domain);
 

@@ -131,7 +131,7 @@ export class CmTaskPlanService {
     }
 
     getCmTaskPlanGridColumns(self: CmTaskPlanComponent): TipGridColumn[] {
-        const lang: Map<string, string> = self.lang();
+        const lang: Map<string, string> = self.vari[0];
         let columns: TipGridColumn[] = [
             {
                 "alignment":        'center',

@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal, computed, ChangeDetectorRef } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -25,38 +25,21 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
 export class WorkCenterFormView extends WorkCenterCommonController implements OnInit, OnDestroy {
-    // Signal properties
-    record = signal<GWorkCenter>({});
-    workCenterMRUValues = signal<any[]>([]);
-
-    // Computed properties
-    readOnly = computed<boolean>(() => {
-        const rec = this.record();
-        return objectIsEmpty(rec) && !this.domain.newRecord;
-    });
-
-    // Non-signal properties
     workCenterFormViewService: WorkCenterFormViewService;
     dataSerice: AngularDataService;
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    workCenterMRUValues: any;
+    record: GWorkCenter;
     newRecord: GWorkCenter;
+    readOnly: boolean;
 
-    constructor(
-        workCenterFormViewService: WorkCenterFormViewService,
-        angularDataService: AngularDataService,
-        workCenterDomain: WorkCenterDomain,
-        messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService,
-        tipSharedService: TipSharedService,
-        router: Router,
-        private readonly cdr: ChangeDetectorRef
-    ) {
+    constructor(workCenterFormViewService: WorkCenterFormViewService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super('workCenterFormView', angularDataService, navigationService, workCenterDomain, tipSharedService, router);
         this.workCenterFormViewService = workCenterFormViewService;
         this.angularDataService = angularDataService;
@@ -64,7 +47,7 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
 
-        this.workCenterMRUValues.set(this.angularDataService.getMRUList("workCenterMRU"));
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
         this.setCurrentRecord();
     }
 
@@ -74,13 +57,12 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
             this.setRecord(this.domain.currentSelectedRecord);
         });
-
+        
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", (event) => {
-            const rec = this.record();
-            if (rec.workCenter && rec.workCenter != "") {
-                this.saveData(rec);
+            if (this.record.workCenter && this.record.workCenter != "") {
+                this.saveData(this.record);
             } else {
-                let warningMessage = this.getVariMessage(this.lang().ENTER_WORK_CENTER);
+                let warningMessage = this.getVariMessage(this.vari[0].ENTER_WORK_CENTER);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -88,7 +70,7 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", (event) => {
             this.setRecord(this.domain.currentSelectedRecord);
         });
-
+        
         this.subscribeToEventQueueService(this.domain, "CREATE_DATA", (event) => {
             this.setCurrentRecord();
         });
@@ -116,17 +98,8 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
     }
 
     setRecord(record) {
-        this.record.set(record ? lodash.cloneDeep(record) : {});
-        this.cdr.markForCheck();
-    }
-
-    // Helper method for updating record properties
-    onRecordPropertyChange(property: string, value: any): void {
-        this.record.update(r => {
-            r[property] = value;
-            return r;
-        });
-        this.domain.recordIsEdited();
+        this.record = record ? lodash.cloneDeep(record) : {};
+        this.readOnly = objectIsEmpty(record) && !this.domain.newRecord
     }
 
     saveData(record) {
@@ -145,8 +118,8 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
             .then( data => {
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.lang()[data.message];
-                    warningMessage = warningMessage.replace("%1%", this.lang().WORK_CENTER);
+                    let warningMessage = this.vari[0][data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_CENTER);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let workRecord = data.workRecord;
@@ -165,7 +138,6 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
                     this.domain.saveCancel();
                     this.domain.dispatchEvent('RECORD_CHANGED');
                 }
-                this.cdr.markForCheck();
             } );
     }
 
@@ -176,7 +148,7 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

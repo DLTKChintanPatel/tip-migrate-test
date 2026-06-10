@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnInit, ViewChild, input, signal } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO.model';
@@ -25,7 +25,7 @@ import {Enums} from '../enums-angular';
 })
 export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 
-  lang = input<any>();
+  @Input() lang: any;
   @ViewChild('operationUpdateFormWarningModal', { static: false }) operationUpdateFormWarningModal: ElementRef;
   @ViewChild('updateOperationCodeModal', { static: false }) updateOperationCodeModal: ElementRef;
   @ViewChild('operationCodeNoChangesWarningModal', { static: false }) operationCodeNoChangesWarningModal: ElementRef;
@@ -40,26 +40,28 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
   operationRecord: GOperation;
   routeCodeOrOpenWOUpdated: boolean;
 
-  openWorkOrderListGridConfig = signal<any>(null);
+  openWorkOrderListGridConfig: any;
   openWorkOrderListGridContainer:string;
   openWorkOrderListGenericName: string;
   openWorkOrderListGridCanEdit : boolean;
   openWorkOrderGridHelper: GridHelper;
-  openWorkOrderListGridData = signal<OpenWOWaitingOperationRoutingRecordResponseDTO[]>([]);
+  openWorkOrderListGridData: OpenWOWaitingOperationRoutingRecordResponseDTO[];
   @ViewChild(GridComponent) openWorkOrderDataGrid: GridComponent;
-
-  routeCodeTemplateListGridConfig = signal<any>(null);
+  
+  routeCodeTemplateListGridConfig: any;
   routeCodeTemplateListGridContainer: string;
   routeCodeTemplateListGenericName: string;
   routeCodeTemplateListGridCanEdit: boolean;
   routeCodeTemplateGridHelper: GridHelper;
-  routeCodeTemplateListGridData = signal<RouteCodeTemplateResponseDTO[]>([]);
+  routeCodeTemplateListGridData: RouteCodeTemplateResponseDTO[];
   @ViewChild(GridComponent) routeCodeTemplateDataGrid: GridComponent;
 
   constructor(tipOperationUpdateFormService: TipOperationUpdateFormService, angularDataService: AngularDataService) {
     this.angularDataService = angularDataService;
     this.tipOperationUpdateFormService = tipOperationUpdateFormService;
     this.enums = new Enums();
+    this.routeCodeTemplateListGridData = [];
+    this.openWorkOrderListGridData = [];
     this.routeCodeTemplateListGridCanEdit = true;
     this.openWorkOrderListGridCanEdit = true;
     this.isFromMfgPlan = false;
@@ -88,20 +90,23 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
             this.showOperationUpdateFormWarningModal();
         } else {
             if ( data.openWOWaitingOperationRoutingList && !this.isFromMfgPlan) {
-                this.openWorkOrderListGridData.set(data.openWOWaitingOperationRoutingList);
+                this.openWorkOrderListGridData = data.openWOWaitingOperationRoutingList;
             } else {
-                this.openWorkOrderListGridData.set([]);
+                this.openWorkOrderListGridData = [];
             }
             if ( data.routeCodeTemplateList ) {
-                this.routeCodeTemplateListGridData.set(data.routeCodeTemplateList);
+                this.routeCodeTemplateListGridData = data.routeCodeTemplateList;
             } else {
-                this.routeCodeTemplateListGridData.set([]);
+                this.routeCodeTemplateListGridData = [];
             }
 
-            if ( this.openWorkOrderListGridData().length > 0 || this.routeCodeTemplateListGridData().length > 0 ) {
-                this.openWorkOrderListGridConfig.set(this.getOpenWorkOrderGridConfig());
-                this.routeCodeTemplateListGridConfig.set(this.getRouteCodeGridConfig());
-                this.showUpdateOperationCodeModal();
+            if ( this.openWorkOrderListGridData.length > 0 || this.routeCodeTemplateListGridData.length > 0 ) {
+                this.showUpdateOperationCodeModal()
+                // let self = this
+                // setTimeout(function(){
+                this.openWorkOrderListGridConfig = this.getOpenWorkOrderGridConfig();
+                this.routeCodeTemplateListGridConfig = this.getRouteCodeGridConfig();
+                // }, 1000);
             }
         }
     } );
@@ -148,7 +153,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         {
             "alignment":          'center',
             "dataField":          'selected',
-            "caption":            this.lang()?.SELECTED,
+            "caption":            this.lang.SELECTED,
             "dataType":           'boolean',
             "calculateCellValue": function (data) {
                 let cellvalue = (data.selected == 'T' || data.selected == true) ? true : false;
@@ -163,7 +168,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         {
             "alignment":          'center',
             "dataField":          'updated',
-            "caption":            this.lang()?.UPDATED,
+            "caption":            this.lang.UPDATED,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.updated == 'T' || data.updated == true) ? true : false;
                 return cellvalue;
@@ -173,61 +178,61 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         {
             "alignment":    'center',
             "dataField":    'workOrder',
-            "caption":      this.lang()?.WORK_ORDER,
+            "caption":      this.lang.WORK_ORDER,
             "allowEditing": false
         },
         {
             "alignment":    'center',
             "dataField":    'partNumber',
-            "caption":      this.lang()?.PART_NUMBER,
+            "caption":      this.lang.PART_NUMBER,
             "allowEditing": false
         },
         {
             "alignment":    'center',
             "dataField":    'auditTrailRevision',  // TFS-2506375: Renamed from routeRev to match backend
-            "caption":      this.lang()?.AUDIT_TRAIL_REVISION,  // TFS-2506375: Updated caption from ROUTE_REVISION
+            "caption":      this.lang.AUDIT_TRAIL_REVISION,  // TFS-2506375: Updated caption from ROUTE_REVISION
             "allowEditing": false
         },
         {
             "alignment":    'center',
             "dataField":    'stepOrder',
-            "caption":      this.lang()?.STEP_ORDER,
+            "caption":      this.lang.STEP_ORDER,
             "allowEditing": false
         },
         {
             "alignment":    'center',
             "dataField":    'stepOrderDesc',
-            "caption":      this.lang()?.STEP_ORDER_DESC,
+            "caption":      this.lang.STEP_ORDER_DESC,
             "allowEditing": false
         },
         {
             "alignment":    'center',
             "dataField":    'stepOrderSub',
-            "caption":      this.lang()?.STEP_ORDER_SUB,
+            "caption":      this.lang.STEP_ORDER_SUB,
             "allowEditing": false
         },
         {
             "alignment":    'center',
             "dataField":    'businessUnit',
-            "caption":      this.lang()?.BUSINESS_UNIT,
+            "caption":      this.lang.BUSINESS_UNIT,
             "allowEditing": false
         },
         {
             "alignment":    'center',
             "dataField":    'operationCode',
-            "caption":      this.lang()?.OPERATION_CODE,
+            "caption":      this.lang.OPERATION_CODE,
             "allowEditing": false
         },
         {
             "alignment":    'center',
             "dataField":    'launchExternalType',
-            "caption":      this.lang()?.LAUNCH_EXTERNAL_TYPE,
+            "caption":      this.lang.LAUNCH_EXTERNAL_TYPE,
             "allowEditing": false
         },
         {
             "alignment":          'center',
             "dataField":          'opControlInspection',
-            "caption":            this.lang()?.OP_CONTROL_INSPECTION,
+            "caption":            this.lang.OP_CONTROL_INSPECTION,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                 return cellvalue;
@@ -237,7 +242,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         {
             "alignment":          'center',
             "dataField":          'opControlManufacturing',
-            "caption":            this.lang()?.OP_CONTROL_MANUFACTURING,
+            "caption":            this.lang.OP_CONTROL_MANUFACTURING,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                 return cellvalue;
@@ -247,7 +252,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         {
             "alignment":          'center',
             "dataField":          'opControlOsp',
-            "caption":            this.lang()?.OP_CONTROL_OSP,
+            "caption":            this.lang.OP_CONTROL_OSP,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                 return cellvalue;
@@ -257,7 +262,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         {
             "alignment":          'center',
             "dataField":          'reworkStep',
-            "caption":            this.lang()?.REWORK_STEP,
+            "caption":            this.lang.REWORK_STEP,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
                 return cellvalue;
@@ -267,7 +272,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         {
             "alignment":    'center',
             "dataField":    'opcodeRevision',
-            "caption":      this.lang()?.OPERATION_CODE_REVISION,
+            "caption":      this.lang.OPERATION_CODE_REVISION,
             "allowEditing": false,
             "visible":      false
         }
@@ -316,22 +321,18 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       {
           "alignment":          'center',
           "dataField":          'selected',
-          "caption":            this.lang()?.SELECTED,
+          "caption":            this.lang.SELECTED,
           "dataType":           'boolean',
           "calculateCellValue": function (data) {
               let cellvalue = (data.selected == 'T' || data.selected == true) ? true : false;
               return cellvalue;
           },
-            "setCellValue": function (rowData, value, currentRowData) {
-                var newValue = (value == true ? 'T' : 'F');
-                this.defaultSetCellValue(rowData, newValue, currentRowData);
-            },
           "allowEditing": true
       },
       {
           "alignment":          'center',
           "dataField":          'updated',
-          "caption":            this.lang()?.UPDATED,
+          "caption":            this.lang.UPDATED,
           "calculateCellValue": function (data) {
               let cellvalue = (data.updated == 'T' || data.updated == true) ? true : false;
               return cellvalue;
@@ -341,67 +342,67 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       {
           "alignment":    'center',
           "dataField":    'routeCode',
-          "caption":      this.lang()?.ROUTE_CODE,
+          "caption":      this.lang.ROUTE_CODE,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'routeDesc',
-          "caption":      this.lang()?.ROUTE_DESC,
+          "caption":      this.lang.ROUTE_DESC,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'auditTrailRevision',  // TFS-2506375: Renamed from routeRev to match backend
-          "caption":      this.lang()?.AUDIT_TRAIL_REVISION,  // TFS-2506375: Updated caption from ROUTE_REVISION
+          "caption":      this.lang.AUDIT_TRAIL_REVISION,  // TFS-2506375: Updated caption from ROUTE_REVISION
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'routeNumber',
-          "caption":      this.lang()?.ROUTE_NUMBER,
+          "caption":      this.lang.ROUTE_NUMBER,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'stepOrder',
-          "caption":      this.lang()?.STEP_ORDER,
+          "caption":      this.lang.STEP_ORDER,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'stepOrderDesc',
-          "caption":      this.lang()?.STEP_ORDER_DESC,
+          "caption":      this.lang.STEP_ORDER_DESC,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'stepOrderSub',
-          "caption":      this.lang()?.STEP_ORDER_SUB,
+          "caption":      this.lang.STEP_ORDER_SUB,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'businessUnit',
-          "caption":      this.lang()?.BUSINESS_UNIT,
+          "caption":      this.lang.BUSINESS_UNIT,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'operationCode',
-          "caption":      this.lang()?.OPERATION_CODE,
+          "caption":      this.lang.OPERATION_CODE,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'launchExternalType',
-          "caption":      this.lang()?.LAUNCH_EXTERNAL_TYPE,
+          "caption":      this.lang.LAUNCH_EXTERNAL_TYPE,
           "allowEditing": false
       },
       {
           "alignment":          'center',
           "dataField":          'opControlInspection',
-          "caption":            this.lang()?.OP_CONTROL_INSPECTION,
+          "caption":            this.lang.OP_CONTROL_INSPECTION,
           "calculateCellValue": function (data) {
               let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
               return cellvalue;
@@ -411,7 +412,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       {
           "alignment":          'center',
           "dataField":          'opControlManufacturing',
-          "caption":            this.lang()?.OP_CONTROL_MANUFACTURING,
+          "caption":            this.lang.OP_CONTROL_MANUFACTURING,
           "calculateCellValue": function (data) {
               let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
               return cellvalue;
@@ -421,7 +422,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       {
           "alignment":          'center',
           "dataField":          'opControlOsp',
-          "caption":            this.lang()?.OP_CONTROL_OSP,
+          "caption":            this.lang.OP_CONTROL_OSP,
           "calculateCellValue": function (data) {
               let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
               return cellvalue;
@@ -431,7 +432,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       {
           "alignment":          'center',
           "dataField":          'reworkStep',
-          "caption":            this.lang()?.REWORK_STEP,
+          "caption":            this.lang.REWORK_STEP,
           "calculateCellValue": function (data) {
               let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
               return cellvalue;
@@ -441,13 +442,13 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       {
           "alignment":    'center',
           "dataField":    'planNumber',
-          "caption":      this.lang()?.PLAN_NUMBER,
+          "caption":      this.lang.PLAN_NUMBER,
           "allowEditing": false
       },
       {
           "alignment":    'center',
           "dataField":    'planRevision',
-          "caption":      this.lang()?.PLAN_REVISION,
+          "caption":      this.lang.PLAN_REVISION,
           "allowEditing": false
       }
     ];
@@ -455,17 +456,17 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
   }
 
   routeCodeTemplateSelectAll () {
-    this.routeCodeTemplateListGridData.update(list => {
-        list.forEach(obj => { obj.selected = "T"; });
-        return [...list];
+    this.routeCodeTemplateListGridData.forEach( obj => {
+        obj.selected = "T";
     });
   }
 
   routeCodeTemplateUnselectAll () {
-      this.routeCodeTemplateListGridData.update(list => {
-          list.forEach(obj => { obj.selected = "F"; });
-          return [...list];
-      });
+      this.routeCodeTemplateListGridData.forEach( function ( obj ) {
+          if ( obj.updated == "F" ) {
+              obj.selected = "F";
+          }
+      } );
   }
 
   updateRouteCodeTemplateList () {
@@ -474,11 +475,9 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         "operationRecord":       this.operationRecord
     };
     let arrayOfSelectedRowIndexes = [];
-    const routeCodeTemplateList = this.routeCodeTemplateListGridData();
-    for ( let i = 0; i < routeCodeTemplateList.length;i++ ) {
-        // Check for both string "T" and boolean true to handle different grid state formats
-        if ( routeCodeTemplateList[i].selected == "T" || (routeCodeTemplateList[i].selected as any) === true) {
-            params.routeCodeTemplateList.push( routeCodeTemplateList[i] );
+    for ( let i = 0; i < this.routeCodeTemplateListGridData.length;i++ ) {
+        if ( this.routeCodeTemplateListGridData[i].selected == "T") {
+            params.routeCodeTemplateList.push( this.routeCodeTemplateListGridData[i] );
             arrayOfSelectedRowIndexes.push( i );
         }
     }
@@ -491,19 +490,18 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
                 this.showOperationUpdateFormWarningModal();
             } else {
                 if ( data.routeCodeTemplateList ) {
-                    const updatedRouteCodeTemplateList = data.routeCodeTemplateList;
+                    this.routeCodeTemplateListGridData = data.routeCodeTemplateList;
                     this.routeCodeOrOpenWOUpdated = true;
                     for ( let i = 0 ;i < arrayOfSelectedRowIndexes.length;i++ ) {
-                        updatedRouteCodeTemplateList[arrayOfSelectedRowIndexes[i]].selected = "T";
-                        updatedRouteCodeTemplateList[arrayOfSelectedRowIndexes[i]].updated = "T";
+                        this.routeCodeTemplateListGridData[arrayOfSelectedRowIndexes[i]].selected = "T";
+                        this.routeCodeTemplateListGridData[arrayOfSelectedRowIndexes[i]].updated = "T";
                     }
-                    this.routeCodeTemplateListGridData.set(updatedRouteCodeTemplateList);
                 }
             }
         } );
     } else {
         this.hideUpdateOperationCodeModal();
-        this.warningMessage = this.lang()?.NO_DATA_SELECTED_TO_UPDATE;
+        this.warningMessage = this.lang.NO_DATA_SELECTED_TO_UPDATE;
         this.showOperationUpdateFormWarningModal();
     }
   }
@@ -511,16 +509,16 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
   //Open WO updating
 
   openWOSelectAll () {
-    this.openWorkOrderListGridData.update(list => {
-        list.forEach(obj => { obj.selected = "T"; });
-        return [...list];
-    });
+    this.openWorkOrderListGridData.forEach( obj => {
+        obj.selected = "T";
+    } );
   }
 
   openWOUnselectAll () {
-    this.openWorkOrderListGridData.update(list => {
-        list.forEach(obj => { obj.selected = "F"; });
-        return [...list];
+    this.openWorkOrderListGridData.forEach( obj => {
+        if ( obj.updated == "F" ) {
+            obj.selected = "F";
+        }
     });
   }
 
@@ -530,13 +528,9 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
           "operationRecord":                   this.operationRecord
       };
       let arrayOfSelectedRowIndexes = [];
-      const openWOWaitingOperationRoutingList = this.openWorkOrderListGridData();
-      for ( let i = 0; i < openWOWaitingOperationRoutingList.length;i++ ) {
-          // Check for both string "T" and boolean true to handle different grid state formats
-          // Also check updated status with both string "F" and boolean false
-          if ( ( openWOWaitingOperationRoutingList[i].selected == "T" || (openWOWaitingOperationRoutingList[i].selected as any) === true) &&
-               ( openWOWaitingOperationRoutingList[i].updated == "F" || (openWOWaitingOperationRoutingList[i].updated as any) === false) ) {
-              params.openWOWaitingOperationRoutingList.push( openWOWaitingOperationRoutingList[i] );
+      for ( let i = 0; i < this.openWorkOrderListGridData.length;i++ ) {
+          if ( ( this.openWorkOrderListGridData[i].selected == "T") && ( this.openWorkOrderListGridData[i].updated == "F") ) {
+              params.openWOWaitingOperationRoutingList.push( this.openWorkOrderListGridData[i] );
               arrayOfSelectedRowIndexes.push( i );
           }
       }
@@ -549,26 +543,25 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
                   this.showOperationUpdateFormWarningModal();
               } else {
                   if ( data.openWOWaitingOperationRoutingList ) {
-                      const updatedOpenWOWaitingOperationRoutingList = data.openWOWaitingOperationRoutingList;
+                      this.openWorkOrderListGridData = data.openWOWaitingOperationRoutingList;
                       this.routeCodeOrOpenWOUpdated = true;
                       for ( let i = 0 ;i < arrayOfSelectedRowIndexes.length;i++ ) {
-                          updatedOpenWOWaitingOperationRoutingList[arrayOfSelectedRowIndexes[i]].selected = "T";
-                          updatedOpenWOWaitingOperationRoutingList[arrayOfSelectedRowIndexes[i]].updated = "T";
+                          this.openWorkOrderListGridData[arrayOfSelectedRowIndexes[i]].selected = "T";
+                          this.openWorkOrderListGridData[arrayOfSelectedRowIndexes[i]].updated = "T";
                       }
-                      this.openWorkOrderListGridData.set(updatedOpenWOWaitingOperationRoutingList);
                   }
               }
           } );
       } else {
           this.hideUpdateOperationCodeModal();
-          this.warningMessage = this.lang()?.NO_DATA_SELECTED_TO_UPDATE;
+          this.warningMessage = this.lang.NO_DATA_SELECTED_TO_UPDATE;
           this.showOperationUpdateFormWarningModal();
       }
   }
 
   clickOkUpdateOperationCodeModal () {
     if ( !this.routeCodeOrOpenWOUpdated ) {
-        this.warningMessage = this.lang()?.NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_LEAVE;
+        this.warningMessage = this.lang.NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_LEAVE;
         this.hideUpdateOperationCodeModal();
         this.showOperationUpdateFormWarningModal();
     } else {
@@ -582,7 +575,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
   }
 
   warningModalClickOk () {
-    if ( this.warningMessage == this.lang()?.NO_DATA_SELECTED_TO_UPDATE ) {
+    if ( this.warningMessage == this.lang.NO_DATA_SELECTED_TO_UPDATE ) {
         this.hideOperationCodeNoChangesWarningModal();
         this.showUpdateOperationCodeModal();
     }

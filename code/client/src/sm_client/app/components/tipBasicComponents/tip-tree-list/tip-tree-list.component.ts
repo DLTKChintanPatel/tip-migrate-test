@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges, ViewChild, input } from "@angular/core";
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { DxTreeListComponent } from 'devextreme-angular';
 import { ShownEvent } from 'devextreme/ui/popup';
 import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
@@ -23,14 +23,13 @@ import { DxTreeListModule } from 'devextreme-angular/ui/tree-list';
     TipListCommonConfigComponent
   ]
 })
-export class TipTreeListComponent implements OnInit, OnChanges {
+export class TipTreeListComponent implements OnInit {
 
   @Input() results: DxTreeListComponent["dataSource"];
   @Input() treeListConfig: TipTreeListConfig<any>;
   @Input() treeListContainer: string;
   @Input() stateGenericName: string;
-  @Input() refreshDataSource: number;
-  lang = input<any>();
+  @Input() lang: any;
   @Input() treeHelper?: TipTreeListHelper;
   @Input() templates?: TipGridDxTemplates[];
   @ViewChild(DxTreeListComponent) treeListComponent: DxTreeListComponent;
@@ -39,15 +38,6 @@ export class TipTreeListComponent implements OnInit, OnChanges {
   ngOnInit(): void {
     if(!this.treeListConfig) {
       this.treeListConfig = TipTreeListComponent.getTreeListDefaultConfig<any>()
-    }
-  }
-
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['refreshDataSource'] && !changes['refreshDataSource'].firstChange && this.treeListComponent) {
-      const instance = this.treeListComponent.instance;
-      if (instance) {
-        instance.refresh();
-      }
     }
   }
 
@@ -177,7 +167,6 @@ export class TipTreeListComponent implements OnInit, OnChanges {
     return false;
 }
 
-  trackByIndex = (i: number) => i;
 }
 
 // https://supportcenter.devexpress.com/ticket/details/t921393/treelist-reorder-columns-using-drag-and-drop-does-scroll-the-grid-horizontally

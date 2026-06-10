@@ -28,6 +28,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class ChangeClassification extends BaseComponentController implements OnInit, OnDestroy{
     changeClassificationService: ChangeClassificationService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: ChangeClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,6 +44,7 @@ export class ChangeClassification extends BaseComponentController implements OnI
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.changeClassificationService = changeClassificationService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -56,8 +58,8 @@ export class ChangeClassification extends BaseComponentController implements OnI
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().CHANGE_CLASSIFICATION);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].CHANGE_CLASSIFICATION);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

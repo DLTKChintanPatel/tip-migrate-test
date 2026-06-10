@@ -26,5 +26,4 @@ export interface TcmLabelDTO extends BaseRequestDTO {
     handlingLifeMinutes?: string;
     shelfLifeCalcDateType?: string;
     shelfLifeCalcDateTypeDisplayValue?: string;
-    statusType?: string;
 }

@@ -42,6 +42,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
     domain: AmAuditTypeToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     readOnly: boolean;
 
     amAuditTypeToCommonCritGridContainer: string = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_CONTAINER;
@@ -49,7 +50,6 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
     gridListConfig: TipGridConfig<AmAuditToCrit>;
     gridListHelper: GridHelper;
     amAuditTypeToCommonCritListGridData: AmAuditToCrit[] = [];
-    private loadRequestId: number = 0;
 
     queryInactiveCriterias: boolean = false;
     originalCommonCritGridData: AmAuditToCrit[] = [];
@@ -110,10 +110,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         this.relationDataEdited = false;
         this.relationNewRecord = false;
         this.multiSelectCommonCritFindForm = false;
-        this.amAuditTypeToCommonCritListGridData = [];
-        this.dataGrid?.getGridInstance()?.option('dataSource', this.amAuditTypeToCommonCritListGridData);
         if (currentAuditTypeCode) {
-            const requestId = ++this.loadRequestId;
             let params: AuditTypeCommonCritRequestDTO = {
                 "auditTypeCode":      currentAuditTypeCode.auditTypeCode,
                 "rStatus":            "A",
@@ -122,23 +119,17 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
                 "queryLbu":           this.domain.queryData.usingChildren,
                 "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentAuditTypeCode.businessUnit : this.userData.businessUnit,
             };
-            this.amAuditTypeToCommonCritService.getAuditTypeToCommonCriteriaList(params).subscribe(data => {
-                if (requestId !== this.loadRequestId) return;
+            this.amAuditTypeToCommonCritService.getAuditTypeToCommonCriteriaList(params).subscribe(data =>{
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    const newData = lodash.get(data, 'auditTypeToCommonCritList', []);
-                    this.amAuditTypeToCommonCritListGridData.length = 0;
-                    newData.forEach(item => this.amAuditTypeToCommonCritListGridData.push(item));
+                    this.amAuditTypeToCommonCritListGridData = lodash.get(data, 'auditTypeToCommonCritList', []);
                     this.originalCommonCritGridData = lodash.cloneDeep(this.amAuditTypeToCommonCritListGridData);
                     this.refreshMapSource();
                     this.relationDataEdited = false;
-                    this.dataGrid.getGridInstance().refresh();
                     if (this.amAuditTypeToCommonCritListGridData.length) {
                         this.selectedRelationRecord = this.amAuditTypeToCommonCritListGridData[0];
                         this.changeSelectedRow();
-                    } else {
-                        this.selectedRelationRecord = null;
                     }
                 }
             });
@@ -147,7 +138,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
 
     getAuditTypeToCommonCritGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.amAuditTypeToCommonCritGridContainer);
-        gridConfig.columns = this.amAuditTypeToCommonCritService.getAuditTypeToCommonCritListGridColumns(this.lang());
+        gridConfig.columns = this.amAuditTypeToCommonCritService.getAuditTypeToCommonCritListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -370,7 +361,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -433,7 +424,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         this.relationDataEdited = true;
         let currentCritCodes = this.amAuditTypeToCommonCritListGridData ? this.amAuditTypeToCommonCritListGridData.map(crit => crit.critCode) : "";
         if (currentCritCodes.includes(value) && !this.isNullOrEmptyZeroAsNotNull(value)) {
-            this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
+            this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             options.data.critCode = value;
@@ -462,7 +453,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

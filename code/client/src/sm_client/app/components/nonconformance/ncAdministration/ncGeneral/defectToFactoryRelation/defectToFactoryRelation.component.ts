@@ -25,6 +25,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class DefectToFactoryRelation extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy{
     defectToFactoryRelationService: DefectToFactoryRelationService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: DefectToFactoryRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -40,6 +41,7 @@ export class DefectToFactoryRelation extends DefectToFactoryRelationCommonContro
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.defectToFactoryRelationService = defectToFactoryRelationService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -53,8 +55,8 @@ export class DefectToFactoryRelation extends DefectToFactoryRelationCommonContro
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().DEFECT_TO_FACTORY_RELATION);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_TO_FACTORY_RELATION);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

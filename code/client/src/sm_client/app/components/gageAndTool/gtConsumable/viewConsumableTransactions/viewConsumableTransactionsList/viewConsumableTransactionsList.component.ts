@@ -26,6 +26,7 @@ export class ViewConsumableTransactionsList extends BaseComponentController impl
     viewConsumableTransactionsListService: ViewConsumableTransactionsListService;
     domain: ViewConsumableTransactionsDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -42,6 +43,8 @@ export class ViewConsumableTransactionsList extends BaseComponentController impl
 
         this.domain = viewConsumableTransactionsDomain;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -52,7 +55,7 @@ export class ViewConsumableTransactionsList extends BaseComponentController impl
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtInventoryTrans, ViewConsumableTransactionsDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.viewConsumableTransactionsListService.getListGridColumns(this.lang()), 
+            this.viewConsumableTransactionsListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

@@ -101,6 +101,9 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
             this.initAttachmentBars();
             this.loadCommentData();
@@ -277,7 +280,7 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
 
     getHistoryListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.historyListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.serialNumAssignmentsFormViewService.getHistoryListGridColumns( this.lang() );
+        gridConfig.columns = this.serialNumAssignmentsFormViewService.getHistoryListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -306,7 +309,7 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
                 super.cleanup();
                 if (this.domain.dataChanged) {
                     doLogout = false;
-                    this.warningMessage = this.lang().SAVE_DATA_WARNING;
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

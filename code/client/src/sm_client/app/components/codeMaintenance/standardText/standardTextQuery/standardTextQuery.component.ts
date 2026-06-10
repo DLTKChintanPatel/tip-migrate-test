@@ -33,6 +33,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class StandardTextQuery extends StandardTextCommonController {
     standardTextQueryService: StandardTextQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: StandardTextDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -47,6 +48,7 @@ export class StandardTextQuery extends StandardTextCommonController {
         this.domain = standardTextDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {

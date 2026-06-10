@@ -18,10 +18,6 @@ import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
 import DataSource from 'devextreme/data/data_source';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
-import { TipUiSortableModule } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module';
-import { TipAdminUiDrawerModule } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module';
-import { TipValidationTypeInfoModule } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { dateToFrmtDateDetailed} from 'src/sm_client/app/utils/dateUtils';
 import { TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
@@ -37,11 +33,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent,
-        TipQaUiModule,
-        TipUiSortableModule,
-        TipAdminUiDrawerModule,
-        TipValidationTypeInfoModule
+        GridComponent
     ]
 })
 export class RiMaintenanceDateDetail extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -138,6 +130,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
             this.initializeUILayout();
         });
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
+            this.vari = this.angularDataService.returnLanguage();
             this.activate();
         });
 
@@ -350,7 +343,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     listGetDeliveryDateDetailGridConfig() {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.riMaintenanceDateDetailListGridContainer);
-        gridConfig.columns = this.getListGridColumns(this.lang());
+        gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -557,7 +550,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                 showModal(this.deleteCommentsModal.nativeElement);
                 return;
             }
-            this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params : any = {
                         "srReceiverRecord": this.currentSelectedDateDetail,
@@ -668,7 +661,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
             };
             this.riMaintenanceDateDetailService.saveRiComment(params).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.lang()[data.message] ? this.lang()[data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.riCommentOld = this.domain.modifiedRiIdentRec.riRecord.riComment;
                     this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn = data.auditCommentsMtsn;
@@ -689,7 +682,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     validateLotQty() {
         this.getUsedLotQty();
         if (this.usedLotQty > this.domain.modifiedRiIdentRec.riRecord.lotQty) {
-            this.warningMessage = this.lang().LOT_QUANTITY_SUM_WARNING;
+            this.warningMessage = this.vari[0].LOT_QUANTITY_SUM_WARNING;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -705,7 +698,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     }
 
     handleSaveError(message) {
-        this.messageDialogBoxService.show(this.lang()[message] ? this.lang()[message] : message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+        this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             if (message == 'PLEASE_ENTER_A_DATE_SCHEDULED_BEFORE_CONTINUING') {
                 this.editCellInCurrentRow('scheduleDate');
             } else if (message == 'PLEASE_ENTER_A_DATE_ORIGINALLY_PROMISED_BEFORE_CONTINUING') {

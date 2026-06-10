@@ -21,7 +21,6 @@ import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/tr
 import { DefectDTO } from "src/sm_client/app/common/dataservice/dto/defectDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'source-nc-criteria-select',
@@ -111,13 +110,14 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
 
         this.gridConfiguration = this.getGridConfiguration();
 
-        if (isObjectNullOrEmpty(this.lang())) {
+        if (this.vari) {
+            this.gridConfiguration = this.getGridConfiguration();
+        } else {
            
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.gridConfiguration = this.getGridConfiguration();
             });
-        } else {
-            this.gridConfiguration = this.getGridConfiguration();
         }
        
     }
@@ -134,7 +134,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
 
     getGridConfiguration(): TipGridConfig<any> {
         let gridConfig = GridComponent.getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.sourceNcCriteriaSelectService.getListGridColumns(this.lang());
+        gridConfig['columns'] = this.sourceNcCriteriaSelectService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
             "mode": 'row'
         };
@@ -513,7 +513,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
 
     getNcTypeListGridConfigs(): TipGridConfig<any> {
         let gridConfig = GridComponent.getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.sourceNcCriteriaSelectService.getNcTypeListGridColumns(this.lang());
+        gridConfig['columns'] = this.sourceNcCriteriaSelectService.getNcTypeListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['editing'] = {
@@ -633,7 +633,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
                     } else {
-                        this.warningMessage = this.lang()[message];
+                        this.warningMessage = this.vari[0][message];
                     }
                     if(!this.warningMessage) {
                         this.warningMessage = "";

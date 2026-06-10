@@ -32,6 +32,7 @@ import { FormsModule } from '@angular/forms';
 export class PartGroupToCommonQuery extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonQueryService : PartGroupToCommonQueryService;
     angularDataService : AngularDataService;
+    vari : any[];
     domain : PartGroupToCommonRelationDomain;
     messageDialogBoxService : MessageDialogBoxService;
     navigationService : NavigationService;
@@ -51,6 +52,7 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
         this.domain = partGroupToCommonRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;       
     }
 
     performQuery () {

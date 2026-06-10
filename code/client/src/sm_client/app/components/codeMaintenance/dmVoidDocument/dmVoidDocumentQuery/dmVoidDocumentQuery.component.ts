@@ -46,6 +46,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class DmVoidDocumentQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmVoidDocumentQueryService: DmVoidDocumentQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: DmVoidDocumentDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -69,13 +70,15 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
         this.domain = dmVoidDocumentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
+
         this.domain.queryData.selectedStatus = [ "WE", "WA", "WR" ];
         if (!this.domain.dmTypeList || this.domain.dmTypeList.length == 0) {
             this.getDmTypeList();
         }
-        this.domain.toggleBtn = this.lang().CLEAR;
-        this.domain.toggleBtn2 = this.lang().ALL_TYPE;
-        this.domain.toggleBtns = [this.lang().CLEAR, this.lang().ALL_TYPE, this.lang().ALL_TYPE];
+        this.domain.toggleBtn = this.vari[0].CLEAR;
+        this.domain.toggleBtn2 = this.vari[0].ALL_TYPE;
+        this.domain.toggleBtns = [this.vari[0].CLEAR, this.vari[0].ALL_TYPE, this.vari[0].ALL_TYPE];
     }
 
     ngOnInit(): void {
@@ -120,7 +123,7 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
                     }
                 });
         } else {
-            this.warningMessage = this.lang().SELECT_AT_LEAST_ONE_STATUS;
+            this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_STATUS;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -145,10 +148,10 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
         if (!this.domain.allOpenStatusSelected) {
             this.domain.queryData.selectedStatus = [ "WE", "WA", "WR" ];
             this.domain.allOpenStatusSelected = true;
-            this.domain.toggleBtn = this.lang().CLEAR;
+            this.domain.toggleBtn = this.vari[0].CLEAR;
         } else {
             this.domain.queryData.selectedStatus = [];
-            this.domain.toggleBtn = this.lang().ALL_OPEN;
+            this.domain.toggleBtn = this.vari[0].ALL_OPEN;
             this.domain.allOpenStatusSelected = false;
         }
     }
@@ -157,10 +160,10 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
         if (!this.domain.allOpenTypeSelected) {
             this.domain.queryData.selectedType = this.domain.dmTypeList.slice();
             this.domain.allOpenTypeSelected = true;
-            this.domain.toggleBtn2 = this.lang().CLEAR;
+            this.domain.toggleBtn2 = this.vari[0].CLEAR;
         } else {
             this.domain.queryData.selectedType = [];
-            this.domain.toggleBtn2 = this.lang().ALL_TYPE;
+            this.domain.toggleBtn2 = this.vari[0].ALL_TYPE;
             this.domain.allOpenTypeSelected = false;
         }
     }

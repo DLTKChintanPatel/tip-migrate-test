@@ -72,6 +72,7 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
         this.domain.allowCopyHeader = false;
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
+            this.vari = this.angularDataService.returnLanguage();
             this.specificCalibrationListGridConfig = this.listGetGridConfig();
         });
 
@@ -120,7 +121,7 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
 
     listGetGridConfig (): TipGridConfig<GtCalCriteriaExt> {
         let gridConfig: TipGridConfig<GtCalCriteriaExt> = GridComponent.getGridDefaultConfig(this.specificCalibrationListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.specificCalibrationListService.getListGridColumns( this.lang() );
+        gridConfig.columns = this.specificCalibrationListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

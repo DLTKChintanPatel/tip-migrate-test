@@ -37,7 +37,7 @@ export class NcTypeSetupDispCodeRelationService implements RelationTabServiceInt
     }
 
     getGridColumns(self) {
-        let lang = self.lang();
+        let lang = self.vari[0];
         let columns: Array<TipGridColumn> = [
             {
 				"id":	'ncTypeSetupDispCodeRelationGrid1',

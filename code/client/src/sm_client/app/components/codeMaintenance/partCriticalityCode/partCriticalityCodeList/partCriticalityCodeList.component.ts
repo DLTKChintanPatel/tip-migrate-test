@@ -33,6 +33,8 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
     domain: PartCriticalityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[]
+
     partCriticalityCodeRowData: any;
     partCriticalityCodeGridData: any[];
     partCriticalityCodeGridConfig: TipGridConfig<any>;
@@ -50,6 +52,8 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
         this.domain = partCriticalityCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
+
         this.partCriticalityCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PART_CRITICALITY_CODE_GRID_CONTAINER;
         this.partCriticalityCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PART_CRITICALITY_CODE_GRID_GENERIC_NAME;
     }
@@ -98,7 +102,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.partCriticalityCodeGridContainer);
-        gridConfig.columns = this.partCriticalityCodeListService.getListGridColumns(this.lang());
+        gridConfig.columns = this.partCriticalityCodeListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

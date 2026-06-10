@@ -42,7 +42,7 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    getGSetup(onComplete?: () => void) : void {
+    getGSetup() : void {
         let params = {
         };
         this.tipSharedService.angularDataService.getGSetup(params).pipe(map(response => response.body))
@@ -55,9 +55,6 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
                     }
                     this.domain.currentSelectedRecord.clientModuleList.sort((a, b) => a.name.localeCompare(b.name));
                     this.domain.currentSelectedRecordOriginal = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                    if (onComplete) {
-                        onComplete();
-                    }
                 }
             });
     }
@@ -75,7 +72,7 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = !transitionInfo.goingToState.includes('/app/accesscontrol/globalproductparameters') && this.domain.recordEdited;
                 if (shouldPreventStateChange) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {

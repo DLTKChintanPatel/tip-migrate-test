@@ -29,6 +29,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
     angularDataService: AngularDataService;
     domain: WorkShiftDomain;
     messageDialogBoxService: MessageDialogBoxService;
+    vari: any[];
 	// showTest: boolean;
 	constructor(workShiftService : WorkShiftService, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
 		super('workShift', angularDataService, navigationService, workShiftDomain, messageDialogBoxService, tipSharedService, router);
@@ -37,6 +38,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
 		this.domain = workShiftDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         console.log("WorkShift:", this);
 
 		if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/workshift")) {
@@ -97,7 +99,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -107,8 +109,8 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().WORK_SHIFT);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_SHIFT);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -124,9 +126,9 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
                     this.workShiftService.deleteOrReactivateWorkShiftRecord(params).subscribe(data => {
                         if (data.message) {
                             let message = data.message;
-                            let warningMessage = this.lang()[message] ? this.lang()[message] : message;
+                            let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                             //DUPLICATE_RECORD_IN_OTHER_BU
-                            warningMessage = warningMessage.replace("%1%", this.lang().WORK_SHIFT);
+                            warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_SHIFT);
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.removeFromGrid();
@@ -149,7 +151,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
         this.workShiftService.deleteOrReactivateWorkShiftRecord(params).subscribe(data => {
             if (data.message) {
                 let message = data.message;
-                let warningMessage = this.lang()[message] ? this.lang()[message] : message;
+                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
@@ -195,7 +197,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
     }
 
     openSaveCancelWarningModal() {
-        let warningMessage = this.lang().SAVE_DATA_WARNING;
+        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 

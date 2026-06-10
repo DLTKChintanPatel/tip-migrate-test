@@ -55,10 +55,6 @@ export type TipQaUiElement = {
     isRequired?: boolean | string;
     displayLabelID?: string;
     label?: string;
-    defaultSegmentLabel?: string;
-    segmentLabel?: string;
-    segmentLabelEditEnabled?: boolean;
-    onSegmentLabelEdit?: (newLabel: string) => void;
     drawRedBorder?: boolean;
     drawRedBackGround?: boolean;
     isReadOnly?: boolean;
@@ -212,9 +208,6 @@ export type TipQaUiElement = {
     removeEvent?: TipQaUiEvent;
     clearEvent?: TipQaUiEvent;
     zoomMemoEvent?: TipQaUiEvent;
-    onZoomClose?: (newValue: string) => void;
-    getCurrentHtml?: () => string;  // Returns inline editor's raw DOM HTML at call time (captures raw-DOM tables invisible to getSemanticHTML)
-    updateDataSignal?: (key: string, val: any) => void;  // Bug #2599197: Updates the backing signal (e.g. customElementData) so syncUiElementsWithDomainData re-reads the clean value
     allOpenEvent?: TipQaUiEvent;
     ngFocusEvent?: TipQaUiEvent;
     startStampClickEvent?: TipQaUiEvent;
@@ -245,8 +238,6 @@ export type TipQaUiElement = {
     attachmentBarComponent?: TipAttachmentBarComponent;
     canPrint?: boolean;
     isPrintIconVisible?: boolean;
-    canEditWithoutReversing?: boolean;
-    isEditWithoutReversingIconVisible?: boolean;
     showSeconds?: boolean;
     title?: string;
     displayGrouBoxTitle?: string;

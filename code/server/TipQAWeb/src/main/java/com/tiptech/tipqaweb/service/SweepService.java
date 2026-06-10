@@ -31,14 +31,13 @@ public class SweepService implements Runnable {
     @Scheduled(cron = "0 */60 * * * *")
     public void run() {
         logger.log(Level.DEBUG, "SweepService heartbeat");
-        try {
-            List<ServiceRegistry> nodes = serviceRegistryDAO.getOrphanNodes(60);
-            if (nodes.isEmpty()) {
-                return;
-            }
-            serviceRegistryDAO.removeNodes(nodes);
-        } catch (Exception e) {
-            logger.warn("SweepService: failed to sweep orphan nodes", e);
+        List<ServiceRegistry> nodes;
+        nodes = serviceRegistryDAO.getOrphanNodes(60);
+
+        if (nodes.isEmpty()) {
+            return;
         }
+
+        serviceRegistryDAO.removeNodes(nodes);
     }
 }

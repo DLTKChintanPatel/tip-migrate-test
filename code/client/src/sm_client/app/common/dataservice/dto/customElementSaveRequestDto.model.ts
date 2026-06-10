@@ -21,5 +21,4 @@ export interface CustomElementSaveRequestDto extends BaseDTO {
     customDataEdited?: boolean;
     workOrderSerializable?: boolean;
     groupRecord?: SfeWorkOrderGroups;
-    batchNumber?: string;
 }

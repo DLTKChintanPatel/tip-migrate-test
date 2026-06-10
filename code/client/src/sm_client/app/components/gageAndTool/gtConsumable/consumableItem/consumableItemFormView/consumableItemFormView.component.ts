@@ -45,6 +45,7 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     navigationService: NavigationService;
     newConsumableItemRecord: any;
     record?: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -176,7 +177,7 @@ export class ConsumableItemFormView extends BaseComponentController implements O
             if (!this.isNullOrEmpty(params.mtsn)) {
                 this.consumableItemFormViewService.getMemoText(params).subscribe(data => {
                     if (data?.message) {
-                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                        let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.setCommentsElement(data?.memoHtml);
@@ -228,7 +229,7 @@ export class ConsumableItemFormView extends BaseComponentController implements O
                     let message = data.message;
                     this.warningMessage = this.getVariMessage(message);
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().TASK_CODE);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.updateDmWhereUsedList();
@@ -285,7 +286,7 @@ export class ConsumableItemFormView extends BaseComponentController implements O
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -304,20 +305,10 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     }
 
     updateDmWhereUsedList(): void {
-        const settings = this.consumableAttachmentsComponent.settings();
-        this.consumableAttachmentSettings = {
-            ...settings,
-            prevAttachGrp: settings.attachmentGrp,
-            attachmentGrp: this.record.attachmentGrp,
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.record.itemNumber,
-                null, "Consumable Item Comments", null)
-        };
-
-        // Use new method with settings directly (avoids timing issues)
-        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.consumableAttachmentSettings],
-            this.consumableAttachmentsComponent.attachmentService,
-            this.consumableAttachmentsComponent.lang()
-        );
+        this.consumableAttachmentsComponent.settings.prevAttachGrp = this.consumableAttachmentsComponent.settings.attachmentGrp;
+        this.consumableAttachmentsComponent.settings.attachmentGrp = this.record.attachmentGrp;
+        this.consumableAttachmentsComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.record.itemNumber,
+            null, "Consumable Item Comments", null);
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.consumableAttachmentsComponent]);
     }
 }

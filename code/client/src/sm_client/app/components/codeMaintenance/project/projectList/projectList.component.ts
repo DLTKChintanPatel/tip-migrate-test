@@ -40,6 +40,7 @@ export class ProjectList extends ProjectCommonController implements OnInit, OnDe
     projectGridHelper: GridHelper;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
+    vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     firstLoad: boolean;
 
@@ -52,6 +53,7 @@ export class ProjectList extends ProjectCommonController implements OnInit, OnDe
         this.domain = projectDomain;
         this.navigationService = navigationService;
         this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnDestroy(): void {
@@ -103,7 +105,7 @@ export class ProjectList extends ProjectCommonController implements OnInit, OnDe
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.projectListGridContainer,true); //Load default config from Grid Component
-        gridConfig.columns = this.projectListService.getListGridColumns(this.lang());
+        gridConfig.columns = this.projectListService.getListGridColumns(this.vari[0]);
         gridConfig.scrolling = {
             "mode": 'standard',
             "showScrollbar": 'always',

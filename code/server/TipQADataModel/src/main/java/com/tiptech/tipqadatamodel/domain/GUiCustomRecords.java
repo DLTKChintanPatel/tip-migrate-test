@@ -3,7 +3,6 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -17,7 +16,6 @@ import java.util.Date;
 public class GUiCustomRecords  extends DomainBase {
 
 
-    @JsonProperty("guiCustomRecordsPk")
      private long GUiCustomRecordsPk;
      private long revision;
      private String whoModified;

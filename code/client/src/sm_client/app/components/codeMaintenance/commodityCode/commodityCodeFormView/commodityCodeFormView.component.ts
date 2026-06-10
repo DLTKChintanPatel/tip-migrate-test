@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal, computed } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CommodityCodeFormViewService } from './commodityCodeFormView.service';
@@ -7,7 +7,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { CommCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeUpdateRequestDTO.model';
@@ -21,7 +21,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
     selector: 'commodity-code-form-view',
     templateUrl: './commodityCodeFormView.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -36,18 +35,11 @@ export class CommodityCodeFormView extends BaseComponentController implements On
     domain: CommodityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    record = signal<GCommCode>({});
+    record: GCommCode;
     vari: any[];
-    domainIsNew = signal<boolean>(false);
-    readOnly = computed(() => {
-        const rec = this.record();
-        return this.domain.isViewOnly() ||
-               (objectIsEmpty(rec) && !this.domainIsNew()) ||
-               rec.businessUnit != this.userData.businessUnit ||
-               rec.rstatus == 'I';
-    });
+    readOnly: boolean;
 
-    codeMaintenanceFormViewComponent = viewChild<GenericCodeMaintenanceFormViewComponent>(GenericCodeMaintenanceFormViewComponent);
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     constructor(commodityCodeFormViewService: CommodityCodeFormViewService, angularDataService: AngularDataService,
         commodityCodeDomain: CommodityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -58,18 +50,11 @@ export class CommodityCodeFormView extends BaseComponentController implements On
         this.domain = commodityCodeDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
     }
 
     ngOnInit(): void {
         super.onInit();
-
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
-            this.syncDomainSignals();
-        });
-
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            this.syncDomainSignals();
-        });
     }
 
     ngOnDestroy(): void {
@@ -77,19 +62,18 @@ export class CommodityCodeFormView extends BaseComponentController implements On
     }
 
     validationCheck() {
-        const rec = this.record();
-        if (rec.opportunityCount !== undefined && rec.opportunityCount !== null) {
-            if (rec.commRefNum && rec.commRefNum != "") {
+        if (this.record.opportunityCount !== undefined && this.record.opportunityCount !== null) {
+            if (this.record.commRefNum && this.record.commRefNum != "") {
                 return false;
             } else {
-                let warningMessage = this.lang().ENTER_COMMODITY_CODE;
+                let warningMessage = this.vari[0].ENTER_COMMODITY_CODE;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus("commRefNum")
                 })
                 return true;
             }
         } else {
-            let warningMessage = this.lang().OPPORTUNITY_COUNT_MUST_BE_A_NUMBER;
+            let warningMessage = this.vari[0].OPPORTUNITY_COUNT_MUST_BE_A_NUMBER;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus("opportunityCount")
             })
@@ -101,10 +85,10 @@ export class CommodityCodeFormView extends BaseComponentController implements On
         if (this.validationCheck()) {
             return;
         }
-
+        
         let params : CommCodeUpdateRequestDTO = {
             "isNew":          this.domain.newRecord,
-            "commRecord":     this.record(),
+            "commRecord":     this.record,
             "businessUnit":   this.userData.businessUnit,
             "isReactivating": false
         };
@@ -112,16 +96,15 @@ export class CommodityCodeFormView extends BaseComponentController implements On
         this.commodityCodeFormViewService.saveUpdateCommodityCode( params )
             .subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", this.lang().COMMODITY_CODE);
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].COMMODITY_CODE);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.record.set(data.commRecord);
-                    this.codeMaintenanceFormViewComponent()?.updateRecordInGrid(this.record(), this.filterBy.bind(this));
-                    this.codeMaintenanceFormViewComponent()?.changeRecordTo(this.record());
+                    this.record = data.commRecord;
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
                     this.domain.clearFlags();
                 }
-                this.syncDomainSignals();
             } );
     }
 
@@ -130,8 +113,8 @@ export class CommodityCodeFormView extends BaseComponentController implements On
     }
 
     opportunityCountIsBlurred () {
-        if (this.record().opportunityCount === null) {
-            this.record.update(rec => ({...rec, opportunityCount: 1}));
+        if (this.record.opportunityCount === null) {
+            this.record.opportunityCount = 1;
         }
     }
 
@@ -146,7 +129,7 @@ export class CommodityCodeFormView extends BaseComponentController implements On
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -160,24 +143,7 @@ export class CommodityCodeFormView extends BaseComponentController implements On
     }
 
     recordChanged(record: GCommCode) {
-        this.record.set(record);
-        this.syncDomainSignals();
-    }
-
-    // Helper methods for signal updates with ngModel
-    updateRecordField(field: string, value: any): void {
-        this.record.update(rec => ({ ...rec, [field]: value }));
-        this.codeMaintenanceFormViewComponent()?.valueChanged();
-    }
-
-    getRecordField(field: string): any {
-        return this.record()[field];
-    }
-
-    // Sync domain properties to signals for computed dependencies
-    private syncDomainSignals(): void {
-        if (this.domain) {
-            this.domainIsNew.set(this.domain.newRecord);
-        }
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I';
     }
 }

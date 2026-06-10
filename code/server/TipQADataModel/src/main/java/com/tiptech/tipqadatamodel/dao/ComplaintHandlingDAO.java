@@ -165,16 +165,11 @@ public class ComplaintHandlingDAO extends BaseDAO {
 //        List<ChSerialMaster> serialMaster;
     public List<ChProduct> getChProducts(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        return getChProducts(session, chsn, businessUnit);
-    }
-
-    public List<ChProduct> getChProducts(Session session, long chsn, String businessUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChProduct> criteria = builder.createQuery(ChProduct.class);
         Root<ChProduct> root = criteria.from(ChProduct.class);
         criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit),
-                builder.equal(root.get("isLetterDeleted"), "F"));
+                builder.equal(root.get("businessUnit"), businessUnit));
         List<ChProduct> chProducts = session.createQuery(criteria).getResultList();
         return chProducts;
     }
@@ -196,8 +191,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         CriteriaQuery<ChComplaint> criteria = builder.createQuery(ChComplaint.class);
         Root<ChComplaint> root = criteria.from(ChComplaint.class);
         criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit),
-                builder.equal(root.get("isLetterDeleted"), "F"));
+                builder.equal(root.get("businessUnit"), businessUnit));
         List<ChComplaint> chComplaints = session.createQuery(criteria).getResultList();
         return chComplaints;
     }
@@ -216,16 +210,11 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public List<ChEvaluation> getChEvaluations(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        return getChEvaluations(session, chsn, businessUnit);
-    }
-
-    public List<ChEvaluation> getChEvaluations(Session session, long chsn, String businessUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChEvaluation> criteria = builder.createQuery(ChEvaluation.class);
         Root<ChEvaluation> root = criteria.from(ChEvaluation.class);
         criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit),
-                builder.equal(root.get("isLetterDeleted"), "F"));
+                builder.equal(root.get("businessUnit"), businessUnit));
         List<ChEvaluation> chEvaluations = session.createQuery(criteria).getResultList();
         return chEvaluations;
     }
@@ -252,11 +241,6 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return chEvaluationsStd;
     }
 
-    public ChEvaluationStd getChEvaluationStd(long chsn, String chLetter, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        return getChEvaluationStd(session, chsn, chLetter, businessUnit);
-    }
-
     public List<ChEvaluationStd> getChEvaluationsStandard(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -280,16 +264,11 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public List<ChCca> getChCauseCorrectiveActions(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        return getChCauseCorrectiveActions(session, chsn, businessUnit);
-    }
-
-    public List<ChCca> getChCauseCorrectiveActions(Session session, long chsn, String businessUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChCca> criteria = builder.createQuery(ChCca.class);
         Root<ChCca> root = criteria.from(ChCca.class);
         criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit),
-                builder.equal(root.get("isLetterDeleted"), "F"));
+                builder.equal(root.get("businessUnit"), businessUnit));
         List<ChCca> chCauseCorrectiveActions = session.createQuery(criteria).getResultList();
         return chCauseCorrectiveActions;
     }
@@ -308,16 +287,11 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public List<ChClosure> getChClosures(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        return getChClosures(session, chsn, businessUnit);
-    }
-
-    public List<ChClosure> getChClosures(Session session, long chsn, String businessUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChClosure> criteria = builder.createQuery(ChClosure.class);
         Root<ChClosure> root = criteria.from(ChClosure.class);
         criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit),
-                builder.equal(root.get("isLetterDeleted"), "F"));
+                builder.equal(root.get("businessUnit"), businessUnit));
         criteria.orderBy(builder.asc(root.get("chLetter")));
         List<ChClosure> chClosures = session.createQuery(criteria).getResultList();
         return chClosures;
@@ -854,10 +828,6 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public List<ChSerialEvaluation> getChSerialEvaluation(long chsn, String aLetter, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        return getChSerialEvaluation(session, chsn, aLetter, businessUnit);
-    }
-
-    public List<ChSerialEvaluation> getChSerialEvaluation(Session session, long chsn, String aLetter, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "chsn", chsn));
@@ -953,100 +923,6 @@ public class ComplaintHandlingDAO extends BaseDAO {
             session.close();
             throw ex;
         }
-    }
-
-    public void deleteChSerialEvalution(ChSerialEvaluation traceableElement, Session session) {
-        session.delete(traceableElement);
-    }
-
-    /**
-     * Delete all ChEvaluation records for a given CH record
-    */
-    public int deleteAllChEvaluations(long chsn, String businessUnit) {
-        Session session = sessionFactory.openSession();
-        Transaction tx = null;
-        int deletedCount = 0;
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(10000);
-
-            // Bulk delete using HQL
-            String hql = "DELETE FROM ChEvaluation WHERE chsn = :chsn AND businessUnit = :businessUnit";
-            deletedCount = session.createQuery(hql)
-                    .setParameter("chsn", chsn)
-                    .setParameter("businessUnit", businessUnit)
-                    .executeUpdate();
-
-            tx.commit();
-            session.close();
-        } catch (Exception ex) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw ex;
-        }
-        return deletedCount;
-    }
-
-    /**
-     * Bulk delete all ChEvaluationStd records for a given CH record
-     */
-    public int deleteAllChEvaluationsStd(long chsn, String businessUnit) {
-        Session session = sessionFactory.openSession();
-        Transaction tx = null;
-        int deletedCount = 0;
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(10000);
-
-            // Bulk delete using HQL
-            String hql = "DELETE FROM ChEvaluationStd WHERE chsn = :chsn AND businessUnit = :businessUnit";
-            deletedCount = session.createQuery(hql)
-                    .setParameter("chsn", chsn)
-                    .setParameter("businessUnit", businessUnit)
-                    .executeUpdate();
-
-            tx.commit();
-            session.close();
-        } catch (Exception ex) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw ex;
-        }
-        return deletedCount;
-    }
-
-    /**
-     * Bulk delete all ChSerialEvaluation records for a given CH record
-     */
-    public int deleteAllChSerialEvaluations(long chsn, String businessUnit) {
-        Session session = sessionFactory.openSession();
-        Transaction tx = null;
-        int deletedCount = 0;
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(10000);
-
-            // Bulk delete using HQL
-            String hql = "DELETE FROM ChSerialEvaluation WHERE chsn = :chsn AND businessUnit = :businessUnit";
-            deletedCount = session.createQuery(hql)
-                    .setParameter("chsn", chsn)
-                    .setParameter("businessUnit", businessUnit)
-                    .executeUpdate();
-
-            tx.commit();
-            session.close();
-        } catch (Exception ex) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw ex;
-        }
-        return deletedCount;
     }
 
     public void updateChSerialEvaluation(ChSerialEvaluation chSerialEvaluation) throws IllegalAccessException, InvocationTargetException {
@@ -1459,7 +1335,6 @@ public class ComplaintHandlingDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "chsn", chsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "chLetter", chLetter));
-        conditions.add(new QueryCondition(ConditionType.EQ, "isLetterDeleted", "F"));
         ChEvaluation chEval = querySingle(session, ChEvaluation.class, conditions);
         return chEval;
     }
@@ -1470,7 +1345,6 @@ public class ComplaintHandlingDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "chsn", chsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "chLetter", chLetter));
-        conditions.add(new QueryCondition(ConditionType.EQ, "isLetterDeleted", "F"));
         ChCca chCca = querySingle(session, ChCca.class, conditions);
         return chCca;
     }
@@ -1481,7 +1355,6 @@ public class ComplaintHandlingDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "chsn", chsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "chLetter", chLetter));
-        conditions.add(new QueryCondition(ConditionType.EQ, "isLetterDeleted", "F"));
         ChClosure chClosure = querySingle(session, ChClosure.class, conditions);
         return chClosure;
     }
@@ -3265,8 +3138,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         Root<ChProduct> root = criteria.from(ChProduct.class);
         criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
                 builder.equal(root.get("businessUnit"), businessUnit),
-                builder.equal(root.get("chLetter"), chLetter),
-                builder.equal(root.get("isLetterDeleted"), "F"));
+                builder.equal(root.get("chLetter"), chLetter));
         return (ChProduct) session.createQuery(criteria).uniqueResult();
     }
 

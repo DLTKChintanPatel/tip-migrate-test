@@ -7,7 +7,6 @@ import com.tiptech.tipqadatamodel.domain.GManufacturingPlanAudit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
-import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
@@ -483,17 +482,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        WHERE G_MANUFACTURING_PLAN.PLAN_APPROVAL_STATUS != 'APPROVED'");
         sql.append("        AND G_PLAN_APPR.PLAN_ITEM IN ('PLAN HEADER', 'OPERATION CODE', 'INSTRUCTIONS', 'ROUTING')");
         sql.append("        AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = :businessUnit");
-        sql.append("        AND ( G_PLAN_APPR.APPROVEDBY").append(getCaseSensitiveCollation()).append("= :respForAppr ");
-        sql.append("          OR G_PLAN_APPR.APPROVEDBY").append(getCaseSensitiveCollation()).append("IN ( ");
-        sql.append("            SELECT secToAppr.APPROVAL_GROUP ");
-        sql.append("            FROM AC_ID_SECGRP_REL idToSec ");
-        sql.append("            JOIN G_SEC_TO_APPR_GRP secToAppr ");
-        sql.append("              ON secToAppr.SECURITY_GROUP = idToSec.SECURITY_GROUP ");
-        sql.append("             AND secToAppr.BUSINESS_UNIT  = idToSec.BUSINESS_UNIT ");
-        sql.append("            WHERE idToSec.LOGINID = :respForAppr ");
-        sql.append("              AND idToSec.BUSINESS_UNIT = :businessUnit ");
-        sql.append("          ) ");
-        sql.append("        )");
+        sql.append("        AND G_PLAN_APPR.APPROVEDBY").append(getCaseSensitiveCollation()).append("= :respForAppr ");
         sql.append("        AND G_PLAN_APPR.PLAN_APPROVAL_STATUS IS NULL");
         sql.append("        AND G_MANUFACTURING_PLAN.R_STATUS = 'A'");
         addManufacturingPlanDTOGroupByString(sql);
@@ -1057,8 +1046,6 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     GOperationExt ext = new GOperationExt();
                     GOperationHist hist = new GOperationHist();
 
-                    // Save old revision before incrementing
-                    long oldRevision = operation.getRevision();
                     operation.setRevision(operation.getRevision() + 1);
                     item.setRevision(String.valueOf(operation.getRevision()));
                     operation.setWhoModified(whoModified);
@@ -1067,36 +1054,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     BeanUtils.copyProperties(operation, ext, new String[]{ "GOperationHistPk" });
                     BeanUtils.copyProperties(operation, hist, new String[]{ "GOperationHistPk" });
 
-                    // Copy asset requirements from previous revision to new revision
-                    List<OpCritRequiredTools> oldRequiredTools = operationDAO.getOpCriteriaReqToolList(
-                        operation.getOperationCode(),
-                        oldRevision,
-                        operation.getBusinessUnit(),
-                        operation.getPlanNumber(),
-                        operation.getPlanRevision()
-                    );
-
-                    List<OpCritRequiredTools> newRequiredTools = new ArrayList<>();
-                    if(oldRequiredTools != null && !oldRequiredTools.isEmpty()) {
-                        for(OpCritRequiredTools oldTool : oldRequiredTools) {
-                            OpCritRequiredTools newTool = new OpCritRequiredTools();
-                            newTool.setAssetName(oldTool.getAssetName());
-                            newTool.setAssetType(oldTool.getAssetType());
-                            newTool.setOperationCode(operation.getOperationCode());
-                            newTool.setRevision(operation.getRevision());
-                            newTool.setBusinessUnit(operation.getBusinessUnit());
-                            newTool.setPlanNumber(operation.getPlanNumber());
-                            newTool.setPlanRevision(operation.getPlanRevision());
-                            newRequiredTools.add(newTool);
-                        }
-                    }
-
                     session.saveOrUpdate(operation);
-
-                    // Save copied asset requirements
-                    for(OpCritRequiredTools tool : newRequiredTools) {
-                        session.save(tool);
-                    }
                     operation = operationDAO.getGOperationByPlanNumber(
                             session,
                             item.getItemValue(),
@@ -1157,7 +1115,6 @@ public class ManufacturingPlanDAO extends BaseDAO{
             GManufacturingPlan plan = getManufacturingPlan(item.getPlanNumber(), item.getPlanRevision(), businessUnitList, null, session);
             if(!"APPROVED".equals(plan.getPlanApprovalStatus())) {
                 plan.setPlanApprovalStatus("APPROVED");
-                plan.setPriorPlanOnHold("F");  // Clear the hold flag when plan is approved
                 plan.setWhoModified(whoModified);
                 plan.setDateModified(now);
                 plan.setAuditRevision(plan.getAuditRevision() + 1);
@@ -1519,43 +1476,13 @@ public class ManufacturingPlanDAO extends BaseDAO{
            try{
             gOperation.setPlanApprovalStatus("WAITING");
             gOperation.setDateModified(dateUtils.getCurrentUTCDate());
-            gOperation.setWhoModified(loginId);
+            gOperation.setWhoModified(loginId);            
             gOperation.setRevision(rivision + 1);
-
-            // Copy asset requirements from previous revision to new revision
-            List<OpCritRequiredTools> oldRequiredTools = operationDAO.getOpCriteriaReqToolList(
-                gOperation.getOperationCode(),
-                rivision,
-                gOperation.getBusinessUnit(),
-                gOperation.getPlanNumber(),
-                gOperation.getPlanRevision()
-            );
-
-            List<OpCritRequiredTools> newRequiredTools = new ArrayList<>();
-            if(oldRequiredTools != null && !oldRequiredTools.isEmpty()) {
-                for(OpCritRequiredTools oldTool : oldRequiredTools) {
-                    OpCritRequiredTools newTool = new OpCritRequiredTools();
-                    newTool.setAssetName(oldTool.getAssetName());
-                    newTool.setAssetType(oldTool.getAssetType());
-                    newTool.setOperationCode(gOperation.getOperationCode());
-                    newTool.setRevision(gOperation.getRevision());
-                    newTool.setBusinessUnit(gOperation.getBusinessUnit());
-                    newTool.setPlanNumber(gOperation.getPlanNumber());
-                    newTool.setPlanRevision(gOperation.getPlanRevision());
-                    newRequiredTools.add(newTool);
-                }
-            }
-
             GOperationExt ext = new GOperationExt();
             GOperationHist hist = new GOperationHist();
             BeanUtils.copyProperties(gOperation, ext, new String[]{ "GOperationHistPk" });
             BeanUtils.copyProperties(gOperation, hist, new String[]{ "GOperationHistPk" });
             session.saveOrUpdate(gOperation);
-
-            // Save copied asset requirements
-            for(OpCritRequiredTools tool : newRequiredTools) {
-                session.save(tool);
-            }
             response = querySingle(session, GOperation.class, conditions);
             ext.setGOperationPk(response.getGOperationPk());
             hist.setGOperationPk(response.getGOperationPk());

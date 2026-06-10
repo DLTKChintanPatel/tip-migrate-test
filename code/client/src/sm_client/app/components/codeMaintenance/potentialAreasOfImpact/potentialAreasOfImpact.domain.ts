@@ -1,44 +1,34 @@
-import { Injectable, signal } from '@angular/core';
+'use strict';
+
+import { Injectable } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { RskPotAreaOfImpact } from 'src/sm_client/app/common/dataservice/domain/rskPotAreaOfImpact.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
-import { BaseQueryData, DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
+import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type PotentialAreasOfImpactDomainEventTypes = DomainEventTypes;
 
-type PotentialAreasOfImpactQueryData = BaseQueryData & {
-    potentialAreasOfImpact?: string;
-};
-
 @Injectable({
   providedIn: 'root',
 })
 export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAreasOfImpactDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RskPotAreaOfImpact, PotentialAreasOfImpactDomainEventTypes> {
-    readonly originalGridDataSignal = signal<RskPotAreaOfImpact[]>([]);
-    readonly currentSelectedRecord = signal<RskPotAreaOfImpact>(null);
-    readonly currentRecordIndex = signal<number>(0);
-    readonly currentGridResults = signal<RskPotAreaOfImpact[]>([]);
-    readonly recordEdited = signal<boolean>(false);
-    readonly viewOnly = signal<boolean>(false);
-    readonly newRecord = signal<boolean>(false);
-    readonly dataGrid = signal<GridComponent>(null);
-
-    queryData: PotentialAreasOfImpactQueryData;
+    currentRecordIndex: number;
+    currentGridResults: (RskPotAreaOfImpact) [];
+    recordEdited: boolean;
+    currentSelectedRecord: RskPotAreaOfImpact;
+    originalGridData: (RskPotAreaOfImpact) [];
+    newRecord: boolean;
+    queryData: { active: boolean; usingChildren: boolean; potentialAreasOfImpact: string;};
     businessUnit: string;
+    dataGrid: GridComponent;
     gridSettings: any;
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
-
-    get originalGridData() {
-        return this.originalGridDataSignal();
-    }
-    set originalGridData(value: RskPotAreaOfImpact[]) {
-        this.originalGridDataSignal.set(value);
-    }
+    viewOnly: boolean;
 
     constructor () {
         super();
@@ -56,31 +46,33 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
         return !this.isBuIndependent() && (!queryData || !this.businessUnit || this.businessUnit !== queryData.businessUnit);
     }
 
-    clear(): void {
-        this.clearQueryData();
-        this.setRecordEdited(false);
-        this.setNewRecord(false);
-        this.setOriginalGridData([]);
-        this.setCurrentGridResults([]);
-        this.setCurrentSelectedRecord(null);
-        this.setCurrentRecordIndex(0);
-        this.setViewOnly(false);
+    clear () {
+        this.queryData = {
+            active: true,
+            usingChildren: false,
+            potentialAreasOfImpact: ""
+        };
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.originalGridData = [];
+        this.currentGridResults = [];
+        this.currentSelectedRecord = null;
     }
 
     getOriginalGridData() {
-        return this.originalGridDataSignal();
+        return this.originalGridData;
     }
 
     getCurrentGridResults() {
-        return this.currentGridResults();
+        return this.currentGridResults;
     }
 
     getCurrentSelectedRecord() {
-        return this.currentSelectedRecord();
+        return this.currentSelectedRecord;
     }
 
     getCurrentRecordIndex() {
-        return this.currentRecordIndex();
+        return this.currentRecordIndex;
     }
 
     getGridSetting() {
@@ -88,19 +80,19 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
     }
 
     setOriginalGridData(originalGridData: RskPotAreaOfImpact[]) {
-        this.originalGridDataSignal.set(originalGridData);
+        this.originalGridData = originalGridData;
     }
 
     setCurrentGridResults(currentGridResults: RskPotAreaOfImpact[]) {
-        this.currentGridResults.set(currentGridResults);
+        this.currentGridResults = currentGridResults;
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: RskPotAreaOfImpact) {
-        this.currentSelectedRecord.set(currentSelectedRecord);
+        this.currentSelectedRecord = currentSelectedRecord;
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
-        this.currentRecordIndex.set(currentRecordIndex);
+        this.currentRecordIndex = currentRecordIndex;
     }
 
     setGridSetting(gridSetting) {
@@ -120,54 +112,54 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
     }
 
     clearFlags() {
-        this.setRecordEdited(false);
-        this.setNewRecord(false);
+        this.recordEdited = false;
+        this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
-            "revisedBy":        userData.loginId,
-            "businessUnit":     userData.businessUnit,
+            "revisedBy":        queryData.loginId,
+            "businessUnit":     queryData.businessUnit,
             "RStatus":          "A"
         };
     }
 
     setDataGrid(dataGrid: GridComponent) {
-        this.dataGrid.set(dataGrid);
+        this.dataGrid = dataGrid;
     }
 
     getDataGrid() {
-        return this.dataGrid();
+        return this.dataGrid;
     }
 
     setViewOnly(viewOnly: boolean) {
-        this.viewOnly.set(viewOnly);
+        this.viewOnly = viewOnly;
     }
 
     isViewOnly() {
-        return this.viewOnly();
+        return this.viewOnly;
     }
 
     setRecordEdited(recordEdited: boolean) {
-        this.recordEdited.set(recordEdited);
+        this.recordEdited = recordEdited;
     }
 
     isRecordEdited() {
-        return this.recordEdited();
+        return this.recordEdited;
     }
 
     setNewRecord(newRecord: boolean) {
-        this.newRecord.set(newRecord);
+        this.newRecord = newRecord;
     }
 
     isNewRecord() {
-        return this.newRecord();
+        return this.newRecord;
     }
 
-    clearQueryData() {
+    clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren: false,
+            usingChildren : false,
             potentialAreasOfImpact: ""
         };
     }

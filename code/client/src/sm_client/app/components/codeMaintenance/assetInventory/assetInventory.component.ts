@@ -28,6 +28,7 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 's
 export class AssetInventory extends BaseComponentController implements OnInit, OnDestroy{
     assetInventoryService: AssetInventoryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: AssetInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -42,6 +43,7 @@ export class AssetInventory extends BaseComponentController implements OnInit, O
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.assetInventoryService = assetInventoryService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;     
         super.activate();
     }

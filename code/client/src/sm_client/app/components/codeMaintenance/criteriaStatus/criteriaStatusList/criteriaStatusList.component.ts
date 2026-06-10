@@ -40,6 +40,7 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
     criteriaStatusGridHelper: GridHelper;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
+    vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(criteriaStatusListService: CriteriaStatusListService, angularDataService: AngularDataService,
@@ -57,6 +58,8 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
         this.criteriaStatusGridData = [];
         this.navigationService = navigationService;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -103,7 +106,7 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.criteriaStatusGridContainer);
-        gridConfig.columns = this.criteriaStatusService.getListGridColumns(this.lang());
+        gridConfig.columns = this.criteriaStatusService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 

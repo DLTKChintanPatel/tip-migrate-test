@@ -24,7 +24,6 @@ export class OutByEmployeeService {
         let columns: TipTreeListColumn[] = [ {
             "alignment": 'left',
             "dataField": 'toolNum',
-            "minWidth":  150,
             "caption":   lang['ASSET_NUMBER']
         },
         {

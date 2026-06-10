@@ -1,8 +1,11 @@
-import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, computed, Signal } from '@angular/core';
+'use strict';
+
+import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { PotentialAreasOfImpactListService } from './potentialAreasOfImpactList.service';
 import {PotentialAreasOfImpactDomain, PotentialAreasOfImpactDomainEventTypes} from '../potentialAreasOfImpact.domain';
+// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
@@ -15,43 +18,41 @@ import {RskPotAreaOfImpact} from "src/sm_client/app/common/dataservice/domain/rs
 	selector: 'potential-areas-of-impact-list',
 	templateUrl: './potentialAreasOfImpactList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    imports: [GenericCodeMaintenanceListComponent]
   })
-export class PotentialAreasOfImpactList extends BaseComponentController implements OnInit, OnDestroy {
-    codeMaintenanceListComponent = viewChild(GenericCodeMaintenanceListComponent);
-    
-    gridInfo = computed<CodeMaintenanceGridInfo<RskPotAreaOfImpact>>(() => {
-        const baseGridConfig = {
-            gridContainer: GRID_CONTAINERS_GENERIC_NAMES.POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER,
-            gridGenericName: GRID_CONTAINERS_GENERIC_NAMES.POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME
-        };
+export class PotentialAreasOfImpactList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+    potentialAreasOfImpactListService: PotentialAreasOfImpactListService;
+    domain: PotentialAreasOfImpactDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
+    gridInfo: CodeMaintenanceGridInfo<RskPotAreaOfImpact> = {};
+    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-        const listComp = this.codeMaintenanceListComponent();
-        const dataGrid = this.domain.dataGrid();
+    constructor(potentialAreasOfImpactListService: PotentialAreasOfImpactListService, angularDataService: AngularDataService,
+        potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain, 
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("potentialAreasOfImpactList", angularDataService, navigationService, potentialAreasOfImpactDomain, tipSharedService, router);
 
-        if (!listComp || !dataGrid) {
-            return baseGridConfig;
-        }
+        this.potentialAreasOfImpactListService = potentialAreasOfImpactListService;
 
-        return GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RskPotAreaOfImpact, PotentialAreasOfImpactDomainEventTypes>(
-            baseGridConfig,
-            this.angularDataService,
-            this.domain,
-            listComp.changeSelectedRow.bind(listComp),
-            this.potentialAreasOfImpactListService.getListGridColumns(this.lang()),
-            listComp.navToTab.bind(listComp)
-        );
-    });
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME;
 
-    constructor(readonly potentialAreasOfImpactListService: PotentialAreasOfImpactListService,
-        readonly angularDataService: AngularDataService, readonly domain: PotentialAreasOfImpactDomain,
-        readonly navigationService : NavigationService, readonly tipSharedService: TipSharedService, readonly router: Router) {
-        super("potentialAreasOfImpactList", angularDataService, navigationService, domain, tipSharedService, router);
+        this.domain = potentialAreasOfImpactDomain;
+        this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
-
+    
     ngOnInit(): void {
         super.onInit();
+    }
+    
+    ngAfterViewInit() {
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RskPotAreaOfImpact, PotentialAreasOfImpactDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
+            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
+            this.potentialAreasOfImpactListService.getListGridColumns(this.vari[0]), 
+            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
     ngOnDestroy(): void {

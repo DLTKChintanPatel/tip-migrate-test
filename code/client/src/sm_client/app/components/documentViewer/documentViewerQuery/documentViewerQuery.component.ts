@@ -80,6 +80,7 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
 export class DocumentViewerQuery extends BaseComponentController implements OnInit, OnDestroy {
     documentViewerQueryService: DocumentViewerQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: DocumentViewerDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -92,7 +93,6 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     dmViewerBusinessUnitListGridConfig: TipGridConfig<BusinessUnitDTO>;
     idSwitch: string;
     dmType: DmType;
-    @ViewChild('dmViewerBuGrid') dmViewerBuGrid: GridComponent;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
@@ -155,6 +155,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
         this.domain = documentViewerDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         // Removed UI-Router reference - replaced with NavigationService
+        this.vari = this.angularDataService.languageObject;
         this.dmViewerBusinessUnitListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER;
 
     }
@@ -519,33 +520,15 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                         this.domain.originalGridData = data.resultList;
                         this.navigate([this.userData ? "/app/documentviewer/documentviewerlist" : "/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerlist"]);
                     } else {
-                        // Bug 2686844: the BU grid is rendered while the modal is still hidden
-                        // (display:none), so DevExtreme lays it out at zero size and no rows are
-                        // visible. Repaint once the modal is fully shown so the grid renders and the
-                        // user can select a business unit. Register before showModal so the handler
-                        // is in place before the shown event fires. Same pattern as Bug 2674600.
-                        this.repaintBusinessUnitGridOnModalShown();
                         showModal('#dmViewerBusinessUnitModal');
                     }
                 }
             });
     }
 
-    repaintBusinessUnitGridOnModalShown(): void {
-        // Wait for the Bootstrap "shown" event so the modal (and thus the grid container) is
-        // fully visible before asking DevExtreme to recalculate its layout.
-        ($('#dmViewerBusinessUnitModal') as any).one('shown.bs.modal', () => {
-            let dataGrid = this.dmViewerBuGrid ? this.dmViewerBuGrid.getGridInstance() : null;
-            if (dataGrid) {
-                dataGrid.updateDimensions();
-                dataGrid.repaint();
-            }
-        });
-    }
-
     getBusinessUnitGridConfig(): TipGridConfig<BusinessUnitDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmViewerBusinessUnitListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.documentViewerQueryService.getBusinessUnitListGridColumns(this.lang());
+        gridConfig.columns = this.documentViewerQueryService.getBusinessUnitListGridColumns(this.vari[0]);
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = {
             "mode": "multiple"

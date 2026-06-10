@@ -6,22 +6,15 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
 import java.util.List;
-import java.util.Set;
 
 /**
  *
  * @author rs
  */
-@JsonIgnoreProperties(ignoreUnknown = true)
 public class RiCommodityToCritSaveOrUpdateRequestDTO extends BaseRequestDTO{
     private String commRefNum;
     List<RiCommodityToCommonDTO> riCommodityToCommList;
-    @JsonIgnore
-    private List<Set<String>> riCommodityToCommListPresentFields;
 
     public String getCommRefNum() {
         return commRefNum;
@@ -37,13 +30,5 @@ public class RiCommodityToCritSaveOrUpdateRequestDTO extends BaseRequestDTO{
 
     public void setRiCommodityToCommList(List<RiCommodityToCommonDTO> riCommodityToCommList) {
         this.riCommodityToCommList = riCommodityToCommList;
-    }
-
-    public List<Set<String>> getRiCommodityToCommListPresentFields() {
-        return riCommodityToCommListPresentFields;
-    }
-
-    public void setRiCommodityToCommListPresentFields(List<Set<String>> riCommodityToCommListPresentFields) {
-        this.riCommodityToCommListPresentFields = riCommodityToCommListPresentFields;
     }
 }

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, input, signal } from "@angular/core";
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -39,7 +39,7 @@ export interface MemoTextFindFormResponse {
     ]
 })
 export class MemoTextFindFormComponent implements OnInit {
-	lang = input<any>();
+	@Input() lang: any;
     @Input() isStandardText: boolean = false;
     @Input() moduleType: string | undefined;
     @Output() onOkClicked= new EventEmitter<MemoTextFindFormResponse>();
@@ -55,14 +55,13 @@ export class MemoTextFindFormComponent implements OnInit {
     @ViewChild(FindFormTextAttachmentComponent) findFormTextAttachmentComponent : FindFormTextAttachmentComponent; // To access components 
     
     modalTitle: string;
-    attachmentSettings = signal<TipAttachmentSettings | null>(null);
+    attachmentSettings: TipAttachmentSettings;
     editorConfig: any;
-    memoText = signal<string | undefined>(undefined);
+    memoText: string | undefined;
     memoResponseObj: MemoRequestDTO | null;
     textAction: string;
     addCheckBoxForTextAction: boolean;
     attachmentGrpTemplate: number;
-    attachmentGrp: number;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -76,15 +75,15 @@ export class MemoTextFindFormComponent implements OnInit {
         this.prepareAttachmentSettings();
         this.prepareEditorConfig();
 
-        if(this.isStandardText) this.modalTitle = this.lang()?.SELECT_STANDARD_TEXT;
-        else this.modalTitle = this.lang()?.FIND_AUDIT_OBJECTIVE_COMMENT;
+        if(this.isStandardText) this.modalTitle = this.lang.SELECT_STANDARD_TEXT;
+        else this.modalTitle = this.lang.FIND_AUDIT_OBJECTIVE_COMMENT;
 
         this.textAction = 'P';
         this.addCheckBoxForTextAction = false;
     }
 
     prepareAttachmentSettings() {
-        this.attachmentSettings.set(FindFormTextAttachmentUtils.getDefaultFindFormAttachmentSettings("G", this.userData));
+        this.attachmentSettings = FindFormTextAttachmentUtils.getDefaultFindFormAttachmentSettings("G", this.userData);
     }
     
     prepareEditorConfig() {
@@ -107,12 +106,12 @@ export class MemoTextFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'shortDesc',
-                caption:   this.lang()?.DESCRIPTION,
+                caption:   this.lang.DESCRIPTION,
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang()?.BUSINESS_UNIT,
+                caption:   this.lang.BUSINESS_UNIT,
             }
     ];
 
@@ -131,7 +130,7 @@ export class MemoTextFindFormComponent implements OnInit {
             params.moduleType = undefined;
             this.angularDataService.findMemoTextListAM(params).subscribe(data =>{
                 if (data?.message) {
-                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.gridInfo.gridData = data.objectiveComments;
@@ -141,7 +140,7 @@ export class MemoTextFindFormComponent implements OnInit {
         } else if (this.moduleType) {
             this.angularDataService.findStandardText(params).subscribe(data =>{
                 if (data?.message) {
-                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.gridInfo.gridData = data.objectiveComments;
@@ -166,48 +165,41 @@ export class MemoTextFindFormComponent implements OnInit {
         }
         this.angularDataService.getMemoText(params).pipe(map(response => response.body)).subscribe(data =>{
             if (data?.message) {
-                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.memoText.set(data?.text);
+                this.memoText = data?.text;
                 this.memoResponseObj = data;
-                this.attachmentGrp = memoTextRowData.attachmentGrp;
+                this.attachmentSettings.businessUnit = memoTextRowData.businessUnit;
+                this.attachmentSettings.attachmentGrp = memoTextRowData.attachmentGrp;
                 this.attachmentGrpTemplate = memoTextRowData.attachmentGrpTemplate;
-                this.attachmentSettings.set({
-                    ...this.attachmentSettings(),
-                    businessUnit:      memoTextRowData.businessUnit,
-                    attachmentGrp:     0,
-                    attachmentGrpList: [memoTextRowData.attachmentGrp, memoTextRowData.attachmentGrpTemplate].filter(g => g),
-                    useDmTemplate:     !!memoTextRowData.attachmentGrpTemplate
-                });
             }
         });
     }
 
     async memoTextGridClickOK() {
         let response: MemoTextFindFormResponse = {
-            memoText: this.memoText(),
+            memoText: this.memoText,
             attachmentGrp: await this.copyAttachments(),
             textAction: this.textAction,
         }
         this.findFormComponent.hideFindForm();
         this.onOkClicked.emit(response);
     }
-
+    
     async copyAttachments(): Promise<number> {
-        if (!this.copyToAttachmentDTO || !(this.attachmentGrp || this.attachmentGrpTemplate)) {
+        if (!this.copyToAttachmentDTO || !(this.attachmentSettings.attachmentGrp || this.attachmentGrpTemplate)) {
             return 0;
         }
         if (this.textAction == 'R') {
             this.copyToAttachmentDTO.attachmentGrp = 0;
         }
-        const settings = this.attachmentSettings();
         const copyAttachmentsDTO: AttachmentCopyRequestDTO = {
             copyFromAttachmentDTO: {
-                moduleType:            settings?.moduleType,
+                moduleType:            this.attachmentSettings.moduleType,
                 rStatus:               'A',
-                businessUnit:          settings?.businessUnit,
-                attachmentGrp:         this.attachmentGrp,
+                businessUnit:          this.attachmentSettings.businessUnit,
+                attachmentGrp:         this.attachmentSettings.attachmentGrp,
                 attachmentGrpTemplate: this.attachmentGrpTemplate
             },
             "copyToAttachmentDTO":   this.copyToAttachmentDTO

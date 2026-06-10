@@ -1,9 +1,11 @@
+'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 import { DmProcessDomain } from '../../dmProcess.domain';
 import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
+import * as lodash from 'lodash';
 import { Observable } from 'rxjs';
 import { ResultDTO } from 'src/sm_client/app/common/dataservice/dto/resultDTO.model';
 
@@ -11,10 +13,12 @@ import { ResultDTO } from 'src/sm_client/app/common/dataservice/dto/resultDTO.mo
     providedIn: 'root',
 })
 export class DmAssociatedSuppliersService implements RelationTabServiceInterface {
-    constructor(private angularDataService: AngularDataService, private domain: DmProcessDomain) {}
+    constructor(private angularDataService: AngularDataService, private domain: DmProcessDomain) {
+       
+    }
 
     getRelationRecordList() {
-        return this.domain.dmData().suppliers || [];
+        return lodash.get(this.domain, "dmData.suppliers", []) ;
     }
 
     updateSaveRelationRecord(params: GDmVendorRelRequestDTO) {

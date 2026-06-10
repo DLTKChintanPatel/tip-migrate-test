@@ -38,6 +38,7 @@ export class InTransaction extends ConsumableTransactionCommonController impleme
     domain: ConsumableTransactionDomain;
     messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
+    vari: any[];
     inTransactionGridContainer: string;
 	inTransactionGridGenericName: string;
     gridData: any[];
@@ -56,6 +57,7 @@ export class InTransaction extends ConsumableTransactionCommonController impleme
         
         this.domain = consumableTransactionDomain;
         this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
         this.messageDialogBoxService = messageDialogBoxService;
         this.inTransactionService = inTransactionService;
         this.inTransactionGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CONSUMABLE_TRANSACTION_IN_GRID_CONTAINER;
@@ -101,7 +103,7 @@ export class InTransaction extends ConsumableTransactionCommonController impleme
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.inTransactionGridContainer);
-        gridConfig.columns = this.inTransactionService.getListGridColumns(this.lang());
+        gridConfig.columns = this.inTransactionService.getListGridColumns(this.vari[0]);
         gridConfig.paging = {
             "pageSize": 8
         };

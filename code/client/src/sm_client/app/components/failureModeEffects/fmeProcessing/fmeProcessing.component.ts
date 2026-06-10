@@ -1,10 +1,9 @@
 'use strict';
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, NavigationEnd } from '@angular/router';
-import { filter } from 'rxjs/operators';
+import { Router } from '@angular/router';
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
 import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
@@ -33,8 +32,6 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { TipValidationTypeInfoComponent } from '../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
-import { Subscription } from 'rxjs';
-import { FmeTaskPlanComponent } from '../fmeTaskPlan/fmeTaskPlan.component';
 
 @Component({
     selector: 'fme-processing',
@@ -49,8 +46,7 @@ import { FmeTaskPlanComponent } from '../fmeTaskPlan/fmeTaskPlan.component';
         TipUiSortableComponent,
         TipQaUiComponent,
         TipValidationTypeInfoComponent,
-        ReassigneeFindFormComponent,
-        FmeTaskPlanComponent
+        ReassigneeFindFormComponent
     ]
 })
 export class FmeProcessingComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -61,11 +57,9 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     standardView: TipQaUiElement[];
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
-    private routerSubscription: Subscription;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    @ViewChild(FmeTaskPlanComponent) fmeTaskPlanComponent: FmeTaskPlanComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
@@ -75,13 +69,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         this.dataSegmentFindForm.componentSetter(element);
     }
 
-    constructor(public fmeProcessingService: FmeProcessingService,
-        public domain: FailureModeEffectsDomain,
-        public failureModeEffectsService: FailureModeEffectsService,
-        public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public fmeTypeDomain: FmeTypeDomain,
-        public router: Router) {
+    constructor(public fmeProcessingService: FmeProcessingService, public domain: FailureModeEffectsDomain, public failureModeEffectsService: FailureModeEffectsService, public tipSharedService: TipSharedService, public notificationService: NotificationService, public fmeTypeDomain: FmeTypeDomain, router: Router) {
         super('fmeProcessing', failureModeEffectsService, domain, tipSharedService, notificationService, router);
     }
 
@@ -96,7 +84,6 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
             this.setLanguageFromUiConfiguration();
         }
-
 
         this.subscribeToEventQueueService(this.fmeTypeDomain, "FME_TYPE_RECORD_CHANGED", (event) => {
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
@@ -134,19 +121,6 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
-
-        this.routerSubscription = this.router.events.pipe(
-            filter(event => event instanceof NavigationEnd)
-        ).subscribe((event: NavigationEnd) => {
-            const currentUrl = event.urlAfterRedirects;
-            if (currentUrl.includes('/failuremodeeffects/fmeprocessing')) {
-                const previousUrl = this.tipSharedService.stateInfoService.getPreviousState();
-                if (previousUrl && previousUrl.includes('/correctiveaction')) {
-                    this.domain.dispatchEvent(this.BROADCAST_MESSAGES.FME_RECORD_CHANGED);
-                }
-            }
-        });
-
         this.domain.currentTab = this.name;
         if (this.domain.editAfterNavigation) {
             this.domain.editAfterNavigation = false;
@@ -155,9 +129,6 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     }
 
     ngOnDestroy(): void {
-        if (this.routerSubscription) {
-            this.routerSubscription.unsubscribe();
-        }
         super.onDestroy();
     }
 
@@ -172,7 +143,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "fmeTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.lang.set(lang);
+            this.vari = [ lang ];
         }
     }
 
@@ -354,7 +325,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                let warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
+                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -453,11 +424,6 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     }
 
     saveData(userAcceptedAllWarnings: boolean = false) {
-        this.fmeTaskPlanComponent?.commitPendingTaskPlanEdits();
-        if (this.fmeTaskPlanComponent?.hasInvalidActionDueDate()) {
-            return;
-        }
-
         let fmeRecordParams: FmeCreateOrUpdateRequestDTO = {
             "fmeRecord":               this.getReadOnlyFmeRecordOnThisScreen() as FmeRecord,
             "isCreating":              this.domain.isFmeCreating,
@@ -593,26 +559,6 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         this.adminDrawerView = [];
         this.standardView = [
             {
-                "id":                      "processingComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              this.isProcessingViewOnly(),
-                "attachmentSettings":      this.processingCommentAttachSettings,
-                "attachmentSaveEvent":     this.saveProcessingCommentAttachments.bind(this),
-                "dataSource":              this.fmeRecord,
-                "bindValue":               "processingComment",
-                "ngChangeEvent":           this.updateProcessingCommentText.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "disableResize":           this.isProcessingViewOnly(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "helpdoc_key":             "COMMENTS_GLOBAL"
-            },
-            {
                 "id":                      "dueDate",
                 "elementType":             "date",
                 "displayLabelID":          "DATE_DUE",
@@ -622,7 +568,6 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 "drawRedBorder":           true,
                 "dataSource":              this.fmeRecord,
                 "bindValue":               "dueDate",
-                "width":                   "col-md-2 col-sm-6",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -640,7 +585,6 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.fmeRecord,
-                "width":                   "col-md-2 col-sm-6",
                 "bindValue":               "fmeExtension",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -659,7 +603,6 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 "isReadOnly":              false,
                 "dataSource":              this.fmeRecord,
                 "bindValue":               "scheduleStatus",
-                "width":                   "col-md-2 col-sm-6",
                 "dropdownselection":       "scheduleStatusList",
                 "ngChangeEvent":           this.scheduleStatusChanged.bind(this),
                 "cssClass":                "fme-schedule-status",
@@ -745,6 +688,27 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "helpdoc_key":             "OWNER"
+            },
+            {
+                "id":                      "processingComment",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "COMMENTS",
+                "isVisible":               true,
+                "isReadOnly":              this.isProcessingViewOnly(),
+                "attachmentSettings":      this.processingCommentAttachSettings,
+                "attachmentSaveEvent":     this.saveProcessingCommentAttachments.bind(this),
+                "dataSource":              this.fmeRecord,
+                "bindValue":               "processingComment",
+                "width":                   "col-md-12",
+                "ngChangeEvent":           this.updateProcessingCommentText.bind(this),
+                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
+                "disableResize":           this.isProcessingViewOnly(),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "COMMENTS_GLOBAL"
             }
         ];
 
@@ -797,57 +761,12 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     }
 
     updateDmWhereUsedList(): void {
-        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
-            this.domain.allAttachmentBarComponents.forEach((att, index) => {
-                const currentSettings = att.settings();
-                this.domain.allAttachmentBarSettings[index] = {
-                    ...currentSettings,
-                    prevAttachGrp: currentSettings.attachmentGrp,
-                    additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.fmeRecord.fmePn,
-                        null, "Processing Comments", this.fmeRecord.fmesn)
-                };
-            });
-            this.getAllAttachments();
-
-            // Update element references AFTER settings are updated
-            // This ensures tip-qa-ui receives complete data when input signal triggers
-            this.updateElementAttachmentSettings("processingComment", this.processingCommentAttachSettings);
-
-            // Use new method with settings directly (avoids timing issues)
-            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-                this.domain.allAttachmentBarSettings,
-                this.domain.allAttachmentBarComponents[0].attachmentService,
-                this.domain.allAttachmentBarComponents[0].lang()
-            );
-        }
-    }
-
-    /**
-     * Helper method to update element's attachmentSettings reference in view arrays
-     * Searches through standardView to find the element
-     * This handles custom UI layouts where elements can be moved between views
-     */
-    private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
-        const allViews = [
-            this.standardView
-        ];
-
-        // Search across all view arrays to find the element
-        for (const viewArray of allViews) {
-            if (!viewArray) continue; // Skip null/undefined arrays
-
-            const elementIndex = viewArray.findIndex(e => e && e.id === elementId);
-            if (elementIndex !== -1) {
-                // Found the element - update it with new settings
-                viewArray[elementIndex] = {
-                    ...viewArray[elementIndex],
-                    attachmentSettings: newSettings
-                };
-                return; // Element updated, exit
-            }
-        }
-
-        // Element not found in any view - log warning for debugging
-        console.warn(`updateElementAttachmentSettings: Element "${elementId}" not found in any view array`);
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.fmeRecord.fmePn, 
+                null, "Processing Comments", this.fmeRecord.fmesn);
+        });
+        this.getAllAttachments();
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }// Missing CommonModule export

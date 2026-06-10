@@ -1,5 +1,7 @@
+'use strict';
+import * as lodash from 'lodash';
 import { Router } from '@angular/router';
-import { Component, OnDestroy, OnInit, AfterViewInit, ChangeDetectionStrategy, signal, computed, viewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -23,43 +25,49 @@ import dxDataGrid from 'devextreme/ui/data_grid';
     selector: 'rsk-type-rel-process-report',
     templateUrl: './rskTypeRelProcessReport.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
         FormsModule
-    ],
+    ],    
 })
 export class RskTypeRelProcessReport extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<RskTypeRptTypeRel, RskTypeDomain, RskTypeRelProcessReportService> {
 
-    readonly selectedRelationIndex = signal(0);
-    readonly selectedRelation = signal<RskTypeRptTypeRel>({});
-    readonly selectedRelationOriginalData = signal<RskTypeRptTypeRel>({});
-    readonly relationIsScreenReadOnly = signal(false);
-    readonly isCreatingNewRelation = signal(false);
-    readonly disableDeleteButton = signal(false);
-    readonly selectMultipleRelation = signal(false);
-    readonly gridData = signal<RskTypeRptTypeRel[]>([]);
-    readonly gridHelper = signal<GridHelper>(null);
-    readonly gridConfig = computed(() => this.getGridConfig());
-    readonly gridContainer = GRID_CONTAINERS_GENERIC_NAMES.RSK_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER;
-    readonly gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.RSK_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME;
-    readonly processReportList = signal<string[]>([]);
-    readonly dataGrid = viewChild<GridComponent>("rskTypeRelProcessReportGrid");
+    selectedRelationIndex: number;
+    selectedRelation: RskTypeRptTypeRel;
+    selectedRelationOriginalData: RskTypeRptTypeRel;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: RskTypeRptTypeRel[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<RskTypeRptTypeRel>;
+    gridContainer: string;
+    gridContainerGenericName: string;
+    processReportList: string[];
+    @ViewChild("rskTypeRelProcessReportGrid") dataGrid: GridComponent;
 
-    constructor(readonly relationService: RskTypeRelProcessReportService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
-        super("rskTypeRelProcessReport", domain, rskTypeService, tipSharedService, router);
+    constructor(public relationService: RskTypeRelProcessReportService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeRelProcessReport", domain, RskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.gridData.set([]);
-        this.selectedRelation.set({});
-        this.selectedRelationIndex.set(0);
-        this.isCreatingNewRelation.set(false);
-        this.domain.setRelationDataEdited(false);
+        this.gridData = [];
+        this.selectedRelation = {};
+        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.RSK_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.RSK_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME;
+        this.selectedRelationIndex = 0;
+        this.isCreatingNewRelation = false;
+        this.domain.relationDataEdited = false;
         this.setEditingAccess();
+
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+            this.gridConfig = this.getGridConfig();
+        });
         
         this.subscribeToEventQueueService(this.domain, "RSK_TYPE_RECORD_CHANGED", () => {
             this.loadGridData();
@@ -68,7 +76,7 @@ export class RskTypeRelProcessReport extends RskTypeCommonController implements 
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper.set(new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid()?.getGridInstance()));
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.loadData();
     }
 
@@ -78,23 +86,24 @@ export class RskTypeRelProcessReport extends RskTypeCommonController implements 
 
     setEditingAccess(): void {
         if (this.userData?.menuAccessMap?.RSKfrmRskType1124?.accessType == 'E') {
-            if (this.domain.getCurrentSelectedRecord()) {
-                this.relationIsScreenReadOnly.set(this.domain.getShowHistory() || this.userData.businessUnit != this.domain.getCurrentSelectedRecord().businessUnit);
+            if (this.domain.currentSelectedRecord) {
+                this.relationIsScreenReadOnly = this.domain.showHistory || this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit;
             } else {
-                this.relationIsScreenReadOnly.set(true);
+                this.relationIsScreenReadOnly = true;
             }
         } else {
-            this.relationIsScreenReadOnly.set(true);
+            this.relationIsScreenReadOnly = true;
         }
     }
 
     async loadData(): Promise<void> {
         await this.loadProcessReportList();
+        this.gridConfig = this.getGridConfig();
         this.loadGridData();
     }
 
     async loadProcessReportList(): Promise<void> {
-        if (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().type) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params: BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
@@ -103,52 +112,52 @@ export class RskTypeRelProcessReport extends RskTypeCommonController implements 
                     this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.rskProcessReportList != null) {
-                        this.processReportList.set(data.rskProcessReportList.map(item => item.rskRptType));
+                        this.processReportList = data.rskProcessReportList.map(item => item.rskRptType);
                     } else {
-                        this.processReportList.set([]);
+                        this.processReportList = [];
                     }
                 }
             });
         } else {
-            this.processReportList.set([]);
+            this.processReportList = [];
         }
     }
 
     loadGridData(): void {
-        if (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().type) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params: RskProcessReportTypeRelListRequestDTO = {
-                "rskType": this.domain.getCurrentSelectedRecord().type,
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.getCurrentSelectedRecord().businessUnit : this.userData.businessUnit
+                "rskType": this.domain.currentSelectedRecord.type,
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
             this.relationService.getRelationRecordList(params).subscribe(data => {
                 if (data.message) {
                     this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.gridData.set(data.rskTypeReportTypeRelList ?? []);
+                    this.gridData = data.rskTypeReportTypeRelList ?? [];
                 }
             });
         }
     }
 
     getGridConfig(): TipGridConfig<RskTypeRptTypeRel> {
-        let gridColumns: TipGridColumn[] = this.relationService.getGridColumns(this.lang(), this.processReportList());
+        let gridColumns: TipGridColumn[] = this.relationService.getGridColumns(this.vari[0], this.processReportList);
         let gridConfig: TipGridConfig<RskTypeRptTypeRel> = GenericRelationTabUtils.getDefaultRelationTabGridConfig<RskTypeRptTypeRel,
             RskTypeDomain, RskTypeRelProcessReportService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
-            if (this.relationIsScreenReadOnly() || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
-                this.disableDeleteButton.set(true);
+            if (this.relationIsScreenReadOnly || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
+                this.disableDeleteButton = true;
                 e.component.columnOption("rskRptType", "allowEditing", false);
             } else {
-                this.disableDeleteButton.set(false);
+                this.disableDeleteButton = false;
                 e.component.columnOption("rskRptType", "allowEditing", true);
             }
-            if (!this.domain.relationDataEdited()) {
+            if (this.domain.relationDataEdited == false) {
                 if (e.data) {
-                    this.selectedRelationIndex.set(this.gridData().indexOf(e.data));
-                    e.component.selectRowsByIndexes([this.selectedRelationIndex()]);
+                    this.selectedRelationIndex = this.gridData.indexOf(e.data);
+                    e.component.selectRowsByIndexes([this.selectedRelationIndex]);
                 }
-                this.selectedRelationOriginalData.set(structuredClone(this.selectedRelation()));
+                this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
             }
         };
 
@@ -157,7 +166,7 @@ export class RskTypeRelProcessReport extends RskTypeCommonController implements 
                 e.editorOptions.onValueChanged = (args) => {
                     // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.reportSetupType = args.value;
-                    this.domain.setRelationDataEdited(true);
+                    this.domain.relationDataEdited = true;
                 };
             }
         };
@@ -166,44 +175,40 @@ export class RskTypeRelProcessReport extends RskTypeCommonController implements 
     }
 
     addRelation(): void {
-        this.isCreatingNewRelation.set(true);
-        this.domain.setRelationDataEdited(true);
+        this.isCreatingNewRelation = true;
+        this.domain.relationDataEdited = true;
         let newRelation: RskTypeRptTypeRel = {
-            "rskType":         this.domain.getCurrentSelectedRecord().type,
+            "rskType":         this.domain.currentSelectedRecord.type,
             "reportSetupType": "",
             "businessUnit":    this.userData.businessUnit
         };
-        this.gridData.update(data => [...data, newRelation]);
-        this.selectedRelation.set(newRelation);
-        this.selectedRelationIndex.set(this.gridData().length - 1);
-        let dataGrid: dxDataGrid = this.dataGrid()?.getGridInstance();
-        dataGrid.selectRowsByIndexes([this.selectedRelationIndex()]);
+        this.gridData.push(newRelation);
+        this.selectedRelation = newRelation;
+        this.selectedRelationIndex = this.gridData.length - 1;
+        let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
+        dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
     }
 
     cancelRelationChanges(): void {
-        if (this.isCreatingNewRelation()) {
-            this.gridData.update(data => data.slice(0, -1));
-            if (this.gridData().length > 0) {
-                this.selectedRelationIndex.set(0);
-                this.selectedRelation.set(this.gridData()[0]);
-                let dataGrid: dxDataGrid = this.dataGrid()?.getGridInstance();
-                dataGrid.selectRowsByIndexes([0]);
+        if (this.isCreatingNewRelation) {
+            this.gridData.splice(this.gridData.length - 1, 1);
+            if (this.gridData.length > 0) {
+                this.selectedRelationIndex = 0;
+                this.selectedRelation = this.gridData[this.selectedRelationIndex];
+                let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
+                dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
             }
         } else {
-            this.selectedRelation.set(this.selectedRelationOriginalData());
-            this.gridData.update(data => {
-                const updated = [...data];
-                updated[this.selectedRelationIndex()] = this.selectedRelationOriginalData();
-                return updated;
-            });
+            this.selectedRelation = this.selectedRelationOriginalData;
+            this.gridData[this.selectedRelationIndex] = this.selectedRelationOriginalData;
         }
-        this.isCreatingNewRelation.set(false);
-        this.domain.setRelationDataEdited(false);
+        this.isCreatingNewRelation = false;
+        this.domain.relationDataEdited = false;
     }
 
     saveRelationChanges(): void {
         let params: RskTypeRelProcessReportTypeSaveUpdateRequestDTO = {
-            "rskTypeRptTypeRel": this.selectedRelation(),
+            "rskTypeRptTypeRel": this.selectedRelation,
             "businessUnit":      this.userData.businessUnit
         };
         if (params.rskTypeRptTypeRel.reportSetupType) {
@@ -213,27 +218,23 @@ export class RskTypeRelProcessReport extends RskTypeCommonController implements 
                         this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.focusOnGridCell(this.dataGrid()?.getGridInstance(), this.selectedRelationIndex(), "reportSetupType");
+                            this.focusOnGridCell(this.dataGrid.getGridInstance(), this.selectedRelationIndex, "reportSetupType");
                         });
                     }
                 } else {
-                    let index: number = this.gridData().indexOf(this.selectedRelation());
+                    let index: number = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
-                        this.gridData.update(gridData => {
-                            const updated = [...gridData];
-                            updated[index] = data.rskTypeProcessReportRelRecord;
-                            return updated;
-                        });
+                        this.gridData[index] = data.rskTypeProcessReportRelRecord;
                     } else {
-                        this.gridData.update(gridData => [...gridData, data.rskTypeProcessReportRelRecord]);
+                        this.gridData.push(data.rskTypeProcessReportRelRecord);
                     }
-                    this.isCreatingNewRelation.set(false);
-                    this.domain.setRelationDataEdited(false);
+                    this.isCreatingNewRelation = false;
+                    this.domain.relationDataEdited = false;
                 }
             });
         } else {
             this.showMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING", MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.focusOnGridCell(this.dataGrid()?.getGridInstance(), this.selectedRelationIndex(), "reportSetupType");
+                this.focusOnGridCell(this.dataGrid.getGridInstance(), this.selectedRelationIndex, "reportSetupType");
             });
         }
     }
@@ -248,8 +249,8 @@ export class RskTypeRelProcessReport extends RskTypeCommonController implements 
 
     deleteRelation(): void {
         let params: RskTypeRelProcessReportTypeSaveUpdateRequestDTO = {
-            "rskTypeRptTypeRel": this.selectedRelation(),
-            "businessUnit": this.selectedRelation().businessUnit
+            "rskTypeRptTypeRel": this.selectedRelation,
+            "businessUnit": this.selectedRelation.businessUnit
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (data.message) {
@@ -261,20 +262,20 @@ export class RskTypeRelProcessReport extends RskTypeCommonController implements 
     }
 
     removeFromRelationGrid(): void {
-        if (this.gridData() && this.gridData().length > 0) {
-            let index: number = this.gridData().indexOf(this.selectedRelation());
+        if (this.gridData && this.gridData.length > 0) {
+            let index: number = this.gridData.indexOf(this.selectedRelation);
             if (index != -1) {
-                this.gridData.update(data => data.filter((_, i) => i !== index));
-                if (this.gridData().length > 0) {
-                    if (this.gridData().length == index) {
-                        this.selectedRelationIndex.update(idx => idx - 1);
+                this.gridData.splice(index, 1);
+                if (this.gridData.length > 0) {
+                    if (this.gridData.length == index) {
+                        this.selectedRelationIndex--;
                     }
-                    let dataGrid: dxDataGrid = this.dataGrid()?.getGridInstance();
-                    dataGrid.selectRowsByIndexes([this.selectedRelationIndex()]);
-                    this.selectedRelation.set(this.gridData()[this.selectedRelationIndex()]);
+                    let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
+                    dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
+                    this.selectedRelation = this.gridData[this.selectedRelationIndex];
                 } else {
-                    this.selectedRelationIndex.set(0);
-                    this.selectedRelation.set({});
+                    this.selectedRelationIndex = 0;
+                    this.selectedRelation = {};
                 }
             }
         }

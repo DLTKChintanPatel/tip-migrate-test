@@ -25,9 +25,8 @@ const AGENT_OPTION_KEY = 'TSRMnthRsltOptions.Data';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
-        LoginIdFindFormComponent
-    ],
+        FormsModule
+    ],    
 })
 export class ScheduleComponent extends BusinessUnitSrMonthlyResultCommonController implements  OnInit, OnDestroy {
     

@@ -13,6 +13,4 @@ export interface DmApprRequestDTO extends BaseRequestDTO {
     groupId?: string;
     byPassPntControl?: boolean;
     reassignTo?: string;
-    apprRejectReason?: string;
-    apprRejectComment?: string;
 }

@@ -85,7 +85,7 @@
       <column length="12" name="HOST_MRP_TYPE"/>
     </property>
     <property name="revision" type="long">
-      <column name="REVISION" precision="10" scale="0" default="1">
+      <column name="REVISION" precision="10" scale="0">
         <comment>Revision: Numerical revision of the document.</comment>
       </column>
     </property>

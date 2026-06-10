@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, ViewChild} from '@angular/core';
+'use strict';
+import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -6,7 +7,7 @@ import { Router } from '@angular/router';
 import { PreventionControlQueryService } from './preventionControlQuery.service';
 import {PreventionControlDomain} from '../preventionControl.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS} from '../../../../components/common/enums-angular';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { FormsModule } from '@angular/forms';
@@ -17,7 +18,6 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 	selector: 'prevention-control-query',
 	templateUrl: './preventionControlQuery.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -28,6 +28,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 export class PreventionControlQuery extends BaseComponentController {
     preventionControlQueryService: PreventionControlQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: PreventionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -40,6 +41,7 @@ export class PreventionControlQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = preventionControlDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     

@@ -1,7 +1,7 @@
 // LINT_TAG 468FB11A0A5E6EF1F0A769D6FFDEA13C6387F7DA7DE1E0D27A1E89023F36A40
 
 import $log from 'hlog';
-import { Injectable, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import {GOperation} from "src/sm_client/app/common/dataservice/domain/gOperation.model";
 import { sfePwAdminResponseDTO } from 'src/sm_client/app/common/dataservice/dto/sfePwAdminResponseDTO.model';
@@ -12,7 +12,6 @@ import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
 import { MODULE_NAME } from '../../common/enums-angular';
 import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
 import { DomainInterface } from "../../../interfaces/domain.interface";
-import { GUiAssetSpecData } from 'src/sm_client/app/common/dataservice/domain/gUiAssetSpecData.model';
 
 export type OperationCodeDomainEventTypes = 'OPERATION_RECORD_CHANGED' |
     'APQ_VOID_CHANGED' |
@@ -42,11 +41,8 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     currentRecordIndex: number;
     currentOperationCodeGridResults: GOperation[];
     firstLoad: boolean;
-    deleteDisable = signal<boolean>(false);
-    saveDataDisable = signal<boolean>(true);
-    // ✅ NEW: DevExtreme refresh trigger (Guide Step 7 - required for OnPush)
-    refreshGridData = signal<number>(0);
-    readonly refreshDataSource = signal<number>(0);
+    deleteDisable: boolean;
+    saveDataDisable: boolean;
     accessType: string;
     isNewOperationCodeMode: boolean;
     showCurrentOperationSelected: boolean;
@@ -54,9 +50,9 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     allowedOperationMethods: string[];
     sfeSetup: SfePwadmin;
     commonOperationCheckbox : boolean;
-    createNewDisable = signal<boolean>(false);
+    createNewDisable: boolean;
     gridSettings: any;
-    recordAssetGroupsGridData: GUiAssetSpecData[];
+    recordAssetGroupsGridData: any;
     riskAssessmentLevelList: any
     dmTemplateAttachmentBarComponent: TipAttachmentBarComponent;
     lockedSn: number;
@@ -66,18 +62,17 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     readonly: boolean = false;
     readonly recordLockModuleCode: string = MODULE_NAME.OP;
     usingChildren: boolean;
-    copiedRecord: GOperation | null = null;
 
     constructor() {
         super();
         OC.set(this, {});
         this.operationCodeGridData = [];
-        this.currentSelectedOperationRecord = {} as GOperation;
+        this.currentSelectedOperationRecord = {};
         this.currentRecordIndex = 0;
         this.currentOperationCodeGridResults = [];
         this.firstLoad = true;
-        this.deleteDisable.set(false);
-        // saveDataDisable already initialized as signal in property declaration
+        this.deleteDisable = false;
+        this.saveDataDisable = true;
         this.accessType = "";
         this.isNewOperationCodeMode = false;
         this.showCurrentOperationSelected = true;
@@ -90,13 +85,12 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
 
     clearDomain() {
         this.operationCodeGridData = [];
-        this.currentSelectedOperationRecord = {} as GOperation;
+        this.currentSelectedOperationRecord = {};
         this.currentRecordIndex = 0;
         this.currentOperationCodeGridResults = [];
         this.firstLoad = true;
-        this.copiedRecord = null;
-        this.deleteDisable.set(!this.isRecordEditableBasedOnOpMethod());
-        this.saveDataDisable.set(true);
+        this.deleteDisable = !this.isRecordEditableBasedOnOpMethod();
+        this.saveDataDisable = true;
         this.isNewOperationCodeMode = false;
         this.showCurrentOperationSelected = true;
     }
@@ -128,18 +122,13 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     }
 
     resetEditFlags(): void {
-        this.createNewDisable.set(false);
-        this.deleteDisable.set(false);
-        this.saveDataDisable.set(true);
+        this.createNewDisable = false;
+        this.deleteDisable = false
+        this.saveDataDisable = true;
     }
 
     refreshSelectedRecord(): void {
         this.dispatchEvent('REFRESH_RECORD');
-    }
-
-    // ✅ NEW: Trigger DevExtreme grid refresh (Guide Step 7)
-    triggerGridRefresh(): void {
-        this.refreshGridData.update(v => v + 1);
     }
 
 }

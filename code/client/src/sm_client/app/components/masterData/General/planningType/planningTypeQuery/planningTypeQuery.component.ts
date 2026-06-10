@@ -22,6 +22,8 @@ import { PlanningTypeCommonController } from '../planningTypeCommon.controller';
 })
 export class PlanningTypeQuery extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeQueryService: PlanningTypeQueryService;
+
+    vari: any[];
     domain: PlanningTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -33,6 +35,7 @@ export class PlanningTypeQuery extends PlanningTypeCommonController implements O
         this.domain = planningTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }
     ngOnDestroy(): void {

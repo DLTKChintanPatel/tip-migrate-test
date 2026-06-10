@@ -23,6 +23,7 @@ export class ViewDpmResultsList extends BaseComponentController implements OnIni
     viewDpmResultsListService: ViewDpmResultsListService;
     domain: ViewDpmResultsDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<ViewDpmResultsResponse> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -37,6 +38,8 @@ export class ViewDpmResultsList extends BaseComponentController implements OnIni
 
         this.domain = viewDpmResultsDomain;
         this.angularDataService = tipSharedService.angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -46,7 +49,7 @@ export class ViewDpmResultsList extends BaseComponentController implements OnIni
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ViewDpmResultsResponse, ViewDpmResultsDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.viewDpmResultsListService.getListGridColumns(this.lang()), 
+            this.viewDpmResultsListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

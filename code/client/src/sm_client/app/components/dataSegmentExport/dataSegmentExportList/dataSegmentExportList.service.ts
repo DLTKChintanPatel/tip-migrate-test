@@ -118,11 +118,6 @@ export class DataSegmentExportListService {
             },
             {
                 alignment: 'center',
-                dataField: 'defaultSegmentLabel',
-                caption:   lang["SEGMENT_LABEL"]
-            },
-            {
-                alignment: 'center',
                 dataField: 'elementRevision',
                 caption:   lang["DATA_SEGMENT_REVISION"]
             },

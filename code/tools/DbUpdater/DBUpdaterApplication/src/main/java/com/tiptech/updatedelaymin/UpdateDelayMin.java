@@ -558,7 +558,7 @@ public class UpdateDelayMin {
         Date currentDate = null;
         try {
             StringBuilder sql = new StringBuilder(1024);
-            if ("Oracle".equalsIgnoreCase(dbType)) {
+            if ("Oracle".equals(dbType)) {
                 sql.append("SELECT TO_CHAR(systimestamp, 'YYYY-MM-DD HH24:MI:SS') FROM DUAL");
             } else {
                 sql.append("SELECT CONVERT(VARCHAR(19), GETDATE(), 20)");

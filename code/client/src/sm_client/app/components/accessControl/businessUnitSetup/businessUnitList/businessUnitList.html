@@ -2,9 +2,8 @@
 <div role="tabpanel" class="tab-pane active white-bk">
     <div class="row">
         <div class="col-md-12 col-sm-12">
-            <tip-tree-list
-                [lang]="lang()"
-                [treeListContainer]="buListTreeViewContainer"
+            <tip-tree-list 
+                [treeListContainer]="buListTreeViewContainer" 
                 [treeListConfig]="buListTreeOptions"
                 [results]="businessUnitListTreeView"
                 [templates]="[{templateName: 'downloadModuleTypeSettingsTemplate', template: downloadModuleTypeSettingsTemplate}]">
@@ -22,5 +21,5 @@
     </div>
 </ng-template>
 
-<download-module-type-settings [lang]="lang()"></download-module-type-settings>
+<download-module-type-settings [lang]="vari[0]"></download-module-type-settings>
 

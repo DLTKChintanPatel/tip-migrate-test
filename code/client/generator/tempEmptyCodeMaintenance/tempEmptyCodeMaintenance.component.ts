@@ -19,6 +19,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 export class TempEmptyCodeMaintenance extends BaseComponentController implements OnInit, OnDestroy{
     tempEmptyCodeMaintenanceService: TempEmptyCodeMaintenanceService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: TempEmptyCodeMaintenanceDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -33,6 +34,7 @@ export class TempEmptyCodeMaintenance extends BaseComponentController implements
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.tempEmptyCodeMaintenanceService = tempEmptyCodeMaintenanceService;
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
     }
 

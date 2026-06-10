@@ -28,6 +28,7 @@ import { FormsModule } from '@angular/forms';
 export class ProjectToNcrApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
     projectToNcrApprovalRelationService: ProjectToNcrApprovalRelationService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: ProjectToNcrApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -42,6 +43,7 @@ export class ProjectToNcrApprovalRelation extends BaseComponentController implem
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.projectToNcrApprovalRelationService = projectToNcrApprovalRelationService;
+        this.vari = this.angularDataService.returnLanguage();
         // Removed UI-Router reference - replaced with NavigationService
     }
 

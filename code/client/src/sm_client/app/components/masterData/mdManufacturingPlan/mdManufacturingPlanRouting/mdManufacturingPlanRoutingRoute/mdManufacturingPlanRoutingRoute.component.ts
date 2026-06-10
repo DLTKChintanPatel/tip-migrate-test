@@ -1,5 +1,5 @@
 'use strict';
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -13,7 +13,7 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
 import { MdManufacturingPlanRoutingRouteService } from './mdManufacturingPlanRoutingRoute.service';
 import { GRouteCode } from 'src/sm_client/app/common/dataservice/domain/gRouteCode.model';
-import { MdManufacturingPlanRoutingComponent } from '../mdManufacturingPlanRouting.component';
+import {  MdManufacturingPlanRoutingComponent } from '../mdManufacturingPlanRouting.component';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MdManufacturingPlanRoutingDomain } from '../mdManufacturingPlanRouting.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
@@ -24,7 +24,6 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
 	selector: 'md-manufacturing-plan-routing-route',
     templateUrl: './mdManufacturingPlanRoutingRoute.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -53,37 +52,36 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
 
         this.historyRecord = {};
         this.domain.routingList = [];
-        if (this.domain.newRouteRecord()) {
-            this.domain.routeRecordEdited.set(true);
+        if (this.domain.newRouteRecord) {
+            this.domain.routeRecordEdited = true;
         }
-        this.domain.routeScreenReadOnly.set(false);
+        this.domain.routeScreenReadOnly = false;
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
                 
-        // Fix Bug #2319898 + regression fix: Accept Edit access from either SFE Routing or MD Routing
-        const hasRoutingEditAccess = this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == 'E'
-            || this.userData.menuAccessMap.MDfrmRouting953?.accessType == 'E';
-        if ( !hasRoutingEditAccess || !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
-            this.domain.routeScreenReadOnly.set(true);
+        // Fix Bug #2319898: Check SFE Routing permission instead of MD Routing permission
+        if ( this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == "V" || !this.userData.menuAccessMap.SFEfrmGRouting827 ||
+                !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
+            this.domain.routeScreenReadOnly = true;
         }
         if (!objectIsEmpty(this.domain.currentSelectedRecord)) {
-            this.domain.routeScreenReadOnly.set(this.domain.routeScreenReadOnly() || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
-            || this.domain.currentSelectedRecord.rStatus == 'I' || this.domain.getDisableUpdatedPlanStatus());
+            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
+            || this.domain.currentSelectedRecord.rStatus == 'I' || this.domain.getDisableUpdatedPlanStatus();
         } else {
-            this.domain.routeScreenReadOnly.set(true);
+            this.domain.routeScreenReadOnly = true;
         }
 
-        if (this.domain.displayDetail() == null) {
-            this.domain.displayDetail.set(false);
+        if (this.domain.displayDetail == null) {
+            this.domain.displayDetail = false;
         }
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CREATE', () => {
             this.setGRouteCode();
-            this.domain.routeRecordEdited.set(true);
+            this.domain.routeRecordEdited = true;
         });
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CHANGED', () => {
             this.setGRouteCode();
-            this.domain.routeCodeDataLoaded.set(true);
+            this.domain.routeCodeDataLoaded = true;
         });
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_SAVE', () => {
@@ -91,7 +89,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
         });
 
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "SET_SCREEN_VIEW_ONLY", () => {
-            this.domain.routeScreenReadOnly.set(true);
+            this.domain.routeScreenReadOnly = true;
         });
 
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "RECORD_REFRESHED", () => {
@@ -111,11 +109,11 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
     startedEditing () {
         if (this.hasPlanRevisionOrApprovalStatusChanged()) {
             this.setGRouteCode();
-            this.domain.routeScreenReadOnly.set(true);
+            this.domain.routeScreenReadOnly = true;
             return;
         }
-        this.domain.routeRecordEdited.set(true);
-        this.domain.isNew.set(false);
+        this.domain.routeRecordEdited = true;
+        this.domain.isNew = false;
 
         if (this.domain?.routingData?.gRouteCode?.grouteCodePk > 0) {
             this.lockRecord(this.domain.routingData.gRouteCode.grouteCodePk, this.mfgRoutingDomain);
@@ -127,12 +125,12 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
             if ( this.gRouteCode.routeNumber ) {
                 this.saveRecord();
             } else {
-                this.warningMessage = this.lang().BLANK_ROUTE_NUMBER;
+                this.warningMessage = this.vari[0].BLANK_ROUTE_NUMBER;
                 this.focusId = "routeNumber";
                 showModal("#generalRoutingRouteWarningModal");
             }
         } else {
-            this.warningMessage = this.lang().BLANK_ROUTE_CODE;
+            this.warningMessage = this.vari[0].BLANK_ROUTE_CODE;
             this.focusId = "routeCode";
             showModal("#generalRoutingRouteWarningModal");
         }
@@ -156,14 +154,9 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
     }
 
     saveRecord () {
-        // Convert boolean hostManaged to string format expected by database
-        if (typeof this.gRouteCode.hostManaged === 'boolean') {
-            this.gRouteCode.hostManaged = this.gRouteCode.hostManaged ? 'T' : 'F';
-        }
-
         let params = {
             "businessUnit":   this.userData.businessUnit,
-            "isNew":          this.domain.newRouteRecord(),
+            "isNew":          this.domain.newRouteRecord,
             "routeCode":      this.gRouteCode,
             "operationSteps": this.domain.routingData.operationSteps,
         };
@@ -173,11 +166,11 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_ROUTING" ) {
-                        this.warningMessage = this.lang().DUPLICATE_ROUTING;
+                        this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
                         this.focusId = "routeCode";
                         showModal("#generalRoutingRouteWarningModal");
                     } else if ( data.message == "ROUTING_HISTORY_EXISTS" ) {
-                        this.warningMessage = this.lang().ROUTING_HISTORY_EXISTS;
+                        this.warningMessage = this.vari[0].ROUTING_HISTORY_EXISTS;
                         this.historyRecord = data.routeCode;
                         this.focusId = "routeCode";
                         showModal("#duplicateRoutingRouteWarningModal");
@@ -191,16 +184,15 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
                         this.resetRecordSubscription(this.domain.oldRouteCode.grouteCodePk, data.routeCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
                     }
                     this.domain.routingData.gRouteCode = data.routeCode;
-                    this.mdManufacturingPlanRoutingComponent.routingDataVersion.update(v => v + 1);
                     this.domain.routingData.operationSteps = data.operationSteps;
                     this.domain.clonedRoutingData = lodash.cloneDeep(this.domain.routingData);
                     this.setGRouteCode();
-                    if (!this.domain.newRouteRecord()) {
-                        this.domain.currentScreenName.set(this.name);
+                    if (!this.domain.newRouteRecord) {
+                        this.domain.currentScreenName = this.name;
                         this.domain.dispatchEvent("MASS_UPDATE_WORK_ORDER");
                     }
-                    this.domain.newRouteRecord.set(false);
-                    this.domain.routeRecordEdited.set(false);
+                    this.domain.newRouteRecord = false;
+                    this.domain.routeRecordEdited = false;
                     this.mdManufacturingPlanRoutingComponent.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
                 }
             } );
@@ -225,31 +217,29 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
                 } else {
                     this.domain.routingList.push( data.routeCode );
                     this.domain.selectedRouting = data.routeCode;
-                    this.domain.selectedRoutingIndex.set( this.domain.routingList.length - 1 );
+                    this.domain.selectedRoutingIndex = ( this.domain.routingList.length - 1 );
 
                     this.domain.routingData = data;
                     //There are few cases where the application wants to access gRouteCode property from
                     // routinData object but in case of reactivation, routingData object does not have gRouteCode object as property
                     this.domain.routingData.gRouteCode = data.routeCode;
-                    this.mdManufacturingPlanRoutingComponent.routingDataVersion.update(v => v + 1);
                     this.setGRouteCode();
                     if (data.routeCode) {
                         this.mdManufacturingPlanRoutingComponent.populateRouteFieldsOfCurrentSelectedPlan(data.routeCode, data.updatedPlan);
                         this.lockStatusCheck(data.routeCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
                     }
-                    this.domain.newRouteRecord.set(false);
-                    this.domain.routeRecordEdited.set(false);
+                    this.domain.newRouteRecord = false;
+                    this.domain.routeRecordEdited = false;
                 }
             } );
     }
 
     toggleHeader() {
-        this.domain.displayDetail.set(!this.domain.displayDetail());
+        this.domain.displayDetail = !this.domain.displayDetail;
     }
 
     allowUpdatingRoute() {
-        this.mdManufacturingPlanRoutingComponent.routingDataVersion();
-        return !this.domain.findRoutingStart() && !this.domain.routeScreenReadOnly() && !objectIsEmpty(this.domain.routingData.gRouteCode)
+        return !this.domain.findRoutingStart && !this.domain.routeScreenReadOnly && !objectIsEmpty(this.domain.routingData.gRouteCode)
         && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW';
     }
 
@@ -260,10 +250,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
                 this.lockStatusCheck(this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
             }
         } else {
-            // Initialize with default values to prevent undefined checkbox state
-            this.gRouteCode = {
-                hostManaged: "F"
-            };
+            this.gRouteCode = {};
         }
     }
 
@@ -272,7 +259,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
         super.cleanup(eventType);
         if (eventType != "stateChange") {
             return true;
-        } else if (this.domain.routeRecordEdited() && transitionInfo.goingToState != transitionInfo.leavingState) {
+        } else if (this.domain.routeRecordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
             return false;
         } else if (!transitionInfo.goingToState.includes("routing") && this.mdManufacturingPlanRoutingComponent.canAddToPlan()) {

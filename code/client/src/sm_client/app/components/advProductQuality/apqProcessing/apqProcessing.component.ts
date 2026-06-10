@@ -1,9 +1,9 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild, viewChildren, effect } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqRecord } from "src/sm_client/app/common/dataservice/domain/apqRecord.model";
 import { ApqTaskPlan } from "src/sm_client/app/common/dataservice/domain/apqTaskPlan.model";
@@ -25,7 +25,7 @@ import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/t
 import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaDropDownSelectOptions, TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { AdvProductQualityDomain, ExtendedApqRecord } from "../advProductQuality.domain";
@@ -48,7 +48,6 @@ interface ApqProcessingRecord extends ExtendedApqRecord {
     selector: 'apq-processing',
     templateUrl: './apqProcessing.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -56,101 +55,48 @@ interface ApqProcessingRecord extends ExtendedApqRecord {
         ReassigneeFindFormComponent,
         TipInfoDrilldownComponent,
         DataSegmentFindFormComponent,
-        TipQaUiSignalComponent,
+        TipQaUiComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,
         TipValidationTypeInfoComponent
     ]
 })
 export class ApqProcessingComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    // ✨ SIGNALS: Main data record
-    apqRecord = signal<ApqProcessingRecord>({} as ApqProcessingRecord);
-
-    // ✨ SIGNALS: UI Views
-    standardView = signal<TipQaUiElement[]>([]);
-    riskAssessmentView = signal<TipQaUiElement[]>([]);
-
-    // ✨ SIGNALS: Loading flags
-    receiving = signal<boolean>(false);
-    updating = signal<boolean>(false);
-
-    // ✨ SIGNALS: DevExtreme refresh trigger (inherited from base class)
-    // refreshDataSource is already defined in AdvProductQualityCommonController
-
-    // Configuration objects (not signals - static config)
+    apqRecord: ApqProcessingRecord;
+    standardView: TipQaUiElement[];
+    riskAssessmentView: TipQaUiElement[];
     processingCommentAttachSettings: TipAttachmentSettings;
     riskAssessmentAttachSettings: TipAttachmentSettings;
+    receiving: boolean;
+    updating: boolean;
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
     sortableOptionsRiskAssessmentView: TipUiSortableOptions;
     thisContext: any;
-
-    // ✨ NEW: viewChildren() signal
-    elementComponentList = viewChildren(TipQaUiSignalComponent);
-
-    // ✨ NEW: viewChild() signals
-    adminUiDrawerView = viewChild(TipAdminUiDrawerComponent);
-    reassignFindFormView = viewChild(ReassigneeFindFormComponent);
-    infoDrillDownView = viewChild(TipInfoDrilldownComponent);
-    dataSegmentFindFormView = viewChild(DataSegmentFindFormComponent);
-    zoomMemoFormView = viewChild(TipZoomMemoFormComponent);
-
-    // ✨ Keep LazyLoadedChildHelper for backward compatibility
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
+    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
+        if(element) {
+            element.handleAdminUIPaneOpenClose('APQProcessingParentId', false);
+        }
+    }
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
+        this.reassignFindForm.componentSetter(element);
+    }
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
+    }
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element)
+    }
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     constructor(public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, private apqProcessingService: ApqProcessingService, public apqTypeDomain: ApqTypeDomain, router: Router) {
         super( 'apqProcessing', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
         this.thisContext = this;
-
-        // ✨ Setup effects for lazy-loaded components
-        this.setupLazyLoadedComponentEffects();
-
-        // ✨ Setup effect for admin UI drawer
-        this.setupAdminUiDrawerEffect();
-    }
-
-    /**
-     * ✨ Setup effects to sync viewChild signals with LazyLoadedChildHelper
-     */
-    private setupLazyLoadedComponentEffects(): void {
-        // Effect for ReassignFindForm
-        effect(() => {
-            const component = this.reassignFindFormView();
-            if (component) {
-                this.reassignFindForm.componentSetter(component);
-            }
-        });
-
-        // Effect for InfoDrillDown
-        effect(() => {
-            const component = this.infoDrillDownView();
-            if (component) {
-                this.infoDrillDownComponent.componentSetter(component);
-            }
-        });
-
-        // Effect for DataSegmentFindForm
-        effect(() => {
-            const component = this.dataSegmentFindFormView();
-            if (component) {
-                this.dataSegmentFindForm.componentSetter(component);
-            }
-        });
-    }
-
-    /**
-     * ✨ Setup effect for admin UI drawer initialization
-     */
-    private setupAdminUiDrawerEffect(): void {
-        effect(() => {
-            const component = this.adminUiDrawerView();
-            if (component) {
-                component.handleAdminUIPaneOpenClose('APQProcessingParentId', false);
-            }
-        });
     }
 
     ngOnInit(): void {
@@ -158,7 +104,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         if (this.navigationService.getCurrentState().name?.includes('apqtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
-            this.apqRecord.set({} as ApqProcessingRecord);
+            this.apqRecord = {};
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
             this.setLanguageFromUiConfiguration();
         }
@@ -214,27 +160,25 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "apqTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.lang.set(lang);
+            this.vari = [ lang ];
         }
     }
 
     initializeUILayout() {
         this.loadUILayout().then(()=> {
-            // Skip the task-plan fetch in UI Config (no apqsn; it rejects and skipped the setup below, hiding the validation icons).
-            const taskPlanPromise = this.isFromUIConfig ? Promise.resolve() : this.getApqTaskPlanList();
-            taskPlanPromise.then(()=>{
+            this.getApqTaskPlanList().then(()=>{
                 this.initUISortingOptions();
-                uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView());
-                uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.riskAssessmentView());
-                uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView());
+                uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
+                uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.riskAssessmentView);
+                uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
                 this.enableDisableField();
                 this.setBackgroundColorForScheduleStatus();
                 if (this.isFromUIConfig) {
-                    this.apqRecord.set({} as ApqProcessingRecord);
+                    this.apqRecord = {};
                     this.uiConfigSetup();
                 } else {
-                    this.loadCustomElementsData(this.apqRecord());
+                    this.loadCustomElementsData(this.apqRecord);
                     this.loadMemoTextOfProcessingTab();
                     this.getAllAttachments();
                 }
@@ -242,7 +186,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                     this.setScreenViewOnly();
                 }
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
                 this.subscribeForRecordLockNotification();
             });
         });
@@ -250,8 +194,8 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     getAllAttachmentBarSettings () {
         let attachmentSettingsArray = [];
-        this.riskAssessmentView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.standardView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.riskAssessmentView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -280,11 +224,11 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     getApqRecordForProcessing() {
-        this.apqRecord.set(lodash.cloneDeep(this.domain.getApqRecord() ? this.domain.getApqRecord() : {}) as ApqProcessingRecord);
+        this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord() ? this.domain.getApqRecord() : {});
     }
 
     getCombinedArrayOfAllSection() {
-        return [ this.adminDrawerView(), this.standardView(), this.riskAssessmentView() ];
+        return [ this.adminDrawerView, this.standardView, this.riskAssessmentView ];
     }
 
     initAttachmentBars () {
@@ -335,8 +279,6 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
-        // activateTypeCodeSetup() mutates typeCodeSetup in place; bump refreshDataSource so the OnPush components re-render and show the icons.
-        this.refreshDataSource.update(val => !val);
     }
 
     activateTypeCodeSetup() {
@@ -344,13 +286,11 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     assignTypeCodeChangeEvent() {
-        uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateApqType.bind(this));
+        uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateApqType);
     }
 
     updateApqType() {
         if (this.isWebAdminAndFromUiConfig() && this.apqTypeDomain && !this.apqTypeDomain.isScreenReadOnly) {
-            // Rebuild the lookup map from the current views so we read the just-toggled element (not stale/orphaned objects from a prior rebuild).
-            this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             this.removeFieldsFromAdminDrawerView();
             this.updateCustomElementsValidations();
             this.apqTypeDomain.recordEdited = true;
@@ -393,26 +333,25 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     processUILayoutString(uiLayoutObj) {
         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.standardView, uiLayoutObj.riskAssessmentView ]);
-        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView(), this.standardView(), this.riskAssessmentView() ]);
+        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView, this.standardView, this.riskAssessmentView ]);
         let viewList = [ 'adminDrawerView', 'standardView', 'riskAssessmentView' ];
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
         });
-        this.resetSegmentLabelEditEnabled([ this.adminDrawerView(), this.standardView(), this.riskAssessmentView() ]);
     }
 
     mergeUiLayout(viewName, uiLayoutObj, allSavedElements, allDefaultElements) {
         if (uiLayoutObj[viewName]) {
-            this[viewName].set(uiLayoutUtils.mergeUiLayout(uiLayoutObj[viewName], this[viewName](), allSavedElements, allDefaultElements));
+            this[viewName] = uiLayoutUtils.mergeUiLayout(uiLayoutObj[viewName], this[viewName], allSavedElements, allDefaultElements);
         }
     }
 
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
 
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView(), true);
-        let riskAssessmentView = uiLayoutUtils.getViewWithoutDataSources(this.riskAssessmentView(), true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let riskAssessmentView = uiLayoutUtils.getViewWithoutDataSources(this.riskAssessmentView, true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView, "riskAssessmentView": riskAssessmentView };
         let uiLayoutString = JSON.stringify(uiLayout);
 
@@ -427,7 +366,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                let warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
+                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -436,25 +375,25 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     getSortableOptionsProperties(viewName): TipUiSortableOptions {
         return {
             "receive":     () => {
-                this.receiving.set(true);
+                this.receiving = true;
             },
             "update": () => {
-                if (this.receiving()) {
-                    this[viewName]().map(function (i) {
+                if (this.receiving) {
+                    this[viewName].map(function (i) {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
                         return i.id;
                     });
-                    this.receiving.set(false);
+                    this.receiving = false;
                 }
-                this.updating.set(true);
+                this.updating = true;
             },
             "stop": () => {
-                if (this.updating()) {
+                if (this.updating) {
                     this.updateApqType();
                 }
-                this.updating.set(false);
+                this.updating = false;
             }
         };
     }
@@ -494,7 +433,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     getScheduleStatusList() {
-        this.apqRecord().scheduleStatusList = [
+        this.apqRecord.scheduleStatusList = [
             {
                 "id":       'Green',
                 "name":     'Green',
@@ -519,7 +458,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     getCategoryList() {
-        this.apqRecord().categoryList = this.domain.getCategoryList()
+        this.apqRecord.categoryList = this.domain.getCategoryList()
             .map(item => ({
                 "id":   item.category,
                 "name": item.category + (item.categoryDesc ? (' - ' + item.categoryDesc) : '')
@@ -528,33 +467,31 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     getRiskAssessmentLevelList() {
-        this.apqRecord().riskAssessmentLevelList = this.domain.getRiskAssessmentLevelList().map(item => ({
+        this.apqRecord.riskAssessmentLevelList = this.domain.getRiskAssessmentLevelList().map(item => ({
             id: item,
             name: item 
         }));
     }
 
     loadMemoTextOfProcessingTab() {
-        this.apqRecord().processingComment = null;
-        this.apqRecord().riskAssessmentComment = null;
-        this.getMemoTextByMtsn(this.apqRecord().processingMtsn).then(data => {
-            this.apqRecord().processingComment = data.text;
-            this.refreshDataSource.update(val => !val);
+        this.apqRecord.processingComment = null;
+        this.apqRecord.riskAssessmentComment = null;
+        this.getMemoTextByMtsn(this.apqRecord.processingMtsn).then(data => {
+            this.apqRecord.processingComment = data.text;
         });
 
-        this.getMemoTextByMtsn(this.apqRecord().riskMtsn).then(data => {
-            this.apqRecord().riskAssessmentComment = data.text;
-            this.refreshDataSource.update(val => !val);
+        this.getMemoTextByMtsn(this.apqRecord.riskMtsn).then(data => {
+            this.apqRecord.riskAssessmentComment = data.text;
         });
     }
 
     getAllAttachments() {
-        this.processingCommentAttachSettings.attachmentGrp = this.apqRecord().processingAttachGrp;
-        this.riskAssessmentAttachSettings.attachmentGrp = this.apqRecord().riskAttachmentGrp;
+        this.processingCommentAttachSettings.attachmentGrp = this.apqRecord.processingAttachGrp;
+        this.riskAssessmentAttachSettings.attachmentGrp = this.apqRecord.riskAttachmentGrp;
     }
 
     getReadOnlyApqRecordOnThisScreen() {
-        return lodash.cloneDeep(this.apqRecord());
+        return lodash.cloneDeep(this.apqRecord);
     }
 
     saveData(userAcceptedAllWarnings?) {
@@ -564,14 +501,14 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
         let apqRecordParams: ApqCreateOrUpdateRequestDTO = {
             "apqRecord":                 this.getReadOnlyApqRecordOnThisScreen() as ApqRecord,
-            "isCreating":                this.domain.isApqCreating(),
-            "isUpdating":                this.domain.isApqUpdating(),
+            "isCreating":                this.domain.isApqCreating,
+            "isUpdating":                this.domain.isApqUpdating,
             "isDeleting":                false,
             "userAcceptedAllWarnings":   userAcceptedAllWarnings,
             "businessUnit":              this.userData.businessUnit,
             "conditions":                this.getListQueryConditions(),
-            "processingCommentText":     this.apqRecord().processingComment,
-            "riskAssessmentCommentText": this.apqRecord().riskAssessmentComment
+            "processingCommentText":     this.apqRecord.processingComment,
+            "riskAssessmentCommentText": this.apqRecord.riskAssessmentComment
         };
         this.formatDatesToString(apqRecordParams.apqRecord);
 
@@ -590,7 +527,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 this.saveCustomElementsData(apqData)
                     .then(() => {
                     this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
-                    this.apqRecord.set(lodash.cloneDeep(this.domain.getApqRecord()) as ApqProcessingRecord);
+                    this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
                     this.initializeApqProcessingFields();
                 });
             }
@@ -626,38 +563,38 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     approvalGroupFindFormGridClickOK(selectedRows: AssigneeRecordDataDTO[]) {
         if (selectedRows && selectedRows[0]) {
             if (selectedRows[0].apprGrp) {
-                this.apqRecord().owner = selectedRows[0].apprGrp;
+                this.apqRecord.owner = selectedRows[0].apprGrp;
             } else if (selectedRows[0].loginId) {
-                this.apqRecord().owner = selectedRows[0].loginId;
+                this.apqRecord.owner = selectedRows[0].loginId;
             }
             this.dataModified();
         }
     }
 
     saveProcessingCommentAttachments (attachmentGrp) {
-        this.apqRecord().processingAttachGrp = attachmentGrp;
-        this.apqRecord().isProcessingAttachRevised = 'T';
+        this.apqRecord.processingAttachGrp = attachmentGrp;
+        this.apqRecord.isProcessingAttachRevised = 'T';
         this.dataModified();
     }
 
     updateProcessingCommentText () {
-        this.apqRecord().isProcessingTextRevised = 'T';
+        this.apqRecord.isProcessingTextRevised = 'T';
         this.dataModified();
     }
 
     saveRiskAssessCommentAttachments (attachmentGrp) {
-        this.apqRecord().riskAttachmentGrp = attachmentGrp;
-        this.apqRecord().isRiskAttachmentRevised = 'T';
+        this.apqRecord.riskAttachmentGrp = attachmentGrp;
+        this.apqRecord.isRiskAttachmentRevised = 'T';
         this.dataModified();
     }
 
     updateRiskAssessCommentText () {
-        this.apqRecord().isRiskTextRevised = 'T';
+        this.apqRecord.isRiskTextRevised = 'T';
         this.dataModified();
     }
 
     setBackgroundColorForScheduleStatus() {
-        let key = this.apqRecord ? this.apqRecord().scheduleStatus : null;
+        let key = this.apqRecord ? this.apqRecord.scheduleStatus : null;
         switch (key) {
             case 'Green':
                 this.lookUpUIElementById.get('scheduleStatus').cssClass = 'tip-green-background apq-schedule-status';
@@ -689,10 +626,10 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     removeFieldsFromAdminDrawerView() {
         let removableFields = this.getRemovableFieldsFromAdminDrawer();
-        let removeElement = this.adminDrawerView().find(item => Object.keys(removableFields).includes(String(item.id)));
-        let index = this.adminDrawerView().indexOf(removeElement);
+        let removeElement = this.adminDrawerView.find(item => Object.keys(removableFields).includes(item.id));
+        let index = this.adminDrawerView.indexOf(removeElement);
         if (!isNullOrEmpty(removeElement) && index > -1) {
-            this.adminDrawerView.update(list => list.toSpliced(index, 1));
+            this.adminDrawerView.splice(index, 1);
             this[removableFields[removeElement.id]].push(removeElement);
         }
     }
@@ -707,15 +644,15 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     setResetRiskAssessment () {
         let shouldUpdateRiskCompletedFieldPromise = Promise.resolve(true);
-        if (this.apqRecord().riskCompleted == 'T') {
+        if (this.apqRecord.riskCompleted == 'T') {
             shouldUpdateRiskCompletedFieldPromise = this.isValidForRiskComplete();
         }
         shouldUpdateRiskCompletedFieldPromise
             .then(updateAllowed => {
                 if (!updateAllowed) {
-                    this.apqRecord().riskCompleted = this.apqRecord().riskCompleted == "T" ? "F" : "T";
+                    this.apqRecord.riskCompleted = this.apqRecord.riskCompleted == "T" ? "F" : "T";
                 } else {
-                    this.apqRecord().riskCompletedBy = this.apqRecord().riskCompleted == 'T' ? this.userData.loginId : null;
+                    this.apqRecord.riskCompletedBy = this.apqRecord.riskCompleted == 'T' ? this.userData.loginId : null;
                     this.setDateRiskCompleted();
                     this.dataModified();
                 }
@@ -724,23 +661,23 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     getApqTaskPlanList() {
         let params: ApqTaskPlanListRequestDTO = {
-            "apqsn":        this.apqRecord().apqsn,
-            "businessUnit": this.apqRecord().businessUnit
+            "apqsn":        this.apqRecord.apqsn,
+            "businessUnit": this.apqRecord.businessUnit
         };
         return firstValueFrom(this.apqProcessingService.getApqTaskPlanList(params))
             .then(data => {
-                this.domain.apqTaskPlanGridData.set(data.apqTaskPlanList ? data.apqTaskPlanList : []);
+                this.domain.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
             });
     }
 
     setDateRiskCompleted() {
-        if (this.apqRecord().riskCompleted == 'F') {
-            this.apqRecord().dateRiskCompleted = null;
+        if (this.apqRecord.riskCompleted == 'F') {
+            this.apqRecord.dateRiskCompleted = null;
         } else {
             this.angularDataService.getCurrentDBTime()
                 .subscribe(data => {
                     if (data.currentDate) {
-                        this.apqRecord().dateRiskCompleted = frmtDateToDate(data.currentDate);
+                        this.apqRecord.dateRiskCompleted = frmtDateToDate(data.currentDate);
                     }
                 });
         }
@@ -748,11 +685,11 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     isValidForRiskComplete() {
         let errorMessage = '';
-        if (this.isNotCompletedTaskPlanExist(this.domain.apqTaskPlanGridData()) || this.isNotTaskPlansApproved(this.domain.apqTaskPlanGridData())) {
+        if (this.isNotCompletedTaskPlanExist(this.domain.apqTaskPlanGridData) || this.isNotTaskPlansApproved(this.domain.apqTaskPlanGridData)) {
             errorMessage += this.getVariMessage('RISK_ASSESMENT_CANNOT_COMPLETED_AS_TASK_PLAN_NOT_COMPLETED_OR_APPROVED') + '\n';
             this.focusId = 'riskCompleted';
         }
-        if (!this.isTaskExist(this.domain.apqTaskPlanGridData())) {
+        if (!this.isTaskExist(this.domain.apqTaskPlanGridData)) {
             errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_NO_TASK_PLAN_EXISTS') + '\n';
             this.focusId = 'riskCompleted';
         }
@@ -778,7 +715,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     drilldownRevisedBy() {
-        this.showInfoDrilldownFrom(this.apqRecord().whoModified, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.apqRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
@@ -802,8 +739,8 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     defaultUiFields() {
-        this.adminDrawerView.set([]);
-        this.standardView.set([
+        this.adminDrawerView = [];
+        this.standardView = [
             {
                 "id":                      "dueDate",
                 "elementType":             "tipDate",
@@ -812,7 +749,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isReadOnly":              false,
                 "isRequired":              true,
                 "drawRedBorder":           true,
-                "dataSource":          this.apqRecord(),
+                "dataSource":          this.apqRecord,
                 "bindValue":               "dueDate",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -830,7 +767,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord(),
+                "dataSource":          this.apqRecord,
                 "bindValue":               "apqExtension",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -847,7 +784,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isVisible":               true,
                 "isRequired":              false,
                 "isReadOnly":              false,
-                "dataSource":          this.apqRecord(),
+                "dataSource":          this.apqRecord,
                 "bindValue":               "scheduleStatus",
                 "dropdownselection":       "scheduleStatusList",
                 "ngChangeEvent":       this.scheduleStatusChanged.bind(this),
@@ -866,7 +803,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isVisible":               true,
                 "isRequired":              true,
                 "isReadOnly":              false,
-                "dataSource":          this.apqRecord(),
+                "dataSource":          this.apqRecord,
                 "bindValue":               "category",
                 "dropdownselection":       "categoryList",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
@@ -885,7 +822,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord(),
+                "dataSource":          this.apqRecord,
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
                 "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
@@ -904,7 +841,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord(),
+                "dataSource":          this.apqRecord,
                 "bindValue":               "dateModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -921,7 +858,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord(),
+                "dataSource":          this.apqRecord,
                 "bindValue":               "owner",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "ngClickEvent":        this.openPersonApprovalGroupModal.bind(this),
@@ -941,7 +878,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isReadOnly":              this.isProcessingViewOnly(),
                 "attachmentSettings":  this.processingCommentAttachSettings,
                 "attachmentSaveEvent": this.saveProcessingCommentAttachments.bind(this),
-                "dataSource":          this.apqRecord(),
+                "dataSource":          this.apqRecord,
                 "bindValue":               "processingComment",
                 "width":                   "col-md-12",
                 "ngChangeEvent":       this.updateProcessingCommentText.bind(this),
@@ -954,8 +891,8 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "COMMENTS_GLOBAL"
             }
-        ]);
-        this.riskAssessmentView.set([
+        ];
+        this.riskAssessmentView = [
             {
                 "id":                      "riskAssessmentComment",
                 "elementType":             "attachmentbarWithTextarea",
@@ -964,7 +901,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isReadOnly":              this.isViewOnlyForNewStatus(),
                 "attachmentSettings":  this.riskAssessmentAttachSettings,
                 "attachmentSaveEvent": this.saveRiskAssessCommentAttachments.bind(this),
-                "dataSource":          this.apqRecord(),
+                "dataSource":          this.apqRecord,
                 "bindValue":               "riskAssessmentComment",
                 "width":                   "col-md-12",
                 "ngChangeEvent":       this.updateRiskAssessCommentText.bind(this),
@@ -985,7 +922,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isReadOnly":              true, //WR-TWJ-783JMW0009.29
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord(),
+                "dataSource":          this.apqRecord,
                 "bindValue":               "riskCompletedBy",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1002,7 +939,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isVisible":               true,
                 "isRequired":              this.isApqStatusWp(),
                 "isReadOnly":              !this.isApqStatusWp(),
-                "dataSource":          this.apqRecord(),
+                "dataSource":          this.apqRecord,
                 "bindValue":               "riskAssessmentLevel",
                 "dropdownselection":       "riskAssessmentLevelList",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
@@ -1021,7 +958,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isReadOnly":              true, //WR-TWJ-783JMW0009.30
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord(),
+                "dataSource":          this.apqRecord,
                 "bindValue":               "dateRiskCompleted",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1038,7 +975,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isVisible":               true,
                 "isReadOnly":              !this.isApqStatusWp(),
                 "isRequired":              this.isApqStatusWp(),
-                "dataSource":          this.apqRecord(),
+                "dataSource":          this.apqRecord,
                 "bindValue":               "riskCompleted",
                 "ngChangeEvent":       this.setResetRiskAssessment.bind(this),
                 "isLockIconVisible":       false,
@@ -1048,15 +985,15 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "RISK_ASSESSMENT_COMPLETED"
             }
-    ]);
+    ];
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
-            uiLayoutUtils.disableValidationIcons(this.adminDrawerView());
-            uiLayoutUtils.disableValidationIcons(this.riskAssessmentView());
-            uiLayoutUtils.disableValidationIcons(this.standardView());
+            uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+            uiLayoutUtils.disableValidationIcons(this.riskAssessmentView);
+            uiLayoutUtils.disableValidationIcons(this.standardView);
         }
         if (this.isFromUIConfig && this.apqTypeDomain) {
-            [ ...this.standardView(),
-                ...this.riskAssessmentView()
+            [ ...this.standardView,
+                ...this.riskAssessmentView
     ]
                 .forEach(element => {
                     if (element) {
@@ -1072,90 +1009,18 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     updateDmWhereUsedList(): void {
-        let processingCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "processingComment");
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        let processingCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "processingComment");
         if (processingCommentAttach) {
-            const currentSettings = processingCommentAttach.settings();
-            this.processingCommentAttachSettings = {
-                ...currentSettings,
-                prevAttachGrp: currentSettings.attachmentGrp,
-                attachmentGrp: this.apqRecord().processingAttachGrp,
-                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.apqRecord().apqPn,
-                    null, "Comments", this.apqRecord().apqsn)
-            };
+            processingCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.apqRecord.apqPn,
+                null, "Comments", this.apqRecord.apqsn);
         }
-        let riskAssessmentCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "riskAssessmentComment");
+        let riskAssessmentCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "riskAssessmentComment");
         if (riskAssessmentCommentAttach) {
-            const riskSettings = riskAssessmentCommentAttach.settings();
-            this.riskAssessmentAttachSettings = {
-                ...riskSettings,
-                prevAttachGrp: riskSettings.attachmentGrp,
-                attachmentGrp: this.apqRecord().riskAttachmentGrp,
-                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.apqRecord().apqPn,
-                    null, "Risk Assessment Comments", this.apqRecord().apqsn)
-            };
+            riskAssessmentCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.apqRecord.apqPn,
+                null, "Risk Assessment Comments", this.apqRecord.apqsn);
         }
         this.getAllAttachments();
-
-        // Update element references with complete settings
-        // This ensures tip-qa-ui receives updated data when input signal triggers
-        if (processingCommentAttach) {
-            this.updateElementAttachmentSettings("processingComment", this.processingCommentAttachSettings);
-        }
-        if (riskAssessmentCommentAttach) {
-            this.updateElementAttachmentSettings("riskAssessmentComment", this.riskAssessmentAttachSettings);
-        }
-
-        // Use new method with settings directly (avoids timing issues)
-        const settingsArray = [];
-        if (processingCommentAttach) {
-            settingsArray.push(this.processingCommentAttachSettings);
-        }
-        if (riskAssessmentCommentAttach) {
-            settingsArray.push(this.riskAssessmentAttachSettings);
-        }
-        if (settingsArray.length > 0 && this.domain.allAttachmentBarComponents.length > 0) {
-            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-                settingsArray,
-                this.domain.allAttachmentBarComponents[0].attachmentService,
-                this.domain.allAttachmentBarComponents[0].lang()
-            );
-        }
-    }
-
-    /**
-     * Helper method to update element's attachmentSettings reference in view arrays
-     * Searches through standardView and riskAssessmentView to find the element
-     * This handles custom UI layouts where elements can be moved between views
-     */
-    private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
-        // Get current signal values
-        const standardViewArray = this.standardView();
-        const riskAssessmentViewArray = this.riskAssessmentView();
-
-        const allViews = [
-            { signal: this.standardView, array: standardViewArray },
-            { signal: this.riskAssessmentView, array: riskAssessmentViewArray }
-        ];
-
-        // Search across all view arrays to find the element
-        for (const view of allViews) {
-            if (!view.array) continue; // Skip null/undefined arrays
-
-            const elementIndex = view.array.findIndex(e => e && e.id === elementId);
-            if (elementIndex !== -1) {
-                // Found the element - create updated array with new settings
-                const updatedArray = [...view.array];
-                updatedArray[elementIndex] = {
-                    ...updatedArray[elementIndex],
-                    attachmentSettings: newSettings
-                };
-                // Update the signal with the new array
-                view.signal.set(updatedArray);
-                return; // Element updated, exit
-            }
-        }
-
-        // Element not found in any view - log warning for debugging
-        console.warn(`updateElementAttachmentSettings: Element "${elementId}" not found in any view array`);
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

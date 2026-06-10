@@ -28,6 +28,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class AmPassFailCode extends BaseComponentController implements OnInit, OnDestroy{
     amPassFailCodeService: AmPassFailCodeService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: AmPassFailCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,6 +44,7 @@ export class AmPassFailCode extends BaseComponentController implements OnInit, O
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.amPassFailCodeService = amPassFailCodeService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -56,8 +58,8 @@ export class AmPassFailCode extends BaseComponentController implements OnInit, O
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().PASS_OR_FAIL_CODE);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PASS_OR_FAIL_CODE);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

@@ -26,6 +26,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class SfeWorkOrderPriority extends BaseComponentController implements OnInit, OnDestroy{
     sfeWorkOrderPriorityService: SfeWorkOrderPriorityService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: SfeWorkOrderPriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -41,9 +42,12 @@ export class SfeWorkOrderPriority extends BaseComponentController implements OnI
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.sfeWorkOrderPriorityService = sfeWorkOrderPriorityService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
-        
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
     }
 
     ngOnInit(): void {
@@ -56,8 +60,8 @@ export class SfeWorkOrderPriority extends BaseComponentController implements OnI
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().SFE_WORK_ORDER_PRIORITY);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].SFE_WORK_ORDER_PRIORITY);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -81,7 +85,7 @@ export class SfeWorkOrderPriority extends BaseComponentController implements OnI
         this.sfeWorkOrderPriorityService.saveOrUpdateSfeWorkOrderPriority(params).subscribe(data => {
             if (data.message) {
                 let message = this.getVariMessage(data.message);
-                message = message.replace("%1%", this.lang().SFE_WORK_ORDER_PRIORITY);
+                message = message.replace("%1%", this.vari[0].SFE_WORK_ORDER_PRIORITY);
                 this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.headerButtonRowComponent.removeFromGrid();

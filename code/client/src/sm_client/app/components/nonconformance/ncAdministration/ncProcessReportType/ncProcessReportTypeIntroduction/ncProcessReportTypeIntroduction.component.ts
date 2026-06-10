@@ -36,6 +36,7 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
 export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     ncProcessReportTypeIntroductionService: NcProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: NcProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -53,6 +54,7 @@ export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonCo
         this.domain = ncProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

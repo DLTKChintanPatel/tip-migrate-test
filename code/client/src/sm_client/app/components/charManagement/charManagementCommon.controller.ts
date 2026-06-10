@@ -50,21 +50,15 @@ export class CharManagementCommonController extends BaseComponentController {
         this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MANAGEMENT_LIST_CONTAINER;
 
-        const hasRealParams = this.stateParams && this.stateParams.module;
-
-        if (hasRealParams) {
+        if ( this.stateParams) {
             this.domain.userHasEditAccess = this.stateParams.accessType == 'E';
-            this.fromModule = this.stateParams.module;
-            this.domain.fromModule = this.fromModule;
-        } else if (this.domain.fromModule) {
-            this.fromModule = this.domain.fromModule;
+            this.fromModule = this.stateParams.module ? this.stateParams.module : "IP";
         } else {
             this.domain.userHasEditAccess = this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4.accessType == 'E';
             this.validateUnAuthorizedAccess("IPfrmIpCharacteristicManagement4");
             this.fromModule = "IP";
-            this.domain.fromModule = "IP";
         }
-
+        
         this.getIpRiSetup();
         this.completedDrawingDeleteOrReactivate = false;
     }
@@ -479,9 +473,6 @@ export class CharManagementCommonController extends BaseComponentController {
         if (this.fromModule === "RI") {
             if (this.objectIsNullOrEmpty(this.domain.riSetup)) {
                 this.getRiSetup();
-            }
-            if (this.objectIsNullOrEmpty(this.domain.ipSetup)) {
-                this.getIpSetup();
             }
         } else {
             if (this.objectIsNullOrEmpty(this.domain.ipSetup)) {

@@ -32,6 +32,8 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
     domain: DesignAuthorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
+
     constructor(designAuthorityQueryService: DesignAuthorityQueryService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super('designAuthorityQuery', angularDataService, navigationService, designAuthorityDomain, tipSharedService, router);
 
@@ -40,6 +42,7 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
         this.domain = designAuthorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

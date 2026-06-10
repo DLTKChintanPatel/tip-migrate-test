@@ -4,13 +4,13 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" style="text-align: center;">
-                    {{lang().REASON_DATE_EXTENDED}}
+                    {{getVariMessage(vari[0].REASON_DATE_EXTENDED)}}
                 </h5>
             </div>
 
             <div class="modal-body">
                 <div class="col-sm-12 col-md-12">
-                    <label> {{lang().COMMENTS}} </label>
+                    <label> {{vari[0].COMMENTS}} </label>
                     <span class="required">*</span>
                     <div style="text-align: center;">
                         <textarea 
@@ -31,18 +31,18 @@
                     class="btn btn-primary" 
                     (click)="reasonDateExtendedCancel()"  
                     data-dismiss="modal" 
-                    attr.title="{{lang().Cancel }}">
+                    attr.title="{{vari[0].Cancel }}">
                         <div class="fixed-length">
-                            {{lang().CANCEL }}
+                            {{vari[0].CANCEL }}
                         </div>
                     </button>
                 <button id='reasonDateExtendedOkBtn' 
                     type="button" 
                     class="btn btn-primary" 
                     (click)="reasonDateExtendedModalOkClicked()" 
-                    attr.title="{{lang().OK }}">
+                    attr.title="{{vari[0].OK }}">
                         <div class="fixed-length">
-                            {{lang().OK }}
+                            {{vari[0].OK }}
                         </div>
                 </button>
             </div>

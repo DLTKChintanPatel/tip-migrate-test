@@ -116,15 +116,15 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
 
     getListGridConfigs() {
         let gridConfig = this.dataGrid.getDefaultGridConfigWithPagination<TmPersonnelDTO>(this.prepareGetGridConfigParams());
-        gridConfig.columns = this.tmPersonnelMasterListService.getListGridColumns(this.lang());
+        gridConfig.columns = this.tmPersonnelMasterListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'row'
         };
         gridConfig.toolbar = this.gridListHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshList.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent, () => this.openPivotGrid()));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, () => this.openPivotGrid()));
         return gridConfig;
     }
 
@@ -209,9 +209,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
     }
 
     listGridSelect(rowData: TmPersonnelDTO, navigateToPage: boolean): void {
-        const keyName = this.domain.getKeyName();
-        const freshRecord = this.domain.currentGridResults?.find(r => r[keyName] == rowData[keyName]);
-        this.setRecord(freshRecord || rowData);
+        this.setRecord(rowData)
         navigateToPage ||= this.shouldNavigateToFormViewTab;
         this.shouldNavigateToFormViewTab = false;
         GridHelper.scrollToSelectedListRowStandard(this.dataGrid.getGridInstance(), rowData[this.domain.getKeyName()]);
@@ -228,8 +226,8 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
 
     buildAdditionalGridColumns() {
         let dataGrid = this.dataGrid.getGridInstance();
-        let columns = this.tmPersonnelMasterListService.getListGridColumns(this.lang());
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.originalGridData, columns, []);
+        let columns = this.tmPersonnelMasterListService.getListGridColumns(this.vari[0]);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.originalGridData, columns, []);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }

@@ -51,6 +51,7 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
 
         this.dmTypeHistoryList = [];
 		this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.angularDataService.returnLanguage();
 			this.dmTypeHistoryListGridConfig = this.getHistoryGridConfig();
         });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
@@ -110,7 +111,7 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
 
     getHistoryGridConfig(): TipGridConfig<DmTypeHist> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmTypeHistoryListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.dmTypeHistoryService.getDMTypeHistoryListGridColumns(this.lang());
+        gridConfig.columns = this.dmTypeHistoryService.getDMTypeHistoryListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

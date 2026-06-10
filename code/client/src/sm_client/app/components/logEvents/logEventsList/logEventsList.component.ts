@@ -31,6 +31,7 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
     logEventsListService : LogEventsListService;
     domain : LogEventsDomain;
     angularDataService : AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SnLogEventSummaryDTO> = {};
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -46,6 +47,8 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
         this.logEventsListService = logEventsListService;
         this.domain = logEventsDomain;
         this.angularDataService = tipSharedService.angularDataService;
+        this.vari = this.angularDataService.languageObject;
+
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_GRID_GENERIC_NAME;
     }
@@ -57,7 +60,7 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
     ngAfterViewInit() : void {
        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SnLogEventSummaryDTO, LogEventsDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
            this.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-           this.logEventsListService.getListGridColumns(this.lang()),
+           this.logEventsListService.getListGridColumns(this.vari[0]),
            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
@@ -72,16 +75,17 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
         this.domain.dispatchEvent("UPDATE_HEADER");
     }
 
-    drilldownPlanner(data: SnLogEventSummaryDTO) : void {
-        if (!data) { return; }
-        this.showInfoDrilldownFrom(data.partPlanner, this.lang().PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER, data.businessUnit);
+    drilldownPlanner(partPlanner) : void {
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.showInfoDrilldownFrom(partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        }, 100);
     }
 
-    showInfoDrilldownFrom(fieldData, caption, type, businessUnit): void {
+    showInfoDrilldownFrom(fieldData, caption, type): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
             let params = {
                 "drilldownValue": fieldData,
-                "businessUnit": businessUnit,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
                 "drilldownType": type
             };
             this.infoDrillDown.loadComponent().then(component => {

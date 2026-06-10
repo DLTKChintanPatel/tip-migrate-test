@@ -76,7 +76,7 @@ export class ReceivingDelivery extends ProcessMonthlyResultsCommonController imp
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig<SupplierRIDelivery>(this.gridListContainer);
-        gridConfig.columns = this.receivingDeliveryService.getReceivingDeliveryGridColumns(this.lang());
+        gridConfig.columns = this.receivingDeliveryService.getReceivingDeliveryGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
@@ -86,7 +86,7 @@ export class ReceivingDelivery extends ProcessMonthlyResultsCommonController imp
 
     listGridConfigEarlyLate(){
         let gridConfig = GridComponent.getGridDefaultConfig<SrBaseScale>(this.gridContainerEarlyLate);
-        gridConfig.columns = this.receivingDeliveryService.getEarlyLateGridColumns(this.lang());
+        gridConfig.columns = this.receivingDeliveryService.getEarlyLateGridColumns(this.vari[0]);
         gridConfig.wordWrapEnabled = true;
         delete gridConfig['export'];
         delete gridConfig['columnChooser'];

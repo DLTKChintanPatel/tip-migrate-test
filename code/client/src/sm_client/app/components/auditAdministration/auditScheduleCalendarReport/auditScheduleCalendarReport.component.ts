@@ -54,6 +54,8 @@ export class AuditScheduleCalendarReport extends AuditScheduleCalendarReportComm
     domain: AuditScheduleCalendarReportDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
+
     record: RecordType;
     auditTypes: any[];
     siteCodeList: any[];
@@ -80,6 +82,8 @@ export class AuditScheduleCalendarReport extends AuditScheduleCalendarReportComm
         this.domain = auditScheduleCalendarReportDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
+
         this.record = {};
         this.record.waitingAudit = true;
         this.record.startedAudit = false;

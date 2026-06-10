@@ -1,6 +1,6 @@
 
 'use strict';
-import { Component, OnInit, OnDestroy, AfterViewInit, OnChanges, SimpleChanges, ViewChild, Input } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -33,13 +33,13 @@ import {Column} from "devextreme/ui/data_grid";
     ]
 })
 
-export class LogEventsLogEvent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit, OnChanges  {
+export class LogEventsLogEvent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {
     logEventsLogEventService : LogEventsLogEventService;
     domain : LogEventsDomain;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SnLogEventDTO> = {};
     logEventsGridSettings: any;
 
-    @Input() refreshDataSource: number;
     @ViewChild("logEventsDataGrid") dataGrid: GridComponent;
 
     constructor(logEventsLogEventService : LogEventsLogEventService,
@@ -48,6 +48,8 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
 
         this.logEventsLogEventService = logEventsLogEventService;
         this.domain = logEventsDomain;
+        this.vari = this.angularDataService.languageObject;
+
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_LOG_EVENT_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_LOG_EVENT_LIST_GENERIC_NAME;
 
@@ -62,17 +64,14 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
             }
             this.loadLogEvents();
         });
+        this.subscribeToEventQueueService(this.domain, "RELOAD_EVENT_HISTORY", () => {
+            this.loadLogEvents();
+        });
         this.loadLogEvents ();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    ngOnChanges(changes: SimpleChanges): void {
-        if (changes['refreshDataSource'] && !changes['refreshDataSource'].firstChange) {
-            this.loadLogEvents();
-        }
     }
 
     ngAfterViewInit() {
@@ -123,6 +122,7 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
             });
         } else {
             this.domain.originalLogEventGridData = [];
+            //this.setupGrid();
         }
     }
 
@@ -142,7 +142,7 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
                 });
             }
         });
-        let columns = this.logEventsLogEventService.getListGridColumns(this.lang());
+        let columns = this.logEventsLogEventService.getListGridColumns(this.vari[0]);
         gUiElementsList.forEach(gUiElement => columns.push(this.createCustomDataSegmentColumn(gUiElement)));
         columns = columns.filter(column => column);
         dataGrid.option('columns', columns as Column[]); /// search datagrid column
@@ -241,7 +241,7 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
 
     getListGridConfigs () : TipGridConfig<SnLogEventDTO>{
         let gridConfig =  GridComponent.getGridDefaultConfig(this.gridInfo.gridContainer);
-        gridConfig.columns = this.logEventsLogEventService.getListGridColumns( this.lang() );
+        gridConfig.columns = this.logEventsLogEventService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

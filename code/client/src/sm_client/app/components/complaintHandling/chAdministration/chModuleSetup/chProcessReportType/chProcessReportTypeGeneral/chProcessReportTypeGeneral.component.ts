@@ -26,6 +26,8 @@ export class ChProcessReportTypeGeneral extends ChProcessReportTypeCommonControl
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: any;
+    vari: any[];
+
     constructor(chProcessReportTypeGeneralService: ChProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {

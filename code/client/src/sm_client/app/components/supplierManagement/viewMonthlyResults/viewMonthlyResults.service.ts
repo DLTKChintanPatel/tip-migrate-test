@@ -1,6 +1,6 @@
 // MIGRATION: NavigationService import removed - not used in this service
 import { map } from 'rxjs/operators';
-import { computed, Injectable } from "@angular/core";
+import { Injectable } from "@angular/core";
 import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -25,7 +25,7 @@ export class ViewMonthlyResultsService {
     surveyApprovalClass: string;
     supplier: string;
     warningMessage: string;
-    readonly lang = computed(() => this.angularDataService?.languageObject()?.[0]);
+    vari: any[];
     sortedFilteredSupplierList: SupplierMonthlyResult[];
     monthlyResultList: SupplierMonthlyResult[];
     monthlyResultBySupplier: SupplierRating[];
@@ -40,6 +40,7 @@ export class ViewMonthlyResultsService {
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
            this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.angularDataService.languageObject;
         this.resultsFilters = {};
         this.supplier = "";
         this.monthlyResultList = [];
@@ -81,7 +82,7 @@ export class ViewMonthlyResultsService {
         this.getMonthlyResultsByCalcTypeLists(params).subscribe(data => {
             let message = data.message;
             if (message) {
-                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.monthlyResultBySupplier = data.monthlyResultBySupplier;
@@ -136,11 +137,11 @@ export class ViewMonthlyResultsService {
             this.getMonthlyResultsLists(params).subscribe(data => {
                 let message = data.message;
                 if (message && data.messageType != "INFO") {
-                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (message) {
-                        this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     }
                     this.monthlyResultList = data.monthlyResultList;

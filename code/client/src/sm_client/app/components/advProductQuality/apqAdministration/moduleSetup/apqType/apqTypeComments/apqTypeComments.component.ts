@@ -87,7 +87,6 @@ export class ApqTypeComments extends ApqTypeCommonController implements OnInit, 
         };
         this.setupAttachBars(this.apqTypeAttachmentSettings);
         this.domain.allAttachmentBarComponents = [ this.apqTypeAttachment ];
-        this.domain.allAttachmentSettings = [ this.apqTypeAttachmentSettings ];
     }
 
     saveApqTypeAttachment(attachmentGrp) {

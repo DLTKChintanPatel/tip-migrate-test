@@ -13,15 +13,13 @@ import { ModuleAccessGuard } from '../../../services/module-access.guard';
 // MIGRATION: State import disabled
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { DxCheckBoxModule, DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
+import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { InventoryMasterListModule } from "./inventoryMasterList/inventoryMasterList.module";
 import { InventoryModule } from "./inventory/inventory.module";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
 
 @NgModule({
     imports: [
@@ -30,11 +28,11 @@ import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition
         TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
-          {
-            path: '',
-            children: []
-          }
-        ]),
+  {
+    path: '',
+    children: []
+  }
+]),
         TipAttachmentBarModule,
         GridModule,
         DxHtmlEditorModule,
@@ -44,13 +42,6 @@ import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition
         TipAuditTrailModule,
         InventoryMasterListModule,
         InventoryModule,
-        TipDateFieldModule,
-        TipAttributeDirectivesModule,
-        TipDateFieldModule,
-        DxCheckBoxModule,
-        TipConditionFormatModule
-    ]
+        TipDateFieldModule],
 })
-class InventoryMasterModule { }
-
-export { InventoryMasterModule };
+export class InventoryMasterModule {}

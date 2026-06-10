@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, signal, effect, ChangeDetectorRef, ChangeDetectionStrategy} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -23,7 +23,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     selector: 'imsetup-validation',
     templateUrl: './validation.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         DxCheckBoxModule,
@@ -39,45 +38,33 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     validationService: ValidationService;
 
     olnvOptions = ['O', 'L', 'N', 'V'];
-    updatingIndex = signal<number>(-1);
-    allSelectedLocation = signal<any[]>([]);
+    updatingIndex = -1;
+    allSelectedLocation = [];
     gridContainer: string;
     genericName: string;
-    gridConfig = signal<TipGridConfig<string> | null>(null);
-    gridResults = signal<any[]>([]);
+    gridConfig: TipGridConfig<string>;
     gridDataSource: TipGridDataSource<string>;
     gridHelper: GridHelper;
     excludeLocationDataGrid: GridComponent;
-    selectMultipleLocation = signal<boolean>(false);
+    selectMultipleLocation: boolean;
     moduleType: string;
 
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
 
-    notificationTemplateFindFormChild = viewChild<NotificationTemplateFindFormComponent>(NotificationTemplateFindFormComponent);
-    locationFindFormChild = viewChild<LocationFindFormComponent>(LocationFindFormComponent);
-    dataGrid = viewChild<GridComponent>(GridComponent);
+    @ViewChild(NotificationTemplateFindFormComponent) set notificationTemplateFindFormInit(e: NotificationTemplateFindFormComponent) {
+        this.notificationTemplateFindForm.componentSetter(e);
+    }
+    @ViewChild(LocationFindFormComponent) set locationFindFormInit(e: LocationFindFormComponent) {
+        this.locationFindForm.componentSetter(e);
+    }
+    @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(validationService: ValidationService, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, protected router: Router, private cdr: ChangeDetectorRef) {
+    constructor(validationService: ValidationService, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, protected router: Router) {
         super("validation", imSetupDomain, tipSharedService, router);
 
         this.domain = imSetupDomain;
         this.validationService = validationService;
-
-        // Connect viewChild signals to LazyLoadedChildHelper
-        effect(() => {
-            const notificationComponent = this.notificationTemplateFindFormChild();
-            if (notificationComponent) {
-                this.notificationTemplateFindForm.componentSetter(notificationComponent);
-            }
-        });
-
-        effect(() => {
-            const locationComponent = this.locationFindFormChild();
-            if (locationComponent) {
-                this.locationFindForm.componentSetter(locationComponent);
-            }
-        });
     }
 
     ngOnInit(): void {
@@ -86,25 +73,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         this.genericName = GRID_CONTAINERS_GENERIC_NAMES.IM_SETUP_EXCLUDE_LOCATION_GENERIC_NAME;
         this.domain.currentSelectedRecord.stockRoomLocationValidate = this.domain.currentSelectedRecord.stockRoomLocationValidate || "O";
         this.moduleType = 'TCM';
-        this.gridResults.set(this.domain.excludedLocationGridData);
         this.loadExcludedLoactionList();
-        // Update signal to ensure correct read-only state
-        this.updateIsFieldReadOnlySignal();
-        // Force immediate change detection
-        this.cdr.detectChanges();
-
-        // Listen for domain state changes (e.g., when creating new record while already on this tab)
-        this.subscribeToEventQueueService(this.domain, "IM_REVISION_HISTORY_RECORD_CHANGED", () => {
-            this.updateIsFieldReadOnlySignal();
-            this.gridResults.set(this.domain.excludedLocationGridData);
-            this.cdr.detectChanges();
-        });
-
-        // Additional delayed check to handle async initialization timing issues
-        setTimeout(() => {
-            this.updateIsFieldReadOnlySignal();
-            this.cdr.detectChanges();
-        }, 0);
     }
 
     ngOnDestroy(): void {
@@ -116,18 +85,14 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     }
 
     setupGrid() {
-        const gridComponent = this.dataGrid();
-        if (!gridComponent) return;
-
-        this.excludeLocationDataGrid = gridComponent;
-        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.genericName, gridComponent.getGridInstance());
-        this.gridConfig.set(this.getGridConfig());
-        this.cdr.markForCheck();
+        this.excludeLocationDataGrid = this.dataGrid;
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.genericName, this.dataGrid.getGridInstance());
+        this.gridConfig = this.getGridConfig();
     }
 
     getGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.validationService.getExcludedLocationGridColumns(this.lang());
+        gridConfig.columns = this.validationService.getExcludedLocationGridColumns(this.vari[0]);
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": true
@@ -140,11 +105,8 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            const gridComponent = this.dataGrid();
-            if (!gridComponent) return;
-            let dataGrid = gridComponent.getGridInstance();
-            this.allSelectedLocation.set(dataGrid.getSelectedRowsData());
-            this.cdr.markForCheck();
+            let dataGrid = this.dataGrid.getGridInstance();
+            this.allSelectedLocation = dataGrid.getSelectedRowsData();
         };
 
         gridConfig.onCellClick = (e) => {
@@ -162,9 +124,9 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         let value = e.component.option('value').toUpperCase();
         let locateCodes = this.domain.excludedLocationGridData ? this.domain.excludedLocationGridData.map(row => row.locateCode) : [];
         if (isNullOrEmptyZeroAsNotNull(value)) {
-            this.showWarningMessage(this.lang().PLEASE_ENTER_LOCATION_CODE);
+            this.showWarningMessage(this.vari[0].PLEASE_ENTER_LOCATION_CODE);
         } else if (locateCodes.includes(value)) {
-            this.showWarningMessage(this.lang().DUPLICATE_LOCATION_CODE);
+            this.showWarningMessage(this.vari[0].DUPLICATE_LOCATION_CODE);
         } else {
             if (this.domain.isAddingNewLocateCode && index == this.domain.excludedLocationGridData.length - 1) {
                 this.domain.isAddingNewLocateCode = false;
@@ -173,7 +135,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     }
 
     deleteLocationCode() {
-        this.allSelectedLocation().forEach(row => {
+        this.allSelectedLocation.forEach(row => {
             let index = this.domain.excludedLocationGridData.findIndex(item => item === row);
             if (this.domain.isAddingNewLocateCode && index == this.domain.excludedLocationGridData.length - 1) {
                 this.domain.isAddingNewLocateCode = false;
@@ -184,10 +146,6 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         if (this.domain.excludedLocationGridData.length > 0) {
             this.selectRow(0);
         }
-        this.domain.recordEdited = true;
-        this.updateIsFieldReadOnlySignal();
-        this.gridResults.set([...this.domain.excludedLocationGridData]);
-        this.cdr.markForCheck();
     }
 
     addLocationCode() {
@@ -196,25 +154,21 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         };
         this.domain.excludedLocationGridData.push(newLocation);
         this.domain.isAddingNewLocateCode = true;
-        this.domain.recordEdited = true;
-        this.updateIsFieldReadOnlySignal();
-        this.gridResults.set([...this.domain.excludedLocationGridData]);
         this.selectRow(this.domain.excludedLocationGridData.length - 1);
-        this.cdr.markForCheck();
     }
 
     insertMultipleLocationCode() {
-        this.selectMultipleLocation.set(true);
+        this.selectMultipleLocation = true;
         let findFormParams = {};
-        this.openLocationFindForm(findFormParams, this.selectMultipleLocation());
+        this.openLocationFindForm(findFormParams, this.selectMultipleLocation);
     }
 
     insertSingleLocationCode(index) {
         this.selectRow(index);
-        this.selectMultipleLocation.set(false);
-        this.updatingIndex.set(index);
+        this.selectMultipleLocation = false;
+        this.updatingIndex = index;
         let findFormParams = {};
-        this.openLocationFindForm(findFormParams, this.selectMultipleLocation());
+        this.openLocationFindForm(findFormParams, this.selectMultipleLocation);
     }
 
     openLocationFindForm(findFormParams, muttipleSelect) {
@@ -228,32 +182,22 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         let hasDuplicate = selectedRows.some(row => currentLocateCodes.includes(row.locateCode));
 
         if (hasDuplicate) {
-            this.showWarningMessage(this.lang().DUPLICATE_LOCATION_CODE);
-        } else if (this.selectMultipleLocation() == false) {
-            this.domain.excludedLocationGridData[this.updatingIndex()] = selectedRows[0];
-            if (this.domain.isAddingNewLocateCode && this.updatingIndex() == this.domain.excludedLocationGridData.length - 1) {
+            this.showWarningMessage(this.vari[0].DUPLICATE_LOCATION_CODE);
+        } else if (this.selectMultipleLocation == false) {
+            this.domain.excludedLocationGridData[this.updatingIndex] = selectedRows[0];
+            if (this.domain.isAddingNewLocateCode && this.updatingIndex == this.domain.excludedLocationGridData.length - 1) {
                 this.domain.isAddingNewLocateCode = false;
             }
-            this.domain.recordEdited = true;
-            this.updateIsFieldReadOnlySignal();
-            this.gridResults.set([...this.domain.excludedLocationGridData]);
         } else {
             selectedRows.forEach(row => {
                 this.domain.excludedLocationGridData.push(row);
             });
-            this.domain.recordEdited = true;
-            this.updateIsFieldReadOnlySignal();
-            this.gridResults.set([...this.domain.excludedLocationGridData]);
         }
-        this.cdr.markForCheck();
     }
 
     notificationTemplateGridClickOK(rows) {
         if (rows) {
             this.domain.currentSelectedRecord.matlOverConsNotifTemplate = rows.description;
-            this.domain.recordEdited = true;
-            this.updateIsFieldReadOnlySignal();
-            this.cdr.markForCheck();
         }
     }
 
@@ -266,31 +210,9 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     }
 
     selectRow(index) {
-        const gridComponent = this.dataGrid();
-        if (!gridComponent) return;
-        let dataGrid = gridComponent.getGridInstance();
+        let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRowsByIndexes([index]);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
-    }
-
-    // Helper functions for signal-based updates
-    updateFormProperty(property: string, value: any): void {
-        this.domain.currentSelectedRecord[property] = value;
-        this.domain.recordEdited = true;
-        this.updateIsFieldReadOnlySignal();
-        this.cdr.markForCheck();
-    }
-
-    onCheckboxChange(property: string, event: any): void {
-        this.updateFormProperty(property, event);
-    }
-
-    onTextInputChange(property: string, event: any): void {
-        this.updateFormProperty(property, event);
-    }
-
-    onSelectChange(property: string, event: any): void {
-        this.updateFormProperty(property, event);
     }
 
 }

@@ -83,7 +83,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.revisionHistoryGridContainer);
-        gridConfig.columns = this.revisionHistoryService.getListGridColumns(this.lang());
+        gridConfig.columns = this.revisionHistoryService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

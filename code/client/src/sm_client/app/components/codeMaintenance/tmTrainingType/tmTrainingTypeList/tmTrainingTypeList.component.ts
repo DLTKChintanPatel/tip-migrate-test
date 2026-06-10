@@ -26,6 +26,7 @@ export class TmTrainingTypeList extends BaseComponentController implements OnIni
     tmTrainingTypeListService: TmTrainingTypeListService;
     domain: TmTrainingTypeDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TmTrainingType> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -41,6 +42,8 @@ export class TmTrainingTypeList extends BaseComponentController implements OnIni
 
         this.domain = tmTrainingTypeDomain;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -51,7 +54,7 @@ export class TmTrainingTypeList extends BaseComponentController implements OnIni
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TmTrainingType, TmTrainingTypeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.tmTrainingTypeListService.getListGridColumns(this.lang()), 
+            this.tmTrainingTypeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

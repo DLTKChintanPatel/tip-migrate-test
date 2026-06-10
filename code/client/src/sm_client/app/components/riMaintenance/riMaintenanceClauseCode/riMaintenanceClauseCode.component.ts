@@ -69,6 +69,15 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
        this.clauseCode = null;
        this.gcommCodeToClauseRelPk = 0;
        this.clickOkAction = null;
+
+      // this.createMapSource();
+
+       //this.loadData();
+       let self_ = this;
+       
+       this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
+           self_.vari = this.tipSharedService.angularDataService.returnLanguage();
+       });
       
        this.subscribeToEventQueueService(this.domain, "RI_MAINTENANCE_RECORD_CHANGED", (event) => {
            this.loadRiMaintenanceClauseCodeList();
@@ -123,7 +132,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
 
     riMaintenanceClauseCodeSetGridConfig ( self ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riMaintenanceClauseCodeListGridContainer); ;
-        gridConfig.columns = this.getRiMaintenanceClauseCodeGridColumns( this.lang() );
+        gridConfig.columns = this.getRiMaintenanceClauseCodeGridColumns( this.vari[0] );
         // gridConfig['selection'] = { mode: "multiple" };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;

@@ -27,6 +27,7 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
     domain : DefectCodeDomain;
     angularDataService : AngularDataService;
     defectCodeService : DefectCodeService;
+    vari : any[];
     messageDialogBoxService : MessageDialogBoxService;
     navigationService: NavigationService;
 
@@ -38,6 +39,7 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
         this.angularDataService = angularDataService;
         this.defectCodeService = defectCodeService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
 
@@ -96,7 +98,7 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
             .subscribe(data => {
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
-                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.lang().DEFECT_CODE));
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].DEFECT_CODE));
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let defectRecord = data.defectRecord;
@@ -120,7 +122,7 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
 
     triggerDelete() {
         this.messageDialogBoxService.show(
-            this.getVariMessage(this.lang().DELETE_RECORD_CONFIRM), MESSAGE_DIALOG_BOX.YESNO)
+            this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM), MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if(response == this.enums.MESSAGE_DIALOG_BOX.YES) this.deleteSegment();
                 });
@@ -140,7 +142,7 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
                 if ( data.message ) {
                     params.defectRecord.RStatus = "A";
                     let warningMessage = this.getVariMessage(data.message);
-                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.lang().DEFECT_CODE));
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].DEFECT_CODE));
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
@@ -149,8 +151,8 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
     }
 
     reactivateSegment() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().DEFECT_CODE);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_CODE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -167,7 +169,7 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
                             if ( data.message ) {
                                 params.defectRecord.RStatus = "I";
                                 let warningMessage = this.getVariMessage(data.message);
-                                warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.lang().DEFECT_CODE));
+                                warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].DEFECT_CODE));
                                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.removeFromGrid();

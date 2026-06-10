@@ -11,7 +11,7 @@ import { NcProcessReport } from 'src/sm_client/app/common/dataservice/domain/ncP
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
 import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
@@ -65,7 +65,6 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     defectCodeList: GDefectCodes[];
     disCodeList: GDispCodes[];
     allAttachmentBars: TipAttachmentBarComponent[];
-    attachmentSettings: TipAttachmentSettings;
     accessType: string;
 
     constructor() {
@@ -446,7 +445,6 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
             "gageValidate":               "O",
             "lockGageCode":               "F",
             "forceReferenceDesig":        "F",
-            "requireRefDesig":            "F",
             "editProgramCodeWoReverse":   "F",
             "restrictTaskComplete":       "F",
             "reqAssignBeforeComplete":    "N",
@@ -517,9 +515,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
             "forceSalesOrderNum": "F",
             "forceSalesOrderLineNum": "F",
             "forceEndItemSn": "F",
-            "requireCommentOnDateExtended": "F",
-            "reqApprRejectReason":          "N",
-            "reqApprRejectComment":         "N"
+            "requireCommentOnDateExtended": "F"
         };
         this.originalNcType = {};
     }

@@ -32,9 +32,7 @@ export type FmeHeaderProcessInfo = {
     dateModified?: string,
     fmeSupplier?: string,
     siteCode?: string,
-    businessUnit?: string,
-    fmeStyle?: string,
-    partNumber?: string
+    businessUnit?: string
 }
 
 export type subscriptionType = {
@@ -231,9 +229,6 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
             this.headerInfo.fmeSupplier = rowData.fmeSupplier;
             this.headerInfo.siteCode = rowData.siteCode;
             this.headerInfo.businessUnit = rowData.businessUnit;
-            this.headerInfo.fmeStyle = rowData.fmeStyle;
-            // Concatenate part number and description
-            this.headerInfo.partNumber = this.buildPartNumberDisplay(rowData);
         } else {
             this.clearHeaderInfo();
         }
@@ -251,8 +246,6 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
         this.headerInfo.fmeSupplier = null;
         this.headerInfo.siteCode = null;
         this.headerInfo.businessUnit = null;
-        this.headerInfo.fmeStyle = null;
-        this.headerInfo.partNumber = null;
     }
 
     setOriginalCurrentSelectedRow(record: FmeListResultDTO) {
@@ -269,24 +262,5 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
 
     setGridSettings(gridSettings) {
         this.gridSettings = gridSettings;
-    }
-
-    private buildPartNumberDisplay(rowData: any): string {
-        if (!rowData) {
-            return null;
-        }
-
-        const partNumber = rowData.fmePn || '';
-        const partDescription = rowData.partDescription || '';
-
-        if (!partNumber && !partDescription) {
-            return null;
-        }
-
-        if (partNumber && partDescription) {
-            return `${partNumber} ${partDescription}`;
-        }
-
-        return partNumber || partDescription;
     }
 }

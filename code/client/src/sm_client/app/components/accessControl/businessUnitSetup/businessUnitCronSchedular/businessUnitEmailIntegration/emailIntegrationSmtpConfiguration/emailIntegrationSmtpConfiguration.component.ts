@@ -13,7 +13,6 @@ import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { EncryptDecryptService } from "src/sm_client/app/sharedTools/encryptdecrypt.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
@@ -47,22 +46,14 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     screenIsViewOnly: boolean;
     enableEmailAgent: boolean;
 
-    /*
-     * selectedAuthMethod drives *ngIf visibility of Basic vs OAuth fields in the HTML.
-     * It is kept in sync with TEmailOptions.AuthMethod whenever it changes.
-     * Default is 'BASIC' so the UI looks identical to today for all existing configs.
-     */
-    selectedAuthMethod: string = 'BASIC';
-
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(element);
     }
 
-    constructor(private emailIntegrationSmtpConfigurationService: EmailIntegrationSmtpConfigurationService,
+    constructor(private emailIntegrationSmtpConfigurationService: EmailIntegrationSmtpConfigurationService, 
         public domain: BusinessUnitEmailIntegrationDomain, public businessSetupDomain: BusinessUnitSetupDomain,
-        tipSharedService: TipSharedService, router: Router,
-        private encryptDecryptService: EncryptDecryptService) {
+        tipSharedService: TipSharedService, router: Router) {
            super("emailIntegrationSmtpConfiguration", domain, businessSetupDomain, tipSharedService, router);
        }
 
@@ -100,36 +91,16 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
         this.recordEdited = true;
     }
 
-    // Called after any data load or save. The backend AES-encrypts the client secret
-    // for transport (same scheme as Interface Profile passwords). Decrypt it here so
-    // the field always shows the plain-text value — no sentinel or placeholder needed.
-    private decryptOAuthSecret(emailOptions: TEmailOptions) {
-        if (emailOptions && emailOptions.OAuthClientSecret) {
-            emailOptions.OAuthClientSecret = this.encryptDecryptService.decrypt('passphrase', emailOptions.OAuthClientSecret);
-        }
-    }
-
     showWarningMessage(msg: string) {
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     async saveScheduleData() {
-        if (this.selectedAuthMethod === 'OAUTH') {
-            if (!this.TEmailOptions.OAuthClientId || !this.TEmailOptions.OAuthClientSecret || !this.TEmailOptions.OAuthTenantId) {
-                this.showWarningMessage('OAUTH_REQUIRED_FIELDS_MISSING');
-                return;
-            }
-        }
         if (await this.validateLoginId()) {
             let agentOptionsJson = {};
             this.TEmailOptions.SMTPUseTLS = this.TFToStringForm(this.TEmailOptions.SMTPUseTLS);
             this.TEmailOptions.SMTPUserAuth = this.TFToStringForm(this.TEmailOptions.SMTPUserAuth);
-            const emailOptionsToSave = lodash.cloneDeep(this.TEmailOptions);
-            if (emailOptionsToSave.OAuthClientSecret) {
-                // AES-encrypt the plain-text secret for transport — backend will AES-decrypt then bit-shift encrypt for DB
-                emailOptionsToSave.OAuthClientSecret = this.encryptDecryptService.encrypt('passphrase', emailOptionsToSave.OAuthClientSecret);
-            }
-            agentOptionsJson["TEmailOptions.Data"] = emailOptionsToSave;
+            agentOptionsJson["TEmailOptions.Data"] = lodash.cloneDeep(this.TEmailOptions);
             let agentOptionsString = JSON.stringify(agentOptionsJson);
             let params: UpdateAgentStatusViewRequestDTO = {
                 "agentStatusPk":  this.queryData.agentStatusPk,
@@ -148,11 +119,9 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
                         this.queryData = lodash.cloneDeep(data.agentInfo);
                         this.agentInfoListEmail = lodash.cloneDeep(data.agentInfo);
                         this.TEmailOptions = lodash.cloneDeep(data.agentInfo.agentOptions['TEmailOptions.Data']);
-                        this.decryptOAuthSecret(this.TEmailOptions);
-                        this.OriginalTEmailOptions = lodash.cloneDeep(this.TEmailOptions);
+                        this.OriginalTEmailOptions = lodash.cloneDeep(data.agentInfo.agentOptions['TEmailOptions.Data']);
                         this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);
                         this.TEmailOptions.SMTPUserAuth = this.booleanToTF(this.TEmailOptions.SMTPUserAuth);
-                        this.selectedAuthMethod = this.TEmailOptions.AuthMethod || 'BASIC';
                     }
                 });
         }
@@ -164,20 +133,6 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
         this.agentInfoListEmail = lodash.cloneDeep(this.queryData);
         this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);
         this.TEmailOptions.SMTPUserAuth = this.booleanToTF(this.TEmailOptions.SMTPUserAuth);
-        // Restore the dropdown state to match what was last saved
-        this.selectedAuthMethod = this.TEmailOptions.AuthMethod || 'BASIC';
-    }
-
-    /*
-     * Called when user changes the Authentication Method dropdown.
-     * Keeps selectedAuthMethod and TEmailOptions.AuthMethod in sync.
-     * Does NOT clear OAuth or Basic fields — hidden fields retain their values
-     * so switching back and forth doesn't lose data. (Per Riley's requirement.)
-     */
-    onAuthMethodChange(method: string) {
-        this.selectedAuthMethod = method;
-        this.TEmailOptions.AuthMethod = method;
-        this.valueChanged();
     }
 
     getAgentServerList() {
@@ -203,11 +158,9 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
                 this.agentInfoListEmail = lodash.cloneDeep(data.agentInfoList[0]);
                 this.queryData = lodash.cloneDeep(data.agentInfoList[0]);
                 this.TEmailOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TEmailOptions.Data']);
-                this.decryptOAuthSecret(this.TEmailOptions);
-                this.OriginalTEmailOptions = lodash.cloneDeep(this.TEmailOptions);
+                this.OriginalTEmailOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TEmailOptions.Data']);
                 this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);
                 this.TEmailOptions.SMTPUserAuth = this.booleanToTF(this.TEmailOptions.SMTPUserAuth);
-                this.selectedAuthMethod = this.TEmailOptions.AuthMethod || 'BASIC';
             } else {
                 this.agentInfoListEmail = {};
                 this.TEmailOptions = {};
@@ -248,36 +201,14 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     }
 
     testConnection() {
-        if (this.selectedAuthMethod === 'OAUTH') {
-            if (!this.TEmailOptions.OAuthClientId || !this.TEmailOptions.OAuthClientSecret || !this.TEmailOptions.OAuthTenantId) {
-                this.showWarningMessage('OAUTH_REQUIRED_FIELDS_MISSING');
-                return;
-            }
-        }
-
         let params: SmtpConnectionTestRequestDTO = {
-            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
             "smtpServer":   this.TEmailOptions.SMTPServer,
             "smtpPort":     this.TEmailOptions.SMTPPort,
             "smtpUsername": this.TEmailOptions.SMTPUserName,
+            "smtpPassword": this.TEmailOptions.SMTPPwd,
             "smtpUserAuth": this.TFtoBoolean(this.TEmailOptions.SMTPUserAuth),
             "smtpUseTls":   this.TFtoBoolean(this.TEmailOptions.SMTPUseTLS),
         };
-
-        if (this.selectedAuthMethod === 'OAUTH') {
-            // OAuth test — send OAuth credentials, not SMTP password.
-            // AES-encrypt the secret for transport; backend AES-decrypts before calling Azure AD.
-            params.oauthProvider     = this.TEmailOptions.OAuthProvider;
-            params.oauthClientId     = this.TEmailOptions.OAuthClientId;
-            params.oauthClientSecret = this.TEmailOptions.OAuthClientSecret
-                ? this.encryptDecryptService.encrypt('passphrase', this.TEmailOptions.OAuthClientSecret)
-                : '';
-            params.oauthTenantId     = this.TEmailOptions.OAuthTenantId;
-        } else {
-            // Basic Auth test — send password as before
-            params.smtpPassword = this.TEmailOptions.SMTPPwd;
-        }
-
         this.emailIntegrationSmtpConfigurationService.testSMTPConnection(params)
             .subscribe(data => {
                 this.showWarningMessage(data.message);
@@ -297,7 +228,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

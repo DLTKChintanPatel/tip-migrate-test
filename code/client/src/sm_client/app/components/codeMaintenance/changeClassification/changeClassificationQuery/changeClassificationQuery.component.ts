@@ -26,6 +26,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 export class ChangeClassificationQuery extends BaseComponentController {
     changeClassificationQueryService: ChangeClassificationQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: ChangeClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -38,15 +39,14 @@ export class ChangeClassificationQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = changeClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {
         let params: ChangeClassificationListRequestDTO = {
-            changeClassification: this.domain.queryData.changeClassification,
-            changeClassificationDesc: this.domain.queryData.changeClassificationDesc,
-            rStatus: this.domain.queryData.active ? 'A' : 'I',
-            businessUnit: this.userData.businessUnit,
-            queryLbu: this.domain.queryData.usingChildren
+            changeClassification: this.domain.userData.changeClassification,
+            changeClassificationDesc: this.domain.userData.changeClassificationDesc,
+            businessUnit: this.userData.businessUnit
         };
 
         this.changeClassificationQueryService.getChangeClassificationList(params)
@@ -54,7 +54,7 @@ export class ChangeClassificationQuery extends BaseComponentController {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.changeClassificationRecordList || [];
+                    this.domain.originalGridData = data.changeClassificationList || [];
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);

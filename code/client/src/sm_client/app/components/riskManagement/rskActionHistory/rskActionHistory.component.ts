@@ -42,12 +42,12 @@ export class RskActionHistoryComponent extends RiskManagementCommonController im
     rskActionHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     rskActionHistoryGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     rskActionHistoryGridHelper: GridHelper;
-    rskActionHistoryData: RskAging[] = [];
+    rskActionHistoryData: RskAging[];
     rskActionHistoryGridConfig: TipGridConfig<RskAging>;
     rskRecord: ExtendedRskRecord;
     commentsAttachSettings: TipAttachmentSettings;
     currentActionHistoryComments: string;
-    departmentMap: Map<string, string> = new Map();
+    departmentMap: Map<string, string>;
 
     @ViewChild(GridComponent) rskActionHistoryGrid: GridComponent;
     @ViewChild(DxHtmlEditorComponent) commentHtmlEditor: DxHtmlEditorComponent;
@@ -83,16 +83,7 @@ export class RskActionHistoryComponent extends RiskManagementCommonController im
 
     activate(): void {
         this.rskRecord = this.domain.getRskRecord();
-        // RiskManagementCommonController.onInit() calls this.activate() before ngAfterViewInit
-        // runs, so rskActionHistoryGridHelper is undefined on the first invocation. Skip the
-        // config assignment in that case; ngAfterViewInit invokes activate() again with the
-        // helper in place. Without this guard, getActionHistoryGridConfig() throws on
-        // rskActionHistoryGridHelper.initGridStateStoring() — the throw aborts ngOnInit before
-        // its body runs, leaving departmentMap and rskActionHistoryData uninitialized and
-        // cascading into departmentMap.has(...) template throws every change-detection cycle.
-        if (this.rskActionHistoryGridHelper) {
-            this.rskActionHistoryGridConfig = this.getActionHistoryGridConfig();
-        }
+        this.rskActionHistoryGridConfig = this.getActionHistoryGridConfig();
         if (this.rskRecord && this.rskRecord.rsksn) {
             let dataGrid: dxDataGrid = this.rskActionHistoryGrid.getGridInstance();
             if (dataGrid) {
@@ -131,7 +122,7 @@ export class RskActionHistoryComponent extends RiskManagementCommonController im
 
     getActionHistoryGridConfig(): TipGridConfig<RskAging> {
         let gridConfig: TipGridConfig<RskAging> = GridComponent.getGridDefaultConfig(this.rskActionHistoryGridContainer);
-        gridConfig.columns = this.rskActionHistoryService.getActionHistoryGridColumns(this.lang());
+        gridConfig.columns = this.rskActionHistoryService.getActionHistoryGridColumns(this.vari[0]);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.scrolling = {
             "mode": "standard"

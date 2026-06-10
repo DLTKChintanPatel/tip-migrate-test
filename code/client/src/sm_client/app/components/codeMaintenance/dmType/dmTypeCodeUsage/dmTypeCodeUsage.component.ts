@@ -30,6 +30,9 @@ export class DmTypeCodeUsage extends DmTypeCommonController  implements OnInit, 
     ngOnInit(): void {
         super.onInit();
         this.manageScreenAccess();
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
         });

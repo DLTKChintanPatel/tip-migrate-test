@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiClauseFormViewService } from './riClauseFormView.service';
@@ -35,8 +35,7 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         CapitalizeDirective
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
 export class RiClauseFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riClauseFormViewService: RiClauseFormViewService;
@@ -45,31 +44,17 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     newRiClauseRecord: any;
-    recordSignal = signal<any>({});
-
-    readOnlySignal = signal<boolean>(false);
+    record: any;
+    vari: any[];
+    readOnly: boolean;
 
     clauseEdited: boolean;
     memoLoading: boolean;
     clauseText: string;
     clauseAttachSettings?: TipAttachmentSettings;
-    codeMaintenanceFormViewComponent = viewChild(GenericCodeMaintenanceFormViewComponent);
-    clauseAttachmentBar = viewChild<TipAttachmentBarComponent>("clauseAttachment");
-    clauseHtmlEditorComponent = viewChild<DxHtmlEditorComponent>("clauseHtmlEditor");
-
-    get record() {
-        return this.recordSignal();
-    }
-    set record(value: any) {
-        this.recordSignal.set(value);
-    }
-
-    get readOnly() {
-        return this.readOnlySignal();
-    }
-    set readOnly(value: boolean) {
-        this.readOnlySignal.set(value);
-    }
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    @ViewChild("clauseAttachment") clauseAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("clauseHtmlEditor") clauseHtmlEditorComponent: DxHtmlEditorComponent;
 
     constructor(riClauseFormViewService: RiClauseFormViewService, angularDataService: AngularDataService,
         riClauseDomain: RiClauseDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -98,13 +83,10 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
             this.saveData();
         })
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            const attachBar = this.clauseAttachmentBar();
-            if (attachBar) {
-                TipAttachmentBarComponent.cancelAttachmentBars([attachBar])
-                    .then(() => {
-                        this.recordChanged(this.domain.currentSelectedRecord);
-                    });
-            }
+            TipAttachmentBarComponent.cancelAttachmentBars([this.clauseAttachmentBar])
+                .then(() => {
+                    this.recordChanged(this.domain.currentSelectedRecord);
+                });
         })
     }
 
@@ -114,17 +96,6 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
             this.clauseEdited = false;
         }
         this.setEditorConfig();
-    }
-
-    onRecordPropertyChange(property: string, value: any): void {
-        this.recordSignal.update(r => {
-            r[property] = value;
-            return r;
-        });
-        const formViewComp = this.codeMaintenanceFormViewComponent();
-        if (formViewComp) {
-            formViewComp.valueChanged();
-        }
     }
 
     ngOnDestroy(): void {
@@ -146,18 +117,12 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
             });
             removeFontOnPasteFromHtml(quillInstane);
         }
-        const htmlEditor = this.clauseHtmlEditorComponent();
-        if (htmlEditor) {
-            setHtmlConfigToComponent(htmlEditor, editorConfig);
-        }
+        setHtmlConfigToComponent(this.clauseHtmlEditorComponent, editorConfig);
     }
 
     clauseUpdated() {
         this.clauseEdited = true;
-        const formViewComp = this.codeMaintenanceFormViewComponent();
-        if (formViewComp) {
-            formViewComp.valueChanged();
-        }
+        this.codeMaintenanceFormViewComponent.valueChanged();
     }
 
     setMemoAndAttachment() {
@@ -166,12 +131,11 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     }
 
     getClauseMemoText() {
-        const record = this.recordSignal();
         let clauseCommentsRequestDto : MemoRequestDTO = {
             "moduleType":   "RI",
             "rStatus":      "A",
-            "mtsn":         record.clauseMtsn,
-            "businessUnit": record.businessUnit
+            "mtsn":         this.record.clauseMtsn,
+            "businessUnit": this.record.businessUnit
         };
 
         if (clauseCommentsRequestDto.mtsn != null && clauseCommentsRequestDto.mtsn != 0) {
@@ -207,7 +171,6 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     }
 
     getAttachmentSettings() {
-        const record = this.recordSignal();
         this.clauseAttachSettings = {
             "isViewOnly":          this.isFieldReadOnly(),
             "moduleType":          "RI",
@@ -215,28 +178,21 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        lodash.get(record, 'businessUnit', ''),
-            "attachmentGrp":       lodash.get(record, 'attachmentGrp', 0),
+            "businessUnit":        lodash.get(this.record, 'businessUnit', ''),
+            "attachmentGrp":       lodash.get(this.record, 'attachmentGrp', 0),
             "viewingDoc":          false,
         };
         this.setupAttachBars(this.clauseAttachSettings);
     }
 
     clauseAttachmentSaveEvent(grp) {
-        this.recordSignal.update(r => {
-            r.attachmentGrp = grp;
-            return r;
-        });
-        const formViewComp = this.codeMaintenanceFormViewComponent();
-        if (formViewComp) {
-            formViewComp.valueChanged();
-        }
+        this.record.attachmentGrp = grp;
+        this.codeMaintenanceFormViewComponent.valueChanged();
     }
 
     validationCheck() {
-        const record = this.recordSignal();
-        if (!record.clauseCode && record.clauseCode != "") {
-            let warningMessage = this.lang().MISSING_CLAUSE_CODE;
+        if (!this.record.clauseCode && this.record.clauseCode != "") {
+            let warningMessage = this.vari[0].MISSING_CLAUSE_CODE;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -244,22 +200,18 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     }
 
     saveData() {
-        const attachBar = this.clauseAttachmentBar();
-        if (attachBar) {
-            TipAttachmentBarComponent.saveAttachmentBars([attachBar])
-                .then(() => {
-                    this.saveRecord();
-                });
-        }
+        TipAttachmentBarComponent.saveAttachmentBars([this.clauseAttachmentBar])
+            .then(() => {
+                this.saveRecord();
+            });
     }
 
     saveRecord() {
         if (this.validationCheck()) {
             return;
         }
-        const record = this.recordSignal();
         let params : ClauseCodeUpdateRequestDTO = {
-            "clauseCode":       record,
+            "clauseCode":       this.record,
             "isNew":            this.domain.newRecord,
             "textUpdated":      this.clauseEdited,
             "memoText":         this.clauseText,
@@ -269,16 +221,13 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
             .subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().CLAUSE);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CLAUSE);
                     this.messageDialogBoxService.show(this.warningMessage,  new Enums().MESSAGE_DIALOG_BOX.OK)
                 } else if (data.clauseCode) {
                     this.updateDmWhereUsedList();
                     let clauseCodeRecord = data.clauseCode;
-                    const formViewComp = this.codeMaintenanceFormViewComponent();
-                    if (formViewComp) {
-                        formViewComp.updateRecordInGrid(clauseCodeRecord, this.filterBy.bind(this));
-                        formViewComp.changeRecordTo(clauseCodeRecord);
-                    }
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(clauseCodeRecord, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(clauseCodeRecord);
                     this.domain.clearFlags();
                 }
             });
@@ -301,7 +250,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -315,8 +264,8 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     }
 
     recordChanged(record: any) {
-        this.recordSignal.set(record);
-        this.readOnlySignal.set(this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()));
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
         this.setMemoAndAttachment();
     }
 
@@ -325,34 +274,19 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     }
 
     isClauseFieldDisabled() {
-        return this.readOnlySignal() || this.domain?.currentSelectedRecord?.rstatus == 'I' || this.domain.newRecord != true;
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || this.domain.newRecord != true;
     }
 
     isDescFieldDisabled() {
-        const record = this.recordSignal();
-        return this.readOnlySignal() || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent()
-            && !this.domain.isNewRecord() && record.businessUnit != this.userData.businessUnit)
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent()
+            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
     }
 
     updateDmWhereUsedList(): void {
-        const attachBar = this.clauseAttachmentBar();
-        const record = this.recordSignal();
-        if (attachBar) {
-            const settings = attachBar.settings();
-            this.clauseAttachSettings = {
-                ...settings,
-                prevAttachGrp: settings.attachmentGrp,
-                attachmentGrp: record.attachmentGrp,
-                additionalDmWhereUsedData: getAdditionalDmWhereUsedData("Clause ID", null, null,
-                    "Clause ID", null)
-            };
-
-            // Use new method with settings directly (avoids timing issues)
-            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-                [this.clauseAttachSettings],
-                attachBar.attachmentService,
-                attachBar.lang()
-            );
-        }
+        this.clauseAttachmentBar.settings.prevAttachGrp = this.clauseAttachmentBar.settings.attachmentGrp;
+        this.clauseAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        this.clauseAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData("Clause ID", null, null,
+        "Clause ID", null);
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.clauseAttachmentBar]);
     }
 }

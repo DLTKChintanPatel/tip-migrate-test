@@ -24,6 +24,7 @@ import { GPlanningTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 })
 export class PlanningType extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeService: PlanningTypeService;
+    vari: any[];
     domain: PlanningTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -38,7 +39,9 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
     }
 
     prevRecord() {
@@ -78,8 +81,8 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
-        warningMessage = warningMessage.replace("%1%", this.lang().PLANNING_TYPE);
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PLANNING_TYPE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -89,8 +92,8 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
     }
 
     reactivatePlanningType() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().PLANNING_TYPE);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PLANNING_TYPE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -114,8 +117,8 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
             if (data.message) {
                 this.domain.currentSelectedRecord.RStatus == 'I';
                 //DUPLICATE_RECORD_IN_OTHER_BU
-                let warningMessage = this.lang()[data.message];
-                warningMessage = warningMessage.replace("%1%", this.lang().PLANNING_TYPE);
+                let warningMessage = this.vari[0][data.message];
+                warningMessage = warningMessage.replace("%1%", this.vari[0].PLANNING_TYPE);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();

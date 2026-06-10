@@ -241,7 +241,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -2955,13 +2954,10 @@ public class ComplaintHandlingService {
     }
     
     public ChProcessToNextStatusResponseDTO processToNextState(ChProcessToNextStatusRequestDTO req) throws Exception {
-        logger.info("[CH Process] Starting processToNextState for CHSN: {}, BusinessUnit: {}", req.getChsn(), req.getBusinessUnit());
-
         ChProcessToNextStatusResponseDTO response = new ChProcessToNextStatusResponseDTO();
 //        NonconformanceDTO responseDTO = new NonconformanceDTO();
 //        BeanUtils.copyProperties(aRequest, responseDTO);
         ChIdentification chRecordObj = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
-        logger.info("[CH Process] Fetched CH record - Current Status: {}, CH Type: {}", chRecordObj.getChStatus(), chRecordObj.getChType());
 
         if(!isNullorEmpty(req.getChWhoResp())){
           chRecordObj.setChWhoResp(req.getChWhoResp());
@@ -2971,7 +2967,6 @@ public class ComplaintHandlingService {
         ChType chTypeObj = chTypeDAO.getChType(chRecordObj.getChType(), chRecordObj.getChTypeRev(), businessUnitList);
         ComplaintHandlingStatus originalStatus = ComplaintHandlingStatus.valueOf(chRecordObj.getChStatus().toUpperCase());
         ComplaintHandlingStatus finalStatus = getNextConfiguredStatus(chTypeObj, originalStatus);
-        logger.info("[CH Process] Current status: {}, Next configured status: {}", originalStatus, finalStatus);
 
         List<ChProduct> chLineList = complaintHandlingDAO.getChProducts(chRecordObj.getChsn(), chRecordObj.getBusinessUnit());
         int chLetterCnt = chLineList.stream()
@@ -2995,36 +2990,28 @@ public class ComplaintHandlingService {
         }
 //        NonconformanceStatus tempStatus = originalStatus;
         boolean doSave= true;
-        logger.info("[CH Process] Processing status transition from {} to {}", originalStatus, finalStatus);
         switch (finalStatus) {
             case WE:
-                logger.info("[CH Process] Processing to WE status");
                 chRecordObj = processChToWE(chRecordObj, chTypeObj, req, chProductComplaintList);
                 break;
             case WCA:
-                logger.info("[CH Process] Processing to WCA status");
                 chRecordObj = processChToWCA(chRecordObj, response, chTypeObj, req, chProductComplaintList);
                 break;
             case WA:
-                logger.info("[CH Process] Processing to WA status");
                 response = checkForApprovalGrp(chRecordObj, response, req);
                 if(response.getApprovalGroups() != null || req.isIsCreateApprovalGroup()){
                     chRecordObj = processChToWA(chRecordObj, response, chTypeObj, response.getApprovalGroups(), req);
                 }else{
-                    logger.warn("[CH Process] No approval groups found, skipping save");
                     doSave = false;
                 }
                 break;
             case WCL:
-                logger.info("[CH Process] Processing to WCL status");
                 chRecordObj = processChToWCL(chRecordObj, response, chTypeObj, req, chProductComplaintList);
                 break;
             case CLS:
-                logger.info("[CH Process] Processing to CLS status");
                 chRecordObj = processChToCLS(chRecordObj, response, chTypeObj, req, chProductComplaintList);
                 break;
             default:
-                logger.error("[CH Process] Unknown target status: {}", finalStatus);
                 doSave = false;
                 response.setMessage("Could not process to next status!");
                 return response;
@@ -3037,36 +3024,7 @@ public class ComplaintHandlingService {
 //        }
 
         if(isNullorEmpty(response.getMessage()) && doSave){
-            logger.info("[CH Process] Saving status change from {} to {} for CHSN: {}", originalStatus, finalStatus, chRecordObj.getChsn());
-
-            ChIdentification chResp;
-            try {
-                chResp = updateCh(chRecordObj , null, true, "PROCESS");
-
-                if (chResp == null) {
-                    logger.error("[CH Process] updateCh returned null for CHSN: {}", req.getChsn());
-                    response.setMessage("UPDATE_FAILED_NULL_RESPONSE");
-                    return response;
-                }
-
-                logger.info("[CH Process] Status change saved successfully for CHSN: {}", chResp.getChsn());
-
-                // Verify the update was persisted by re-fetching from database
-                ChIdentification verifyRecord = complaintHandlingDAO.getChRecord(chResp.getChsn(), chResp.getBusinessUnit());
-                if (!finalStatus.name().equals(verifyRecord.getChStatus())) {
-                    logger.error("[CH Process] Status verification failed. Expected: {}, Database has: {}",
-                        finalStatus.name(), verifyRecord.getChStatus());
-                    response.setMessage("STATUS_UPDATE_NOT_PERSISTED");
-                    return response;
-                }
-
-                logger.info("[CH Process] Status update verified in database: {}", verifyRecord.getChStatus());
-
-            } catch (Exception e) {
-                logger.error("[CH Process] Exception during updateCh for CHSN: {}", req.getChsn(), e);
-                response.setMessage("DATABASE_ERROR_DURING_PROCESS: " + e.getMessage());
-                return response;
-            }
+            ChIdentification chResp = updateCh(chRecordObj , null, true, "PROCESS");
 
 //            if (ComplaintHandlingStatus.NEW.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.07
 //                doMrbUploadHold(nonconformRes);   //JPC 12/27/15
@@ -3091,12 +3049,10 @@ public class ComplaintHandlingService {
     }
     
     public ChIdentification updateCh(ChIdentification updates, String agingMemo, boolean updateEscalation, String subscriptionNotificationType) throws Exception {
-        logger.info("[CH Process] updateCh called for CHSN: {}, New Status: {}", updates.getChsn(), updates.getChStatus());
 
         ChIdentification fetched = complaintHandlingDAO.getChRecord(updates.getChsn(), updates.getBusinessUnit());
-        updates.setRevision(fetched.getRevision());
+        updates.setRevision(fetched.getRevision()); 
         long revision = fetched.getRevision() + 1;
-        logger.info("[CH Process] Current revision: {}, New revision: {}", fetched.getRevision(), revision);
         updates.setChIdentificationPk(fetched.getChIdentificationPk());
 
         String previousResp = fetched.getChWhoResp();
@@ -3131,13 +3087,9 @@ public class ComplaintHandlingService {
             }
         }
 
-        logger.info("[CH Process] Updating CH record in database - CHSN: {}, Status: {}", fetched.getChsn(), fetched.getChStatus());
         complaintHandlingDAO.updateChRecord(fetched);
-        logger.info("[CH Process] CH record updated in database successfully");
 
         if (!previousStatus.equals(fetched.getChStatus()) || !previousResp.equals(fetched.getChWhoResp())) {
-            logger.info("[CH Process] Status or responsibility changed. Previous Status: {}, New Status: {}, Previous Resp: {}, New Resp: {}",
-                previousStatus, fetched.getChStatus(), previousResp, fetched.getChWhoResp());
             agingService.saveAgingInfo("CH", fetched.getChsn(), previousStatus, fetched.getChStatus(),
                                     fetched.getChWhoResp(), fetched.getChDeptResp(), fetched.getChRev(),
                                     agingMemo, userInfo.getLoginId(), fetched.getBusinessUnit());
@@ -3163,7 +3115,6 @@ public class ComplaintHandlingService {
 
     private ChIdentification processChToWE(ChIdentification chRecord, ChType chTypeObj, ChProcessToNextStatusRequestDTO req,
                                            List<ChProductComplaintDTO> chProductComplaintList) throws Exception {
-        deleteOrphanedEvaluationRecords(chRecord.getChsn(), chRecord.getBusinessUnit());
         insertIntoChEvaluationFromChProductComplaint(chRecord, chProductComplaintList);
         chRecord.setChStatus("WE");
         chRecord.setLastEscLoginid(null);
@@ -3184,7 +3135,6 @@ public class ComplaintHandlingService {
     private ChIdentification processChToWCA(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj,
                                             ChProcessToNextStatusRequestDTO req, List<ChProductComplaintDTO> chProductComplaintList) throws Exception {
         if(hasRequiredNc(chRecord, chTypeObj)){
-            deleteOrphanedCcaRecords(chRecord.getChsn(), chRecord.getBusinessUnit());
             insertIntoChCcaFromChProductComplaint(chRecord, chProductComplaintList);
             chRecord.setChStatus("WCA");
             chRecord.setLastEscLoginid(null);
@@ -3384,7 +3334,6 @@ public class ComplaintHandlingService {
                                             ChProcessToNextStatusRequestDTO req, List<ChProductComplaintDTO> chProductComplaintList) throws Exception {
         if(hasRequiredNc(chRecord, chTypeObj)){
 //          if(chRecord.getNcStatus().equals("NEW") || chRecord.getNcStatus().equals("SPR") || chRecord.getNcStatus().equals("WPD") || chRecord.getNcStatus().equals("WCA")){
-            deleteOrphanedClosureRecords(chRecord.getChsn(), chRecord.getBusinessUnit());
             insertIntoChClosureFromChProductComplaint(chRecord, chProductComplaintList);
 //          }
         }else{
@@ -3591,145 +3540,7 @@ public class ComplaintHandlingService {
             }
         }
     }
-
-    private void deleteOrphanedEvaluationRecords(long chsn, String businessUnit) {
-        // Open our own session for all operations
-        Session session = null;
-        Transaction tx = null;
-        try {
-            session = sessionFactory.openSession();
-            tx = session.beginTransaction();
-
-            // Query CH_PRODUCT records using DAO
-            List<ChProduct> chProducts = complaintHandlingDAO.getChProducts(session, chsn, businessUnit);
-            Set<String> existingLetters = chProducts.stream()
-                    .map(ChProduct::getChLetter)
-                    .collect(Collectors.toSet());
-
-            // Query CH_EVALUATION records using DAO
-            List<ChEvaluation> chEvaluations = complaintHandlingDAO.getChEvaluations(session, chsn, businessUnit);
-
-            // Delete CH_EVALUATION records that don't have a corresponding CH_PRODUCT
-            for (ChEvaluation evaluation : chEvaluations) {
-                if (!existingLetters.contains(evaluation.getChLetter())) {
-                    logger.info("[CH Process] Deleting orphaned CH_EVALUATION for CHSN: {}, Letter: {}",
-                        chsn, evaluation.getChLetter());
-
-                    session.delete(evaluation);
-
-                    // Also delete corresponding ChEvaluationStd record
-                    ChEvaluationStd evaluationStd = complaintHandlingDAO.getChEvaluationStd(
-                        session, chsn, evaluation.getChLetter(), businessUnit);
-                    if (evaluationStd != null) {
-                        session.delete(evaluationStd);
-                    }
-
-                    // Also delete corresponding ChSerialEvaluation records for this letter
-                    List<ChSerialEvaluation> serialEvaluations = complaintHandlingDAO.getChSerialEvaluation(
-                        session, chsn, evaluation.getChLetter(), businessUnit);
-
-                    if (serialEvaluations != null && !serialEvaluations.isEmpty()) {
-                        for (ChSerialEvaluation serialEval : serialEvaluations) {
-                            logger.info("[CH Process] Deleting orphaned CH_SERIAL_EVALUATION for CHSN: {}, Letter: {}, SN: {}",
-                                chsn, serialEval.getChLetter(), serialEval.getSn());
-                            session.delete(serialEval);
-                        }
-                    }
-                }
-            }
-
-            tx.commit();
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            logger.error("[CH Process] Error deleting orphaned evaluation records for CHSN: {}", chsn, e);
-            throw new RuntimeException("Failed to delete orphaned evaluation records", e);
-        } finally {
-            if (session != null) {
-                session.close();
-            }
-        }
-    }
-
-    private void deleteOrphanedCcaRecords(long chsn, String businessUnit) {
-        // Open our own session for all operations
-        Session session = null;
-        Transaction tx = null;
-        try {
-            session = sessionFactory.openSession();
-            tx = session.beginTransaction();
-
-            // Query CH_PRODUCT records using DAO
-            List<ChProduct> chProducts = complaintHandlingDAO.getChProducts(session, chsn, businessUnit);
-            Set<String> existingLetters = chProducts.stream()
-                    .map(ChProduct::getChLetter)
-                    .collect(Collectors.toSet());
-
-            // Query CH_CCA records using DAO
-            List<ChCca> chCcas = complaintHandlingDAO.getChCauseCorrectiveActions(session, chsn, businessUnit);
-
-            for (ChCca cca : chCcas) {
-                if (!existingLetters.contains(cca.getChLetter())) {
-                    logger.info("[CH Process] Deleting orphaned CH_CCA for CHSN: {}, Letter: {}",
-                        chsn, cca.getChLetter());
-                    session.delete(cca);
-                }
-            }
-
-            tx.commit();
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            logger.error("[CH Process] Error deleting orphaned CCA records for CHSN: {}", chsn, e);
-            throw new RuntimeException("Failed to delete orphaned CCA records", e);
-        } finally {
-            if (session != null) {
-                session.close();
-            }
-        }
-    }
-
-    private void deleteOrphanedClosureRecords(long chsn, String businessUnit) {
-        // Open our own session for all operations
-        Session session = null;
-        Transaction tx = null;
-        try {
-            session = sessionFactory.openSession();
-            tx = session.beginTransaction();
-
-            // Query CH_PRODUCT records using DAO
-            List<ChProduct> chProducts = complaintHandlingDAO.getChProducts(session, chsn, businessUnit);
-            Set<String> existingLetters = chProducts.stream()
-                    .map(ChProduct::getChLetter)
-                    .collect(Collectors.toSet());
-
-            // Query CH_CLOSURE records using DAO
-            List<ChClosure> chClosures = complaintHandlingDAO.getChClosures(session, chsn, businessUnit);
-
-            for (ChClosure closure : chClosures) {
-                if (!existingLetters.contains(closure.getChLetter())) {
-                    logger.info("[CH Process] Deleting orphaned CH_CLOSURE for CHSN: {}, Letter: {}",
-                        chsn, closure.getChLetter());
-                    session.delete(closure);
-                }
-            }
-
-            tx.commit();
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            logger.error("[CH Process] Error deleting orphaned closure records for CHSN: {}", chsn, e);
-            throw new RuntimeException("Failed to delete orphaned closure records", e);
-        } finally {
-            if (session != null) {
-                session.close();
-            }
-        }
-    }
-
+       
     private void insertIntoChCcaFromChProductComplaint(ChIdentification chRecord, List<ChProductComplaintDTO> chProductComplaints) throws SQLException, IllegalAccessException, InvocationTargetException{
         List<ChEvaluation> chEvaluations = complaintHandlingDAO.getChEvaluations(chRecord.getChsn(), chRecord.getBusinessUnit());
         //Insert data in intermidiate tab
@@ -4024,22 +3835,6 @@ public class ComplaintHandlingService {
             return response;
         }
 
-        // Clear evaluation data if requested (optimized bulk delete)
-        if(req.getClearEvaluationData() != null && req.getClearEvaluationData()) {
-            try {
-                // Use bulk delete queries - much more efficient than fetching and deleting individually
-                int deletedEvaluations = complaintHandlingDAO.deleteAllChEvaluations(req.getChsn(), businessUnit);
-                int deletedEvaluationsStd = complaintHandlingDAO.deleteAllChEvaluationsStd(req.getChsn(), businessUnit);
-                int deletedSerialEvaluations = complaintHandlingDAO.deleteAllChSerialEvaluations(req.getChsn(), businessUnit);
-
-                logger.info("Cleared evaluation data for CH #{}: {} evaluations, {} evaluation std, {} serial evaluations",
-                    req.getChsn(), deletedEvaluations, deletedEvaluationsStd, deletedSerialEvaluations);
-            } catch (Exception e) {
-                logger.error("Error clearing evaluation data for CH #{}: {}", req.getChsn(), e.getMessage(), e);
-                throw new Exception("Failed to clear evaluation data: " + e.getMessage(), e);
-            }
-        }
-
         String previousStatus = fetched.getChStatus();
         String newChRev = StringHelper.IncRevLetter(fetched.getChRev());
         fetched.setChStatus(newChStatus);
@@ -4302,8 +4097,6 @@ public class ComplaintHandlingService {
         chTypeExt.setNotiTempltReassigned(chType.getChTypeExt().getNotiTempltReassigned());
         chTypeExt.setNotiTempltWarnUser(chType.getChTypeExt().getNotiTempltWarnUser());
         chTypeExt.setAllowAssociationExistingCa(chType.getChTypeExt().getAllowAssociationExistingCa());
-        chTypeExt.setReqApprRejectReason(chType.getChTypeExt().getReqApprRejectReason());
-        chTypeExt.setReqApprRejectComment(chType.getChTypeExt().getReqApprRejectComment());
         chType.setChTypeExt(chTypeExt);
         chTypeExt.setChType(chType);
         if (chType.getChTypeKey() == null || chType.getChTypeKey() == 0) {
@@ -4943,16 +4736,6 @@ public class ComplaintHandlingService {
         chAppr.setChApprPk(req.getChApprPk());
         chAppr.setBusinessUnit(chRecord.getBusinessUnit());
         chAppr.setAsmntOrder(req.getAsmntOrder());
-
-        // Save approval rejection reason and comment if provided
-        if(!isNullorEmpty(req.getApprRejectReason())){
-            chAppr.setApprRejectReason(req.getApprRejectReason());
-        }
-        if(!isNullorEmpty(req.getApprRejectComment())){
-            Long commentMtsn = memoService.saveMemo("CH", req.getBusinessUnit(), req.getApprRejectComment(), 0L);
-            chAppr.setApprRejectCommentMtsn(commentMtsn);
-        }
-
         //complaintHandlingDAO.saveChAppr(chAppr);
 
         if(req.isIsCreateApprovalGroup()){

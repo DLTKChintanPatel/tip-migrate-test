@@ -2,14 +2,14 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4">
-            {{lang().VIEW_TRANSACTIONS}}
+            {{vari[0].VIEW_TRANSACTIONS}}
         </div>
         <div class="col-md-4">
             <button id='viewTransactionsButton1' class="btn btn-md bg-primary" type="button" [disabled]="screenIsViewOnly" (click)="printMaterialLabel()" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'">
-                {{lang().PRINT_LABEL}}
+                {{vari[0].PRINT_LABEL}}
             </button>
             <button id='viewTransactionsButton2' class="btn btn-primary" [disabled]="!allowViewOverride()" (click)="showViewOverrideList()">
-                {{lang().VIEW_OVERRIDE}}</button>
+                {{vari[0].VIEW_OVERRIDE}}</button>
         </div>
     </div>
 </div>
@@ -18,9 +18,9 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_1" [attr.title]="lang().LIST" class="inner_tab wrap-lablel" routerLink="/app/viewtransactions/viewtransactionslist" aria-controls="tab_disposition"
+                <a id="tab_1" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" routerLink="/app/viewtransactions/viewtransactionslist" aria-controls="tab_disposition"
                     role="tab">
-                    {{lang().LIST}}
+                    {{vari[0].LIST}}
                 </a>
             </li>
         </ul>

@@ -1,4 +1,4 @@
-import { AfterViewChecked, AfterViewInit, ChangeDetectorRef, Component, ElementRef,Input, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren , input} from '@angular/core';
+import { AfterViewChecked, AfterViewInit, Component, ElementRef,Input, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
@@ -52,7 +52,7 @@ interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
 
 })
 export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
-  lang = input<any>();
+  @Input() vari: any[];
   @ViewChild('auditTrailGrid') auditTrailGridModal: ElementRef;
   @ViewChildren('auditGrid') auditGridComponents: QueryList<GridComponent>;
   auditTrailWarningMessage: string = null;
@@ -104,7 +104,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   allCriteriaAuditData: any[] = [];
   originalCriteriaAuditData: any[] = [];
 
-  constructor(private readonly tipSharedService: TipSharedService, private readonly riAuditTrailService: RiAuditTrailService, private cdr: ChangeDetectorRef) {
+  constructor(private readonly tipSharedService: TipSharedService, private readonly riAuditTrailService: RiAuditTrailService) {
     this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
   }
 
@@ -122,19 +122,8 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       }
     })
     this.subscriptions.push(subscription);
-    $(this.auditTrailGridModal.nativeElement).on('click', '.panel-heading [data-toggle="collapse"]', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const target = $(e.currentTarget).attr('href');
-      ($(this.auditTrailGridModal.nativeElement).find(target) as any).collapse('toggle');
-    });
     $(this.auditTrailGridModal.nativeElement).on('shown.bs.collapse', '.panel', (e) => {
       this.refreshGrids();
-      if (this.auditTrailModule === 'IP' && this.editReversalCommentMemoComponent?.instance) {
-        setTimeout(() => {
-          this.editReversalCommentMemoComponent.instance.repaint();
-        }, 100);
-      }
     });
   }
 
@@ -209,9 +198,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
         const risn = typeof moduleParam === 'number' ? moduleParam : parseInt(moduleParam as string, 10);
         this.loadCriteriaCodesList(businessUnit, risn);
       }
-
-      // Trigger change detection after all initialization is complete
-      this.cdr.detectChanges();
     });
   }
   closeAuditTrail() {
@@ -235,8 +221,8 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       let response = data;
       let message = response.message;
       if (message) {
-        if (this.lang()[message]) {
-          this.auditTrailWarningMessage = this.lang()[message];
+        if (this.vari[0][message]) {
+          this.auditTrailWarningMessage = this.vari[0][message];
         } else {
           this.auditTrailWarningMessage = message;
         }
@@ -252,21 +238,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
         document.body.appendChild(modalElement);
       }
 
-      // Bootstrap 3's enforceFocus traps keyboard focus inside the modal, which prevents
-      // DevExtreme overlays (e.g. column chooser search bar) rendered outside the modal DOM
-      // from receiving keyboard input. Override to allow focus on DevExtreme overlay elements.
-      ($ as any).fn.modal.Constructor.prototype.enforceFocus = function () {
-        $(document).off('focusin.bs.modal').on('focusin.bs.modal', $.proxy(function (e: any) {
-          if (
-            document !== e.target &&
-            this.$element[0] !== e.target &&
-            !this.$element.has(e.target).length &&
-            !$(e.target).closest('.dx-overlay-wrapper').length
-          ) {
-            this.$element.trigger('focus');
-          }
-        }, this));
-      };
       showModal(modalElement);
 
       this.allAuditTrails = response.auditTrailRecords;
@@ -295,16 +266,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
         }
       }
 
-      if (this.allAuditTrails && moduleName === 'TCM') {
-        for (let auditTrail of this.allAuditTrails) {
-          if (auditTrail.tableName === 'TcmInventoryRequalification') {
-            auditTrail.columnNames = auditTrail.columnNames.filter(
-              column => column.dataField !== 'newRemainingRoomMinutes'
-            );
-            break;
-          }
-        }
-      }
       if (this.allAuditTrails && moduleName === 'RI' && this.allAuditTrails.length > 0) {
         this.allAuditTrails[0].tableName = 'RI Identification Audit Trail';
         // Rename the second audit trail section
@@ -440,11 +401,8 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 
   private setupAttachment(data, attachment, businessUnit) {
     let value = (data.hasOwnProperty(attachment.attachmentGrp)) ? data[attachment.attachmentGrp] : 0;
-    attachment.attachmentSettings = {
-      ...attachment.attachmentSettings,
-      attachmentGrp: value,
-      businessUnit:  businessUnit
-    };
+    attachment.attachmentSettings.attachmentGrp = value;
+    attachment.attachmentSettings.businessUnit = businessUnit;
   }
 
   private loadMemoText(data, attachment, businessUnit) {
@@ -485,21 +443,21 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     let dataFromDb = this.allAuditTrails[index];
 
     if (this.auditTrailModule === 'RI' && dataFromDb.tableName === 'Receiving Inspection Identification Audit Trail') {
-      return this.riAuditTrailService.getRiIdentAuditTrailListGridColumns(this.lang());
+      return this.riAuditTrailService.getRiIdentAuditTrailListGridColumns(this.vari[0]);
     }
 
     if (this.auditTrailModule === 'RI' && dataFromDb.tableName === 'Receiving Inspection Result Audit Trail') {
-      return this.riAuditTrailService.getRiTransactAuditTrailListGridColumns(this.lang());
+      return this.riAuditTrailService.getRiTransactAuditTrailListGridColumns(this.vari[0]);
     }
 
     if (this.auditTrailModule === 'RI' && dataFromDb.tableName === 'Receiving Inspection Criteria Audit Trail') {
-      return this.riAuditTrailService.getRiCriteriaAuditTrailListGridColumns(this.lang());
+      return this.riAuditTrailService.getRiCriteriaAuditTrailListGridColumns(this.vari[0]);
     }
 
-    return this.getAuditTrailCaptions(dataFromDb.columnNames, dataFromDb.rowData);
+    return this.getAuditTrailCaptions(dataFromDb.columnNames);
   }
 
-  private getAuditTrailCaptions(columnNames: AuditTrailColumnDTO[], rowData?: any[]): AuditTrailColumnDTO[] {
+  private getAuditTrailCaptions(columnNames: AuditTrailColumnDTO[]): AuditTrailColumnDTO[] {
     columnNames = columnNames.map(nameObj => {
         let column: TipGridColumn = { "dataField": nameObj.dataField, "alignment": 'center' }; // default
 
@@ -510,20 +468,9 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
             column.cellTemplate = (container, options) => {
                 viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
             };
-        } else if (nameObj.dataField === 'mechanicalLifeUpdateValue' || nameObj.dataField === 'handlingLifeUpdateValue' || nameObj.dataField === 'containerQtyUpdateValue') {
-            column.dataType = 'number';
-        } else if (nameObj.dataField === 'mechanicalLifeUpdateType' || nameObj.dataField === 'handlingLifeUpdateType' || nameObj.dataField === 'containerQtyUpdateType') {
-            column.dataType = 'string';
         } else if (nameObj.dataField.toLowerCase().includes('date')) {
-            // Bug 2664217: auto-detect date vs datetime from server value to avoid phantom "12:00:00 AM" on date-only fields
-            const sampleValue = this.findFirstNonNullValue(rowData, nameObj.dataField);
-            if (sampleValue && sampleValue.includes(':')) {
-                column.dataType = 'datetime';
-                column.format = "MM/dd/yyyy hh:mm:ss a";
-            } else {
-                column.dataType = 'date';
-                column.format = "MM/dd/yyyy";
-            }
+            column.dataType = 'datetime';
+            column.format = "MM/dd/yyyy hh:mm:ss a";
         } else if (nameObj.dataField === 'remainingRoomMinutes') {
             column.caption = "Remaining Mechanical Life Minutes";
         } else if (nameObj.dataField === 'roomLifeMinutes') {
@@ -549,17 +496,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     const filteredColumns = columnNames.filter(column => column.dataField !== "isExpanded" && !(this.auditTrailModule === "G" && column.dataField === "templateRouteRevUsed"  || column.dataField === "woRoutingTemplateRev"));
     return filteredColumns;
 }
-
-  private findFirstNonNullValue(rowData: any[], fieldName: string): string | null {
-    if (!rowData || !rowData.length) return null;
-    for (const row of rowData) {
-        const val = row?.[fieldName];
-        if (val != null && val !== '') {
-            return typeof val === 'string' ? val : String(val);
-        }
-    }
-    return null;
-  }
 
   private getAuditTrailGridData(index) {
     let dataFromDb = this.allAuditTrails[index];
@@ -606,7 +542,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 		};
 		this.tipSharedService.angularDataService.getAllCustomElements(params).pipe(map(response => response.body)).subscribe(data => {
 			if (data.message) {
-				this.tipSharedService.messageDialogBoxService.show(getVariMessage(this.lang(),  data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+				this.tipSharedService.messageDialogBoxService.show(getVariMessage(this.vari,  data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
 			} else if (!listNullOrEmpty(data.elements)) {
 				for (let element of data.elements) {
 					let elementToView: TipQaUiElement = this.prepareElementToDisplay(element);
@@ -737,7 +673,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 			};
 			return firstValueFrom(this.tipSharedService.angularDataService.getSavedCustomElementData(params).pipe(map(response => response.body))).then(data => {
 				if (data.message) {
-					this.tipSharedService.messageDialogBoxService.show(getVariMessage(this.lang(), data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+					this.tipSharedService.messageDialogBoxService.show(getVariMessage(this.vari, data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
 					this.auditCustomElementDataListByAuditIndex.set(auditTrailIndex, data.customElementsData ?? []);
 				}

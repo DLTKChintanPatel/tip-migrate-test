@@ -78,15 +78,11 @@ export function removeNegativeTabIndexFromExistingModals() {
     // then no input element in uibModal can be focused
     // To resolve this, we are removing the tabIndex attributes from them
     // and will restore them later when the modal get closed
-    // Covers modal/modal2/modal3; removes Bootstrap focusin.bs.modal focus-trap while overlay is open and restores it precisely on close.
-    const tabIndexedElements = $('.modal:visible[tabIndex=-1], .modal2:visible[tabIndex=-1], .modal3:visible[tabIndex=-1]');
+    const tabIndexedElements = $('.modal:visible[tabIndex=-1]');
     tabIndexedElements.removeAttr('tabindex');
-    $(document).off('focusin.bs.modal');
     return () => {
         tabIndexedElements.attr('tabindex', -1);
-        const bsModal = (tabIndexedElements.last() as any).data('bs.modal');
-        if (bsModal?.enforceFocus) { bsModal.enforceFocus(); }
-    };
+    }
 }
 
 export function openTabFunction(evt: any, idName: string, specificTab?: string, specificTabLinks?: string): void {
@@ -144,9 +140,7 @@ export function addSingleCustomElementToEditor(customElements: SfeTipQaUiElement
         renderer.setAttribute(dsSpanElement, "contenteditable", "false");
 
         let htmlCode = '<p></p><br><p>' + dsSpanElement.outerHTML + '</p><br>';
-        if (tinyMceEditorElem?.initialized) {
-            tinyMceEditorElem.execCommand('mceInsertContent', false, htmlCode);
-        }
+        tinyMceEditorElem.execCommand('mceInsertContent', false, htmlCode);
     }
     // let htmlCode = '<br><span id="element' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
     // parentScope.specificInstructionRecord.specificInstruction = parentScope.specificInstructionRecord.specificInstruction + htmlCode;
@@ -160,7 +154,7 @@ export function addSingleCustomElementToEditor(customElements: SfeTipQaUiElement
     const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
     renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
     renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(customElements));
-    renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.lang()));
+    renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
     dsSpanElementInstance.appendChild(instWithDsElement);
     renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
         parentScope.deleteElement(event?.detail);
@@ -185,7 +179,7 @@ export function addElementsToAuditTrail(customElements: SfeTipQaUiElement[], ang
             let cusArray = [];
             cusArray.push(element);
             renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(cusArray));
-            renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.lang()));
+            renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
             dsSpanElementInstance.appendChild(instWithDsElement);
         }
     }
@@ -232,7 +226,7 @@ export function addElementsToEditor(customElements: SfeTipQaUiElement[], angular
                 let cusArray = [];
                 cusArray.push(element[0]);
                 renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(cusArray));
-                renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.lang()));
+                renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
                 setTimeout(() => {
                     dsSpanElementInstance.appendChild(instWithDsElement);
                     renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {

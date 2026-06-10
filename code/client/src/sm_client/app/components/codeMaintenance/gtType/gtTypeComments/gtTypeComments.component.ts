@@ -94,7 +94,6 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
 
         this.setupAttachBars( this.commentAttachmentSetting );
         this.domain.allAttachmentBarComponent = [ this.gtTypeCommentsAttachmentComponent ];
-        this.domain.allAttachmentSettings = [ this.commentAttachmentSetting ];
     }
 
     loadCommentData(gtType: ExtendedGtType): void {

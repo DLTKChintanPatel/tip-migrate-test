@@ -1,5 +1,5 @@
 'use strict';
-import { Injectable, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
@@ -21,7 +21,14 @@ export type SpecificCriteriaDomainEventTypes = DomainEventTypes | "COPY_HEADER";
   providedIn: 'root',
 })
 export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<IpCriteria, SpecificCriteriaDomainEventTypes> {
-    // Regular properties (non-reactive)
+    currentRecordIndex: number;
+    currentGridResults: (IpCriteria) [];
+    recordEdited: boolean;
+    currentSelectedRecord: IpCriteria;
+    record: IpCriteria;
+    originalGridData: (IpCriteria) [];
+    newRecord: boolean;
+    queryData: SpecificCriteriaQueryData;
     userData: SpecificCriteriaQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
@@ -29,51 +36,38 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    partNumberMRUValues: string[];
+    customerNumberMRUValues: string[];
+    siteCodeList: string[];
+    memoText: string;
+    memoTextEdited: boolean;
     customTabSettings: CustomTabInfoListSettings;
     segmentRecord: CustomElementDTO;
+    disableCopyHeader: boolean;
+    requiredToolsList: IpCritRequiredTools[];
+    copycurrentSelectedRecord: IpCriteria;
+    requiredToolChanged: boolean;
+    ipSetup: IpSetup;
+    ipPwadmin: IpPwadmin;
+    copyWizQuery: SpecificCriteriaCopyWizardData;
+    newHeaderObj: SpecificCriteriaCopyWizardData;
     userAcceptedWarnings: string[];
+    customDataEdited: boolean;
+    charDimPropertiesChanged: boolean;
+    charDimProperties: { dimXMax?: string; dimXMin?: string; dimYMax?: string; dimYMin?: string; };
+    focusId: string;
+    savedDataWarningMsgs: string[][];
     workInstructions: any;
-
-    // Interface-required properties (CodeMaintenanceDomainInterface)
-    originalGridData: IpCriteria[] = []; // Backward compatibility - delegates to signal
-
-    // Signal properties (reactive)
-    originalGridDataSignal = signal<IpCriteria[]>([]); // Actual signal storage
-    partNumberMRUValues = signal<string[]>([]);
-    customerNumberMRUValues = signal<string[]>([]);
-    queryData = signal<SpecificCriteriaQueryData>({}); 
-    siteCodeList = signal<string[]>([]);
-    currentRecordIndex = signal<number>(0);
-    currentGridResults = signal<IpCriteria[]>([]);
-    currentSelectedRecord = signal<IpCriteria>({});
-    record = signal<IpCriteria>({});
-    newRecord = signal<boolean>(false);
-    viewOnly = signal<boolean>(false);
-    recordEdited = signal<boolean>(false);
-    memoText = signal<string>('');
-    memoTextEdited = signal<boolean>(false);
-    disableCopyHeader = signal<boolean>(true);
-    requiredToolsList = signal<IpCritRequiredTools[]>([]);
-    copycurrentSelectedRecord = signal<IpCriteria>({});
-    requiredToolChanged = signal<boolean>(false);
-    ipSetup = signal<IpSetup>({});
-    ipPwadmin = signal<IpPwadmin>({});
-    copyWizQuery = signal<SpecificCriteriaCopyWizardData>({});
-    newHeaderObj = signal<SpecificCriteriaCopyWizardData>({});
-    customDataEdited = signal<boolean>(false);
-    charDimPropertiesChanged = signal<boolean>(false);
-    charDimProperties = signal<{ dimXMax?: string; dimXMin?: string; dimYMax?: string; dimYMin?: string; }>({});
-    focusId = signal<string>('');
-    isCritCreated = signal<boolean>(false);
-    newSpecCritList = signal<IpCriteria[]>([]);
-    savedDataWarningMsgs = signal<string[][]>([]);
-    fromWorkInstruction = signal<boolean>(false);
-    fromWorkInstructionRouting = signal<boolean>(false);
+    isCritCreated: boolean;
+    newSpecCritList: IpCriteria[];
+    fromWorkInstruction: boolean;
+    fromWorkInstructionRouting: boolean;
 
     constructor () {
         super();
         this.buIndependent = false;
-        if(this.fromWorkInstruction()){
+        if(this.fromWorkInstruction){
             this.menuAccessKey = 'SFEfrmSfeWorkInstructions822';
         }else{
             this.menuAccessKey = 'IPfrmIpCriteria121';
@@ -113,8 +107,8 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     }
     
     updateTabInfo() {
-        if (this.fromWorkInstruction()) {
-            if (this.fromWorkInstructionRouting()) {
+        if (this.fromWorkInstruction) {
+            if (this.fromWorkInstructionRouting) {
                 this.tabInfoList = this.getTabInfoForWorkInstruction("/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificcriteria/workinstructionstepspeccrit");
             } else {
                 this.tabInfoList = this.getTabInfoForWorkInstruction("/app/workinstruction/workordersteprelation/workorderstepspecificcriteria/workorderstepspeccrit");
@@ -159,35 +153,32 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
 
     clear () {
         this.clearQueryData();
-        this.recordEdited.set(false);
-        this.newRecord.set(false);
-        this.fromWorkInstruction.set(false);
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.fromWorkInstruction = false;
         this.originalGridData = [];
-        this.originalGridDataSignal.set([]);
-        this.currentGridResults.set([]);
-        this.record.set({});
-        this.copyWizQuery.set({});
-        this.newHeaderObj.set({});
-        this.charDimProperties.set({});
-        this.fromWorkInstructionRouting.set(false);
-        this.ipPwadmin.set({});
-        this.ipSetup.set({});
+        this.currentGridResults = [];
+        this.record = {};
+        this.copyWizQuery = {};
+        this.newHeaderObj = {};
+        this.charDimProperties = {};
+        this.fromWorkInstructionRouting = false;
     }
 
     getOriginalGridData() {
-        return this.originalGridDataSignal();
+        return this.originalGridData;
     }
 
     getCurrentGridResults() {
-        return this.currentGridResults();
+        return this.currentGridResults;
     }
 
     getCurrentSelectedRecord() {
-        return this.currentSelectedRecord();
+        return this.currentSelectedRecord;
     }
 
     getCurrentRecordIndex() {
-        return this.currentRecordIndex();
+        return this.currentRecordIndex;
     }
 
     getGridSetting() {
@@ -196,24 +187,22 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
 
     setOriginalGridData(originalGridData: IpCriteria[]) {
         this.originalGridData = originalGridData;
-        this.originalGridDataSignal.set(originalGridData);
-        this.currentGridResults.set(originalGridData);
     }
 
     setCurrentGridResults(currentGridResults: IpCriteria[]) {
-        this.currentGridResults.set(currentGridResults);
+        this.currentGridResults = currentGridResults;
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: IpCriteria) {
         if (isNullOrUndefined(currentSelectedRecord)) {
             currentSelectedRecord  = {};
         }
-        this.currentSelectedRecord.set(currentSelectedRecord);
-        this.record.set(lodash.cloneDeep(currentSelectedRecord));
+        this.currentSelectedRecord = currentSelectedRecord;
+        this.record = lodash.cloneDeep(this.currentSelectedRecord);
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
-        this.currentRecordIndex.set(currentRecordIndex);
+        this.currentRecordIndex = currentRecordIndex;
     }
 
     setGridSetting(gridSetting) {
@@ -233,14 +222,14 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     }
 
     clearFlags() {
-        this.recordEdited.set(false);
-        this.newRecord.set(false);
+        this.recordEdited = false;
+        this.newRecord = false;
     }
 
     getNewRecord(userData: any): IpCriteria {
-        this.copyWizQuery.set({});
-        this.newHeaderObj.set({});
-        this.requiredToolsList.set([]);
+        this.copyWizQuery = {};
+        this.newHeaderObj = {};
+        this.requiredToolsList = [];
         return {
             critCode:                   '',
             critDesc:                   '',
@@ -248,15 +237,15 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
             partNumber:                 '',
             instMtsn:                   0,
             measurementType:            'A',
-            planCode:                   this.ipSetup().sampMthdDflt ? this.ipSetup().sampMthdDflt : "",
-            aql:                        this.ipSetup().aqlDflt ? this.ipSetup().aqlDflt: 0,
-            inspectionLevel:            this.ipSetup().inspLevelDflt ? this.ipSetup().inspLevelDflt : "",
-            units2:                     this.ipSetup().defUnits ? this.ipSetup().defUnits : "",
-            classification:             this.ipSetup().dfltClassification ? this.ipSetup().dfltClassification : "",
-            firstarticle:               this.ipSetup().dfltFirstarticle == "T" ? "T" : "F",
-            lotByLot:                   this.ipSetup().dfltLotByLot == "T" ? "T" : "F",
-            rework:                     this.ipSetup().dfltRework == "T" ? "T" : "F",
-            engineering:                this.ipSetup().dfltEngineering == "T" ? "T" : "F",
+            planCode:                   this.ipSetup.sampMthdDflt ? this.ipSetup.sampMthdDflt : "",
+            aql:                        this.ipSetup.aqlDflt ? this.ipSetup.aqlDflt: 0,
+            inspectionLevel:            this.ipSetup.inspLevelDflt ? this.ipSetup.inspLevelDflt : "",
+            units2:                     this.ipSetup.defUnits ? this.ipSetup.defUnits : "",
+            classification:             this.ipSetup.dfltClassification ? this.ipSetup.dfltClassification : "",
+            firstarticle:               this.ipSetup.dfltFirstarticle == "T" ? "T" : "F",
+            lotByLot:                   this.ipSetup.dfltLotByLot == "T" ? "T" : "F",
+            rework:                     this.ipSetup.dfltRework == "T" ? "T" : "F",
+            engineering:                this.ipSetup.dfltEngineering == "T" ? "T" : "F",
             processCode:                null,
             customerNumber:             userData.restrictCustomer ? userData.restrictCustomer : null,
             preloadQtyType:             "1",
@@ -291,10 +280,10 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
 
     getCritStatusBasedOnParams () {
         let critStatus = "";
-        if ( this.ipSetup().reqCritApproval == "F" ) {
+        if ( this.ipSetup.reqCritApproval == "F" ) {
             critStatus = "A";
         } else {
-            if ( this.ipSetup().reqNewCritReadyAppr == "F" ) {
+            if ( this.ipSetup.reqNewCritReadyAppr == "F" ) {
                 critStatus = "W";
             } else {
                 critStatus = "N";
@@ -312,38 +301,38 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     }
 
     setViewOnly(viewOnly: boolean) {
-        this.viewOnly.set(viewOnly);
+        this.viewOnly = viewOnly;
     }
 
     isViewOnly() {
-        return this.viewOnly();
+        return this.viewOnly;
     }
 
     setRecordEdited(recordEdited: boolean) {
-        this.recordEdited.set(recordEdited);
+        this.recordEdited = recordEdited;
     }
 
     isRecordEdited() {
-        return this.recordEdited();
+        return this.recordEdited;
     }
 
     setNewRecord(newRecord: boolean) {
-        this.newRecord.set(newRecord);
+        this.newRecord = newRecord;
     }
 
     isNewRecord() {
-        return this.newRecord();
+        return this.newRecord;
     }
 
     clearQueryData(){
-        this.queryData.set({
+        this.queryData = {
             active: true,
             usingChildren: false,
             prvntIfPriorCritIncmp: undefined,
             revisionRequired: undefined,
             approved: undefined,
             completed: undefined,
-        });
+        };
         this.userData = {
             active: true,
             usingChildren: false,
@@ -352,7 +341,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
             approved: undefined,
             completed: undefined,
         };
-        this.copyWizQuery.set({});
+        this.copyWizQuery = {};
     }
 
 }

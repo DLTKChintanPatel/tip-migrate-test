@@ -28,6 +28,8 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
     angularDataService: AngularDataService;
     domain: ProgramCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
+    vari: any[];
+
     constructor(programCodeService : ProgramCodeService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
         super('programCode', angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService, router);
@@ -36,6 +38,7 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
         this.domain = programCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit() {

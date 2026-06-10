@@ -102,7 +102,7 @@ export class ProductGroupList extends ProductGroupCommonController implements On
 
     getListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.productGroupGridContainer);
-        gridConfig.columns = self.productGroupListService.getListGridColumns(this.lang());
+        gridConfig.columns = self.productGroupListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

@@ -1,31 +1,24 @@
-import { Injectable, signal } from '@angular/core';
+'use strict';
+import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { RskTypeHist } from 'src/sm_client/app/common/dataservice/domain/rskTypeHist.model';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DomainInterface } from "../../../../../interfaces/domain.interface";
-import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
 
 export type RskTypeDomainEventTypes = "RSK_TYPE_RECORD_CHANGED" | "RSK_SHOW_HISTORY_CHANGED" | "RSK_TYPE_RECORD_DELETED" | "UI_CONFIG_LANGUAGE_CHANGED";
 
 @Injectable({
     providedIn: 'root',
 })
-export class RskTypeDomain extends EventQueueService<RskTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
-    readonly rskTypeGridData = signal<RskTypeHist[]>([]);
-    readonly rskTypeGridResults = signal<RskTypeHist[]>([]);
-    readonly currentSelectedRecord = signal<RskTypeHist>({});
-    readonly currentRecordIndex = signal(-1);
-    readonly showHistory = signal(false);
-    readonly newRecord = signal(false);
-    readonly recordEdited = signal(false);
-    readonly saveDataDisable = signal(true);
-    readonly isScreenReadOnly = signal(false);
-    readonly relationDataEdited = signal(false);
-    readonly comments = signal("");
-
-   
+export class RskTypeDomain extends EventQueueService<RskTypeDomainEventTypes, any> implements DomainInterface {
+    businessUnit: string;
+    rskTypeGridData: RskTypeHist[];
+    rskTypeGridResults: RskTypeHist[];
+    currentSelectedRecord: RskTypeHist;
+    currentRecordIndex: number;
+    rskTypeGridDataSource: TipGridDataSource<RskTypeHist>;
     gridSettings: any;
     savedRskTypeGridData: RskTypeHist[];
     savedRskTypeGridResults: RskTypeHist[];
@@ -33,13 +26,17 @@ export class RskTypeDomain extends EventQueueService<RskTypeDomainEventTypes, an
     savedCurrentSelectedRecord: RskTypeHist;
     savedGridSettings: {};
     currentSelectedRecordOriginalData: RskTypeHist;
+    showHistory: boolean;
+    newRecord: boolean;
+    recordEdited: boolean;
+    saveDataDisable: boolean;
+    isScreenReadOnly: boolean;
     savedIsScreenReadOnly: boolean;
+    relationDataEdited: boolean;
     isCommentsUpdated: boolean;
-    businessUnit: string;
-    rskTypeGridDataSource: TipGridDataSource<RskTypeHist>;
+    comments: string;
     localizationService: LocalizationService;
     allAttachmentBars: TipAttachmentBarComponent[];
-    attachmentSettings: TipAttachmentSettings;
 
     constructor() {
         super();
@@ -56,62 +53,62 @@ export class RskTypeDomain extends EventQueueService<RskTypeDomainEventTypes, an
 
     clear(): void {
         this.clearFlags();
-        this.setRskTypeGridData([]);
-        this.setRskTypeGridResults([]);
-        this.setCurrentRecordIndex(-1);
-        this.setCurrentSelectedRecord({});
-        this.setGridSetting({});
-        this.setSavedRskTypeGridData([]);
-        this.setSavedRskTypeGridResults([]);
-        this.setSavedCurrentRecordIndex(-1);
-        this.setSavedCurrentSelectedRecord({});
-        this.setSavedGridSettings({});
-        this.setCurrentSelectedRecordOriginalData({});
-        this.setShowHistory(false);
-        this.setIsScreenReadOnly(false);
-        this.setSavedIsScreenReadOnly(false);
-        this.setAllAttachmentBars([]);
+        this.rskTypeGridData = [];
+        this.rskTypeGridResults = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = {};
+        this.gridSettings = {};
+        this.savedRskTypeGridData = [];
+        this.savedRskTypeGridResults = [];
+        this.savedCurrentRecordIndex = -1;
+        this.savedCurrentSelectedRecord = {};
+        this.savedGridSettings = {};
+        this.currentSelectedRecordOriginalData = {};
+        this.showHistory = false;
+        this.isScreenReadOnly = false;
+        this.savedIsScreenReadOnly = false;
+        this.allAttachmentBars = [];
     }
 
     clearFlags(): void {
-        this.setNewRecord(false);
-        this.setRecordEdited(false);
-        this.setSaveDataDisable(true);
-        this.setRelationDataEdited(false);
-        this.setIsCommentsUpdated(false);
-        this.setComments("");
+        this.newRecord = false;
+        this.recordEdited = false;
+        this.saveDataDisable = true;
+        this.relationDataEdited = false;
+        this.isCommentsUpdated = false;
+        this.comments = "";
     }
 
     getRskTypeGridData(): RskTypeHist[] {
-        return this.rskTypeGridData();
+        return this.rskTypeGridData;
     }
 
     setRskTypeGridData(rskTypeGridData: RskTypeHist[]): void {
-        this.rskTypeGridData.set(rskTypeGridData);
+        this.rskTypeGridData = rskTypeGridData;
     }
 
     getRskTypeGridResults(): RskTypeHist[] {
-        return this.rskTypeGridResults();
+        return this.rskTypeGridResults;
     }
 
     setRskTypeGridResults(rskTypeGridResults: RskTypeHist[]): void {
-        this.rskTypeGridResults.set(rskTypeGridResults);
+        this.rskTypeGridResults = rskTypeGridResults;
     }
 
     getCurrentSelectedRecord(): RskTypeHist {
-        return this.currentSelectedRecord();
+        return this.currentSelectedRecord;
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: RskTypeHist): void {
-        this.currentSelectedRecord.set(currentSelectedRecord || {});
+        this.currentSelectedRecord = currentSelectedRecord ? currentSelectedRecord : {};
     }
 
     getCurrentRecordIndex(): number {
-        return this.currentRecordIndex();
+        return this.currentRecordIndex;
     }
 
     setCurrentRecordIndex(currentRecordIndex: number): void {
-        this.currentRecordIndex.set(currentRecordIndex);
+        this.currentRecordIndex = currentRecordIndex;
     }
 
     getGridSetting(): any {
@@ -123,131 +120,19 @@ export class RskTypeDomain extends EventQueueService<RskTypeDomainEventTypes, an
     }
 
     isRecordEdited(): boolean {
-        return this.recordEdited();
+        return this.recordEdited;
     }
 
     setRecordEdited(recordEdited: boolean): void {
-        this.recordEdited.set(recordEdited);
+        this.recordEdited = recordEdited;
     }
 
     isNewRecord(): boolean {
-        return this.newRecord();
+        return this.newRecord;
     }
 
     setNewRecord(newRecord: boolean): void {
-        this.newRecord.set(newRecord);
-    }
-
-    getSavedRskTypeGridData(): RskTypeHist[] {
-        return this.savedRskTypeGridData;
-    }
-
-    setSavedRskTypeGridData(savedRskTypeGridData: RskTypeHist[]): void {
-        this.savedRskTypeGridData = savedRskTypeGridData;
-    }
-
-    getSavedRskTypeGridResults(): RskTypeHist[] {
-        return this.savedRskTypeGridResults;
-    }
-
-    setSavedRskTypeGridResults(savedRskTypeGridResults: RskTypeHist[]): void {
-        this.savedRskTypeGridResults = savedRskTypeGridResults;
-    }
-
-    getSavedCurrentRecordIndex(): number {
-        return this.savedCurrentRecordIndex;
-    }
-
-    setSavedCurrentRecordIndex(savedCurrentRecordIndex: number): void {
-        this.savedCurrentRecordIndex = savedCurrentRecordIndex;
-    }
-
-    getSavedCurrentSelectedRecord(): RskTypeHist {
-        return this.savedCurrentSelectedRecord;
-    }
-
-    setSavedCurrentSelectedRecord(savedCurrentSelectedRecord: RskTypeHist): void {
-        this.savedCurrentSelectedRecord = savedCurrentSelectedRecord;
-    }
-
-    getSavedGridSettings(): any {
-        return this.savedGridSettings;
-    }
-
-    setSavedGridSettings(savedGridSettings: any): void {
-        this.savedGridSettings = savedGridSettings;
-    }
-
-    getCurrentSelectedRecordOriginalData(): RskTypeHist {
-        return this.currentSelectedRecordOriginalData;
-    }
-
-    setCurrentSelectedRecordOriginalData(currentSelectedRecordOriginalData: RskTypeHist): void {
-        this.currentSelectedRecordOriginalData = currentSelectedRecordOriginalData;
-    }
-
-    updateCurrentSelectedRecordField(field: keyof RskTypeHist, value: any): void {
-        this.currentSelectedRecord.update(record => ({...record, [field]: value}));
-    }
-
-    getShowHistory(): boolean {
-        return this.showHistory();
-    }
-
-    setShowHistory(showHistory: boolean): void {
-        this.showHistory.set(showHistory);
-    }
-
-    getIsScreenReadOnly(): boolean {
-        return this.isScreenReadOnly();
-    }
-
-    setIsScreenReadOnly(isScreenReadOnly: boolean): void {
-        this.isScreenReadOnly.set(isScreenReadOnly);
-    }
-
-    getSavedIsScreenReadOnly(): boolean {
-        return this.savedIsScreenReadOnly;
-    }
-
-    setSavedIsScreenReadOnly(savedIsScreenReadOnly: boolean): void {
-        this.savedIsScreenReadOnly = savedIsScreenReadOnly;
-    }
-
-    setRelationDataEdited(relationDataEdited: boolean): void {
-        this.relationDataEdited.set(relationDataEdited);
-    }
-
-    getIsCommentsUpdated(): boolean {
-        return this.isCommentsUpdated;
-    }
-
-    setIsCommentsUpdated(isCommentsUpdated: boolean): void {
-        this.isCommentsUpdated = isCommentsUpdated;
-    }
-
-    getComments(): string {
-        return this.comments();
-    }
-
-    setComments(comments: string): void {
-        this.comments.set(comments);
-    }
-
-    getAllAttachmentBars(): TipAttachmentBarComponent[] {
-        return this.allAttachmentBars;
-    }
-
-    setAllAttachmentBars(allAttachmentBars: TipAttachmentBarComponent[]): void {
-        this.allAttachmentBars = allAttachmentBars;
-    }
-
-    getSaveDataDisable(): boolean {
-        return this.saveDataDisable();
-    }
-
-    setSaveDataDisable(saveDataDisable: boolean): void {
-        this.saveDataDisable.set(saveDataDisable);
+        this.newRecord = newRecord;
     }
 
     getNewRecord(userData: any): RskTypeHist {

@@ -23,6 +23,7 @@ export class StandardDispositionList extends BaseComponentController implements 
     standardDispositionListService: StandardDispositionListService;
     domain: StandardDispositionDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GStandardDisp> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -37,6 +38,8 @@ export class StandardDispositionList extends BaseComponentController implements 
 
         this.domain = standardDispositionDomain;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -47,7 +50,7 @@ export class StandardDispositionList extends BaseComponentController implements 
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GStandardDisp, StandardDispositionDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.standardDispositionListService.getListGridColumns(this.lang()), 
+            this.standardDispositionListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

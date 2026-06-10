@@ -20,7 +20,6 @@ public class SerialNumberSaveDTO {
     private Date dateConfirmed;
     private BigDecimal quantity;
     private long ipTransactPk;
-    private Long childNcsn;
 
     public SerialNumberSaveDTO(String serialNum, String mrpStatus, long ipTransactSn) {
         this.serialNum = serialNum;
@@ -159,13 +158,5 @@ public class SerialNumberSaveDTO {
 
     public void setIpTransactPk(long ipTransactPk) {
         this.ipTransactPk = ipTransactPk;
-    }
-
-    public Long getChildNcsn() {
-        return childNcsn;
-    }
-
-    public void setChildNcsn(Long childNcsn) {
-        this.childNcsn = childNcsn;
     }
 }

@@ -40,6 +40,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class IpMasterRelation extends IpMasterRelationCommonController implements OnInit, OnDestroy{
     ipMasterRelationService: IpMasterRelationService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: IpMasterRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -76,8 +77,8 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().IP_MASTER_RELATION);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].IP_MASTER_RELATION);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -115,7 +116,7 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
     }
 
     partNumberDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.domain.currentSelectedRecord.partNumber, this.lang().PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+        this.showInfoDrilldownFrom(this.domain.currentSelectedRecord.partNumber, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
     }
 
     showInfoDrilldownFrom(fieldData, caption: string, type) {

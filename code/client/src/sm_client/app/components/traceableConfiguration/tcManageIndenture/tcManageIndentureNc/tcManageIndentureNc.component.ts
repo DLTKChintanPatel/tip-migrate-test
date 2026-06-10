@@ -1,6 +1,6 @@
 
 'use strict';
-import { Component, OnInit, OnDestroy, AfterViewInit, ChangeDetectionStrategy, signal, viewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -22,20 +22,18 @@ import {Nonconform} from "src/sm_client/app/common/dataservice/domain/nonconform
         CommonModule,
         GridComponent,
         FormsModule
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
-})
+    ],})
 
 export class TcManageIndentureNcComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureNcService : TcManageIndentureNcService;
     domain : TraceableConfigurationDomain;
     gridContainer: string;
     gridGenericName: string;
-    gridConfig = signal<TipGridConfig<Nonconform> | null>(null);
+    gridConfig: TipGridConfig<Nonconform>;
     gridHelper: GridHelper;
-    traceableConfigNcList = signal<Nonconform[]>([]);
+    traceableConfigNcList: Nonconform[];
 
-    dataGrid = viewChild.required<GridComponent>(GridComponent);
+    @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(tcManageIndentureNcService : TcManageIndentureNcService,
                 traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService, protected router: Router) {
@@ -48,16 +46,16 @@ export class TcManageIndentureNcComponent extends TcManageIndentureCommmonContro
 
     ngOnInit(): void {
         super.onInit();
-        this.traceableConfigNcList.set([]);
+        this.traceableConfigNcList = [];
 
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.TC_MI_NC_LIST_GRID_CONTAINER;
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TC_MI_NC_LIST_GENERIC_NAME;
 
         if (this.domain.manageIndenturedListsData) {
-            this.traceableConfigNcList.set(this.domain.manageIndenturedListsData.ncList);
+            this.traceableConfigNcList = this.domain.manageIndenturedListsData.ncList;
         }
         this.subscribeToEventQueueService(this.domain, "tcManageIndentureRowChange", () => {
-            this.traceableConfigNcList.set(this.domain.manageIndenturedListsData.ncList);
+            this.traceableConfigNcList = this.domain.manageIndenturedListsData.ncList;
         });
     }
 
@@ -66,13 +64,13 @@ export class TcManageIndentureNcComponent extends TcManageIndentureCommmonContro
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid().getGridInstance());
-        this.gridConfig.set(this.getIpListGridConfig());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridConfig = this.getIpListGridConfig();
     }
 
     getIpListGridConfig () : TipGridConfig<Nonconform>{
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.tcManageIndentureNcService.getTcNcListGridColumns( this.lang() );
+        gridConfig.columns = this.tcManageIndentureNcService.getTcNcListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'

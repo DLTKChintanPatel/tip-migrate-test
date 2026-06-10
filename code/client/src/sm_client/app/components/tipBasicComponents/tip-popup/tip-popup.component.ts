@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, AfterViewInit, ViewChild, Output, EventEmitter, input } from "@angular/core";
+import { Component, OnInit, Input, AfterViewInit, ViewChild, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -57,15 +57,13 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
         DefectCodeFindFormComponent,
         CauseCodeFindFormComponent,
         PartNumberFindFormComponent,
-        PersonnelIdFindFormComponent,
-        JobCodeFindFormComponent,
         TipInfoDrilldownComponent,
         TipPopupUiElements,
         TipAttributeDirectivesModule,
         DxHtmlEditorModule
     ],})
 export class TipPopupComponent implements OnInit, AfterViewInit {
-    lang = input<any>();
+    @Input() lang: any;
     @Input() moduleType: any;
     @Input() tabName?: string;
     @Output() onOkClicked = new EventEmitter<popupOkClickType>();
@@ -230,9 +228,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         let popupElements: TipQaUiElement[] = this.extractSubElements(this.currentPopupInfo.elements);
         let excludeDateConversionElementId: TipQaUiElementId[] = ['ncConcProdPermitPopupReviewDate']
         if (this.currentPopupInfo.model) {
-            if (!params.businessUnit) {
-                params.businessUnit = this.record?.businessUnit || this.userData.businessUnit;
-            }
             popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, popupElements, excludeDateConversionElementId)];
         }
         // Add grid data if popup is configured to save grid data on OK
@@ -547,7 +542,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.auditGridContainer);
 
-        gridConfig.columns = popupInfo.getAuditGridColumns(this.lang());
+        gridConfig.columns = popupInfo.getAuditGridColumns(this.lang);
 		gridConfig.height = 500;
         gridConfig.scrolling = {
             "mode": "standard"
@@ -669,8 +664,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
          * if it exists in property file return value  else return key
          **/
         let translatedi18nPropertyValue = keyFori18nTranslation.trim();
-        if (this.lang()?.[translatedi18nPropertyValue]) {
-            translatedi18nPropertyValue = this.lang()?.[translatedi18nPropertyValue];
+        if (this.lang[translatedi18nPropertyValue]) {
+            translatedi18nPropertyValue = this.lang[translatedi18nPropertyValue];
         }
         return translatedi18nPropertyValue;
     }
@@ -737,13 +732,13 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             return firstValueFrom(this.angularDataService.getLoginIdList(params)).then(data => {
                 data = data.body;
                 if (data.message) {
-                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     return this.showWarningMessage(warningMessage).then(() => {
                         return false;
                     });
                 } else {
                     if (!data.loginIdList || data.loginIdList.length == 0) {
-                        let warningMessage = this.lang()?.['ENTER_VALID_RESPONSIBLE_FOR_DEFECT'].replace('%s%', ''+optionId);
+                        let warningMessage = this.lang['ENTER_VALID_RESPONSIBLE_FOR_DEFECT'].replace('%s%', ''+optionId);
                         return this.showWarningMessage(warningMessage).then(() => {
                             return false;
                         });
@@ -796,7 +791,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         let workCenterResp = this.currentPopupData["workCenterResp"];
         if(isNullOrEmpty(workCenterResp)){
             if (this.isRequired) {
-                let warningMessage = this.lang()?.['RESP_WORK_CENTER_NEEDS_TO_BE_POPULATED'];
+                let warningMessage = this.lang['RESP_WORK_CENTER_NEEDS_TO_BE_POPULATED'];
                 return this.showWarningMessage(warningMessage).then(() => {
                     return false;
                 });
@@ -813,13 +808,13 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             return firstValueFrom(this.angularDataService.findWorkCenterList(params)).then(data => {
                 data = data.body;
                 if (data.message) {
-                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     return this.showWarningMessage(warningMessage).then(() => {
                         return false;
                     });
                 } else {
                     if (!data.workCenterList || data.workCenterList.length == 0) {
-                        let warningMessage = this.lang()?.['ENTER_A_VALID_RESPONSIBLE_WORK_CENTER'];
+                        let warningMessage = this.lang['ENTER_A_VALID_RESPONSIBLE_WORK_CENTER'];
                         return this.showWarningMessage(warningMessage).then(() => {
                             return false;
                         });
@@ -1131,11 +1126,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 if (element.gridPopup.enableNavigation) {
                     element.gridPopup.selectedIndex = gridData.length > 0 ? 0 : -1;
                 }
-                // Force dx-data-grid to refresh when the popup is reopened — the grid
-                // component instance is reused (trackByIndex) and caches its previous
-                // data view; without this, stale rows from the previous CA record show
-                // until user triggers a refresh (e.g., by clicking Add).
-                element.dataGrid?.getGridInstance()?.refresh();
             }
         });
     }
@@ -1152,7 +1142,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     getGridConfig(element: TipQaUiElement): TipGridConfig<any> {
         let gridConfig = GridComponent.getGridDefaultConfig('gridContainer');
-        gridConfig.columns = element.gridPopup?.getGridColumns(this.lang()) || [];
+        gridConfig.columns = element.gridPopup?.getGridColumns(this.lang) || [];
         gridConfig.height = element.gridPopup?.height || 250;
         gridConfig.wordWrapEnabled = true;
         gridConfig.columnAutoWidth = true;
@@ -1566,8 +1556,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             }
         }
     }
-
-    trackByIndex = (i: number) => i;
 }
 
 export type TipPopupUiElement = {

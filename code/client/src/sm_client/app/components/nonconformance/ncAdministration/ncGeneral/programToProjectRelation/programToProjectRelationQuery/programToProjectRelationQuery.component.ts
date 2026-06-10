@@ -34,6 +34,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class ProgramToProjectRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     programToProjectRelationQueryService: ProgramToProjectRelationQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: ProgramToProjectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -50,6 +51,7 @@ export class ProgramToProjectRelationQuery extends BaseComponentController imple
         this.domain = programToProjectRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

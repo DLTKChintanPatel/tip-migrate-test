@@ -5,6 +5,6 @@ export interface GtFedSupplyClassRequestDTO extends BaseRequestDTO {
     fedSupplyClass?: string;
     fedSupplyClassDesc?: string;
     businessUnit?: string;
-    rstatus?: string;
+    status?: string;
     isNew?: boolean;
 }

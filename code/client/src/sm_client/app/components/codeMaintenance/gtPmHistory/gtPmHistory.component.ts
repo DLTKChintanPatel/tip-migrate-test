@@ -46,6 +46,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ]
 })
 export class GtPmHistory extends BaseComponentController implements OnInit, OnDestroy {
+    vari: any[];
     workCenterMRUValues: string[];
     record: QueryValues = {};
     reportType: ReportType = {};
@@ -109,7 +110,7 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
     }
     
     activate() {
-        this.reportType = { 'value': 'PDF', 'text': '{{vm.lang().PDF_FILE}}' };
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         if (this.userData.gtData) {
             this.record.gtype = this.userData.gtData.gtype;
             this.record.stockRoom = this.userData.gtData.stockRoom;
@@ -321,8 +322,8 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.lang().PDF_FILE },
-            { 'value': 'EXCEL', 'text': this.lang().EXCEL_FILE }
+            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
         ];
         return options;
     }

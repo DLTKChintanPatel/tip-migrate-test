@@ -35,6 +35,8 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
 
     loggedInUsersListService: LoggedInUsersListService;
     domain: LoggedInUsersDomain;
+    vari: any[];
+
     currentAvg:number;
     currentPeak:number;
     weekAvg:number;
@@ -56,6 +58,7 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
         
         this.loggedInUsersListService = loggedInUsersListService;
         this.domain = loggedInUsersDomain;
+        this.vari = this.tipSharedService.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -77,22 +80,22 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
     ngAfterViewInit(): void {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<LoggedInUsersList, LoggedInUsersDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.loggedInUsersListService.getLoggedInUsersColumns(this.lang()), 
+            this.loggedInUsersListService.getLoggedInUsersColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
     populateUserLicenseUsageCountObject() {
         this.userCountObjects = [
             {
-                fieldSetName: this.lang().TIPQA_LICENSE_USAGE,
+                fieldSetName: this.vari[0].TIPQA_LICENSE_USAGE,
                 userCntObj: {}
             },
             {
-                fieldSetName: this.lang().TIPSFE_LICENSE_USAGE,
+                fieldSetName: this.vari[0].TIPSFE_LICENSE_USAGE,
                 userCntObj: {}
             },
             {
-                fieldSetName: this.lang().READONLY_LICENSE_USAGE,
+                fieldSetName: this.vari[0].READONLY_LICENSE_USAGE,
                 userCntObj: {}
             }
     ];

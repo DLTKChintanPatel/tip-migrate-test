@@ -75,7 +75,7 @@ public class AgentScheduleExecutor implements Runnable {
     private final InterfaceDAO interfaceDAO;
 
     private static ConcurrentHashMap<String, Future<?>> threadMap = new ConcurrentHashMap<>();
-    private static volatile boolean alreadyInitialized = false;
+    private static boolean alreadyInitialized = false;
     @Autowired
     public AgentScheduleExecutor(
             InterfaceDAO interfaceDAO
@@ -163,10 +163,8 @@ public class AgentScheduleExecutor implements Runnable {
                 if (shouldSkipProcessing) {
                     logger.log(Level.DEBUG, "It has been decided to skip processing this agent : "+agent);
                     if (threadMap.containsKey(k)) {
-                        Future<?> future = threadMap.remove(k);
-                        if (future != null) {
-                            future.cancel(false);
-                        }
+                        threadMap.get(k).cancel(false);
+                        threadMap.remove(k);
                     }
                     continue;
                 }
@@ -224,9 +222,9 @@ public class AgentScheduleExecutor implements Runnable {
                     ScheduledFuture task = (ScheduledFuture) threadMap.get(k);
                     long maxDelayAllowedInSeconds = 60L * 5L;
 
-                    if (task != null && Math.abs(scheduleInfo.getLapse() - task.getDelay(scheduleInfo.getUnit())) > maxDelayAllowedInSeconds) {
+                    if (Math.abs(scheduleInfo.getLapse() - task.getDelay(scheduleInfo.getUnit())) > maxDelayAllowedInSeconds) {
+                        threadMap.get(k).cancel(false);
                         threadMap.remove(k);
-                        task.cancel(false);
                     } else {
                         continue;
                     }
@@ -249,10 +247,8 @@ public class AgentScheduleExecutor implements Runnable {
         if(threadMap != null && !threadMap.isEmpty()) {
             for (String agentsOfScheduleScope : threadMap.keySet()) {
                 if (!listOfAgentsToBeProcessed.contains(agentsOfScheduleScope)) {
-                    Future<?> future = threadMap.remove(agentsOfScheduleScope);
-                    if (future != null) {
-                        future.cancel(false);
-                    }
+                    threadMap.get(agentsOfScheduleScope).cancel(false);
+                    threadMap.remove(agentsOfScheduleScope);
                 }
             }
         }
@@ -263,10 +259,8 @@ public class AgentScheduleExecutor implements Runnable {
             return;
         }
         for (String agentInThreadMap : threadMap.keySet()) {
-            Future<?> future = threadMap.remove(agentInThreadMap);
-            if (future != null) {
-                future.cancel(false);
-            }
+            threadMap.get(agentInThreadMap).cancel(false);
+            threadMap.remove(agentInThreadMap);
         }
         return;
     }

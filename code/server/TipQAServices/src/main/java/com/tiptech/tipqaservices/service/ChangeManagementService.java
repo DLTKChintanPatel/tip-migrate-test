@@ -613,7 +613,7 @@ public class ChangeManagementService {
     private Date getDateToConsiderForEscalationByStatus(CmRecord cmRecord) {
         final EnumTypes.CM_RECORD_STATUS status = EnumTypes.CM_RECORD_STATUS.from(cmRecord.getCmStatus());
         return switch (status) {
-            case WP -> cmRecord.getCmExtension() != null ? cmRecord.getCmExtension() : cmRecord.getDueDate();
+            case WP -> cmRecord.getDueDate();
             default -> dateUtils.getCurrentBuTimeZoneDate(cmRecord.getBusinessUnit());
         };
     }
@@ -1438,14 +1438,6 @@ public class ChangeManagementService {
                 response.setMessage("CM_TASK_PLAN_COMPLETION_FAILED_MSG");
                 continue;
             }
-            
-            // Bug 2555762 fix: Authorization check for reopening tasks
-            // Prevent unauthorized users from reopening tasks when restrictTaskCompletion is enabled
-            if("T".equals(taskPlanFromReq.getTaskReopening()) && !taskCanBeCompleted){
-                responseTaskPlanList.add(taskPlanToSave);
-                response.setMessage("CM_TASK_PLAN_COMPLETION_FAILED_MSG");
-                continue;
-            }
 
             if (!isNull(taskPlanToSave.getDateCompleted()) && !taskPlanToSave.getPercentComplete().equals(new BigDecimal(100)) && taskCanBeCompleted) {
                 taskPlanToSave.setPercentComplete(BigDecimal.valueOf(100));
@@ -1510,9 +1502,8 @@ public class ChangeManagementService {
             taskPlanFromReq.setCompletedBy(loginId);
         }
 
-        // Bug 2555762 fix: Clear completed date and completed by field on reopening
-        // Only allow reopening if user has authorization (mirrors completing logic above)
-        if ("T".equals(taskPlanFromReq.getTaskReopening()) && taskCanBeCompleted) {
+        // Clear completed date and completed by field on reopening
+        if ("T".equals(taskPlanFromReq.getTaskReopening())) {
             taskPlanFromReq.setCompletedBy(null);
             taskPlanFromReq.setDateCompleted(null);
             taskPlanFromReq.setLastEscLoginid(null);

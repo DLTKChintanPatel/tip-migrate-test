@@ -6,18 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 
 import java.util.List;
-import java.util.Set;
 
 /**
  *
  * @author rafiul
  */
-@JsonIgnoreProperties(ignoreUnknown = true)
 public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
     private TcmInventory inventory;
     private boolean commentUpdated;
@@ -33,8 +29,6 @@ public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
     private Boolean updateQtySn;
     private String reasonCode;
     private String reasonForAdjustmentText;
-    @JsonIgnore
-    private Set<String> inventoryPresentFields;
 
 
     public TCMInventorySaveOrUpdateRequestDTO() {
@@ -157,13 +151,5 @@ public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
     
     public void setReasonForAdjustmentText(String reasonForAdjustmentText) {
         this.reasonForAdjustmentText = reasonForAdjustmentText;
-    }
-
-    public Set<String> getInventoryPresentFields() {
-        return inventoryPresentFields;
-    }
-
-    public void setInventoryPresentFields(Set<String> inventoryPresentFields) {
-        this.inventoryPresentFields = inventoryPresentFields;
     }
 }

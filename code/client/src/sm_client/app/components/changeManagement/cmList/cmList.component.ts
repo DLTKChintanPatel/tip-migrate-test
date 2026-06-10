@@ -23,7 +23,6 @@ import { ChangeManagementDomain } from "../changeManagement.domain";
 import { storeState } from "src/sm_client/app/utils/tipUtils";
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { CommonModule } from '@angular/common';
-import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 export interface CmProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
@@ -116,12 +115,13 @@ export class CmListComponent extends ChangemanagementCommonController implements
 
     ngAfterViewInit(): void {
         this.cmListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.cmListGridContainer, this.cmListGenericName, this.cmListGrid.getGridInstance());
-        if (isObjectNullOrEmpty(this.lang())) {
-            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.cmListGridConfig = this.getListGridConfig();
-            });
+        if (this.vari) {
+            this.cmListGridConfig = this.getListGridConfig(this.vari);
         } else {
-            this.cmListGridConfig = this.getListGridConfig();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
+                this.cmListGridConfig = this.getListGridConfig(this.vari);
+            });
         }
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         if (this.passedQuery) {
@@ -154,10 +154,10 @@ export class CmListComponent extends ChangemanagementCommonController implements
         } );
     }
  
-    getListGridConfig(): TipGridConfig<CmListResultDTO> {
+    getListGridConfig(vari): TipGridConfig<CmListResultDTO> {
         let self: CmListComponent = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.cmListGridContainer, true);
-        gridConfig.columns = this.cmListService.getListGridColumns(this.lang());
+        gridConfig.columns = this.cmListService.getListGridColumns(vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.selection = {
             "mode": 'multiple'
@@ -270,8 +270,8 @@ export class CmListComponent extends ChangemanagementCommonController implements
         };
         gridConfig.stateStoring = this.cmListGridHelper.initGridStateStoring(this.domain.getGridSettings());
         gridConfig.toolbar = this.cmListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
        
         return gridConfig;
     }
@@ -412,9 +412,9 @@ export class CmListComponent extends ChangemanagementCommonController implements
 
     buildAdditionalGridColumns() {
         let dataGrid = this.cmListGrid.getGridInstance();
-        let columns = this.cmListService.getListGridColumns(this.lang());
+        let columns = this.cmListService.getListGridColumns(this.vari[0]);
 
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.originalCmGridData, columns, []);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.originalCmGridData, columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }
@@ -442,9 +442,9 @@ export class CmListComponent extends ChangemanagementCommonController implements
 
     addOrRemoveDetailColumns(self): void {
         let dataGrid = this.cmListGrid.getGridInstance();
-        let columns = self.cmListService.getListGridColumns(self.lang());
+        let columns = self.cmListService.getListGridColumns(self.vari[0]);
         if (this.domain.showDetail) {
-            columns = columns.concat(self.cmListService.getDetailColumns(self.lang()));
+            columns = columns.concat(self.cmListService.getDetailColumns(self.vari[0]));
         }
 
         let state = dataGrid.state();

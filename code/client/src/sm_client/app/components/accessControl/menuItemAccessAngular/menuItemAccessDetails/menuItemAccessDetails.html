@@ -1,0 +1,123 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
+    <div class="row">
+        <div class="col-md-2">
+            <button id='menuItemAccessDetailsButton1' (click)="openModuleSetup()" class="btn">{{vari[0].MODULE_SETUP}}</button>
+        </div>
+        <div class="col-md-3">
+            <div class="row">
+                <div class="col-md-4">
+                    <button id='menuItemAccessDetailsButton2' class="btn" [disabled]="domain.viewOnlyUser" (click)="setDefaultAccessType()">{{vari[0].DEFAULT_ALL}}</button>
+                </div>
+                <div class="col-md-7">
+                    <select id='menuItemAccessDetailsDropdown1' class="form-control" [(ngModel)]="defaultAccessType" [disabled]="domain.viewOnlyUser" >
+                    <option *ngFor="let accessType of accessTypeOptions" [value]="accessType.id">{{accessType.name}}</option></select>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <button id='menuItemAccessDetailsButton3' class="btn" [disabled]="!domain.accessTypeChanged || domain.viewOnlyUser" (click)="saveMenuItemAccessList()">{{vari[0].SAVE}}</button>
+            <button id='menuItemAccessDetailsButton4' class="btn" [disabled]="!domain.accessTypeChanged || domain.viewOnlyUser" (click)="confirmCancelChanges()">{{vari[0].CANCEL}}</button>
+        </div>
+        <div class="col-md-4">
+            <button id='menuItemAccessDetailsButton5' class="btn" title="Beginning" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='menuItemAccessDetailsButton6' class="btn" title="Back" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='menuItemAccessDetailsButton7' class="btn" title="Forward" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='menuItemAccessDetailsButton8' class="btn" title="End" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        </div>
+    </div>
+    <p></p>
+    <tip-grid
+        [gridContainer]="menuItemAccessListGridContainer"
+        [gridConfig]="menuItemAccessListGridConfig"
+        [results]="menuItemAccessGridData"
+        [stateGenericName]="menuItemAccessListGenericName"
+        [lang]="vari[0]">
+    </tip-grid>
+</div>
+
+<!-- Memu Item Access Report Print -->
+<div class="modal" #MenuItemAccessReportModal id="MenuItemAccessReportModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button id='menuItemAccessDetailsButton9' type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vari[0].MENU_ITEM_ACCESS_REPORT}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}
+                                        <input id='menuItemAccessDetails1' type="checkbox"
+                                            [(ngModel)]="showSqlQueryOnReport"/>
+                                        </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='menuItemAccessDetailsButton10' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='menuItemAccessDetailsButton11' type="button" class="btn btn-primary" (click)="downloadMenuItemAccessReport()"><i
+                        class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-download-file [vari]="vari"></tip-download-file>
+
+<access-control-module lang="vari[0]" *ngIf = 'accessControlModule.componentLoaded' ></access-control-module>
+<adv-product-quality-module lang="vari[0]" *ngIf = 'advProductQualityModule.componentLoaded' ></adv-product-quality-module>
+<audit-management-Module lang="vari[0]" *ngIf = 'auditManagementModule.componentLoaded'></audit-management-Module>
+<corrective-action-module lang="vari[0]" *ngIf = 'correctiveActionModule.componentLoaded'></corrective-action-module>
+<document-management-module lang="vari[0]" *ngIf = 'documentManagementModule.componentLoaded'></document-management-module>
+<failure-mode-effects-module lang="vari[0]" *ngIf = 'failureModeEffectsModule.componentLoaded'></failure-mode-effects-module>
+<gage-and-tool-module lang="vari[0]" *ngIf = 'gageAndToolModule.componentLoaded'></gage-and-tool-module>
+<in-process-inspection-module lang="vari[0]" *ngIf = 'inProcessInspectionModule.componentLoaded'></in-process-inspection-module>
+<master-data-module lang="vari[0]" *ngIf = 'masterDataModule.componentLoaded'></master-data-module>
+<non-conformance-module lang="vari[0]" *ngIf = 'nonConformanceModule.componentLoaded'></non-conformance-module>
+<serial-number-module lang="vari[0]" *ngIf = 'serialNumberModule.componentLoaded'></serial-number-module>
+
+<receiving-inspection-module lang="vari[0]" *ngIf = 'receivingInspectionModule.componentLoaded'></receiving-inspection-module>
+
+<complaint-handling-module lang="vari[0]" *ngIf = 'complaintHandlingModule.componentLoaded'></complaint-handling-module>
+<change-management-module lang="vari[0]" *ngIf = 'changeManagementModule.componentLoaded'></change-management-module>
+<training-management-module lang="vari[0]" *ngIf="trainingManagementModule.componentLoaded"></training-management-module>
+<temperature-controlled-inventory-module lang="vari[0]" *ngIf="temperatureControlledInventoryModule.componentLoaded"></temperature-controlled-inventory-module>
+<supplier-rating-module lang="vari[0]" *ngIf="supplierRatingModule.componentLoaded"></supplier-rating-module>
+<statistical-process-control-module lang="vari[0]" *ngIf="statisticalProcessControlModule.componentLoaded"></statistical-process-control-module>
+
+<risk-management-module lang="vari[0]" *ngIf="riskManagementModule.componentLoaded" ></risk-management-module>
+<shop-floor-execution-module lang="vari[0]" *ngIf="shopFloorExecutionModule.componentLoaded" ></shop-floor-execution-module>
+
+<!--
+<adv-product-quality-module lang="vari[0]" ></adv-product-quality-module>
+-->
+<!-- TODO: Need to add the module setup components when they are migrated. -->
+<!-- <accesscontrolmodule lang="vari[0]" pagescope="vm"></accesscontrolmodule>
+<nonconformancemodule lang="vari[0]" pagescope="vm"></nonconformancemodule>
+<receivinginspectionmodule lang="vari[0]" pagescope="vm"></receivinginspectionmodule>
+<correctiveactionmodule lang="vari[0]" pagescope="vm"></correctiveactionmodule>
+<complainthandlingmodule lang="vari[0]" pagescope="vm"></complainthandlingmodule>
+<auditmanagementmodule lang="vari[0]" pagescope="vm"></auditmanagementmodule>
+<documentmanagementmodule lang="vari[0]" pagescope="vm"></documentmanagementmodule>
+<supplierratingmodule lang="vari[0]" pagescope="vm"></supplierratingmodule>
+<trainingmanagementmodule lang="vari[0]" pagescope="vm"></trainingmanagementmodule>
+<serialnumbermodulesetup lang="vari[0]" pagescope="vm"></serialnumbermodulesetup>
+<inprocessinspectionmodule lang="vari[0]" pagescope="vm"></inprocessinspectionmodule>
+<statisticalprocesscontrolmodule lang="vari[0]" pagescope="vm"></statisticalprocesscontrolmodule>
+<gageandtoolmodule lang="vari[0]" pagescope="vm"></gageandtoolmodule>
+<shopfloorexecutionmodule lang="vari[0]" pagescope="vm"></shopfloorexecutionmodule>
+<temperaturecontrolledinventorymodulesetup lang="vari[0]" pagescope="vm"></temperaturecontrolledinventorymodulesetup>
+<masterdatamodule lang="vari[0]" pagescope="vm"></masterdatamodule>
+<advproductqualitymodule lang="vari[0]" pagescope="vm"></advproductqualitymodule>
+<riskmanagementmodule lang="vari[0]" pagescope="vm"></riskmanagementmodule>
+<failuremodeeffectsmodule lang="vari[0]" pagescope="vm"></failuremodeeffectsmodule>
+<changemanagementmodule lang="vari[0]" pagescope="vm"></changemanagementmodule> -->

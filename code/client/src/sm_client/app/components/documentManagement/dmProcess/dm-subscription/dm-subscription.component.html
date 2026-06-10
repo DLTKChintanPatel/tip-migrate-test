@@ -1,7 +1,9 @@
+<!-- --ignore-html-conversion -->
+<!-- DM Subscription Prompt -->
 <tip-process-subscription
-    [lang]="lang()"
+    [vari]="vari"
     [dataSource]="dmProcessSubscriptionDataSource"
-    [headerTitle]="lang().DM_SUBSCRIPTIONS"
+    [headerTitle]="vari[0].DM_SUBSCRIPTIONS"
     [gridContainer]="dmSubscriptionGridContainer"
     [gridGenericName]="dmSubscriptionGridGenericName"
     loginIdFieldName="loginId"

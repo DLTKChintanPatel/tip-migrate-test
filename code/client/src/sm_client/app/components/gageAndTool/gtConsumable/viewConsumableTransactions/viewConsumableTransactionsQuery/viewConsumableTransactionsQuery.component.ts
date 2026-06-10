@@ -39,6 +39,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class ViewConsumableTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
     viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: ViewConsumableTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -57,6 +58,7 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
         this.domain = viewConsumableTransactionsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

@@ -2757,8 +2757,7 @@ export enum DOMAIN_EVENT_TYPES {
     RECORD_CHANGED = "RECORD_CHANGED",
     CREATE_RECORD = "CREATE_RECORD",
     CANCEL_CHANGES = "CANCEL_CHANGES",
-    SAVE_CHANGES = "SAVE_CHANGES",
-    GRID_DATA_CHANGED = "GRID_DATA_CHANGED"
+    SAVE_CHANGES = "SAVE_CHANGES"
 }
 
 export enum INFO_DRILLDOWN_TYPE {
@@ -2863,11 +2862,11 @@ export enum MODULE_NAME {
   FME = 'FME',
   RSK = 'RSK',
   CM = 'CM',
-  WO = 'WO',
   SN = 'SN',
   OP = 'OP',
   RO = 'RO',
-  MFG = 'MFG'
+  MFG = 'MFG',
+  WO = 'WO'
 }
 
 export enum LOCAL_STORAGE_KEYS {

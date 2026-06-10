@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild, effect } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
@@ -29,7 +29,6 @@ import { ApqActionHistoryService } from "./apqActionHistory.svc";
 @Component({
     selector: 'apq-action-history',
     templateUrl: './apqActionHistory.html',
-    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [
         CommonModule,
@@ -44,25 +43,19 @@ import { ApqActionHistoryService } from "./apqActionHistory.svc";
 export class ApqActionHistoryComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqActionHistoryGridContainer: string;
     apqActionHistoryGenericName: string;
-
-    // ✨ SIGNALS: Main data
-    apqActionHistoryData = signal<ApqAging[]>([]);
-    apqRecord = signal<ExtendedApqRecord>({} as ExtendedApqRecord);
-    apqActionHistoryGridConfig = signal<TipGridConfig<ApqAging>>(null);
-    currentActionHistoryComments = signal<string>('');
-
-    // Regular properties
+    apqActionHistoryData: ApqAging[];
     apqActionHistoryGridHelper: GridHelper;
+    @ViewChild(GridComponent) apqActionHistoryGrid: GridComponent;
+    @ViewChild(DxHtmlEditorComponent) commentHtmlEditor: DxHtmlEditorComponent;
+    apqActionHistoryGridConfig: TipGridConfig<ApqAging>;
+    apqRecord: ExtendedApqRecord;
     departmentMap: Map<string, string>;
+    currentActionHistoryComments: string;
     commentsAttachSettings: TipAttachmentSettings;
-
-    // ✨ NEW: viewChild() signals
-    apqActionHistoryGrid = viewChild.required<GridComponent>(GridComponent);
-    commentHtmlEditor = viewChild<DxHtmlEditorComponent>(DxHtmlEditorComponent);
-
-    // ✨ NEW: Lazy loaded child helper
-    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    infoDrillDownView = viewChild(TipInfoDrilldownComponent);
+    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDown.componentSetter(element);
+    }
     constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
@@ -71,21 +64,8 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
         super( 'apqActionHistory', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
         this.apqActionHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_ACTION_HISTORY_GRID_CONTAINER;
         this.apqActionHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_ACTION_HISTORY_GENERIC_NAME;
-        this.apqActionHistoryData.set([]);
+        this.apqActionHistoryData = [];
         this.departmentMap = new Map();
-        this.setupLazyLoadedComponentEffects();
-    }
-
-    /**
-     * Setup effects to sync lazy-loaded child components when they become available
-     */
-    private setupLazyLoadedComponentEffects(): void {
-        effect(() => {
-            const component = this.infoDrillDownView();
-            if (component) {
-                this.infoDrillDown.componentSetter(component);
-            }
-        });
     }
 
     ngOnInit(): void {
@@ -101,30 +81,30 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
     }
 
     ngAfterViewInit(): void {
-        this.apqActionHistoryGridHelper = new GridHelper(this.angularDataService, this.apqActionHistoryGridContainer, this.apqActionHistoryGenericName, this.apqActionHistoryGrid().getGridInstance());
-        this.apqActionHistoryGridConfig.set(this.getActionHistoryGridConfig());
+        this.apqActionHistoryGridHelper = new GridHelper(this.angularDataService, this.apqActionHistoryGridContainer, this.apqActionHistoryGenericName, this.apqActionHistoryGrid.getGridInstance());
+        this.apqActionHistoryGridConfig = this.getActionHistoryGridConfig();
         this.setEditorConfig();
 
         this.activate();
     }
 
     activate() {
-        this.apqRecord.set(this.domain.getApqRecord());
-        if (this.apqRecord() && this.apqRecord().apqsn) {
-            let dataGrid = this.apqActionHistoryGrid()?.getGridInstance();
+        this.apqRecord = this.domain.getApqRecord();
+        if (this.apqRecord && this.apqRecord.apqsn) {
+            let dataGrid = this.apqActionHistoryGrid?.getGridInstance();
             if (dataGrid) {
                 let selectedKeys = dataGrid.getSelectedRowKeys();
                 dataGrid.deselectRows(selectedKeys);
             }
             const params: ApqActionHistoryListRequestDTO = {
-                "apqsn":        this.apqRecord().apqsn,
+                "apqsn":        this.apqRecord.apqsn,
                 "businessUnit": this.userData.businessUnit
             };
             this.apqActionHistoryService.getApqActionHistoryList(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.apqActionHistoryData.set(data.apqAgingList ? data.apqAgingList : []);
+                    this.apqActionHistoryData = data.apqAgingList ? data.apqAgingList : [];
                 }
             });
             if (this.departmentMap.size < 1) {
@@ -142,21 +122,21 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
                 });
             }
         } else {
-            this.apqActionHistoryData.set([]);
-            this.currentActionHistoryComments.set("");
+            this.apqActionHistoryData = [];
+            this.currentActionHistoryComments = "";
         }
     }
 
     getActionHistoryGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.apqActionHistoryGridContainer);
-        gridConfig.columns = this.apqActionHistoryService.getActionHistoryGridColumns(this.lang(), this.departmentMap);
+        gridConfig.columns = this.apqActionHistoryService.getActionHistoryGridColumns(this.vari[0], this.departmentMap);
         gridConfig.scrolling = {
             "mode": "standard"
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            if (this.apqActionHistoryData() && this.apqActionHistoryData().length > 0) {
+            if (this.apqActionHistoryData && this.apqActionHistoryData.length > 0) {
                 let dataGrid = e.component;
                 if (dataGrid) {
                     let keys = dataGrid.getSelectedRowKeys();
@@ -178,7 +158,7 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
     }
 
     setActionHistoryComments(mtsn) {
-        this.currentActionHistoryComments.set("");
+        this.currentActionHistoryComments = "";
         if (mtsn > 0) {
             let params: MemoRequestDTO = {
                 "mtsn":         mtsn,
@@ -190,7 +170,7 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.currentActionHistoryComments.set(data.text);
+                    this.currentActionHistoryComments = data.text;
                 }
             });
         }
@@ -230,6 +210,6 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.commentHtmlEditor(), editorConfig);
+        setHtmlConfigToComponent(this.commentHtmlEditor, editorConfig);
     }
 }

@@ -119,14 +119,12 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -835,8 +833,6 @@ public class InterfaceToTipQaDataService {
         if(ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE )) {
             poolSize = Integer.min(5, poolSize);
         }
-        int awaitTerminationSeconds = Integer.parseInt(isNullorEmpty(PropertyUtil.getSystemPropertiesValue("BOM_AWAIT_TERMINATION_SECONDS")) ?
-                        "1800" : PropertyUtil.getSystemPropertiesValue("BOM_AWAIT_TERMINATION_SECONDS"));
         ExecutorService executorService = Executors.newFixedThreadPool(poolSize);
 
         // List to hold the tasks
@@ -886,11 +882,6 @@ public class InterfaceToTipQaDataService {
             logExceptionForAgent(e, agentLogExceptionPrefix + (isErrorFromBOMLower.get()? "Error in BOM Lower: ":""), uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
             executorService.shutdown();
-            try {
-                executorService.awaitTermination(awaitTerminationSeconds, TimeUnit.SECONDS);
-            } catch (InterruptedException ie) {
-                Thread.currentThread().interrupt();
-            }
             if(!isWOSubAgent) {
                 agentLog.pushAgentLog(logs, true);
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentRecordType);
@@ -1141,19 +1132,17 @@ public class InterfaceToTipQaDataService {
         if(isWOSubAgent) {
             woBomRecordCount.getAndAdd(stgBomLowers.size());
         }
-        Map<String, GItemMaster> itemMasterCache = new HashMap<>();
         for (StgBomLower stgBomlower : stgBomLowers) {
             uniqueIdentifier = "BOM Lower record - Lower Id: " + stgBomlower.getBomLowerId();
-
+    
             Long hostItemId = null;
             errorMessage = null;
             if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agentInfo.getMrpType()) ||
                         EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())) {
                 hostItemId = 0L;
             }
-
-            GItemMaster itemMasterForBom = itemMasterCache.computeIfAbsent(
-                    stgBomlower.getLlPartNumber(), partNum -> itemDAO.getItemMaster(partNum, businessUnitList));
+            
+            GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), businessUnitList);
     
             if (itemMasterForBom == null) {
                 String missingPartNumber = "Part Number " + stgBomlower.getLlPartNumber() + " is missing";
@@ -1469,8 +1458,7 @@ public class InterfaceToTipQaDataService {
             for (Map.Entry<String, SnBomLower> entry : snBomLowerObjectMap.entrySet()) {
                 snBomLower = entry.getValue();
                 uniqueIdentifier = "BOM Lower - Lower Id: " + snBomLower.getLlsn();
-                Integer numberOfLowerToAddRaw = snBomLowerCountMap.get(entry.getKey());
-                int numberOfLowerToAdd = numberOfLowerToAddRaw != null ? numberOfLowerToAddRaw : 0;
+                int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
                 if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
                     if (explodeBomForDeltekMap.containsKey(entry.getKey())
                                 && "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber())) {
@@ -2724,7 +2712,7 @@ public class InterfaceToTipQaDataService {
                         itemMaster.setCustomerReportable("F");
                     } else {
                         String[] defaultProperties = {"traceByHeatCode", "traceByTraceCode", "autoGenSerialNumber"
-                                , "itemCfeGfe", "traceByUid", "traceByWorkOrder", "configurationRequired",
+                                , "itemCfeGfe", "proprietary", "traceByUid", "traceByWorkOrder", "configurationRequired",
                                 "timeControlledItem", "softwareRequired", "hazmatControlled",
                                "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
                                 "externallyManaged"};
@@ -2748,6 +2736,7 @@ public class InterfaceToTipQaDataService {
                     }
                     itemMaster.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     itemMaster.setDateModified(dateUtils.getCurrentUTCDate());
+                    itemMaster.setDesignAuthority("F");
                     itemMaster.setReceivingOpportunityCount(1L);
 
                     try {
@@ -3645,10 +3634,10 @@ public class InterfaceToTipQaDataService {
                         countReceiverRecord = stgWoPickListDAO.referentialTraceabilityCount(
                                 stgWoPickList.getBusinessUnit(), stgWoPickList.getComponent(),
                                 stgWoPickList.getBatchLotCode());
-                        List<String> lotControlledHeatCodes = stgWoPickListDAO.getLotControlledHeatCode(
+                        List<Object[]> lotControlledHeatCodes = stgWoPickListDAO.getLotControlledHeatCode(
                                 stgWoPickList.getComponent(), stgWoPickList.getBatchLotCode(), businessUnit);
-                        for (String heatCode : lotControlledHeatCodes) {
-                            heatCodes.add(heatCode);
+                        for (Object[] heatCode : lotControlledHeatCodes) {
+                            heatCodes.add((String) heatCode[0]);
                         }
                     }
                 }
@@ -3964,7 +3953,7 @@ public class InterfaceToTipQaDataService {
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
-                shopFloorService.saveOperationStepWithCustomData(gWorkOrderOperationSteps, false);
+                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
             if(includedSteps < totalSteps) {
                 logger.debug("TFS-2093935: WO {} date filtering: included {}/{} routing steps",
@@ -4004,7 +3993,7 @@ public class InterfaceToTipQaDataService {
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
-                shopFloorService.saveOperationStepWithCustomData(gWorkOrderOperationSteps, false);
+                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
         }
     }
@@ -5094,13 +5083,8 @@ public class InterfaceToTipQaDataService {
                             stgVendorDAO.saveVendorSites(stgSites, false, logId, agentInfo, logs);
                             continue;
                         }
-                        // Bug 2688761: match the existing G row by hostSiteId (Oracle's stable
-                        // VENDOR_SITE_ID), not by siteCode. siteCode is what gets edited on the
-                        // Oracle "Address Name" field, so matching on it missed the existing G
-                        // row when SITE_CODE changed and the promotion inserted a duplicate.
-                        GVendorSites vendorSites = stgVendorDAO.getGVendorSitesByHostSiteId(
-                                businessUnit, stgSites.getvNumber(),
-                                stgSites.getSiteCode(), stgSites.getHostSiteId());
+                        GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgSites.getvNumber(),
+                                stgSites.getSiteCode(), false);
 
                         String supStatus = gVendor.getVStatus();
                         String origStatus = gVendor.getVStatus();
@@ -5116,14 +5100,7 @@ public class InterfaceToTipQaDataService {
                                     gVendor.getSrCategory());
                         }
     
-                        // Bug 2688750: a brand-new vendor site is not an "address change".
-                        // checkVendorSiteFieldChange compares an empty GVendorSites against the
-                        // staged values, so every null->value reads as changed and a new site is
-                        // wrongly flagged as an address change. With MOD_SUP_STAT_CHNG = T that
-                        // triggered an unapproved SR_STAT_CHANGE row, so the site appeared in
-                        // SM > Supplier Master > Status Update automatically (10.19 required the
-                        // user to add it manually). Only treat existing sites as address changes.
-                        boolean addressChanged = !newRecord && checkVendorSiteFieldChange(vendorSites, stgSites);
+                        boolean addressChanged = checkVendorSiteFieldChange(vendorSites, stgSites);
                         boolean updateSrStatChng = modSupStatChng && addressChanged;
                         
                         if (updateSrStatChng) {
@@ -6420,7 +6397,6 @@ public class InterfaceToTipQaDataService {
                         propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                                 Arrays.stream(stgOnlyProperties)).toArray(String[]::new);
                     } else {
-                        long oldRevision = gOperation.getRevision();
                         gOperation.setRevision(gOperation.getRevision() + 1L);
                         String[] defaultProperties = {"reqSfeWitness", "setRouteCode", "setDefectPopupSn",
                         "setAppliesToIp", "setAppliesToRouting", "setAppliesToNc", "setAppliesToSpc", "setSnPopupType"
@@ -6451,31 +6427,9 @@ public class InterfaceToTipQaDataService {
                     gOperation.setHostOrganization(stgOperation.getHostOrganization());
                     gOperation.setOperationDesc(stgOperation.getOperationDesc());
 
-                    // Copy asset requirements from previous revision if updating existing operation
-                    List<OpCritRequiredTools> requiredToolsToSave = null;
-                    if (!newRecord) {
-                        long oldRevision = gOperation.getRevision() - 1L; // We just incremented it above
-                        List<OpCritRequiredTools> previousRevisionTools = gOperationDAO.getOpCriteriaReqToolList(
-                            gOperation.getOperationCode(),
-                            oldRevision,
-                            gOperation.getBusinessUnit(),
-                            gOperation.getPlanNumber(),
-                            gOperation.getPlanRevision()
-                        );
-                        if(previousRevisionTools != null && !previousRevisionTools.isEmpty()) {
-                            requiredToolsToSave = new ArrayList<>();
-                            for(OpCritRequiredTools oldTool : previousRevisionTools) {
-                                OpCritRequiredTools newTool = new OpCritRequiredTools();
-                                newTool.setAssetName(oldTool.getAssetName());
-                                newTool.setAssetType(oldTool.getAssetType());
-                                requiredToolsToSave.add(newTool);
-                            }
-                        }
-                    }
-
                     Boolean saveResult = true;
                     try {
-                        gOperationDAO.saveOrUpdateOperationCode(gOperation, newRecord, null, requiredToolsToSave);
+                        gOperationDAO.saveOrUpdateOperationCode(gOperation, newRecord, null, null);
                         if (newRecord) {
                             GOperationExt routingExt = gOperationDAO.getGRoutingExt(gOperation);
                             gOperationDAO.UpdateOperationCodePlanApprovalStatus(routingExt);
@@ -6967,7 +6921,6 @@ public class InterfaceToTipQaDataService {
             throw e;
         } finally {
             session.close();
-            sessionOra.close();
         }
     }
 
@@ -7068,7 +7021,6 @@ public class InterfaceToTipQaDataService {
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         Session sessionOra = sessionFactoryORA.openSession();
         Session session = sessionFactory.openSession();
-        try {
 
         String hostOrderNumber = interfaceTipQaToOracleDAO.getOriginalHostOrderNumber(sessionOra, stgReceiver.getHostOrderNumber());
 
@@ -7175,10 +7127,6 @@ public class InterfaceToTipQaDataService {
                     throw e;
                 }
             }
-        }
-        } finally {
-            session.close();
-            sessionOra.close();
         }
     }
 
@@ -7556,7 +7504,7 @@ public class InterfaceToTipQaDataService {
             if (!isNullorEmpty(stgReceiver.getWarehouse())) {
                 warehouseList = warehouseDAO.getWarehouse(stgReceiver.getWarehouse(), businessUnits);
             }
-            if(!isListNullOrEmpty(warehouseList) && !isNullorEmpty(warehouseList.get(0).getCountry())) {
+            if(warehouseList != null && !warehouseList.isEmpty() && !isNullorEmpty(warehouseList.get(0).getCountry())) {
                 riRecord.setCountry(warehouseList.get(0).getCountry());
             } else {
                 RiSetup riSetup = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());
@@ -7581,14 +7529,6 @@ public class InterfaceToTipQaDataService {
     }
 
     private void updateRiRecordDefaults(RiRecord riRecord, Map<String, String> defaultReceiverValues) {
-        // BUG FIX 2508965: Commented out dfltKeyRelVal logic for supplier, manufacturer, partNumber, and partFamily
-        // Per the RI Parameters label: "Substitute value to be used when supplier, manufacturer, part number or
-        // part family is not used IN A RELATION or either is null"
-        // "IN A RELATION" means this value should ONLY be applied to RI_MASTER (relation/template records),
-        // NOT to RI_RECORD (actual receiver/inspection records).
-        // Historically, this parameter was never intended to add N/A values to Receivers or Criteria.
-
-        /*
         String dfltKeyValue = defaultReceiverValues.get("dfltKeyValue");
         if(!isNullorEmpty(dfltKeyValue)) {
             if (isNullorEmpty(riRecord.getSupplier())) {
@@ -7607,7 +7547,6 @@ public class InterfaceToTipQaDataService {
                 riRecord.setPartFamily(dfltKeyValue);
             }
         }
-        */
 
         if(isNullorEmpty(riRecord.getPartGroup())) {
             riRecord.setPartGroup(defaultReceiverValues.get("partGroup"));
@@ -9091,11 +9030,6 @@ public class InterfaceToTipQaDataService {
             return;
         }
 
-        List<SnBomLower> availableNonRefDegLowers = itemDAO.getBomLower(snBomUpper.getUlsn(),
-                snBomUpper.getUlRev(), snBomUpper.getBusinessUnit()).stream()
-                .filter(data -> "N/A".equals(data.getLlRefDesignator()))
-                .collect(Collectors.toList());
-
         for (SnBomLower snBomLower : snBomLowers) {
             String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, snBomLower.getHostItemid(),
                     null, snBomLower);
@@ -9105,7 +9039,7 @@ public class InterfaceToTipQaDataService {
                         snBomLower.getHostItemid());
                 snBomLower.setUlRev(snBomUpper.getUlRev());
                 if (countMap.containsKey(countingKey) && countMap.get(countingKey) <= 0) {
-                    swapWithNonRefDegLLRecord(snBomUpper, previousUlRev, snBomLower, availableNonRefDegLowers);
+                    swapWithNonRefDegLLRecord(snBomUpper, previousUlRev, snBomLower);
                     continue;
                 }
                 stgBomDAO.saveOrUpdate(snBomLower);
@@ -9116,13 +9050,15 @@ public class InterfaceToTipQaDataService {
         }
     }
 
-    private void swapWithNonRefDegLLRecord(SnBomUpper snBomUpper, BigDecimal previousUlRev, SnBomLower snBomLower,
-                                           List<SnBomLower> availableNonRefDegLowers) {
+    private void swapWithNonRefDegLLRecord(SnBomUpper snBomUpper, BigDecimal previousUlRev, SnBomLower snBomLower) {
         if (snBomLower.getLlRefDesignator() != null && !"N/A".equals(snBomLower.getLlRefDesignator())) {
-            if (availableNonRefDegLowers.isEmpty()) {
+            List<SnBomLower> updatedNonRefDegSnBomLowerList = itemDAO.getBomLower(snBomUpper.getUlsn(),
+                    snBomUpper.getUlRev(), snBomUpper.getBusinessUnit()).stream().filter(
+                    data -> data.getLlRefDesignator().equals("N/A")).collect(Collectors.toList());
+            if (updatedNonRefDegSnBomLowerList.size() <= 0) {
                 return;
             }
-            SnBomLower updatedNonRefDegSnBomLower = availableNonRefDegLowers.remove(0);
+            SnBomLower updatedNonRefDegSnBomLower = updatedNonRefDegSnBomLowerList.get(0);
             updatedNonRefDegSnBomLower.setUlRev(previousUlRev);
             stgBomDAO.saveOrUpdate(updatedNonRefDegSnBomLower);
             stgBomDAO.saveOrUpdate(snBomLower);
@@ -11447,7 +11383,7 @@ stgSpecificCriteria.getSiteCode() : null,
             return true;
         }
 
-        BigDecimal receivedQuantity;
+        Long receivedQuantity;
         List<StgSerialNum> stgSerialNums;
 
         if("T".equals(stgReceiver.getIsSerialControlled()) || "T".equals(stgReceiver.getIsTraceableControlled())) {
@@ -11455,9 +11391,7 @@ stgSpecificCriteria.getSiteCode() : null,
             if(isNull(stgSerialNums) || stgSerialNums.isEmpty()) {
                 return false;
             } else if("T".equals(stgReceiver.getIsSerialControlled())) {
-                receivedQuantity = stgSerialNums.stream()
-                        .map(s -> s.getQuantity())
-                        .reduce(BigDecimal.ZERO, BigDecimal::add);
+                receivedQuantity = stgSerialNums.stream().mapToLong(s -> s.getQuantity().longValue()).sum();
             } else {
                 receivedQuantity = stgSerialNums.stream()
                         .filter(s -> !isNullorEmpty(s.getDateCode())
@@ -11465,10 +11399,9 @@ stgSpecificCriteria.getSiteCode() : null,
                                 || !isNullorEmpty(s.getHeatCode())
                                 || !isNullorEmpty(s.getTraceCode())
                                 || !isNull(s.getShelfLifeExpire()))
-                        .map(s -> s.getQuantity())
-                        .reduce(BigDecimal.ZERO, BigDecimal::add);
+                        .mapToLong(s -> s.getQuantity().longValue()).sum();
             }
-            return receivedQuantity.compareTo(stgReceiver.getLotQty()) == 0;
+            return receivedQuantity.equals(stgReceiver.getLotQty().longValue());
         }
         return true;
     }

@@ -9,8 +9,6 @@ public class FmeProcessreportHeaderContentDTO {
     private String businessUnit;
     private String assignedTo;
     private String createdBy;
-    private String fmeType;
-    private String fmeStyle;
 
     public String getFmeNumber() {
         return fmeNumber;
@@ -58,21 +56,5 @@ public class FmeProcessreportHeaderContentDTO {
 
     public void setCreatedBy(String createdBy) {
         this.createdBy = createdBy;
-    }
-
-    public String getFmeType() {
-        return fmeType;
-    }
-
-    public void setFmeType(String fmeType) {
-        this.fmeType = fmeType;
-    }
-
-    public String getFmeStyle() {
-        return fmeStyle;
-    }
-
-    public void setFmeStyle(String fmeStyle) {
-        this.fmeStyle = fmeStyle;
     }
 }

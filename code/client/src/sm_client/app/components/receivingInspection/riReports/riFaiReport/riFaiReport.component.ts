@@ -42,6 +42,8 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 export class RiFaiReport extends BaseComponentController implements OnInit, OnDestroy{
     riFaiReportService: RiFaiReportService;
     angularDataService: AngularDataService;
+    vari: any[];
+
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -70,6 +72,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.riFaiReportService = riFaiReportService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
         this.findFormLoaded = new Map();
@@ -88,7 +91,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
     }
     validateFaiDateRange() {
         if (this.firstDateFrom && this.firstDateTo && this.validateDateRange(this.firstDateFrom,this.firstDateTo) < 0) {
-            this.messageDialogBoxService.show(this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(() => {
                     $('#firstDateFrom').trigger('focus');
                 });

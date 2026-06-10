@@ -44,13 +44,13 @@ export class GtTypeCalibration extends  GtTypeCommonController implements OnInit
             } ];
             this.nmpOptions = [ {
                 "id":   'N',
-                "name": this.lang()['NMP_NO_MESSAGE']
+                "name": this.vari[0]['NMP_NO_MESSAGE']
             }, {
                 "id":   'M',
-                "name": this.lang()['NMP_MESSAGE']
+                "name": this.vari[0]['NMP_MESSAGE']
             }, {
                 "id":   'P',
-                "name": this.lang()['NMP_PREVENT']
+                "name": this.vari[0]['NMP_PREVENT']
             } ];
             this.cdbOptions = [ {
                 "id":   'I',

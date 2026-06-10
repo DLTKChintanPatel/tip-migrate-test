@@ -31,7 +31,7 @@
                     {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
                     {templateName: 'loginIdEditTemplate', template: loginIdEditTemplate},
                 ]"
-                [lang]="lang()">
+                [lang]="vari[0]">
             </tip-grid>
 
         </div>
@@ -56,6 +56,6 @@
 </ng-template>
 
 <tip-login-id-find-form
-    [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)" *ngIf="loginIdFindForm.componentLoaded">
+    [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)" *ngIf="loginIdFindForm.componentLoaded">
 </tip-login-id-find-form>
 

@@ -41,6 +41,7 @@ export class AmEscalationFormView extends BaseComponentController implements OnI
     navigationService: NavigationService;
     newAmEscalationRecord: any;
     record: AmEscalationDTO;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -94,7 +95,7 @@ export class AmEscalationFormView extends BaseComponentController implements OnI
                         this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
                         this.domain.clearFlags();
                     } else {
-                        let warningMessage = this.lang().UNABLE_TO_SAVE;
+                        let warningMessage = this.vari[0].UNABLE_TO_SAVE;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                         this.domain.clearFlags();
                         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CANCEL_CHANGES);
@@ -126,7 +127,7 @@ export class AmEscalationFormView extends BaseComponentController implements OnI
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -13,8 +13,7 @@ import java.math.BigDecimal;
  * @author Dhaivat
  */
 public class UpdateCriteriaRequestDTO {
-
-    private long amResultPk;
+    
     private long amsn;
     private long critSn;
     private String critCode;
@@ -30,14 +29,6 @@ public class UpdateCriteriaRequestDTO {
     private BigDecimal score;
     private String blankCritDesc;
     private long critCodeOrder;
-
-    public long getAmResultPk() {
-        return amResultPk;
-    }
-
-    public void setAmResultPk(long amResultPk) {
-        this.amResultPk = amResultPk;
-    }
 
     public long getAmsn() {
         return amsn;
@@ -162,8 +153,7 @@ public class UpdateCriteriaRequestDTO {
     @Override
     public String toString() {
         return "UpdateCriteriaRequestDTO{" +
-                "amResultPk=" + amResultPk +
-                ", amsn=" + amsn +
+                "amsn=" + amsn +
                 ", critSn=" + critSn +
                 ", critCode='" + critCode + '\'' +
                 ", passFailCode='" + passFailCode + '\'' +

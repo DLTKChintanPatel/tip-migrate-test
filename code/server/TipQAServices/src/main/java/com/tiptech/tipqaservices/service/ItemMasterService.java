@@ -336,16 +336,6 @@ public class ItemMasterService {
 
                 if(req.isIsCreating()){
                     if(hasValidSnBasedOnSNpattern(request, response)){
-                        // Bug 2690710: prevent self-lockout - block save of Proprietary-Restricted part
-                        // if saving user lacks ALLOW_PROPRIETARY_ATTACHMENTS in any active security group.
-                        // Mirrors the same gate the Item Master list query applies.
-                        if ("T".equalsIgnoreCase(request.getProprietary())
-                                && !securityDAO.checkSecurityGroupProprietary(
-                                        userInfo.getSecurityGroups(), "T", request.getBusinessUnit())) {
-                            response.setMessage("CANNOT_SAVE_PROPRIETARY_RESTRICTED_PART_NO_ACCESS");
-                            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-                            return response;
-                        }
                         BeanUtils.copyProperties(request, itemMasterRecord, PropertyHelper.getNullPropertyNames(request));
                         itemMasterRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         itemMasterRecord.setWhoModified(userInfo.getLoginId());
@@ -360,22 +350,7 @@ public class ItemMasterService {
                 }
                 else if(req.isIsUpdating()){
                     if(hasValidSnBasedOnSNpattern(request, response)){
-                        // Bug 2690710: prevent self-lockout - block save of Proprietary-Restricted part
-                        // if saving user lacks ALLOW_PROPRIETARY_ATTACHMENTS in any active security group.
-                        if ("T".equalsIgnoreCase(request.getProprietary())
-                                && !securityDAO.checkSecurityGroupProprietary(
-                                        userInfo.getSecurityGroups(), "T", request.getBusinessUnit())) {
-                            response.setMessage("CANNOT_SAVE_PROPRIETARY_RESTRICTED_PART_NO_ACCESS");
-                            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-                            return response;
-                        }
-                        // Bug 2707063: capture canonical revision from the DB-loaded record BEFORE BeanUtils
-                        // overwrites it with the (potentially stale) client value. Restoring it after the copy
-                        // prevents G_ITEM_MASTER_AUDIT duplicate-key errors when the client form holds a
-                        // revision behind the master row.
-                        long dbRevision = itemMasterRecord.getRevision();
                         BeanUtils.copyProperties(request, itemMasterRecord, PropertyHelper.getNullPropertyNames(request));
-                        itemMasterRecord.setRevision(dbRevision);
                         if (isNull(request.getAllowDupLlForQty())) {
                             itemMasterRecord.setAllowDupLlForQty(null);
                         }

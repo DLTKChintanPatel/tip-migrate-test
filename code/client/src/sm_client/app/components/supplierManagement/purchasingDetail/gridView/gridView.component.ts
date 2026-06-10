@@ -20,7 +20,6 @@ import { GRouteCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { PurchasingDetailListResponseDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailListResponseDTO.model";
 import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
 import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
-import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'grid-view',
@@ -39,6 +38,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     purchasingDetailService: PurchasingDetailService;
     fromName: string;
     selectMode : 'single' | 'multiple' | 'none';
@@ -70,6 +70,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
         this.purchasingDetailService = purchasingDetailService;
         this.fromName = tipSharedService.stateInfoService.getPreviousState();
         // TODO: Fix hlog usage - $log.info("previous state: " + this.fromName);
@@ -83,7 +84,9 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         this.routeCodeList = this.purchasingDetailService.routeCodeList;
         this.purchasingDetailService.multipleSelection = false;
         this.massUpdateDisabled = true;
-        
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
+            self.vari = self.angularDataService.returnLanguage();
+        });
         this.subscribeToEventQueueService(this.domain, 'RECORD_DELETED', () => {
             self.createMapSource();
         });
@@ -108,15 +111,17 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
 
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.purchaseGridGenericName, this.dataGrid.getGridInstance());
-        if (isObjectNullOrEmpty(this.lang())) {
-            this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                this.gridConfig = this.listGridConfig();
-            });
+        let self = this;
+        if (this.vari) {
+            this.gridConfig = this.listGridConfig(this.vari);
         } else {
-            this.gridConfig = this.listGridConfig();
+            this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
+                self.vari = self.angularDataService.returnLanguage();
+                self.gridConfig = self.listGridConfig(self.vari);
+            });
         }
         this.subscribeToEventQueueService(this.domain, 'PO_RECORD_CHANGED', () => {
-            this.changeSelectedRow();
+            self.changeSelectedRow();
         });
     }
 
@@ -127,10 +132,10 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         });
     }
 
-    listGridConfig() {
+    listGridConfig(vari) {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig['columns'] = this.gridViewService.getGridViewGridColumns(this.lang());
+        gridConfig['columns'] = this.gridViewService.getGridViewGridColumns(vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig.scrolling = {

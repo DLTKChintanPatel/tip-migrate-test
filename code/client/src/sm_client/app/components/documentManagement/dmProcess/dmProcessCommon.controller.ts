@@ -1,6 +1,5 @@
 import $log from 'hlog';
 import { Router } from '@angular/router';
-import { signal } from '@angular/core';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "./dmProcess.domain";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
@@ -71,31 +70,30 @@ export class DmProcessCommonController extends BaseComponentController {
     pwAdmin: DmPwadmin;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    adminDrawerView = signal<TipQaUiElement[]>([]);
-    refreshDataSource = signal<boolean>(false);
-    customElementData = signal<any>({});
+    adminDrawerView: TipQaUiElement[] = [];
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
+	customElementData: any;
     isFromUIConfiguration: boolean;
     goToApprovals: boolean;
     receiving: boolean;
     goingToStateWithoutSaving: string;
-    userAcceptedAllWarnings = signal<boolean>(false);
+    userAcceptedAllWarnings: boolean;
     focusId: string;
     assignToTemp: string;
     loginIdContainer: string;
-    screenIsViewOnly = signal<boolean>(false);
+    screenIsViewOnly: boolean;
     isRecordLockProcessing: boolean = false;
-    isLockWarningShowing: boolean = false;
 
-    constructor(name: string, public domain: DmProcessDomain, tipSharedService: TipSharedService, public dmProcessService: DmProcessService,
-        public notificationService: NotificationService, router: Router) {
+    constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, public dmProcessService: DmProcessService, public notificationService: NotificationService, protected router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
+        this.vari = this.angularDataService.returnLanguage();
 	    if (!this.domain.startMs) {
             this.domain.startMs = tipSharedService.angularDataService.getStartMs();
         }
+        this.notificationService = notificationService;
     }
 
     showWarningMessage(msg: string): Promise<string> {
@@ -107,9 +105,9 @@ export class DmProcessCommonController extends BaseComponentController {
             this.pwAdmin = this.domain.getPwadmin();
         }
         if ( (this.pwAdmin && this.pwAdmin.allowMarkObs == 'F') || disFlag) {
-            this.domain.obsoleteDis.set(true);
+            this.domain.obsoleteDis = true;
         } else if ( (this.pwAdmin && this.pwAdmin.allowMarkObs == 'T') && !disFlag) {
-            this.domain.obsoleteDis.set(false);
+            this.domain.obsoleteDis = false;
         }
     }
 
@@ -126,12 +124,12 @@ export class DmProcessCommonController extends BaseComponentController {
         return firstValueFrom(this.dmProcessService.recordLockStatus(params)).then(data => {
             if (data) {
                 if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data);
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data);
                     this.updateLockStatus(0, true);
                 } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data);
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data);
                     if (data.lockedInOtherSession === 'T') {
-                        return this.messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 return this.updateRecordLockWithNewSession("DM", dmsn).then(() => {
                                     return data;
@@ -148,7 +146,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     this.domain.recordLockStatusMessage = '';
                     this.updateLockStatus(0, false);
                     if(previouslock) {
-                        this.refreshSelectedRecord(false);
+                        this.refreshSelectedRecord();
                     }
                 }
                 return data;
@@ -169,7 +167,7 @@ export class DmProcessCommonController extends BaseComponentController {
             return firstValueFrom(this.dmProcessService.lockRecord(params)).then(data => {
                 if (data && data.lockStatus) {
                     if (data.lockStatus.lockedBy == this.userData.loginId) {
-                        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data.lockStatus);
+                        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data.lockStatus);
                         if (data.lockStatus.lockedInOtherSession === 'T') {
                             return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -185,7 +183,7 @@ export class DmProcessCommonController extends BaseComponentController {
                             this.updateLockStatus(lockSn, false);
                         }
                     } else {
-                        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data.lockStatus);
+                        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data.lockStatus);
                         this.updateLockStatus(0, true);
                     }
                     return data.lockStatus;
@@ -239,7 +237,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.defaultContacts.set([]);
+                    this.domain.defaultContacts = [];
                     if (data.contactList.length > 0) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
@@ -273,7 +271,9 @@ export class DmProcessCommonController extends BaseComponentController {
                 } else {
                     let newElementToAdd: TipQaUiElement = {};
                     newElementToAdd = this.prepareElementToDisplay(selectedElements[i]);
-                    this.adminDrawerView.update(arr => [...arr, newElementToAdd]);
+                    if (this.adminDrawerView) {
+                        this.adminDrawerView.push(newElementToAdd);
+                    }
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
@@ -285,17 +285,16 @@ export class DmProcessCommonController extends BaseComponentController {
 
     /**Load custom element in screen */
     loadCustomElements(): Promise<void> {
-        const dmData = this.domain.dmData();
         let params: CustomElementGetRequestDTO = {
-            "moduleFk":     ((dmData.dmType) ? dmData.dmType.dmTypePk : 0),
-            "moduleRev":    ((dmData.dmType.revision ) ? dmData.dmType.revision : 1),
-            "moduleSn":     dmData.dmRecord ? dmData.dmRecord.dmsn : 0,
-            "businessUnit": dmData.dmRecord.businessUnit ? dmData.dmRecord.businessUnit : this.userData.businessUnit,
+            "moduleFk":     ((this.domain.dmData.dmType) ? this.domain.dmData.dmType.dmTypePk : 0),
+            "moduleRev":    ((this.domain.dmData.dmType.revision ) ? this.domain.dmData.dmType.revision : 1),
+            "moduleSn":     this.domain.dmData.dmRecord ? this.domain.dmData.dmRecord.dmsn : 0,
+            "businessUnit": this.domain.dmData.dmRecord.businessUnit ? this.domain.dmData.dmRecord.businessUnit : this.userData.businessUnit,
             "screenName":   this.name,
             "moduleName":   "DM"
         };
         // this.customDataCaptureView = [];
-        this.customElementData.set({});
+        this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.dmProcessService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
@@ -309,7 +308,9 @@ export class DmProcessCommonController extends BaseComponentController {
                             data.elements[i].isCustomElement = true;
                             let newElementToAdd: TipQaUiElement = {};
                             newElementToAdd = this.prepareElementToDisplay(data.elements[i]);
-                            this.adminDrawerView.update(arr => [...arr, newElementToAdd]);
+                            if (this.adminDrawerView) {
+                                this.adminDrawerView.push(newElementToAdd);
+                            }
                         }
                     }
                 }
@@ -332,31 +333,6 @@ export class DmProcessCommonController extends BaseComponentController {
         }
     }
 
-    protected isSegmentLabelEditAllowed(): boolean {
-        return this.isFromUIConfiguration;
-    }
-
-    /**
-     * Resets segmentLabelEditEnabled on all elements in the given views.
-     * Called after processUILayoutString() because mergeUiLayout() may restore
-     * a stale segmentLabelEditEnabled:true from saved layout JSON.
-     */
-    protected resetSegmentLabelEditEnabled(views: TipQaUiElement[][]): void {
-        const allowed = this.isSegmentLabelEditAllowed();
-        views.forEach(view => {
-            if (view) {
-                view.forEach(element => {
-                    if (element.isCustomElement) {
-                        element.segmentLabelEditEnabled = allowed;
-                        if (!allowed) {
-                            element.onSegmentLabelEdit = undefined;
-                        }
-                    }
-                });
-            }
-        });
-    }
-
     /**Call this function for each custom element */
     prepareElementToDisplay(element: CustomElementDTO): TipQaUiElement {
         let elementToView: TipQaUiElement = element as unknown as TipQaUiElement;
@@ -367,14 +343,6 @@ export class DmProcessCommonController extends BaseComponentController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
-        elementToView.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
-        if (this.isSegmentLabelEditAllowed()) {
-            elementToView.onSegmentLabelEdit = (newLabel: string) => {
-                elementToView.segmentLabel = newLabel;
-                this.isCustomElementUpdated = true;
-                this.domain.updateDmType();
-            };
-        }
 
         if (this.name == "dmParentDocument") {
             elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
@@ -410,22 +378,16 @@ export class DmProcessCommonController extends BaseComponentController {
                 }
             }
         }
-        elementToView.dataSource = this.customElementData();
+        elementToView.dataSource = this.customElementData;
         elementToView.ngChangeEvent = this.dataUpdated.bind(this);
         elementToView.zoomMemoEvent = this.domain.openZoomMemoForm;
-        // Bug #2599197: Allow setupEmptyTableCleanup to write the clean settled value back
-        // to the customElementData signal so syncUiElementsWithDomainData picks up the clean
-        // value instead of re-creating element objects with the pre-cleanup dirty value.
-        elementToView.updateDataSignal = (key: string, val: any) => {
-            this.customElementData.update(data => ({...data, [key]: val}));
-        };
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
-            this.customElementData.update(data => ({...data, [elementToView.bindValue]: elementToView.defaultSelectedOption}));
+            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
         } else {
-            this.customElementData.update(data => ({...data, [elementToView.bindValue]: null}));
+            this.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -444,14 +406,11 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     dataUpdated(): void {
-        this.domain.saveDataDisable.set(false);
-        this.domain.dmData.update(dmData => {
-            dmData.dmRecord.docTitle = this.lookUpUIElementById.get("docTitle").dataSource["docTitle"];
-            dmData.dmRecord.detailTaskPlanReq = this.lookUpUIElementById.get("detailTaskPlanReq").dataSource["detailTaskPlanReq"];
-            return dmData;
-        });
+        this.domain.saveDataDisable = false;
+        this.domain.dmData.dmRecord.docTitle = this.lookUpUIElementById.get("docTitle").dataSource["docTitle"];
+        this.domain.dmData.dmRecord.detailTaskPlanReq = this.lookUpUIElementById.get("detailTaskPlanReq").dataSource["detailTaskPlanReq"];
         //Lock the record
-        this.lockDmRecord(this.domain.dmData().dmRecord.dmsn);
+        this.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
     }
 
     getAttachmentSettings(isFieldsReadOnly: boolean = false): TipAttachmentSettings  {
@@ -481,12 +440,11 @@ export class DmProcessCommonController extends BaseComponentController {
             }
         }
 
-        const dmRecord = this.domain.dmData().dmRecord;
-        if (dmRecord && dmRecord.dmsn && elementIdList.length > 0) {
+        if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn && elementIdList.length > 0) {
             let params: DmCustomDataGetRequestDTO = {
                 "elementId":    elementIdList,
-                "dmsn":         dmRecord.dmsn,
-                "businessUnit": dmRecord.businessUnit,
+                "dmsn":         this.domain.dmData.dmRecord.dmsn,
+                "businessUnit": this.domain.dmData.dmRecord.businessUnit,
                 "screenName":   this.name,
             };
             return firstValueFrom(this.dmProcessService.getSavedCustomElementDataForDM(params)).then(data => {
@@ -513,36 +471,33 @@ export class DmProcessCommonController extends BaseComponentController {
                             case 'checkbox':
                             case 'dropdown':
                             case 'radiogroup':
-                                this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: dataFromDb[i].textValue}));
+                                this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData.update(current => ({...current, [dataFromDb[i].elementId]: data.text}));
-                                        value.memoTextOriginal = lodash.cloneDeep(this.customElementData()[dataFromDb[i].elementId]);
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
-                                    this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: ""}));
+                                    this.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
                                     value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             case 'number':
-                                this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: dataFromDb[i].numberValue}));
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
                                 break;
                             case 'date':
                             case 'datetime':
-                                this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: frmtDateToDate(dataFromDb[i].dateValue)}));
+                                this.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':
-                                this.customElementData.update(data => ({
-                                    ...data,
-                                    [dataFromDb[i].elementId]: dataFromDb[i].elapsedTime,
-                                    [dataFromDb[i].elementId + 'ev2']: frmtDateToDate(dataFromDb[i].startTime, true),
-                                    [dataFromDb[i].elementId + 'ev3']: frmtDateToDate(dataFromDb[i].endTime, true)
-                                }));
+                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
+                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
                                 break;
                             default:
                                 break;
@@ -569,13 +524,12 @@ export class DmProcessCommonController extends BaseComponentController {
     /**Save custom element data in DB*/
     saveCustomElementsData(): void {
         let dataToSave = this.createCustomElementDataDto();
-        const dmsn = this.domain.dmData().dmRecord.dmsn;
-        if (dmsn) {
+        if (this.domain.dmData.dmRecord.dmsn) {
             let params: DmCustomDataSaveRequestDTO = {
                 "customElementsData": dataToSave,
                 "loginId":            this.userData.loginId,
                 "businessUnit":       this.userData.businessUnit,
-                "dmsn":               dmsn,
+                "dmsn":               this.domain.dmData.dmRecord.dmsn,
                 "screenName":         this.name,
             };
             this.dmProcessService.saveCustomElementDataForDM(params).subscribe(data => {
@@ -590,26 +544,19 @@ export class DmProcessCommonController extends BaseComponentController {
     /**Creat custom element data dto for save request*/
     createCustomElementDataDto(): NcCustomElementDataDTO[] {
         let customElementDataDTO: NcCustomElementDataDTO[] = [];
-        const customData = this.customElementData();
-        if (customData) {
+        if (this.customElementData) {
             //TODO: Time duration element for AM
-            const updates: Record<string, any> = {};
-            for (var key in customData) {
-                if (key.includes('ev2') && !customData[key.replace('ev2', '')]) {
+            for (var key in this.customElementData) {
+                if (key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
                     let newKey = key.replace('ev2', '');
-                    updates[newKey] = "";
+                    this.customElementData[newKey] = "";
                 }
-                if (key.includes('ev3') && !customData[key.replace('ev3', '')]) {
+                if (key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
                     let newKey = key.replace('ev3', '');
-                    updates[newKey] = "";
+                    this.customElementData[newKey] = "";
                 }
             }
-            if (Object.keys(updates).length > 0) {
-                this.customElementData.update(data => ({...data, ...updates}));
-            }
-
-            const currentData = this.customElementData();
-            for (key in currentData) {
+            for (key in this.customElementData) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: NcCustomElementDataDTO = {};
                     data.elementId = parseInt(key);
@@ -618,14 +565,14 @@ export class DmProcessCommonController extends BaseComponentController {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
-                            data.textValue = currentData[key];
+                            data.textValue = this.customElementData[key];
                             break;
                         case 'checkbox':
-                            data.textValue = (currentData[key] == "T") ? "T" : "F";
+                            data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            data.memoText = currentData[key];
+                            data.memoText = this.customElementData[key];
                             if (data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
@@ -634,16 +581,16 @@ export class DmProcessCommonController extends BaseComponentController {
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number(currentData[key]);
+                            data.numberValue = Number(this.customElementData[key]);
                             break;
                         case 'date':
                         case 'datetime':
-                            data.dateValue = currentData[key] ? frmtDateDetailedToDate(currentData[key], true) : null;
+                            data.dateValue = this.customElementData[key] ? frmtDateDetailedToDate(this.customElementData[key], true) : null;
                             break;
                         case 'timeControlled'://TODO
-                            // data.startTime = currentData[key + 'ev2']? this.frmtDateDetailedToDate( currentData[key + 'ev2'], true ) : null;
-                            // data.endTime = currentData[key + 'ev3']? this.frmtDateDetailedToDate( currentData[key + 'ev3'], true ) : null;
-                            // data.elapsedTime = currentData[key]? this.frmtDateDetailedToDate( currentData[key], true ) : null;
+                            // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
+                            // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
+                            // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
                             break;
                         default:
                             break;
@@ -664,14 +611,13 @@ export class DmProcessCommonController extends BaseComponentController {
                 spec.elementId = value.elementId as number;
                 spec.isRequired = value.isRequired ? "T" : "F";
                 spec.canFlowOver = value.canFlowOver ? "T" : "F";
-                spec.segmentLabel = value.segmentLabel;
                 elementSpecData.push(spec);
             }
         }
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params: EnableCustomDataCaptureRequestDTO = {
                 "enableDataCapture": true,
-                "moduleFk":          this.domain.dmData().dmType.dmTypePk,
+                "moduleFk":          this.domain.dmData.dmType.dmTypePk,
                 "moduleRev":         1,
                 "moduleName":        "DM",
                 "loginId":           this.userData.loginId,
@@ -696,8 +642,7 @@ export class DmProcessCommonController extends BaseComponentController {
             return;
         }
         $log.info('listGridSelect', rowData);
-        const dmRecord = this.domain.dmData().dmRecord;
-        if (rowData && (isObjectNullOrEmpty(dmRecord) || rowData.dmsn != dmRecord.dmsn || override)) {
+        if (rowData && (isObjectNullOrEmpty(this.domain.dmData.dmRecord) || rowData.dmsn != this.domain.dmData.dmRecord.dmsn || override)) {
             this.unlockDm();
             let self = this;
             if (!ignoreRowDataUse) {
@@ -725,7 +670,7 @@ export class DmProcessCommonController extends BaseComponentController {
                         return;
                     } else if (!data.message || data.messageType === 'INFO' || data.messageType === 'WARNING') {
                         if (data.messageType === 'INFO') {
-                            this.domain.screenViewOnly.set(true);
+                            this.domain.screenViewOnly = true;
                             this.showWarningMessage(data.message);
                         } else {
                             this.domain.setScreenViewOnly(this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
@@ -744,32 +689,31 @@ export class DmProcessCommonController extends BaseComponentController {
                         }
                     }
                 });
-        } else if (rowData && nav && this.domain.dmData().dmRecord) {
+        } else if (rowData && nav && this.domain.dmData.dmRecord) {
             this.navigate(['/app/documentmanagement/dmprocess/dmevaluation/dmparentdocument']);
         }
         return Promise.resolve();
     }
 
     //update selected row after unlock from another user.
-    refreshSelectedRecord(shouldLock: boolean = true): void {
+    refreshSelectedRecord(): void {
 
         let self = this;
         this.domain.isRecordRefreshing = true;
 
-        const dmRecord = this.domain.dmData().dmRecord;
         let request: DmRecordGetRequestDTO = {
-            "dmsn":         dmRecord.dmsn,
-            "rowBu":        dmRecord.businessUnit,
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "rowBu":        this.domain.dmData.dmRecord.businessUnit,
             "businessUnit": self.userData.businessUnit,
             "loginId":      self.userData.loginId,
-            "lockRecord":   shouldLock && self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
+            "lockRecord":   self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
         };
         this.dmProcessService.getDmRecord(request)
             .subscribe(data => {
                 self.domain.clearDmData();
                 if (!data.message || data.messageType === 'INFO' || data.messageType === 'WARNING') {
                     if (data.messageType === 'INFO') {
-                        this.domain.screenViewOnly.set(true);
+                        this.domain.screenViewOnly = true;
                         this.showWarningMessage(data.message);
                     } else {
                         this.domain.setScreenViewOnly(this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
@@ -787,12 +731,11 @@ export class DmProcessCommonController extends BaseComponentController {
 
     unlockDm(): void {
         //use copy data to ensure that the old record gets unlocked when creating new
-        const copyDmData = this.domain.copyDmData();
-        if (copyDmData && copyDmData.dmRecord && copyDmData.dmRecord.dmsn && !this.domain.screenViewOnly()) {
+        if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn && !this.domain.screenViewOnly) {
             let request: DmRecordGetRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
-                "dmsn":         copyDmData.dmRecord.dmsn
+                "dmsn":         this.domain.copyDmData.dmRecord.dmsn
             };
             this.dmProcessService.unlockDocument(request)
                 .subscribe(data => {
@@ -806,9 +749,8 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     hasTypeEditAccess(): boolean {
-        const dmData = this.domain.dmData();
-        const isNewDocument = !dmData.dmRecord || !dmData.dmRecord.dmRecordPk;
-        return dmData.dmType && (this.userData.allowDenyMap.DMTypesEdit.includes(dmData.dmType.dmTypeCode) || isNewDocument);
+        const isNewDocument = !this.domain.dmData.dmRecord || !this.domain.dmData.dmRecord.dmRecordPk;
+        return this.domain.dmData.dmType && (this.userData.allowDenyMap.DMTypesEdit.includes(this.domain.dmData.dmType.dmTypeCode) || isNewDocument);
     }
 
     loginIdFindFormClickOK(rows: LoginIdFindFormEvent): void {
@@ -846,7 +788,7 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     uploadDmDocumentFileAndGetUploadedFileInfo(file: File, documentStoredAs: DocumentStoredAsType = 'P'): Promise<DmCreateAttachmentWithoutContentDTO> {
-        let businessUnit = this.domain.dmData().dmRecord.businessUnit;
+        let businessUnit = this.domain.dmData.dmRecord.businessUnit;
         return firstValueFrom(this.dmProcessService.uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs, businessUnit)).then(res => res);
     }
 
@@ -856,12 +798,11 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     unlockDocument(cleanup: boolean = false): void {
-        const dmRecord = this.domain.dmData().dmRecord;
-        if (dmRecord && dmRecord.dmsn) {
+        if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
             let params: DmRecordGetRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
-                "dmsn":         dmRecord.dmsn
+                "dmsn":         this.domain.dmData.dmRecord.dmsn
             };
             $log.info('params: ' + params);
             this.dmProcessService.unlockDocument(params, cleanup).subscribe(() => {});
@@ -914,14 +855,14 @@ export class DmProcessCommonController extends BaseComponentController {
             });
         } else {
             let savedDataWarningMsgs = [];
-            this.userAcceptedAllWarnings.set(false);
+            this.userAcceptedAllWarnings = false;
 
             let errors = JSON.parse(message);
             let validData = true;
             let str = "";
             let errorMsg = "";
             if(validationFailed){
-                errorMsg = this.lang().DM_AUTO_SAVE_VALIDATION_ERROR + ':\n';
+                errorMsg = this.vari[0].DM_AUTO_SAVE_VALIDATION_ERROR + ':\n';
             }
             for (let i = 0; i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
@@ -933,10 +874,10 @@ export class DmProcessCommonController extends BaseComponentController {
                         label = this.getDisplayLabel(errors[i].fieldName);
                     }
                     if(validationFailed){
-                        errorMsg += this.lang()[label] + '\n';
+                        errorMsg += this.vari[0][label] + '\n';
                     }else{
-                        str = this.lang().ENTER_VALID_VARIABLE;
-                        errorMsg += str.replace("%1%", this.lang()[label]) + '\n';
+                        str = this.vari[0].ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.vari[0][label]) + '\n';
                     }
 
                     this.focusId = errors[i].fieldName;
@@ -981,9 +922,9 @@ export class DmProcessCommonController extends BaseComponentController {
                 } else {
                     label = this.getDisplayLabel(fieldName);
                 }
-                notFoundFieldLabels.push(this.lang()[label]);
+                notFoundFieldLabels.push(this.vari[0][label]);
             });
-            let errorMsg = prepareSingularMessage(notFoundFieldLabels, this.lang());
+            let errorMsg = prepareSingularMessage(notFoundFieldLabels, this.vari);
             this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -997,7 +938,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     }
                 });
         } else {
-            this.userAcceptedAllWarnings.set(true);
+            this.userAcceptedAllWarnings = true;
             this.saveData();
         }
     }
@@ -1005,14 +946,14 @@ export class DmProcessCommonController extends BaseComponentController {
     showNextWarningMessage(savedDataWarningMsgs: string[]): void {
         if (savedDataWarningMsgs.length) {
             let fieldName = savedDataWarningMsgs.pop();
-            let errorMsg = this.lang().YES_NO_VARIABLE;
+            let errorMsg = this.vari[0].YES_NO_VARIABLE;
             let label = '';
             if (this.lookUpUIElementById) {
                 label = this.getElementByBindValueForValidationOnly(fieldName).displayLabelID;
             } else {
                 label = this.getDisplayLabel(fieldName);
             }
-            errorMsg = errorMsg.replace("%1%", this.lang()[label]);
+            errorMsg = errorMsg.replace("%1%", this.vari[0][label]);
             this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1025,7 +966,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     }
                 });
         } else {
-            this.userAcceptedAllWarnings.set(true);
+            this.userAcceptedAllWarnings = true;
             this.saveData();
         }
     }
@@ -1087,14 +1028,14 @@ export class DmProcessCommonController extends BaseComponentController {
         if (!this.domain.loginIdGridConfig) {
             this.domain.loginIdGridConfig = this.getLoginIdGridConfig();
         }
-        this.domain.loginIdGridData.set(loginList);
+        this.domain.loginIdGridData = loginList;
         showModal('#forceLoginIdModal');
         return new Promise<string>(resolve => this.domain.loginIdResolveFunc = resolve);
     }
 
     getLoginIdGridConfig(): TipGridConfig<GApprGroupsToLoginRel> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getLoginIdGridColumns(this.lang());
+        gridConfig.columns = this.getLoginIdGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
@@ -1137,29 +1078,24 @@ export class DmProcessCommonController extends BaseComponentController {
 
     onNotificationArrived(data: RecordLockStatusDTO): void {
         if (data.isLocked && data.lockedBy != this.userData.loginId) {
-            this.domain.screenViewOnly.set(true);
-            this.screenIsViewOnly.set(true);
+            this.domain.screenViewOnly = true;
+            this.screenIsViewOnly = true;
             if (this.domain.viewOnlyMethod) {
                 this.domain.viewOnlyMethod();
             }
             this.setScreenReadOnly();
-            let message = generateRecordLockInfoMessage(this.lang(), data);
+            let message = generateRecordLockInfoMessage(this.vari, data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
-            if (!this.isLockWarningShowing) {
-                this.isLockWarningShowing = true;
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.isLockWarningShowing = false;
-                    this.checkRecordLockStatus(this.domain.dmData().dmRecord.dmsn);
-                });
-            }
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "DM", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
                 "handleLockInOtherSession": () => {
-                    this.domain.screenViewOnly.set(true);
-                    this.screenIsViewOnly.set(true);
+                    this.domain.screenViewOnly = true;
+                    this.screenIsViewOnly = true;
                     if (this.domain.viewOnlyMethod) {
                         this.domain.viewOnlyMethod();
                     }
@@ -1172,7 +1108,7 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     resetEditFlags() {
-        this.domain.saveDataDisable.set(true);
+        this.domain.saveDataDisable = true;
     }
 
     getLoginIdGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -1219,22 +1155,21 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     isDifferentBusinessUnit(): boolean {
-        return lodash.get(this.domain.dmData(), 'dmRecord.businessUnit', this.userData.businessUnit) != this.userData.businessUnit;
+        return lodash.get(this.domain, 'dmData.dmRecord.businessUnit', this.userData.businessUnit) != this.userData.businessUnit;
     }
 
     getSupplieRestObj(): any {
         let supplier: string = null;
         let siteCode: string = null;
-        const dmData = this.domain.dmData();
-        if (dmData && dmData.suppliers && dmData.suppliers.length > 0) {
-            supplier =  dmData.suppliers[0].supplier;
-            siteCode =  dmData.suppliers[0].siteCode;
+        if (this.domain.dmData && this.domain.dmData.suppliers && this.domain.dmData.suppliers.length > 0) {
+            supplier =  this.domain.dmData.suppliers[0].supplier;
+            siteCode =  this.domain.dmData.suppliers[0].siteCode;
         }
         return getRestrictSupplierParamInfoObj(supplier, siteCode, true, true, true);
     }
 
     recordLockCheck(): any {
-        return this.checkRecordLockStatus(this.domain.dmData().dmRecord.dmsn).then( data => {
+        return this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
             if (!this.objectIsEmpty(data)) {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1242,11 +1177,11 @@ export class DmProcessCommonController extends BaseComponentController {
                     this.domain.setScreenViewOnly(false);
                     if (data.lockedBy != this.userData.loginId) {
                         this.domain.setScreenViewOnly(true);
-                        let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
+                        let warningMessage = generateRecordLockInfoMessage(this.vari, data);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
-                    this.subscribeRecordLockUpdate(this.domain.dmData().dmRecord);
+                    this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
                 }
             }
         });
@@ -1273,17 +1208,20 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     override hasUnsavedChanges(): boolean {
+        $log.info("DM hasUnsavedChanges called - saveDataDisable:", this.domain.saveDataDisable);
+
         // If save button is enabled, it means there are unsaved changes
-        if (!this.domain.saveDataDisable()) {
+        if (!this.domain.saveDataDisable) {
+            $log.info("DM has unsaved changes - save button is enabled");
             return true;
         }
 
         // Check if data has been modified by comparing with copy
-        const dmData = this.domain.dmData();
-        const copyDmData = this.domain.copyDmData();
-        if (dmData && copyDmData) {
-            const hasDataChanges = !lodash.isEqual(dmData, copyDmData);
+        if (this.domain.dmData && this.domain.copyDmData) {
+            const hasDataChanges = !lodash.isEqual(this.domain.dmData, this.domain.copyDmData);
+            $log.info("DM data comparison - hasDataChanges:", hasDataChanges);
             if (hasDataChanges) {
+                $log.info("DM form has unsaved changes detected via data comparison");
                 return true;
             }
         }
@@ -1292,9 +1230,10 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     override unlockRecordsOnExit(): void {
-        const dmData = this.domain.dmData();
-        if (dmData?.dmRecord?.dmsn && this.domain.lockedDmsn !== 0) {
+        $log.info("Unlocking DM records on confirmed exit");
+        if (this.domain.dmData?.dmRecord?.dmsn && this.domain.lockedDmsn !== 0) {
             this.unlockDocument(true);
         }
     }
 }
+

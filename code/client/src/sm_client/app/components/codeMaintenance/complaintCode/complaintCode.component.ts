@@ -29,6 +29,7 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
     domain: ComplaintCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     constructor(complaintCodeService: ComplaintCodeService, angularDataService: AngularDataService,  complaintCodeDomain: ComplaintCodeDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("complaintCode", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService, router);
@@ -36,6 +37,7 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.complaintCodeService = complaintCodeService;
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
     }
 
@@ -80,7 +82,7 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
     }
 
     triggerDelete() {
-        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

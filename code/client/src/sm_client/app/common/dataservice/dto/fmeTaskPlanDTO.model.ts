@@ -6,7 +6,4 @@ export interface FmeTaskPlanDTO extends FmeTaskPlan {
     index?: number;
     caStatus?: string;
     isDateExtendedUpdated?: boolean;
-    operationGroupId?: number;
-    effectsGroupId?: number;
-    causesGroupId?: number;
 }

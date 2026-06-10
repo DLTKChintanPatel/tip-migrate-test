@@ -29,6 +29,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class DmCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmCategoryQueryService: DmCategoryQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: DmCategoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -40,6 +41,7 @@ export class DmCategoryQuery extends BaseComponentController implements OnInit, 
         this.angularDataService = angularDataService;
         this.domain = dmCategoryDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.angularDataService.languageObject;
     }
     ngOnInit(): void {
         super.onInit();

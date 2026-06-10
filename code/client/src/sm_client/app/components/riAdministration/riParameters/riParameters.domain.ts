@@ -62,7 +62,6 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
     pageFooterTextUpdated: boolean;
     actualPageFooterText: string;
     allAttachmentBar: TipAttachmentBarComponent[];
-    allAttachmentBarSettings: TipAttachmentSettings[];
     mapSource: DataSource;
     localizationService: LocalizationService;
     stateController: RiParameters;
@@ -119,7 +118,6 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
         this.actualPageFooterText = "";
 
         this.allAttachmentBar = [];
-        this.allAttachmentBarSettings = [];
 
         // Ri Maintenance
         this.datedetailUILayoutChanged = false;

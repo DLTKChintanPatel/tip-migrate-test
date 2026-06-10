@@ -1,5 +1,5 @@
 'use strict';
-import {Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy} from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SpcParametersService} from './spcParameters.service';
@@ -15,7 +15,6 @@ import { CommonModule } from '@angular/common';
     selector: 'spc-parameters',
     templateUrl: './spcParameters.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         GenericCodeMaintenanceTabsComponent,
         CommonModule,
@@ -27,7 +26,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
     domain: SpcParametersDomain;
     tipSharedService: TipSharedService;
 
-    downloadModuleTypeSettingsComponent = viewChild.required<DownloadModuleTypeSettingsComponent>(DownloadModuleTypeSettingsComponent);
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(spcParametersService: SpcParametersService, spcParametersDomain: SpcParametersDomain,
                 tipSharedService: TipSharedService, protected router: Router) {
@@ -95,7 +94,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
             this.domain.recordEdited = true;
         } else {
             if (this.domain.originalGridData.some(item => item.spcsetupSn > this.domain.currentSelectedRecord.spcsetupSn)) {
-                let warningMessage = this.lang().SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE;
+                let warningMessage = this.vari[0].SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedOriginalRecord);
@@ -173,7 +172,6 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
                         this.domain.currentRecordIndex = -1;
                         this.domain.currentSelectedOriginalRecord = this.domain.currentSelectedRecord;
                         this.domain.recordEdited = false;
-                        this.domain.refreshDataSource.update(v => v + 1);
                         this.domain.dispatchEvent('SPC_PARAMETERS_RECORD_CHANGED');
                     }
                 }
@@ -182,35 +180,24 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
     }
 
     openDownloadModuleTypeSettingsModal(): void {
-        this.downloadModuleTypeSettingsComponent().showDownloadModuleTypeSettingsModal("SPC", this.domain.currentSelectedRecord.businessUnit);
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("SPC", this.domain.currentSelectedRecord.businessUnit);
     }
 
     updateDmWhereUsedList(): void {
-        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
-            const firstAttachment = this.domain.allAttachmentBarComponents[0];
-            const currentSettings = firstAttachment.settings();
-            const dmWhereUsedDTOList = [{
-                attachmentGrp:    this.domain.currentSelectedRecord.attachmentGrp ?? 0,
-                prevAttachGrp:    currentSettings.attachmentGrp ?? 0,
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            att.settings.dmWhereUsedDTOList = [];
+            att.settings.dmWhereUsedDTOList.push({
+                attachmentGrp:    att.settings.attachmentGrp ?? 0,
+                prevAttachGrp:    att.settings.prevAttachGrp ?? 0,
                 whereUsedModule:  "SPC(CA)",
-                moduleType:       currentSettings.moduleType,
-                businessUnit:     currentSettings.businessUnit,
+                moduleType:       att.settings.moduleType,
+                businessUnit:     att.settings.businessUnit,
                 paramTypeCode:    "SPC",
                 attachBarName:    "SPC Parameter Comments",
-            }];
-            this.domain.attachmentSettings = {
-                ...currentSettings,
-                prevAttachGrp: currentSettings.attachmentGrp,
-                attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
-                dmWhereUsedDTOList: dmWhereUsedDTOList
-            };
-
-            // Use new method with settings directly (avoids timing issues)
-            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-                [this.domain.attachmentSettings],
-                firstAttachment.attachmentService,
-                firstAttachment.lang()
-            );
-        }
+            });
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

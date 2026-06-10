@@ -25,6 +25,7 @@ export class ChEscalationList extends BaseComponentController implements OnInit,
     chEscalationListService: ChEscalationListService;
     domain: ChEscalationDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<ChIdentification> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -40,6 +41,8 @@ export class ChEscalationList extends BaseComponentController implements OnInit,
 
         this.domain = chEscalationDomain;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -49,7 +52,7 @@ export class ChEscalationList extends BaseComponentController implements OnInit,
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ChIdentification, ChEscalationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.chEscalationListService.getListGridColumns(this.lang()), 
+            this.chEscalationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

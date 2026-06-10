@@ -1,5 +1,4 @@
 import { Router } from '@angular/router';
-import { signal } from '@angular/core';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -68,13 +67,13 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     chTypeObject: ChType;
     chData: ComplaintHandlingDTO;
     chDataCopy: ComplaintHandlingDTO;
-    currentNumber = signal<number>(-1);
-    sortableOptionsCHDrawer = signal<TipUiSortableOptions>({});
-    CHDrawerView = signal<TipQaUiElement[]>([]);
+    currentNumber: number;
+    sortableOptionsCHDrawer: TipUiSortableOptions;
+    CHDrawerView: TipQaUiElement[] = [];
     receiving: boolean;
     updating: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    isCreateApprovalGroup = signal<boolean>(false);
+    isCreateApprovalGroup: boolean;
 
     dataSegmentFindFormComponent = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     hasCustomElement: boolean;
@@ -114,9 +113,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         this.getNcPwadmin();
 
         this.setReassignButton();
-        this.domain.userHasEditAccess.set(this.getUserHasEditAccess());
+        this.domain.userHasEditAccess = this.getUserHasEditAccess();
         this.domain.userHasViewAccessForChType = this.getUserHasViewAccessForChType();
-        this.domain.relatedChTypeAllowsEdit.set(this.getChTypeAllowEdit());
+        this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit();
         this.setViewAccessFlagsForTheTasbs();
 
         if (this.previousStateName.includes('nonconformance') && this.domain.chData?.chRecord?.chsn) {
@@ -129,12 +128,12 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     setViewAccessFlagsForTheTasbs(): void {
         let menuMap = this.userData.menuAccessMap;
-        this.domain.userCanViewProduct.set(menuMap.CHtsProduct503 && (menuMap.CHtsProduct503.accessType == 'E' || menuMap.CHtsProduct503.accessType == 'V'));
-        this.domain.userCanViewComplaint.set(menuMap.CHtsComplaint503 && (menuMap.CHtsComplaint503.accessType == 'E' || menuMap.CHtsComplaint503.accessType == 'V'));
-        this.domain.userCanViewEvaluation.set(menuMap.CHtsEvaluation503 && (menuMap.CHtsEvaluation503.accessType == 'E' || menuMap.CHtsEvaluation503.accessType == 'V'));
-        this.domain.userCanViewCCA.set(menuMap.CHtsCause503 && (menuMap.CHtsCause503.accessType == 'E' || menuMap.CHtsCause503.accessType == 'V'));
-        this.domain.userCanViewApprovals.set(menuMap.CHtsApprovals503 && (menuMap.CHtsApprovals503.accessType == 'E' || menuMap.CHtsApprovals503.accessType == 'V'));
-        this.domain.userCanViewClosure.set(menuMap.CHtsClosure503 && (menuMap.CHtsClosure503.accessType == 'E' || menuMap.CHtsClosure503.accessType == 'V'));
+        this.domain.userCanViewProduct = menuMap.CHtsProduct503 && (menuMap.CHtsProduct503.accessType == 'E' || menuMap.CHtsProduct503.accessType == 'V');
+        this.domain.userCanViewComplaint = menuMap.CHtsComplaint503 && (menuMap.CHtsComplaint503.accessType == 'E' || menuMap.CHtsComplaint503.accessType == 'V');
+        this.domain.userCanViewEvaluation = menuMap.CHtsEvaluation503 && (menuMap.CHtsEvaluation503.accessType == 'E' || menuMap.CHtsEvaluation503.accessType == 'V');
+        this.domain.userCanViewCCA = menuMap.CHtsCause503 && (menuMap.CHtsCause503.accessType == 'E' || menuMap.CHtsCause503.accessType == 'V');
+        this.domain.userCanViewApprovals = menuMap.CHtsApprovals503 && (menuMap.CHtsApprovals503.accessType == 'E' || menuMap.CHtsApprovals503.accessType == 'V');
+        this.domain.userCanViewClosure = menuMap.CHtsClosure503 && (menuMap.CHtsClosure503.accessType == 'E' || menuMap.CHtsClosure503.accessType == 'V');
     }
 
     getUserHasEditAccess(): boolean {
@@ -148,10 +147,10 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     setReassignButton(): void {
         this.currentStateName = this.stateInfoService.getCurrentState();
-        this.domain.setReassignEnabled(this.domain.userHasEditAccess() && this.currentStateName.indexOf('chlist') == -1
+        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.currentStateName.indexOf('chlist') == -1
         && !this.domain.chData?.chRecord?.isChViewOnly
-        && !this.domain.lockedByOther() && this.domain.chData?.chRecord?.chStatus != 'CLS'
-        && this.domain.getPwadmin() && this.domain.getPwadmin().alwReassign == "T" && this.domain.relatedChTypeAllowsEdit());
+        && !this.domain.lockedByOther && this.domain.chData?.chRecord?.chStatus != 'CLS'
+        && this.domain.getPwadmin() && this.domain.getPwadmin().alwReassign == "T" && this.domain.relatedChTypeAllowsEdit);
     }
 
     getPwadmin(): void {
@@ -212,7 +211,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (!record) {
             return;
         }
-        this.domain.relatedChTypeAllowsEdit.set(this.getChTypeAllowEdit());
+        this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit();
         this.setReassignButton();
         const request: ChRecordGetRequestDTO = {
             "loginId":        this.userData.loginId,
@@ -250,7 +249,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (row.chStatus === 'NEW' || row.chStatus === 'VD') {
             return false;
         }
-        if (this.domain.lockedByOther()) {
+        if (this.domain.lockedByOther) {
             return false;
         }
         if ((this.domain.getPwadmin().alwRvrsRvsCls !== 'T' || (this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.alwRvrsFromCls !== 'T')) && row.chStatus === 'CLS') {
@@ -328,8 +327,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     allowSubscription(): boolean {
-        return  this.domain.userHasEditAccess() && this.domain.headerInfo.chSubscriptionChsn && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T')
-                    && this.domain.relatedChTypeAllowsEdit();
+        return  this.domain.userHasEditAccess && this.domain.headerInfo.chSubscriptionChsn && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T')
+                    && this.domain.relatedChTypeAllowsEdit;
     }
 
     allowNcCreate(): boolean {
@@ -337,14 +336,14 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (this.domain.ncPwadmin &&
                 this.domain.ncPwadmin.allowDocumentCreation == 'T' &&
                 this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingNcTrace == 'T' &&
-                this.domain.userHasEditAccess() &&
-                !this.domain.lockedByOther() &&
+                this.domain.userHasEditAccess &&
+                !this.domain.lockedByOther &&
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
                 this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0 &&
-                (this.checkCurrentPage('chcausecorrectiveaction') || this.checkCurrentPage('chclosure') || this.checkCurrentPage('chevaluation') || this.checkCurrentPage('chproductcomplaint')) &&
-                this.domain.relatedChTypeAllowsEdit()
+                (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
+                this.domain.relatedChTypeAllowsEdit
                 && this.userData.businessUnitObj.buIsMasterBu == 'F'
-                && !this.domain.isChUpdating()) {
+                && !this.domain.isChUpdating) {
             result = true;
         }
         return result;
@@ -355,12 +354,12 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             (this.domain.caPwadmin &&
                 this.domain.caPwadmin.allowDocumentCreation == 'T' &&
                 this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingCaTrace == 'T' &&
-                this.domain.userHasEditAccess() &&
-                !this.domain.lockedByOther() &&
+                this.domain.userHasEditAccess &&
+                !this.domain.lockedByOther &&
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
-                (this.checkCurrentPage('chcausecorrectiveaction') || this.checkCurrentPage('chclosure') || this.checkCurrentPage('chevaluation') || this.checkCurrentPage('chproductcomplaint')) &&
+                (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
                 this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true : false &&
-                this.domain.relatedChTypeAllowsEdit());
+                this.domain.relatedChTypeAllowsEdit);
     }
 
     checkCurrentPage(pageName: string): boolean {
@@ -462,7 +461,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             if (message.indexOf("exception") >= 0) {
                 return message;
             } else {
-                return this.lang()[message];
+                return this.vari[0][message];
             }
         } else {
             return null;
@@ -484,7 +483,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     lockChRecord(casn: number): Promise<RecordLockStatusDTO> {
-        if (this.domain.lockedChsn() != casn && !this.recordLockIsProcessing) {
+        if (this.domain.lockedChsn != casn && !this.recordLockIsProcessing) {
             this.recordLockIsProcessing = true;
             return this.lockCh(casn).then((result)=>{
                 this.recordLockIsProcessing = false;
@@ -506,7 +505,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             return firstValueFrom(this.complainthandlingservice.complaintHandlingLock(params)).then( result => {
                 $log.info("lockCh result: ", result);
                 if ( result && result && result.lockStatus ) {
-                    self.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), result.lockStatus);
+                    self.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result.lockStatus);
                     if ( result && result && result.lockStatus && result.lockStatus.lockedBy == self.userData.loginId) {
                         if (result.lockStatus.lockedInOtherSession === 'T') {
                             return self.messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE"), MESSAGE_DIALOG_BOX.YESNO)
@@ -567,8 +566,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(chsn: number): Promise<RecordLockStatusDTO> {
-        let previouslock = lodash.cloneDeep(this.domain.lockedByOther());
-        this.domain.lockedByOther.set(false);
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
+        this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -579,10 +578,10 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         return firstValueFrom(this.complainthandlingservice.recordLockStatus(params)).then( result => {
             if (result) {
                 if ( result.isLocked && result.lockedBy != this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), result);
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result);
                     this.updateLockStatus(0, true);
                 } else if ( result.isLocked && result.lockedBy == this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), result);
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result);
                     if (result.lockedInOtherSession === 'T') {
                         return this.messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE"), MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {
@@ -619,12 +618,12 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     onNotificationArrived(data: RecordLockStatusDTO): void {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setScreenViewOnly(true);
-            let message: string = generateRecordLockInfoMessage(this.lang(), data);
+            let message: string = generateRecordLockInfoMessage(this.vari, data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
-            this.domain.lockedByOther.set(true);
+            this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
-            this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data);
+            this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data);
             this.handleRecordLockForSameUserOnNotificationArrived(data, "CH", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
@@ -635,14 +634,14 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 "onClickOkInPrompt": () => this.resetEditFlags()
             });
         } else {
-            this.domain.lockedByOther.set(false);
+            this.domain.lockedByOther = false;
         }
         this.setReassignButton();
     }
 
     updateLockStatus(lockSn: number, lockByOther: boolean): void {
-        this.domain.lockedChsn.set(lockSn);
-        this.domain.lockedByOther.set(lockByOther);
+        this.domain.lockedChsn = lockSn;
+        this.domain.lockedByOther = lockByOther;
     }
 
     updateRecordLockWithNewSession(moduleCode: string, lockSn: number): Promise<any> {
@@ -681,8 +680,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     resetEditFlags(): void {
-        this.domain.isChUpdating.set(false);
-        this.domain.isChCreating.set(false);
+        this.domain.isChUpdating = false;
+        this.domain.isChCreating = false;
     }
 
     chDataWasSaved() {
@@ -767,11 +766,11 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         // this.resetMemoTextFlags();
         if (index > -1) {
             if (this.chData.chProductComplaint && this.chData.chProductComplaint.length > 0) {
-                this.domain.currentNumber.set(index);
+                this.domain.currentNumber = index;
                 return this.chData.chProductComplaint[index];
             }
         }
-        this.domain.currentNumber.set(-1);
+        this.domain.currentNumber = -1;
         return {};
     }
 
@@ -779,11 +778,11 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         // this.resetMemoTextFlags();
         if (index > -1) {
             if (this.chData.chEvaluation && this.chData.chEvaluation.length > 0) {
-                this.domain.currentNumber.set(index);
+                this.domain.currentNumber = index;
                 return this.chData.chEvaluation[index];
             }
         }
-        this.domain.currentNumber.set(-1);
+        this.domain.currentNumber = -1;
         return {};
     }
 
@@ -860,7 +859,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
                     let newElementToAdd = this.prepareElementToDisplay(newElement, true);
                     // newElementToAdd.isRequired = 'T';
-                    this.CHDrawerView.update(view => [...view, newElementToAdd]);
+                    this.CHDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
@@ -874,31 +873,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
     }
 
-    protected isSegmentLabelEditAllowed(): boolean {
-        return this.domain.isFromChUIConfig;
-    }
-
-    /**
-     * Resets segmentLabelEditEnabled on all elements in the given views.
-     * Called after processUILayoutString() because mergeUiLayout() may restore
-     * a stale segmentLabelEditEnabled:true from saved layout JSON.
-     */
-    protected resetSegmentLabelEditEnabled(views: TipQaUiElement[][]): void {
-        const allowed = this.isSegmentLabelEditAllowed();
-        views.forEach(view => {
-            if (view) {
-                view.forEach(element => {
-                    if (element.isCustomElement) {
-                        element.segmentLabelEditEnabled = allowed;
-                        if (!allowed) {
-                            element.onSegmentLabelEdit = undefined;
-                        }
-                    }
-                });
-            }
-        });
-    }
-
     // /**Call this function for each custom element */
     prepareElementToDisplay(element: CustomElementDTO, isFieldReadOnly: boolean = false): TipQaUiElement {
         let elementToView: TipQaUiElement = element as unknown as TipQaUiElement;
@@ -910,14 +884,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
-        elementToView.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
-        if (this.isSegmentLabelEditAllowed()) {
-            elementToView.onSegmentLabelEdit = (newLabel: string) => {
-                elementToView.segmentLabel = newLabel;
-                this.isCustomElementUpdated = true;
-                this.domain.updateChType();
-            };
-        }
         elementToView.isRequiredIconVisible = true;
 
         if (this.name == "chIdentification") {
@@ -1016,7 +982,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                             for (let i = 0; i < data.elements.length; i++) {
                                 data.elements[i].isCustomElement = true;
                                 let newElement: TipQaUiElement = this.prepareElementToDisplay(data.elements[i]);
-                                this.CHDrawerView.update(view => [...view, newElement]);
+                                this.CHDrawerView.push(newElement);
                                 this.customDataDivArray.push(newElement.id);
                             }
                         }
@@ -1236,7 +1202,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 spec.elementId = (value.elementId) as number;
                 spec.isRequired = value.isRequired ? "T" : "F";
                 spec.canFlowOver = value.canFlowOver ? "T" : "F";
-                spec.segmentLabel = value.segmentLabel;
                 elementSpecData.push(spec);
             }
         }
@@ -1512,10 +1477,10 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     override hasUnsavedChanges(): boolean {
-        $log.info("CH hasUnsavedChanges called - isChCreating:", this.domain.isChCreating(), "isChUpdating:", this.domain.isChUpdating());
+        $log.info("CH hasUnsavedChanges called - isChCreating:", this.domain.isChCreating, "isChUpdating:", this.domain.isChUpdating);
 
         // Check if user is currently creating or updating a CH record
-        if (this.domain.isChCreating() || this.domain.isChUpdating()) {
+        if (this.domain.isChCreating || this.domain.isChUpdating) {
             $log.info("CH has unsaved changes - creating/updating flag is true");
             return true;
         }
@@ -1535,7 +1500,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     override unlockRecordsOnExit(): void {
         $log.info("Unlocking CH records on confirmed exit");
         // Unlock the current CH record if it exists
-        if (this.domain.chData?.chRecord?.chsn && this.domain.lockedChsn() !== 0) {
+        if (this.domain.chData?.chRecord?.chsn && this.domain.lockedChsn !== 0) {
             this.unlockCh(this.domain.chData.chRecord.chsn, true);
         }
     }
