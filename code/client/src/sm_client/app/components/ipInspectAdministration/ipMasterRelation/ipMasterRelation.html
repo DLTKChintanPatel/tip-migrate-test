@@ -1,14 +1,14 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance titleLabel="IP_MASTER_RELATION" [lang]="vari[0]" [domain]="domain">
+<tip-code-maintenance titleLabel="IP_MASTER_RELATION" [lang]="lang()" [domain]="domain">
     
-    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" [statusFieldName]="statusFieldName"
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="lang()" [domain]="domain" [statusFieldName]="statusFieldName"
         (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
     </tip-code-maintenance-header-button-row>
 
     <div headerFields class="col-md-7 col-sm-12">
         <div class="row margin-btn-rows">
             <div class="col-md-3 col-sm-6">
-                <label>{{ vari[0].PART_NUMBER}}</label>
+                <label>{{ lang().PART_NUMBER}}</label>
             </div>
             <div class="col-md-8 col-sm-6 has-feedback">
                 <input id='ipMasterRelation1' type="text" list="partNumberMRUList" [(ngModel)]="domain.currentSelectedRecord.partNumber" class="form-control" capitalize="true"
@@ -22,7 +22,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-md-3 col-sm-6">
-                <label>{{ vari[0].OPERATION_CODE}}</label>
+                <label>{{ lang().OPERATION_CODE}}</label>
             </div>
             <div class="col-md-8 col-sm-6 has-feedback">
                 <input id='ipMasterRelation2' type="text" [(ngModel)]="domain.currentSelectedRecord.operationCode" class="form-control" capitalize="true"
@@ -32,11 +32,11 @@
         </div>
     </div>
 
-    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    <tip-code-maintenance-tabs tabs [lang]="lang()" [tabInfoList]="domain.getTabInfoList()">
     </tip-code-maintenance-tabs>
 
 </tip-code-maintenance>
 
-<tip-part-number-find-form *ngIf="domain.partNumberFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-operation-find-form [lang]="vari[0]" [lookupParams]="domain.lookupParams" style="z-index: 1070;" *ngIf="domain.operationFindFormComponent.componentLoaded" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
-<tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
+<tip-part-number-find-form *ngIf="domain.partNumberFindFormComponent.componentLoaded" [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-operation-find-form [lang]="lang()" [lookupParams]="domain.lookupParams" style="z-index: 1070;" *ngIf="domain.operationFindFormComponent.componentLoaded" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-info-drill-down [lang]="lang()"></tip-info-drill-down>

@@ -31,4 +31,10 @@ export interface TEmailOptions {
     LogFileSize?: number;
     AdminLoginId?: string;
     ErrorLoggingName?: string;
+    // OAuth 2.0 fields — only populated when AuthMethod is 'OAUTH'
+    AuthMethod?: string;        // 'BASIC' | 'OAUTH'
+    OAuthProvider?: string;     // 'MICROSOFT365' | 'GMAIL'
+    OAuthClientId?: string;
+    OAuthClientSecret?: string; // stored encrypted server-side
+    OAuthTenantId?: string;     // Microsoft 365 only
 }

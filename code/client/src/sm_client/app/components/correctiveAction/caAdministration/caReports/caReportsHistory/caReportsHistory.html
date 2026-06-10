@@ -3,20 +3,20 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{ vari[0].CA_HISTORY}}</h4>
+            <h4>{{ lang().CA_HISTORY}}</h4>
         </div>
         <div class="col-md-4">
             <div class="row pull-right">
-                <button id='caReportsHistoryButton1' class="btn" attr.title="{{vari[0].CLEAR}}" (click)="setupReport()">{{vari[0].CLEAR}}</button>
-                <button id='caReportsHistoryButton2' class="btn" attr.title="{{vari[0].DOWNLOAD}}" (click)="chooseDownloadReportType()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button id='caReportsHistoryButton1' class="btn" attr.title="{{lang().CLEAR}}" (click)="setupReport()">{{lang().CLEAR}}</button>
+                <button id='caReportsHistoryButton2' class="btn" attr.title="{{lang().DOWNLOAD}}" (click)="chooseDownloadReportType()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-2 col-lg-1" style="height: 600px">
-            <label class="wrap-lablel" attr.title="{{vari[0].CA_TYPE}}">{{vari[0].CA_TYPE}}</label>
+            <label class="wrap-lablel" attr.title="{{lang().CA_TYPE}}">{{lang().CA_TYPE}}</label>
             <select id='caReportsHistoryDropdown1' [(ngModel)]="record.caType" style="height:inherit" multiple class="form-control" 
-                (focus)="helpModalListener(vari[0].CA_TYPE, 'CA_Type', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:0')">
+                (focus)="helpModalListener(lang().CA_TYPE, 'CA_Type', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:0')">
                 <option *ngFor="let x of caTypes" [value]="x"> {{x}} </option>
             </select>
         </div>
@@ -24,10 +24,10 @@
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" attr.title="{{vari[0].DATE_CREATED}}">{{vari[0].DATE_CREATED}}</legend>
+                        <legend class="scheduler-border" attr.title="{{lang().DATE_CREATED}}">{{lang().DATE_CREATED}}</legend>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().FROM}}">{{lang().FROM}}</label>
                                 <tip-date-field  
                                     inputId="dateFrom"
                                     className="form-control" 
@@ -35,11 +35,11 @@
                                     max="9999-12-31"
                                     showMessageInModal="true"
                                     [(value)]="record.dateCreatedFrom" 
-                                    (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Created', '77d1c7b2d0f1986c0c80c458de368f1def0ea2cadb25836ea9295e402f5da794:1')">
+                                    (onFocusIn)="helpModalListener(lang().FROM, 'Date_Created', '77d1c7b2d0f1986c0c80c458de368f1def0ea2cadb25836ea9295e402f5da794:1')">
                                 </tip-date-field>
                             </div>
                             <div class="col-md-6">
-                                <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().TO}}">{{lang().TO}}</label>
                                 <tip-date-field  
                                     inputId="dateTo"
                                     className="form-control" 
@@ -47,7 +47,7 @@
                                     max="9999-12-31"
                                     showMessageInModal="true"
                                     [(value)]="record.dateCreatedTo" 
-                                    (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Created', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:2')">
+                                    (onFocusIn)="helpModalListener(lang().TO, 'Date_Created', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:2')">
                                 </tip-date-field>
                             </div>
                         </div>
@@ -59,9 +59,9 @@
                     <fieldset class="scheduler-border">
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].CA_NUMBER}}">{{vari[0].CA_NUMBER}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().CA_NUMBER}}">{{lang().CA_NUMBER}}</label>
                                 <input id='caReportsHistory1' type="text" maxlength="10" class="form-control" list="caNumberMRUList" [(ngModel)]="record.caNumber" capitalize="true" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].CA_NUMBER, 'CA_Number', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:3')" >
+                                (focus)="helpModalListener(lang().CA_NUMBER, 'CA_Number', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:3')" >
                                 <datalist id="caNumberMRUList">
                                     <option *ngFor="let mruData of caNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -69,9 +69,9 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().PART_NUMBER}}">{{lang().PART_NUMBER}}</label>
                                 <input id='caReportsHistory2' type="text" maxlength="50" class="form-control" list="partNumberMRUList" [(ngModel)]="record.caPn" capitalize="true" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:4')">
+                                (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:4')">
                                 <span (click)="openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="partNumberMRUList">
                                     <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}"></option>
@@ -80,9 +80,9 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].COMMODITY_CODE}}">{{vari[0].COMMODITY_CODE}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().COMMODITY_CODE}}">{{lang().COMMODITY_CODE}}</label>
                                 <input id='caReportsHistory3' type="text" maxlength="81" class="form-control" list="caReportHistoryCommodityCodeMRUList" [(ngModel)]="record.caCommodity" capitalize="true"
-                                name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:5')" >
+                                name="none" autocomplete="off" (focus)="helpModalListener(lang().COMMODITY_CODE, 'Commodity_Code', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:5')" >
                                 <span (click)="openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="caReportHistoryCommodityCodeMRUList">
                                     <option *ngFor="let mruData of commodityCodeMRUValues" value="{{mruData}}"></option>
@@ -91,16 +91,16 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].PART_STANDARD_COST}}">{{vari[0].PART_STANDARD_COST}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().PART_STANDARD_COST}}">{{lang().PART_STANDARD_COST}}</label>
                                 <input id='caReportsHistory4' type="text" validate-number min="0" step="1" class="form-control" [(ngModel)]="record.caPnCost"
-                                (focus)="helpModalListener(vari[0].PART_STANDARD_COST, 'Part_Standard_Cost', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:6')" >
+                                (focus)="helpModalListener(lang().PART_STANDARD_COST, 'Part_Standard_Cost', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:6')" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].LOCATION_CODE}}">{{vari[0].LOCATION_CODE}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().LOCATION_CODE}}">{{lang().LOCATION_CODE}}</label>
                                 <input id='caReportsHistory5' type="text" maxlength="60" class="form-control" list="locationMRUList" [(ngModel)]="record.caLocation" capitalize="true" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:7')" >
+                                (focus)="helpModalListener(lang().LOCATION_CODE, 'Location_Code', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:7')" >
                                 <span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="locationMRUList">
                                     <option *ngFor="let mruData of locationMRUValues" value="{{mruData}}"></option>
@@ -109,9 +109,9 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].ASSIGNED_TO}}">{{vari[0].ASSIGNED_TO}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().ASSIGNED_TO}}">{{lang().ASSIGNED_TO}}</label>
                                 <input id='caReportsHistory6' type="text" maxlength="10" class="form-control" list="assignedToMRUList" [(ngModel)]="record.caWhoResp" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Assigned_To', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:8')" >
+                                (focus)="helpModalListener(lang().ASSIGNED_TO, 'Assigned_To', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:8')" >
                                 <span (click)="openPersonApprovalGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="assignedToMRUList">
                                     <option *ngFor="let mruData of assignedToMRUValues" value="{{mruData}}"></option>
@@ -120,9 +120,9 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].PO_NUMBER}}">{{vari[0].PO_NUMBER}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().PO_NUMBER}}">{{lang().PO_NUMBER}}</label>
                                 <input id='caReportsHistory7' type="text" maxlength="20" class="form-control" list="poNumberMRUList" [(ngModel)]="record.caPo" capitalize="true" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:9')" >
+                                (focus)="helpModalListener(lang().PO_NUMBER, 'PO_Number', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:9')" >
                                 <span (click)="openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="poNumberMRUList">
                                     <option *ngFor="let mruData of poNumberMRUValues" value="{{mruData}}"></option>
@@ -131,16 +131,16 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].PO_LINE_NUMBER}}">{{vari[0].PO_LINE_NUMBER}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().PO_LINE_NUMBER}}">{{lang().PO_LINE_NUMBER}}</label>
                                 <input id='caReportsHistory8' type="text" validate-number min="0" step="1" class="form-control" [(ngModel)]="record.caLn"
-                                (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:10')" >
+                                (focus)="helpModalListener(lang().PO_LINE_NUMBER, 'PO_Line_Number', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:10')" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].SUPPLIER}}">{{vari[0].SUPPLIER}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().SUPPLIER}}">{{lang().SUPPLIER}}</label>
                                 <input id='caReportsHistory9' type="text" maxlength="30" class="form-control" list="supplierMRUList" [(ngModel)]="record.caSupplier" capitalize="true" name="none"
-                                autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:11')" >
+                                autocomplete="off" (focus)="helpModalListener(lang().SUPPLIER, 'Supplier', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:11')" >
                                 <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="supplierMRUList">
                                     <option *ngFor="let mruData of supplierMRUValues" value="{{mruData}}"></option>
@@ -149,16 +149,16 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].SUPPLIER_PART_NUMBER}}">{{vari[0].SUPPLIER_PART_NUMBER}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().SUPPLIER_PART_NUMBER}}">{{lang().SUPPLIER_PART_NUMBER}}</label>
                                 <input id='caReportsHistory10' type="text" maxlength="50" class="form-control" [(ngModel)]="record.caSupplierPartNumber" capitalize="true" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].SUPPLIER_PART_NUMBER, 'Supplier_Part_Number', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:12')">
+                                (focus)="helpModalListener(lang().SUPPLIER_PART_NUMBER, 'Supplier_Part_Number', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:12')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].FACTORY_CODE}}">{{vari[0].FACTORY_CODE}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().FACTORY_CODE}}">{{lang().FACTORY_CODE}}</label>
                                 <input id='caReportsHistory11' type="text" maxlength="10" class="form-control" list="factoryCodeMRUList" [(ngModel)]="record.caFactoryCode" capitalize="true" name="none"
-                                autocomplete="off" (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:13')" >
+                                autocomplete="off" (focus)="helpModalListener(lang().FACTORY_CODE, 'Factory_Code', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:13')" >
                                 <span (click)="openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="factoryCodeMRUList">
                                     <option *ngFor="let mruData of factoryCodeMRUValues" value="{{mruData}}"></option>
@@ -167,10 +167,10 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].CUSTOMER}}">{{vari[0].CUSTOMER}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().CUSTOMER}}">{{lang().CUSTOMER}}</label>
                                 <input id='caReportsHistory12' type="text" maxlength="30" class="form-control" list="customerNumberMRUList" [(ngModel)]="record.customerNumber"
                                 [disabled]="userData.restrictCustomer || domain.supplierRestrictionObj.supplierRestricted" capitalize="true" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:14')" >
+                                (focus)="helpModalListener(lang().CUSTOMER, 'Customer', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:14')" >
                                 <span (click)="!domain.supplierRestrictionObj.supplierRestricted && openCustomerFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="customerNumberMRUList">
@@ -186,14 +186,14 @@
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" attr.title="{{vari[0].GROUP_BY}}">{{vari[0].GROUP_BY}}</legend>
+                        <legend class="scheduler-border" attr.title="{{lang().GROUP_BY}}">{{lang().GROUP_BY}}</legend>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='caReportsHistory13' type="radio" [(ngModel)]="record.groupBy" value="caPn"
-                                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Group_By', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:15')" />
-                                        <label>{{vari[0].PART_NUMBER }}</label>
+                                        (focus)="helpModalListener(lang().PART_NUMBER, 'Group_By', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:15')" />
+                                        <label>{{lang().PART_NUMBER }}</label>
                                     </div>
                                 </div>
                                 
@@ -202,8 +202,8 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='caReportsHistory14' type="radio" [(ngModel)]="record.groupBy" value="caSupplier"
-                                        (focus)="helpModalListener(vari[0].SUPPLIER, 'Group_By', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:16')" />
-                                        <label>{{vari[0].SUPPLIER }}</label>
+                                        (focus)="helpModalListener(lang().SUPPLIER, 'Group_By', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:16')" />
+                                        <label>{{lang().SUPPLIER }}</label>
                                     </div>
                                 </div>
                             </div>
@@ -216,11 +216,11 @@
                     <fieldset class="scheduler-border">
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].CONTRACT}}">{{vari[0].CONTRACT}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().CONTRACT}}">{{lang().CONTRACT}}</label>
                                 <input id='caReportsHistory15' type="text" maxlength="130" class="form-control" list="contractMRUList"
                                 [(ngModel)]="record.caContract" capitalize="true" name="none" autocomplete="off"
                                 [disabled] = "domain.supplierRestrictionObj.supplierRestricted"
-                                (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:17')" >
+                                (focus)="helpModalListener(lang().CONTRACT, 'Contract', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:17')" >
                                 <span (click)="!domain.supplierRestrictionObj.supplierRestricted && openContractFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="contractMRUList">
@@ -230,11 +230,11 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].PROJECT}}">{{vari[0].PROJECT}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().PROJECT}}">{{lang().PROJECT}}</label>
                                 <input id='caReportsHistory16' type="text" maxlength="50" class="form-control" list="projectMRUList"
                                 [(ngModel)]="record.caProject" capitalize="true" name="none" autocomplete="off"
                                 [disabled] = "domain.supplierRestrictionObj.supplierRestricted"
-                                (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:18')" >
+                                (focus)="helpModalListener(lang().PROJECT, 'Project_Number', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:18')" >
                                 <span (click)="!domain.supplierRestrictionObj.supplierRestricted && openProjectFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="projectMRUList">
@@ -244,16 +244,16 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].PRIORITY_RATING}}">{{vari[0].PRIORITY_RATING}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().PRIORITY_RATING}}">{{lang().PRIORITY_RATING}}</label>
                                 <input id='caReportsHistory17' type="text" maxlength="30" class="form-control" [(ngModel)]="record.caPriority" capitalize="true" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].PRIORITY_RATING, 'Priority_Rating', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:19')" >
+                                (focus)="helpModalListener(lang().PRIORITY_RATING, 'Priority_Rating', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:19')" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].PROGRAM_CODE}}">{{vari[0].PROGRAM_CODE}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().PROGRAM_CODE}}">{{lang().PROGRAM_CODE}}</label>
                                 <input id='caReportsHistory18' type="text" maxlength="20" class="form-control" list="programCodeMRUList" [(ngModel)]="record.caProgramcode" capitalize="true" name="none"
-                                autocomplete="off" (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:20')" >
+                                autocomplete="off" (focus)="helpModalListener(lang().PROGRAM_CODE, 'Program_Code', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:20')" >
                                 <span (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="programCodeMRUList">
                                     <option *ngFor="let mruData of programCodeMRUValues" value="{{mruData}}"></option>
@@ -262,9 +262,9 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().WORK_CENTER}}">{{lang().WORK_CENTER}}</label>
                                 <input id='caReportsHistory19' type="text" maxlength="30" class="form-control" list="workCenterMRUList" [(ngModel)]="record.workCenter" capitalize="true" name="none"
-                                autocomplete="off" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:21')" >
+                                autocomplete="off" (focus)="helpModalListener(lang().WORK_CENTER, 'Work_Center', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:21')" >
                                 <span (click)="openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="workCenterMRUList">
                                     <option *ngFor="let mruData of workCenterMRUValues" value="{{mruData}}"></option>
@@ -277,11 +277,11 @@
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" attr.title="{{vari[0].CA_STATUS}}">{{vari[0].CA_STATUS}}</legend>
+                        <legend class="scheduler-border" attr.title="{{lang().CA_STATUS}}">{{lang().CA_STATUS}}</legend>
                         <div class="row">
                             <div class="col-md-6">
-                                <button id='caReportsHistoryButton3' class="btn btn-sm btn-primary" type="button" name="button" (click)="allOpenCaStatus()">{{vari[0].ALL_OPEN}}</button>
-                                <button id='caReportsHistoryButton4' class="btn btn-sm btn-primary" style="margin-left: 10px;" type="button" name="button" (click)="clearCaStatus()">{{vari[0].CLEAR}}</button>
+                                <button id='caReportsHistoryButton3' class="btn btn-sm btn-primary" type="button" name="button" (click)="allOpenCaStatus()">{{lang().ALL_OPEN}}</button>
+                                <button id='caReportsHistoryButton4' class="btn btn-sm btn-primary" style="margin-left: 10px;" type="button" name="button" (click)="clearCaStatus()">{{lang().CLEAR}}</button>
                             </div>
                         </div>
                         <div class="row">
@@ -300,16 +300,16 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <input id='caReportsHistory20' type="checkbox" [(ngModel)]="record.showSqlQuery"
-                                (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:22')"
+                                (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:22')"
                                 [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" />
-                                <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                                <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <input id='caReportsHistory21' type="checkbox" [(ngModel)]="record.includeInactive" (ngModelChange)="includeInactiveChanged()"
-                                (focus)="helpModalListener(vari[0].INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:23')" />
-                                <label>{{vari[0].INCLUDE_INACTIVE_TYPES}}</label>
+                                (focus)="helpModalListener(lang().INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:23')" />
+                                <label>{{lang().INCLUDE_INACTIVE_TYPES}}</label>
                             </div>
                         </div>
                     </fieldset>
@@ -323,16 +323,16 @@
 
 
 
-<tip-contract-find-form [lang]="vari[0]" *ngIf="findFormLoaded.contract" (onOkClicked)="contractFindFormOkClicked($event)"></tip-contract-find-form>
-<tip-location-find-form [lang]="vari[0]" *ngIf="findFormLoaded.location" (onOkClicked)="locationFindFormOkClicked($event)"></tip-location-find-form>
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.partNumber" (onOkClicked)="partFindFormOkClicked($event)"></tip-part-number-find-form>
-<tip-program-find-form [lang]="vari[0]" *ngIf="findFormLoaded.program" (onOkClicked)="programFindFormOkClicked($event)"></tip-program-find-form>
-<tip-factory-find-form [lang]="vari[0]" *ngIf="findFormLoaded.factory" (onOkClicked)="factoryFindFormOkClicked($event)"></tip-factory-find-form>
-<tip-project-find-form [lang]="vari[0]" *ngIf="findFormLoaded.project" (onOkClicked)="projectFindFormOkClicked($event)"></tip-project-find-form>
-<tip-commodity-find-form [lang]="vari[0]" *ngIf="findFormLoaded.commodity" (onOkClicked)="commodityFindFormOkClicked($event)"></tip-commodity-find-form>
-<tip-po-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.poNumber" (onOkClicked)="poNumberFindFormOkClicked($event)"></tip-po-number-find-form>
-<tip-supplier-find-form [lang]="vari[0]" *ngIf="findFormLoaded.supplier" (onOkClicked)="supplierFindFormOkClicked($event)"></tip-supplier-find-form>
-<tip-customer-find-form [lang]="vari[0]" *ngIf="findFormLoaded.customer" (onOkClicked)="customerFindFormOkClicked($event)"></tip-customer-find-form>
-<tip-work-center-find-form [lang]="vari[0]" *ngIf="findFormLoaded.workCenter" (onOkClicked)="workCenterFindFormOkClicked($event)"></tip-work-center-find-form>
-<tip-reassignee-find-form [lang]="vari[0]" *ngIf="findFormLoaded.reassignee" [parentScope]="this" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP"></tip-reassignee-find-form>
-<tip-download-file [vari]="vari[0]"></tip-download-file>
+<tip-contract-find-form [lang]="lang()" *ngIf="findFormLoaded.contract" (onOkClicked)="contractFindFormOkClicked($event)"></tip-contract-find-form>
+<tip-location-find-form [lang]="lang()" *ngIf="findFormLoaded.location" (onOkClicked)="locationFindFormOkClicked($event)"></tip-location-find-form>
+<tip-part-number-find-form [lang]="lang()" *ngIf="findFormLoaded.partNumber" (onOkClicked)="partFindFormOkClicked($event)"></tip-part-number-find-form>
+<tip-program-find-form [lang]="lang()" *ngIf="findFormLoaded.program" (onOkClicked)="programFindFormOkClicked($event)"></tip-program-find-form>
+<tip-factory-find-form [lang]="lang()" *ngIf="findFormLoaded.factory" (onOkClicked)="factoryFindFormOkClicked($event)"></tip-factory-find-form>
+<tip-project-find-form [lang]="lang()" *ngIf="findFormLoaded.project" (onOkClicked)="projectFindFormOkClicked($event)"></tip-project-find-form>
+<tip-commodity-find-form [lang]="lang()" *ngIf="findFormLoaded.commodity" (onOkClicked)="commodityFindFormOkClicked($event)"></tip-commodity-find-form>
+<tip-po-number-find-form [lang]="lang()" *ngIf="findFormLoaded.poNumber" (onOkClicked)="poNumberFindFormOkClicked($event)"></tip-po-number-find-form>
+<tip-supplier-find-form [lang]="lang()" *ngIf="findFormLoaded.supplier" (onOkClicked)="supplierFindFormOkClicked($event)"></tip-supplier-find-form>
+<tip-customer-find-form [lang]="lang()" *ngIf="findFormLoaded.customer" (onOkClicked)="customerFindFormOkClicked($event)"></tip-customer-find-form>
+<tip-work-center-find-form [lang]="lang()" *ngIf="findFormLoaded.workCenter" (onOkClicked)="workCenterFindFormOkClicked($event)"></tip-work-center-find-form>
+<tip-reassignee-find-form [lang]="lang()" *ngIf="findFormLoaded.reassignee" [parentScope]="this" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP"></tip-reassignee-find-form>
+<tip-download-file [lang]="lang()"></tip-download-file>

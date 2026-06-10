@@ -33,7 +33,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class SupplierTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     supplierTypeQueryService: SupplierTypeQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: SupplierTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -46,7 +45,6 @@ export class SupplierTypeQuery extends BaseComponentController implements OnInit
         this.angularDataService = angularDataService;
         this.domain = supplierTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

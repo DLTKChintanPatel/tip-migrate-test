@@ -2,11 +2,11 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].RISK_ASSESSMENT_LEVEL }}</h4>
+            <h4>{{ lang().RISK_ASSESSMENT_LEVEL }}</h4>
         </div>
         <div class="col-md-1 col-sm-1">
             <span *ngIf="!domain.viewOnly && domain?.currentSelectedRecord?.RStatus == 'I'">
-                <button id='riskAssessmentLevelButton1' class="btn btn-primary btn-md" type="button" (click)="reactivate()">{{vari[0].REACTIVATE}}</button>
+                <button id='riskAssessmentLevelButton1' class="btn btn-primary btn-md" type="button" (click)="reactivate()">{{lang().REACTIVATE}}</button>
             </span>
         </div>
         <div class="col-md-7 col-sm-7">
@@ -28,17 +28,17 @@
         <ul class="nav nav-tabs" role="tablist">
             <li id="caQuery" role="presentation" routerLinkActive="active" style="max-width:7em">
                 <a id="tab_0" class="inner_tab wrap-lablel" [routerLink]="['/app/mdriskassessmentlevel/mdriskassessmentlevelquery']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].QUERY}}
+                    {{lang().QUERY}}
                 </a>
             </li>
             <li id="caList" role="presentation" routerLinkActive="active" style="max-width:7em">
                 <a id="tab_1" class="inner_tab wrap-lablel" [routerLink]="['/app/mdriskassessmentlevel/mdriskassessmentlevellist']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li id="caFormView" role="presentation" routerLinkActive="active">
                 <a id="tab_2" class="inner_tab wrap-lablel" [routerLink]="['/app/mdriskassessmentlevel/mdriskassessmentlevelformview']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].RISK_ASSESSMENT_LEVEL}}
+                    {{lang().RISK_ASSESSMENT_LEVEL}}
                 </a>
             </li>
         </ul>

@@ -20,6 +20,8 @@ public class CustomElementDTO extends BaseDTO{
     private long elementId;
     private long GUiElementsPk;
     private String label;
+    private String defaultSegmentLabel;
+    private String segmentLabel;
     private String elementType;
     private String attributes;
     private String mruCapable;
@@ -86,6 +88,32 @@ public class CustomElementDTO extends BaseDTO{
 
     public void setLabel(String label) {
         this.label = label;
+    }
+
+    public String getDefaultSegmentLabel() {
+        return defaultSegmentLabel;
+    }
+
+    public void setDefaultSegmentLabel(String defaultSegmentLabel) {
+        this.defaultSegmentLabel = defaultSegmentLabel;
+    }
+
+    public String getSegmentLabel() {
+        return segmentLabel;
+    }
+
+    public void setSegmentLabel(String segmentLabel) {
+        this.segmentLabel = segmentLabel;
+    }
+
+    public String getEffectiveSegmentLabel() {
+        if (segmentLabel != null && !segmentLabel.trim().isEmpty()) return segmentLabel;
+        if (defaultSegmentLabel != null && !defaultSegmentLabel.trim().isEmpty()) return defaultSegmentLabel;
+        // Bug 2661733: third fallback used to return label unchecked, so a row with all three
+        // label sources null (or empty) leaked null into the jasper field expression and rendered
+        // a blank heading in the Data Segment report. Guard the same way as the prior branches.
+        if (label != null && !label.trim().isEmpty()) return label;
+        return "";
     }
 
     public String getElementType() {

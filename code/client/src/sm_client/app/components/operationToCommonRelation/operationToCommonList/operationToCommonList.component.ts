@@ -90,7 +90,7 @@ export class OperationToCommonList extends BaseComponentController implements On
     listGetGridConfig () {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig<GOperation>(this.operationToCommonListGridContainer)
-        gridConfig.columns = self.operationToCommonListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = self.operationToCommonListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {

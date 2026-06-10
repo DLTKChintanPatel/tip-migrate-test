@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
@@ -26,29 +26,19 @@ import { FormsModule } from '@angular/forms';
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
   })
 export class RiClause extends BaseComponentController implements OnInit, OnDestroy{
-    riClauseService: RiClauseService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiClauseDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(riClauseService: RiClauseService, angularDataService: AngularDataService,
-        riClauseDomain: RiClauseDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("riClause", angularDataService, navigationService, riClauseDomain, tipSharedService, router);
+	headerButtonRowComponent = viewChild(GenericCodeMaintenanceHeaderButtonRowComponent);
 
-        this.domain = riClauseDomain;
-        this.angularDataService = angularDataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+    constructor(readonly riClauseService: RiClauseService, readonly angularDataService: AngularDataService,
+        readonly domain: RiClauseDomain, readonly messageDialogBoxService: MessageDialogBoxService,
+        readonly navigationService : NavigationService, readonly tipSharedService: TipSharedService, readonly router: Router) {
+        super("riClause", angularDataService, navigationService, domain, tipSharedService, router);
+
         this.userData = this.angularDataService.getUser().getUserData();
-        this.riClauseService = riClauseService;
-        this.vari = this.angularDataService.returnLanguage();
-        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -61,8 +51,8 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].CLAUSE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().CLAUSE);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -85,11 +75,14 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
             .subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CLAUSE);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().CLAUSE);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.headerButtonRowComponent.removeFromGrid();
-                    this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    const headerComp = this.headerButtonRowComponent();
+                    if (headerComp) {
+                        headerComp.removeFromGrid();
+                        headerComp.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    }
                 }
             } );
     }

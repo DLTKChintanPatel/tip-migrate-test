@@ -26,7 +26,6 @@ import { Router } from '@angular/router';
 export class LocationCode extends BaseComponentController implements OnInit, OnDestroy{
     locationCodeService: LocationCodeService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: LocationCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -42,12 +41,9 @@ export class LocationCode extends BaseComponentController implements OnInit, OnD
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.locationCodeService = locationCodeService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     ngOnInit(): void {
@@ -60,8 +56,8 @@ export class LocationCode extends BaseComponentController implements OnInit, OnD
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].LOCATION_CODE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().LOCATION_CODE);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -87,8 +83,8 @@ export class LocationCode extends BaseComponentController implements OnInit, OnD
             .subscribe( data => {
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    warningMessage = this.warningMessage.replace("%1%", this.vari[0].LOCATION);
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    warningMessage = this.warningMessage.replace("%1%", this.lang().LOCATION);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();

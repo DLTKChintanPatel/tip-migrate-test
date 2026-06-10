@@ -1,36 +1,36 @@
 <!-- --ignore-html-conversion -->
 <div class="atchbar">
     <div class='well well-sm'>
-        <tip-attachment-bar-maintenance 
+        <tip-attachment-bar-maintenance
             [uniqueId]="uniqueId"
-            [vari]="vari"
-            [settings]="settings"
+            [lang]="lang()"
+            [settings]="settings()"
             (saveAttachment)="saveAttachment($event)"
             (deleteAttachment)="deleteAttachment($event)"
-            [attachments]="attachments">
+            [attachments]="attachments()">
         </tip-attachment-bar-maintenance>
-        <tip-attachment-bar-camera 
+        <tip-attachment-bar-camera
             [uniqueId]="uniqueId"
-            [settings]="settings"
-            [vari]="vari"
-            [attachments]="attachments"
+            [settings]="settings()"
+            [lang]="lang()"
+            [attachments]="attachments()"
             (saveAttachment)="saveAttachment($event)"
             (onOpen)="hideMaintenance()">
         </tip-attachment-bar-camera>
-        <tip-attachment-bar-list 
+        <tip-attachment-bar-list
             [uniqueId]="uniqueId"
-            [attachments]="attachments" 
-            [vari]="vari" 
-            (onOpen)="hideMaintenance()" 
+            [attachments]="attachments()"
+            [lang]="lang()"
+            (onOpen)="hideMaintenance()"
             (downloadAttachment)="downloadAttachment($event)">
-        </tip-attachment-bar-list>        
+        </tip-attachment-bar-list>
         &nbsp;
-        <tip-attachment-bar-content 
+        <tip-attachment-bar-content
             [uniqueId]="uniqueId"
-            [attachments]="attachments" 
-            [vari]="vari" 
+            [attachments]="attachments()"
+            [lang]="lang()"
             (downloadAttachment)="downloadAttachment($event)">
         </tip-attachment-bar-content>
     </div>
 </div>
-<tip-download-file [vari]="vari"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>

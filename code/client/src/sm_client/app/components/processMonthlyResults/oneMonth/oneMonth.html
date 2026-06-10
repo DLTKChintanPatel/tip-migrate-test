@@ -5,36 +5,36 @@
             <div class="col-sm-12">&nbsp;</div>
             <div class="col-sm-3"></div>
             <div class="col-sm-9">
-                <label>{{vari[0].BLENDED_RATING}}</label>
+                <label>{{lang().BLENDED_RATING}}</label>
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-5">
                 </div>
                 <div class="col-sm-1">
-                    <label (focus)="helpModalListener(vari[0].RESULT, 'Results', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:0')">{{vari[0].RESULT}}</label>
+                    <label (focus)="helpModalListener(lang().RESULT, 'Results', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:0')">{{lang().RESULT}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label (focus)="helpModalListener(vari[0].QUALITY_SETTINGS, 'Quality_Settings', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:1')">{{vari[0].QUALITY_SETTINGS}}</label>
+                    <label (focus)="helpModalListener(lang().QUALITY_SETTINGS, 'Quality_Settings', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:1')">{{lang().QUALITY_SETTINGS}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label (focus)="helpModalListener(vari[0].QUALITY_RATING, 'Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:2')">{{vari[0].QUALITY_RATING}}</label>
+                    <label (focus)="helpModalListener(lang().QUALITY_RATING, 'Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:2')">{{lang().QUALITY_RATING}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label>{{vari[0].DELIVERY_SETTINGS}}</label>
+                    <label>{{lang().DELIVERY_SETTINGS}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label (focus)="helpModalListener(vari[0].DELIVERY_RATING, 'Delivery_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:3')">{{vari[0].DELIVERY_RATING}}</label>
+                    <label (focus)="helpModalListener(lang().DELIVERY_RATING, 'Delivery_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:3')">{{lang().DELIVERY_RATING}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label (focus)="helpModalListener(vari[0].OVERALL_SETTINGS, 'Overall_Settings', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:4')">{{vari[0].OVERALL_SETTINGS}}</label>
+                    <label (focus)="helpModalListener(lang().OVERALL_SETTINGS, 'Overall_Settings', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:4')">{{lang().OVERALL_SETTINGS}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label (focus)="helpModalListener(vari[0].OVERALL_RATING, 'Overall_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:5')">{{vari[0].OVERALL_RATING}}</label>
+                    <label (focus)="helpModalListener(lang().OVERALL_RATING, 'Overall_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:5')">{{lang().OVERALL_RATING}}</label>
                 </div>
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-5"><label style="float:right"
-                                             (focus)="helpModalListener(vari[0].RI_QUALITY_RATING, 'RI_Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:6')">{{vari[0].RI_QUALITY_RATING}}</label>
+                                             (focus)="helpModalListener(lang().RI_QUALITY_RATING, 'RI_Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:6')">{{lang().RI_QUALITY_RATING}}</label>
                 </div>
                 <div class="col-sm-1">
                     <input type="text" size="7" class="form-control input-sm" id="riqResult" readonly
@@ -72,7 +72,7 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-5"><label style="float:right"
-                                             (focus)="helpModalListener(vari[0].RI_DELIVERY_RATING, 'RI_Delivery_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:7')">{{vari[0].RI_DELIVERY_RATING}}</label>
+                                             (focus)="helpModalListener(lang().RI_DELIVERY_RATING, 'RI_Delivery_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:7')">{{lang().RI_DELIVERY_RATING}}</label>
                 </div>
                 <div class="col-sm-1">
                     <input type="text" size="7" class="form-control input-sm" id="ridResult" readonly
@@ -109,7 +109,7 @@
                 </div>
             </div>
             <div class="col-sm-12">
-                <div class="col-sm-5"><label style="float:right">{{vari[0].PO_DELIVERY}}</label></div>
+                <div class="col-sm-5"><label style="float:right">{{lang().PO_DELIVERY}}</label></div>
                 <div class="col-sm-1">
                     <input type="text" size="7" class="form-control input-sm" id="podResult" readonly
                            value={{domain.month1Matrix?.poDeliveryResult}} name="podResult"
@@ -145,7 +145,7 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-5"><label style="float:right"
-                                             (focus)="helpModalListener(vari[0].FINAL_NC_RATING, 'Final_NC_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:8')">{{vari[0].FINAL_NC_RATING}}</label>
+                                             (focus)="helpModalListener(lang().FINAL_NC_RATING, 'Final_NC_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:8')">{{lang().FINAL_NC_RATING}}</label>
                 </div>
                 <div class="col-sm-1">
                     <input type="text" size="7" class="form-control input-sm" id="fncResult" readonly
@@ -183,7 +183,7 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-5"><label style="float:right"
-                                             (focus)="helpModalListener(vari[0].FINAL_CA_RATING, 'Final_CA_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:9')">{{vari[0].FINAL_CA_RATING}}</label>
+                                             (focus)="helpModalListener(lang().FINAL_CA_RATING, 'Final_CA_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:9')">{{lang().FINAL_CA_RATING}}</label>
                 </div>
                 <div class="col-sm-1">
                     <input type="text" size="7" class="form-control input-sm" id="fcaResult" readonly
@@ -220,7 +220,7 @@
                 </div>
             </div>
             <div class="col-sm-12">
-                <div class="col-sm-5"><label style="float:right">{{vari[0].QUALITATIVE_ANALYSIS_RATING}}</label></div>
+                <div class="col-sm-5"><label style="float:right">{{lang().QUALITATIVE_ANALYSIS_RATING}}</label></div>
                 <div class="col-sm-1">
                     <input type="text" size="7" class="form-control input-sm" id="qarResult" readonly
                            value={{domain.month1Matrix?.qualitativeResult}} name="qarResult"
@@ -264,17 +264,17 @@
                 <div class="col-sm-7">
                 </div>
                 <div class="col-sm-1">
-                    <label (focus)="helpModalListener(vari[0].QUALITY_1_MONTH, 'Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:10')">{{vari[0].QUALITY_1_MONTH}}</label>
+                    <label (focus)="helpModalListener(lang().QUALITY_1_MONTH, 'Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:10')">{{lang().QUALITY_1_MONTH}}</label>
                 </div>
                 <div class="col-sm-1">
                 </div>
                 <div class="col-sm-1">
-                    <label (focus)="helpModalListener(vari[0].DELIVERY_1_MONTH, 'Delivery_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:11')">{{vari[0].DELIVERY_1_MONTH}}</label>
+                    <label (focus)="helpModalListener(lang().DELIVERY_1_MONTH, 'Delivery_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:11')">{{lang().DELIVERY_1_MONTH}}</label>
                 </div>
                 <div class="col-sm-1">
                 </div>
                 <div class="col-sm-1">
-                    <label (focus)="helpModalListener(vari[0].OVERALL_1_MONTH, 'Overall_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:12')">{{vari[0].OVERALL_1_MONTH}}</label>
+                    <label (focus)="helpModalListener(lang().OVERALL_1_MONTH, 'Overall_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:12')">{{lang().OVERALL_1_MONTH}}</label>
                 </div>
             </div>
             <div class="col-sm-12">
@@ -284,7 +284,7 @@
                     <input type="text" size="7" class="form-control input-sm" id="qual1Month" readonly
                            value={{domain.month1Summary?.qualitySummary}} name="qual1Month"
                            autocomplete="off"
-                           (focus)="helpModalListener(vari[0].QUALITY_1_MONTH, 'Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:13')">
+                           (focus)="helpModalListener(lang().QUALITY_1_MONTH, 'Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:13')">
                 </div>
                 <div class="col-sm-1">
                 </div>
@@ -292,7 +292,7 @@
                     <input type="text" size="7" class="form-control input-sm" id="del2Month" readonly
                            value={{domain.month1Summary?.deliverySummary}} name="del2Month"
                            autocomplete="off"
-                           (focus)="helpModalListener(vari[0].DELIVERY_1_MONTH, 'Delivery_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:14')">
+                           (focus)="helpModalListener(lang().DELIVERY_1_MONTH, 'Delivery_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:14')">
                 </div>
                 <div class="col-sm-1">
                 </div>
@@ -300,44 +300,44 @@
                     <input type="text" size="7" class="form-control input-sm" id="over1Month" readonly
                            value={{domain.month1Summary?.overallSummary}} name="over1Month"
                            autocomplete="off"
-                           (focus)="helpModalListener(vari[0].QUALITY_1_MONTH, 'Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:15')">
+                           (focus)="helpModalListener(lang().QUALITY_1_MONTH, 'Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:15')">
                 </div>
             </div>
             <div class="col-sm-5">
                 <div class="col-sm-3"></div>
                 <div class="col-sm-9">
-                    <label>{{vari[0].CURRENT_MONTHLY_ACTIVITY}}</label>
+                    <label>{{lang().CURRENT_MONTHLY_ACTIVITY}}</label>
                 </div>
                 <div class="col-sm-7"><label for="poActivity"
-                                             style="float:right">{{vari[0].PURCHASING_ACTIVITY}}</label></div>
+                                             style="float:right">{{lang().PURCHASING_ACTIVITY}}</label></div>
                 <div class="col-sm-5">
                     <input type="text" size="7" class="form-control input-sm" id="poActivity" readonly
                            value={{domain.poDelivery?.activeAbbr}} name="poActivity"
                            autocomplete="off"
-                           (focus)="helpModalListener(vari[0].PURCHASING_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:16')">
+                           (focus)="helpModalListener(lang().PURCHASING_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:16')">
                 </div>
                 <div class="col-sm-7"><label for="deliveryActivity"
-                                             style="float:right">{{vari[0].DELIVERY_ACTIVITY}}</label></div>
+                                             style="float:right">{{lang().DELIVERY_ACTIVITY}}</label></div>
                 <div class="col-sm-5">
                     <input type="text" size="7" class="form-control input-sm" id="riActivity" readonly
                            value={{domain.riDelivery?.activeAbbr}} name="riActivity"
                            autocomplete="off"
-                           (focus)="helpModalListener(vari[0].DELIVERY_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:17')">
+                           (focus)="helpModalListener(lang().DELIVERY_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:17')">
                 </div>
                 <div class="col-sm-7"><label for="qualityActivity"
-                                             style="float:right">{{vari[0].QUALITY_ACTIVITY}}</label></div>
+                                             style="float:right">{{lang().QUALITY_ACTIVITY}}</label></div>
                 <div class="col-sm-5">
                     <input type="text" size="7" class="form-control input-sm" id="riQualityActivity" readonly
                            value={{domain.riQuality?.activeAbbr}} name="riQualityActivity"
                            autocomplete="off"
-                           (focus)="helpModalListener(vari[0].QUALITY_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:19')">
+                           (focus)="helpModalListener(lang().QUALITY_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:19')">
                 </div>
                 <div class="col-sm-7"><label for="ncActivity"
-                                             style="float:right">{{vari[0].NONCONFORMANCE_ACTIVITY}}</label></div>
+                                             style="float:right">{{lang().NONCONFORMANCE_ACTIVITY}}</label></div>
                 <div class="col-sm-5">
                     <input type="text" size="7" class="form-control input-sm" id="ncActivity" readonly
                            value={{domain.ncRate?.activeAbbr}} name="ncActivity" autocomplete="off"
-                           (focus)="helpModalListener(vari[0].NONCONFORMANCE_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:18')">
+                           (focus)="helpModalListener(lang().NONCONFORMANCE_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:18')">
                 </div>
             </div>
             <div class="col-sm-12">&nbsp;</div>

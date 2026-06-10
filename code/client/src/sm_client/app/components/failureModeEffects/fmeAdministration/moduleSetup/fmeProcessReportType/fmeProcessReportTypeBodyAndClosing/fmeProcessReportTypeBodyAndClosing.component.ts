@@ -36,8 +36,6 @@ export class FmeProcessReportTypeBodyAndClosing extends FmeProcessReportTypeComm
     domain: FmeProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) closeZoomMemoFormComponent: TipZoomMemoFormComponent;

@@ -42,7 +42,6 @@ import * as lodash from 'lodash';
     tmJobTypeListGridConfig: TipGridConfig<any>;
     tmJobTypeGridHelper: GridHelper;
     navigationService: NavigationService;
-    vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(tmJobTypeListService: TmJobTypeListService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -55,7 +54,6 @@ import * as lodash from 'lodash';
             this.domain = tmJobTypeDomain;
             this.navigationService = navigationService;
             this.angularDataService = tipSharedService.angularDataService;
-            this.vari = this.angularDataService.languageObject;
             this.setAccess();
     }
 
@@ -65,7 +63,6 @@ import * as lodash from 'lodash';
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
             this.tmJobTypeListGridConfig = this.listGetGridConfig();
         });
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
@@ -103,7 +100,7 @@ import * as lodash from 'lodash';
 
     listGetGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tmJobTypeListGridContainer,true); //Load default config from Grid Component
-        gridConfig.columns = this.tmJobTypeListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.tmJobTypeListService.getListGridColumns(this.lang());
         gridConfig.editing = {
             "mode": 'row'
         };

@@ -16,6 +16,7 @@ import { showModal } from '../../../../utils/htmlComponentUtils';
 import { AssetTransactionComponent } from '../assetTransaction.component';
 import { dateToFrmtDate, frmtDateToDate } from '../../../../utils/dateUtils';
 import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { setHtmlConfigToComponent, getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml} from '../../../../utils/dxUtils/dxHtmlUtils';
 import { map } from 'rxjs/operators';
@@ -34,6 +35,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         DxHtmlEditorModule,
         FormsModule,
         CustomerFindFormComponent,
+        WorkOrderFindFormComponent,
         TipInfoDrilldownComponent
     ],})
 export class AssetTransactionFormViewComponent extends BaseComponentController implements OnInit, OnDestroy {
@@ -55,6 +57,7 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
     outComments: any;
     assetTransactionComponent: AssetTransactionComponent;
     @ViewChild(CustomerFindFormComponent) customerFindFormComponent : CustomerFindFormComponent;
+    @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent: WorkOrderFindFormComponent;
     @ViewChild('outCommentsEditor') outCommentsEditor: DxHtmlEditorComponent;
     @ViewChild('inCommentsEditor') inCommentsEditor: DxHtmlEditorComponent;
     @ViewChild('updateCommentsEditor') updateCommentsEditor: DxHtmlEditorComponent;
@@ -119,7 +122,7 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
                 };
                 self.assetTransactionComponent.saveData(params);
             } else {
-                self.warningMessage = self.vari[0].PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI; //ENTER_CATEGORY_CODE;
+                self.warningMessage = self.lang().PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI; //ENTER_CATEGORY_CODE;
                 self.warningMessOkClickAction = () => {
                     setTimeout(() => {
                         this.doFocus("toolNum");
@@ -179,6 +182,18 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
         selfRef.record.dueDate = frmtDateToDate(selfRef.record.dueDate);
     }
 
+    openWorkOrderFindForm() {
+        if (!this.isScreenReadOnly && this.record.gtStatusCode === 'OE') {
+            this.workOrderFindFormComponent.showFindForm();
+        }
+    }
+    workOrderFindFormOkClicked(rowData: WorkOrderFindFormEvent) {
+        this.record.workOrder = rowData.workOrder;
+        this.angularDataService.addMRUEntry("workOrderMRU", rowData.workOrder);
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.domain.recordIsEdited();
+    }
+
     openCustomerFind() {
         if (!this.domain.screenIsViewOnly) {
             this.customerFindFormComponent.showFindForm();
@@ -194,8 +209,8 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
     }
 
     updateCheckInOutMemo(fromInComment) {
-        this.updateCommentsHeader = fromInComment ? this.vari[0].ADDITIONAL_CHECK_IN_COMMENTS :
-            this.vari[0].ADDITIONAL_CHECK_OUT_COMMENTS;
+        this.updateCommentsHeader = fromInComment ? this.lang().ADDITIONAL_CHECK_IN_COMMENTS :
+            this.lang().ADDITIONAL_CHECK_OUT_COMMENTS;
         this.fromInComments = fromInComment;
         this.updateComments = '';
         showModal('#updateCommentsModal');

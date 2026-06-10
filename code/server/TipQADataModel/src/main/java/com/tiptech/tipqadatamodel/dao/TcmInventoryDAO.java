@@ -162,7 +162,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    TCM_INVENTORY.HANDLING_LIFE_MINUTES, \n");
         sql.append("    TCM_INVENTORY.HANDLING_LIFE_WARNING_MINUTES, \n");
         sql.append("    TCM_INVENTORY.REMAINING_HANDLING_LIFE_MINUTES, \n");
-        sql.append("    RI_RECORD.DATE_REC \n");
+        sql.append("    RI_RECORD.DATE_REC, \n");
+        sql.append("    TCM_INVENTORY.STAGING_LIFE_MINUTES, \n");
+        sql.append("    TCM_INVENTORY.ACCUMULATED_TIME \n");
 
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -360,6 +362,8 @@ public class TcmInventoryDAO extends BaseDAO{
             inventory.setHandlingLifeWarningMinutes(item[73] != null ? ((BigDecimal) item[73]).longValue() : 0L);
             inventory.setRemainingHandlingLifeMinutes(item[74] != null ? ((BigDecimal) item[74]).longValue() : 0L);
             inventory.setDateOfReceiver((item[75] != null) ? (Date)item[75] : null);
+            inventory.setStagingLifeMinutes(item[76] != null ? ((BigDecimal) item[76]).longValue() : null);
+            inventory.setAccumulatedTime(item[77] != null ? ((BigDecimal) item[77]).longValue() : null);
             results.add(inventory);
         }
 
@@ -1537,7 +1541,7 @@ public class TcmInventoryDAO extends BaseDAO{
         addSelectedRowsForInvItemFindQuery(sql);
         sql.append(" , TCM_INV_STAT.STATUS ");
         sql.append(" FROM TCM_INVENTORY ");
-        sql.append(" JOIN TCM_INV_STAT ON TCM_INVENTORY.INVENTORY_STATUS = TCM_INV_STAT.INVENTORY_STATUS AND TCM_INV_STAT.BUSINESS_UNIT IN ( :buList ) ");
+        sql.append(" JOIN TCM_INV_STAT ON TCM_INVENTORY.INVENTORY_STATUS = TCM_INV_STAT.INVENTORY_STATUS AND TCM_INV_STAT.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
         if (!isNullorEmpty(req.getStatusType())) {
             sql.append(" AND TCM_INV_STAT.STATUS = :statusType ");
         }

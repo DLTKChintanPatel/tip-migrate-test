@@ -25,7 +25,6 @@ export class StandardTextList extends BaseComponentController implements OnInit,
     standardTextListService: StandardTextListService;
     domain: StandardTextDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GStandardText> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -42,8 +41,6 @@ export class StandardTextList extends BaseComponentController implements OnInit,
 
         this.domain = standardTextDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -54,7 +51,7 @@ export class StandardTextList extends BaseComponentController implements OnInit,
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GStandardText, StandardTextDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.standardTextListService.getListGridColumns(this.vari[0]), 
+            this.standardTextListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

@@ -3,7 +3,7 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
+                <legend class="scheduler-border" title="{{lang().COMMENTS}}">{{lang().COMMENTS}}</legend>
                     <dx-html-editor id='gtTypeCommentsHTMLEditor1' #commentsTextContainer
                         [(value)]="commentsForType"
                         [readOnly]="screenIsViewOnly"
@@ -12,7 +12,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <tip-attachment-bar #gtTypeCommentsAttachment
-                                [vari]="vari"
+                                [lang]="lang()"
                                 [(settings)]="commentAttachmentSetting"
                                 (saveAttachmentGrp)="commentAttachmentSaveEvent($event)">
                             </tip-attachment-bar>

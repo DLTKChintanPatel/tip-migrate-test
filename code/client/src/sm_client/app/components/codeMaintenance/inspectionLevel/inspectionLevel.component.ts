@@ -26,7 +26,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class InspectionLevel extends BaseComponentController implements OnInit, OnDestroy{
     inspectionLevelService: InspectionLevelService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: InspectionLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -41,7 +40,6 @@ export class InspectionLevel extends BaseComponentController implements OnInit, 
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.inspectionLevelService = inspectionLevelService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -55,8 +53,8 @@ export class InspectionLevel extends BaseComponentController implements OnInit, 
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].INSPECTION_LEVEL);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().INSPECTION_LEVEL);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -87,7 +85,7 @@ export class InspectionLevel extends BaseComponentController implements OnInit, 
 
         this.inspectionLevelService.saveOrUpdateRecord(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.headerButtonRowComponent.removeFromGrid();

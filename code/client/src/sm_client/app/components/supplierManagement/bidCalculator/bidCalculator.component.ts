@@ -89,12 +89,10 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         this.gridConfig = this.listGridConfig();
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=>{
-                this.vari = this.angularDataService.returnLanguage();
                 this.gridConfig = this.listGridConfig();
             });
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', ()=>{
-            this.vari = this.angularDataService.returnLanguage();
             this.gridConfig = this.listGridConfig();
         });
     }
@@ -117,11 +115,6 @@ export class BidCalculatorComponent extends BaseComponentController implements O
 
     initializeVariables(){
         this.userData = this.bidCalculatorService.angularDataService.getUser().getUserData();
-        this.vari = this.bidCalculatorService.angularDataService.returnLanguage();
-        
-        if (!this.vari){
-            this.initLanguage();
-        }
 
         this.siteCodeList = [];
         this.isBidCalcViewOnly = false;
@@ -169,7 +162,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
 
     listGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        let gridColumns = this.bidCalculatorService.getGridColumns(this.vari[0], this);
+        let gridColumns = this.bidCalculatorService.getGridColumns(this.lang(), this);
 
         if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'F'){
             gridColumns = gridColumns.filter(obj => obj['dataField'] != 'siteCode');

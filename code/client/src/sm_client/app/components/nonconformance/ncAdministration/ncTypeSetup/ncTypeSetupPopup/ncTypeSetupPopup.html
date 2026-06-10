@@ -2,18 +2,18 @@
 <div class="container-fluid white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-offset-7 col-md-2">
-            <label (focus)="helpModalListener(vari[0].MUST_COMPLETE, 'Must_Complete', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:0')" >{{ vari[0].MUST_COMPLETE }}</label>
+            <label (focus)="helpModalListener(lang().MUST_COMPLETE, 'Must_Complete', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:0')" >{{ lang().MUST_COMPLETE }}</label>
         </div>
         <div class="col-md-2">
-            <label (focus)="helpModalListener(vari[0].AUTO_DISPLAY, 'Automatically_display_popup', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:1')" >{{ vari[0].AUTO_DISPLAY }}</label>
+            <label (focus)="helpModalListener(lang().AUTO_DISPLAY, 'Automatically_display_popup', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:1')" >{{ lang().AUTO_DISPLAY }}</label>
         </div>
         <div class="col-md-1">
-            <label>{{ vari[0].PRINTABLE}}</label>
+            <label>{{ lang().PRINTABLE}}</label>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <label>{{ vari[0].IDENTIFICATION }}</label>
+            <label>{{ lang().IDENTIFICATION }}</label>
         </div>
         <div class="col-md-3">
             <select id='ncTypeSetupPopupDropdownIdn' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typeIdnPopup" (ngModelChange)="popupModified()">
@@ -23,7 +23,7 @@
         <div class="col-md-2">
             <button id='ncPopUpButtonIdn' class="btn btn-primary btn-md" type="button" name="button"
                 [disabled]="!domain.ncType.typeIdnPopup"
-                (click)="clickPreviewPopUp(domain.ncType.typeIdnPopup, domain.ncType.frcCmpltIdnPop)">{{vari[0].PREVIEW}}</button>
+                (click)="clickPreviewPopUp(domain.ncType.typeIdnPopup, domain.ncType.frcCmpltIdnPop)">{{lang().PREVIEW}}</button>
         </div>
         <div class="col-md-2">
             <input id='ncTypeSetupPopupIdn1' type="checkbox" [(ngModel)]="domain.ncType.frcCmpltIdnPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isSetupIdnPopDisabled()" (ngModelChange)="dataModified()">
@@ -37,35 +37,35 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <label>{{ vari[0].CREATE_PREDISPOSITION }}</label>
+            <label>{{ lang().CREATE_PREDISPOSITION }}</label>
         </div>
         <div class="col-md-3">
             <select id='ncTypeSetupPopupDropdown1' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typePrePopup"(ngModelChange)="popupModified()"
-            (focus)="helpModalListener(vari[0].CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
+            (focus)="helpModalListener(lang().CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
             <option *ngFor="let option of popupListforWPD" [ngValue]="option.dllFormSn">{{option.formDesc}}</option>
             </select>
         </div>
         <div class="col-md-2">
             <button id='ncPopUpButton1' class="btn btn-primary btn-md" type="button" name="button"
                 [disabled]="!domain.ncType.typePrePopup"
-                (click)="clickPreviewPopUp(domain.ncType.typePrePopup, domain.ncType.frcCmpltPrePop == 'T' || domain.ncType.frcCmpltNewPop == 'T')">{{vari[0].PREVIEW}}</button>
+                (click)="clickPreviewPopUp(domain.ncType.typePrePopup, domain.ncType.frcCmpltPrePop == 'T' || domain.ncType.frcCmpltNewPop == 'T')">{{lang().PREVIEW}}</button>
             
         </div>
         <div class="col-md-2" style="position: relative; right: 15px">
             <div class="col-md-12">
                 <input id='ncTypeSetupPopup11' type="checkbox" [(ngModel)]="domain.ncType.frcCmpltNewPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typePrePopup == 0" (ngModelChange)="dataModified()"
-                (focus)="helpModalListener(vari[0].CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" (focus)="helpModalListener(vari[0].CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
-                <label>{{ vari[0].CREATE }}</label>     
+                (focus)="helpModalListener(lang().CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" (focus)="helpModalListener(lang().CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
+                <label>{{ lang().CREATE }}</label>     
             </div> 
             <div class="col-md-12">
                 <input id='ncTypeSetupPopup1' type="checkbox" [(ngModel)]="domain.ncType.frcCmpltPrePop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typePrePopup == 0" (ngModelChange)="dataModified()"
-                (focus)="helpModalListener(vari[0].CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" (focus)="helpModalListener(vari[0].CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
-                <label>{{ vari[0].PREDISPOSITION }}</label>
+                (focus)="helpModalListener(lang().CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" (focus)="helpModalListener(lang().CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
+                <label>{{ lang().PREDISPOSITION }}</label>
             </div>
         </div>
         <div class="col-md-2">
             <input id='ncTypeSetupPopup2' type="checkbox" [(ngModel)]="domain.ncType.frcDsplyPrePop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typePrePopup == 0" (ngModelChange)="dataModified()"
-            (focus)="helpModalListener(vari[0].CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
+            (focus)="helpModalListener(lang().CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
         </div>
         <div class="col-md-1">
             <input id='ncTypeSetupPopup7' type="checkbox" [(ngModel)]="domain.ncType.printPrePop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typePrePopup == 0" (ngModelChange)="dataModified()">
@@ -73,26 +73,26 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <label>{{ vari[0].DISPOSITION }}</label>
+            <label>{{ lang().DISPOSITION }}</label>
         </div>
         <div class="col-md-3">
             <select id='ncTypeSetupPopupDropdown2' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typeDisPopup" (ngModelChange)="popupModified()"
-            (focus)="helpModalListener(vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
+            (focus)="helpModalListener(lang().DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
                 <option *ngFor="let option of popupListforWD" [ngValue]="option.dllFormSn">{{option.formDesc}}</option>
             </select>
         </div>
         <div class="col-md-2">
             <button id='ncPopUpButton2' class="btn btn-primary btn-md" type="button" name="button"
                 [disabled]="!domain.ncType.typeDisPopup"
-                (click)="clickPreviewPopUp(domain.ncType.typeDisPopup, domain.ncType.frcCmpltDisPop)">{{vari[0].PREVIEW}}</button>
+                (click)="clickPreviewPopUp(domain.ncType.typeDisPopup, domain.ncType.frcCmpltDisPop)">{{lang().PREVIEW}}</button>
         </div>
         <div class="col-md-2">
             <input id='ncTypeSetupPopup3' type="checkbox" [(ngModel)]="domain.ncType.frcCmpltDisPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeDisPopup == 0" (ngModelChange)="dataModified()"
-            (focus)="helpModalListener(vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" (focus)="helpModalListener(vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
+            (focus)="helpModalListener(lang().DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" (focus)="helpModalListener(lang().DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
         </div>
         <div class="col-md-2">
             <input id='ncTypeSetupPopup4' type="checkbox" [(ngModel)]="domain.ncType.frcDsplyDisPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeDisPopup == 0" (ngModelChange)="dataModified()"
-            (focus)="helpModalListener(vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
+            (focus)="helpModalListener(lang().DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
         </div>
         <div class="col-md-1">
             <input id='ncTypeSetupPopup8' type="checkbox" [(ngModel)]="domain.ncType.printDisPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeDisPopup == 0" (ngModelChange)="dataModified()">
@@ -100,7 +100,7 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <label>{{ vari[0].CAUSE_CORRECTIVE_ACTION }}</label>
+            <label>{{ lang().CAUSE_CORRECTIVE_ACTION }}</label>
         </div>
         <div class="col-md-3">
             <select id='ncTypeSetupPopupDropdown4' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typeCaPopup" (ngModelChange)="popupModified()">
@@ -110,7 +110,7 @@
         <div class="col-md-2">
             <button id='ncPopUpButton4' class="btn btn-primary btn-md" type="button" name="button"
                 [disabled]="!domain.ncType.typeCaPopup"
-                (click)="clickPreviewPopUp(domain.ncType.typeCaPopup, domain.ncType.frcCmpltCaPop)">{{vari[0].PREVIEW}}</button>
+                (click)="clickPreviewPopUp(domain.ncType.typeCaPopup, domain.ncType.frcCmpltCaPop)">{{lang().PREVIEW}}</button>
         </div>
         <div class="col-md-2">
             <input id='ncTypeSetupPopup5' type="checkbox" [(ngModel)]="domain.ncType.frcCmpltCaPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeCaPopup == 0" (ngModelChange)="dataModified()">
@@ -124,26 +124,26 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <label>{{ vari[0].CLOSURE }}</label>
+            <label>{{ lang().CLOSURE }}</label>
         </div>
         <div class="col-md-3">
             <select id='ncTypeSetupPopupDropdown3' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typeClsPopup" (ngModelChange)="popupModified()"
-            (focus)="helpModalListener(vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
+            (focus)="helpModalListener(lang().CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
                 <option *ngFor="let option of popupListforCLS" [ngValue]="option.dllFormSn">{{option.formDesc}}</option>
             </select>
         </div>
         <div class="col-md-2">
             <button id='ncPopUpButton4' class="btn btn-primary btn-md" type="button" name="button"
                 [disabled]="!domain.ncType.typeClsPopup"
-                (click)="clickPreviewPopUp(domain.ncType.typeClsPopup, domain.ncType.frcCmpltClsPop)">{{vari[0].PREVIEW}}</button>
+                (click)="clickPreviewPopUp(domain.ncType.typeClsPopup, domain.ncType.frcCmpltClsPop)">{{lang().PREVIEW}}</button>
         </div>
         <div class="col-md-2">
             <input id='ncTypeSetupPopup5' type="checkbox" [(ngModel)]="domain.ncType.frcCmpltClsPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeClsPopup == 0" (ngModelChange)="dataModified()"
-            (focus)="helpModalListener(vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" (focus)="helpModalListener(vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
+            (focus)="helpModalListener(lang().CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" (focus)="helpModalListener(lang().CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
         </div>
         <div class="col-md-2">
             <input id='ncTypeSetupPopup6' type="checkbox" [(ngModel)]="domain.ncType.frcDsplyClsPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeClsPopup == 0" (ngModelChange)="dataModified()"
-            (focus)="helpModalListener(vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
+            (focus)="helpModalListener(lang().CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
         </div>
         <div class="col-md-1">
             <input id='ncTypeSetupPopup10' type="checkbox" [(ngModel)]="domain.ncType.printClsPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeClsPopup == 0" (ngModelChange)="dataModified()">
@@ -151,7 +151,7 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <label>{{ vari[0].PURCHASING_CLOSURE }}</label>
+            <label>{{ lang().PURCHASING_CLOSURE }}</label>
         </div>
         <div class="col-md-3">
             <select id='ncTypeSetupPopupDropdown3' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typePurchPopup" (ngModelChange)="popupModified()">
@@ -161,7 +161,7 @@
         <div class="col-md-2">
             <button id='ncPopUpButton4' class="btn btn-primary btn-md" type="button" name="button"
                 [disabled]="!domain.ncType.typePurchPopup"
-                (click)="clickPreviewPopUp(domain.ncType.typePurchPopup, domain.ncType.frcCmpltClsPop)">{{vari[0].PREVIEW}}</button>
+                (click)="clickPreviewPopUp(domain.ncType.typePurchPopup, domain.ncType.frcCmpltClsPop)">{{lang().PREVIEW}}</button>
         </div>
         <div class="col-md-2">
         </div>
@@ -174,7 +174,7 @@
 
     <div class="col-md-4" style="float:left;">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border" attr.title="{{vari[0].VIEW_PURCHASING_POP_UP_IN}}">{{vari[0].VIEW_PURCHASING_POP_UP_IN}}</legend>
+            <legend class="scheduler-border" attr.title="{{lang().VIEW_PURCHASING_POP_UP_IN}}">{{lang().VIEW_PURCHASING_POP_UP_IN}}</legend>
             <div class="col-md-12">
                 <input id='purchPopupScreenId' type="radio" [(ngModel)]="domain.ncType.purchPopupScreen" (change)="popupModified()" value="C"/>
                 <label>Closure Form</label>
@@ -194,7 +194,7 @@
 
     <div class="col-md-6 form-inline" style="float:right;text-align:right">
         <div>
-            <label class="col-sm-7">{{ vari[0].NUMBER_OF_MONTHS_USED_IN_HISTORY }}</label>
+            <label class="col-sm-7">{{ lang().NUMBER_OF_MONTHS_USED_IN_HISTORY }}</label>
         </div>
         <div>
             <input id="ncTypeSetupPopup12" class="form-control col-sm-5" type="text" validate-number maxlength="9" min="0" 
@@ -211,18 +211,18 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content" >
             <div class="modal-header">
-                <h5 class="modal-title" style="font-weight: bold">{{vari[0].POPUP_ID_67}} - {{vari[0].NC_COST_POPUP}}</h5>
+                <h5 class="modal-title" style="font-weight: bold">{{lang().POPUP_ID_67}} - {{lang().NC_COST_POPUP}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-1">
-                        <label>{{vari[0].LINE}}</label>
+                        <label>{{lang().LINE}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input id='ncClosure1' type="text" class="form-control" readonly>
                     </div>
                     <div class="col-sm-2">
-                        <label>{{vari[0].DISPOSITION_CODE}}</label>                    
+                        <label>{{lang().DISPOSITION_CODE}}</label>                    
                     </div>
                     <div class="col-sm-2">
                         <input id='ncClosure2' type="text" class="form-control" readonly>
@@ -231,19 +231,19 @@
                 <div class="row margin-btn-rows">
                     <fieldset> 
                         <div class="col-sm-6">
-                            <label class="tip-font-bold">{{vari[0].MFG_LABOR}}</label>
+                            <label class="tip-font-bold">{{lang().MFG_LABOR}}</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label class>{{vari[0].SHOP_TIME}}:</label>
+                                    <label class>{{lang().SHOP_TIME}}:</label>
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncClosure3' type="number" [disabled]="true" class="form-control">
                                 </div>
                             </div>
-                            <label class="tip-font-bold">{{vari[0].ENGINEERING}}</label>
+                            <label class="tip-font-bold">{{lang().ENGINEERING}}</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].MFG}}</label>                    
+                                    <label>{{lang().MFG}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncClosure4' type="number" [disabled]="true" class="form-control">
@@ -251,7 +251,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].QE}}</label>                    
+                                    <label>{{lang().QE}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncClosure5' type="number" [disabled]="true" class="form-control">
@@ -259,16 +259,16 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].DESIGN}}</label>                    
+                                    <label>{{lang().DESIGN}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncClosure6' type="number" [disabled]="true" class="form-control" >
                                 </div>
                             </div>
-                            <label class="tip-font-bold">{{vari[0].QA}} / {{vari[0].QC}}</label>
+                            <label class="tip-font-bold">{{lang().QA}} / {{lang().QC}}</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].OPEN_RINR}}</label>                    
+                                    <label>{{lang().OPEN_RINR}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncClosure7' type="number" [disabled]="true" class="form-control">
@@ -276,7 +276,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].CLOSE_RINR}}</label>                    
+                                    <label>{{lang().CLOSE_RINR}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncClosure8' type="number" [disabled]="true" class="form-control">
@@ -284,7 +284,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].INSP}}</label>                    
+                                    <label>{{lang().INSP}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncClosure9' type="number" [disabled]="true" class="form-control">
@@ -292,7 +292,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].VENDOR_QA}}</label>                    
+                                    <label>{{lang().VENDOR_QA}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncClosure10' type="number" [disabled]="true" class="form-control">
@@ -300,37 +300,37 @@
                             </div>
                         </div>
                         <div class="col-sm-6">
-                            <label class="tip-font-bold">{{vari[0].SHIP}} / {{vari[0].REC}}</label>
+                            <label class="tip-font-bold">{{lang().SHIP}} / {{lang().REC}}</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].TIME}}:</label>
+                                    <label>{{lang().TIME}}:</label>
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncClosure11' type="number" [disabled]="true" class="form-control">
                                 </div>
                             </div>
-                            <label class="tip-font-bold">{{vari[0].PURCHASING}}</label>
+                            <label class="tip-font-bold">{{lang().PURCHASING}}</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].TIME}}</label>                    
+                                    <label>{{lang().TIME}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncClosure12' type="number" [disabled]="true" class="form-control">
                                 </div>
                             </div>
-                            <label class="tip-font-bold">{{vari[0].ACCOUNTING}}</label>
+                            <label class="tip-font-bold">{{lang().ACCOUNTING}}</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].TIME}}</label>                    
+                                    <label>{{lang().TIME}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncClosure13' type="number"  [disabled]="true"class="form-control">
                                 </div>
                             </div>
-                            <label class="tip-font-bold">{{vari[0].SCRAP_REJECT_MATERIAL}} $$</label>
+                            <label class="tip-font-bold">{{lang().SCRAP_REJECT_MATERIAL}} $$</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].COST_OF_EACH_UNIT}}</label>                    
+                                    <label>{{lang().COST_OF_EACH_UNIT}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncClosure14' type="number"  [disabled]="true"  class="form-control" >
@@ -338,7 +338,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].DISPOSITION_QUANTITY}}</label>                    
+                                    <label>{{lang().DISPOSITION_QUANTITY}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncClosure15' type="number"  readonly class="form-control">
@@ -346,16 +346,16 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].TOTAL_COST}}</label>                    
+                                    <label>{{lang().TOTAL_COST}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncClosure16' type="number"  readonly class="form-control">
                                 </div>
                             </div>
-                            <label class="tip-font-bold">{{vari[0].OTHER_MATERIAL}} $$</label>
+                            <label class="tip-font-bold">{{lang().OTHER_MATERIAL}} $$</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
-                                    <label>{{vari[0].VALUE}}</label>                    
+                                    <label>{{lang().VALUE}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncClosure17' type="number"  [disabled]="true" class="form-control">
@@ -366,11 +366,11 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ncClosureButton20' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal">
-                    <div class="fixed-length">{{ vari[0].CANCEL }}</div>
+                <button id='ncClosureButton20' type="button" class="btn btn-default" attr.title="{{lang().CANCEL }}" data-dismiss="modal">
+                    <div class="fixed-length">{{ lang().CANCEL }}</div>
                 </button>
-                <button id='ncClosureButton21' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" data-dismiss="modal">
-                    <div class="fixed-length">{{ vari[0].OK }}</div>
+                <button id='ncClosureButton21' type="button" class="btn btn-primary" attr.title="{{lang().OK }}" data-dismiss="modal">
+                    <div class="fixed-length">{{ lang().OK }}</div>
                 </button>
             </div>
         </div>
@@ -383,88 +383,88 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" style="font-weight: bold">{{vari[0].POP_UP_75}} - {{vari[0].TRACEABLE_SUBCOMPONENT_INFO_POPUP}}</h5>
+                <h5 class="modal-title" style="font-weight: bold">{{lang().POP_UP_75}} - {{lang().TRACEABLE_SUBCOMPONENT_INFO_POPUP}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-1">
-                        <label>{{vari[0].NCSN}}</label>
+                        <label>{{lang().NCSN}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input id='ncDiscrepancy1' type="text" class="form-control" readonly
-                        (focus)="helpModalListener(vari[0].NCSN, 'NCSN', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:0')" >
+                        (focus)="helpModalListener(lang().NCSN, 'NCSN', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:0')" >
                     </div>
                     <div class="col-sm-2">
-                        <label>{{vari[0].REVISED_BY}}</label>                    
+                        <label>{{lang().REVISED_BY}}</label>                    
                     </div>
                     <div class="col-sm-2">
                         <input id='ncDiscrepancy2' type="text" class="form-control" readonly
-                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:1')" >
+                        (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:1')" >
                     </div>
                     <div class="col-sm-2">
-                        <label>{{vari[0].DATE_REVISED}}</label>                    
+                        <label>{{lang().DATE_REVISED}}</label>                    
                     </div>
                     <div class="col-sm-2">
                         <input id='ncDiscrepancy3' type="text" class="form-control" readonly
-                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:2')" >
+                        (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:2')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <fieldset> 
-                        <legend class="scheduler-border" attr.title="{{vari[0].ASSEMBLY_PART_INFORMATION}}">{{vari[0].ASSEMBLY_PART_INFORMATION}}</legend> 
+                        <legend class="scheduler-border" attr.title="{{lang().ASSEMBLY_PART_INFORMATION}}">{{lang().ASSEMBLY_PART_INFORMATION}}</legend> 
                         <div class="col-sm-6">
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vari[0].NONCONFORMANCE_NUMBER}}</label>
+                                    <label>{{lang().NONCONFORMANCE_NUMBER}}</label>
                                 </div>
                                 <div class="col-sm-4">
                                     <input id='ncDiscrepancy4' type="text" class="form-control" readonly
-                                    (focus)="helpModalListener(vari[0].NONCONFORMANCE_NUMBER, 'NC_Number', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:3')" >
+                                    (focus)="helpModalListener(lang().NONCONFORMANCE_NUMBER, 'NC_Number', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:3')" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vari[0].ASSEMBLY_PART_NUMBER}}</label>                    
+                                    <label>{{lang().ASSEMBLY_PART_NUMBER}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncDiscrepancy5' type="text" class="form-control" readonly
-                                    (focus)="helpModalListener(vari[0].ASSEMBLY_PART_NUMBER, 'ASSEMBLY_PART_NUMBER', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:4')" >
+                                    (focus)="helpModalListener(lang().ASSEMBLY_PART_NUMBER, 'ASSEMBLY_PART_NUMBER', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:4')" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vari[0].ASSEMBLY_PART_NUMBER_DESCRIPTION}}</label>                    
+                                    <label>{{lang().ASSEMBLY_PART_NUMBER_DESCRIPTION}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncDiscrepancy6' type="text" class="form-control" readonly
-                                    (focus)="helpModalListener(vari[0].ASSEMBLY_PART_NUMBER_DESCRIPTION, 'Description', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:5')" >
+                                    (focus)="helpModalListener(lang().ASSEMBLY_PART_NUMBER_DESCRIPTION, 'Description', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:5')" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vari[0].PART_CRITICALITY_CODE}}</label>                    
+                                    <label>{{lang().PART_CRITICALITY_CODE}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncDiscrepancy7' type="text" class="form-control" readonly
-                                    (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:6')" >
+                                    (focus)="helpModalListener(lang().PART_CRITICALITY_CODE, 'Part_Criticality', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:6')" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vari[0].PART_CRITICALITY_DESCRIPTION}}</label>                    
+                                    <label>{{lang().PART_CRITICALITY_DESCRIPTION}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncDiscrepancy8' type="text" class="form-control" readonly
-                                    (focus)="helpModalListener(vari[0].PART_CRITICALITY_DESCRIPTION, 'Description', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:7')" >
+                                    (focus)="helpModalListener(lang().PART_CRITICALITY_DESCRIPTION, 'Description', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:7')" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vari[0].ASSEMBLY_WORK_ORDER}}</label>                    
+                                    <label>{{lang().ASSEMBLY_WORK_ORDER}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncDiscrepancy9' type="text" class="form-control" readonly
-                                    (focus)="helpModalListener(vari[0].ASSEMBLY_WORK_ORDER, 'ASSEMBLY_WORK_ORDER', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:8')" >
+                                    (focus)="helpModalListener(lang().ASSEMBLY_WORK_ORDER, 'ASSEMBLY_WORK_ORDER', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:8')" >
                                 </div>
                             </div>
                         </div>
@@ -472,7 +472,7 @@
                             <tip-grid 
                                 #popUp75SerialNumGrid
                                 [gridConfig]="popUp75SerialNumGridConfig"
-                                [lang]="vari[0]"
+                                [lang]="lang()"
                                 [results]="[]">
                             </tip-grid>
                         </div>
@@ -499,7 +499,7 @@
                                 <tip-grid 
                                 #popUp75PnGrid
                                 [gridConfig]="popUp75PnGridConfig"
-                                [lang]="vari[0]"
+                                [lang]="lang()"
                                 [results]="[]">
                             </tip-grid>
                             </legend>
@@ -508,16 +508,16 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ncDiscrepancyButton37' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal">
-                    <div class="fixed-length">{{ vari[0].CANCEL }}</div>
+                <button id='ncDiscrepancyButton37' type="button" class="btn btn-default" attr.title="{{lang().CANCEL }}" data-dismiss="modal">
+                    <div class="fixed-length">{{ lang().CANCEL }}</div>
                 </button>
-                <button id='ncDiscrepancyButton38' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" data-dismiss="modal">
-                    <div class="fixed-length">{{ vari[0].OK }}</div>
+                <button id='ncDiscrepancyButton38' type="button" class="btn btn-primary" attr.title="{{lang().OK }}" data-dismiss="modal">
+                    <div class="fixed-length">{{ lang().OK }}</div>
                 </button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-5why-popup [lang]="vari[0]" [modalTitle]="fiveWhyPopUpTitle" *ngIf="popup5WhyComponent.componentLoaded"></tip-5why-popup>
-<tip-popup [lang]="vari[0]" *ngIf="tipPopupComponent.componentLoaded"></tip-popup>
+<tip-5why-popup [lang]="lang()" [modalTitle]="fiveWhyPopUpTitle" *ngIf="popup5WhyComponent.componentLoaded"></tip-5why-popup>
+<tip-popup [lang]="lang()" *ngIf="tipPopupComponent.componentLoaded"></tip-popup>

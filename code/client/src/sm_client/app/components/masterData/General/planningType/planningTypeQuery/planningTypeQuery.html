@@ -4,26 +4,26 @@
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vari[0].PLANNING_TYPE}}</label>
+                    <label>{{lang().PLANNING_TYPE}}</label>
                     <input id='planningTypeQuery1' type="text" maxlength="50" class="form-control" [(ngModel)]="domain.query.planningType" capitalize="true"
-                    (focus)="helpModalListener(vari[0].PLANNING_TYPE, 'PLANNING_TYPE', 'de6d28651ce87d87845f37fffe4621464d5091f6c64926ac80480970ed22f702:0')"/>
+                    (focus)="helpModalListener(lang().PLANNING_TYPE, 'PLANNING_TYPE', 'de6d28651ce87d87845f37fffe4621464d5091f6c64926ac80480970ed22f702:0')"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <label>{{lang().DESCRIPTION}}</label>
                     <input id='planningTypeQuery2' type="text" maxlength="240" class="form-control" [(ngModel)]="domain.query.planningDesc"
-                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'de6d28651ce87d87845f37fffe4621464d5091f6c64926ac80480970ed22f702:1')"/>
+                    (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'de6d28651ce87d87845f37fffe4621464d5091f6c64926ac80480970ed22f702:1')"/>
                 </div>
             </div>
         </div>
         <div class="col-sm-6">
             <div class="pull-right">
-              <span *ngIf="showChildBUCheckBox()"><dx-check-box id='planningTypeQueryCheckbox1' text={{vari[0].INCLUDE_CHILD_BU}} [(value)]="domain.query.usingChildren" class="dx-check-box-font-fix"></dx-check-box></span>
+              <span *ngIf="showChildBUCheckBox()"><dx-check-box id='planningTypeQueryCheckbox1' text={{lang().INCLUDE_CHILD_BU}} [(value)]="domain.query.usingChildren" class="dx-check-box-font-fix"></dx-check-box></span>
                 <dx-check-box id='planningTypeQueryCheckbox2'  [(value)]="domain.query.active" class="dx-check-box-font-fix" ></dx-check-box>
-                <label> {{vari[0].ACTIVE}}</label>
-                <button id='planningTypeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button id='planningTypeQueryButton2' class="btn btn-md btn-primary" (click)="query()">{{vari[0].OK}}</button>
+                <label> {{lang().ACTIVE}}</label>
+                <button id='planningTypeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{lang().CLEAR}}</button>
+                <button id='planningTypeQueryButton2' class="btn btn-md btn-primary" (click)="query()">{{lang().OK}}</button>
             </div>
         </div>
     </div>

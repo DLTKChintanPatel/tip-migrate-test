@@ -155,9 +155,6 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         super.onInit();
         this.visibleItems = [];
         this.tcmSetup = {};
-        if (!this.vari) {
-            this.initLanguage();
-        }
         this.workOrderMRUValues = this.tipSharedService.angularDataService.getMRUList("workOrderMRU");
         this.storageLocMRUValues = this.tipSharedService.angularDataService.getMRUList("storageLocMRU");
         this.nextId = 1;
@@ -359,7 +356,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
-        gridConfig.columns = this.tcmTransactionInService.getGridColumns(this.vari[0]);
+        gridConfig.columns = this.tcmTransactionInService.getGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -469,7 +466,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         };
         return firstValueFrom(this.tcmTransactionInService.tcmWarningOverdueFreezerOrCoolerCalibrations(params)).then(data => {
             if (data.message === "THE_ASSET_NUMBER_ENTERED_IS_OVERDUE_FOR_CALIBRATION_AND_OR_PREVENTIVE_MAINTENANCE") {
-                let warningMessage = this.vari[0].THE_ASSET_NUMBER_ENTERED_IS_OVERDUE_FOR_CALIBRATION_AND_OR_PREVENTIVE_MAINTENANCE;
+                let warningMessage = this.lang().THE_ASSET_NUMBER_ENTERED_IS_OVERDUE_FOR_CALIBRATION_AND_OR_PREVENTIVE_MAINTENANCE;
                 return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                     if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         return true;
@@ -583,14 +580,14 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         };
         return firstValueFrom(this.tcmTransactionInService.validateStockRoomLocation(params)).then(data => {
                 if (data.message === "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION" || data.message === "LOCATION_RELATION_INVALID") {
-                    let warningMessage = this.vari[0][data.message];
+                    let warningMessage = this.lang()[data.message];
                     warningMessage = warningMessage.replace("(%1%)", this.currentRecord.toolNum);
                     return  this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         this.doFocus('#stockRoomLocation')
                         return false;
                     });
                 } else if (data.message === "STOCK_ROOM_LOCATION_LOOKUP_WARN") {
-                    let warningMessage = this.vari[0][data.message];
+                    let warningMessage = this.lang()[data.message];
                     return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
                         if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
                             return true;
@@ -910,7 +907,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
 
     getSplitRecordListGridConfig(): TipGridConfig<IMInventoryTransactionRecord> {
         let gridConfig: TipGridConfig<IMInventoryTransactionRecord> = GridComponent.getGridDefaultConfig(this.splitRecordListGridContainer);
-        gridConfig.columns = this.tcmTransactionInService.getSplitRecordListGridColumns(this.vari[0]);
+        gridConfig.columns = this.tcmTransactionInService.getSplitRecordListGridColumns(this.lang());
         gridConfig.height = "40vh";
         gridConfig.editing = {
             "mode":          'cell',

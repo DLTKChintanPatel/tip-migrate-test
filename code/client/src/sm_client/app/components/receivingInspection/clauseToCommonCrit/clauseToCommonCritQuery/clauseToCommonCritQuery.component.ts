@@ -1,5 +1,5 @@
 'use strict';
-import { Component, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -27,10 +27,9 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         CapitalizeDirective
     ]
 })
-export class ClauseToCommonCritQuery extends BaseComponentController {
+export class ClauseToCommonCritQuery extends BaseComponentController implements OnInit, OnDestroy {
     clauseToCommonCritQueryService: ClauseToCommonCritQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ClauseToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -44,12 +43,23 @@ export class ClauseToCommonCritQuery extends BaseComponentController {
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = clauseToCommonCritDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     queryData() {
         let params: ClauseCodeListRequestDTO = {
-            businessUnit: this.userData.businessUnit
+            clauseCode:   this.domain.queryData.clauseCode ? this.domain.queryData.clauseCode.toUpperCase() : this.domain.queryData.clauseCode,
+            clauseDesc:   this.domain.queryData.clauseDesc,
+            RStatus:      this.domain.queryData.active == true ? 'A' : 'I',
+            businessUnit: this.userData.businessUnit,
+            queryLbu:     this.domain.queryData.usingChildren
         };
 
         this.clauseToCommonCritQueryService.listClauseCodes(params)

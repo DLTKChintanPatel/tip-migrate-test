@@ -107,12 +107,12 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
             };
             this.securityGroupListService.getSecurityGroupList(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.securityGroupList) {
                         this.domain.securityGroupGridData = data.securityGroupList.map(row => {
-                            row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
+                            row.securityDesc = this.lang()[row.securityDesc] ? this.lang()[row.securityDesc] : row.securityDesc;
                             return row;
                         });
                         this.domain.currentSecurityGroupGridResults = lodash.cloneDeep(this.domain.securityGroupGridData);
@@ -136,7 +136,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
     listGetGridConfig() {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.securityGroupListGridContainer);
-        gridConfig.columns = this.securityGroupListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.securityGroupListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

@@ -330,6 +330,31 @@ export class ChangemanagementCommonController extends BaseComponentController {
         // this is a placeholder method, the child class should implement this method
     }
 
+    protected isSegmentLabelEditAllowed(): boolean {
+        return this.isFromUIConfig;
+    }
+
+    /**
+     * Resets segmentLabelEditEnabled on all elements in the given views.
+     * Called after processUILayoutString() because mergeUiLayout() may restore
+     * a stale segmentLabelEditEnabled:true from saved layout JSON.
+     */
+    protected resetSegmentLabelEditEnabled(views: TipQaUiElement[][]): void {
+        const allowed = this.isSegmentLabelEditAllowed();
+        views.forEach(view => {
+            if (view) {
+                view.forEach(element => {
+                    if (element.isCustomElement) {
+                        element.segmentLabelEditEnabled = allowed;
+                        if (!allowed) {
+                            element.onSegmentLabelEdit = undefined;
+                        }
+                    }
+                });
+            }
+        });
+    }
+
     updateCustomElementsValidations(): void {
         if (this.lookUpUIElementById) {
             for (let value of this.lookUpUIElementById.values()) {
@@ -353,6 +378,14 @@ export class ChangemanagementCommonController extends BaseComponentController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+        elementToView.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
+        if (this.isSegmentLabelEditAllowed()) {
+            elementToView.onSegmentLabelEdit = (newLabel: string) => {
+                elementToView.segmentLabel = newLabel;
+                this.isCustomElementUpdated = true;
+                this.updateCmType();
+            };
+        }
         if (this.isFromUIConfig) {
             elementToView.isRequiredIconVisible = true;
             elementToView.forceRequired = elementToView.isRequired;
@@ -683,6 +716,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 let spec: ElementSpecificDataDTO = {};
                 spec.elementId = Number.parseInt(this.lookUpUIElementById.get(element).elementId + "");
                 spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
+                spec.segmentLabel = this.lookUpUIElementById.get(element).segmentLabel;
                 elementSpecData.push(spec);
             }
         }
@@ -992,7 +1026,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         this.domain.lockedSnInCurrentSession = 0;
         this.domain.currentRecordLockedByOther = true;
         if (!objectIsEmpty(recordLockStatus)) {
-            this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockStatus);
+            this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), recordLockStatus);
         }
         this.makeScreenViewOnly();
     }
@@ -1006,7 +1040,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     setRecordLockedInCurrentSession(sn: number, recordLockStatus: RecordLockStatusDTO): void {
         this.domain.lockedSnInCurrentSession = sn;
         this.domain.currentRecordLockedByOther = false;
-        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockStatus);
+        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), recordLockStatus);
     }
 
     getSubscriptionTokenForCurrentCmRecord(cmsn?: number): string {
@@ -1263,7 +1297,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         notFoundFields.forEach(key => {
             notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
         });
-        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
+        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.lang());
         return warningMessage;
     }
 
@@ -1401,7 +1435,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
         this.infoDrillDown.loadComponent()
             .then(element => {
-                element.showInfoDrilldown(this.vari[0].REVISED_BY, {
+                element.showInfoDrilldown(this.lang().REVISED_BY, {
                     drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.getCmRecord().whoModified,
                     businessUnit: this.userData.businessUnit

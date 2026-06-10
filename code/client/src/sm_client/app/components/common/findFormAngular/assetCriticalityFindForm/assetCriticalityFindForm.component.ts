@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -26,7 +26,7 @@ import { GtToolCriticalityResponseDTO } from 'src/sm_client/app/common/dataservi
 })
 
 export class AssetCriticalityFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<GtToolCriticalityResponseDTO[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -65,18 +65,18 @@ export class AssetCriticalityFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'toolCriticalityCode',
-                "caption":   this.lang.ASSET_CRITICALITY_CODE
+                "caption":   this.lang()?.ASSET_CRITICALITY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolCriticalityDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
 
             },
             {
                 "alignment":          'center',
                 "dataField":          'isDefault',
-                "caption":            this.lang.DEFAULT,
+                "caption":            this.lang()?.DEFAULT,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.isDefault == 'T' || data.isDefault == true) ? true : false;
                     return cellvalue;
@@ -86,24 +86,24 @@ export class AssetCriticalityFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'priority',
-                "caption":   this.lang.PRIORITY,
+                "caption":   this.lang()?.PRIORITY,
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   this.lang.REVISED_BY
+                "caption":   this.lang()?.REVISED_BY
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption":   this.lang.DATE_REVISED
+                "caption":   this.lang()?.DATE_REVISED
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
 
             }
         ];
@@ -122,7 +122,7 @@ export class AssetCriticalityFindFormComponent implements OnInit {
 
         this.angularDataService.listAssetCriticality(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.toolCriticalities;

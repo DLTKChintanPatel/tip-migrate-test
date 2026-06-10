@@ -36,7 +36,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit, OnDestroy{
     tmSkillLevelService: TmSkillLevelService;
     angularDataService: AngularDataService;
-    vari: any[];
     skillLevelHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     skillLevelHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 
@@ -88,8 +87,8 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].TM_SKILL_LEVEL);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().TM_SKILL_LEVEL);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -137,7 +136,7 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
 
     getSkillLevelHistoryListGridConfig (  ): TipGridConfig<GInspSkillLevelAudit> {
         let gridConfig: TipGridConfig<GInspSkillLevelAudit> = GridComponent.getGridDefaultConfig(this.skillLevelHistoryListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.tmSkillLevelService.getSkillLevelHistoryListGridColumns( this.vari[0] );
+        gridConfig.columns = this.tmSkillLevelService.getSkillLevelHistoryListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

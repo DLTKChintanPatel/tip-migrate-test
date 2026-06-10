@@ -188,7 +188,7 @@ export class EventsFormViewComponent extends EventsCommonController implements O
 
     getAuditListGridConfigs(): TipGridConfig<SnEventHist> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.auditGridListContainer); //Load default config from Grid Component
-        gridConfig.columns = this.eventsFormViewService.getAuditListGridColumns(this.vari[0]);
+        gridConfig.columns = this.eventsFormViewService.getAuditListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
@@ -222,7 +222,7 @@ export class EventsFormViewComponent extends EventsCommonController implements O
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -49,6 +49,7 @@ public class RiMasterDAO extends BaseDAO {
         CriteriaQuery<RiMaster> criteria = builder.createQuery(RiMaster.class);
         Root<RiMaster> root = criteria.from(RiMaster.class);
         List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
         if(!isNull(req.getBusinessUnit())) {
             predicates.add(builder.equal(root.get("businessUnit"), req.getBusinessUnit()));
         }
@@ -906,6 +907,7 @@ public class RiMasterDAO extends BaseDAO {
                     riSampLevel.setRiMasterPk(riMasterPk);
                     riSampLevel.setCurrLvlRev(Long.valueOf(1));
                     riSampLevel.setChangeDate(dateUtils.getCurrentUTCDate());
+                    riSampLevel.setChangeEvent(dateUtils.getCurrentUTCDate());
                     session.save(riSampLevel);
                 }
                 else{

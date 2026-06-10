@@ -42,20 +42,11 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
         this.angularDataService = angularDataService;
         // this.itemmasteruiconfigservice = itemmasteruiconfigservice;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.itemmasteruiconfigdomain.securityGroupRecord = this.acSecurityGroupDomain.currentSelectedRecord;
         this.itemmasteruiconfigdomain.securityGroup = this.acSecurityGroupDomain.currentSelectedRecord.securityGroup;
         this.itemmasteruiconfigdomain.setUiConfig(null);
         this.itemmasteruiconfigdomain.viewOnly = this.acSecurityGroupDomain.viewOnly;
-
-        if ( !this.vari ) {
-            this.initLanguage();
-        }
-
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
             this.itemmasteruiconfigdomain.securityGroup = this.acSecurityGroupDomain.currentSelectedRecord.securityGroup;
@@ -110,7 +101,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
 
         if ( !this.itemmasteruiconfigdomain.uiConfig.acItemMasterUiConfigPk) {
         // if (!this.itemmasteruiconfigdomain.uiConfig.typeCode || this.itemmasteruiconfigdomain.uiConfig.typeCode.length < 2) {
-            //     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_NC_TYPE;
+            //     this.warningMessage = this.lang().PLEASE_ENTER_VALID_NC_TYPE;
             //     angular.element("#parentWarningMess").modal("show");
             //     this.preventWarningMessageClickOk = function() {
             //         setTimeout( function () {
@@ -165,11 +156,11 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             // if (data.data.message == "NC_TYPE_EXIST") {
-            //     this.warningMessage = this.vari[0].NC_TYPE_EXIST;
+            //     this.warningMessage = this.lang().NC_TYPE_EXIST;
             //     angular.element("#parentWarningMess").modal("show");
             //     this.preventWarningMessageClickOk = null;
             // } else if (data.data.message == "NC_TYPE_HIST_EXIST") {
-            //     this.warningYesNoMessage = this.vari[0].NC_TYPE_HIST_EXIST;
+            //     this.warningYesNoMessage = this.lang().NC_TYPE_HIST_EXIST;
             //     angular.element("#warningMessYesNo").modal("show");
             //     this.typeHist = data.data.uiConfigHist;
             //     this.itemmasteruiconfigdomain.uiConfig.uiConfigRev = this.typeHist.uiConfigRev;
@@ -215,7 +206,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
 
     // deleteRecord() {
     //     if (this.itemmasteruiconfigdomain.uiConfig && this.itemmasteruiconfigdomain.uiConfig.acItemMasterUiConfigPk > 0) {
-    //         this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+    //         this.warningYesNoMessage = this.lang().DELETE_RECORD_CONFIRM;
     //         angular.element( "#warningMessYesNo" ).modal( "show" );
     //         this.clickWarningYes = this.deleteUiConfig;
     //         this.clickWarningNo = null;
@@ -231,9 +222,9 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     //     this.angularDataService.deleteUiConfig(params).then(data =>{
     //         if (data.data.message) {
     //             if (data.data.message == "NC_TYPE_NOT_FOUND") {
-    //                 this.warningMessage = this.vari[0][data.data.message];
+    //                 this.warningMessage = this.lang()[data.data.message];
     //             } else if (data.data.message.includes("NC_TYPE:")) {
-    //                 this.warningMessage = this.vari[0].NC_TYPE_IS_CHILD_DOC_TYPE;
+    //                 this.warningMessage = this.lang().NC_TYPE_IS_CHILD_DOC_TYPE;
     //                 this.warningMessage = this.warningMessage.replace( "%1%", data.data.message );
     //                 this.warningMessage = this.warningMessage.replace( "NC_TYPE:", "" );
     //             } else {
@@ -381,7 +372,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     //         this.itemmasteruiconfigdomain.uiConfig.fillDisSpr == "T" || this.itemmasteruiconfigdomain.uiConfig.fillDisWd == "T") {
     //         return true;
     //     }
-    //     this.warningMessage = this.vari[0].DISPOSITION_CODE_REQUIRED;
+    //     this.warningMessage = this.lang().DISPOSITION_CODE_REQUIRED;
     //     angular.element("#parentWarningMess").modal("show");
     //     this.preventWarningMessageClickOk = function() {
     //         this.router.navigate([this.convertStateToRoute('app.nctypesetup.nctypesetupcodeusage.force')]);

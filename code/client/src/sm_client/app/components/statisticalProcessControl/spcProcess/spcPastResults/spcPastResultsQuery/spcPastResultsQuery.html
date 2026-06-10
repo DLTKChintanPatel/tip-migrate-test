@@ -4,119 +4,126 @@
         <div class="col-sm-8">
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label >{{vari[0].SPC_SESSION}}</label>
+                    <label >{{lang().SPC_SESSION}}</label>
                 </div>
                 <div class="col-sm-2 input-group add-on has-feedback">
-                    <input id='spcPastResultsQuery1' type="text" validate-number class="form-control input" step="1" min="1" [(ngModel)]="domain.query.sessionSn" max="9999999999" onkeypress="if(this.value.length == 10) return false;" (focus)="helpModalListener(vari[0].SPC_SESSION, 'SPC_Session', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:0')">
+                    <input id='spcPastResultsQuery1' type="text" validate-number class="form-control input" step="1" min="1" [ngModel]="queryData().sessionSn" (ngModelChange)="onQueryDataChange('sessionSn', $event)" max="9999999999" onkeypress="if(this.value.length == 10) return false;" (focus)="helpModalListener(lang().SPC_SESSION, 'SPC_Session', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:0')">
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label >{{vari[0].WORK_ORDER}}</label>
+                    <label >{{lang().WORK_ORDER}}</label>
                 </div>
                 <div class="col-sm-9 input-group add-on has-feedback">
-                    <input id='spcPastResultsQuery2' type="text" list="workOrderMRUList" class="form-control input" [(ngModel)]="domain.query.workOrder" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:1')">
+                    <input id='spcPastResultsQuery2' type="text" list="workOrderMRUList" class="form-control input" [ngModel]="queryData().workOrder" (ngModelChange)="onQueryDataChange('workOrder', $event)" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:1')">
                     <datalist id="workOrderMRUList">
-                        <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
+                        @for (mruData of workOrderMRUValues; track mruData) {
+                            <option value="{{mruData}}"></option>
+                        }
                     </datalist>
                     <span (click)="openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label >{{vari[0].WORK_CENTER}}</label>
+                    <label >{{lang().WORK_CENTER}}</label>
                 </div>
                 <div class="col-sm-9 input-group add-on has-feedback">
-                    <input id='spcPastResultsQuery3' type="text" list="workCenterMRUList" class="form-control input" [(ngModel)]="domain.query.workCenter" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:1')">
+                    <input id='spcPastResultsQuery3' type="text" list="workCenterMRUList" class="form-control input" [ngModel]="queryData().workCenter" (ngModelChange)="onQueryDataChange('workCenter', $event)" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().WORK_CENTER, 'Work_Center', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:1')">
                     <datalist id="workCenterMRUList">
-                        <option *ngFor="let mruData of workCenterMRUValues" value="{{mruData}}"></option>
+                        @for (mruData of workCenterMRUValues; track mruData) {
+                            <option value="{{mruData}}"></option>
+                        }
                     </datalist>
                     <span (click)="openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label >{{vari[0].RECEIVER_NUMBER}}</label>
+                    <label >{{lang().RECEIVER_NUMBER}}</label>
                 </div>
                 <div class="col-sm-9 input-group add-on has-feedback">
-                    <input id='spcPastResultsQuery4' type="text" class="form-control input" [(ngModel)]="domain.query.receiverNum" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:2')">
+                    <input id='spcPastResultsQuery4' type="text" class="form-control input" [ngModel]="queryData().receiverNum" (ngModelChange)="onQueryDataChange('receiverNum', $event)" name="none" autocomplete="off" (focus)="helpModalListener(lang().RECEIVER_NUMBER, 'Receiver_Number', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:2')">
                     <span (click)="openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label >{{vari[0].PART_NUMBER}}</label>
+                    <label >{{lang().PART_NUMBER}}</label>
                 </div>
                 <div class="col-sm-9 input-group add-on has-feedback">
-                    <input id='spcPastResultsQuery5' type="text" list="partNumberMRUList" class="form-control input" [(ngModel)]="domain.query.partNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:3')">
+                    <input id='spcPastResultsQuery5' type="text" list="partNumberMRUList" class="form-control input" [ngModel]="queryData().partNumber" (ngModelChange)="onQueryDataChange('partNumber', $event)" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:3')">
                     <datalist id="partNumberMRUList">
-                        <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                        @for (partNumberMRUData of partNumberMRUValues; track partNumberMRUData) {
+                            <option value="{{partNumberMRUData}}"></option>
+                        }
                     </datalist>
                     <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label >{{vari[0].PART_REVISION}}</label>
+                    <label >{{lang().PART_REVISION}}</label>
                 </div>
                 <div class="col-sm-4 input-group add-on has-feedback">
-                    <input id='spcPastResultsQuery6' type="text" class="form-control input" maxlength = "20" [(ngModel)]="domain.query.partRevision" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:4')">
+                    <input id='spcPastResultsQuery6' type="text" class="form-control input" maxlength = "20" [ngModel]="queryData().partRevision" (ngModelChange)="onQueryDataChange('partRevision', $event)" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:4')">
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label >{{vari[0].OPERATION_CODE}}</label>
+                    <label >{{lang().OPERATION_CODE}}</label>
                 </div>
                 <div class="col-sm-3 input-group add-on has-feedback">
-                    <input id='spcPastResultsQuery7' type="text" class="form-control input" [(ngModel)]="domain.query.operationCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:5')">
+                    <input id='spcPastResultsQuery7' type="text" class="form-control input" [ngModel]="queryData().operationCode" (ngModelChange)="onQueryDataChange('operationCode', $event)" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:5')">
                     <span (click)="openOperationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label >{{vari[0].MACHINE_CODE}}</label>
+                    <label >{{lang().MACHINE_CODE}}</label>
                 </div>
                 <div class="col-sm-3 input-group add-on has-feedback">
-                    <input id='spcPastResultsQuery8' type="text" class="form-control input" [(ngModel)]="domain.query.machine" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].MACHINE_CODE, 'Machine_Code', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:6')">
+                    <input id='spcPastResultsQuery8' type="text" class="form-control input" [ngModel]="queryData().machine" (ngModelChange)="onQueryDataChange('machine', $event)" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().MACHINE_CODE, 'Machine_Code', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:6')">
                     <span (click)="openMachineCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label >{{vari[0].DATE_OF_SESSION}}</label>
+                    <label >{{lang().DATE_OF_SESSION}}</label>
                 </div>
                 <div class="col-sm-4 input-group add-on has-feedback">
                     <tip-date-field
                         inputId="spcPastResultsQuery9"
                         className="form-control input"
-                        [(value)]="domain.query.sessionDate"
-                        (onFocusIn)="helpModalListener(vari[0].DATE_OF_SESSION, 'Date_of_Session', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:7')">
+                        [value]="queryData().sessionDate"
+                        (valueChange)="onDateChange('sessionDate', $event)"
+                        (onFocusIn)="helpModalListener(lang().DATE_OF_SESSION, 'Date_of_Session', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:7')">
                     </tip-date-field>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label>{{vari[0].EMPLOYEE}}</label>
+                    <label>{{lang().EMPLOYEE}}</label>
                 </div>
                 <div class="col-sm-4 input-group add-on has-feedback">
-                    <input id='spcPastResultsQuery10' type="text" class="form-control input" [(ngModel)]="domain.query.employee" toLowerCase="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].EMPLOYEE, 'Employee')"> 
+                    <input id='spcPastResultsQuery10' type="text" class="form-control input" [ngModel]="queryData().employee" (ngModelChange)="onQueryDataChange('employee', $event)" toLowerCase="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().EMPLOYEE, 'Employee')">
                     <span (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
         <div class="col-sm-4">
             <div class="pull-right">
-                <button id='spcPastResultsQueryButton1' type="button" class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button id='spcPastResultsQueryButton2' type="submit" class="btn btn-md btn-primary" (click)="query()">{{vari[0].OK}}</button>
+                <button id='spcPastResultsQueryButton1' type="button" class="btn btn-md btn-primary" (click)="clearQuery()">{{lang().CLEAR}}</button>
+                <button id='spcPastResultsQueryButton2' type="submit" class="btn btn-md btn-primary" (click)="query()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="workOrderFindFormClickOk($event)"></tip-work-order-find-form>
-<tip-receiver-find-form [lang]="vari[0]" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
-<tip-part-number-find-form [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-operation-find-form [lang]="vari[0]" (onOkClicked)="selectOperationFind($event)" [lookupParams]="opFindParams"></tip-operation-find-form>
-<tip-machine-code-find-form [lang]="vari[0]" (onOkClicked)="machineCodeFindFormGridClickOK($event)" ></tip-machine-code-find-form >
-<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-work-center-find-form [lang]="vari[0]" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-work-order-find-form [lang]="lang()" (onOkClicked)="workOrderFindFormClickOk($event)"></tip-work-order-find-form>
+<tip-receiver-find-form [lang]="lang()" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
+<tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-operation-find-form [lang]="lang()" (onOkClicked)="selectOperationFind($event)" [lookupParams]="opFindParams"></tip-operation-find-form>
+<tip-machine-code-find-form [lang]="lang()" (onOkClicked)="machineCodeFindFormGridClickOK($event)" ></tip-machine-code-find-form >
+<tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-work-center-find-form [lang]="lang()" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>

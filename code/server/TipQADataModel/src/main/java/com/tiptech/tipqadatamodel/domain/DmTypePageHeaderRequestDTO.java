@@ -110,6 +110,7 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
 
     private String validateAssignedToDueDateWe;
     private String requireCommentOnDateExtended;
+    private String includeInDela;
 
     public String getValidateAssignedToDueDateWe() {
         return validateAssignedToDueDateWe;
@@ -755,6 +756,14 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
 
     public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
         this.requireCommentOnDateExtended = requireCommentOnDateExtended;
+    }
+
+    public String getIncludeInDela() {
+        return includeInDela;
+    }
+
+    public void setIncludeInDela(String includeInDela) {
+        this.includeInDela = includeInDela;
     }
 }
 

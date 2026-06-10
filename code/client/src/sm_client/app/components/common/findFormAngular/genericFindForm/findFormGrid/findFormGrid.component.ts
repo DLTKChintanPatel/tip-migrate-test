@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Input, Output, SimpleChanges, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GridComponent, TipGridDxTemplates } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -18,7 +18,7 @@ import { FindFormService } from '../findForm.service';
     ]
 })
 export class FindFormGridComponent implements AfterViewInit {
-    @Input() lang: any;
+    lang = input<any>();
     @Input() multiSelect: boolean = false;
     @Input() gridInfo: FindFormGridInfo<any>;
     @Input() templates?: TipGridDxTemplates[];

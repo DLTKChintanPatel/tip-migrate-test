@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].FINDING_CODE}}</h4>
+            <h4>{{ lang().FINDING_CODE}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -17,7 +17,7 @@
                 <button id='findingCodeButton7' class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='findingCodeButton8' class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
                 
-                <button id='findingCodeButton9' class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="!(userData.menuAccessMap.MDfrmFinding953 && userData.menuAccessMap.MDfrmFinding953.accessType == 'E') || (domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="openReactiveConfirmModal()">{{ vari[0].REACTIVATE }}</button>               
+                <button id='findingCodeButton9' class="btn btn-primary" title="{{lang().REACTIVATE}}" [disabled]="!(userData.menuAccessMap.MDfrmFinding953 && userData.menuAccessMap.MDfrmFinding953.accessType == 'E') || (domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="openReactiveConfirmModal()">{{ lang().REACTIVATE }}</button>               
             </div>
         </div>
     </div>
@@ -26,21 +26,21 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_7_query" attr.title={{vari[0].QUERY}} class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/findingcode/findingcodequery']" aria-controls="tab_disposition"
+                <a id="tab_7_query" attr.title={{lang().QUERY}} class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/findingcode/findingcodequery']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].QUERY}}
+                    {{lang().QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_7_list" attr.title={{vari[0].LIST}} class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/findingcode/findingcodelist']" aria-controls="tab_disposition"
+                <a id="tab_7_list" attr.title={{lang().LIST}} class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/findingcode/findingcodelist']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_7_form_view" attr.title={{vari[0].FINDING_CODE}} class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/findingcode/findingcodeformview']" aria-controls="tab_disposition"
+                <a id="tab_7_form_view" attr.title={{lang().FINDING_CODE}} class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/findingcode/findingcodeformview']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].FINDING_CODE}}
+                    {{lang().FINDING_CODE}}
                 </a>
             </li>
         </ul>

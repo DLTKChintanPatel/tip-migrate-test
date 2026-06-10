@@ -30,9 +30,7 @@ export class BusinessUnitPoDetailComponent extends BusinessUnitPoDetailCommonCon
     ngOnInit(): void {
         super.onInit();
         this.onConstructor();
-        this.subscribeToEventQueueService(this.businessSetupDomain, 'UPDATE_LANG',  () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
       
         this.subscribeToEventQueueService(this.businessSetupDomain,"RECORD_CHANGED", () => {
             this.domain.clear();

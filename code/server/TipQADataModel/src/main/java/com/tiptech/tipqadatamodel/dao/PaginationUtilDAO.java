@@ -23,8 +23,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -37,6 +39,14 @@ import static java.util.Objects.isNull;
 public class PaginationUtilDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(UtilDAO.class);
+
+    /**
+     * SFE-PERF: a split-count pagination query is logged (at DEBUG, with the "SFE-PERF SLOW" marker)
+     * only when its total DB time meets or exceeds this many milliseconds. Tune to taste — lower to
+     * capture more, raise to capture only egregious cases. Set to 0 to log every split query.
+     */
+    private static final long SFE_PERF_SLOW_THRESHOLD_MS = 1000L;
+
     public ObjectMapper objectMapper = new ObjectMapper();
 
     @Autowired
@@ -130,11 +140,11 @@ public class PaginationUtilDAO extends BaseDAO {
                     "    ORDER BY GSETUP_SN DESC\n" +
                     ")");
         } else {
+            // Oracle: ROWNUM filter in WHERE applies before ORDER BY, so wrap in subquery to sort first
             sql.append(" " + cteName + " AS (\n" +
                     "    SELECT CASE WHEN ACTIVATE_EXPORT_CONTROL='T' THEN 1 ELSE 0 END ACTIVATE_EXPORT_CONTROL\n" +
-                    "    FROM G_SETUP " + lockString + "\n" +
-                    "    WHERE ROWNUM = 1\n"+
-                    "    ORDER BY GSETUP_SN DESC\n" +
+                    "    FROM (SELECT ACTIVATE_EXPORT_CONTROL FROM G_SETUP " + lockString + " ORDER BY GSETUP_SN DESC)\n" +
+                    "    WHERE ROWNUM = 1\n" +
                     ")");
         }
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
@@ -179,7 +189,16 @@ public class PaginationUtilDAO extends BaseDAO {
             StringBuilder baseResultInfo = new StringBuilder();
             String operator = filterOptions.get(1).asText();
             boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion")) || shouldSkipDateConversion;
-            String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion, filterParameters);
+
+            JsonNode filterValueNode = filterOptions.get(2);
+            String dataType = mappedColumn != null ? mappedColumn.get("dataType") : null;
+            if ("number".equals(dataType) && filterValueNode.isTextual() && !isNumericInput(filterValueNode.asText())) {
+                return "1=0";
+            }
+
+            // Pass column metadata to handle boolean-to-number conversion for numeric columns
+            String filterValue = getFilterValue(operator, filterValueNode, skipDateConversion, filterParameters, mappedColumn);
+
             if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
                 baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("LIKE")
                         .append(" LOWER(").append(filterValue).append(") ");
@@ -298,7 +317,7 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
     private String getFilterValue(String operator, JsonNode filterValueNode, boolean skipDateConversion,
-                                  Map<String, Object> filterParameters) {
+                                  Map<String, Object> filterParameters, Map<String, String> columnMetadata) {
         String filterValue = "";
         // Handle numbers and strings
         if (filterValueNode.isNumber()) {
@@ -310,7 +329,12 @@ public class PaginationUtilDAO extends BaseDAO {
                 filterValue = filterValueNode.asText();
             }
         } else if (filterValueNode.isBoolean()) {
-            filterValue = filterValueNode.asBoolean() ? "'T'" : "'F'";
+            String dataType = columnMetadata != null ? columnMetadata.get("dataType") : null;
+            if ("number".equals(dataType)) {
+                filterValue = filterValueNode.asBoolean() ? "1" : "0";
+            } else {
+                filterValue = filterValueNode.asBoolean() ? "'T'" : "'F'";
+            }
         } else if (DateUtils.isValidDate(filterValueNode.asText())) {
             // Handle date values - dates are already validated so no escaping needed
             /*
@@ -603,6 +627,18 @@ public class PaginationUtilDAO extends BaseDAO {
         return dateUtils.convertDateToString(date, "yyyy-MM-dd HH:mm:ss");
     }
 
+    private boolean isNumericInput(String input) {
+        if (input == null || input.trim().isEmpty()) {
+            return false;
+        }
+        try {
+            new java.math.BigDecimal(input.trim());
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
     /**
      * Executes a paginated SQL query using the provided parameters.
      *
@@ -630,6 +666,9 @@ public class PaginationUtilDAO extends BaseDAO {
      *         The last element in each array typically contains the total row count for pagination.
      */
     public List<Object[]> executePaginationQuery(PaginationQueryParams params) {
+        if (params.isSplitCountQuery()) {
+            return executeSplitPaginationQuery(params);
+        }
         QueryOptionsDTO qOptions = params.getqOptions();
         if (qOptions != null && qOptions.getSelects() != null) {
             updateEnumWithCustomFields(qOptions.getSelects());
@@ -699,13 +738,23 @@ public class PaginationUtilDAO extends BaseDAO {
         appendSortClause(sql, params, sortOptions, queryAlias);
 
         if (!Boolean.TRUE.equals(params.getExportingData())) {
-            getSkipAndTakeRowQueryString(loadOptions, sql);
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                // SQL Server: use named parameters for OFFSET/FETCH
+                getSkipAndTakeRowQueryString(loadOptions, sql);
+            } else {
+                // Oracle: embed literal values to avoid Hibernate named-parameter recognition issues
+                sql.append(" OFFSET ").append(skipRows).append(" ROWS ");
+                if (takeRows > 0) {
+                    sql.append("FETCH NEXT ").append(takeRows).append(" ROWS ONLY ");
+                }
+            }
         }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery<Object[]> query = session.createNativeQuery(sql.toString(), Object[].class);
 
-        if (!Boolean.TRUE.equals(params.getExportingData())) {
+        if (!Boolean.TRUE.equals(params.getExportingData())
+                && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             query.setParameter("skipRows", skipRows);
             if (takeRows > 0) {
                 query.setParameter("takeRows", takeRows);
@@ -736,7 +785,401 @@ public class PaginationUtilDAO extends BaseDAO {
         return  query.list();
     }
 
+    /**
+     * Split-query variant of {@link #executePaginationQuery(PaginationQueryParams)}: runs the
+     * total-row count as a separate query, then runs the data query for the requested page only.
+     * This lets the database choose a TOP-N sort for the data query instead of materializing the
+     * entire base CTE (as <code>COUNT(*) OVER ()</code> forces), and short-circuits the data
+     * fetch entirely when the count is zero. Opt in via {@code splitCountQuery(true)} on the
+     * builder.
+     */
+    private List<Object[]> executeSplitPaginationQuery(PaginationQueryParams params) {
+        QueryOptionsDTO qOptions = params.getqOptions();
+        if (qOptions != null && qOptions.getSelects() != null) {
+            updateEnumWithCustomFields(qOptions.getSelects());
+        }
+
+        Map<String, String> loadOptions = params.getLoadOptions();
+        String filterString = "";
+        Map<String, Object> filterParams = new HashMap<>();
+        if (loadOptions != null && loadOptions.containsKey("filter")) {
+            ParameterizedFilter filterCriteria = getFilterStringWithParameters(loadOptions.get("filter"), params.getColumnMapping());
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
+            if (params.getFilterClauseModifier() != null) {
+                filterString = params.getFilterClauseModifier().apply(filterString);
+            }
+        }
+
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        if (loadOptions != null && loadOptions.containsKey("sort")) {
+            sortOptions = getSortOptions(loadOptions.get("sort"));
+        }
+
+        long takeRows = 0;
+        if (loadOptions != null && !loadOptions.isEmpty() && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+
+        long skipRows = 0;
+        if (loadOptions != null && !loadOptions.isEmpty() && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+
+        CteQueryResponseDTO countBase = chooseCountBaseCte(params, qOptions, filterString);
+
+        // SFE-PERF: identify which split-count consumer this is (e.g. baseSfeWoListCte) and whether
+        // the lean count CTE was selected, so a slow Qarbon request can be pinpointed from the logs.
+        String perfCte = params.getBaseCte() != null ? params.getBaseCte().getCteName() : "unknown";
+        boolean leanCountCte = countBase == params.getCountBaseCte();
+
+        StringBuilder countWithSql = new StringBuilder(2048);
+        String countFinalCteName = buildBaseWithChain(params, countBase, qOptions, filterString, countWithSql);
+
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder countSql = new StringBuilder(countWithSql).append(" SELECT COUNT(*) FROM ").append(countFinalCteName);
+        NativeQuery<Object> countQuery = session.createNativeQuery(countSql.toString(), Object.class);
+        bindCommonParameters(countQuery, qOptions, filterParams, params);
+        long countStart = System.currentTimeMillis();
+        Object countResult = countQuery.uniqueResult();
+        long countMs = System.currentTimeMillis() - countStart;
+        long totalCount = (countResult instanceof Number) ? ((Number) countResult).longValue() : 0L;
+
+        if (totalCount == 0L && !Boolean.TRUE.equals(params.getExportingData())) {
+            // Fast empty result; only emit a line if even the count itself was slow.
+            logSlowSfeQuery(perfCte, "split-data(zero-count)", leanCountCte, totalCount, 0, skipRows, takeRows,
+                    countMs, "countMs=" + countMs);
+            return new ArrayList<>();
+        }
+
+        // Deferred join (late row lookup): when eligible, page the primary keys using the lean
+        // count chain (no aggregation joins), then re-fetch the full rows — joining the expensive
+        // aggregations — for only the page's keys. Falls back to the regular split data query below
+        // for non-PK ordering, aggregation-referencing filters, or exports.
+        if (isDeferredJoinEligible(params, countBase, sortOptions)) {
+            return executeDeferredJoinDataQuery(params, qOptions, loadOptions, filterString, filterParams,
+                    countWithSql, countFinalCteName, totalCount, skipRows, takeRows, session, perfCte, leanCountCte, countMs);
+        }
+
+        StringBuilder baseSql = new StringBuilder(2048);
+        String finalCteName = buildBaseWithChain(params, params.getBaseCte(), qOptions, filterString, baseSql);
+
+        final String queryAlias = "PR";
+        StringBuilder dataSql = new StringBuilder(baseSql);
+        dataSql.append(" SELECT ").append(queryAlias).append(".*, \n");
+        dataSql.append(" ").append(totalCount).append(" AS TotalCount \n");
+        dataSql.append(" FROM ").append(finalCteName).append(" ").append(queryAlias).append("\n");
+
+        appendSortClause(dataSql, params, sortOptions, queryAlias);
+
+        if (!Boolean.TRUE.equals(params.getExportingData())) {
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                getSkipAndTakeRowQueryString(loadOptions, dataSql);
+            } else {
+                dataSql.append(" OFFSET ").append(skipRows).append(" ROWS ");
+                if (takeRows > 0) {
+                    dataSql.append("FETCH NEXT ").append(takeRows).append(" ROWS ONLY ");
+                }
+            }
+        }
+
+        NativeQuery<Object[]> dataQuery = session.createNativeQuery(dataSql.toString(), Object[].class);
+
+        if (!Boolean.TRUE.equals(params.getExportingData())
+                && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            dataQuery.setParameter("skipRows", skipRows);
+            if (takeRows > 0) {
+                dataQuery.setParameter("takeRows", takeRows);
+            }
+        }
+
+        bindCommonParameters(dataQuery, qOptions, filterParams, params);
+
+        long dataStart = System.currentTimeMillis();
+        List<Object[]> dataRows = dataQuery.list();
+        long dataMs = System.currentTimeMillis() - dataStart;
+        logSlowSfeQuery(perfCte, "split-data", leanCountCte, totalCount, dataRows.size(), skipRows, takeRows,
+                countMs + dataMs, "countMs=" + countMs + " dataMs=" + dataMs);
+        return dataRows;
+    }
+
+    /**
+     * Decides whether the deferred-join (late row lookup) data path can be used for this split
+     * pagination query. It is eligible only when:
+     * <ul>
+     *   <li>the caller opted in via {@code deferredJoin(true)} and provided both the real PK column
+     *       to inject ({@code deferredJoinPkColumn}) and the PK's default-order column
+     *       ({@code deferredJoinKeyColumn});</li>
+     *   <li>data is NOT being exported (exports stream the whole result set, there is no page);</li>
+     *   <li>the lean count base CTE is actually in use — {@link #chooseCountBaseCte} returns the
+     *       full base instead when the filter/criteria reference aggregation columns, and the lean
+     *       CTE cannot be paged safely in that case;</li>
+     *   <li>the effective ordering is the primary key alone (no custom sort, no tiebreakers). The
+     *       lean count CTE only exposes the {@code dynamicKey} alias, so the page can only be
+     *       ordered by the PK; any other ordering uses the regular split data query.</li>
+     * </ul>
+     */
+    boolean isDeferredJoinEligible(PaginationQueryParams params, CteQueryResponseDTO chosenCountBase,
+                                   List<Pair<String, String>> sortOptions) {
+        if (!params.isDeferredJoin()) {
+            return false;
+        }
+        if (Boolean.TRUE.equals(params.getExportingData())) {
+            return false;
+        }
+        if (params.getCountBaseCte() == null || chosenCountBase != params.getCountBaseCte()) {
+            return false;
+        }
+        if (isNullorEmpty(params.getDeferredJoinPkColumn()) || isNullorEmpty(params.getDeferredJoinKeyColumn())) {
+            return false;
+        }
+        if (!isListNullOrEmpty(sortOptions)) {
+            return false;
+        }
+        if (!params.getDeferredJoinKeyColumn().equals(params.getDefaultOrderByColumn())) {
+            return false;
+        }
+        if (params.getTiebreakerOrderByColumn() != null) {
+            return false;
+        }
+        return params.getTiebreakerOrderByColumns() == null || params.getTiebreakerOrderByColumns().isEmpty();
+    }
+
+    /**
+     * Two-phase deferred-join data fetch. Phase 1 pages the primary keys using the lean count chain
+     * (already assembled in {@code countWithSql}) ordered by the {@code dynamicKey} alias. Phase 2
+     * re-runs the full base CTE — with its expensive aggregation joins — restricted via
+     * {@code <pkColumn> IN ( :deferredPks )} to only the page's keys, so the aggregations are
+     * evaluated for the page (~take rows) instead of the entire result set.
+     */
+    private List<Object[]> executeDeferredJoinDataQuery(PaginationQueryParams params, QueryOptionsDTO qOptions,
+            Map<String, String> loadOptions, String filterString, Map<String, Object> filterParams,
+            StringBuilder countWithSql, String countFinalCteName, long totalCount, long skipRows, long takeRows,
+            Session session, String perfCte, boolean leanCountCte, long countMs) {
+
+        final String queryAlias = "PR";
+        final String dir = params.isOrderAscendingByDefault() ? "ASC" : "DESC";
+
+        // Phase 1: page the keys off the lean chain.
+        StringBuilder pageSql = new StringBuilder(countWithSql);
+        pageSql.append(" SELECT ").append(queryAlias).append(".dynamicKey \n");
+        pageSql.append(" FROM ").append(countFinalCteName).append(" ").append(queryAlias).append("\n");
+        pageSql.append(" ORDER BY ").append(queryAlias).append(".dynamicKey ").append(dir).append("\n");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            getSkipAndTakeRowQueryString(loadOptions, pageSql);
+        } else {
+            pageSql.append(" OFFSET ").append(skipRows).append(" ROWS ");
+            if (takeRows > 0) {
+                pageSql.append("FETCH NEXT ").append(takeRows).append(" ROWS ONLY ");
+            }
+        }
+
+        // Single-column SELECT — Hibernate 6 returns the raw column value (e.g. BigDecimal),
+        // not an Object[] wrapper. Type the query as Object to avoid ClassCastException.
+        NativeQuery<Object> pageQuery = session.createNativeQuery(pageSql.toString(), Object.class);
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            pageQuery.setParameter("skipRows", skipRows);
+            if (takeRows > 0) {
+                pageQuery.setParameter("takeRows", takeRows);
+            }
+        }
+        bindCommonParameters(pageQuery, qOptions, filterParams, params);
+
+        long phase1Start = System.currentTimeMillis();
+        List<Object> pageRows = pageQuery.list();
+        long phase1Ms = System.currentTimeMillis() - phase1Start;
+        List<Object> pagedPks = new ArrayList<>(pageRows.size());
+        for (Object pk : pageRows) {
+            if (pk != null) {
+                pagedPks.add(pk);
+            }
+        }
+        if (pagedPks.isEmpty()) {
+            logSlowSfeQuery(perfCte, "deferred-join(empty-page)", leanCountCte, totalCount, 0, skipRows, takeRows,
+                    countMs + phase1Ms, "countMs=" + countMs + " pkPageMs=" + phase1Ms);
+            return new ArrayList<>();
+        }
+
+        // Phase 2: full rows for only the paged keys; aggregation joins touch ~take rows.
+        StringBuilder dataBaseSql = new StringBuilder(2048);
+        String dataFinalCteName = buildBaseWithChain(params, params.getBaseCte(), qOptions, filterString,
+                dataBaseSql, params.getDeferredJoinPkColumn());
+
+        StringBuilder dataSql = new StringBuilder(dataBaseSql);
+        dataSql.append(" SELECT ").append(queryAlias).append(".*, \n");
+        dataSql.append(" ").append(totalCount).append(" AS TotalCount \n");
+        dataSql.append(" FROM ").append(dataFinalCteName).append(" ").append(queryAlias).append("\n");
+        // Re-apply the page ordering — an IN (...) restriction does not preserve row order.
+        dataSql.append(" ORDER BY ").append(queryAlias).append(".dynamicKey ").append(dir).append("\n");
+
+        NativeQuery<Object[]> dataQuery = session.createNativeQuery(dataSql.toString(), Object[].class);
+        bindCommonParameters(dataQuery, qOptions, filterParams, params);
+        dataQuery.setParameterList("deferredPks", pagedPks);
+
+        long phase2Start = System.currentTimeMillis();
+        List<Object[]> dataRows = dataQuery.list();
+        long phase2Ms = System.currentTimeMillis() - phase2Start;
+        logSlowSfeQuery(perfCte, "deferred-join", leanCountCte, totalCount, dataRows.size(), skipRows, takeRows,
+                countMs + phase1Ms + phase2Ms,
+                "countMs=" + countMs + " pkPageMs=" + phase1Ms + " rowFetchMs=" + phase2Ms + " pagedPks=" + pagedPks.size());
+        return dataRows;
+    }
+
+    /**
+     * SFE-PERF: emit ONE consolidated timing breakdown for a split-count pagination query, but only
+     * when it ran slower than {@link #SFE_PERF_SLOW_THRESHOLD_MS}. Logged at DEBUG with the
+     * "SFE-PERF SLOW" marker — enable DEBUG for {@code com.tiptech.tipqadatamodel.dao} (Qarbon) to
+     * capture it. Silent for normal fast queries. The {@code breakdown} string carries the per-stage
+     * millis (count / pk-page / row-fetch or count / data) so a slow request reveals exactly which
+     * stage dominated.
+     */
+    private void logSlowSfeQuery(String cte, String path, boolean leanCountCte, long totalCount, int rows,
+                                 long skipRows, long takeRows, long totalMs, String breakdown) {
+        if (totalMs >= SFE_PERF_SLOW_THRESHOLD_MS) {
+            logger.debug("SFE-PERF SLOW cte={} path={} totalMs={} [{}] countCte={} totalCount={} rows={} skip={} take={}",
+                    cte, path, totalMs, breakdown, leanCountCte ? "lean" : "full", totalCount, rows, skipRows, takeRows);
+        }
+    }
+
+    private String buildBaseWithChain(PaginationQueryParams params, CteQueryResponseDTO baseCte,
+                                      QueryOptionsDTO qOptions, String filterString, StringBuilder sql) {
+        return buildBaseWithChain(params, baseCte, qOptions, filterString, sql, null);
+    }
+
+    /**
+     * Builds the {@code WITH <baseCte> ... } chain for a split pagination query.
+     *
+     * <p>When {@code deferredJoinPkColumn} is non-null, an extra
+     * {@code AND <deferredJoinPkColumn> IN ( :deferredPks )} predicate is injected inside the base
+     * CTE body (alongside the criteria/filter conditions, before the closing paren). This is the
+     * "deferred join" / late-row-lookup step: the base CTE — including its expensive aggregation
+     * LEFT JOINs — is evaluated for ONLY the page's pre-selected primary keys instead of the whole
+     * result set. Because the PK column is the real (indexed) column rather than the SELECT-list
+     * alias, the optimizer can restrict the driving table before performing the aggregation joins.
+     */
+    private String buildBaseWithChain(PaginationQueryParams params, CteQueryResponseDTO baseCte,
+                                      QueryOptionsDTO qOptions, String filterString, StringBuilder sql,
+                                      String deferredJoinPkColumn) {
+        sql.append("WITH \n");
+        sql.append(baseCte.getQueryString()).append(" \n");
+
+        if (qOptions != null && qOptions.getCriteria() != null && !params.isSkipQoptionsCriteria()) {
+            for (String crit : qOptions.getCriteria()) {
+                sql.append(crit);
+                sql.append("\n");
+            }
+        }
+
+        if (!isNullorEmpty(filterString)) {
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+
+        if (!isNullorEmpty(deferredJoinPkColumn)) {
+            sql.append(" AND ").append(deferredJoinPkColumn).append(" IN ( :deferredPks ) \n");
+        }
+
+        sql.append(")");
+
+        String finalCteName = baseCte.getCteName();
+        if (params.getExportRestrictionConfig() != null) {
+            String wrappedCteName = finalCteName;
+            finalCteName = "exportUnrestrictedCte";
+            appendExportRestrictionSql(params, sql, finalCteName, wrappedCteName);
+        }
+
+        if (params.getAdditionalFilterApplier() != null) {
+            final String newCteName = "additionalFilteringCte";
+            sql.append(params.getAdditionalFilterApplier().apply(finalCteName, newCteName));
+            finalCteName = newCteName;
+        }
+        return finalCteName;
+    }
+
+    /**
+     * Picks which base CTE to use for the count half of a split pagination query. Returns
+     * {@code params.getCountBaseCte()} when set AND the assembled criteria/filter/saved-query
+     * joins do not reference any of {@code params.getCountBaseCteUnsafeFor()} substrings.
+     * Falls back to {@code params.getBaseCte()} otherwise. Substring matching is intentionally
+     * naive — callers pass aliases like {@code "SN_TRANS_CURR."} that are unique enough to
+     * appear only in references to the joins they want to skip.
+     */
+    CteQueryResponseDTO chooseCountBaseCte(PaginationQueryParams params, QueryOptionsDTO qOptions,
+                                           String filterString) {
+        CteQueryResponseDTO countCte = params.getCountBaseCte();
+        if (countCte == null) {
+            return params.getBaseCte();
+        }
+        List<String> unsafeFor = params.getCountBaseCteUnsafeFor();
+        if (unsafeFor != null && !unsafeFor.isEmpty()) {
+            StringBuilder scan = new StringBuilder();
+            if (filterString != null) {
+                scan.append(filterString);
+            }
+            if (qOptions != null) {
+                if (qOptions.getCriteria() != null) {
+                    for (String crit : qOptions.getCriteria()) {
+                        scan.append(crit);
+                    }
+                }
+                if (qOptions.getJoins() != null) {
+                    for (String join : qOptions.getJoins()) {
+                        scan.append(join);
+                    }
+                }
+            }
+            String haystack = scan.toString();
+            for (String needle : unsafeFor) {
+                if (needle != null && !needle.isEmpty() && haystack.contains(needle)) {
+                    return params.getBaseCte();
+                }
+            }
+        }
+        return countCte;
+    }
+
+    private void bindCommonParameters(NativeQuery<?> query, QueryOptionsDTO qOptions,
+                                      Map<String, Object> filterParams, PaginationQueryParams params) {
+        if (qOptions != null && qOptions.getLists() != null) {
+            Map<String, List> vars = qOptions.getLists();
+            for (var entry : vars.entrySet()) {
+                query.setParameterList(entry.getKey(), entry.getValue());
+            }
+        }
+
+        if (qOptions != null && qOptions.getDates() != null) {
+            Map<String, Date> dates = qOptions.getDates();
+            for (var entry : dates.entrySet()) {
+                query.setParameter(entry.getKey(), entry.getValue());
+            }
+        }
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
+        }
+
+        if (params.getQueryParametersSetter() != null) {
+            // QueryParametersSetter is typed for the data query (Object[]). The wildcard signature
+            // accepts the count query (Number) too; that path never sets QueryParametersSetter.
+            @SuppressWarnings("unchecked")
+            NativeQuery<Object[]> dataQuery = (NativeQuery<Object[]>) query;
+            params.getQueryParametersSetter().accept(dataQuery);
+        }
+    }
+
     public void appendExportRestrictionSql(PaginationQueryParams params, StringBuilder sql, String finalCteName) {
+        appendExportRestrictionSql(params, sql, finalCteName, params.getBaseCte().getCteName());
+    }
+
+    /**
+     * Emits the export-restriction CTE chain that wraps {@code wrappedCteName} into
+     * {@code finalCteName}. The split-count path needs to wrap the count-specific CTE
+     * (e.g. {@code baseSfeWoListCountCte}) rather than the data CTE that {@code params.getBaseCte()}
+     * returns; pass the actual CTE name that was emitted into the current WITH chain.
+     */
+    public void appendExportRestrictionSql(PaginationQueryParams params, StringBuilder sql, String finalCteName,
+                                           String wrappedCteName) {
         String pnSourceTable = params.getExportRestrictionConfig().getPnSourceTable();
         String pnColumn = params.getExportRestrictionConfig().getPnColumn();
         boolean useOrigBu = params.getExportRestrictionConfig().isUseOrigBu();
@@ -760,10 +1203,11 @@ public class PaginationUtilDAO extends BaseDAO {
                 .append(finalCteName)
                 .append(" AS ( \n")
                 .append("   SELECT baseRecord.* \n")
-                .append("   FROM ").append(params.getBaseCte().getCteName()).append(" baseRecord").append(getNolockString())
+                .append("   FROM ").append(wrappedCteName).append(" baseRecord").append(getNolockString())
                 .append("   LEFT JOIN ").append(itemMasterInfoCte.getCteName()).append(" IMI").append(getNolockString())
                 .append("   ON (baseRecord.").append(pnColumn).append(" = IMI.PART_NUMBER) \n")
-                .append("   CROSS APPLY ").append(exportControlActiveCte.getCteName()).append(" ECA").append(getNolockString())
+                .append("   CROSS JOIN ").append(exportControlActiveCte.getCteName()).append(" ECA")
+                .append(getNolockString())
                 .append("   WHERE 1 = 1 \n")
                 // apply export control and proprietary logic
                 .append("   AND ")
@@ -775,7 +1219,13 @@ public class PaginationUtilDAO extends BaseDAO {
 
     public void appendSortClause(StringBuilder sql, PaginationQueryParams params, List<Pair<String, String>> sortOptions, String queryAlias) {
         if (isListNullOrEmpty(sortOptions)) {
-            sql.append("ORDER BY ").append(queryAlias).append(".").append(params.getDefaultOrderByColumn()).append(" DESC");
+            sql.append("ORDER BY ").append(queryAlias).append(".").append(params.getDefaultOrderByColumn());
+            if (params.isOrderAscendingByDefault()) {
+                sql.append(" ASC");
+            } else {
+                sql.append(" DESC");
+            }
+            appendTiebreakerColumns(sql, params, queryAlias);
             return;
         }
         StringBuilder sortQueryString = new StringBuilder();
@@ -798,6 +1248,21 @@ public class PaginationUtilDAO extends BaseDAO {
             sql.append(params.getSortClauseModifier().apply(sortQueryString.toString()));
         } else {
             sql.append(sortQueryString);
+        }
+        appendTiebreakerColumns(sql, params, queryAlias);
+    }
+
+    private void appendTiebreakerColumns(StringBuilder sql, PaginationQueryParams params, String queryAlias) {
+        if (params.getTiebreakerOrderByColumns() != null && !params.getTiebreakerOrderByColumns().isEmpty()) {
+            for (String col : params.getTiebreakerOrderByColumns()) {
+                sql.append(", ").append(queryAlias).append(".").append(col).append(" ASC");
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    sql.append(" NULLS FIRST");
+                }
+                sql.append("\n");
+            }
+        } else if (params.getTiebreakerOrderByColumn() != null) {
+            sql.append(", ").append(queryAlias).append(".").append(params.getTiebreakerOrderByColumn()).append(" ASC\n");
         }
     }
 
@@ -901,5 +1366,101 @@ public class PaginationUtilDAO extends BaseDAO {
         } else {
             return "LOWER(" + columnName + ") LIKE LOWER(:" + paramName + ")";
         }
+    }
+
+    /**
+     * Extract all unique column names from loadOptions (both filter and sort)
+     * @param loadOptions Map containing filter and sort options from client
+     * @return Set of all unique column names used in filtering and sorting
+     */
+    public Set<String> extractAllColumnsFromLoadOptions(Map<String, String> loadOptions) {
+        Set<String> allColumns = new HashSet<>();
+
+        if (loadOptions != null) {
+            // Extract from filter
+            if (loadOptions.containsKey("filter")) {
+                Set<String> filterColumns = extractColumnsFromFilter(loadOptions.get("filter"));
+                allColumns.addAll(filterColumns);
+            }
+
+            // Extract from sort
+            if (loadOptions.containsKey("sort")) {
+                Set<String> sortColumns = extractColumnsFromSort(loadOptions.get("sort"));
+                allColumns.addAll(sortColumns);
+            }
+        }
+
+        return allColumns;
+    }
+
+    /**
+     * Extract column names from filter JSON recursively
+     * @param filterOption JSON filter string from DevExtreme
+     * @return Set of column names used in filtering
+     */
+    public Set<String> extractColumnsFromFilter(String filterOption) {
+        Set<String> columns = new HashSet<>();
+        if (isNullorEmpty(filterOption)) {
+            return columns;
+        }
+        try {
+            JsonNode rootNode = objectMapper.readTree(filterOption);
+            extractColumnsFromFilterNode(rootNode, columns);
+        } catch (IOException e) {
+            logger.error("Error parsing filter JSON for column extraction: " + e.getMessage(), e);
+        }
+        return columns;
+    }
+
+    /**
+     * Recursively extract column names from filter JsonNode
+     * @param filterNode Current JSON node to process
+     * @param columns Set to accumulate column names
+     */
+    private void extractColumnsFromFilterNode(JsonNode filterNode, Set<String> columns) {
+        if (filterNode == null || filterNode.isNull()) {
+            return;
+        }
+
+        // Check if this is a comparison filter: ["columnName", "operator", "value"]
+        if (filterNode.isArray() && filterNode.size() == 3 && filterNode.get(1).isTextual()
+                && isComparisonOperator(filterNode.get(1).asText())) {
+            String columnName = filterNode.get(0).asText();
+            columns.add(columnName);
+        } else if (filterNode.isArray()) {
+            // Recursively process nested arrays
+            for (JsonNode element : filterNode) {
+                if (element.isArray()) {
+                    extractColumnsFromFilterNode(element, columns);
+                }
+                // Skip logical operators (and/or) - they are TextNode but not column names
+            }
+        }
+    }
+
+    /**
+     * Extract column names from sort JSON
+     * @param sortOption JSON sort string from DevExtreme
+     * @return Set of column names used in sorting
+     */
+    public Set<String> extractColumnsFromSort(String sortOption) {
+        Set<String> columns = new HashSet<>();
+        if (isNullorEmpty(sortOption)) {
+            return columns;
+        }
+        try {
+            JsonNode rootNode = objectMapper.readTree(sortOption);
+            if (rootNode.isArray()) {
+                for (JsonNode sortItem : rootNode) {
+                    if (sortItem.has("selector")) {
+                        String columnName = sortItem.get("selector").asText();
+                        columns.add(columnName);
+                    }
+                }
+            }
+        } catch (IOException e) {
+            logger.error("Error parsing sort JSON for column extraction: " + e.getMessage(), e);
+        }
+        return columns;
     }
 }

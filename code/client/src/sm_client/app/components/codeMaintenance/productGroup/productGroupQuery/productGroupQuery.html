@@ -4,31 +4,31 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <label style="margin-right: 10px;">
-                    <span *ngIf="showChildBUCheckBox()"><dx-check-box id='productGroupQueryCheckbox1' [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box></span>
+                    <span *ngIf="showChildBUCheckBox()"><dx-check-box id='productGroupQueryCheckbox1' [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{lang().INCLUDE_CHILD_BU}}></dx-check-box></span>
                 </label>
                 <label>
-                    <dx-check-box id='productGroupQueryCheckbox2' [(value)]="domain.active" class="dx-check-box-font-fix" text={{vari[0].ACTIVE}}></dx-check-box>
+                    <dx-check-box id='productGroupQueryCheckbox2' [(value)]="domain.active" class="dx-check-box-font-fix" text={{lang().ACTIVE}}></dx-check-box>
                 </label>
-                <button id='productGroupQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button id='productGroupQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='productGroupQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{lang().CLEAR}}</button>
+                <button id='productGroupQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" >{{vari[0].PRODUCT_GROUP}}</label>
+                <label class="wrap-lablel" >{{lang().PRODUCT_GROUP}}</label>
                 <input id='productGroupQuery1' type="text" maxlength="16" class="form-control uppercase" [(ngModel)]="domain.queryData.productGroup" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].PRODUCT_GROUP, 'Product_Group', '6c3879dfefb1973530cb8af547727caff2e57f44b487431ec7b038b0fb186cc6:1')" >
+                (focus)="helpModalListener(lang().PRODUCT_GROUP, 'Product_Group', '6c3879dfefb1973530cb8af547727caff2e57f44b487431ec7b038b0fb186cc6:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel">{{lang().DESCRIPTION}}</label>
                 <input id='productGroupQuery2' type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.productGroupDesc" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '6c3879dfefb1973530cb8af547727caff2e57f44b487431ec7b038b0fb186cc6:2')" >
+                (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '6c3879dfefb1973530cb8af547727caff2e57f44b487431ec7b038b0fb186cc6:2')" >
             </div>
         </div>
     </div>

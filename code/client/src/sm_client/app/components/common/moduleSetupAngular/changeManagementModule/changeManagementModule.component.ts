@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, Input } from "@angular/core";
+import { Component, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -55,9 +55,8 @@ export interface cmPwadminExtended extends Omit<CmPwadmin, cmPwadminBooleanKeys>
     ]
 })
 export class ChangeManagementModuleComponent {
-    @Input() lang: any;
+    lang = input<any>();
     userData: any;
-    vari: any;
     viewOnlyUser: boolean;
     name: string;
     parantScope: any;
@@ -74,7 +73,6 @@ export class ChangeManagementModuleComponent {
         this.name = 'changeManagementModule';
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.changeManagementModuleService = changeManagementModuleService;
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
@@ -129,7 +127,7 @@ export class ChangeManagementModuleComponent {
             console.log('data: '+data);
             if (data) {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang()[data.message] ? this.lang()[data.message] : data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     data = this.processDataFromResponse(data);
                     this.changeManagement = data.cmPwadmin;

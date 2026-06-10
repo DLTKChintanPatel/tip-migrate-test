@@ -3,22 +3,25 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { map } from 'rxjs/operators';
 import { ApqVoidRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqVoidRequestDTO.model';
 import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqTypeRequestDTO.model';
+import { Observable } from 'rxjs';
+import { ApqTypeHistResponseDTO } from 'src/sm_client/app/common/dataservice/dto/apqTypeHistResponseDTO.model';
+import { ResultDTO } from 'src/sm_client/app/common/dataservice/dto/resultDTO.model';
 
 @Injectable({
     providedIn: 'root',
-  })
-  export class ApqVoidFormService {
-    angularDataService: AngularDataService;
-    constructor(angularDataService: AngularDataService) {
-      this.angularDataService = angularDataService;
+})
+export class ApqVoidFormService {
+    constructor(private angularDataService: AngularDataService) { }
+
+    voidApq(params: ApqVoidRequestDTO): Observable<ResultDTO> {
+        return this.angularDataService.voidApq(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    voidApq(params: ApqVoidRequestDTO) {
-      return this.angularDataService.voidApq(params)
-      .pipe(map(response => response.body));
-    }
-
-    getApqTypeHist(params: ApqTypeRequestDTO) {
-      return this.angularDataService.getApqTypeHist(params).pipe(map(response => response.body));
+    getApqTypeHist(params: ApqTypeRequestDTO): Observable<ApqTypeHistResponseDTO> {
+        return this.angularDataService.getApqTypeHist(params).pipe(
+            map(response => response.body)
+        );
     }
 }

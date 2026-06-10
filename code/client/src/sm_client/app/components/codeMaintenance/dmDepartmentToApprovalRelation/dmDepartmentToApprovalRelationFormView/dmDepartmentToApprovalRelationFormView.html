@@ -1,25 +1,25 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)">
     <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button id='dmDepartmentToApprovalRelationFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="!canInsert()" (click)="openInsertMultiple()">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button id='dmDepartmentToApprovalRelationFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="!canInsert()" (click)="openInsertMultiple()">{{lang().INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
-                    <button id='dmDepartmentToApprovalRelationFormViewButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canInsert()"
+                    <button id='dmDepartmentToApprovalRelationFormViewButton2' class="btn" attr.title="{{lang().NEW}}" [disabled]="!canInsert()"
                         (click)="createNewRelation()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button id='dmDepartmentToApprovalRelationFormViewButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="!canDelete()"
+                    <button id='dmDepartmentToApprovalRelationFormViewButton3' class="btn" attr.title="{{lang().DELETE}}" [disabled]="!canDelete()"
                         (click)="openDeleteConfirmModal()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button id='dmDepartmentToApprovalRelationFormViewButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveOrCancel()"
+                    <button id='dmDepartmentToApprovalRelationFormViewButton4' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!canSaveOrCancel()"
                         (click)="saveChanges()">
                         <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button id='dmDepartmentToApprovalRelationFormViewButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canSaveOrCancel()"
+                    <button id='dmDepartmentToApprovalRelationFormViewButton5' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!canSaveOrCancel()"
                         (mousedown)="cancelChanges()">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>
@@ -39,7 +39,7 @@
                         {templateName: 'approvalGroupViewTemplate', template: approvalGroupViewTemplate},
                         {templateName: 'approvalGroupEditTemplate', template: approvalGroupEditTemplate},
                     ]"
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
@@ -67,7 +67,7 @@
     </ng-template>
     
     <tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" (onReassign)="approverFindFormGridClickOK($event)"
-    [lang]="vari[0]" [fromModuleScreen]="'DM_DEPT_TO_APPROVAL'" [parentScope]="this" >
+    [lang]="lang()" [fromModuleScreen]="'DM_DEPT_TO_APPROVAL'" [parentScope]="this" >
     </tip-reassignee-find-form>
     
 </tip-code-maintenance-form-view>

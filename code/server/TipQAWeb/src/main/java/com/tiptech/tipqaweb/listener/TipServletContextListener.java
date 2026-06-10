@@ -6,7 +6,7 @@
  */
 package com.tiptech.tipqaweb.listener;
 
-//import com.tiptech.tipqaservices.service.ThreadExecutorService;
+import com.tiptech.tipqaservices.service.ThreadExecutorService;
 
 import com.tiptech.tipqaservices.service.TransactionManagementService;
 import org.apache.logging.log4j.LogManager;
@@ -37,9 +37,9 @@ public class TipServletContextListener implements ServletContextListener{
     
     final static Logger logger = LogManager.getLogger(TipServletContextListener.class);
     
-    // @Autowired
-    // ThreadExecutorService executorService;
-     
+    @Autowired
+    ThreadExecutorService executorService;
+
     @Autowired
     private ServletContext context;
     
@@ -54,7 +54,7 @@ public class TipServletContextListener implements ServletContextListener{
 
     @Override
     public void contextDestroyed(ServletContextEvent sce) {
- //       executorService.getInstance().shutdownNow();
+        executorService.stop(executorService.getInstance());
         logger.info("Context destroyed");
         for (Driver driver: Collections.list(DriverManager.getDrivers())) {
             if (driver.getClass().getClassLoader() == sce.getServletContext().getClassLoader()) {

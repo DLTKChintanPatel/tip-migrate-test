@@ -93,7 +93,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
 
     getAmTypeListCurrentGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.amTypeListGridContainer);
-        gridConfig.columns = this.amTypeListService.getAmTypeListCurrentGridColumns(this.vari[0]);
+        gridConfig.columns = this.amTypeListService.getAmTypeListCurrentGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

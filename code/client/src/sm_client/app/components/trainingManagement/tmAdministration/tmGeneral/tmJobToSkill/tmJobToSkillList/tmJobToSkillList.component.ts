@@ -26,7 +26,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 export class TmJobToSkillList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmJobToSkillListService: TmJobToSkillListService;
     domain: TmJobToSkillDomain;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TmJobCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -44,8 +43,6 @@ export class TmJobToSkillList extends BaseComponentController implements OnInit,
 
         this.domain = tmJobToSkillDomain;
         this.angularDataService = tipSharedService.angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -56,7 +53,7 @@ export class TmJobToSkillList extends BaseComponentController implements OnInit,
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TmJobCode, TmJobToSkillDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.tmJobToSkillListService.getListGridColumns(this.vari[0]), 
+            this.tmJobToSkillListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

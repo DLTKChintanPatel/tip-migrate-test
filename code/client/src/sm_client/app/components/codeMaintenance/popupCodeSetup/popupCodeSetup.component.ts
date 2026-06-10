@@ -49,7 +49,6 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
     domain: PopupCodeSetupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     screenIsViewOnly: boolean;
     gDllCodesData: GDllCodes[];
     popupCodeSetupGridData: GDllCodes[];
@@ -90,7 +89,6 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = popupCodeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
         this.treeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.POPUP_CODE_SETUP_GRID_GENERIC_NAME;
         this.treeListContainer = GRID_CONTAINERS_GENERIC_NAMES.POPUP_CODE_SETUP_GRID_CONTAINER;
     }
@@ -140,7 +138,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
     getPopupCodeSetupGridConfig(): TipTreeListConfig<GDllCodes> {
         let treeListConfig: TipTreeListConfig<GDllCodes> = TipTreeListComponent.getTreeListDefaultConfig();
         treeListConfig.keyExpr = 'gdllCodesPk';
-        treeListConfig.columns = this.popupCodeSetupService.getPopupCodeSetupGridColumns(this.vari[0], this.screenIsViewOnly);
+        treeListConfig.columns = this.popupCodeSetupService.getPopupCodeSetupGridColumns(this.lang(), this.screenIsViewOnly);
         treeListConfig.parentIdExpr = 'parentPk';
         treeListConfig.columnAutoWidth = true;
         // treeListConfig.expandedExpr = 'isExpanded';
@@ -520,7 +518,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         return firstValueFrom(this.angularDataService.getLoginIdList(params)).then(data => {
             data = data.body;
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 return this.showWarningMessage(warningMessage).then(() => {
                     return false; 
                 });

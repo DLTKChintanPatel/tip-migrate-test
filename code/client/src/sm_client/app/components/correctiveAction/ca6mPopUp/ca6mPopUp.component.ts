@@ -1,6 +1,6 @@
 import { CaLineItem } from './../correctiveActionCommon.controller';
 import { ExtendedCaRecord } from './../correctiveAction.domain';
-import { AfterViewInit, Component, OnInit, ViewChild, Input, EventEmitter, Output } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild, EventEmitter, Output, input } from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
@@ -24,12 +24,11 @@ import { CommonModule } from '@angular/common';
     
 })
 export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
-    @Input() lang: any;
+    lang = input<any>();
 	@Output() onOkClicked = new EventEmitter<void>();
 
     angularDataService: AngularDataService;
     userData: any;
-    vari: any[];
     enums: Enums;
     name: string;
     ca6mPopUpGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -71,7 +70,6 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     
     ngOnInit(): void {
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.initialize();
     }
     
@@ -94,7 +92,7 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     getCa6mPopUpGridConfig() {
         let treeListConfig = TipTreeListComponent.getTreeListDefaultConfig();
         treeListConfig.keyExpr = 'gDllCodesPk';
-        treeListConfig.columns = this.ca6mPopUpService.getCa6mPopUpGridColumns(this.vari[0]);
+        treeListConfig.columns = this.ca6mPopUpService.getCa6mPopUpGridColumns(this.lang());
         treeListConfig.parentIdExpr = 'parentPk';
         treeListConfig.onContentReady = (e) => {
             let treeList = this.popUpGridTreeListComponent.getTreeListInstance();
@@ -119,7 +117,7 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     getCa6mPopUpAddCodesGridConfig() {
         let treeListConfig = TipTreeListComponent.getTreeListDefaultConfig();
         treeListConfig.keyExpr = 'gDllCodesPk';
-        treeListConfig.columns = this.ca6mPopUpService.getCa6mPopUpGridColumns(this.vari[0]);
+        treeListConfig.columns = this.ca6mPopUpService.getCa6mPopUpGridColumns(this.lang());
         treeListConfig.parentIdExpr = 'parentPk';
         treeListConfig.onContentReady = (e) => {
             let treeList = this.popUpAddCodesGridTreeListComponent.getTreeListInstance();
@@ -151,7 +149,7 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     }
 
     showWarningMessage(msg: string) {        
-        return this.tipSharedService.messageDialogBoxService.show(this.vari[0][msg] ? this.vari[0][msg] : msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.lang()[msg] ? this.lang()[msg] : msg, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     getPopupData() {

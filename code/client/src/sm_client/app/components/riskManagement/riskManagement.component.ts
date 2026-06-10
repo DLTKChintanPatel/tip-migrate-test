@@ -220,7 +220,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     getRskTypeListGrid (): TipGridConfig<RskType> {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.rskTypeListGridContainer);;
-        gridConfig.columns = this.riskManagementService.getRskTypeListGridColumns( this.vari[0] );
+        gridConfig.columns = this.riskManagementService.getRskTypeListGridColumns( this.lang() );
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -325,7 +325,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     deleteRskRecord(): void {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == MESSAGE_DIALOG_BOX.YES) {
                 this.doDeleteRecord();
             }
@@ -657,7 +657,8 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     canReassign(): boolean {
         return (
             this.domain.rskPwadmin && this.domain.rskPwadmin.alwReassign == 'T' &&
-            this.domain.selectedRskListRow && this.domain.selectedRskListRow.rsksn > 0
+            this.domain.selectedRskListRow && this.domain.selectedRskListRow.rsksn > 0 &&
+            !this.isCurrentRecordLockedByOther()
         );
     }
 
@@ -702,7 +703,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.cancelReassignModal();
                 } else if (!data?.valid) {
-                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    this.warningMessage = this.lang().INVALID_REASSIGNMENT;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.cancelReassignModal();
                 } else {

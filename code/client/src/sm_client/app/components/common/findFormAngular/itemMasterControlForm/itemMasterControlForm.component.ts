@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -27,7 +27,7 @@ import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/co
     ]
 })
 export class ItemMasterControlFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() loginId: string;
     @Input() businessUnit: string;
     @Output() onOkClicked= new EventEmitter<GItemMasterHold>();
@@ -89,7 +89,7 @@ export class ItemMasterControlFindFormComponent implements OnInit {
         this.attachmentSettings.businessUnit = this.itemMasterHoldTmpData.businessUnit;
         this.attachmentSettings.attachmentGrp = this.itemMasterHoldTmpData.attachGrpReason;
         if ( this.itemMasterHoldTmpData.partIsOnHold == 'T' ) {
-            let msg = this.lang.HOLD_USE_PART_WARNING;
+            let msg = this.lang()?.HOLD_USE_PART_WARNING;
             this.warningMessage = msg.replace( "%1%", this.itemMasterHoldTmpData.partNumber );
         }
     }
@@ -128,15 +128,15 @@ export class ItemMasterControlFindFormComponent implements OnInit {
     }
 
     drilldownRevisedBy() {
-        this.infoDrilldown.viewInfoDrilldown(this.itemMasterHoldData.whoModified, this.lang.REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.infoDrilldown.viewInfoDrilldown(this.itemMasterHoldData.whoModified, this.lang()?.REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownHeldBy() {
-        this.infoDrilldown.viewInfoDrilldown(this.itemMasterHoldData.whoHeld, this.lang.HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.infoDrilldown.viewInfoDrilldown(this.itemMasterHoldData.whoHeld, this.lang()?.HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownReleasedBy() {
-        this.infoDrilldown.viewInfoDrilldown(this.itemMasterHoldData.whoReleased, this.lang.RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.infoDrilldown.viewInfoDrilldown(this.itemMasterHoldData.whoReleased, this.lang()?.RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showFindForm(passedPartNumber: string, holdCheckEnums: number[], showItemHoldWarning: boolean) {
@@ -160,7 +160,7 @@ export class ItemMasterControlFindFormComponent implements OnInit {
             .then( data => {
                 let result = [];
                 if ( data.message ) {
-                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.itemMasterHoldData = data.gItemMasterHold;

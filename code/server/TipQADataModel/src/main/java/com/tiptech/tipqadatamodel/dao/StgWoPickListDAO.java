@@ -263,7 +263,7 @@ public class StgWoPickListDAO extends BaseDAO {
         return woPickList;
     }
 
-    public List<Object[]> getLotControlledHeatCode(String partNumber, String batchLotCode, String businessUnit) {
+    public List<String> getLotControlledHeatCode(String partNumber, String batchLotCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sql = new StringBuilder(1024);
@@ -279,7 +279,7 @@ public class StgWoPickListDAO extends BaseDAO {
         query.setParameter("partNumber", partNumber);
         query.setParameter("batchLotCode", batchLotCode);
 
-        List<Object[]> woPickList = (List<Object[]>) query.list();
+        List<String> woPickList = query.list();
         return woPickList;
     }
 
@@ -295,6 +295,9 @@ public class StgWoPickListDAO extends BaseDAO {
         sql.append("    and T.RECEIVER_NUM = :recieverNum ");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("HEAT_CODE", String.class);
+        query.addScalar("LOT_CODE", String.class);
+        query.addScalar("DATE_CODE", String.class);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("partNumber", partNumber);
         query.setParameter("recieverNum", recieverNum);

@@ -33,7 +33,6 @@ export class ChLetterTypeIntroduction extends ChLetterTypeCommonController imple
     domain: ChLetterTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     memoLoading: boolean;
     memoText: string;
 
@@ -47,8 +46,6 @@ export class ChLetterTypeIntroduction extends ChLetterTypeCommonController imple
         this.domain = chLetterTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-        
         if (this.domain.loadIntroductionMemo) {
             this.loadAllMemoText();
         }
@@ -131,7 +128,7 @@ export class ChLetterTypeIntroduction extends ChLetterTypeCommonController imple
                 if (chMemoTextRequestDTO.mtsn != null && chMemoTextRequestDTO.mtsn != 0) {
                     this.chLetterTypeIntroductionService.getMemoText(chMemoTextRequestDTO).subscribe(data => {
                         if (data.message) {
-                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                            rej(this.lang()[data.message] ? this.lang()[data.message] : data.message);
                         } else {
                             res(data.memoHtml);
                         }

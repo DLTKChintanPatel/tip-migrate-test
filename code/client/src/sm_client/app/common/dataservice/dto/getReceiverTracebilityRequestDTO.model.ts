@@ -10,4 +10,5 @@ export interface GetReceiverTracebilityRequestDTO {
     modLinkFrom?: string;
     ncRecord?: Nonconform;
     ncMultipleReceiverList?: NcMultipleReceivers[];
+    newAssociatedReceiverLotQty?: number;
 }

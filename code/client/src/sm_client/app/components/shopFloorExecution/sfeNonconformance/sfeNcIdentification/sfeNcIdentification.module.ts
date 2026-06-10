@@ -33,7 +33,9 @@ import { TipTwoPaneFormModule } from "src/sm_client/app/components/common/tipTwo
 import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
-import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+// MIGRATION: TipQaUiModule removed - using TipQaUiSignalComponent instead
+// import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -45,7 +47,7 @@ import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicCompon
         GridModule,
         FormsModule,
         TipAdminUiDrawerModule,
-        TipQaUiModule,
+        TipQaUiSignalComponent,
         TipUiSortableModule,
         TipInfoDrilldownModule,
         AlternatePartFindFormModule,

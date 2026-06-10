@@ -45,6 +45,8 @@ public class CaTaskPlan  extends DomainBase {
      @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateVerified;
      private String verifiedBy;
+     @JsonSerialize(using= JsonDateSerializer.class)
+     @JsonDeserialize(using= JsonDateDeserializer.class)
      private Date nextEscDate;
      private String lastEscLoginid;
      private long revision;

@@ -182,6 +182,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -750,10 +751,12 @@ public class AccessControlService {
                 if(isValid) {
                     PersonnelIdFindFormResponseListDTO personnelList = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitList, null, request.getLoginid(), null,
                             null, null, null, null, null, null, null, null, null);
-                    if(!isNull(personnelList.getPersonnelIdList()) && personnelList.getPersonnelIdList().size() > 0  &&
-                            !isNull(request.getCurrentBusinessUnit()) && !isNullorEmpty(request.getCurrentBusinessUnit().getDeptNum()) &&
-                            !request.getCurrentBusinessUnit().getDeptNum().equals(personnelList.getPersonnelIdList().get(0).getDeptNum()) ) {
-                        this.saveTmPersonnelRelatedData(personnelList, session, request.getCurrentBusinessUnit().getDeptNum());
+                    if(!isNull(personnelList.getPersonnelIdList()) && personnelList.getPersonnelIdList().size() > 0) {
+                        String deptNumToSync = (!isNull(request.getCurrentBusinessUnit())
+                                && !isNullorEmpty(request.getCurrentBusinessUnit().getDeptNum())
+                                && !request.getCurrentBusinessUnit().getDeptNum().equals(personnelList.getPersonnelIdList().get(0).getDeptNum()))
+                                ? request.getCurrentBusinessUnit().getDeptNum() : null;
+                        this.saveTmPersonnelRelatedData(personnelList, session, deptNumToSync, acIdsDTO);
                     }
                     if(!isNull(acIdsDTO)) {
                     PropertyHelper.copyProperties(request.getAcIds(), acIdsToSave, PropertyHelper.getNullPropertyNames(acIdsDTO));
@@ -791,7 +794,7 @@ public class AccessControlService {
                     if(!isNull(request.getIsPersonnelIdRecordModified()) && request.getIsPersonnelIdRecordModified() && !isNull(personnelListWithLoginId) && !isNull(personnelListWithLoginId.getPersonnelIdList()) && personnelListWithLoginId.getPersonnelIdList().size() > 0){
                         acIdsToSave.setPersonnelId(personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId());
                         personnelListWithLoginId.getPersonnelIdList().get(0).setLoginId(acIdsToSave.getLoginid());
-                        this.saveTmPersonnelRelatedData(personnelListWithLoginId, session, null);
+                        this.saveTmPersonnelRelatedData(personnelListWithLoginId, session, null, acIdsDTO);
                     }
 
                     if(createNew) {
@@ -898,6 +901,9 @@ public class AccessControlService {
         tmPersonnelDTO.setLastname(acIdsDTO.getLastname());
         tmPersonnelDTO.setBusinessUnit(acIdsDTO.getDfltBusinessUnit());
         tmPersonnelDTO.setFirstInitial(acIdsDTO.getFirstInitial());
+        tmPersonnelDTO.setPhone(acIdsDTO.getPhone());
+        tmPersonnelDTO.setPhoneExtension(acIdsDTO.getPhoneExtension());
+        tmPersonnelDTO.setEmail(acIdsDTO.getEmail());
         tmPersonnelDTO.setValidDl("F");
         tmPersonnelDTO.setDevPlanCreated("F");
 
@@ -1039,9 +1045,18 @@ public class AccessControlService {
         return response;
     }
     
-    private void saveTmPersonnelRelatedData(PersonnelIdFindFormResponseListDTO personnelListWithLoginId, Session session, String deptNum) throws SQLException, Exception{
+    private void saveTmPersonnelRelatedData(PersonnelIdFindFormResponseListDTO personnelListWithLoginId, Session session, String deptNum, AcIdsDTO acIdsDTO) throws SQLException, Exception{
         TmPersonnel tmPersonnel = tmPersonnelDAO.getTmPersonnelRecordByPk(personnelListWithLoginId.getPersonnelIdList().get(0).getTmPersonnelPk());
         tmPersonnel.setLoginid(personnelListWithLoginId.getPersonnelIdList().get(0).getLoginId());
+        if (acIdsDTO != null) {
+            if (acIdsDTO.getFirstname() != null && !Objects.equals(acIdsDTO.getFirstname(), tmPersonnel.getFirstname()))           { tmPersonnel.setFirstname(acIdsDTO.getFirstname()); }
+            if (acIdsDTO.getLastname() != null && !Objects.equals(acIdsDTO.getLastname(), tmPersonnel.getLastname()))               { tmPersonnel.setLastname(acIdsDTO.getLastname()); }
+            if (acIdsDTO.getFirstInitial() != null && !Objects.equals(acIdsDTO.getFirstInitial(), tmPersonnel.getFirstInitial()))   { tmPersonnel.setFirstInitial(acIdsDTO.getFirstInitial()); }
+            if (acIdsDTO.getPhone() != null && !Objects.equals(acIdsDTO.getPhone(), tmPersonnel.getPhone()))                       { tmPersonnel.setPhone(acIdsDTO.getPhone()); }
+            if (acIdsDTO.getPhoneExtension() != null && !Objects.equals(acIdsDTO.getPhoneExtension(), tmPersonnel.getPhoneExtension())) { tmPersonnel.setPhoneExtension(acIdsDTO.getPhoneExtension()); }
+            if (acIdsDTO.getInspStampId() != null && !Objects.equals(acIdsDTO.getInspStampId(), tmPersonnel.getInspStampId()))     { tmPersonnel.setInspStampId(acIdsDTO.getInspStampId()); }
+            if (acIdsDTO.getEmail() != null && !Objects.equals(acIdsDTO.getEmail(), tmPersonnel.getEmail()))                       { tmPersonnel.setEmail(acIdsDTO.getEmail()); }
+        }
         tmPersonnel.setRevision(tmPersonnel.getRevision() + 1);
         tmPersonnel.setWhoModified(userInfo.getLoginId());
         tmPersonnel.setDateModified(dateUtils.getCurrentUTCDate());

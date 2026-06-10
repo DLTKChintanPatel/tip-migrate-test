@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { RelationTabDomainInterface } from "src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import * as lodash from 'lodash';
 import { GtTypeExt } from "src/sm_client/app/common/dataservice/domain/gtTypeExt.model";
 import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
@@ -45,6 +45,7 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     gtTypeListGridData: ExtendedGtType[];
     validNotificationTemplate: boolean;
     allAttachmentBarComponent: TipAttachmentBarComponent[];
+    allAttachmentSettings: TipAttachmentSettings[];
     saveDataWarningModalActive: boolean;
     relationDataEdited: boolean;
     gtTypeOriginal: ExtendedGtType;
@@ -80,6 +81,7 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
         this.gtTypeListGridData = [];
         this.validNotificationTemplate = true;
         this.allAttachmentBarComponent = [];
+        this.allAttachmentSettings = [];
         this.saveDataWarningModalActive = false;
         this.currentRecordIndex = -1;
         this.rptHeaderList = [];

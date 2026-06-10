@@ -28,7 +28,6 @@ import { Router } from '@angular/router';
 export class KeyWord extends BaseComponentController implements OnInit, OnDestroy{
     keyWordService: KeyWordService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: KeyWordDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -44,7 +43,6 @@ export class KeyWord extends BaseComponentController implements OnInit, OnDestro
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.keyWordService = keyWordService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -58,8 +56,8 @@ export class KeyWord extends BaseComponentController implements OnInit, OnDestro
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_KEYWORD_CONFIRM;
-        // warningMessage = warningMessage.replace("%1%", this.vari[0].KEY_WORD);
+        let warningMessage = this.lang().REACTIVATE_KEYWORD_CONFIRM;
+        // warningMessage = warningMessage.replace("%1%", this.lang().KEY_WORD);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -83,7 +81,7 @@ export class KeyWord extends BaseComponentController implements OnInit, OnDestro
             .subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].KEYWORD);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().KEYWORD);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();

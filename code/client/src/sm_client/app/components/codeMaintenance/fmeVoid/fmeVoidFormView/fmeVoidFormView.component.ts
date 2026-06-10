@@ -12,7 +12,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import * as lodash from 'lodash';
 import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -48,7 +48,6 @@ export class FmeVoidFormView extends BaseComponentController {
     navigationService: NavigationService;
     newFmeVoidRecord: any;
     query: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -56,7 +55,7 @@ export class FmeVoidFormView extends BaseComponentController {
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     criticalView: TipQaUiElement[];
     lookUpUIElementById: any;
-    commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
+    commentsAttachSettings: TipAttachmentSettings;
 
     constructor(fmeVoidFormViewService: FmeVoidFormViewService, angularDataService: AngularDataService, fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("fmeVoidFormView", angularDataService, navigationService, fmeVoidDomain, tipSharedService, router);
@@ -89,7 +88,7 @@ export class FmeVoidFormView extends BaseComponentController {
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -271,7 +270,7 @@ export class FmeVoidFormView extends BaseComponentController {
     }
 
     confirmVoid() {
-        let warningMessage = this.vari[0].FME_VOID_WARNING;
+        let warningMessage = this.lang().FME_VOID_WARNING;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -397,8 +396,18 @@ export class FmeVoidFormView extends BaseComponentController {
     }
 
     updateDmWhereUsedList(): void {
-        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
-        this.commentsAttachmentBar.settings.attachmentGrp = this.query.voidAttachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
+        const currentSettings = this.commentsAttachmentBar.settings();
+        this.commentsAttachSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.query.voidAttachmentGrp
+        } as TipAttachmentSettings;
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentsAttachSettings],
+            this.commentsAttachmentBar.attachmentService,
+            this.commentsAttachmentBar.lang()
+        );
     }
 }

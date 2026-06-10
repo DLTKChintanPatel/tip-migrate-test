@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -30,7 +30,7 @@ import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehou
 })
 
 export class WarehouseFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<WarehouseFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -69,22 +69,22 @@ export class WarehouseFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'warehouse',
-                caption:   this.lang.WAREHOUSE,
+                caption:   this.lang()?.WAREHOUSE,
             },
             {
                 alignment: 'center',
                 dataField: 'location',
-                caption:   this.lang.LOCATION,
+                caption:   this.lang()?.LOCATION,
             },
             {
                 alignment: 'center',
                 dataField: 'country',
-                caption:   this.lang.COUNTRY,
+                caption:   this.lang()?.COUNTRY,
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption:   this.lang()?.BUSINESS_UNIT,
             }
     ];
 
@@ -106,7 +106,7 @@ export class WarehouseFindFormComponent implements OnInit {
 
         this.angularDataService.findWarehouseListFindForm(params).subscribe(data =>{
             if (data?.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.warehouseList;

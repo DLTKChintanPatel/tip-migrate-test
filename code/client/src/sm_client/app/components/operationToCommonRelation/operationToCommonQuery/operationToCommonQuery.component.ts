@@ -57,9 +57,6 @@ export class OperationToCommonQuery extends BaseComponentController implements O
         this.domain.accessType = this.userData?.menuAccessMap?.IPfrmIpOperationToCrit121?.accessType;
         this.operationCode = "";
         this.operationDesc = "";
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
 
     }
 

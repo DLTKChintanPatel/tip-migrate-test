@@ -27,7 +27,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class MdTaskCode extends BaseComponentController implements OnInit, OnDestroy{
     mdTaskCodeService: MdTaskCodeService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: MdTaskCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,7 +42,6 @@ export class MdTaskCode extends BaseComponentController implements OnInit, OnDes
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdTaskCodeService = mdTaskCodeService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -57,8 +55,8 @@ export class MdTaskCode extends BaseComponentController implements OnInit, OnDes
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].TASK_CODE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().TASK_CODE);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -91,7 +89,7 @@ export class MdTaskCode extends BaseComponentController implements OnInit, OnDes
                 let message = data.message;
                 this.warningMessage = this.getVariMessage(message);
                 //DUPLICATE_RECORD_IN_OTHER_BU
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang().TASK_CODE);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.headerButtonRowComponent.removeFromGrid();

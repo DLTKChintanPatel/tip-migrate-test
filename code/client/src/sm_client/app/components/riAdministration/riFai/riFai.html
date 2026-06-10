@@ -4,37 +4,37 @@
         <div class="hidden-xs" style="display: inline-block;">
             <span><i class="glyphicon glyphicon-remove-circle"></i></span>
         </div>
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].FAI_INSPECT}}">{{vari[0].FAI_INSPECT}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().FAI_INSPECT}}">{{lang().FAI_INSPECT}}</div>
 
         <div class="pull-right">
-            <button id='riFaiButton1' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevFai()" (click)="firstFai()">
+            <button id='riFaiButton1' class="btn" attr.title="{{lang().BEGINNING}}" [disabled]="!allowPrevFai()" (click)="firstFai()">
                 <i class="glyphicon glyphicon-step-backward noMargin"></i>
             </button>
-            <button id='riFaiButton2' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevFai()" (click)="prevFai()">
+            <button id='riFaiButton2' class="btn" attr.title="{{lang().BACK}}" [disabled]="!allowPrevFai()" (click)="prevFai()">
                 <i class="glyphicon glyphicon-backward noMargin"></i>
             </button>
-            <button id='riFaiButton3' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextFai()" (click)="nextFai()">
+            <button id='riFaiButton3' class="btn" attr.title="{{lang().FORWARD}}" [disabled]="!allowNextFai()" (click)="nextFai()">
                 <i class="glyphicon glyphicon-forward noMargin"></i>
             </button>
-            <button id='riFaiButton4' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextFai()" (click)="lastFai()">
+            <button id='riFaiButton4' class="btn" attr.title="{{lang().END}}" [disabled]="!allowNextFai()" (click)="lastFai()">
                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
             </button>
-            <button id='riFaiButton5' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canCreateFai()" (click)="createFaiButton()">
+            <button id='riFaiButton5' class="btn" attr.title="{{lang().NEW}}" [disabled]="!canCreateFai()" (click)="createFaiButton()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
-            <button id='riFaiButton6' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="!canDeleteFai()" (click)="deleteFaiButton()">
+            <button id='riFaiButton6' class="btn" attr.title="{{lang().DELETE}}" [disabled]="!canDeleteFai()" (click)="deleteFaiButton()">
                 <i class="glyphicon glyphicon-minus noMargin"></i>
             </button>
-            <button id='riFaiButton7' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveFai()" (click)="saveFaiChanges()">
+            <button id='riFaiButton7' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!canSaveFai()" (click)="saveFaiChanges()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>
             </button>
-            <button id='riFaiButton8' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canCancelFai()" (mousedown)="cancelFaiChanges()">
+            <button id='riFaiButton8' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!canCancelFai()" (mousedown)="cancelFaiChanges()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
-            <button id='riFaiButton9' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="!canViewAudits()" (click)="showAuditTrail()">
+            <button id='riFaiButton9' class="btn" attr.title="{{lang().AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="!canViewAudits()" (click)="showAuditTrail()">
                 <i class="fa fa-history"></i>
             </button>
-            <button id='faiButton10' class="btn" attr.title="{{vari[0].DOWNLOAD}}" (click)="runReport()" [hidden]="!isFaiIdentPopulated()">
+            <button id='faiButton10' class="btn" attr.title="{{lang().DOWNLOAD}}" (click)="runReport()" [hidden]="!isFaiIdentPopulated()">
                 <i class="glyphicon glyphicon-download-alt noMargin"></i>
             </button>
         </div>
@@ -45,12 +45,12 @@
         <div class="col-md-5 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-5">
-                    <label class="pull-right" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                    <label class="pull-right" attr.title="{{lang().PART_NUMBER}}">{{lang().PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-5 has-feedback">
                     <input id='riFai1' type="text" list="partNumberMRUList" maxlength="50" class="form-control uppercase" 
                         [(ngModel)]="domain.currentRecord.partNumber" [disabled]="!domain.isNewRecord" (blur)="getPartDetail()"
-                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '38e3b039aaf0faaf25ca92fa4dbfe2aa5ac39e9f78005422fb3785ec5276c4f5:0')" >
+                        (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '38e3b039aaf0faaf25ca92fa4dbfe2aa5ac39e9f78005422fb3785ec5276c4f5:0')" >
                     <datalist id="partNumberMRUList">
                         <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>
@@ -59,7 +59,7 @@
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                     <span  
-                        (click)="showInfoDrilldownFrom(domain.currentRecord.partNumber, vari[0].PART_NUMBER, enums.INFO_DRILLDOWN_TYPE.PARTNUMBER)"
+                        (click)="showInfoDrilldownFrom(domain.currentRecord.partNumber, lang().PART_NUMBER, enums.INFO_DRILLDOWN_TYPE.PARTNUMBER)"
                         [hidden]="domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback">
                       <i class="glyphicon glyphicon-info-sign"></i>
@@ -68,21 +68,21 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5">
-                    <label class="pull-right" attr.title="{{vari[0].PART_REVISION}}">{{vari[0].PART_REVISION}}</label>
+                    <label class="pull-right" attr.title="{{lang().PART_REVISION}}">{{lang().PART_REVISION}}</label>
                 </div>
                 <div class="col-md-5 has-feedback">
                     <input id='riFai2' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.currentRecord.partRevision"
                         [disabled]="!domain.isNewRecord || domain.riSetup?.ignorePartRev == 'T'" capitalize="true"
-                        (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '38e3b039aaf0faaf25ca92fa4dbfe2aa5ac39e9f78005422fb3785ec5276c4f5:1')" >
+                        (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', '38e3b039aaf0faaf25ca92fa4dbfe2aa5ac39e9f78005422fb3785ec5276c4f5:1')" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5">
-                    <label class="pull-right" attr.title="{{vari[0].SUPPLIER}}">{{vari[0].SUPPLIER}}</label>
+                    <label class="pull-right" attr.title="{{lang().SUPPLIER}}">{{lang().SUPPLIER}}</label>
                 </div>
                 <div class="col-md-5 has-feedback">
                     <input id='riFai3' type="text" list="supplierMRUList" maxlength="30" class="form-control" [(ngModel)]="domain.currentRecord.vnumber" (blur)="validateSupplierAndGetSiteCodes()" capitalize="true"
-                    [disabled]="!domain.isNewRecord" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '38e3b039aaf0faaf25ca92fa4dbfe2aa5ac39e9f78005422fb3785ec5276c4f5:2')" >
+                    [disabled]="!domain.isNewRecord" name="none" autocomplete="off" (focus)="helpModalListener(lang().SUPPLIER, 'Supplier', '38e3b039aaf0faaf25ca92fa4dbfe2aa5ac39e9f78005422fb3785ec5276c4f5:2')" >
                     <!-- <datalist id="supplierMRUList" [disabled]="!domain.isNewRecord"> -->
                     <datalist id="supplierMRUList" >
                         <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
@@ -90,7 +90,7 @@
                     <span (click)="openSupplierFindForm()" [hidden]="!domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     <!-- <span [disabled]="!domain.currentRecord"  -->
                     <span 
-                    (click)="showInfoDrilldownFrom(domain.currentRecord.vnumber, vari[0].SUPPLIER, enums.INFO_DRILLDOWN_TYPE.SUPPLIER, domain.currentRecord.siteCode)" 
+                    (click)="showInfoDrilldownFrom(domain.currentRecord.vnumber, lang().SUPPLIER, enums.INFO_DRILLDOWN_TYPE.SUPPLIER, domain.currentRecord.siteCode)" 
                     [hidden]="domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                      class="form-control-feedback">
                      <i class="glyphicon glyphicon-info-sign"></i>
@@ -101,7 +101,7 @@
         <div class="col-md-5 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-5">
-                    <label class="pull-right" attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
+                    <label class="pull-right" attr.title="{{lang().SITE_CODE}}">{{lang().SITE_CODE}}</label>
                 </div>
                 <div class="col-md-5">
                     <select id='riFaiDropdown1' [(ngModel)]="domain.currentRecord.siteCode" class="form-control" 
@@ -112,11 +112,11 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5">
-                    <label class="pull-right" attr.title="{{vari[0].MANUFACTURER}}">{{vari[0].MANUFACTURER}}</label>
+                    <label class="pull-right" attr.title="{{lang().MANUFACTURER}}">{{lang().MANUFACTURER}}</label>
                 </div>
                 <div class="col-md-5">
                     <input id='riFai4' type="text" maxlength="25" class="form-control" [(ngModel)]="domain.currentRecord.manufacturer" readonly name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', '38e3b039aaf0faaf25ca92fa4dbfe2aa5ac39e9f78005422fb3785ec5276c4f5:4')" >
+                    (focus)="helpModalListener(lang().MANUFACTURER, 'Manufacturer', '38e3b039aaf0faaf25ca92fa4dbfe2aa5ac39e9f78005422fb3785ec5276c4f5:4')" >
                 </div>
             </div>
         </div>
@@ -125,21 +125,21 @@
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="riFaiQueryTab" role="presentation" routerLinkActive="active">
-            <a id="rifaiquery" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" routerLink="/app/rifai/rifaiquery"
+            <a id="rifaiquery" attr.title="{{lang().QUERY}}" class="inner_tab wrap-lablel" routerLink="/app/rifai/rifaiquery"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].QUERY}}
+                {{lang().QUERY}}
             </a>
         </li>
         <li id="riFaiListing" role="presentation" routerLinkActive="active">
-            <a id="rifailist" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" routerLink="/app/rifai/rifailist"
+            <a id="rifailist" attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel" routerLink="/app/rifai/rifailist"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].LIST}}
+                {{lang().LIST}}
             </a>
         </li>
         <li id="riFaiInspection" role="presentation" routerLinkActive="active">
-            <a id="rifaiinspect" attr.title="{{vari[0].FAI_INSPECT}}" class="inner_tab wrap-lablel" routerLink="/app/rifai/rifaiinspect"
+            <a id="rifaiinspect" attr.title="{{lang().FAI_INSPECT}}" class="inner_tab wrap-lablel" routerLink="/app/rifai/rifaiinspect"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].FAI_INSPECT}}
+                {{lang().FAI_INSPECT}}
             </a>
         </li>
     </ul>
@@ -147,17 +147,17 @@
 <router-outlet></router-outlet>
 
 <!-- audit trail -->
-<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
+<tip-audit-trail [lang]="lang()" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
 
 <tip-part-number-find-form
-        [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)">
+        [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)">
 </tip-part-number-find-form>
 
 <tip-supplier-find-form
-        [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)">
+        [lang]="lang()" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)">
 </tip-supplier-find-form>
 
-<tip-info-drill-down [lang]="vari[0]"
+<tip-info-drill-down [lang]="lang()"
     *ngIf="infoDrillDown.componentLoaded">
 </tip-info-drill-down>
-<tip-download-file [vari]="vari[0]"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>

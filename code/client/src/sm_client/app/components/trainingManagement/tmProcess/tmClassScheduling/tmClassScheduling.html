@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4">
-            <h4>{{ vari[0].CLASS_SCHEDULING }}</h4>
+            <h4>{{ lang().CLASS_SCHEDULING }}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -14,16 +14,16 @@
                 <button id='tmClassSchedulingButton6' class="btn" title="Delete" [disabled]="domain.recordEdited || isScreenReadOnly()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button id='tmClassSchedulingButton7' class="btn" title="Save" [disabled]="domain.saveDataDisable || (domain.newRecord == false && domain.currentSelectedRecord?.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='tmClassSchedulingButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || (domain.newRecord == false && domain.currentSelectedRecord?.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button> 
-                <button id='tmClassSchedulingButton9' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="trainingClassAudit()" [disabled]="trainingClassAuditDisabled()"><i class="fa fa-history"></i></button>
-                <button id='tmClassSchedulingButton10' class="btn btn-primary" title="Reactivate" [disabled]="domain.currentSelectedRecord?.businessUnit != userData.businessUnit || domain.viewOnly" [hidden]="domain.currentSelectedRecord?.RStatus != 'I'" (click)="reactivateSegment()"> {{ vari[0].REACTIVATE }} </button>                  
+                <button id='tmClassSchedulingButton9' class="btn" attr.title="{{lang().AUDIT_TRAIL}}" (click)="trainingClassAudit()" [disabled]="trainingClassAuditDisabled()"><i class="fa fa-history"></i></button>
+                <button id='tmClassSchedulingButton10' class="btn btn-primary" title="Reactivate" [disabled]="domain.currentSelectedRecord?.businessUnit != userData.businessUnit || domain.viewOnly" [hidden]="domain.currentSelectedRecord?.RStatus != 'I'" (click)="reactivateSegment()"> {{ lang().REACTIVATE }} </button>                  
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <div class="col-md-3 col-sm-10">
-                <label class="wrap-lablel" attr.title="{{vari[0].CLASS_ID}}" >{{vari[0].CLASS_ID}}</label>
-                <input id='tmClassScheduling1' type="text" maxlength="10" class="form-control" [ngModel]="domain.currentSelectedRecord?.trainingClassSn" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CLASS_ID, 'Class_ID', '87cbb363c1529e9f407c48c42266c22d5c850893d9cd1d2f255e41ab1b33592b:0')">
+                <label class="wrap-lablel" attr.title="{{lang().CLASS_ID}}" >{{lang().CLASS_ID}}</label>
+                <input id='tmClassScheduling1' type="text" maxlength="10" class="form-control" [ngModel]="domain.currentSelectedRecord?.trainingClassSn" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().CLASS_ID, 'Class_ID', '87cbb363c1529e9f407c48c42266c22d5c850893d9cd1d2f255e41ab1b33592b:0')">
             </div>
             <div class="col-md-6 col-sm-12">
                 <input id='tmClassScheduling2' type="text" maxlength="60" style="margin-top: 19px;" class="form-control" name="none" autocomplete="off"
@@ -31,8 +31,8 @@
                 [readonly]="domain.currentSelectedRecord?.tmTrainingClassPk ? true : false">
             </div>
             <div class="col-md-3 col-sm-12">
-                <label class="wrap-lablel" >{{vari[0].BUSINESS_UNIT}}</label>
-                <input id='tmClassScheduling3' type="text" maxlength="3" class="form-control" [ngModel]="domain.currentSelectedRecord?.businessUnit" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '87cbb363c1529e9f407c48c42266c22d5c850893d9cd1d2f255e41ab1b33592b:1')">
+                <label class="wrap-lablel" >{{lang().BUSINESS_UNIT}}</label>
+                <input id='tmClassScheduling3' type="text" maxlength="3" class="form-control" [ngModel]="domain.currentSelectedRecord?.businessUnit" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', '87cbb363c1529e9f407c48c42266c22d5c850893d9cd1d2f255e41ab1b33592b:1')">
             </div>
         </div>
     </div>
@@ -41,21 +41,21 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmclassscheduling/classschedulinglist" aria-controls="tab_disposition"
+                <a id="tab_1" attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmclassscheduling/classschedulinglist" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_3" attr.title="{{vari[0].CLASS}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmclassscheduling/tmclass" aria-controls="tab_disposition"
+                <a id="tab_3" attr.title="{{lang().CLASS}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmclassscheduling/tmclass" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].CLASS}}
+                    {{lang().CLASS}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_2" attr.title="{{vari[0].CLASS_SCHEDULING}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmclassscheduling/tmscheduling" aria-controls="tab_disposition"
+                <a id="tab_2" attr.title="{{lang().CLASS_SCHEDULING}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmclassscheduling/tmscheduling" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].CLASS_SCHEDULING}}
+                    {{lang().CLASS_SCHEDULING}}
                 </a>
             </li>
         </ul>
@@ -67,12 +67,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].TRAINING_CLASS_AUDIT_TRAIL}}</h5>
+                <h5 class="modal-title text-center">{{lang().TRAINING_CLASS_AUDIT_TRAIL}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12">
-                        <label class="wrap-lablel" attr.title="{{vari[0].CLASS_ID}}" >{{vari[0].CLASS_ID}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().CLASS_ID}}" >{{lang().CLASS_ID}}</label>
                         <input id='tmClassScheduling4' type="text" maxlength="10" class="form-control" [ngModel]="domain.currentSelectedRecord?.trainingClassSn" readonly>
                     </div>
                 </div>
@@ -83,13 +83,13 @@
                             [gridConfig]="tmTrainingClassAuditGridConfig" 
                             [results]="tmTrainingClassHistList" 
                             [stateGenericName]="tmTrainingClassAuditGenericName"
-                            [lang]= "vari[0]">
+                            [lang]= "lang()">
                         </tip-grid>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12 col-sm-11">
-                        {{vari[0].CLASS_PURPOSE}}
+                        {{lang().CLASS_PURPOSE}}
                     </div>  
                 </div>
                 <div class="row">
@@ -103,14 +103,14 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-11" style="height:24px;">
                         <tip-attachment-bar 
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="classPurposeHistAttachments">
                         </tip-attachment-bar>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12 col-sm-11">
-                        {{vari[0].INSTRUCTOR_COMMENTS}}
+                        {{lang().INSTRUCTOR_COMMENTS}}
                     </div>  
                 </div>
                 <div class="row">
@@ -124,14 +124,14 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-11" style="height:24px;">
                         <tip-attachment-bar 
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="instructorHistCommentsAttachSettings">
                         </tip-attachment-bar>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='tmClassSchedulingButton11' type="button" class="btn btn-primary" data-dismiss="modal"  attr.title="{{vari[0].OK }}">{{vari[0].OK }}</button>
+                <button id='tmClassSchedulingButton11' type="button" class="btn btn-primary" data-dismiss="modal"  attr.title="{{lang().OK }}">{{lang().OK }}</button>
             </div>
         </div>
     </div>

@@ -19,6 +19,7 @@ import * as lodash from 'lodash';
 import { ChBaseDTO } from 'src/sm_client/app/common/dataservice/dto/chBaseDTO.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { ChTypeExt } from 'src/sm_client/app/common/dataservice/domain/chTypeExt.model';
+import { TipTrueFalseValueDirective } from '../../../../../../common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 interface ReassigneeFindFormSettings  {
     fromModuleScreen?: string;
@@ -38,7 +39,8 @@ interface ReassigneeFindFormSettings  {
         DxCheckBoxModule,
         FormsModule,
         NotificationTemplateFindFormComponent,
-        LoginIdFindFormComponent
+        LoginIdFindFormComponent, 
+        TipTrueFalseValueDirective
     ]
 })
 export class ChActivationComponent extends ChTypeCommonController implements OnInit, OnDestroy{

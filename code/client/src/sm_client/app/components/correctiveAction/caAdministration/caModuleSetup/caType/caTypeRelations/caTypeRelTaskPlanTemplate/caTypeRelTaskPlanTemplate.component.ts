@@ -114,7 +114,7 @@ export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements
 
             this.relationService.getRelationRecordList(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.caTypeTaskPlanTempRelList != null) {
@@ -128,7 +128,7 @@ export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements
     }
 
     getGridConfig() {
-        let gridColumns = this.relationService.getGridColumns(this.vari[0]);
+        let gridColumns = this.relationService.getGridColumns(this.lang());
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeTaskPlanTempRelDTO,
             CaTypeDomain, CaTypeRelTaskPlanTemplateService>(this, gridColumns, this.domain);
 
@@ -220,7 +220,7 @@ export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements
         if (params.caTypeTaskPlanTempRelRecord.templateName) {
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
@@ -232,13 +232,13 @@ export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements
                 }
             });
         } else {
-            let warningMessage = this.vari[0].ENTER_VALID_TASK_PLAN_TEMPLATE;
+            let warningMessage = this.lang().ENTER_VALID_TASK_PLAN_TEMPLATE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -255,7 +255,7 @@ export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements
 
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();

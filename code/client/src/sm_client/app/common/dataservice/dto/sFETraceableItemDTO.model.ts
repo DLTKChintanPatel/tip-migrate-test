@@ -40,7 +40,7 @@ export interface SFETraceableItemDTO {
     traceCode?: string;
     partIsOnHold?: string;
     partDesc?: string;
-    routeRev?: number;
+    auditTrailRevision?: number;  // TFS-2434522: Renamed from routeRev to match backend SFETraceableItemDTO
     workOrderNoteMtsn?: number;
     templateRoutingSeqIdUsed?: number;
     rStatus?: string;
@@ -55,4 +55,9 @@ export interface SFETraceableItemDTO {
     businessUnit?: string;
     routeNumber?: number;
     projectDesc?: string;
+    dynamicKey?: string;
+    planApprovalStatus?: string;
+    holdStepOrder?: number;
+    holdStepOrderSub?: number;
+    changeEventNum?: number;
 }

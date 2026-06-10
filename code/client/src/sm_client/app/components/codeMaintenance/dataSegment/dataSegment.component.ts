@@ -23,7 +23,8 @@ import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule, 
+        TipNavigationBarComponent
     ]
 })
 export class DataSegment extends DataSegmentCommonController implements OnInit, OnDestroy {
@@ -53,19 +54,13 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
     ngOnInit(): void {
         super.onInit();
 
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', ()=>{
-            this.vari = this.dataSegmentService.angularDataService.returnLanguage();
-        });
+        
 
-        this.vari = this.dataSegmentService.angularDataService.returnLanguage();
         this.domain.disableNavigation = true;
         this.domain.disableReactivate = true;
         this.domain.onBusinessUnitUpdated(this.userData);
 
         this.validateUnAuthorizedAccess("MDfrmDataSegments953", "NOT_AUTHORIZED");
-        if( !this.vari ) {
-            this.initLanguage();
-        }
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -77,7 +72,7 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && this.name != 'businessUnitAutoSamplingController') {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -118,7 +113,7 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
             this.dataSegmentService.deleteCustomElement(params).subscribe(data => {
                 if (data.message) {
                     let message = this.getVariMessage(data.message);
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.success) {
@@ -134,8 +129,8 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
     }
 
     reactivateSegment() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].DATA_SEGMENT);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().DATA_SEGMENT);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params: CustomElementDeleteReactivateRequestDTO = {
@@ -146,7 +141,7 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
                 this.dataSegmentService.reactivateCustomElement(params).subscribe(data => {
                     if (data.message) {
                         let message = this.getVariMessage(data.message);
-                        warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        warningMessage = this.lang()[message] ? this.lang()[message] : message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.success) {

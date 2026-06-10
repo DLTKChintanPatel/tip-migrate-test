@@ -25,7 +25,6 @@ import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
 
   export class TmPersonnelClassQuery extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassQueryService: TmPersonnelClassQueryService;
-    vari: any[];
     domain: TmPersonnelClassDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -37,7 +36,6 @@ import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
         this.domain = tmPersonnelClassDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

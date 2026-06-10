@@ -36,8 +36,6 @@ export class ApqProcessReportTypeBodyAndClosing extends ApqProcessReportTypeComm
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     newApqProcessReportTypeRecord: any;
-    vari: any[];
-
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) closeZoomMemoFormComponent: TipZoomMemoFormComponent;

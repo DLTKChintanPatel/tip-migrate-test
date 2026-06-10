@@ -30,7 +30,6 @@ export class DispositionCodeFormView extends BaseComponentController {
     domain: DispositionCodeDomain;
     navigationService: NavigationService;
     record: GDispCodes;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -55,12 +54,12 @@ export class DispositionCodeFormView extends BaseComponentController {
 
     validationCheck() {
         if (!this.record.disCode || !this.record.disCode.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_DISPOSITION_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ENTER_DISPOSITION_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('disCode');
             });
             return true;
         } else if (!this.record.mrpDisCode || !this.record.mrpDisCode.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_MRP_DISPOSITION_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ENTER_MRP_DISPOSITION_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('mrpDisCode');
             });
             return true;
@@ -82,8 +81,8 @@ export class DispositionCodeFormView extends BaseComponentController {
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateDispositionCode: ', data);
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].DISPOSITION_CODE);
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.lang().DISPOSITION_CODE);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.dispositionRecord, this.filterBy.bind(this));
@@ -104,7 +103,7 @@ export class DispositionCodeFormView extends BaseComponentController {
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

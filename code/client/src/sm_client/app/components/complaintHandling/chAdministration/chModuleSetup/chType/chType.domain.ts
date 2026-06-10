@@ -4,7 +4,7 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import * as lodash from 'lodash';
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { ChCustomerType } from "src/sm_client/app/common/dataservice/domain/chCustomerType.model";
@@ -53,6 +53,7 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
     customerTypesMap: ChCustomerType;
     customerTypesMapByType: any;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    attachmentSettings: TipAttachmentSettings;
     saveDataWarningModalActive: boolean;
     localizationService: LocalizationService;
     chTypeListGridDataSource: TipGridDataSource<ChType>

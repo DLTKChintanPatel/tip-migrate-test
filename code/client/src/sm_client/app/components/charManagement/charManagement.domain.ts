@@ -52,6 +52,7 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     isDeletingOrReactivating: boolean;
     isReactivating: boolean;
     userHasEditAccess: boolean;
+    fromModule: string;
     bubbleList: GCharMngmntBubbles[];
     updatedBubbleList: GCharMngmntBubbles[];
     tesseractWorker: Tesseract.Worker;

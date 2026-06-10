@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -57,7 +57,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class NonconformanceFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -132,110 +132,110 @@ export class NonconformanceFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'ncnumber',
-                caption:   this.lang.NC_NUMBER,
+                caption:   this.lang()?.NC_NUMBER,
             },
             {
                 alignment: 'center',
                 dataField: 'ncPn',
-                caption:   this.lang.PART_NUMBER,
+                caption:   this.lang()?.PART_NUMBER,
             },
             {
                 alignment: 'center',
                 dataField: 'ncRecNum',
-                caption:   this.lang.RECEIVER_NUMBER,
+                caption:   this.lang()?.RECEIVER_NUMBER,
             },
             {
                 alignment: 'center',
                 dataField: 'workOrder',
-                caption:   this.lang.WORK_ORDER,
+                caption:   this.lang()?.WORK_ORDER,
             },
             {
                 alignment: 'center',
                 dataField: 'ncSupplier',
-                caption:   this.lang.SUPPLIER,
+                caption:   this.lang()?.SUPPLIER,
             },
             {
                 alignment: 'center',
                 dataField: 'ncSummary',
-                caption:   this.lang.SUMMARY,
+                caption:   this.lang()?.SUMMARY,
             },
             {
                 alignment: 'center',
                 dataField: 'ncCommodity',
-                caption:   this.lang.COMMODITY_CODE,
+                caption:   this.lang()?.COMMODITY_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'ncFactoryCode',
-                caption:   this.lang.FACTORY_CODE,
+                caption:   this.lang()?.FACTORY_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'ncLocation',
-                caption:   this.lang.LOCATION_CODE,
+                caption:   this.lang()?.LOCATION_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'customerNumber',
-                caption:   this.lang.CUSTOMER_CODE,
+                caption:   this.lang()?.CUSTOMER_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'processCode',
-                caption:   this.lang.PROCESS_CODE,
+                caption:   this.lang()?.PROCESS_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'workCenter',
-                caption:   this.lang.WORK_CENTER,
+                caption:   this.lang()?.WORK_CENTER,
             },
             {
                 alignment: 'center',
                 dataField: 'workCenterDesc',
-                caption:   this.lang.WORK_CENTER_DESCRIPTION,
+                caption:   this.lang()?.WORK_CENTER_DESCRIPTION,
             },
             {
                 alignment: 'center',
                 dataField: 'ncDateCreat',
                 dataType:  'date',
-                caption:   this.lang.DATE_CREATED,
+                caption:   this.lang()?.DATE_CREATED,
             },
             {
                 alignment: 'center',
                 dataField: 'ncDateCls',
                 dataType:  'date',
-                caption:   this.lang.DATE_CLOSED,
+                caption:   this.lang()?.DATE_CLOSED,
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
                 dataType:  'date',
-                caption:   this.lang.DATE_MODIFIED,
+                caption:   this.lang()?.DATE_MODIFIED,
             },
             {
                 alignment: 'center',
                 dataField: 'ncProject',
-                caption:   this.lang.PROJECT,
+                caption:   this.lang()?.PROJECT,
             },
             {
                 alignment: 'center',
                 dataField: 'ncProgramcode',
-                caption:   this.lang.PROGRAM_CODE,
+                caption:   this.lang()?.PROGRAM_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'ncPartCriticality',
-                caption:   this.lang.PART_CRITICALITY_CODE,
+                caption:   this.lang()?.PART_CRITICALITY_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'productGroup',
-                caption:   this.lang.PRODUCT_GROUP,
+                caption:   this.lang()?.PRODUCT_GROUP,
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption:   this.lang()?.BUSINESS_UNIT,
             }
     ];
 
@@ -312,7 +312,7 @@ export class NonconformanceFindFormComponent implements OnInit {
 
         this.angularDataService.findNonconformanceListFindForm(params).subscribe(data =>{
             if (data?.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.nonconformanceList;

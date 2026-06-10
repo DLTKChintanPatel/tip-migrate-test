@@ -1217,7 +1217,7 @@ public class ReportService {
     private void prepareLabelValueTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO,
                                                   SnCustomData customData) {
 
-        LabelValuePairDTO labelValuePairDTO = new LabelValuePairDTO(element.getLabel(),
+        LabelValuePairDTO labelValuePairDTO = new LabelValuePairDTO(element.getEffectiveSegmentLabel(),
                 getValueForSingleValueCustomElement(customData, element.getElementType()), element.getElementType());
         List<LabelValuePairDTO> labelValuePairDTOList = new ArrayList<>();
         labelValuePairDTOList.add(labelValuePairDTO);
@@ -1228,7 +1228,7 @@ public class ReportService {
                                                             SnCustomData customData) {
         TextBoxAndAttachmentTypeDTO textBoxAndAttachmentTypeDTO = new TextBoxAndAttachmentTypeDTO();
         List<TextBoxAndAttachmentTypeDTO> textBoxAndAttachmentTypeDTOList = new ArrayList<>();
-        textBoxAndAttachmentTypeDTO.setTextBoxLabel(element.getLabel());
+        textBoxAndAttachmentTypeDTO.setTextBoxLabel(element.getEffectiveSegmentLabel());
 
         if ("attachmentbarWithTextarea".equals(element.getElementType())) {
             textBoxAndAttachmentTypeDTO.setShowAttachmentsBool(true);
@@ -1252,9 +1252,12 @@ public class ReportService {
         }
 
         if (!isNull(customData) && customData.getTextMtsn() > 0L) {
-            // Handle custom memo text data to support rich text subreport
-            List<MemoTextForReportDTO> memoTextContent = this.getPrintableMemoTextDtoFromMtsn("SN", customData.getBusinessUnit(), customData.getTextMtsn());
-            textBoxAndAttachmentTypeDTO.setMemoTextContent(memoTextContent);
+            // Bug 2661733: the .jasper template renders the field heading (textBoxLabel)
+            // only in the band whose printWhenExpression fires when memoTextContent is
+            // null/empty. Leaving memoTextContent unset routes rendering to that band so
+            // the heading appears for every Text Box / Text Box With Attachment row. The
+            // rich text content is still rendered because textBoxValue is bound with
+            // markup="html" in that same band.
             MemoRequestDTO memoReq = memoService.createMemoRequestDTO("SN", customData.getTextMtsn(), customData.getBusinessUnit());
             textBoxAndAttachmentTypeDTO.setTextBoxValue(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoService.getMemoText(memoReq, customData.getBusinessUnit()).getMemoHtml()));
         }
@@ -1269,11 +1272,11 @@ public class ReportService {
         CheckboxAndSectionHeaderTypeDTO checkboxAndSectionHeaderTypeDTO = new CheckboxAndSectionHeaderTypeDTO();
         List<CheckboxAndSectionHeaderTypeDTO> checkboxAndSectionList = new ArrayList<>();
         if ("checkbox".equals(element.getElementType())) {
-            checkboxAndSectionHeaderTypeDTO.setCheckboxLabel(element.getLabel());
+            checkboxAndSectionHeaderTypeDTO.setCheckboxLabel(element.getEffectiveSegmentLabel());
             checkboxAndSectionHeaderTypeDTO.setCheckboxCheckedBool("T".equals(getValueForSingleValueCustomElement(customData, element.getElementType())));
             checkboxAndSectionHeaderTypeDTO.setCheckboxTypeSegBool(true);
         } else {
-            checkboxAndSectionHeaderTypeDTO.setSectionHeaderLabel(element.getLabel());
+            checkboxAndSectionHeaderTypeDTO.setSectionHeaderLabel(element.getEffectiveSegmentLabel());
             checkboxAndSectionHeaderTypeDTO.setSectionHeaderTypeSegBool(true);
         }
         checkboxAndSectionList.add(checkboxAndSectionHeaderTypeDTO);
@@ -1313,7 +1316,7 @@ public class ReportService {
                         }
                     }
                }else if(assetType.toLowerCase().equals("undefined")){
-                    LabelValuePairDTO labelValuePairDTO = new LabelValuePairDTO(element.getLabel(), "");
+                    LabelValuePairDTO labelValuePairDTO = new LabelValuePairDTO(element.getEffectiveSegmentLabel(), "");
                     labelValuePairDTOList.add(labelValuePairDTO);
 
                 }
@@ -1332,7 +1335,7 @@ public class ReportService {
         ObjectMapper mapper = new ObjectMapper();
         try {
             JsonNode attributesJson = mapper.readTree(attributes);
-            spcDto.setSegmentName(element.getLabel());
+            spcDto.setSegmentName(element.getEffectiveSegmentLabel());
             if (attributesJson != null) {
                 spcDto.setMinimum(attributesJson.get("minimum") != null ? attributesJson.get("minimum").asText() : "");
                 spcDto.setTarget(attributesJson.get("target") != null ? attributesJson.get("target").asText() : "");
@@ -1364,7 +1367,7 @@ public class ReportService {
         ObjectMapper mapper = new ObjectMapper();
         try {
             JsonNode attributesJson = mapper.readTree(attributes);
-            timeDurationTypeDTO.setTimeDurationLabel(element.getLabel());
+            timeDurationTypeDTO.setTimeDurationLabel(element.getEffectiveSegmentLabel());
             if (attributesJson != null) {
                 timeDurationTypeDTO.setStartTime(attributesJson.get("startTime") != null ? attributesJson.get("startTime").asText() : "");
                 timeDurationTypeDTO.setEndTime(attributesJson.get("endTime") != null ? attributesJson.get("endTime").asText() : "");
@@ -1399,7 +1402,7 @@ public class ReportService {
                 radioOptionList = getRadioOptions(attributesJson, selectedOption);
             }
             RadioSelectTypeDTO radioSelectTypeDto = new RadioSelectTypeDTO();
-            radioSelectTypeDto.setRadioSelectLabel(element.getLabel());
+            radioSelectTypeDto.setRadioSelectLabel(element.getEffectiveSegmentLabel());
             radioSelectTypeDto.setRadioOptionList(radioOptionList);
             radioSelectTypeDtoList.add(radioSelectTypeDto);
             dataSegmentTypeReportDTO.setRadioSelectList(radioSelectTypeDtoList);
@@ -1479,7 +1482,7 @@ public class ReportService {
                 if (attributesJson != null) {
                     for(int i = 0; i < attributesJson.size(); i++) {
                         TimeLapseEventTypeDTO timeLapseDto = new TimeLapseEventTypeDTO();
-                        timeLapseDto.setTimeLapseEventLabel(element.getLabel());
+                        timeLapseDto.setTimeLapseEventLabel(element.getEffectiveSegmentLabel());
                         JsonNode gridRow = attributesJson.get(i);
                         if (gridRow != null) {
                             populateTimeLapseGridRow(timeLapseDto, gridRow, operationPkForOperationTimeLapse, element.getGUiElementsPk(), modulePk);
@@ -1587,7 +1590,7 @@ public class ReportService {
         try {
             JsonNode attributesJson = mapper.readTree(attributes);
             TimeLapseEventTypeDTO timeLapseDto = new TimeLapseEventTypeDTO();
-            timeLapseDto.setTimeLapseEventLabel(element.getLabel());
+            timeLapseDto.setTimeLapseEventLabel(element.getEffectiveSegmentLabel());
             if (attributesJson != null && attributesJson.size() > 1) {
                     JsonNode gridRow = attributesJson.get(1);
                     if (gridRow != null) {

@@ -9,6 +9,8 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqaservices.dto.GSetupDTO;
 import com.tiptech.tipqaservices.dto.GSetupHistDTO;
 import com.tiptech.tipqaservices.service.GlobalProductSetupService;
+import com.tiptech.dela.config.BYOKConfigurationService;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import jakarta.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -32,6 +34,9 @@ public class GlobalProductSetupController {
 
     @Autowired
     private GlobalProductSetupService globalProductSetupService;
+
+    @Autowired(required = false)
+    private BYOKConfigurationService byokConfigurationService;
 
     @Autowired
     private HttpSession httpSession;
@@ -108,6 +113,66 @@ public class GlobalProductSetupController {
             response = new GSetupDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
+        return response;
+    }
+
+    /**
+     * Refresh BYOK configuration from G_SETUP table
+     * Called after admin saves BYOK settings in UI config screen
+     *
+     * @param request HTTP request
+     * @return Response with refresh status
+     */
+    @RequestMapping(value = "gSetup/refreshBYOK", method = RequestMethod.POST)
+    public @ResponseBody
+    Map<String, Object> refreshBYOKConfig(HttpServletRequest request) {
+        Map<String, Object> response = new java.util.HashMap<>();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGSetup332"};
+
+        try {
+            // Check admin access
+            if (!StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response.put("success", false);
+                response.put("message", "Unauthorized: Admin access required");
+                logger.warn("BYOK config refresh attempted by unauthorized user: {}", request.getRemoteUser());
+                return response;
+            }
+
+            // Check if BYOK service is available
+            if (byokConfigurationService == null) {
+                response.put("success", false);
+                response.put("message", "BYOK Configuration Service not available (dela-context.xml not loaded)");
+                logger.warn("BYOK refresh requested but service not available");
+                return response;
+            }
+
+            // Refresh configuration
+            logger.info("BYOK Config: Manual refresh requested by user: {}", request.getRemoteUser());
+            GSetup refreshedConfig = byokConfigurationService.refreshConfig();
+
+            if (refreshedConfig != null) {
+                response.put("success", true);
+                response.put("message", "BYOK configuration refreshed successfully");
+                response.put("gsetupSn", refreshedConfig.getGsetupSn());
+                response.put("revisionDate", refreshedConfig.getRevisionDate());
+                response.put("revisedBy", refreshedConfig.getRevisedBy());
+                response.put("cacheStats", byokConfigurationService.getCacheStats());
+
+                logger.info("BYOK Config: Successfully refreshed - SN={}, RevisedBy={}",
+                    refreshedConfig.getGsetupSn(), refreshedConfig.getRevisedBy());
+            } else {
+                response.put("success", false);
+                response.put("message", "Failed to load G_SETUP record (check database)");
+                logger.error("BYOK Config: Refresh failed - G_SETUP query returned null");
+            }
+
+        } catch (Exception e) {
+            logger.error("BYOK Config: Refresh failed with exception: {}", e.getMessage(), e);
+            response.put("success", false);
+            response.put("message", "Refresh failed: " + e.getMessage());
+        }
+
         return response;
     }
 

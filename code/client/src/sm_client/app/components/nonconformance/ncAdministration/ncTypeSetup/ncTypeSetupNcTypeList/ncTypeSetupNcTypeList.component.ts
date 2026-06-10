@@ -137,7 +137,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
 
     getNcTypeListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ncTypeListGridContainer);
-        gridConfig.columns = this.ncTypeSetupNcTypeListService.getNcTypeListGridColumns(this.vari[0]);
+        gridConfig.columns = this.ncTypeSetupNcTypeListService.getNcTypeListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
@@ -168,7 +168,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
             "location": "after",
             "widget":   "dxButton",
             "options":  {
-                "hint":    this.vari[0].REFRESH,
+                "hint":    this.lang().REFRESH,
                 "icon":    "refresh",
                 "onClick": () => {
                     this.getNcTypeList(true);

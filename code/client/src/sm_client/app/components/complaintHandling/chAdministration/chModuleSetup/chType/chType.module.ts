@@ -21,6 +21,7 @@ import { ChDefaultsModule } from "./chDefaults/chDefaults.module";
 import { ChTypeRelationsModule } from "./chTypeRelations/chTypeRelations.module";
 import { ChTypeUiConfigModule } from "./chTypeUiConfig/chTypeUiConfig.module";
 import { ChTypePopupModule } from './chTypePopup/chTypePopup.module';
+import { ChValidationModule } from './chValidation/chValidation.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
@@ -42,6 +43,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ChTypeRelationsModule,
         ChTypeUiConfigModule,
         ChTypePopupModule,
+        ChValidationModule,
         ChTypeComponent
     ],
 })

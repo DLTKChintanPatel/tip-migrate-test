@@ -30,7 +30,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class DmDepartmentToApprovalRelationQuery extends BaseComponentController {
     dmDepartmentToApprovalRelationQueryService: DmDepartmentToApprovalRelationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: DmDepartmentToApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,7 +42,6 @@ export class DmDepartmentToApprovalRelationQuery extends BaseComponentController
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = dmDepartmentToApprovalRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {

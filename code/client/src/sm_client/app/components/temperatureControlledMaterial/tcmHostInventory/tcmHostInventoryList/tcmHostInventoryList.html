@@ -6,7 +6,7 @@
                 <tip-query-builder 
                     [queryBuilderConfig]="queryArg"
                     (query)="queryData($event)"
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-query-builder>
             </div>      
         </div>
@@ -19,7 +19,7 @@
                   [results]="domain.tcmHostInventoryGridData" 
                   [stateGenericName]="gridListGenericName"
                   [gridHelper]="gridHelper"
-                  [lang]="vari[0]">
+                  [lang]="lang()">
               </tip-grid>
         </div>
     </div> 

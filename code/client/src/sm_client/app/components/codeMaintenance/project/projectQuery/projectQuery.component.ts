@@ -27,7 +27,6 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 export class ProjectQuery extends ProjectCommonController implements OnInit, OnDestroy {
     projectQueryService: ProjectQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -38,7 +37,6 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
             this.domain = projectDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.navigationService = navigationService;
-            this.vari = this.angularDataService.languageObject;
     }
 
     clearQuery() {

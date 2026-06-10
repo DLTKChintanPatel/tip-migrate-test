@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -36,7 +36,8 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
 
     constructor(globalProductParametersCommentService: GlobalProductParametersCommentService,
-                globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router) {
+                globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router,
+                private cdr: ChangeDetectorRef) {
         super("globalProductParametersComment", globalProductParametersDomain, tipSharedService, router);
 
         this.globalProductParametersCommentService = globalProductParametersCommentService;
@@ -74,6 +75,7 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
     ngAfterViewInit(): void {
         this.setCommentsTextEditor();
         this.setCommentsAttachSettings();
+        this.cdr.detectChanges();
     }
 
     setCommentsAttachSettings() : void {
@@ -139,9 +141,19 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
     }
 
     updateDmWhereUsedList(): void {
-        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
-        this.commentsAttachmentBar.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-        this.commentsAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null ,"Global Comments", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
+        const currentSettings = this.commentsAttachmentBar.settings();
+        this.globalParamsAttachmentSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null, null ,"Global Comments", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.globalParamsAttachmentSettings],
+            this.commentsAttachmentBar.attachmentService,
+            this.commentsAttachmentBar.lang()
+        );
     }
 }

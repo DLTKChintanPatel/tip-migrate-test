@@ -59,7 +59,7 @@ class WorkOrderDAOTest extends BaseDAOTest {
         
         // Mock common dependencies
         lenient().when(dateUtils.getCurrentUTCDate()).thenReturn(new Date());
-        lenient().when(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(anyBoolean())).thenReturn("SUBQUERY");
+        lenient().when(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(anyBoolean(), anyString())).thenReturn("SUBQUERY");
     }
 
     @Nested

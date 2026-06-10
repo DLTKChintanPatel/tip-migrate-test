@@ -25,6 +25,7 @@ import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'query-build',
@@ -52,7 +53,6 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     purchasingDetailService: PurchasingDetailService
     siteCodeArray: string[];
     purchaseData: any;
@@ -108,7 +108,6 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
         this.purchasingDetailService = purchasingDetailService;
         this.siteCodeArray = [];
         this.purchaseData = this.purchasingDetailService.purchaseData;
@@ -116,13 +115,12 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.commodityCodeMRUValues = this.angularDataService.getMRUList("commodityCodeMRU");
         let self = this;
-        if (this.vari) {
-            this.setLanguageAfterInit();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                self.vari = self.angularDataService.returnLanguage();
                 self.setLanguageAfterInit();
             });
+        } else {
+            this.setLanguageAfterInit();
         }
         this.purchasingDetailService.shipFirst = false;
         this.purchasingDetailService.shipPrev = false;
@@ -151,20 +149,20 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
 
     setLanguageAfterInit() {
         this.poLineStatus = {
-            "":  this.vari[0].BLANK,
-            "O": this.vari[0].OPEN,
-            "C": this.vari[0].CLOSE,
-            "V": this.vari[0].VD
+            "":  this.lang().BLANK,
+            "O": this.lang().OPEN,
+            "C": this.lang().CLOSE,
+            "V": this.lang().VD
         };
         this.purchaseType = {
-            "":  this.vari[0].BLANK,
-            "O": this.vari[0].PURCHASE_ORDER,
-            "S": this.vari[0].PURCHASE_SCHEDULE,
+            "":  this.lang().BLANK,
+            "O": this.lang().PURCHASE_ORDER,
+            "S": this.lang().PURCHASE_SCHEDULE,
         };
         this.transactionStatusMap = {
-            "":  this.vari[0].BLANK,
-            "R": this.vari[0].REPROCESS,
-            "C": this.vari[0].CLOSED
+            "":  this.lang().BLANK,
+            "R": this.lang().REPROCESS,
+            "C": this.lang().CLOSED
         };
     }
 

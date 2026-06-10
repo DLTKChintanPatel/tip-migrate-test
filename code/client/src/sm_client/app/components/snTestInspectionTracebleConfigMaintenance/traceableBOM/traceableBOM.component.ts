@@ -100,9 +100,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         this.traceableBOMLowerHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TRACEABLE_BOM_LOWER_HISTORY_GRID_CONTAINER;
         this.traceableBOMLowerHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.TRACEABLE_BOM_LOWER_HISTORY_GRID_GENERIC_NAME;
 
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
 
     }
 
@@ -192,7 +190,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
     getUpperAuditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.traceableBOMUpperHistoryGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.traceableBOMService.getTraceableBOMUpperHistoryColumns(this.vari[0]);
+        gridConfig.columns = this.traceableBOMService.getTraceableBOMUpperHistoryColumns(this.lang());
         gridConfig.height = 350;
 
         gridConfig.onSelectionChanged = (e) => {
@@ -215,7 +213,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
     getLowerAuditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.traceableBOMLowerHistoryGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.traceableBOMService.getTraceableBOMLowerHistoryColumns(this.vari[0]);
+        gridConfig.columns = this.traceableBOMService.getTraceableBOMLowerHistoryColumns(this.lang());
         gridConfig.height = 350;
 
         gridConfig.onSelectionChanged = (e) => {
@@ -601,7 +599,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                 return this.traceableBOMService.updateTraceableBOM(params).subscribe(data => {
                     if (data.message) {
                         if (data.message === 'UPDATE_ITEM_MASTER_CONFIG_REQUIRED') {
-                            const message = this.vari[0][data.message].replace('%1%', this.domain.currentSelectedRecord.ulPartNumber);
+                            const message = this.lang()[data.message].replace('%1%', this.domain.currentSelectedRecord.ulPartNumber);
                             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -613,7 +611,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                                     }
                                 });
                         } else {
-                            const message = this.vari[0][data.message] || data.message;
+                            const message = this.lang()[data.message] || data.message;
                             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     } else {
@@ -657,15 +655,15 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                     }
                 });
             } else {
-                const message = this.vari[0]['INVALID_PART_NUMBER'];
+                const message = this.lang()['INVALID_PART_NUMBER'];
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
 
     reactivate() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].TRACEABLE_BOM);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().TRACEABLE_BOM);
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -690,7 +688,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
         return this.traceableBOMService.updateTraceableBOM(params).subscribe(data => {
             if (data.message) {
-                const message = this.vari[0][data.message] || data.message;
+                const message = this.lang()[data.message] || data.message;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let index = this.domain.traceableBOMUpperListGridData.findIndex(data => data.snBomUpperPk === this.domain.currentSelectedRecord.snBomUpperPk);
@@ -708,7 +706,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -755,29 +753,43 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
     }
 
     updateDmWhereUsedList(): void {
-        let dmAttachmentBarComponents = [this.ulAttachmentBar];
-        this.ulAttachmentBar.settings.prevAttachGrp = this.ulAttachmentBar.settings.attachmentGrp;
-        this.ulAttachmentBar.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-        this.ulAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRecord.ulPartNumber,
-            null, "BOM Upper Level Comments", null);
+        let settingsArray = [this.domain.ulCommentsAttachSettings];
+        const ulSettings = this.ulAttachmentBar.settings();
+        this.domain.ulCommentsAttachSettings = {
+            ...ulSettings,
+            prevAttachGrp: ulSettings.attachmentGrp,
+            attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRecord.ulPartNumber,
+                null, "BOM Upper Level Comments", null)
+        };
         if (this.domain.lowerRelAttachmentBarComponent) {
-            dmAttachmentBarComponents.push(this.domain.lowerRelAttachmentBarComponent);
-            this.domain.lowerRelAttachmentBarComponent.settings.prevAttachGrp = this.domain.lowerRelAttachmentBarComponent.settings.attachmentGrp;
-            this.domain.lowerRelAttachmentBarComponent.settings.dmWhereUsedDTOList = [];
+            const lowerSettings = this.domain.lowerRelAttachmentBarComponent.settings();
+            this.domain.lowerRelAttachSettings = {
+                ...lowerSettings,
+                prevAttachGrp: lowerSettings.attachmentGrp,
+                dmWhereUsedDTOList: []
+            };
             for (let savedBOMLower of this.domain.traceableBOMLowerRelGridData) {
                 let prevBOMLower = this.domain.traceableBOMLowerRelOriginalGridData?.find(lowerBom => lowerBom.snBomLowerPk == savedBOMLower.snBomLowerPk);
                 if (!prevBOMLower || savedBOMLower.attachmentGrp != prevBOMLower.attachmentGrp) {
-                    this.domain.lowerRelAttachmentBarComponent.settings.dmWhereUsedDTOList.push({
+                    this.domain.lowerRelAttachSettings.dmWhereUsedDTOList.push({
                         prevAttachGrp: prevBOMLower ? prevBOMLower.attachmentGrp : 0,
                         attachmentGrp: savedBOMLower.attachmentGrp,
-                        moduleType:    this.domain.lowerRelAttachmentBarComponent.settings.moduleType,
-                        businessUnit:  this.domain.lowerRelAttachmentBarComponent.settings.businessUnit,
+                        moduleType:    this.domain.lowerRelAttachSettings.moduleType,
+                        businessUnit:  this.domain.lowerRelAttachSettings.businessUnit,
                         partAssetNum:  savedBOMLower.llPartNumber,
                         attachBarName: "BOM Lower Level Comments",
                     });
                 }
             }
+            settingsArray.push(this.domain.lowerRelAttachSettings);
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            settingsArray,
+            this.ulAttachmentBar.attachmentService,
+            this.ulAttachmentBar.lang()
+        );
     }
 }

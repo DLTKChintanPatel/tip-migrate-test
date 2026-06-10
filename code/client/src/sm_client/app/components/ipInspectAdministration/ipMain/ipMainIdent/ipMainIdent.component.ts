@@ -317,11 +317,11 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     drilldownStartedBy(): void {
-        this.viewInfoDrilldown(this.domain.inspectDetails.ipRec.startedBy, this.vari[0].STARTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.domain.inspectDetails.ipRec.startedBy, this.lang().STARTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownWorkSupervisor(): void {
-        this.viewInfoDrilldown(this.domain.inspectDetails.ipRec.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.domain.inspectDetails.ipRec.workSupervisor, this.lang().WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
@@ -794,7 +794,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
 
     getInspectionIdentProcessCodeConfig(): TipGridConfig<IpRecordToProcDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.inspectionIdentProcessCodeGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.ipMainIdentService.getInspectionIdentProcessCodeColumns(this.vari[0]);
+        gridConfig.columns = this.ipMainIdentService.getInspectionIdentProcessCodeColumns(this.lang());
         gridConfig.height = 400;
         gridConfig.scrolling = {
             "mode": 'virtual',
@@ -929,14 +929,14 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         for (let key in this.lookUpCreateElementById) {
             let item = this.lookUpCreateElementById[key];
             if (item.isRequired != null && item.isRequired === true && !item.dataSource[item.bindValue]) {
-                list.push(this.vari[0][item.displayLabelID]);
+                list.push(this.lang()[item.displayLabelID]);
                 item.drawRedBorder = true;
             } else {
                 item.drawRedBorder = false;
             }
         }
         if (list.length) {
-            let message =  this.vari[0].MISSING + ": " + list.join(', ');
+            let message =  this.lang().MISSING + ": " + list.join(', ');
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -965,11 +965,11 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 if (data.message == "DUPLICATE_WARNING") {
                     let ipInspectMessage = "";
                     if (data.duplicateWarning.duplicateWarning == "NO_REMAINING_QTY_TO_INSPECT") {
-                        ipInspectMessage = this.vari[0].NO_REMAINING_QTY_TO_INSPECT.replace("%1%", this.domain.inspectDetails.ipRec.operationCode);
+                        ipInspectMessage = this.lang().NO_REMAINING_QTY_TO_INSPECT.replace("%1%", this.domain.inspectDetails.ipRec.operationCode);
                     } else if (data.duplicateWarning.duplicateWarning == "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION") {
-                        ipInspectMessage = this.vari[0].SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION.replace("%1%", data.duplicateWarning.reinspectionWarnData);
+                        ipInspectMessage = this.lang().SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION.replace("%1%", data.duplicateWarning.reinspectionWarnData);
                     } else if (data.duplicateWarning.duplicateWarning == "IP_DUPLICATE_NON_REINSPECT") {
-                        ipInspectMessage = this.vari[0].IP_DUPLICATE_NON_REINSPECT.replace("%1%", data.duplicateWarning.reinspectionWarnData);
+                        ipInspectMessage = this.lang().IP_DUPLICATE_NON_REINSPECT.replace("%1%", data.duplicateWarning.reinspectionWarnData);
                     } else {
                         ipInspectMessage = this.getVariMessage(data.duplicateWarning.duplicateWarning);
                     }
@@ -1992,7 +1992,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             this.ipMainIdentService.getWorkOrder(params).subscribe(data => {
                 if (data.message) {
                     if (ipType.woValidate == "V" || ipType.woValidate == "N") {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
@@ -2004,7 +2004,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             });
         } else {
             if (ipType.woValidate == "V" || ipType.woValidate == "N") {
-                let warningMessage = this.vari[0].ENTER_VALID_WORK_ORDER;
+                let warningMessage = this.lang().ENTER_VALID_WORK_ORDER;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             }
@@ -2178,7 +2178,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

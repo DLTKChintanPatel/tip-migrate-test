@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 import { RouterModule, Router } from '@angular/router';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -36,7 +36,6 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
 
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {
@@ -107,7 +106,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
     createNewRevision() {
         if (this.domain.selectedListRow && this.domain.selectedListRow.snsetupSn > 0) {
             if (this.domain.selectedListRow.isActive == 'F') {
-                let warningMessage = this.vari[0].DO_YOU_WISH_TO_REVERT;
+                let warningMessage = this.lang().DO_YOU_WISH_TO_REVERT;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.dataChanged();
@@ -141,7 +140,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
     saveWarningPrompt() {
         if (this.domain.selectedListRow ) {
             if (this.domain.selectedListRow.snsetupSn > 0) {
-                let warningMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_SNSETUP;
+                let warningMessage = this.lang().DO_YOU_WISH_TO_UPDATE_SNSETUP;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.saveDataToDb();
@@ -151,7 +150,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                 this.saveDataToDb();
             }
         } else {
-            let warningMessage = this.vari[0].PLEASER_SELECT_A_RECORD_BEFORE_SAVING;
+            let warningMessage = this.lang().PLEASER_SELECT_A_RECORD_BEFORE_SAVING;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -243,12 +242,23 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData("SN", null,
-                null, "Parameter Comments", null);
-        });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
+            const firstAttachment = this.domain.allAttachmentBarComponents[0];
+            const currentSettings = firstAttachment.settings();
+            this.domain.attachmentSettings = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: this.domain.selectedListRow.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData("SN", null,
+                    null, "Parameter Comments", null)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.domain.attachmentSettings],
+                firstAttachment.attachmentService,
+                firstAttachment.lang()
+            );
+        }
     }
 }

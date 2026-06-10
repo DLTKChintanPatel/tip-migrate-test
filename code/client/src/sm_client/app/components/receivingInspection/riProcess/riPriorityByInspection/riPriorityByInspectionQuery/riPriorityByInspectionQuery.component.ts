@@ -43,7 +43,6 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
 export class RiPriorityByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RiPriorityByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -71,8 +70,6 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
         this.domain = riPriorityByInspectionDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.partNumberMRUValues = this.angularDataService.getMRUList('partNumberMRU');
         this.supplierMRUValues = this.angularDataService.getMRUList('supplierMRU');
         this.poNumberMRUValues = this.angularDataService.getMRUList('poNumberMRU');

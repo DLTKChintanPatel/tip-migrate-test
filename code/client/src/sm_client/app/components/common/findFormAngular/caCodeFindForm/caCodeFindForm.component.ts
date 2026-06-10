@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,7 +30,7 @@ import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.mod
 })
 
 export class CaCodeFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<CaCodeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: CaFindFormDataType;
@@ -70,52 +70,52 @@ export class CaCodeFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'correctCode',
-                caption:   this.lang.CORRECTIVE_ACTION_CODE
+                caption:   this.lang()?.CORRECTIVE_ACTION_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'correctLongDesc',
-                caption:   this.lang.CORRECTIVE_ACTION_CODE_DESC
+                caption:   this.lang()?.CORRECTIVE_ACTION_CODE_DESC
             },
             {
                 alignment:           'center',
                 dataField:           'ncTrace',
                 dataType:            'boolean',
-                caption:             this.lang.APPLIES_TO_NC,
+                caption:             this.lang()?.APPLIES_TO_NC,
                 calculateCellValue: (data) => data.ncTrace === 'T'
             },
             {
                 alignment:           'center',
                 dataField:           'caTrace',
                 dataType:            'boolean',
-                caption:             this.lang.APPLIES_TO_CA,
+                caption:             this.lang()?.APPLIES_TO_CA,
                 calculateCellValue: (data) => data.caTrace === 'T'
             },
             {
                 alignment:           'center',
                 dataField:           'chTrace',
                 dataType:            'boolean',
-                caption:             this.lang.APPLIES_TO_CH,
+                caption:             this.lang()?.APPLIES_TO_CH,
                 calculateCellValue: (data) => data.chTrace === 'T'
             },
             {
                 alignment:           'center',
                 dataField:           'appliesToFracas',
                 dataType:            'boolean',
-                caption:             this.lang.APPLIES_TO_FRACAS,
+                caption:             this.lang()?.APPLIES_TO_FRACAS,
                 calculateCellValue: (data) => data.appliesToFracas === 'T'
             },
             {
                 alignment:           'center',
                 dataField:           'appliesToSpr',
                 dataType:            'boolean',
-                caption:             this.lang.APPLIES_TO_SPR,
+                caption:             this.lang()?.APPLIES_TO_SPR,
                 calculateCellValue: (data) => data.appliesToSpr === 'T'
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption:   this.lang()?.BUSINESS_UNIT
             }
         ];
 
@@ -143,7 +143,7 @@ export class CaCodeFindFormComponent implements OnInit {
 
         this.angularDataService.getCaCodeList(params).subscribe(data =>{
             if (data?.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.caCodeList;

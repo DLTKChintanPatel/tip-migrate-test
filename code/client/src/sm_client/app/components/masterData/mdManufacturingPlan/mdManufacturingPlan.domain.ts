@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal, WritableSignal } from '@angular/core';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GRouteCode } from '../../../common/dataservice/domain/gRouteCode.model';
 import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
@@ -38,13 +38,9 @@ const AP = new WeakMap();
 
 export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturingPlanEventTypes, any> implements DomainInterface, RecordLock{
 
+    // DTOs and Data (Keep as plain objects)
     currentSelectedRecord : any;
     latestManufacturingPlan: ManufacturingPlanDTO;
-    recordEdited: boolean;
-    isScreenReadOnly: boolean;
-    newRecord: boolean;
-    latest: boolean;
-    currentRecordIndex: number;
     currentSelectedRecordOriginalData: ManufacturingPlanDTO;
     lastQuery: any;
     addCol: any;
@@ -53,52 +49,65 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
     sfeSetup: SfePwadmin;
     defaultPlanningType: any;
     planningTypeList: any[];
-    planCommentsTextEdited: boolean;
-    changeCommentsTextEdited: boolean;
-    sfHeaderTextEdited: boolean;
     planningApprovalTypeList: any[];
-    hideReactiveBtn: boolean;
     planApprovalGridData: any[];
     routingData: RoutingStepRelationResponseDTO;
-    routeCodeDataLoaded: boolean;
     summeryChanges: any[];
     selectedRouteStepForNavigationPurpose: any;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     includeAttachments: any;
     includeGraphicImage: any;
     allowedOpMethods: string[];
-    alwEditRouteInspStepOnly: boolean;
     mfgPlanReportOpStepGridData: any;
     selectedRouteOpSteps: any;
-    mfgPlanReportOpStepGridCanEdit: boolean;
     mfgPlanReportOpStepGridContainer: string;
     mfgPlanReportOpStepGridGenericName: string;
     mfgPlanReportGridConfig: any;
-    displayDetail: boolean;
     qfQuery: any;
     manufacturingPlanList: any;
-    routeScreenReadOnly: boolean;
-    findRoutingStart: boolean;
-    currentScreenName: string;
     fromRemoveRouting: any;
     clonedRoutingData: any;
-    routeRecordEdited: boolean;
-    newRouteRecord: boolean;
     oldRouteCode: any;
     currentSelectedRoutingOperationStep: any;
     routingList: any[];
-    isNew: boolean;
     selectedRouting: GRouteCode | undefined;
-    selectedRoutingIndex: number;
     currentSelectedSpecificInstructionRecord: any;
-    lockedSn: number;
-    recordLockStatusMessage: string;
-    lockedByOther: boolean;
     topicSubscribers: any[] = [];
     readonly recordLockModuleCode: string = MODULE_NAME.MFG;
-    usingChildren: boolean;
-    isPlanUpdated: boolean;
-    disableMfgPlanAndAssociatedScreens: boolean;
+
+    // UI State Signals (Boolean flags)
+    recordEdited = signal<boolean>(false);
+    isScreenReadOnly = signal<boolean>(false);
+    newRecord = signal<boolean>(false);
+    latest = signal<boolean>(false);
+    planCommentsTextEdited = signal<boolean>(false);
+    changeCommentsTextEdited = signal<boolean>(false);
+    sfHeaderTextEdited = signal<boolean>(false);
+    hideReactiveBtn = signal<boolean>(true);
+    routeCodeDataLoaded = signal<boolean>(false);
+    alwEditRouteInspStepOnly = signal<boolean>(false);
+    mfgPlanReportOpStepGridCanEdit = signal<boolean>(false);
+    displayDetail = signal<boolean>(false);
+    routeScreenReadOnly = signal<boolean>(false);
+    findRoutingStart = signal<boolean>(false);
+    routeRecordEdited = signal<boolean>(false);
+    newRouteRecord = signal<boolean>(false);
+    isNew = signal<boolean>(false);
+    usingChildren = signal<boolean>(false);
+    isPlanUpdated = signal<boolean>(false);
+    disableMfgPlanAndAssociatedScreens = signal<boolean>(false);
+
+    // UI State Signals (Numbers)
+    currentRecordIndex = signal<number>(0);
+    selectedRoutingIndex = signal<number>(0);
+
+    // UI State Signals (Strings)
+    currentScreenName = signal<string>('');
+
+    // RecordLock Interface Properties (Must remain plain for interface compatibility)
+    lockedSn: number = 0;
+    recordLockStatusMessage: string = '';
+    lockedByOther: boolean = false;
 
     constructor() {
         super();
@@ -107,12 +116,39 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
 
     clear() {
         AP.set(this, {});
-        this.recordEdited = false;
-        this.isScreenReadOnly = false;
-        this.newRecord = false;
-        this.latest = false;
+
+        // Reset UI State Signals
+        this.recordEdited.set(false);
+        this.isScreenReadOnly.set(false);
+        this.newRecord.set(false);
+        this.latest.set(false);
+        this.planCommentsTextEdited.set(false);
+        this.changeCommentsTextEdited.set(false);
+        this.sfHeaderTextEdited.set(false);
+        this.hideReactiveBtn.set(true);
+        this.routeCodeDataLoaded.set(false);
+        this.alwEditRouteInspStepOnly.set(false);
+        this.mfgPlanReportOpStepGridCanEdit.set(false);
+        this.displayDetail.set(false);
+        this.routeScreenReadOnly.set(false);
+        this.findRoutingStart.set(false);
+        this.routeRecordEdited.set(false);
+        this.newRouteRecord.set(false);
+        this.isNew.set(false);
+        this.usingChildren.set(false);
+        this.isPlanUpdated.set(false);
+        this.disableMfgPlanAndAssociatedScreens.set(false);
+        this.currentRecordIndex.set(0);
+        this.selectedRoutingIndex.set(0);
+        this.currentScreenName.set('');
+
+        // RecordLock interface properties (plain assignments)
+        this.lockedSn = 0;
+        this.recordLockStatusMessage = '';
+        this.lockedByOther = false;
+
+        // Reset Plain Properties (DTOs and Data)
         this.currentSelectedRecord = {};
-        this.currentRecordIndex = 0;
         this.currentSelectedRecordOriginalData = {};
         this.lastQuery = {};
         this.addCol = { "showLine": { 'val': true, 'display': 'ACTIVE' } };
@@ -121,16 +157,9 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
         this.sfeSetup = {};
         this.defaultPlanningType = "";
         this.planningTypeList = [];
-        this.planCommentsTextEdited = false;
-        this.changeCommentsTextEdited = false;
-        this.sfHeaderTextEdited = false;
         this.planningApprovalTypeList = [];
-        this.hideReactiveBtn = true;
-
         this.planApprovalGridData = [];
         this.routingData = {};
-        this.routeCodeDataLoaded = false;
-
         this.summeryChanges = [];
         this.selectedRouteStepForNavigationPurpose = null;
         this.allAttachmentBarComponents = [];
@@ -140,13 +169,8 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
             this.includeAttachments = window.localStorage.getItem(LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS) && window.localStorage.getItem(LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS) == "true" ? true : false;
             this.includeGraphicImage = window.localStorage.getItem(LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE) && window.localStorage.getItem(LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE) == "true" ? true : false;
         }
-        this.alwEditRouteInspStepOnly = false;
         this.allowedOpMethods = [ "I", "S" ];
-        this.lockedSn = 0;
-        this.usingChildren = false;
         this.latestManufacturingPlan = {};
-        this.isPlanUpdated = false;
-        this.disableMfgPlanAndAssociatedScreens = false;
     }
 
     ifMfgPlanLatest() {
@@ -167,11 +191,11 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
     }
 
     getDisableUpdatedPlanStatus(): boolean {
-        return this.disableMfgPlanAndAssociatedScreens;
+        return this.disableMfgPlanAndAssociatedScreens();
     }
 
     setDisableUpdatedPlanStatus(value: boolean): void {
-        this.disableMfgPlanAndAssociatedScreens = value;
+        this.disableMfgPlanAndAssociatedScreens.set(value);
     }
 
     setLatestMfgPlan (latestMfgPlan: ManufacturingPlanDTO) {
@@ -181,11 +205,11 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
 
 
     clearFlags() {
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.planCommentsTextEdited = false;
-        this.changeCommentsTextEdited = false;
-        this.sfHeaderTextEdited = false;
+        this.recordEdited.set(false);
+        this.newRecord.set(false);
+        this.planCommentsTextEdited.set(false);
+        this.changeCommentsTextEdited.set(false);
+        this.sfHeaderTextEdited.set(false);
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -200,11 +224,11 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
     }
 
     resetEditFlags(): void {
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.planCommentsTextEdited = false;
-        this.changeCommentsTextEdited = false;
-        this.sfHeaderTextEdited = false;
+        this.recordEdited.set(false);
+        this.newRecord.set(false);
+        this.planCommentsTextEdited.set(false);
+        this.changeCommentsTextEdited.set(false);
+        this.sfHeaderTextEdited.set(false);
     }
 
     refreshSelectedRecord(): void {

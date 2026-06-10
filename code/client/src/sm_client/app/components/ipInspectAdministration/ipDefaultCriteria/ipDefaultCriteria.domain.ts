@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { IpCriteria } from "src/sm_client/app/common/dataservice/domain/ipCriteria.model";
 import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type IpDefaultCriteriaDomainEventType = "";
@@ -21,6 +21,7 @@ export class IpDefaultCriteriaDomain extends EventQueueService<IpDefaultCriteria
     modifiedCritRecord: IpCriteriaMod;
     ipSetup: IpSetup;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    allAttachmentBarSettings: TipAttachmentSettings[];
     critRecord: any;
     businessUnit: string;
     buIndependent: boolean;
@@ -51,10 +52,12 @@ export class IpDefaultCriteriaDomain extends EventQueueService<IpDefaultCriteria
         this.modifiedCritRecord = null;
         this.ipSetup = null;
         this.allAttachmentBarComponents = [];
+        this.allAttachmentBarSettings = [];
     }
 
     clear() {
         this.allAttachmentBarComponents = [];
+        this.allAttachmentBarSettings = [];
     }
 
 } 

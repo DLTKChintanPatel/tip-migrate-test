@@ -1,14 +1,14 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle={{lang.FIND_CONSUMABLE_ITEM}} >
+<find-form [lang]="lang()"  modalTitle={{lang()?.FIND_CONSUMABLE_ITEM}} >
 
     <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="clickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
         </find-form-button-row>
         <br>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.CONSUMABLE_ITEM}}</label>
+                <label>{{lang()?.CONSUMABLE_ITEM}}</label>
             </div>
             <div class="col-sm-9">
                 <div class="equal-margin has-feedback">
@@ -22,7 +22,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.DESCRIPTION}}</label>
+                <label>{{lang()?.DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='consumableInventoryFindForm2' type="text" class="form-control input-sm" maxlength="40" [(ngModel)]="findFormData.itemDesc" name="none" autocomplete="off" />
@@ -30,7 +30,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.STOCK_ROOM_LOCATION}}</label>
+                <label>{{lang()?.STOCK_ROOM_LOCATION}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='consumableInventoryFindForm3' type="text" class="form-control input-sm" maxlength="25" [(ngModel)]="findFormData.location" name="none" autocomplete="off" />
@@ -38,7 +38,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.REORDER}}</label>
+                <label>{{lang()?.REORDER}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='consumableInventoryFindForm4' type="text" validate-number class="form-control input-sm" [(ngModel)]="findFormData.reorder" name="none" autocomplete="off" />
@@ -46,7 +46,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.QUANTITY_ON_HAND}}</label>
+                <label>{{lang()?.QUANTITY_ON_HAND}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='consumableInventoryFindForm5' type="text" validate-number class="form-control input-sm" [disabled]="qtyOnHandGreaterThanZero"
@@ -55,7 +55,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.UNIT_OF_MEASURE}}</label>
+                <label>{{lang()?.UNIT_OF_MEASURE}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='consumableInventoryFindForm6' type="text" class="form-control input-sm" maxlength="4" [(ngModel)]="findFormData.unitOfMeasure" name="none" autocomplete="off" />
@@ -63,7 +63,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.DATE_LAST_ACTIVE}}</label>
+                <label>{{lang()?.DATE_LAST_ACTIVE}}</label>
             </div>
             <div class="col-sm-9">
                 <tip-date-field
@@ -76,10 +76,10 @@
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && clickOK()">
-        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+        <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
             (onOkClicked)="clickOK()">
         </find-form-button-row>
-        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-grid [lang]="lang()" [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
     </div>
 
 </find-form>

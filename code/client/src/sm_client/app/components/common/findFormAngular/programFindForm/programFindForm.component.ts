@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -30,7 +30,7 @@ import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgr
 })
 
 export class ProgramFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<ProgramFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
@@ -70,22 +70,22 @@ export class ProgramFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'programCode',
-                "caption":   this.lang.PROGRAM_CODE
+                "caption":   this.lang()?.PROGRAM_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'programDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             },
             {
                 "alignment":          'center',
                 "dataField":          'appliesToFracas',
-                "caption":            this.lang.APPLIES_TO_FRACAS,
+                "caption":            this.lang()?.APPLIES_TO_FRACAS,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToFracas == 'T' || data.appliesToFracas == true) ? true : false;
@@ -95,12 +95,12 @@ export class ProgramFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'useAutogenTraceInRi',
-                "caption":   this.lang.AUTO_GENERATED_TYRACE_CODES_IF_ACTIVATED_WILL_BE_APPLIED_TO_RECEIVERS_FOR_THIS_PROGRAM
+                "caption":   this.lang()?.AUTO_GENERATED_TYRACE_CODES_IF_ACTIVATED_WILL_BE_APPLIED_TO_RECEIVERS_FOR_THIS_PROGRAM
             },
             {
                 "alignment": 'center',
                 "dataField": 'useProgramMrbAppr',
-                "caption":   this.lang.USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM
+                "caption":   this.lang()?.USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM
             }
     ];
 
@@ -125,7 +125,7 @@ export class ProgramFindFormComponent implements OnInit {
 
         this.angularDataService.getProgramList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.programCodes;

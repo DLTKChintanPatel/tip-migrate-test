@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 import { Router, RouterModule } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -37,11 +37,6 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
         this.userData = this.angularDataService.getUser().getUserData();
         this.endUsePartModelService = endUsePartModelService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.returnLanguage();
-        
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
     }
 
     ngOnInit(): void {
@@ -136,8 +131,8 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].END_USE_PARTMODEL);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().END_USE_PARTMODEL);
         this.showWarningMessage(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
         .then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -163,8 +158,8 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
                 this.domain.currentSelectedRecord.rstatus = reactivate ? "I" : "A";
                 //DUPLICATE_RECORD_IN_OTHER_BU
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].END_USE_PART_MODEL);
+                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang().END_USE_PART_MODEL);
                 this.showWarningMessage(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();

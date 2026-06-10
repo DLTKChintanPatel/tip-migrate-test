@@ -151,7 +151,7 @@ export class TipPopupService {
             }
 
             if (!isNullOrEmpty(emptyCodeListName)) {
-                let warningMessage = self.lang['NO_CODE_DEFINED_FOR_POPUP'].replace("%s%", emptyCodeListName);
+                let warningMessage = self.lang()['NO_CODE_DEFINED_FOR_POPUP'].replace("%s%", emptyCodeListName);
                 self.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                     resolve('');
                 });
@@ -164,7 +164,7 @@ export class TipPopupService {
     validateNcPredispPopup13Data(self: TipPopupComponent) : string {
         let emptyCodeListName = "";
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.departmentResponsibleList", [])) == 0) {
-            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['DEPARTMENT_BELIEVED_RESPONSIBLE'];
+            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang()['DEPARTMENT_BELIEVED_RESPONSIBLE'];
         }
         return emptyCodeListName;
     }
@@ -172,13 +172,13 @@ export class TipPopupService {
     validateNcPredispPopup7Data(self: TipPopupComponent): string {
         let emptyCodeListName = "";
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.observationCodeList", [])) == 0) {
-            emptyCodeListName += self.lang['OBSERVATION_OR_FINDING'];
+            emptyCodeListName += self.lang()['OBSERVATION_OR_FINDING'];
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.escapeTypeList", [])) == 0) {
-            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['ESCAPE_TYPE'];
+            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang()['ESCAPE_TYPE'];
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.inspectionTypeList", [])) == 0) {
-            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['INSPECTION_TYPE'];
+            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang()['INSPECTION_TYPE'];
         }
 
         return emptyCodeListName;
@@ -187,16 +187,16 @@ export class TipPopupService {
     validateNcConclusionPopupData(self: TipPopupComponent): string {
         let emptyCodeListName = "";
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.methodCodeList", [])) == 0) {
-            emptyCodeListName += self.lang['METHOD_CODE'];
+            emptyCodeListName += self.lang()['METHOD_CODE'];
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.resultCodeList", [])) == 0) {
-            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['RESULT_CODE'];
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang()['RESULT_CODE'];
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.conclusionCodeList", [])) == 0) {
-            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['CONCLUSION_CODE'];
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang()['CONCLUSION_CODE'];
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.remedialActionCodeList", [])) == 0) {
-            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['REMEDIAL_ACTION_CODE'];
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang()['REMEDIAL_ACTION_CODE'];
         }
 
         return emptyCodeListName;
@@ -205,10 +205,10 @@ export class TipPopupService {
     validateNcGenericPopup1Data(self: TipPopupComponent): string {
         let emptyCodeListName = "";
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.environmentList", [])) == 0) {
-            emptyCodeListName += self.lang['ENVIRONMENT'];
+            emptyCodeListName += self.lang()['ENVIRONMENT'];
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.symptomList", [])) == 0) {
-            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['SYMPTOM'];
+            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang()['SYMPTOM'];
         }
 
         return emptyCodeListName;
@@ -248,7 +248,7 @@ export class TipPopupService {
     validateNcPredispPopup9Data(self: TipPopupComponent): string {
         let emptyCodeListName = "";
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.postMortemAnalysisCodeList", [])) == 0) {
-            emptyCodeListName += self.lang['POST_MORTEM_ANALYSIS'];
+            emptyCodeListName += self.lang()['POST_MORTEM_ANALYSIS'];
         }
 
         return emptyCodeListName;
@@ -257,16 +257,16 @@ export class TipPopupService {
     validateNcClosurePopup4Data(self: TipPopupComponent): string {
         let emptyCodeListName = "";
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.testTypeCodeList", [])) == 0) {
-            emptyCodeListName += self.lang['TEST_TYPE_CODE'];
+            emptyCodeListName += self.lang()['TEST_TYPE_CODE'];
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.faultCorrectedCodeList", [])) == 0) {
-            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['FAULT_CORRECTED_CODE'];
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang()['FAULT_CORRECTED_CODE'];
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.activityCodeList", [])) == 0) {
-            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['ACTIVITY_CODE'];
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang()['ACTIVITY_CODE'];
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.temperatureCodeList", [])) == 0) {
-            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['TEMPERATURE_CODE'];
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang()['TEMPERATURE_CODE'];
         }
 
         return emptyCodeListName;
@@ -289,10 +289,10 @@ export class TipPopupService {
     validateNcDispPopup7Data(self: TipPopupComponent): string {
         let emptyCodeListName = "";
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.siteCodeList", [])) == 0) {
-            emptyCodeListName += self.lang['SITE_CODE'];
+            emptyCodeListName += self.lang()['SITE_CODE'];
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.inspectionCodeList", [])) == 0) {
-            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['INSPECTION_CODE'];
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang()['INSPECTION_CODE'];
         }
 
         return emptyCodeListName;

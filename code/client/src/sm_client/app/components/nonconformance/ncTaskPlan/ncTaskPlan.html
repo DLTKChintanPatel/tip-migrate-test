@@ -3,21 +3,21 @@
     <div id="NCTaskPlanParentId" class="white-bk">
         <div class="tipitem">
             <div class="row pull-right">
-                <button id='ncTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="saveCancelDisable" (click)="saveButtonClick(true)">{{vari[0].SAVE}}</button>
-                <button id='ncTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="saveCancelDisable" (click)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
-                <button id='ncTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button" (click)="closeAndNavBack()">{{vari[0].CLOSE}}</button>
-                <button id='ncTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="openNcTaskCodeGrid()">{{vari[0].INSERT_TASK}}</button>
-                <button id='ncTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="openTaskPlanTemplatesGrid()">{{vari[0].TASK_PLAN_TEMPLATES}}</button>
-                <button id='ncTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisable()" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
+                <button id='ncTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="saveCancelDisable()" (click)="saveButtonClick(true)">{{lang().SAVE}}</button>
+                <button id='ncTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="saveCancelDisable()" (click)="cancelAndNavBack()">{{lang().CANCEL}}</button>
+                <button id='ncTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button" (click)="closeAndNavBack()">{{lang().CLOSE}}</button>
+                <button id='ncTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable()" (click)="openNcTaskCodeGrid()">{{lang().INSERT_TASK}}</button>
+                <button id='ncTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable()" (click)="openTaskPlanTemplatesGrid()">{{lang().TASK_PLAN_TEMPLATES}}</button>
+                <button id='ncTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisable()" (click)="deleteTasks()">{{lang().DELETE_TASKS}}</button>
             </div>
         </div>
         <div class="tipitem margin-betn-divs" style="margin-top: 40px;">
-            <tip-grid 
+            <tip-grid
                 #ncTaskPlanGrid
                 [gridContainer]="ncTaskPlanGridContainer"
-                [gridConfig]="ncTaskPlanGridConfig"
-                [lang]="vari[0]"
-                [results]="ncTaskPlanGridData"
+                [gridConfig]="ncTaskPlanGridConfig()"
+                [lang]="lang()"
+                [results]="ncTaskPlanGridData()"
                 [stateGenericName]="ncTaskPlanGridGenericName"
                 [gridHelper]="ncTaskPlanGridHelper"
                 [templates]="[
@@ -38,38 +38,40 @@
         <div class="tipitem margin-betn-divs">
             <div class="row">
                 <div class="slimAttachmentBar col-md-6 col-sm-12" id="dispTextArea">
-                    <div attr.title="{{vari[0].DISP_TASK_INSTR}}">
+                    <div attr.title="{{lang().DISP_TASK_INSTR}}">
                         <span>
-                        <label class="wrap-lablel" style="width:95px">{{vari[0].DISP_TASK_INSTR}}</label>
+                        <label class="wrap-lablel" style="width:95px">{{lang().DISP_TASK_INSTR}}</label>
                         <label (click)="openZoomMemoFormTaskPlan($event, taskElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
                         <dx-html-editor id='ncTaskPlanHTMLEditor1' #taskPlanComments
-                            [(value)]="taskPlanText"
-                            [readOnly]="instructionReadOnly"
+                            [value]="taskPlanText()"
+                            (onValueChanged)="taskPlanText.set($event.value)"
+                            [readOnly]="instructionReadOnly()"
                             [height]="250"
                             (click)="clickOnTaskPlanOrResultText()"
                         ></dx-html-editor>
                         <tip-attachment-bar #taskInsAttachment
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="dispoTaskInsAttachSettings"
                             (saveAttachmentGrp)="saveTaskPlanAttachments($event)"
                         ></tip-attachment-bar>
                     </div>
                 </div>
                 <div class="slimAttachmentBar col-md-6 col-sm-12" id="resultsTextArea">
-                    <div attr.title="{{vari[0].RESULTS}}">
+                    <div attr.title="{{lang().RESULTS}}">
                         <span>
-                        <label class="wrap-lablel" style="width:95px">{{vari[0].RESULTS}}</label>
+                        <label class="wrap-lablel" style="width:95px">{{lang().RESULTS}}</label>
                         <label (click)="openZoomMemoFormTaskPlan($event, resultElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
                         <dx-html-editor id='ncTaskPlanHTMLEditor2' #resultsComments
-                            [(value)]="resultsText"
-                            [readOnly]="resultReadOnly"
+                            [value]="resultsText()"
+                            (onValueChanged)="resultsText.set($event.value)"
+                            [readOnly]="resultReadOnly()"
                             [height]="250"
                             (click)="clickOnTaskPlanOrResultText()"
                         ></dx-html-editor>
                         <tip-attachment-bar #resultsAttachment
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="resultsAttachSettings"
                             (saveAttachmentGrp)="saveResultAttachments($event)"
                         ></tip-attachment-bar>
@@ -94,7 +96,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_TASK_CODES_FOR_NC}}</h5>
+                <h5 class="modal-title text-center">{{lang().PLEASE_SELECT_TASK_CODES_FOR_NC}}</h5>
                 <div class="pull-right">
                     <button id='ncTaskPlanButton6' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
                     <button id='ncTaskPlanButton7' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="insertTaskByNcTaskCodes()">Insert</button>
@@ -105,22 +107,23 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid 
+                                <tip-grid
                                     #ncTaskCodesGrid
                                     [gridContainer]="ncTaskCodesGridContainer"
-                                    [gridConfig]="ncTaskCodesGridConfig"
-                                    [lang]="vari[0]"
-                                    [results]="ncTaskCodesGridData"
+                                    [gridConfig]="ncTaskCodesGridConfig()"
+                                    [lang]="lang()"
+                                    [results]="ncTaskCodesGridData()"
                                 ></tip-grid>
                             </div>
                             <div class="col-sm-12">
                                 <dx-html-editor id='ncTaskPlanHTMLEditor3' #ncTaskCodeComments
-                                    [(value)]="ncTaskCodeText"
+                                    [value]="ncTaskCodeText()"
+                                    (onValueChanged)="ncTaskCodeText.set($event.value)"
                                     [readOnly]="true"
                                     [height]="250"
                                 ></dx-html-editor>
                                 <tip-attachment-bar #ncTaskPlanCode
-                                    [vari]="vari"
+                                    [lang]="lang()"
                                     [(settings)]="ncTaskPlanCodeAttachSettings"
                                 ></tip-attachment-bar>
                             </div>
@@ -136,7 +139,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
+                <h5 class="modal-title text-center">{{lang().PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
                 <div class="pull-right">
                     <button id='ncTaskPlanButton8' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
                     <button id='ncTaskPlanButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="insertTasksUsingTemplate()">Insert</button>
@@ -147,31 +150,32 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid 
+                                <tip-grid
                                     #taskPlanTemplateUpperGrid
                                     [gridContainer]="taskPlanTemplateUpperGridContainer"
-                                    [gridConfig]="taskPlanTemplateUpperGridConfig"
-                                    [lang]="vari[0]"
-                                    [results]="taskPlanTemplates"
+                                    [gridConfig]="taskPlanTemplateUpperGridConfig()"
+                                    [lang]="lang()"
+                                    [results]="taskPlanTemplates()"
                                 ></tip-grid>
                              </div>
                             <div class="col-sm-12">
-                                <tip-grid 
+                                <tip-grid
                                     #taskPlanTemplateLowerGrid
                                     [gridContainer]="taskPlanTemplateLowerGridContainer"
-                                    [gridConfig]="taskPlanTemplateLowerGridConfig"
-                                    [lang]="vari[0]"
-                                    [results]="taskPlanTemplateLower"
+                                    [gridConfig]="taskPlanTemplateLowerGridConfig()"
+                                    [lang]="lang()"
+                                    [results]="taskPlanTemplateLower()"
                                 ></tip-grid>
                             </div>
                             <div class="col-sm-12">
                                 <dx-html-editor id='ncTaskPlanHTMLEditor4' #ncTaskTemplateComments
-                                    [(value)]="ncTaskTemplateCodeText"
+                                    [value]="ncTaskTemplateCodeText()"
+                                    (onValueChanged)="ncTaskTemplateCodeText.set($event.value)"
                                     [readOnly]="true"
                                     [height]="250"
                                 ></dx-html-editor>
                                 <tip-attachment-bar #ncTaskTemplateCodeAttachment
-                                    [vari]="vari"
+                                    [lang]="lang()"
                                     [(settings)]="ncTaskTemplateCodeAttachSettings"
                                 ></tip-attachment-bar>
                             </div>
@@ -186,9 +190,12 @@
 <ng-template #assignToViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.assignTo}}
-        <i *ngIf="options.data.assignTo" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.rowIndex)"></i>
-        <i *ngIf="canEditAssignTo(options.data)" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        @if (options.data.assignTo) {
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.rowIndex)"></i>
+        }
+        @if (canEditAssignTo(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -196,12 +203,18 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="assignToChanged($event, options)">
         </dx-text-box>
-        <i *ngIf="canEditAssignTo(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right" 
-            (click)="openPersonApprovalGroupModal(options.rowIndex)">
-        </i>
+        @if (canEditAssignTo(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openPersonApprovalGroupModal(options.rowIndex)">
+            </i>
+        }
     </div>
 </ng-template>
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [approvalOnly]="false" [parentScope]="thisContext" ></tip-reassignee-find-form>
-<tip-task-plan-common *ngIf="taskPlanCommonComponent.componentLoaded" (onReasonDateExtendedModalClosed)="reasonDateExtendedModalClosed($event)"></tip-task-plan-common>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
+@if (reassignFindForm.isComponentLoaded()) {
+    <tip-reassignee-find-form [lang]="lang()" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [approvalOnly]="false" [parentScope]="thisContext"></tip-reassignee-find-form>
+}
+@if (taskPlanCommonComponent.isComponentLoaded()) {
+    <tip-task-plan-common [lang]="lang()" (onReasonDateExtendedModalClosed)="reasonDateExtendedModalClosed($event)"></tip-task-plan-common>
+}

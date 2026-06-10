@@ -35,8 +35,9 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     private boolean whoRespChangedFromMassReassModal;
     private String actionHistText;
     private boolean onlyValidating;
-
     private boolean alreadyCheckedPopupData;
+    private String apprRejectReason;
+    private String apprRejectComment;
 
     public String getApprGroup() {
         return apprGroup;
@@ -222,6 +223,22 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
         this.alreadyCheckedPopupData = alreadyCheckedPopupData;
     }
 
+    public String getApprRejectReason() {
+        return apprRejectReason;
+    }
+
+    public void setApprRejectReason(String apprRejectReason) {
+        this.apprRejectReason = apprRejectReason;
+    }
+
+    public String getApprRejectComment() {
+        return apprRejectComment;
+    }
+
+    public void setApprRejectComment(String apprRejectComment) {
+        this.apprRejectComment = apprRejectComment;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
@@ -238,7 +255,7 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
 
     @Override
     public String toString() {
-        return "NcProcessToNextStatusRequestDTO{" + "nextState=" + nextState + ", currentState=" + currentState + ", isCreateApprovalGroup=" + isCreateApprovalGroup + ", locateCode=" + locateCode + ", enableApprovalByLocateCode=" + enableApprovalByLocateCode + ", groupId=" + groupId + ", approvalStatus=" + approvalStatus + ", asmntOrder=" + asmntOrder + ", ncType=" + ncType + ", ncWhoResp=" + ncWhoResp + ", ncApprPk=" + ncApprPk + ", isInternalUser=" + isInternalUser + ", revision=" + revision + ", markNoNaAppr=" + markNoNaAppr + ", userAcceptedAllWarnings=" + userAcceptedAllWarnings + '}';
+        return "NcProcessToNextStatusRequestDTO{" + "nextState=" + nextState + ", currentState=" + currentState + ", isCreateApprovalGroup=" + isCreateApprovalGroup + ", locateCode=" + locateCode + ", enableApprovalByLocateCode=" + enableApprovalByLocateCode + ", groupId=" + groupId + ", approvalStatus=" + approvalStatus + ", asmntOrder=" + asmntOrder + ", ncType=" + ncType + ", ncWhoResp=" + ncWhoResp + ", ncApprPk=" + ncApprPk + ", isInternalUser=" + isInternalUser + ", revision=" + revision + ", markNoNaAppr=" + markNoNaAppr + ", userAcceptedAllWarnings=" + userAcceptedAllWarnings + ", apprRejectReason=" + apprRejectReason + ", apprRejectComment=" + apprRejectComment + '}';
     }
    
 }

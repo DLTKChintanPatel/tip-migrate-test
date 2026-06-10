@@ -5,41 +5,41 @@
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
                 <li id="general" role="presentation" routerLinkActive="active" style="max-width:10em">
-                    <a id="tab_1" attr.title="{{vari[0].GENERAL}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitinterface/businessunitgeneralinterface']" aria-controls="tab_disposition"
+                    <a id="tab_1" attr.title="{{lang().GENERAL}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitinterface/businessunitgeneralinterface']" aria-controls="tab_disposition"
                         role="tab">
-                        {{vari[0].GENERAL}}
+                        {{lang().GENERAL}}
                     </a>
                 </li>
                 <li id="automation" role="presentation" routerLinkActive="active" style="max-width:10em">
-                    <a id="tab_2" attr.title="{{vari[0].AUTOMATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitinterface/businessunitautomationinterface']" aria-controls="tab_disposition"
+                    <a id="tab_2" attr.title="{{lang().AUTOMATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitinterface/businessunitautomationinterface']" aria-controls="tab_disposition"
                         role="tab">
-                        {{vari[0].AUTOMATION}}
+                        {{lang().AUTOMATION}}
                     </a>
                 </li>
                 <li id="outboundInterface" role="presentation" routerLinkActive="active" style="max-width:20em">
-                    <a id="tab_3" attr.title="{{vari[0].OUTBOUND_INTERFACE}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitinterface/businessunitoutboundinterface']" aria-controls="tab_disposition"
+                    <a id="tab_3" attr.title="{{lang().OUTBOUND_INTERFACE}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitinterface/businessunitoutboundinterface']" aria-controls="tab_disposition"
                         role="tab">
-                        {{vari[0].OUTBOUND_INTERFACE}}
+                        {{lang().OUTBOUND_INTERFACE}}
                     </a>
                 </li>
                 <li id="oracle" role="presentation" routerLinkActive="active" style="max-width:20em"
                     *ngIf="domain.hasOracleInterfaceProfile">
-                    <a id="tab_4" attr.title="{{vari[0].ORACLE_INTERFACE}}"
+                    <a id="tab_4" attr.title="{{lang().ORACLE_INTERFACE}}"
                         class="inner_tab wrap-lablel"
                         [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitinterface/businessunitoracleinterface']"
                         aria-controls="tab_disposition"
                         role="tab">
-                        {{vari[0].ORACLE_INTERFACE}}
+                        {{lang().ORACLE_INTERFACE}}
                     </a>
                 </li>
                 <li id="deltek" role="presentation" routerLinkActive="active" style="max-width:20em"
                     *ngIf="domain.hasDeltekInterfaceProfile">
-                    <a id="tab_4" attr.title="{{vari[0].DELTEK_INTERFACE}}"
+                    <a id="tab_4" attr.title="{{lang().DELTEK_INTERFACE}}"
                         class="inner_tab wrap-lablel"
                         [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitinterface/businessunitdeltekinterface']"
                         aria-controls="tab_disposition"
                         role="tab">
-                        {{vari[0].DELTEK_INTERFACE}}
+                        {{lang().DELTEK_INTERFACE}}
                     </a>
                 </li>
             </ul>

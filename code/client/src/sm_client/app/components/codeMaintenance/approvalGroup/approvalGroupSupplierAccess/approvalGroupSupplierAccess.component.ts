@@ -112,7 +112,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
     listGetGridConfig() {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.approvalGroupSupplierAccessGridContainer);
-        gridConfig.columns = this.approvalGroupSupplierAccessService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.approvalGroupSupplierAccessService.getListGridColumns(this.lang());
         gridConfig.export = {
             "enabled": true
         };
@@ -243,7 +243,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
                 this.approvalGroupSupplierAccessGridData.some(row => (row.supplierNumber === data.supplierNumber && (this.activateBySiteCode? row.siteCode === data.siteCode: true)));
 
             if (isDuplicate) {
-                let warningMessage = this.vari[0].DUPLICATE_SUPPLIER_FOR_APPROVAL_GROUP;
+                let warningMessage = this.lang().DUPLICATE_SUPPLIER_FOR_APPROVAL_GROUP;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data && data.supplierNumber) {
                 let newSupplierAccess: any = {
@@ -275,7 +275,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
 
     getAuditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.supplierHistoryGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.approvalGroupSupplierAccessService.getAuditGridColumns(this.vari[0]);
+        gridConfig.columns = this.approvalGroupSupplierAccessService.getAuditGridColumns(this.lang());
         gridConfig.height = 350;
         gridConfig.stateStoring = this.supplierHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.supplierAccessGridHelper.getToolBarConfig(gridConfig.columns);
@@ -370,7 +370,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

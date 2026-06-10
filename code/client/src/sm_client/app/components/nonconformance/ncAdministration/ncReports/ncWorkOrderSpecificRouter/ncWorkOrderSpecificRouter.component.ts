@@ -31,7 +31,6 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 export class NcWorkOrderSpecificRouter extends NcReportsCommonController implements OnInit, OnDestroy{
     ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService;
     angularDataService: AngularDataService;
-    vari: any[];
     findFormLoaded : {
         workOrder?: boolean,
     } = {};
@@ -57,7 +56,6 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncWorkOrderSpecificRouterService = ncWorkOrderSpecificRouterService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
         this.record = {};
     }
@@ -81,7 +79,7 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
             this.domain.downloadParams = {method: "PUT", name: 'nc/ncWorkOrderSpecificRouter', fields: this.prepParamsForReport()};
             showModal('#downloadCommentsModel');
         } else {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_WORK_ORDER, MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().ENTER_VALID_WORK_ORDER, MESSAGE_DIALOG_BOX.OK);
         }
     }
 

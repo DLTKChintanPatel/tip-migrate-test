@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren, signal} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
@@ -30,8 +30,7 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface RskClosureApqRecord extends ExtendedRskRecord {
-    closureComment?: string,
-}
+    closureComment?: string}
 
 @Component({
     selector: 'rsk-closure',
@@ -52,6 +51,7 @@ interface RskClosureApqRecord extends ExtendedRskRecord {
 export class RskClosureComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskRecord: RskClosureApqRecord;
     generalView: TipQaUiElement[];
+    refreshDataSource = signal<number>(0);
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsGeneralView: TipUiSortableOptions;
     closureAttachSettings: TipAttachmentSettings;
@@ -86,7 +86,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
             this.isFromUIConfig = true;
             this.domain.clear();
             this.rskRecord = {};
-            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord());
             this.setLanguageFromUiConfiguration();
         }
 
@@ -103,7 +103,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
         });
 
         this.subscribeToEventQueueService(this.rskTypeDomain, "RSK_TYPE_RECORD_CHANGED", (recordSaved) => {
-            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord());
             if (recordSaved.payload) {
                 this.saveConfiguration();
             } else {
@@ -112,7 +112,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
         });
 
         this.subscribeToEventQueueService(this.rskTypeDomain, "CANCEL_RSK_TYPE_CHANGES", () => {
-            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord());
             this.initializeUILayout();
         });
 
@@ -121,7 +121,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
         });
 
         this.subscribeToEventQueueService(this.rskTypeDomain, "RSK_SHOW_HISTORY_CHANGED", () => {
-            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord());
             this.initializeUILayout();
         });
     }
@@ -140,7 +140,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "rskTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -164,6 +164,8 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
             }
             this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             this.subscribeForRecordLockNotification();
+            // Trigger change detection for OnPush parent strategy after async layout load
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         });
     }
 
@@ -236,7 +238,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     initUISortingOptions (): void {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsGeneralView = this.getSortableOptionsProperties('generalView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly())) {
             this.disableSortableOptions();
         }
     }
@@ -294,8 +296,8 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     updateRskType(): void {
         this.updateCustomElementsValidations();
         this.removeFieldsFromAdminDrawerView();
-        this.rskTypeDomain.recordEdited = true;
-        this.rskTypeDomain.saveDataDisable = false;
+        this.rskTypeDomain.setRecordEdited(true);
+        this.rskTypeDomain.setSaveDataDisable(false);
     }
 
     saveConfiguration(): void {
@@ -508,14 +510,14 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.rskTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin && !this.rskTypeDomain.isScreenReadOnly;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.rskTypeDomain.isScreenReadOnly();
                     }
                 });
         }
     }
 
     disableAllValidationIcons(): void {
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly())) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             uiLayoutUtils.disableValidationIcons(this.generalView);
         }
@@ -527,12 +529,25 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
-                null, "Closure Comments", this.rskRecord.rsksn);
-        });
-        this.getAllAttachments();
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
+            this.domain.allAttachmentBarComponents.forEach((att, index) => {
+                const currentSettings = att.settings();
+                this.domain.allAttachmentBarSettings[index] = {
+                    ...currentSettings,
+                    prevAttachGrp: currentSettings.attachmentGrp,
+                    attachmentGrp: this.rskRecord.closureAttachmentGrp,
+                    additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
+                        null, "Closure Comments", this.rskRecord.rsksn)
+                };
+            });
+            this.getAllAttachments();
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                this.domain.allAttachmentBarSettings,
+                this.domain.allAttachmentBarComponents[0].attachmentService,
+                this.domain.allAttachmentBarComponents[0].lang()
+            );
+        }
     }
 }// Missing CommonModule export

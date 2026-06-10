@@ -2,6 +2,8 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -19,12 +21,15 @@ public class StgReceiver extends StgMasterBase {
     private String hostOrderNumber;
     private String inspRequired;
     private BigDecimal lotQty;
+    @JsonSerialize(using = UTCDateSerializer.class)
     private Date dateRec;
+    @JsonSerialize(using = UTCDateSerializer.class)
     private Date dueDate;
     private BigDecimal purchPrice;
     private String factoryCode;
     private String location;
     private String warehouse;
+    @JsonSerialize(using = UTCDateSerializer.class)
     private Date dateCompleted;
     private String partBuyer;
     private Long hostPoKey;

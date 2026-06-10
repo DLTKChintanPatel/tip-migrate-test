@@ -3,7 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
-import { provideRouter, withComponentInputBinding, withPreloading, PreloadAllModules, withHashLocation, withRouterConfig, RouteReuseStrategy } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withPreloading, NoPreloading, withHashLocation, withRouterConfig, RouteReuseStrategy } from '@angular/router';
 import { CustomReuseStrategy } from './services/custom-reuse-strategy';
 import { httpInterceptorProviders } from './common/dataservice/http-interceptor-providers';
 import { RestService } from './common/dataservice/restService.service';
@@ -144,9 +144,9 @@ export const appConfig: ApplicationConfig = {
     ),
     
     // Angular 20 Router with Component Input Binding and Hash Location
-    provideRouter(routes, 
+    provideRouter(routes,
       withComponentInputBinding(),
-      withPreloading(PreloadAllModules),
+      withPreloading(NoPreloading), // Changed from PreloadAllModules - only load routes on demand
       withHashLocation(),
       withRouterConfig({
         onSameUrlNavigation: 'reload'

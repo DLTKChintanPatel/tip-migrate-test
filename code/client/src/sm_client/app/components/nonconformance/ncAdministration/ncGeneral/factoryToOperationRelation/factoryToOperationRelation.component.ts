@@ -26,7 +26,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class FactoryToOperationRelation extends BaseComponentController implements OnInit, OnDestroy{
     factoryToOperationRelationService: FactoryToOperationRelationService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: FactoryToOperationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -42,7 +41,6 @@ export class FactoryToOperationRelation extends BaseComponentController implemen
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.factoryToOperationRelationService = factoryToOperationRelationService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -56,8 +54,8 @@ export class FactoryToOperationRelation extends BaseComponentController implemen
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].FACTORY_TO_OPERATION_RELATION);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().FACTORY_TO_OPERATION_RELATION);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

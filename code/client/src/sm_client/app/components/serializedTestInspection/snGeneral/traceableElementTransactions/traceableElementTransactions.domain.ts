@@ -1,6 +1,6 @@
 'use strict';
 
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
 import { SfeBatchRecords } from 'src/sm_client/app/common/dataservice/domain/sfeBatchRecords.model';
@@ -25,46 +25,58 @@ export type TraceableElementTransactionsDomainEventTypes = DomainEventTypes | 'O
   providedIn: 'root',
 })
 export class TraceableElementTransactionsDomain extends EventQueueService<TraceableElementTransactionsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TraceElemTransactionsQueryResponseObj, TraceableElementTransactionsDomainEventTypes> {
+    // Boolean state flags
+    readonly recordEdited = signal<boolean>(false);
+    readonly newRecord = signal<boolean>(false);
+    readonly viewOnly = signal<boolean>(false);
+    readonly isShopFloorTransaction = signal<boolean>(false);
+    readonly sfeViewOnly = signal<boolean>(false);
+    readonly isTimeLapseElementInStep = signal<boolean>(false);
+    readonly customElementsUpdated = signal<boolean>(false);
+    readonly createNewDisable = signal<boolean>(false);
+
+    // Main data objects
+    readonly currentSelectedRecord = signal<TraceElemTransactionsQueryResponseObj>({});
+    readonly originalRecord = signal<TraceElemTransactionsQueryResponseObj>({});
+    readonly queryData = signal<any>({});
+
+    // Configuration/setup objects
+    readonly snSetupObj = signal<SnSetupDTO>(null);
+    readonly ncPwAdmin = signal<NcPwadmin>(null);
+    readonly hasCustomElement = signal<any>(null);
+    readonly currentSelectedBatch = signal<SfeBatchRecords>(null);
+
+    // Arrays for display
+    originalGridData: TraceElemTransactionsQueryResponseObj[];
+    readonly currentGridResults = signal<TraceElemTransactionsQueryResponseObj[]>([]);
+    readonly allAttachmentBarSettings = signal<TipAttachmentBarComponent[]>([]);
+    readonly siteCodeList = signal<string[]>([]);
+    readonly timeLapseBatchSelectGridData = signal<TimeLapseBatchSelectListRecordDTO[]>([]);
+    readonly recordAssetGroupsGridData = signal<any>([]);
+    readonly recordAssetSavedData = signal<SnAssetCustomData[]>([]);
+
+    // Complex domain objects
+    readonly timeLapseOperationBatchData = signal<TimeLapseOperationDataForAllBatchesResponseDTO>(null);
+    readonly selectedWorkOrderData = signal<ShopFloorWorkOrderItem>(null);
+    readonly currentOperationInfo = signal<ShopFloorOperationInfo>(null);
+
+    // UI state 
+    readonly accessType = signal<string>('');
+    readonly timeLapseElementIndex = signal<number>(0);
+
+    // Properties that remain regular 
     currentRecordIndex: number;
-    currentGridResults: (TraceElemTransactionsQueryResponseObj) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TraceElemTransactionsQueryResponseObj;
-    originalRecord: TraceElemTransactionsQueryResponseObj;
-    originalGridData: (TraceElemTransactionsQueryResponseObj) [];
-    newRecord: boolean;
-    queryData: any;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
-    viewOnly: boolean;
-
-    isShopFloorTransaction : boolean;
-    allAttachmentBarSettings: TipAttachmentBarComponent[];
-    snSetupObj: SnSetupDTO;
-    ncPwAdmin: NcPwadmin;
-    accessType: string;
-    siteCodeList: string[];
-    hasCustomElement: any;
-    sfeViewOnly: boolean;
-    isTimeLapseElementInStep: boolean;
-    timeLapseOperationBatchData: TimeLapseOperationDataForAllBatchesResponseDTO;
-    timeLapseElementIndex: number;
-    timeLapseBatchSelectGridData: TimeLapseBatchSelectListRecordDTO[];
-    selectedWorkOrderData: ShopFloorWorkOrderItem;
-    currentOperationInfo: ShopFloorOperationInfo;
-    recordAssetGroupsGridData: any;
-    customElementsUpdated: boolean;
-    recordAssetSavedData: SnAssetCustomData[];
-    currentSelectedBatch: SfeBatchRecords;
-    createNewDisable: boolean;
 
     constructor () {
         super();
         this.buIndependent = true;
-        if(this.isShopFloorTransaction){
+        if(this.isShopFloorTransaction()){
             this.menuAccessKey = 'SFEfrmSfeProcess822';
         }else{
             this.menuAccessKey = 'SNfrmSnTransHist214';
@@ -83,11 +95,11 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     }
 
     clear () {
-        this.recordEdited = false;
-        this.newRecord = false;
+        this.recordEdited.set(false);
+        this.newRecord.set(false);
         this.originalGridData = [];
-        this.currentGridResults = [];
-        this.currentSelectedRecord = {};
+        this.currentGridResults.set([]);
+        this.currentSelectedRecord.set({});
     }
 
     getOriginalGridData() {
@@ -95,11 +107,11 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     }
 
     getCurrentGridResults() {
-        return this.currentGridResults;
+        return this.currentGridResults();
     }
 
     getCurrentSelectedRecord() {
-        return this.currentSelectedRecord;
+        return this.currentSelectedRecord();
     }
 
     getCurrentRecordIndex() {
@@ -115,11 +127,11 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     }
 
     setCurrentGridResults(currentGridResults: TraceElemTransactionsQueryResponseObj[]) {
-        this.currentGridResults = currentGridResults;
+        this.currentGridResults.set(currentGridResults);
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: TraceElemTransactionsQueryResponseObj) {
-        this.currentSelectedRecord = currentSelectedRecord || {};
+        this.currentSelectedRecord.set(currentSelectedRecord || {});
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
@@ -143,8 +155,8 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     }
 
     clearFlags() {
-        this.recordEdited = false;
-        this.newRecord = false;
+        this.recordEdited.set(false);
+        this.newRecord.set(false);
     }
 
     getNewRecord(userData: any) {
@@ -162,32 +174,32 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     }
 
     setViewOnly(viewOnly: boolean) {
-        this.viewOnly = viewOnly;
+        this.viewOnly.set(viewOnly);
     }
 
     isViewOnly() {
-        return this.viewOnly;
+        return this.viewOnly();
     }
 
     setRecordEdited(recordEdited: boolean) {
-        this.recordEdited = recordEdited;
+        this.recordEdited.set(recordEdited);
     }
 
     isRecordEdited() {
-        return this.recordEdited;
+        return this.recordEdited();
     }
 
     setNewRecord(newRecord: boolean) {
-        this.newRecord = newRecord;
+        this.newRecord.set(newRecord);
     }
 
     isNewRecord() {
-        return this.newRecord;
+        return this.newRecord();
     }
 
     updateTabInfo() {
-        if (this.isShopFloorTransaction) {
-            this.tabInfoList = this.getTabInfoForSfe("/app/shopfloorexecution/sfetransactions/sfetraceableelementtransactionslist", 
+        if (this.isShopFloorTransaction()) {
+            this.tabInfoList = this.getTabInfoForSfe("/app/shopfloorexecution/sfetransactions/sfetraceableelementtransactionslist",
                     "/app/shopfloorexecution/sfetransactions/sfetraceableelementtransactionsformview");
         } else {
             this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/traceableelementtransactions");
@@ -210,7 +222,7 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.queryData.set({
             active: true,
             usingChildren : false,
             rstatus: "T",
@@ -266,11 +278,11 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
             phantom: undefined,
             manufacturing: undefined,
             nextWorkCenter: "",
-        };
+        });
     }
 
     recordIsEdited() {
-        this.createNewDisable = true;
-        this.recordEdited = true;
+        this.createNewDisable.set(true);
+        this.recordEdited.set(true);
     }
 }

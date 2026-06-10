@@ -41,7 +41,6 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController {
     navigationService: NavigationService;
     newRiPriorityByPoLineNumberRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -74,11 +73,11 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController {
 
     validationCheck() {
         if (!this.record.poNumber && this.domain.newRecord) {
-            let warningMessage = this.vari[0]['PLEASE_ENTER_A_PO_NUMBER'] ? this.vari[0]['PLEASE_ENTER_A_PO_NUMBER'] : 'PLEASE_ENTER_A_PO_NUMBER';
+            let warningMessage = this.lang()['PLEASE_ENTER_A_PO_NUMBER'] ? this.lang()['PLEASE_ENTER_A_PO_NUMBER'] : 'PLEASE_ENTER_A_PO_NUMBER';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         } else if (!this.record.lineNumber && this.domain.newRecord) {
-            let warningMessage = this.vari[0]['PLEASE_ENTER_A_PO_LINE_NUMBER'] ? this.vari[0]['PLEASE_ENTER_A_PO_LINE_NUMBER'] : 'PLEASE_ENTER_A_PO_LINE_NUMBER';
+            let warningMessage = this.lang()['PLEASE_ENTER_A_PO_LINE_NUMBER'] ? this.lang()['PLEASE_ENTER_A_PO_LINE_NUMBER'] : 'PLEASE_ENTER_A_PO_LINE_NUMBER';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -107,7 +106,7 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController {
     
             this.riPriorityByPoLineNumberFormViewService.saveOrUpdateRiPriority(params).subscribe(data => {
                 if (data?.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data?.riPriorityRecord) {
                     this.domain.currentSelectedRecord = data.riPriorityRecord;
@@ -118,8 +117,8 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController {
                     this.domain.clearFlags();
 
                     if (data.priorityChangeList && data.priorityChangeList.length > 0) {
-                        let warningMessage = this.vari[0].OPEN_RECEIPTS_AGAINST_NEW_PRIORITY;
-                        warningMessage = warningMessage.replace("%1%", this.vari[0].PO_NUMBER + " and " + this.vari[0].PO_LINE_NUMBER);
+                        let warningMessage = this.lang().OPEN_RECEIPTS_AGAINST_NEW_PRIORITY;
+                        warningMessage = warningMessage.replace("%1%", this.lang().PO_NUMBER + " and " + this.lang().PO_LINE_NUMBER);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.updateRiRecordsPrioritys();
@@ -140,7 +139,7 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController {
 
         this.riPriorityByPoLineNumberFormViewService.updateRiRecordsPriority(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -176,7 +175,7 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController {
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

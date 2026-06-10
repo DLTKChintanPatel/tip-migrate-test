@@ -72,7 +72,7 @@ export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommon
 
     listGetGridConfig(): TipGridConfig<TraceElemTransactionsQueryResponseObj> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.transGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.serialNumAssignmentsTransactionsService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.serialNumAssignmentsTransactionsService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

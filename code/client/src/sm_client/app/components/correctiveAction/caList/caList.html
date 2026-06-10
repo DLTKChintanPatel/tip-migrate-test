@@ -3,13 +3,15 @@
     <div class="white-bk">
         <div class="row">
             <div class="pull-right">
-                <button id='caListButton1' class="btn btn-sm btn-primary" type="button" name="button" *ngIf="massCommentsReassignEnable()" [disabled]="!domain.userHasEditAccess || !domain.relatedCaTypeAllowsEdit" (click)="openMassCommentReass()" >{{vari[0].MASS_COMMENTS_REASSIGN}}</button>
+                @if (massCommentsReassignEnable()) {
+                <button id='caListButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!domain.userHasEditAccess() || !domain.relatedCaTypeAllowsEdit()" (click)="openMassCommentReass()" >{{lang().MASS_COMMENTS_REASSIGN}}</button>
+                }
             </div>
             <div class='col-xs-12'>
                 <div id="QueryParentId" class="white-bk">
                     <tip-query-builder 
                         [queryBuilderConfig]="queryArg"
-                        [lang]='vari[0]'
+                        [lang]='lang()'
                         [quickFindQuery]="domain.qfQuery"
                         (query)="queryCa($event)"
                         (clearQuery)="clearCaQuery()">
@@ -28,19 +30,20 @@
                     [stateGenericName]="caListConfigGenericName" 
                     [gridHelper]="caListGridHelper"
                     [currentGridState]="domain.gridStateInfo"
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
     </div>
 </div>
 
-<tip-condition-format [lang]="vari[0]" moduleType="CA" [isQueryViewOnly]="false"
+<tip-condition-format [lang]="lang()" moduleType="CA" [isQueryViewOnly]="false"
                         (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
 </tip-condition-format>
 
-<tip-mass-reass-comm-for-nc-ca [lang]="vari[0]" (onCancelClicked)="cancelMassReassComm()"
- *ngIf="massReassCommForNcCa.componentLoaded"></tip-mass-reass-comm-for-nc-ca>
+@if (massReassCommForNcCa.componentLoaded) {
+<tip-mass-reass-comm-for-nc-ca [lang]="lang()" (onCancelClicked)="cancelMassReassComm()"></tip-mass-reass-comm-for-nc-ca>
+}
 
  <!-- Pivot Grid Modal -->
 <tip-pivot-grid
@@ -49,5 +52,5 @@
 [pivotGridConfig]="pivotGridConfig"
 [results]="pivotDataSource"
 [pivotGridHelper]="pivotGridHelper"
-[lang]="vari[0]">
+[lang]="lang()">
 </tip-pivot-grid>

@@ -35,7 +35,6 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
     domain: ExportLicenseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     multiSelectCountryCodeFindForm: boolean;
     countryCodeRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
     countryCodeRelationListGridHelper: GridHelper;
@@ -107,13 +106,14 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
         this.loadExportLicenseData().then(resolved => {
             if (resolved) {
                 this.refreshExportLicenseCountryCodeRelGrid();
+                this.codeMaintenanceFormViewComponent?.changeRecordTo(this.domain.record);
             }
         });
     }
 
     countryCodeExportRelGetGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.countryCodeRelationListGridContainer);
-        gridConfig.columns = this.exportLicenseCountryCodeRelService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.exportLicenseCountryCodeRelService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
@@ -186,7 +186,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
                 e.data.countryCode = lodash.toUpper(e.data.countryCode);
             }
             if (this.isNewCountryCodeAlreadyExists(e.data.countryCode)) {
-                let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST);
+                let warningMessage = this.getVariMessage(this.lang().DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST);
                 warningMessage = warningMessage.replace("%1%", e.data.countryCode);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 if (this.relationNewRecord) {
@@ -206,7 +206,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
     }
 
     deleteCountryCodeRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -270,7 +270,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
             }
         }
         if (duplicateList.length > 0) {
-            let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST);
+            let warningMessage = this.getVariMessage(this.lang().DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST);
             warningMessage = warningMessage.replace("%1%", duplicateList.join());
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             if (this.relationNewRecord) {
@@ -292,7 +292,9 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
             let alreadyAdded = new Map<string, boolean>();
             for (let i = 0;i < this.countryCodeRelationList.length;i++) {
                 if (this.countryCodeRelationList[i].acExportLicenseDetailPk == 0 && this.countryCodeRelationList[i].countryCode && !alreadyAdded.get(this.countryCodeRelationList[i].countryCode)) {
-                    this.domain.exportLicenseRelations.push(this.countryCodeRelationList[i]);
+                    if (!this.domain.exportLicenseRelations.includes(this.countryCodeRelationList[i])) {
+                        this.domain.exportLicenseRelations.push(this.countryCodeRelationList[i]);
+                    }
                     alreadyAdded.set(this.countryCodeRelationList[i].countryCode, true);
                 } else if (this.countryCodeRelationList[i].acExportLicenseDetailPk > 0) {
                     this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk", this.countryCodeRelationList[i].acExportLicenseDetailPk, "C")] = this.countryCodeRelationList[i];
@@ -327,7 +329,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
                 this.domain.setRecordEdited(true);
                 this.updateDomainRelationRecords();
             } else {
-                let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST);
+                let warningMessage = this.getVariMessage(this.lang().DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST);
                 warningMessage = warningMessage.replace("%1%", rows[0].countryCode);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             }

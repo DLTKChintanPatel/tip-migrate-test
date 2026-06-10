@@ -145,7 +145,7 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
 
     getListGridConfig(): TipGridConfig<IpInspectRecordType> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.ipMainListService.getIpMaintenanceListColumns(this.vari[0]);
+        gridConfig.columns = this.ipMainListService.getIpMaintenanceListColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -221,9 +221,9 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
 
     buildAdditionalGridColumns() {
         let dataGrid = this.gridComponent.getGridInstance();
-        let columns = this.ipMainListService.getIpMaintenanceListColumns(this.vari[0]);
+        let columns = this.ipMainListService.getIpMaintenanceListColumns(this.lang());
 
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.ipMaintenanceListGridData, columns, [ 'IP_TRANSACT_SN' ]);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.ipMaintenanceListGridData, columns, [ 'IP_TRANSACT_SN' ]);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipQaUiElement } from '../tip-qa-ui.types';
@@ -14,7 +14,7 @@ import { TipQaUiElement } from '../tip-qa-ui.types';
 
 export class ValidationSetupComponent {
     @Input() element: TipQaUiElement;
-    @Input() lang: any;
+    lang = input<any>();
     name: string;
 
     constructor() {
@@ -58,6 +58,11 @@ export class ValidationSetupComponent {
 
     printIconCLicked() {
         this.element.canPrint = this.element.isValidationIconDisabled ? this.element.canPrint : !this.element.canPrint;
+        this.iconChangeEvent();
+    }
+
+    editWithoutReversingIconClicked() {
+        this.element.canEditWithoutReversing = this.element.isValidationIconDisabled ? this.element.canEditWithoutReversing : !this.element.canEditWithoutReversing;
         this.iconChangeEvent();
     }
 

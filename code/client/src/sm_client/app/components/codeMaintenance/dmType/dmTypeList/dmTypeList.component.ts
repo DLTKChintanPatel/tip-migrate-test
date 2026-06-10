@@ -106,7 +106,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
 
     getDmTypeListGridConfigs(): TipGridConfig<ExtendedDmType> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmTypeListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.dmTypeListService.getDMTypeListGridColumns(this.vari[0]);
+        gridConfig.columns = this.dmTypeListService.getDMTypeListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;

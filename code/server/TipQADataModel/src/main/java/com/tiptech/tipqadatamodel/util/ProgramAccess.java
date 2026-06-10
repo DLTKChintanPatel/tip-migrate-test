@@ -42,18 +42,56 @@ public class ProgramAccess {
         return createProgramAllowDenySQL(projectField, loginId, businessUnit, true);
     }
 
+    public String createProgramAllowDenySQL(String programField, String loginId, List<String> businessUnits, boolean clean) throws SQLException {
+        if (businessUnits == null || businessUnits.isEmpty()) {
+            return "";
+        }
+
+        String programCodeAccessFound = null;
+
+        for (String businessUnit : businessUnits) {
+            GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+
+            if (busUnit != null && busUnit.getgBusinessUnitExt() != null && "T".equals(busUnit.getgBusinessUnitExt().getActivateAcByProgCode())) {
+                String programCodeAccess = getProgramCodeAccess(busUnit, loginId);
+                if ("A".equals(programCodeAccess)) {
+                    return createProgramAllowDenySQL(programField, programCodeAccess, loginId, businessUnits, clean);
+                } else if (!StringHelper.isNullorEmpty(programCodeAccess)) {
+                    if (programCodeAccessFound == null) {
+                        programCodeAccessFound = programCodeAccess;
+                    }
+                }
+            }
+        }
+
+        if (programCodeAccessFound != null) {
+            return createProgramAllowDenySQL(programField, programCodeAccessFound, loginId, businessUnits, clean);
+        }
+
+        return "";
+    }
+
+    public String createProgramAllowDenySQL(String programField, String loginId, List<String> businessUnits) throws SQLException {
+        return createProgramAllowDenySQL(programField, loginId, businessUnits, true);
+    }
+
     public String createProgramAllowDenySQL(String programField, String programAccessType, String loginId, String businessUnit,
                                              boolean clean) {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(businessUnit);
+        return createProgramAllowDenySQL(programField, programAccessType, loginId, businessUnits, clean);
+    }
+
+    public String createProgramAllowDenySQL(String programField, String programAccessType, String loginId, List<String> businessUnits,
+                                             boolean clean) {
         StringBuilder programSelect = new StringBuilder(1024);
-        StringBuilder programRelSelect = new StringBuilder(1024);;
+        StringBuilder programRelSelect = new StringBuilder(1024);
         String isNotIn = "";
         String nullAllow = "";
         StringBuilder result = new StringBuilder(1024);
 
-
         programSelect.append(programField);
         programRelSelect.append("PROGRAM_CODE");
-
 
         if ("D".equals(programAccessType)) {
             isNotIn = " NOT";
@@ -64,9 +102,16 @@ public class ProgramAccess {
         result.append(" FROM G_PROGRAM_CODE_REL WHERE LOGINID = ");
 
         if (clean) {
-            result.append("'").append(loginId).append("' AND BUSINESS_UNIT = '").append(businessUnit).append("')");
+            result.append("'").append(loginId).append("' AND BUSINESS_UNIT IN (");
+            for (int i = 0; i < businessUnits.size(); i++) {
+                if (i > 0) {
+                    result.append(", ");
+                }
+                result.append("'").append(businessUnits.get(i)).append("'");
+            }
+            result.append("))");
         } else {
-            result.append(":loginId AND BUSINESS_UNIT = :businessUnit)");
+            result.append(":loginId AND BUSINESS_UNIT IN (:businessUnits))");
         }
 
         result.append(nullAllow);
@@ -105,12 +150,18 @@ public class ProgramAccess {
     }
 
     public <T> Predicate getProgramCodeRelation(CriteriaBuilder builder, Root<T> root, Subquery<String> subquery, String loginId, String businessUnit, String programCodeAccess) {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(businessUnit);
+        return getProgramCodeRelation(builder, root, subquery, loginId, businessUnits, programCodeAccess);
+    }
+    
+    public <T> Predicate getProgramCodeRelation(CriteriaBuilder builder, Root<T> root, Subquery<String> subquery, String loginId, List<String> businessUnits, String programCodeAccess) {
         Root<GProgramCodeRel> subRoot = subquery.from(GProgramCodeRel.class);
         List<Predicate> subPredicates = new ArrayList<>();
         Predicate programCodePredicate = null;
         Predicate subPredicate = null;
         Predicate nullPredicate = null;
-        subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnit));
+        subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
         subPredicates.add(builder.equal(subRoot.get("loginid"), loginId));
         subquery.select(subRoot.get("programCode"))
                 .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))

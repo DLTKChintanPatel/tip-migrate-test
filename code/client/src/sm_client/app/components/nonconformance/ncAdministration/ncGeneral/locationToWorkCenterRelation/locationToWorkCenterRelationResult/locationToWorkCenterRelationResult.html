@@ -4,24 +4,24 @@
         <div class="col-md-8 col-xs-12">
             <button id='locationToWorkCenterRelationResultButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()" 
                 (click)="insertMultipleRelation()">
-                {{vari[0].INSERT_MULTIPLE}}
+                {{lang().INSERT_MULTIPLE}}
             </button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button id='locationToWorkCenterRelationResultButton2' class="btn" [attr.title]="vari[0].NEW" [disabled]="disabledCreateRelation()"
+                <button id='locationToWorkCenterRelationResultButton2' class="btn" [attr.title]="lang().NEW" [disabled]="disabledCreateRelation()"
                     (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='locationToWorkCenterRelationResultButton3' class="btn" [attr.title]="vari[0].DELETE" [disabled]="disabledDeleteRelation()"
+                <button id='locationToWorkCenterRelationResultButton3' class="btn" [attr.title]="lang().DELETE" [disabled]="disabledDeleteRelation()"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='locationToWorkCenterRelationResultButton4' class="btn" [attr.title]="vari[0].SAVE" [disabled]="disableSaveRelation()"
+                <button id='locationToWorkCenterRelationResultButton4' class="btn" [attr.title]="lang().SAVE" [disabled]="disableSaveRelation()"
                     (click)="saveButtonClicked()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='locationToWorkCenterRelationResultButton5' class="btn" [attr.title]="vari[0].CANCEL" [disabled]="disableSaveRelation()"
+                <button id='locationToWorkCenterRelationResultButton5' class="btn" [attr.title]="lang().CANCEL" [disabled]="disableSaveRelation()"
                     (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
@@ -40,7 +40,7 @@
                     {templateName: 'workCenterViewTemplate', template: workCenterViewTemplate},
                     {templateName: 'workCenterEditTemplate', template: workCenterEditTemplate},
                 ]"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>
@@ -73,5 +73,5 @@
 </ng-template>
 
 <tip-work-center-find-form *ngIf="workCenterFindForm.componentLoaded"
-    [lang]="vari[0]" (onOkClicked)="workCenterFindFormGridClickOK($event)">
+    [lang]="lang()" (onOkClicked)="workCenterFindFormGridClickOK($event)">
 </tip-work-center-find-form>

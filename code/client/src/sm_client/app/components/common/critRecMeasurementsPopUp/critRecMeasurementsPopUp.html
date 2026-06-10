@@ -3,7 +3,7 @@
     <div class="modal-dialog" role="document" style="width: 75%;top:-60px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].RECORD_MEASUREMENT}}</h5>
+                <h5 class="modal-title text-center">{{lang().RECORD_MEASUREMENT}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -21,20 +21,20 @@
                     </div>
                     <div class="col-md-6">
                         <div class="row">
-                            <label>{{vari[0].MEASUREMENTS}}</label>
+                            <label>{{lang().MEASUREMENTS}}</label>
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <label>{{vari[0].X_DIM}}</label>
+                                <label>{{lang().X_DIM}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <label>{{vari[0].Y_DIM}}</label>
+                                <label>{{lang().Y_DIM}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
                                 <div class="col-sm-5">
-                                    <label>{{vari[0].MIN}}:</label>
+                                    <label>{{lang().MIN}}:</label>
                                 </div>
                                 <div class="col-sm-7">
                                     <input id='critRecMeasurementsPopUp1' type="text" size="10" validate-number [(ngModel)]="charDimData.dimXMin" readonly/>
@@ -42,7 +42,7 @@
                             </div>
                             <div class="col-sm-6">
                                 <div class="col-sm-5">
-                                    <label>{{vari[0].MIN}}:</label>
+                                    <label>{{lang().MIN}}:</label>
                                 </div>
                                 <div class="col-sm-7">
                                     <input id='critRecMeasurementsPopUp2' type="text" size="10" validate-number [(ngModel)]="charDimData.dimYMin" readonly/>
@@ -52,7 +52,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <div class="col-sm-5">
-                                    <label>{{vari[0].W_MAX}}:</label>
+                                    <label>{{lang().W_MAX}}:</label>
                                 </div>
                                 <div class="col-sm-7">
                                     <input id='critRecMeasurementsPopUp3' type="text" size="10" validate-number [(ngModel)]="charDimData.dimXMax" readonly/>
@@ -60,7 +60,7 @@
                             </div>
                             <div class="col-sm-6">
                                 <div class="col-sm-5">
-                                    <label>{{vari[0].W_MAX}}:</label>
+                                    <label>{{lang().W_MAX}}:</label>
                                 </div>
                                 <div class="col-sm-7">
                                     <input id='critRecMeasurementsPopUp4' type="text" size="10" validate-number [(ngModel)]="charDimData.dimYMax" readonly/>
@@ -70,7 +70,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <div class="col-sm-5">
-                                    <label>{{vari[0].ACTUAL_X}}:</label>
+                                    <label>{{lang().ACTUAL_X}}:</label>
                                 </div>
                                 <div class="col-sm-7">
                                     <input id='critRecMeasurementsPopUp5' type="text" size="10" validate-number [(ngModel)]="charDimData.actualX" (change)="actualChanged();"/>
@@ -78,7 +78,7 @@
                             </div>
                             <div class="col-sm-6">
                                 <div class="col-sm-5">
-                                    <label>{{vari[0].ACTUAL_Y}}:</label>
+                                    <label>{{lang().ACTUAL_Y}}:</label>
                                 </div>
                                 <div class="col-sm-7">
                                     <input id='critRecMeasurementsPopUp6' type="text" size="10" validate-number [(ngModel)]="charDimData.actualY" (change)="actualChanged();"/>
@@ -87,7 +87,7 @@
                         </div>
                         <div class="row" style="margin-top: 160px;">
                             <div class="col-sm-12">
-                                <label>{{vari[0].TRUE_POSITION_OF_HOLE}}:</label>
+                                <label>{{lang().TRUE_POSITION_OF_HOLE}}:</label>
                             </div>
                             <div class="col-sm-12">
                                 <input id='critRecMeasurementsPopUp7' type="text" validate-number [(ngModel)]="charDimData.truePosition" readonly/>
@@ -98,8 +98,8 @@
             </div>
 
             <div class="modal-footer">
-                <button id='critRecMeasurementsPopUpButton3' type="button" class="btn btn-default" (click)="clearClicked()">{{vari[0].CLEAR}}</button>
-                <button id='critRecMeasurementsPopUpButton4' type="button" class="btn btn-default" (click)="okClicked()" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='critRecMeasurementsPopUpButton3' type="button" class="btn btn-default" (click)="clearClicked()">{{lang().CLEAR}}</button>
+                <button id='critRecMeasurementsPopUpButton4' type="button" class="btn btn-default" (click)="okClicked()" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>

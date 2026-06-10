@@ -27,7 +27,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class ManufacturerSite extends BaseComponentController implements OnInit, OnDestroy{
     manufacturerSiteService: ManufacturerSiteService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ManufacturerSiteDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,7 +42,6 @@ export class ManufacturerSite extends BaseComponentController implements OnInit,
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.manufacturerSiteService = manufacturerSiteService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -57,8 +55,8 @@ export class ManufacturerSite extends BaseComponentController implements OnInit,
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].MANUFACTURER_SITE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().MANUFACTURER_SITE);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -85,7 +83,7 @@ export class ManufacturerSite extends BaseComponentController implements OnInit,
             .subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].MANUFACTURER_SITE);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().MANUFACTURER_SITE);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();

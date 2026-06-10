@@ -39,7 +39,6 @@ export class AcWorkDayFormView extends BaseComponentController implements OnInit
     navigationService: NavigationService;
     newAcWorkDayRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
     textDate: string;
     dateOptions: any;
@@ -118,7 +117,7 @@ export class AcWorkDayFormView extends BaseComponentController implements OnInit
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

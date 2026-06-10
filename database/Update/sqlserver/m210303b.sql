@@ -90,7 +90,9 @@ Begin
 	select @cnt = count(1) from Q_FIELD where ID = @Q_FIIELD_ID;
     if @cnt < 1
     BEGIN
-		EXEC('INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) VALUES (' + CAST(@Q_FIIELD_ID AS nvarchar(10)) + ', ''MRP_REVISION'', ''SFE_DS_EXP_GRP'', ''text'', ''' + @dbFieldValue + ''', ''T'')');
+		DECLARE @sql NVARCHAR(MAX);
+		SET @sql = 'INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) VALUES (' + CAST(@Q_FIIELD_ID AS nvarchar(10)) + ', ''MRP_REVISION'', ''SFE_DS_EXP_GRP'', ''text'', ''' + @dbFieldValue + ''', ''T'')';
+		EXEC(@sql);
     End;
 
     select @cnt = count(1) from Q_TYPE_FIELDS where Q_TYPE = 'SFE_DS_EXP' and Q_FIELD_ID = @Q_FIIELD_ID;

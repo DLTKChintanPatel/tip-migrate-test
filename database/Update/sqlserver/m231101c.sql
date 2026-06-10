@@ -30,6 +30,7 @@ BEGIN
 	DECLARE @useNewColumnNames bit = 0;
 	DECLARE @routeRevCol nvarchar(50);
 	DECLARE @mrpRouteRevCol nvarchar(50);
+	DECLARE @sql nvarchar(max);
 
 	-- Check if new column names exist
 	IF COL_LENGTH('G_ROUTE_CODE', 'ROUTING_REVISION') IS NOT NULL
@@ -118,21 +119,19 @@ BEGIN
 	BEGIN
 		IF @useNewColumnNames = 1
 		BEGIN
-			EXEC('SELECT @dupKey = COUNT(*) FROM (SELECT COUNT(*) as counts FROM G_ROUTE_CODE GROUP BY ROUTE_CODE, ROUTING_SEQUENCE_ID, ' + @routeRevCol + ', ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE) AS record_counts WHERE record_counts.counts > 1');
+			SET @sql = 'SELECT @dupKey = COUNT(*) FROM (SELECT COUNT(*) as counts FROM G_ROUTE_CODE GROUP BY ROUTE_CODE, ROUTING_SEQUENCE_ID, ' + @routeRevCol + ', ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE) AS record_counts WHERE record_counts.counts > 1';
+			EXEC sp_executesql @sql, N'@dupKey int OUTPUT', @dupKey OUTPUT;
 			IF @dupKey > 0
 				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_ROUTE_CODE table has multiple records. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 			EXEC('CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, ' + @routeRevCol + ', ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE)');
 		END
 		ELSE
 		BEGIN
-			SELECT @dupKey = COUNT(*)
-			FROM (
-			SELECT COUNT(*) as counts FROM G_ROUTE_CODE GROUP BY ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_REV, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE
-			) AS record_counts
-			WHERE record_counts.counts > 1;
+			SET @sql = 'SELECT @dupKey = COUNT(*) FROM (SELECT COUNT(*) as counts FROM G_ROUTE_CODE GROUP BY ROUTE_CODE, ROUTING_SEQUENCE_ID, ' + @routeRevCol + ', ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE) AS record_counts WHERE record_counts.counts > 1';
+			EXEC sp_executesql @sql, N'@dupKey int OUTPUT', @dupKey OUTPUT;
 			IF @dupKey > 0
-				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_ROUTE_CODE table has multiple records for ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_REV, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
-			CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_REV, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE);
+				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_ROUTE_CODE table has multiple records. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+			EXEC('CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, ' + @routeRevCol + ', ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE)');
 		END;
 	END;
 
@@ -152,21 +151,19 @@ BEGIN
 	BEGIN
 		IF @useNewColumnNames = 1
 		BEGIN
-			EXEC('SELECT @dupKey = COUNT(*) FROM (SELECT COUNT(*) as counts FROM G_ROUTE_OPERATION_STEPS GROUP BY ROUTE_CODE, ' + @routeRevCol + ', ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE) AS record_counts WHERE record_counts.counts > 1');
+			SET @sql = 'SELECT @dupKey = COUNT(*) FROM (SELECT COUNT(*) as counts FROM G_ROUTE_OPERATION_STEPS GROUP BY ROUTE_CODE, ' + @routeRevCol + ', ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE) AS record_counts WHERE record_counts.counts > 1';
+			EXEC sp_executesql @sql, N'@dupKey int OUTPUT', @dupKey OUTPUT;
 			IF @dupKey > 0
 				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_ROUTE_OPERATION_STEPS table has multiple records. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 			EXEC('CREATE UNIQUE INDEX G_ROUTE_OPERATION_STEPS001 ON G_ROUTE_OPERATION_STEPS (ROUTE_CODE, ' + @routeRevCol + ', ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE)');
 		END
 		ELSE
 		BEGIN
-			SELECT @dupKey = COUNT(*)
-			FROM (
-			SELECT COUNT(*) as counts FROM G_ROUTE_OPERATION_STEPS GROUP BY ROUTE_CODE, ROUTE_REV, ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE
-			) AS record_counts
-			WHERE record_counts.counts > 1;
+			SET @sql = 'SELECT @dupKey = COUNT(*) FROM (SELECT COUNT(*) as counts FROM G_ROUTE_OPERATION_STEPS GROUP BY ROUTE_CODE, ' + @routeRevCol + ', ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE) AS record_counts WHERE record_counts.counts > 1';
+			EXEC sp_executesql @sql, N'@dupKey int OUTPUT', @dupKey OUTPUT;
 			IF @dupKey > 0
-				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_ROUTE_OPERATION_STEPS table has multiple records for ROUTE_CODE, ROUTE_REV, ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
-			CREATE UNIQUE INDEX G_ROUTE_OPERATION_STEPS001 ON G_ROUTE_OPERATION_STEPS (ROUTE_CODE, ROUTE_REV, ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE);
+				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_ROUTE_OPERATION_STEPS table has multiple records. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+			EXEC('CREATE UNIQUE INDEX G_ROUTE_OPERATION_STEPS001 ON G_ROUTE_OPERATION_STEPS (ROUTE_CODE, ' + @routeRevCol + ', ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE)');
 		END;
 	END;
 	

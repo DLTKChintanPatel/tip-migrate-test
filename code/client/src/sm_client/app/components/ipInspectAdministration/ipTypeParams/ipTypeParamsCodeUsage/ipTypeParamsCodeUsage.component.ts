@@ -29,9 +29,6 @@ export class IpTypeParamsCodeUsage extends IpTypeParamsCommonController implemen
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
     }
 
     ngOnDestroy(): void {

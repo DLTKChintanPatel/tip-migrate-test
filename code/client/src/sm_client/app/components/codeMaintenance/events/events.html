@@ -1,9 +1,9 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance titleLabel="EVENT_TYPE" [lang]="vari[0]" [domain]="domain">
+<tip-code-maintenance titleLabel="EVENT_TYPE" [lang]="lang()" [domain]="domain">
     <div headerFields>
         <div class="col-md-3 col-sm-3">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" [attr.title]="vari[0].EVENT_TYPE">{{vari[0].EVENT_TYPE}}</label>
+                <label class="wrap-lablel" [attr.title]="lang().EVENT_TYPE">{{lang().EVENT_TYPE}}</label>
                 <input id='events1' type="text" class="form-control" [value]="domain.currentSelectedRecord?.eventType" readonly name="none">
             </div>
         </div>
@@ -13,11 +13,11 @@
             </div>
         </div>
     </div>
-    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" statusFieldName="RStatus"
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="lang()" [domain]="domain" statusFieldName="RStatus"
                                             (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
     </tip-code-maintenance-header-button-row>
 
-    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    <tip-code-maintenance-tabs tabs [lang]="lang()" [tabInfoList]="domain.getTabInfoList()">
     </tip-code-maintenance-tabs>
 
 </tip-code-maintenance>

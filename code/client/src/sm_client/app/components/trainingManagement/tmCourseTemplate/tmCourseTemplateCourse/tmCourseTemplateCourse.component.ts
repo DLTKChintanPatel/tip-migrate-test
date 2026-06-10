@@ -51,7 +51,6 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     }
     @ViewChild("coursePurposeHtmlEditor") coursePurposeHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("coursePurposeAttachment") coursePurposeAttachmentComponent: TipAttachmentBarComponent;
-    coursePurposeAttachmentSettings: TipAttachmentSettings;
 
     constructor(private tmCourseTemplateCourseService: TmCourseTemplateCourseService,
         public navigationService: NavigationService, public domain: TmCourseTemplateDomain, 
@@ -84,27 +83,32 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     }
 
     initAttachmentBars () {
-        this.coursePurposeAttachmentSettings = {
+        let user = this.getUser();
+        let userData = user.getUserData();
+
+        this.domain.attachmentSettings = {
             "isViewOnly":          false,
             "moduleType":          "TM",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
+            "canInsertAttachment": (userData.businessUnitObj.attachmentInsert == "T"),
+            "maxAttachmentSize":   userData.setupObj.maxAttachmentSize,
+            "allowProprietary":    (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T"),
+            "canShowProprietary":  (userData.businessUnitObj.proprietaryAttachments == "T"),
+            "businessUnit":        userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
 
-        this.setupAttachBars( this.coursePurposeAttachmentSettings );
         this.domain.allAttachmentBarComponent = [ this.coursePurposeAttachmentComponent ];
     }
 
     loadInstructionMemoText () {
         if (this.domain.currentSelectedRecord) {
-            this.coursePurposeAttachmentSettings.attachmentGrp = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.attachmentGrp : 0;
-            this.coursePurposeAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly  || this.domain.currentSelectedRecord.RStatus == 'I' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
-            this.coursePurposeAttachmentSettings.businessUnit = this.domain.currentSelectedRecord.businessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
+            this.domain.attachmentSettings = {
+                ...this.domain.attachmentSettings,
+                attachmentGrp: this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.attachmentGrp : 0,
+                isViewOnly: this.domain.isScreenReadOnly  || this.domain.currentSelectedRecord.RStatus == 'I' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit,
+                businessUnit: this.domain.currentSelectedRecord.businessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
+            };
             // crit instruction
             let memoTextReqDto: MemoRequestDTO = {
                 "moduleType":   "TM",
@@ -274,7 +278,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
                 super.cleanup()
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

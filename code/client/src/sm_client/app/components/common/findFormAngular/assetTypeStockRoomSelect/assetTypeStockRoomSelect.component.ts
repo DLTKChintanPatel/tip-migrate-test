@@ -1,5 +1,5 @@
 'use strict';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, ElementRef, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -27,7 +27,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class AssetTypeStockRoomSelectComponent implements OnInit {
-    @Input() lang: any;
+    lang = input<any>();
     @Output() onOkClicked = new EventEmitter<{ gtStockRoom: any, gtStockRoomList: AcGtAccess[], noSelect: boolean }>();
     @ViewChild(FindFormComponent) findFormComponent: FindFormComponent;
     @ViewChild('assetTypeStockRoomSelect', { static: false }) assetTypeStockRoomSelect: ElementRef;
@@ -35,7 +35,6 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     multiSelect: boolean = false;
     angularDataService: AngularDataService;
     userData: any;
-    vari: any[];
     navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<AcGtAccess> = {};
@@ -80,22 +79,22 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'gtype',
-                "caption": this.lang.GT_TYPE
+                "caption": this.lang()?.GT_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtTypeDesc',
-                "caption": this.lang.DESCRIPTION
+                "caption": this.lang()?.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'stockRoom',
-                "caption": this.lang.STOCK_ROOM
+                "caption": this.lang()?.STOCK_ROOM
             },
             {
                 "alignment": 'center',
                 "dataField": 'stockRoomDesc',
-                "caption": this.lang.DESCRIPTION
+                "caption": this.lang()?.DESCRIPTION
             }
     ];
 
@@ -149,17 +148,20 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
                         if (this.gridInfo.gridData && this.gridInfo.gridData.length > 0) {
                             for (let gtStockRoom of this.gridInfo.gridData) {
                                 if (gtStockRoom.gtype == this.userData.gtData.gtype && gtStockRoom.stockRoom == this.userData.gtData.stockRoom) {
-                                    setTimeout(() => {
-                                        this.selectedRow = gtStockRoom;
-                                    }, 0);
+                                    // PERFORMANCE FIX: Set selectedRow directly instead of using nested setTimeout
+                                    // This prevents the race condition where line 149 checked selectedRow before the setTimeout executed
+                                    this.selectedRow = gtStockRoom;
                                     break;
                                 }
                             }
                         }
 
+                        // PERFORMANCE FIX: If no matching row found, pre-select first row for UX, but don't emit yet
+                        // Let the user interact with the modal and emit only when they click OK or double-click a row
                         if (this.selectedRow == null && this.gridInfo.gridData) {
                             this.selectedRow = this.gridInfo.gridData[0];
-                            this.onOkClicked.emit({ gtStockRoom: this.selectedRow, gtStockRoomList: this.gridInfo.gridData, noSelect: noSelect });
+                            // REMOVED: this.onOkClicked.emit() - this was causing duplicate server calls
+                            // The emit will happen when user clicks OK (line 176) or double-clicks a row (gridConfig)
                         }
                         dataGrid.selectRows(this.selectedRow, false);
                         this.isOKDisabled = false;

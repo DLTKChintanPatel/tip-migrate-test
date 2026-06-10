@@ -1,7 +1,7 @@
 // LINT_TAG 45F0FB1D563AFBC2C811B54FE8CAC201837BB5D89702D631E415217B5E5EC476
 'use strict';
 import $log from 'hlog';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, Input } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, effect, Input } from '@angular/core';
 import lodash from "lodash";
 import { CorrectiveActionCommonController } from '../correctiveActionCommon.controller';
 import { CorrectiveActionDomain } from '../correctiveAction.domain';
@@ -46,6 +46,7 @@ export interface CaProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
 }
 @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'ca-list',
     templateUrl: './caList.html',
     standalone: true,
@@ -70,11 +71,11 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     queryArg: any;
     caListGridConfig: TipGridConfig<CAListResultDTO>;
     caListGridHelper: GridHelper;
-    @ViewChild(GridComponent) caListGrid: GridComponent;
+    caListGrid = viewChild(GridComponent);
     pivotGridConfig: TipPivotGridConfig = {};
     pivotGridHelper: TipPivotGridHelper;
     pivotDataSource: PivotGridDataSource;
-    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
+    pivotGridComponent = viewChild(TipPivotGridComponent);
     pivotGridContainer: string;
     pivotGridGenericName: string;
     paramsForRecLock: MassRecordLockRequestDTO;
@@ -82,11 +83,9 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     shouldNavigateToIdentification: boolean;
 
     massReassCommForNcCa = new LazyLoadedChildHelper<MassReassCommForNcCaComponent>();
-    @ViewChild(MassReassCommForNcCaComponent) set massReassCommForNcCaInit(element: MassReassCommForNcCaComponent) {
-        this.massReassCommForNcCa.componentSetter(element);
-    }
+    massReassCommForNcCaComponent = viewChild(MassReassCommForNcCaComponent);
 
-    @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
+    conditionFormatComponent = viewChild(TipConditionFormatComponent);
 
     constructor(private caListService: CaListService, public navigationService: NavigationService, public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService, router: Router) {
         super('caList', domain, tipSharedService, notificationService, correctiveActionService, router);
@@ -132,6 +131,14 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         };
 
         this.domain.currentTab = this.name;
+
+        // Setup effect for viewChild signal with lazy-loaded component
+        effect(() => {
+            const component = this.massReassCommForNcCaComponent();
+            if (component) {
+                this.massReassCommForNcCa.componentSetter(component);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -147,22 +154,21 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
     ngAfterViewInit(): void {
         this.caListGridHelper = new GridHelper(this.angularDataService, this.caListGridContainer,
-            this.caListConfigGenericName, this.caListGrid.getGridInstance());
+            this.caListConfigGenericName, this.caListGrid()?.getGridInstance());
 
         this.domain.pwadminLoaded.then(() => {
-            if (this.vari) {
-                this.caListGridConfig = this.getListGridConfig(this.vari);
-            } else {
+            if (isObjectNullOrEmpty(this.lang())) {
                 this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                    this.vari = this.angularDataService.returnLanguage();
-                    this.caListGridConfig = this.getListGridConfig(this.vari);
+                    this.caListGridConfig = this.getListGridConfig();
                 });
+            } else {
+                this.caListGridConfig = this.getListGridConfig();
             }
         });
 
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent().getPivotInstance());
         this.activate();
-        this.conditionFormatComponent.setupConditionFormat();
+        this.conditionFormatComponent().setupConditionFormat();
 
         this.loadListGridBasedOnPreviousActions();
     }
@@ -176,7 +182,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
     loadListGridBasedOnPreviousActions () {
         if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
-            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.caListGrid);
+            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.caListGrid());
             this.loadCAList();
         } else if (this.passedQuery) {
             this.shouldNavigateToIdentification = true;
@@ -188,13 +194,13 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     }
 
     applyMenuItemAccess() {
-        this.domain.userHasEditAccess = false;
+        this.domain.userHasEditAccess.set(false);
         if (this.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaProcess1)) {
             if (this.getUserHasEditAccess(this, this.userData.menuAccessMap.CAfrmCaProcess1)) {
-                this.domain.userHasEditAccess = true;
+                this.domain.userHasEditAccess.set(true);
             }
         } else {
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
+            this.warningMessage = this.lang().NOT_AUTHORIZED_CA_NEW;
             this.navigate(['error'], { "data": this.warningMessage });
         }
     }
@@ -214,7 +220,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     listGridSelect(rowData: CAListResultDTO, navigateToPage: boolean): void {
         navigateToPage ||= this.shouldNavigateToIdentification;
         this.shouldNavigateToIdentification = false;
-        GridHelper.scrollToSelectedListRowStandard(this.caListGrid.getGridInstance(), rowData[this.domain.getKeyName()]);
+        GridHelper.scrollToSelectedListRowStandard(this.caListGrid().getGridInstance(), rowData[this.domain.getKeyName()]);
         super.setCurrentRecord(rowData).then(() => {
             if (navigateToPage) {
                 this.navigateToIdentification();
@@ -222,10 +228,10 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         });
     }
 
-    getListGridConfig(vari) {
+    getListGridConfig() {
         let self = this;
-        let gridConfig = this.caListGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
-        gridConfig.columns = this.caListService.getListGridColumns(vari[0]);
+        let gridConfig = this.caListGrid().getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
+        gridConfig.columns = this.caListService.getListGridColumns(this.lang());
         gridConfig.export = {
             "enabled": this.domain.getCaPwadmin()?.alwProcessGridExport == 'T',
             "allowExportSelectedData": this.domain.getCaPwadmin()?.alwProcessGridExport == 'T'
@@ -233,7 +239,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns) => {
             superCustomizeColumns(columns);
-            let detailedColumns = self.caListService.getDetailedPartListGridColumns(vari[0]);
+            let detailedColumns = self.caListService.getDetailedPartListGridColumns(this.lang());
             if (columns) {
                 for (let column of columns) {
                     for (let detailedColumn of detailedColumns) {
@@ -253,9 +259,9 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         };
 
         gridConfig.toolbar = this.caListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
-        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
+        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.lang(), this.openConditionalFormattingModal.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent(), (() => this.openPivotGrid())));
 
         return gridConfig;
     }
@@ -268,7 +274,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 	}
 
     openConditionalFormattingModal() {
-        this.conditionFormatComponent.openConditionFormat();
+        this.conditionFormatComponent().openConditionFormat();
     }
 
     queryCa(queryParams: QueryParamsType): void {
@@ -290,9 +296,9 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             params = { queryType: "CA", conditions: '{}' };
         }
 
-        if (!listNullOrEmpty(this.caListGrid?.getGridInstance()?.getCombinedFilter())) {
-            let loadoption = {filter: this.caListGrid.getGridInstance().getCombinedFilter()};
-            params.loadOptions = this.caListGrid.extractValidLoadOptionsAsPlainObject(loadoption);
+        if (!listNullOrEmpty(this.caListGrid()?.getGridInstance()?.getCombinedFilter())) {
+            let loadoption = {filter: this.caListGrid().getGridInstance().getCombinedFilter()};
+            params.loadOptions = this.caListGrid().extractValidLoadOptionsAsPlainObject(loadoption);
         }
 
         this.domain.lastQuery = params;
@@ -301,7 +307,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     }
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType) {
-        this.caListGridCustomStore = this.caListGrid.setupCustomStoreForQuery(
+        this.caListGridCustomStore = this.caListGrid()?.setupCustomStoreForQuery(
             this.domain.getKeyName(),
             params,
             (params) => this.performCaListQuery(params)
@@ -341,10 +347,10 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     }
 
     buildAdditionalGridColumns() {
-        let dataGrid = this.caListGrid.getGridInstance();
-        let columns = this.caListService.getListGridColumns(this.vari[0]);
+        let dataGrid = this.caListGrid().getGridInstance();
+        let columns = this.caListService.getListGridColumns(this.lang());
 
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid,
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid,
             this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
@@ -361,7 +367,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     }
 
     updateDateGridColumnsToMapSource(caListGridData: CAListResultDTO[]) {
-        const datagrid = this.caListGrid.getGridInstance();
+        const datagrid = this.caListGrid().getGridInstance();
         const columnCount = datagrid.columnCount();
         const dateFields = [];
 
@@ -383,7 +389,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
     openMassCommentReass(): void {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            let allSelectRows = this.caListGrid.getGridInstance().getSelectedRowsData();
+            let allSelectRows = this.caListGrid().getGridInstance().getSelectedRowsData();
             let selectRows = this.arrayUnique(allSelectRows);
             if (!listNullOrEmpty(selectRows)) {
                 let selectedRowData = [];
@@ -440,10 +446,10 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         getterMap.set(conditionalFormatMap.get("caNextEscDate").columnValue, (data) => data.nextEscDate);
         getterMap.set(conditionalFormatMap.get("caPriority").columnValue, (data) => data.caPriority);
         getterMap.set(conditionalFormatMap.get("caStatus").columnValue, (data) => data.caStatus);
-        this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.CORRECTIVE_ACTION);
+        this.conditionFormatComponent().formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.CORRECTIVE_ACTION);
     }
 
     formatConditionsUpdated(e: ConditionFormatEvent) {
-        this.caListGrid.getGridInstance().refresh();
+        this.caListGrid().getGridInstance().refresh();
     }
 }

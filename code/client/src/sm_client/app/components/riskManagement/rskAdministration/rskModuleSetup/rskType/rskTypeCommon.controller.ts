@@ -1,4 +1,3 @@
-import * as lodash from 'lodash';
 import { Router } from '@angular/router';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -48,7 +47,7 @@ export class RskTypeCommonController extends BaseComponentController {
     }
 
     isSelectingNewLanguageAllowed(): boolean {
-        if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
+        if (!this.domain.getSaveDataDisable() || this.isLanguageEdited()) {
             this.showMessage("SAVE_DATA_WARNING", MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -68,24 +67,30 @@ export class RskTypeCommonController extends BaseComponentController {
     }
 
     setAccess(): void {
+        const currentRecord = this.domain.getCurrentSelectedRecord();
         if (this.userData?.menuAccessMap?.RSKfrmRskType1124?.accessType == 'E' &&
-            this.domain.currentSelectedRecord?.businessUnit == this.userData?.businessUnit) {
-            this.domain.isScreenReadOnly = this.domain.showHistory;
+            currentRecord?.businessUnit == this.userData?.businessUnit) {
+            this.domain.setIsScreenReadOnly(this.domain.getShowHistory());
         } else {
-            this.domain.isScreenReadOnly = true;
+            this.domain.setIsScreenReadOnly(true);
         }
     }
 
     setRecord(record: RskTypeHist, afterRecordSaved?: boolean): void {
-        this.domain.currentSelectedRecord = lodash.cloneDeep(record);
-        this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(record);
+        this.domain.setCurrentSelectedRecord(structuredClone(record));
+        this.domain.setCurrentSelectedRecordOriginalData(structuredClone(record));
         this.setAccess();
         this.domain.dispatchEvent('RSK_TYPE_RECORD_CHANGED', afterRecordSaved);
     }
 
     dataModified(): void {
-        this.domain.recordEdited = true;
-        this.domain.saveDataDisable = false;
+        this.domain.setRecordEdited(true);
+        this.domain.setSaveDataDisable(false);
+    }
+
+    updateRecordField(field: string, value: any): void {
+        this.domain.updateCurrentSelectedRecordField(field as any, value);
+        this.dataModified();
     }
 
     navigateToActivationTab(): void {
@@ -97,7 +102,8 @@ export class RskTypeCommonController extends BaseComponentController {
     }
 
     validateNotificationTemplate(field: string): void {
-        if (!this.domain.currentSelectedRecord[field]) {
+        const currentRecord = this.domain.getCurrentSelectedRecord();
+        if (!currentRecord[field]) {
             return;
         }
         if (this.templateList && this.templateList.length > 0) {
@@ -119,15 +125,17 @@ export class RskTypeCommonController extends BaseComponentController {
     }
 
     checkTemplateExist(field: string): void {
+        const currentRecord = this.domain.getCurrentSelectedRecord();
         let isFound: boolean = false;
         this.templateList.forEach((item) => {
-            if (item.description == this.domain.currentSelectedRecord[field]) {
+            if (item.description == currentRecord[field]) {
                 isFound = true;
             }
         });
 
         if (!isFound) {
-            this.domain.currentSelectedRecord[field] = "";
+            const updatedRecord = {...currentRecord, [field]: ""};
+            this.domain.setCurrentSelectedRecord(updatedRecord);
             this.dataModified();
             this.showMessage('INVALID_NOTIFICATION_TEMPLATE', MESSAGE_DIALOG_BOX.OK).then(() => {
                 $(`#${field}`).trigger('focus');
@@ -146,9 +154,9 @@ export class RskTypeCommonController extends BaseComponentController {
         let rskTypeTabListWithoutListAndUiConfigTab: string[] = [ 'rskTypeActivation', 'rskTypeComments', 'rskTypeEscalation', 'rskTypeVoidRevisionReassignment' ];
         let allowedState: string[] = [ '/app/rsktype/rsktypeactivation', '/app/rsktype/rsktypenotifications/rsktypeescalation', '/app/rsktype/rsktypevoidrevisionreassignment', '/app/rsktype/rsktypecomments' ];
         if (relationTabList.indexOf(this.name) != -1) {
-            shouldPreventStateChange = this.domain.relationDataEdited;
+            shouldPreventStateChange = this.domain.relationDataEdited();
         } else if (rskTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(transitionInfo.goingToState);
+            shouldPreventStateChange = this.domain.isRecordEdited() && !allowedState.includes(transitionInfo.goingToState);
         } else if (this.isLanguageEdited() && (!transitionInfo.goingToState.startsWith('/app/rsktype/rsktypeuiconfig') && !allowedState.includes(transitionInfo.goingToState))) {
             shouldPreventStateChange = true;
         }

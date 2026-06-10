@@ -2,7 +2,7 @@
 
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { Router } from '@angular/router';
-import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -27,7 +27,6 @@ let childScope;
     ]    
 })
 export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController implements OnInit, OnDestroy{
-    @Input() lang: any;
     @Output() saveEvent = new EventEmitter<any>();
     @Output() confirmModalYesEvent = new EventEmitter<any>();
     @Output() confirmModalNoEvent = new EventEmitter<any>();
@@ -118,12 +117,12 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                                 this.invalidSerialRange = false;
                                 if (this.domain.riSetup.checkDupPnSn == "M") {
                                     this.invalidInput = false;
-                                    this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
+                                    this.infoMessage = this.lang().DUPLICATE_SERIAL_M;
                                     ($(this.confirmModal.nativeElement) as any).modal('show');
                                 }
                                 if (this.domain.riSetup.checkDupPnSn == "P") {
                                     this.invalidInput = true;
-                                    this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
+                                    this.warningMessage = this.lang().DUPLICATE_SERIAL_P;
                                    ($(this.warningMessRiSerial.nativeElement) as any).modal('show');
                                 }
                                 break;
@@ -180,26 +179,26 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                 this.invalidSerialRange = true;
                 switch (data.messageCode) {
                     case 1: {
-                        let msg = this.vari[0].SN_END_MATCH_EXPECTED;
+                        let msg = this.lang().SN_END_MATCH_EXPECTED;
                         this.invalidSerialRangeMessage = msg.replace("%1%", data.messageText);
                         break;
                     }
                     case 2:
-                        this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
+                        this.invalidSerialRangeMessage = this.lang().SN_START_MATCH_PATTERN;
                         break;
                     case 3:
-                        this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
+                        this.invalidSerialRangeMessage = this.lang().SN_END_MATCH_PATTERN;
                         break;
                     case 4:
                         this.invalidSerialRange = false;
                         if (this.domain.riSetup.checkDupPnSn == "M") {
                             this.invalidInput = false;
-                            this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;                          
+                            this.infoMessage = this.lang().DUPLICATE_SERIAL_M;                          
                             ($(this.confirmModal.nativeElement) as any).modal('show');
                         }
                         if (this.domain.riSetup.checkDupPnSn == "P") {
                             this.invalidInput = true;
-                            this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;                        
+                            this.warningMessage = this.lang().DUPLICATE_SERIAL_P;                        
                             ($(this.warningMessRiSerial.nativeElement) as any).modal('show');
                         }
                         break;
@@ -207,7 +206,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                         this.invalidSerialRangeMessage = data.message + " " + data.messageText;
                         break;
                     case 6:
-                        this.invalidSerialRangeMessage = this.vari[0][data.message] + " " + data.messageText;
+                        this.invalidSerialRangeMessage = this.lang()[data.message] + " " + data.messageText;
                         break;
                     default:
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
@@ -245,7 +244,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
 
     getSerialGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.RIPurchasingDetailsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.riMaintenanceSerialNumberService.getSerialGridColumns(this.vari[0]);
+        gridConfig.columns = this.riMaintenanceSerialNumberService.getSerialGridColumns(this.lang());
         gridConfig.height = 300;
         
         gridConfig.onRowClick = (e) => {
@@ -284,7 +283,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
 
     validateSerialList() {
         if (this.RISerialData.length > this.serialNumberParams.lotQty) {
-            this.warningMessage = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
+            this.warningMessage = this.lang().SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
            ($(this.warningModalRiSerial.nativeElement) as any).modal('show');
             return false;
         }

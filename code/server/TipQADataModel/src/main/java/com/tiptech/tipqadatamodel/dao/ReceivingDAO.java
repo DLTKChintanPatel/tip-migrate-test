@@ -506,15 +506,22 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         session.saveOrUpdate(riRecord);
+        session.flush();
 
         RiRecordAudit riRecordAudit = new RiRecordAudit();
         BeanUtils.copyProperties(riRecordAudit, riRecord);
         RiRecordAudit auditCheck = getRiRecordAudit(session, riRecord.getBusinessUnit(), riRecord.getRisn(), riRecord.getRevision());
         boolean saveAuditTrail = auditCheck == null;
         if(!saveAuditTrail) {
-            logger.error("RI Audit Trail revision " + riRecord.getRevision() + " for risn " + riRecord.getRisn() + " BU: " + riRecord.getBusinessUnit() + " already exists in the database.");
+            String errorMsg = "RI Audit Trail revision " + riRecord.getRevision() +
+                            " for risn " + riRecord.getRisn() +
+                            " BU: " + riRecord.getBusinessUnit() +
+                            " already exists in the database. This indicates a duplicate audit trail record.";
+            logger.error(errorMsg);
+            throw new IllegalStateException(errorMsg);
         } else {
             session.save(riRecordAudit);
+            session.flush();
         }
 
     }
@@ -4275,7 +4282,7 @@ public class ReceivingDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");
-        sql.append("fr.SERIAL_NUM,  \n");
+        sql.append("COALESCE(rt.BEGINNING_SN, fr.SERIAL_NUM) as SERIAL_NUM,  \n");  // Get serial from RI_TRANSACT first, fallback to RI_FIRST_ARTICLE
         sql.append("fr.risn,  \n");
         sql.append("fr.PART_REVISION,  \n");
         sql.append("rec.DRAWING_NUMBER,  \n");   // 5
@@ -4287,7 +4294,12 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("fr.part_type,  \n");
         sql.append("fr.fai_type,  \n");
         sql.append("fr.reason,  \n");
-        sql.append("fr.FAI_COMPLETE, \n");
+        // Bug 2534482: Section 19 must reflect the per-criteria FAI Completed Checkbox (RI_RESULT.FAI_COMPLETE)
+        // from the Criteria Tab, NOT the header-level RI_FIRST_ARTICLE.FAI_COMPLETE.
+        // For RI, FAI_COMPLETE='T' is explicitly set by the inspector when a nonconformance is documented for FAI.
+        // FAI_COMPLETE='F' is the default/neutral state (not yet evaluated or no NC to document).
+        // Derived: 'T' if ANY criteria for this RISN have FAI_COMPLETE='T' (has documented nonconformance), else 'F'.
+        sql.append("(CASE WHEN (SELECT COUNT(*) FROM RI_RESULT rr WHERE rr.RISN = fr.RISN AND rr.BUSINESS_UNIT = fr.ORIGINATING_BUSINESS_UNIT AND rr.FAI_COMPLETE = 'T') > 0 THEN 'T' ELSE 'F' END) AS FAI_COMPLETE, \n");
         sql.append("fr.completed_by,  \n");   // 15
         sql.append("usr1.firstname,  \n");
         sql.append("usr1.lastname,  \n");
@@ -4307,6 +4319,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("left join g_item_master prt on prt.part_number = fr.part_number and prt.BUSINESS_UNIT in ( :buList ) \n");
         sql.append("left join ac_ids usr1 on usr1.LOGINID = fr.COMPLETED_BY \n");
         sql.append("left join ac_ids usr2 on usr2.LOGINID = fr.REVIEWED_BY \n");
+        sql.append("left join ri_transact rt on rt.RECEIVER_NUM = rec.RECEIVER_NUM and rt.BUSINESS_UNIT = rec.BUSINESS_UNIT and rt.PART_NUMBER = rec.PART_NUMBER \n");
         sql.append("where fr.business_unit = :busUnit \n");
         if (req.getRisn() != null && req.getRisn() > 0) {
             sql.append("and fr.risn = :risn \n");
@@ -4425,12 +4438,16 @@ public class ReceivingDAO extends BaseDAO {
                 }
                 dto.setReason((String) item[13]);
                 String complete = (String) item[14];
+                // Bug 2534482: item[14] is now derived from RI_RESULT.FAI_COMPLETE (per-criteria Criteria Tab checkboxes).
+                // For RI, FAI_COMPLETE='T' is explicitly checked by the inspector when a nonconformance is documented.
+                // 'T' = ANY criteria marked FAI Complete → Section 19 = Yes (has documented nonconformance)
+                // 'F' = NO criteria marked FAI Complete → Section 19 = No (no documented nonconformance)
                 if ("T".equals(complete)) {
-                    dto.setCompleteFAI("X");
-                    dto.setIncompleteFAI(" ");
+                    dto.setCompleteFAI("X");          // Mark "Yes" (has documented nonconformance)
+                    dto.setIncompleteFAI(" ");        // Don't mark "No"
                 } else {
-                    dto.setCompleteFAI(" ");
-                    dto.setIncompleteFAI("X");
+                    dto.setCompleteFAI(" ");          // Don't mark "Yes" (no documented nonconformance)
+                    dto.setIncompleteFAI("X");        // Mark "No"
                 }
                 dto.setCompletedBy((String) item[15]);
                 String name = StringHelper.getConcatenatedString((String) item[16], (String) item[17]);

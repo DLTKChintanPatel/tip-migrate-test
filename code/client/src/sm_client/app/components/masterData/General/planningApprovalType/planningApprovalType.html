@@ -2,20 +2,20 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].PLANNING_APPROVAL_TYPE}}</h4>
+            <h4>{{ lang().PLANNING_APPROVAL_TYPE}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button id='planningApprovalTypeButton1' class="btn" title="{{vari[0].BEGINNING}}" [disabled]="domain.disableBtn.First" (click)="firstRecord()">
+                <button id='planningApprovalTypeButton1' class="btn" title="{{lang().BEGINNING}}" [disabled]="domain.disableBtn.First" (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button id='planningApprovalTypeButton2' class="btn" title="{{vari[0].BACK}}" [disabled]="domain.disableBtn.Prev" (click)="prevRecord()">
+                <button id='planningApprovalTypeButton2' class="btn" title="{{lang().BACK}}" [disabled]="domain.disableBtn.Prev" (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button id='planningApprovalTypeButton3' class="btn" title="{{vari[0].FORWARD}}" [disabled]="domain.disableBtn.Next" (click)="nextRecord()">
+                <button id='planningApprovalTypeButton3' class="btn" title="{{lang().FORWARD}}" [disabled]="domain.disableBtn.Next" (click)="nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button id='planningApprovalTypeButton4' class="btn" title="{{vari[0].END}}" [disabled]="domain.disableBtn.Last" (click)="lastRecord()">
+                <button id='planningApprovalTypeButton4' class="btn" title="{{lang().END}}" [disabled]="domain.disableBtn.Last" (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
                 <ng-container *ngIf="!domain.currentSelectedRecord || domain.currentSelectedRecord.rStatus != 'I'">
@@ -33,8 +33,8 @@
                     </button>
                 </ng-container>
                 
-                <button id='planningApprovalTypeButton9' class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="domain.disableBtn.Reactive || domain.screenIsViewOnly" *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'" (click)="deleteOrReactiveRecord('Reactive')">
-                    {{ vari[0].REACTIVATE }}
+                <button id='planningApprovalTypeButton9' class="btn btn-primary" title="{{lang().REACTIVATE}}" [disabled]="domain.disableBtn.Reactive || domain.screenIsViewOnly" *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'" (click)="deleteOrReactiveRecord('Reactive')">
+                    {{ lang().REACTIVATE }}
                 </button>
             </div>
         </div>
@@ -45,21 +45,21 @@
         <div class="col-md-12">
             <ul class="nav nav-tabs" role="tablist">
                 <li id="query" role="presentation" routerLinkActive="active" style="max-width:18em">
-                    <a id="tab_0" title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" routerLink="/app/planningapprovaltype/planningapprovaltypequery"
+                    <a id="tab_0" title="{{lang().QUERY}}" class="inner_tab wrap-lablel" routerLink="/app/planningapprovaltype/planningapprovaltypequery"
                         aria-controls="" role="tab">
-                        {{vari[0].QUERY}}
+                        {{lang().QUERY}}
                     </a>
                 </li>
                 <li id="list" role="presentation" routerLinkActive="active" style="max-width:18em">
-                    <a id="tab_1" title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" routerLink="/app/planningapprovaltype/planningapprovaltypelist"
+                    <a id="tab_1" title="{{lang().LIST}}" class="inner_tab wrap-lablel" routerLink="/app/planningapprovaltype/planningapprovaltypelist"
                         aria-controls="" role="tab">
-                        {{vari[0].LIST}}
+                        {{lang().LIST}}
                     </a>
                 </li>
                 <li id="programCoderel" role="presentation" routerLinkActive="active" style="max-width:18em">
-                    <a id="tab_2" title="{{vari[0].APPROVAL_TYPE}}" class="inner_tab wrap-lablel" routerLink="/app/planningapprovaltype/planningapprovaltypeformview"
+                    <a id="tab_2" title="{{lang().APPROVAL_TYPE}}" class="inner_tab wrap-lablel" routerLink="/app/planningapprovaltype/planningapprovaltypeformview"
                         aria-controls="" role="tab">
-                        {{vari[0].APPROVAL_TYPE}}
+                        {{lang().APPROVAL_TYPE}}
                     </a>
                 </li>
             </ul>

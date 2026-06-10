@@ -73,7 +73,6 @@ export class CaReportsHistory extends CaReportsCommonController implements OnIni
         workCenter?: boolean;
         reassignee?: boolean;
     } = {};
-    vari: any[];
     domain: CaReportsDomain;
     caNumberMRUValues: string[];
     partNumberMRUValues: string[];
@@ -338,13 +337,13 @@ export class CaReportsHistory extends CaReportsCommonController implements OnIni
         this.record.includeInactive = false;
         this.domain.reportType = 'PDF';
         this.caStatusList = [
-            { "value": 'NEW', "text": this.vari[0].NEW_CA_MULTI_SELECT },
-            { "value": 'WCA', "text": this.vari[0].WCA_MULTI_SELECT },
-            { "value": 'WA', "text": this.vari[0].WA_MULTI_SELECT },
-            { "value": 'WFL', "text": this.vari[0].WFL_MULTI_SELECT },
-            { "value": 'WCL', "text": this.vari[0].WCL_MULTI_SELECT },
-            { "value": 'CLS', "text": this.vari[0].CLS_MULTI_SELECT },
-            { "value": 'VD', "text": this.vari[0].VD_MULTI_SELECT }
+            { "value": 'NEW', "text": this.lang().NEW_CA_MULTI_SELECT },
+            { "value": 'WCA', "text": this.lang().WCA_MULTI_SELECT },
+            { "value": 'WA', "text": this.lang().WA_MULTI_SELECT },
+            { "value": 'WFL', "text": this.lang().WFL_MULTI_SELECT },
+            { "value": 'WCL', "text": this.lang().WCL_MULTI_SELECT },
+            { "value": 'CLS', "text": this.lang().CLS_MULTI_SELECT },
+            { "value": 'VD', "text": this.lang().VD_MULTI_SELECT }
         ];
         this.record.caStatus = [];
         this.caStatusList.forEach(item => {

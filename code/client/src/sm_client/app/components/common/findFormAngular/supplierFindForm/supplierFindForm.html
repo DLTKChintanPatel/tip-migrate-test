@@ -1,15 +1,15 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang" modalClass="modal2" modalTitle="{{lang.FIND_SUPPLIER_NUMBER}}" >
+<find-form [lang]="lang()" modalClass="modal2" modalTitle="{{lang()?.FIND_SUPPLIER_NUMBER}}" >
 
     <div query (keyup)="$event.keyCode == 13 && findSuppliers()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="supplierGridClickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="supplierGridClickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="findSuppliers()" >
         </find-form-button-row>
         <br>
 
         <div class="row">
             <div class="col-sm-3">
-                <label for="routeCode">{{lang.SM_SUPPLIER}}</label>
+                <label for="routeCode">{{lang()?.SM_SUPPLIER}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='supplierFindForm15' type="text" class="form-control" [disabled] = "readOnlySupplierAndSite" list="supplierMRUList" [(ngModel)]="findFormData.supplier" capitalize="true" name="none" autocomplete="off"/>
@@ -20,7 +20,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label for="routeCode">{{lang.SITE_CODE}}</label>
+                <label for="routeCode">{{lang()?.SITE_CODE}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='supplierFindForm16' type="text" class="form-control input-sm" [disabled] = "readOnlySupplierAndSite" [(ngModel)]="findFormData.siteCode" name="none" autocomplete="off"/>
@@ -28,7 +28,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label for="routeCode">{{lang.SUPPLIER_NAME }}</label>
+                <label for="routeCode">{{lang()?.SUPPLIER_NAME }}</label>
             </div>
             <div class="col-sm-9">
                 <input id='supplierFindForm17' type="text" class="form-control input-sm " [(ngModel)]="findFormData.supplierName" name="none" autocomplete="off"/>
@@ -36,7 +36,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label for="routeCode">{{lang.SUPPLIER_NAME_2 }}</label>
+                <label for="routeCode">{{lang()?.SUPPLIER_NAME_2 }}</label>
             </div>
             <div class="col-sm-9">
                 <input id='supplierFindForm18' type="text" class="form-control input-sm " [(ngModel)]="findFormData.supplierName2"  name="none" autocomplete="off"/>
@@ -44,7 +44,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label for="routeCode">{{lang.SR_CATEGORY}}</label>
+                <label for="routeCode">{{lang()?.SR_CATEGORY}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='supplierFindForm19' type="text" class="form-control input-sm " [(ngModel)]="findFormData.srCategory" name="none" autocomplete="off"/>
@@ -52,7 +52,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label for="routeCode">{{lang.CITY}}</label>
+                <label for="routeCode">{{lang()?.CITY}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='supplierFindForm20' type="text" class="form-control input-sm " [(ngModel)]="findFormData.city" name="none" autocomplete="off"/>
@@ -60,7 +60,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label for="routeCode">{{lang.STATE}}</label>
+                <label for="routeCode">{{lang()?.STATE}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='supplierFindForm21' type="text" class="form-control input-sm " [(ngModel)]="findFormData.state" name="none" autocomplete="off"/>
@@ -68,7 +68,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label for="routeCode">{{lang.PURCHASING_CONTACT}}</label>
+                <label for="routeCode">{{lang()?.PURCHASING_CONTACT}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='supplierFindForm22' type="text" class="form-control input-sm " [(ngModel)]="findFormData.purchasingContact" name="none" autocomplete="off"/>
@@ -76,7 +76,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label for="routeCode">{{lang.QUALITY_CONTACT}}</label>
+                <label for="routeCode">{{lang()?.QUALITY_CONTACT}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='supplierFindForm23' type="text" class="form-control input-sm " [(ngModel)]="findFormData.qualityContact"  name="none" autocomplete="off"/>
@@ -84,7 +84,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label for="routeCode">{{lang.SM_SUPPLIER_TYPE}}</label>
+                <label for="routeCode">{{lang()?.SM_SUPPLIER_TYPE}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='supplierFindForm24' type="text" class="form-control input-sm " [(ngModel)]="findFormData.supplierType" name="none" autocomplete="off"/>
@@ -92,7 +92,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label for="routeCode">{{lang.DATE_LAST_SURVEYED_FROM }}</label>
+                <label for="routeCode">{{lang()?.DATE_LAST_SURVEYED_FROM }}</label>
             </div>
             <div class="col-sm-4">
                 <tip-date-field
@@ -102,7 +102,7 @@
                 </tip-date-field>
             </div>
             <div class="col-sm-1">
-                <label for="routeCode">{{lang.DATE_LAST_SURVEYED_TO }}</label>
+                <label for="routeCode">{{lang()?.DATE_LAST_SURVEYED_TO }}</label>
             </div>
             <div class="col-sm-4">
                 <tip-date-field
@@ -114,7 +114,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label for="routeCode">{{lang.CERTIFIED}}</label>
+                <label for="routeCode">{{lang()?.CERTIFIED}}</label>
             </div>
             <div class="col-sm-9">
                 <dx-check-box id="certified" [(value)]="findFormData.certified" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
@@ -122,7 +122,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label for="routeCode">{{lang.MRP_STATUS}}</label>
+                <label for="routeCode">{{lang()?.MRP_STATUS}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='supplierFindForm27' type="text" class="form-control input-sm " [(ngModel)]="findFormData.mrpStatus" autocomplete="off"/>
@@ -130,7 +130,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label for="mfgOnly">{{lang.ASSET_MANUFACTURER}}</label>
+                <label for="mfgOnly">{{lang()?.ASSET_MANUFACTURER}}</label>
             </div>
             <div class="col-sm-9">
                 <dx-check-box id="mfgOnly" [(value)]="findFormData.mfgOnly" (onValueChanged)="checkBoxToggled($event)" [disabled]="mfgReadOnly"></dx-check-box>
@@ -138,7 +138,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label for="calibrationSupplier">{{lang.CALIBRATION_SUPPLIER}}</label>
+                <label for="calibrationSupplier">{{lang()?.CALIBRATION_SUPPLIER}}</label>
             </div>
             <div class="col-sm-9">
                 <dx-check-box id="calibrationSupplier" [(value)]="findFormData.calibrationSupplier" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
@@ -146,7 +146,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label for="routeCode">{{lang.PARENT_SUPPLIER_ID}}</label>
+                <label for="routeCode">{{lang()?.PARENT_SUPPLIER_ID}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='supplierFindForm28' type="text" class="form-control input-sm " [(ngModel)]="findFormData.parentSupplierId" name="none" autocomplete="off"/>
@@ -156,10 +156,10 @@
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && supplierGridClickOK()">
-        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="supplierGridClickCancel()"
+        <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="supplierGridClickCancel()"
             (onOkClicked)="supplierGridClickOK()">
         </find-form-button-row>
-        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect" [gridContainer]="gridContainer" [gridGenericName]="gridGenericName"></find-form-grid>
+        <find-form-grid [lang]="lang()" [gridInfo]="gridInfo" [multiSelect]="multiSelect" [gridContainer]="gridContainer" [gridGenericName]="gridGenericName"></find-form-grid>
         <!-- <find-form-text-attachment></find-form-text-attachment>-->
     </div>
 

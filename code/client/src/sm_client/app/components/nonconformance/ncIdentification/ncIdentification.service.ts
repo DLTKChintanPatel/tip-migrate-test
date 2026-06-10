@@ -262,6 +262,20 @@ export class NcIdentificationService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'lotQty',
+                "caption":   lang["LOT_QUANTITY"],
+                "dataType":  'number',
+                "width":     '100',
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'addedReceiverQty',
+                "caption":   lang["NONCONFORMING_QTY"],
+                "dataType":  'number',
+                "width":     '100',
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'partNumber',
                 "caption":   lang["PART_NUMBER"],
             },
@@ -314,11 +328,6 @@ export class NcIdentificationService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'lotQty',
-                "caption":   lang["LOT_QUANTITY"],
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"],
             }];
@@ -354,7 +363,15 @@ export class NcIdentificationService {
             {
                 "alignment":    'center',
                 "dataField":    'orderQty',
-                "caption":      lang["ORDER_QTY"],
+                "caption":      lang["LOT_QTY"],
+                "dataType":     'number',
+                "width":        '100',
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'addedWoQty',
+                "caption":      lang["NONCONFORMING_QTY"],
                 "dataType":     'number',
                 "width":        '100',
                 "allowEditing": false

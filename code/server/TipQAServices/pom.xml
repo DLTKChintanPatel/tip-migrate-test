@@ -257,6 +257,16 @@
             <groupId>fr.opensagres.xdocreport</groupId>
             <artifactId>fr.opensagres.poi.xwpf.converter.core</artifactId>
             <version>2.0.4</version>
+            <exclusions>
+                <!-- opensagres 2.0.4 bundles poi-ooxml-full:5.2.0 which conflicts with
+                     poi-ooxml-lite:5.2.5 (both contain drawing.index.xsb) causing
+                     XMLBeans LinkageError on PPTX files with diagram/SmartArt elements.
+                     poi-ooxml-lite:5.2.5 (from our poi-ooxml:5.2.5 dep) is sufficient. -->
+                <exclusion>
+                    <groupId>org.apache.poi</groupId>
+                    <artifactId>poi-ooxml-full</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.apache.pdfbox</groupId>

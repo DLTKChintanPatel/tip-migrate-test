@@ -39,7 +39,7 @@ export const ncConcProdPermitPopup: TipPopupUiElement = {
             {
                 "id":                   "ncConcProdPermitPopupReviewBy",
                 "elementType":          "tippopupinput",
-                "label":                "1. " + self.lang["PARTS_HAVE_BEEN_REVIEWED"],
+                "label":                "1. " + self.lang()["PARTS_HAVE_BEEN_REVIEWED"],
                 "isVisible":            true,
                 "isReadOnly":           true,
                 "dataSource":           self.currentPopupData,
@@ -54,7 +54,7 @@ export const ncConcProdPermitPopup: TipPopupUiElement = {
             {
                 "id":                   "ncConcProdPermitPopupReviewDate",
                 "elementType":          "tippopupdate",
-                "label":                self.lang["DATE"],
+                "label":                self.lang()["DATE"],
                 "isVisible":            true,
                 "isReadOnly":           true,
                 "dataSource":           self.currentPopupData,
@@ -69,7 +69,7 @@ export const ncConcProdPermitPopup: TipPopupUiElement = {
             {
                 "id":                   "ncConcProdPermitPopupReviewButton",
                 "elementType":          "tippopupbutton",
-                "label":                self.lang["REVIEWED"],
+                "label":                self.lang()["REVIEWED"],
                 "isVisible":            true,
                 "ngClickEvent":         self.ncConcessionProdPopupReviewButtonClicked.bind(self),
                 "isDisabled":           self.screenIsViewOnly,
@@ -81,7 +81,7 @@ export const ncConcProdPermitPopup: TipPopupUiElement = {
             ...getNcConcessionProdPopupCodeCatResp(self),
             {
                 "elementType":          "tippopuplabel",
-                "label":                "* " + self.lang["DELETE_AS_NECESSARY"],
+                "label":                "* " + self.lang()["DELETE_AS_NECESSARY"],
                 "isVisible":            true,
                 "cssClassLabel":        "col-sm-4 pull-right",
                 "cssClassParent":       "col-sm-12 tip-pop-up-parent-div",
@@ -95,16 +95,16 @@ export const ncConcProdPermitPopup: TipPopupUiElement = {
 
 function getNcConcessionProdPopupCodeCatResp(self: TipPopupComponent): TipQaUiElement[] {
     let labels1 = [
-        "2. " + self.lang["AFFECT_ON_MAIN_CODE"], "*Safety", "*Performance", "*Interchangeability",
+        "2. " + self.lang()["AFFECT_ON_MAIN_CODE"], "*Safety", "*Performance", "*Interchangeability",
         "*Reliability", "*Maintainability", "*Functioning", "*Appearance"
     ];
 
     let labels2 = [ 
-        "3. " + self.lang["CONCESSION_CATEGORY"], "*Cat 1", "*Cat 2", "*Cat 3", "*Major", "*Minor"
+        "3. " + self.lang()["CONCESSION_CATEGORY"], "*Cat 1", "*Cat 2", "*Cat 3", "*Major", "*Minor"
     ]
 
     let labels3 = [ 
-        "4. " + self.lang["CUSTOMER_RESPONSE"], "*Approved","*Rejected", "*Noted"
+        "4. " + self.lang()["CUSTOMER_RESPONSE"], "*Approved","*Rejected", "*Noted"
     ]
 
     return createNcConcessionProdPopupElements(labels1, labels2, labels3, 'col-sm-4')
@@ -112,7 +112,7 @@ function getNcConcessionProdPopupCodeCatResp(self: TipPopupComponent): TipQaUiEl
 
 function getNcConcessionProdPopupEndorsment(self: TipPopupComponent): TipQaUiElement[] {
     let labels1 = [ 
-        "5. " + self.lang["CUSTOMER_ENDORSEMENT"], "Name", "Position", "Signature"
+        "5. " + self.lang()["CUSTOMER_ENDORSEMENT"], "Name", "Position", "Signature"
     ]
 
     let labels2 = [ 

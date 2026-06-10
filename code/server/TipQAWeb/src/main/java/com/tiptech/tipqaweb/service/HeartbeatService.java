@@ -35,9 +35,19 @@ public class HeartbeatService implements Runnable {
     @Scheduled(cron = "0 */10 * * * *")
     public void run() {
         logger.log(Level.DEBUG, "HeartbeatService");
-        Date updatedAt;
-
-        updatedAt = serviceRegistryDAO.renewNode(generatedId);
-        logger.info(updatedAt);
+        try {
+            Date updatedAt = serviceRegistryDAO.renewNode(generatedId);
+            logger.info(updatedAt);
+        } catch (IllegalArgumentException e) {
+            logger.warn("HeartbeatService: node {} not found in registry, attempting re-registration", generatedId);
+            try {
+                generatedId = serviceRegistryDAO.registerNode();
+                logger.info("HeartbeatService: re-registered as node {}", generatedId);
+            } catch (Exception re) {
+                logger.warn("HeartbeatService: re-registration also failed", re);
+            }
+        } catch (Exception e) {
+            logger.warn("HeartbeatService: failed to renew heartbeat for node {}", generatedId, e);
+        }
     }
 }

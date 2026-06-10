@@ -25,7 +25,6 @@ export class SfeWorkOrderPriorityList extends BaseComponentController implements
     sfeWorkOrderPriorityListService: SfeWorkOrderPriorityListService;
     domain: SfeWorkOrderPriorityDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SfeWorkOrderPriority> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -42,8 +41,6 @@ export class SfeWorkOrderPriorityList extends BaseComponentController implements
 
         this.domain = sfeWorkOrderPriorityDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -54,7 +51,7 @@ export class SfeWorkOrderPriorityList extends BaseComponentController implements
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SfeWorkOrderPriority, SfeWorkOrderPriorityDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.sfeWorkOrderPriorityListService.getListGridColumns(this.vari[0]), 
+            this.sfeWorkOrderPriorityListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

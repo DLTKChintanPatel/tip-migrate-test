@@ -1,5 +1,5 @@
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -27,7 +27,7 @@ import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model
 })
 
 export class AuditTypeFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<AuditTypeFindFormEvent[]>();
     multiSelect: boolean = false;
     findFormData: AuditTypeFindFormDataType;
@@ -65,38 +65,38 @@ export class AuditTypeFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'auditTypeCode',
-                caption:   this.lang.AUDIT_TYPE,
+                caption:   this.lang()?.AUDIT_TYPE,
             },
             {
                 alignment: 'center',
                 dataField: 'typeDesc',
-                caption:   this.lang.DESCRIPTION,
+                caption:   this.lang()?.DESCRIPTION,
             },
             {
                 alignment: 'center',
                 dataField: 'typeRev',
-                caption:   this.lang.REVISION,
+                caption:   this.lang()?.REVISION,
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption:   this.lang.REVISED_BY,
+                caption:   this.lang()?.REVISED_BY,
             },
             {
                 alignment: 'center',
                 dataField: 'revDate',
                 dataType:  'date',
-                caption:   this.lang.DATE_REVISED,
+                caption:   this.lang()?.DATE_REVISED,
             },
             {
                 alignment: 'center',
                 dataField: 'typeAdmin',
-                caption:   this.lang.ADMINISTRATOR,
+                caption:   this.lang()?.ADMINISTRATOR,
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption:   this.lang()?.BUSINESS_UNIT,
             }
     ];
 
@@ -114,7 +114,7 @@ export class AuditTypeFindFormComponent implements OnInit {
 
         this.angularDataService.findAuditTypeList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
             } else {
                 this.gridInfo.gridData = data.auditTypeList;

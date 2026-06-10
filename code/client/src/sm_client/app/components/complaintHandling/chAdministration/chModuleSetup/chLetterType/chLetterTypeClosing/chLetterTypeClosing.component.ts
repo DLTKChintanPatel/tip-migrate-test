@@ -32,7 +32,6 @@ export class ChLetterTypeClosing extends ChLetterTypeCommonController implements
     domain: ChLetterTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     memoLoading: boolean;
     memoText: any;
 
@@ -46,8 +45,6 @@ export class ChLetterTypeClosing extends ChLetterTypeCommonController implements
         this.domain = chLetterTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         if (this.domain.loadClosingMemo) {
             this.loadAllMemoText();
         }
@@ -138,7 +135,7 @@ export class ChLetterTypeClosing extends ChLetterTypeCommonController implements
                 if (chMemoTextRequestDTO.mtsn != null && chMemoTextRequestDTO.mtsn != 0) {
                     this.chLetterTypeClosingService.getMemoText(chMemoTextRequestDTO).subscribe(data => {
                         if (data.message) {
-                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                            rej(this.lang()[data.message] ? this.lang()[data.message] : data.message);
                         } else {
                             res(data.memoHtml);
                         }

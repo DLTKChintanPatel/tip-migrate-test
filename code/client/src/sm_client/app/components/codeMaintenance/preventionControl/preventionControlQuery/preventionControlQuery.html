@@ -1,13 +1,12 @@
-<!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel"  attr.title ="{{vari[0].PREVENTION_CONTROL}}">{{vari[0].PREVENTION_CONTROL}}</label>
+                <label class="wrap-lablel"  attr.title ="{{lang().PREVENTION_CONTROL}}">{{lang().PREVENTION_CONTROL}}</label>
                 <input id='preventionControlQuery1' type="text" maxlength="30" class="form-control uppercase" [(ngModel)]="domain.queryData.preventionControl" name="none" autocomplete="off" >
             </div>
         </div>

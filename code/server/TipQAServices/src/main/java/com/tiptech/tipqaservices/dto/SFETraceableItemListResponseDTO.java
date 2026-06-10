@@ -16,6 +16,7 @@ import java.util.List;
 public class SFETraceableItemListResponseDTO extends BaseDTO {
 
     private List<SFETraceableItemDTO> list;
+    private long totalCount;
 
     public SFETraceableItemListResponseDTO () {
     }
@@ -28,4 +29,11 @@ public class SFETraceableItemListResponseDTO extends BaseDTO {
         this.list = list;
     }
 
+    public long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(long totalCount) {
+        this.totalCount = totalCount;
+    }
 }

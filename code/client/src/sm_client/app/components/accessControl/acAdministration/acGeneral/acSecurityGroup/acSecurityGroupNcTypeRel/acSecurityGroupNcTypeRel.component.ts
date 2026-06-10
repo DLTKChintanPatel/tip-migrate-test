@@ -78,10 +78,6 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
         this.newRec = 0;
         this.continueModel = [];
 
-        if (!this.vari) {
-            this.initLanguage();
-        }
-
         super.activate();
 
         var self = this;
@@ -99,7 +95,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
                     this.changeAccessType();
                 }
             } else {
-                let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
+                let warningMessage = self.lang().ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -160,7 +156,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
     }
 
     deleteSecurityGroupRelation() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -242,7 +238,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
     getListGridConfigs() {
         var self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
-        gridConfig.columns = self.acSecurityGroupNcTypeRelService.getListGridColumns(this.vari[0], this.userData);
+        gridConfig.columns = self.acSecurityGroupNcTypeRelService.getListGridColumns(this.lang(), this.userData);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -450,7 +446,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
                     params.secGrpToNcTypeRelList.push(secGrpToNcTypeRel);
                     params.isDeleting = false;
                 } else {
-                    let warningMessage = this.vari[0].DUPLICATE_NC_TYPE_REL_EXIST;
+                    let warningMessage = this.lang().DUPLICATE_NC_TYPE_REL_EXIST;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].gsecToNcTypePk == 0) {
                         this.setParamOnError();
@@ -460,7 +456,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
                 }
                 params.securityGroup = this.domain.currentSelectedRecord.securityGroup;
             } else {
-                let warningMessage = this.vari[0].ENTER_VALID_NC_TYPE;
+                let warningMessage = this.lang().ENTER_VALID_NC_TYPE;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 exists = true;
                 this.setParamOnError();
@@ -470,7 +466,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
             this.angularDataService.updateSecGrpToNcTypeRel(params).pipe(map(response => response.body )).subscribe(result => {
                 if (result.message) {
                     if (result.message == "ENTER_VALID_NC_TYPE") {
-                        let warningMessage = this.vari[0].ENTER_VALID_NC_TYPE;
+                        let warningMessage = this.lang().ENTER_VALID_NC_TYPE;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gsecToNcTypePk != 0) {
                             this.loadSecGrpToNcTypeRelationGridData();

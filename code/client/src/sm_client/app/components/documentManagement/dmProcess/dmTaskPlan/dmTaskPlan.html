@@ -1,13 +1,12 @@
-<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="NCTaskPlanParentId" class="white-bk">
         <div class="tipitem margin-betn-divs">
-            <tip-grid 
+            <tip-grid
                 #dmTaskPlanGrid
                 [gridContainer]="dmTaskPlanGridContainer"
-                [gridConfig]="dmTaskPlanGridConfig"
-                [lang]="vari[0]"
-                [results]="dmTaskPlanGridData"
+                [gridConfig]="dmTaskPlanGridConfig()"
+                [lang]="lang()"
+                [results]="dmTaskPlanGridData()"
                 [stateGenericName]="dmTaskPlanGridGenericName"
                 [gridHelper]="dmTaskPlanGridHelper"
                 [templates]="[
@@ -36,37 +35,39 @@
         <div class="tipitem margin-betn-divs">
             <div class="row">
                 <div class="slimAttachmentBar col-md-6 col-sm-12" id="dispTextArea">
-                    <div [attr.title]="vari[0].DISP_TASK_INSTR">
+                    <div [attr.title]="lang().DISP_TASK_INSTR">
                         <span>
-                        <label class="wrap-lablel" style="width:95px">{{vari[0].DISP_TASK_INSTR}}</label>
+                        <label class="wrap-lablel" style="width:95px">{{lang().DISP_TASK_INSTR}}</label>
                         <label (click)="openZoomMemoForm($event, taskElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
                         <dx-html-editor id='dmTaskPlanHTMLEditor1' #taskPlanComments
-                            [(value)]="taskPlanText"
+                            [value]="taskPlanText()"
+                            (onValueChanged)="taskPlanText.set($event.value)"
                             [readOnly]="disableTextArea()"
                             [height]="250"
                         ></dx-html-editor>
                         <tip-attachment-bar #taskInsAttachment
-                            [vari]="vari"
-                            [(settings)]="dispoTaskInsAttachSettings"
+                            [lang]="lang()"
+                            [settings]="dispoTaskInsAttachSettings()"
                             (saveAttachmentGrp)="saveTaskPlanAttachments($event)"
                         ></tip-attachment-bar>
                     </div>
                 </div>
                 <div class="slimAttachmentBar col-md-6 col-sm-12" id="resultsTextArea">
-                    <div [attr.title]="vari[0].RESULTS">
+                    <div [attr.title]="lang().RESULTS">
                         <span>
-                        <label class="wrap-lablel" style="width:95px">{{vari[0].RESULTS}}</label>
+                        <label class="wrap-lablel" style="width:95px">{{lang().RESULTS}}</label>
                         <label (click)="openZoomMemoForm($event, taskResultElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
                         <dx-html-editor id='dmTaskPlanHTMLEditor2' #resultsComments
-                            [(value)]="resultsText"
+                            [value]="resultsText()"
+                            (onValueChanged)="resultsText.set($event.value)"
                             [readOnly]="disableTextArea()"
                             [height]="250"
                         ></dx-html-editor>
                         <tip-attachment-bar #resultsAttachment
-                            [vari]="vari"
-                            [(settings)]="taskResultsAttachSettings"
+                            [lang]="lang()"
+                            [settings]="taskResultsAttachSettings()"
                             (saveAttachmentGrp)="saveResultAttachments($event)"
                         ></tip-attachment-bar>
                     </div>
@@ -77,25 +78,25 @@
         </div>
         <div class="fixed-footer-button">
            <div class="div-display-inline">
-                <button id='dmTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
+                <button id='dmTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable()" (click)="saveButtonClick()">{{lang().SAVE}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='dmTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" (click)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
+                <button id='dmTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" (click)="cancelAndNavBack()">{{lang().CANCEL}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='dmTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button" (click)="closeAndNavBack()">{{vari[0].CLOSE}}</button>
+                <button id='dmTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button" (click)="closeAndNavBack()">{{lang().CLOSE}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='dmTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button"  [disabled]="addDeleteDisable" (click)="openDmTaskCodeGrid()">{{vari[0].INSERT_TASK}}</button>
+                <button id='dmTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button"  [disabled]="addDeleteDisable()" (click)="openDmTaskCodeGrid()">{{lang().INSERT_TASK}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='dmTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="openTaskPlanTemplatesGrid()">{{vari[0].TASK_PLAN_TEMPLATES}}</button>
+                <button id='dmTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable()" (click)="openTaskPlanTemplatesGrid()">{{lang().TASK_PLAN_TEMPLATES}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='dmTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisabled()" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
+                <button id='dmTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisabled()" (click)="deleteTasks()">{{lang().DELETE_TASKS}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='dmTaskPlanButton6' class="btn btn-primary btn-md" type="button" name="button" [disabled]="completeDisabled()" (click)="completeOrReopenTasks()">{{vari[0].COMPLETE_REOPEN_TASKS}}</button>
+                <button id='dmTaskPlanButton6' class="btn btn-primary btn-md" type="button" name="button" [disabled]="completeDisabled()" (click)="completeOrReopenTasks()">{{lang().COMPLETE_REOPEN_TASKS}}</button>
             </div>
         </div>
     </div>
@@ -109,7 +110,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='dmTaskPlanButton7' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK" (click)="warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
+                <button id='dmTaskPlanButton7' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="lang().OK" (click)="warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ lang().OK }}</div></button>
             </div>
         </div>
     </div>
@@ -120,30 +121,31 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_TASK_CODES}}</h5>
+                <h5 class="modal-title text-center">{{lang().PLEASE_SELECT_TASK_CODES}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid 
+                                <tip-grid
                                     #dmTaskCodesGrid
                                     [gridContainer]="dmTaskCodesGridContainer"
-                                    [gridConfig]="dmTaskCodesGridConfig"
-                                    [lang]="vari[0]"
-                                    [results]="dmTaskCodesGridData"
+                                    [gridConfig]="dmTaskCodesGridConfig()"
+                                    [lang]="lang()"
+                                    [results]="dmTaskCodesGridData()"
                                 ></tip-grid>
                             </div>
                             <div class="col-sm-12">
                                 <dx-html-editor id='dmTaskPlanHTMLEditor3' #dmTaskCodeComments
-                                    [(value)]="dmTaskCodeText"
+                                    [value]="dmTaskCodeText()"
+                                    (onValueChanged)="dmTaskCodeText.set($event.value)"
                                     [readOnly]="true"
                                     [height]="250"
                                 ></dx-html-editor>
                                 <tip-attachment-bar #dmTaskPlanCode
-                                    [vari]="vari"
-                                    [(settings)]="dmTaskPlanCodeAttachSettings"
+                                    [lang]="lang()"
+                                    [settings]="dmTaskPlanCodeAttachSettings()"
                                 ></tip-attachment-bar>
                             </div>
                         </div>
@@ -162,7 +164,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
+                <h5 class="modal-title text-center">{{lang().PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
                 <div class="pull-right">
                     <button id='dmTaskPlanButton10' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
                     <button id='dmTaskPlanButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="insertTasksUsingTemplate()">Insert</button>
@@ -173,32 +175,33 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid 
+                                <tip-grid
                                     #taskPlanTemplateUpperGrid
                                     [gridContainer]="taskPlanTemplateUpperGridContainer"
-                                    [gridConfig]="taskPlanTemplateUpperGridConfig"
-                                    [lang]="vari[0]"
-                                    [results]="taskPlanTemplates"
+                                    [gridConfig]="taskPlanTemplateUpperGridConfig()"
+                                    [lang]="lang()"
+                                    [results]="taskPlanTemplates()"
                                 ></tip-grid>
                              </div>
                             <div class="col-sm-12">
-                                <tip-grid 
+                                <tip-grid
                                     #taskPlanTemplateLowerGrid
                                     [gridContainer]="taskPlanTemplateLowerGridContainer"
-                                    [gridConfig]="taskPlanTemplateLowerGridConfig"
-                                    [lang]="vari[0]"
-                                    [results]="taskPlanTemplateLower"
+                                    [gridConfig]="taskPlanTemplateLowerGridConfig()"
+                                    [lang]="lang()"
+                                    [results]="taskPlanTemplateLower()"
                                 ></tip-grid>
                             </div>
                             <div class="col-sm-12">
                                 <dx-html-editor id='dmTaskPlanHTMLEditor4' #dmTaskTemplateComments
-                                    [(value)]="dmTaskTemplateCodeText"
+                                    [value]="dmTaskTemplateCodeText()"
+                                    (onValueChanged)="dmTaskTemplateCodeText.set($event.value)"
                                     [readOnly]="true"
                                     [height]="250"
                                 ></dx-html-editor>
                                 <tip-attachment-bar #dmTaskTemplateCodeAttachment
-                                    [vari]="vari"
-                                    [(settings)]="dmTaskTemplateCodeAttachSettings"
+                                    [lang]="lang()"
+                                    [settings]="dmTaskTemplateCodeAttachSettings()"
                                 ></tip-attachment-bar>
                             </div>
                         </div>
@@ -212,15 +215,15 @@
 <div class="modal" id="warnOnEmptyComment" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
     <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
         <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" [attr.title]="vari[0].warningMessage + ' ' + vari[0].DO_YOU_WISH_TO_CONTINUE">
+            <div class="modal-body" style="font-size:16px;" [attr.title]="lang().warningMessage + ' ' + lang().DO_YOU_WISH_TO_CONTINUE">
                 {{warningMessage}}
                 <br/>
-                {{vari[0].DO_YOU_WISH_TO_CONTINUE}}
+                {{lang().DO_YOU_WISH_TO_CONTINUE}}
                 <br/>
             </div>
             <div class="modal-footer">
-                <button id='dmTaskPlanButton12' class="btn btn-primary" type="button" data-dismiss="modal" (click)="saveTaskPlans(true)" [attr.title]="vari[0].YES"><div class="fixed-length" style="width: 35px;">{{vari[0].YES}}</div></button>
-                <button id='dmTaskPlanButton13' class="btn btn-primary" type="button" data-dismiss="modal" [attr.title]="vari[0].NO"><div class="fixed-length" style="width: 35px;">{{vari[0].NO}}</div></button>
+                <button id='dmTaskPlanButton12' class="btn btn-primary" type="button" data-dismiss="modal" (click)="saveTaskPlans(true)" [attr.title]="lang().YES"><div class="fixed-length" style="width: 35px;">{{lang().YES}}</div></button>
+                <button id='dmTaskPlanButton13' class="btn btn-primary" type="button" data-dismiss="modal" [attr.title]="lang().NO"><div class="fixed-length" style="width: 35px;">{{lang().NO}}</div></button>
             </div>
         </div>
     </div>
@@ -265,7 +268,7 @@
     </div>
 </ng-template>
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
 
-<tip-dm-task-code-find-form *ngIf="dmTaskCodeFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="dmTaskCodeFindFormGridClickOK($event)"></tip-dm-task-code-find-form>
-<tip-task-plan-common *ngIf="taskPlanCommon.componentLoaded" (onReasonDateExtendedModalClosed)="reasonDateExtendedModalClosed($event)"></tip-task-plan-common>
+<tip-dm-task-code-find-form *ngIf="dmTaskCodeFindForm.componentLoaded" [lang]="lang()" (onOkClicked)="dmTaskCodeFindFormGridClickOK($event)"></tip-dm-task-code-find-form>
+<tip-task-plan-common *ngIf="taskPlanCommon.componentLoaded" [lang]="lang()" (onReasonDateExtendedModalClosed)="reasonDateExtendedModalClosed($event)"></tip-task-plan-common>

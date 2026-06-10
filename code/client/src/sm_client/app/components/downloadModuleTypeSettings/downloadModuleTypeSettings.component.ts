@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit, ViewChild } from "@angular/core";
+import { Component, ElementRef, OnInit, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { getVariMessage } from '../../utils/tipUtils';
@@ -26,7 +26,7 @@ type KeyValueType = {
     ]
 })
 export class DownloadModuleTypeSettingsComponent implements OnInit {
-    @Input() lang: any;
+    lang = input<any>();
     type: string;
     module: string;
     recordBu: string;
@@ -99,13 +99,13 @@ export class DownloadModuleTypeSettingsComponent implements OnInit {
     getExportOptions(): KeyValueType[] {
         return [
             {
-                "displayValue": getVariMessage([this.lang], 'CURRENT_BUSINESS_UNIT'),
+                "displayValue": getVariMessage(this.lang(), 'CURRENT_BUSINESS_UNIT'),
                 "displayKey": 'C'
             },
             {
                 "displayValue": (this.module == "AC_BU" || this.module == "AC_GLOBAL") ? 
-                    getVariMessage([this.lang], 'ALL_BUSINESS_UNITS') 
-                    :getVariMessage([this.lang], 'ALL_MATCHING_BUSINESS_UNIT'),
+                    getVariMessage(this.lang(), 'ALL_BUSINESS_UNITS') 
+                    :getVariMessage(this.lang(), 'ALL_MATCHING_BUSINESS_UNIT'),
                 "displayKey": 'A'
             }
     ];

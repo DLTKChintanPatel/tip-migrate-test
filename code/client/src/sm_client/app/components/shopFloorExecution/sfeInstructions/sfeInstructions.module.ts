@@ -12,7 +12,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // 
 // MIGRATION: State import disabled
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipZoomZoomImageModule } from "src/sm_client/app/components/common/tipZoomZoomImage/tipZoomZoomImage.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -24,7 +24,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         TipTrimSpaceModule,
         TipAttachmentBarModule,
-        TipQaUiModule,
+        TipQaUiSignalComponent,
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
         TipZoomZoomImageModule,

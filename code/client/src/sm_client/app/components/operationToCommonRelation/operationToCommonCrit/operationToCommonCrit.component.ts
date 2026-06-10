@@ -152,7 +152,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
     getOperationToCommonCritGridConfig() {
         const self = this;
         let gridConfig = GridComponent.getGridDefaultConfig<OperationCodeToCommonCriteriaResponseDTO>(this.operationToCommonCritListGridContainer)
-        gridConfig['columns'] = this.operationToCommonCritService.getOperationToCommonCritListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.operationToCommonCritService.getOperationToCommonCritListGridColumns(this.lang());
         gridConfig['paging'] = {
             "pageSize": 10
         };
@@ -302,7 +302,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         if (this.domain.operationToCriteriaCurrentRecord.criteriaCode) {
             this.saveOperationToCommonCrit(this.domain.operationToCriteriaCurrentRecord);
         } else {
-            this.warningMessage = this.vari[0].INVALID_CRITERIA_CODE;
+            this.warningMessage = this.lang().INVALID_CRITERIA_CODE;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -324,13 +324,13 @@ export class OperationToCommonCrit extends BaseComponentController implements On
                     this.warningMessage = this.getVariMessage("PLEASE_ENTER_VALID_OPERATION");
                     row.criteriaCode = "";
                 } else if (data.message == "RELATION_EXIST") {
-                    this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                    this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
                     row.criteriaCode = "";
                 } else if (data.message == "PLEASE_ENTER_VALID_CRITERIA") {
-                    this.warningMessage = this.vari[0].INVALID_CRITERIA_CODE;
+                    this.warningMessage = this.lang().INVALID_CRITERIA_CODE;
                     row.criteriaCode = "";
                 } else if (data.message == "PLEASE_ENTER_VALID_WAREHOUSE") {
-                    this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_WAREHOUSE;
+                    this.warningMessage = this.lang().PLEASE_ENTER_VALID_WAREHOUSE;
                     row.warehouse = "";
                 } else  {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -363,7 +363,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOperationToCommonCritData();

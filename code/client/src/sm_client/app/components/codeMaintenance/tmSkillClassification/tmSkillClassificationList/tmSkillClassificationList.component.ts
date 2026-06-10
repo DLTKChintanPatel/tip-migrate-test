@@ -26,7 +26,6 @@ export class TmSkillClassificationList extends BaseComponentController implement
     tmSkillClassificationListService: TmSkillClassificationListService;
     domain: TmSkillClassificationDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -42,8 +41,6 @@ export class TmSkillClassificationList extends BaseComponentController implement
 
         this.domain = tmSkillClassificationDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -53,7 +50,7 @@ export class TmSkillClassificationList extends BaseComponentController implement
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GInspSkillClass, TmSkillClassificationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.tmSkillClassificationListService.getListGridColumns(this.vari[0]), 
+            this.tmSkillClassificationListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

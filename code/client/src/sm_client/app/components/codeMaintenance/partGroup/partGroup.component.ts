@@ -27,7 +27,6 @@ import { FormsModule } from '@angular/forms';
 export class PartGroup extends PartGroupCommonController implements OnInit, OnDestroy{
     partGroupService: PartGroupService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -42,8 +41,6 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.partGroupService = partGroupService;
-        this.vari = this.angularDataService.returnLanguage();
-
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, (event) => {
             this.createNewSegment();
         })
@@ -52,9 +49,6 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
             this.cancelData();
         })
 
-        if ( !this.vari ) {
-            this.initLanguage();
-        }
         this.validateUnAuthorizedAccess("MDfrmPartGroup953", "NOT_AUTHORIZED");
 
         if (this.userData.menuAccessMap.MDfrmPartGroup953.accessType == "E") {
@@ -64,9 +58,7 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
         }
 
         let self = this;
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.angularDataService.returnLanguage();
-        });
+        
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
@@ -112,8 +104,8 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].PART_GROUP);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().PART_GROUP);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -142,8 +134,8 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
                         params.partGroupRecord.RStatus = "I";
                     }
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].PART_GROUP);
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.lang().PART_GROUP);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();

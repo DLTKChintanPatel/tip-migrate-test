@@ -39,6 +39,9 @@
     <property name="addedReceiverQty" type="big_decimal">
       <column name="ADDED_RECEIVER_QTY" precision="14" scale="4" />
     </property>
+    <property name="lotQty" type="big_decimal">
+      <column name="LOT_QTY" precision="14" scale="4" default="0" />
+    </property>
     <property name="releaseNum" type="java.lang.Long">
       <column name="RELEASE_NUM" precision="10" scale="0" />
     </property>

@@ -89,7 +89,7 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
                 self.acSecurityGroupComponent.saveSecurityGroup(self.domain.currentSelectedRecord);
                 this.changeAccessType();
             } else {
-                let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
+                let warningMessage = self.lang().ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -200,7 +200,7 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
     getListGridConfigs() {
         var self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
-        gridConfig.columns = self.acSecurityGroupCmTypeRelService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.acSecurityGroupCmTypeRelService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

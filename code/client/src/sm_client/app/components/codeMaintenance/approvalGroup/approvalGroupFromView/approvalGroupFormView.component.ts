@@ -11,6 +11,7 @@ import { ApprovalGroupCommonController } from "../approvalGroupCommon.controller
 import { ApprovalGroupFormViewService } from "./approvalGroupFormView.service";
 import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGroup.model";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 
 @Component({
     selector: 'approval-group-form-view',
@@ -19,7 +20,8 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipTrueFalseValueDirective
     ]
 })
 export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy {
@@ -34,10 +36,6 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
     ngOnInit(): void {
         super.onInit();
         this.onConstructor();
-
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.angularDataService.returnLanguage();
-        })
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.loadData();
@@ -129,7 +127,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
     saveFormData() {
         if (!this.segmentRecord.approvalGroup || isNullOrEmpty(this.segmentRecord.approvalGroup)) {
             // TODO: Fix hlog usage - $log.info( "Approval Group name cannot be null, blank or numeric" );
-            let warningMessage = this.vari[0].INCORRECTLY_NAMED_APPR_GROUP;
+            let warningMessage = this.lang().INCORRECTLY_NAMED_APPR_GROUP;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.saveRecord(this.segmentRecord).then( () => {
@@ -192,7 +190,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((!this.domain.saveDataDisable || this.domain.relationDataEdited) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SampleAdjustListService } from './sampleAdjustList.service';
@@ -26,8 +26,8 @@ export class SampleAdjustList extends BaseComponentController implements OnInit,
     sampleAdjustListService: SampleAdjustListService;
     domain: SampleAdjustDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
+    refreshDataSource = signal<number>(0);
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(sampleAdjustListService: SampleAdjustListService, angularDataService: AngularDataService,
@@ -42,8 +42,6 @@ export class SampleAdjustList extends BaseComponentController implements OnInit,
 
         this.domain = sampleAdjustDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -53,8 +51,9 @@ export class SampleAdjustList extends BaseComponentController implements OnInit,
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GAutoLevelDTO, SampleAdjustDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.sampleAdjustListService.getListGridColumns(this.vari[0]),
+            this.sampleAdjustListService.getListGridColumns(this.lang()),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+        this.refreshDataSource.update(val => val + 1);
     }
 
     ngOnDestroy(): void {

@@ -15,9 +15,9 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.net.InetAddress;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.Objects;
 import java.util.concurrent.ScheduledExecutorService;
 
@@ -32,7 +32,7 @@ import org.springframework.stereotype.Service;
 public class AgentLogPurgeExecutor implements Runnable {
     private final static Logger logger = LogManager.getLogger(AgentLogPurgeExecutor.class);
 
-    private static Map<String, Boolean> mapForPurgeLogAgent = new HashMap<>();
+    private static final ConcurrentHashMap<String, Boolean> mapForPurgeLogAgent = new ConcurrentHashMap<>();
     
     @Autowired
     private DateUtils dateUtils;
@@ -103,7 +103,7 @@ public class AgentLogPurgeExecutor implements Runnable {
         }
 
         //clear map
-        mapForPurgeLogAgent = new HashMap<>();
+        mapForPurgeLogAgent.clear();
     }   
     
     public static Long getNoOfDaysToPurgeLog (AgentInfoDTO agent){

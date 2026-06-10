@@ -1,8 +1,8 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="{{lang.FIND_ASSET_STATUS}}" >
+<find-form [lang]="lang()"  modalTitle="{{lang()?.FIND_ASSET_STATUS}}" >
 
     <div query (keyup)="$event.keyCode == 13 && findAssetStatus()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="clickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="findAssetStatus()" >
         </find-form-button-row>
         <br>
@@ -10,7 +10,7 @@
         <div id="findAssetStatusQuery" class="tabcontent white-bk" style="display: block;">
             <div class="row">
                 <div class="col-sm-4">
-                    <label for="AssetStatus">{{lang.ASSET_STATUS}}</label>
+                    <label for="AssetStatus">{{lang()?.ASSET_STATUS}}</label>
                 </div>
                 <div class="col-sm-8 input-group add-on">
                     <input id='assetStatusFindForm1' type="text" maxlength="3" class="form-control input-sm " list="assetStatusCategoryMRUList"
@@ -19,7 +19,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-4">
-                    <label for="AssetStatus">{{lang.DESCRIPTION}}</label>
+                    <label for="AssetStatus">{{lang()?.DESCRIPTION}}</label>
                 </div>
                 <div class="col-sm-8 input-group add-on">
                     <input id='assetStatusFindForm2' type="text" maxlength="40" class="form-control input-sm " [(ngModel)]="findFormData.statusDesc"  name="none" autocomplete="off"/>
@@ -30,10 +30,10 @@
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && assetStatusGridClickOK()">
-        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+        <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
             (onOkClicked)="assetStatusGridClickOK()">
         </find-form-button-row>
-        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-grid [lang]="lang()" [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
         <!-- <find-form-text-attachment></find-form-text-attachment>-->
     </div>
 

@@ -39,7 +39,6 @@ export class ChVoidComplaintFormView extends BaseComponentController {
     navigationService: NavigationService;
     newChVoidComplaintRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
     partNumberMRUValues: string[];
     commentsAttachSettings?: TipAttachmentSettings;
@@ -146,7 +145,7 @@ export class ChVoidComplaintFormView extends BaseComponentController {
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -172,8 +171,18 @@ export class ChVoidComplaintFormView extends BaseComponentController {
     }
 
     updateDmWhereUsedList(): void {
-        this.attachmentBarComponent.settings.prevAttachGrp = this.attachmentBarComponent.settings.attachmentGrp;
-        this.attachmentBarComponent.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentBarComponent]);
+        const settings = this.attachmentBarComponent.settings();
+        this.commentsAttachSettings = {
+            ...settings,
+            prevAttachGrp: settings.attachmentGrp,
+            attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentsAttachSettings],
+            this.attachmentBarComponent.attachmentService,
+            this.attachmentBarComponent.lang()
+        );
     }
 }

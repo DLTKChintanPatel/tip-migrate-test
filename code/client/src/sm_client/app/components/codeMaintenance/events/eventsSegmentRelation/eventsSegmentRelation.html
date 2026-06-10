@@ -11,7 +11,7 @@
                               [templates]="[
                               {templateName: 'relatedPNViewTemplate', template: relatedPNViewTemplate},
                               ]"
-                [lang]= "vari[0]">
+                [lang]= "lang()">
             </tip-grid>
         </div>
     </div>
@@ -22,12 +22,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header text-center">
-                <h4 class="modal-title">{{vari[0].RELATED_PART_NUMBERS}}</h4>
+                <h4 class="modal-title">{{lang().RELATED_PART_NUMBERS}}</h4>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <button id='eventsSegmentRelationButton1' type="button" class="btn btn-primary pull-right" data-dismiss="modal" [attr.title]="vari[0].OK">{{vari[0].OK}}</button>
+                        <button id='eventsSegmentRelationButton1' type="button" class="btn btn-primary pull-right" data-dismiss="modal" [attr.title]="lang().OK">{{lang().OK}}</button>
                     </div>
                 </div>
                 <div class="row">
@@ -38,7 +38,7 @@
                             [results]="eventSegmentRelPartsList"
                             [stateGenericName]="eventSegmentRelPartsListGenericName"
                             [gridHelper]="partRelationGridHelper"
-                            [lang]="vari[0]">
+                            [lang]="lang()">
                         </tip-grid>
                     </div>
                 </div>

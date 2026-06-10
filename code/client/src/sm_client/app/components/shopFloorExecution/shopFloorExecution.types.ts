@@ -35,23 +35,18 @@ import { TipSfeQueryBuilderModuleType } from "src/sm_client/app/components/tipBa
 import { TCMAllocationStatusDTO } from "src/sm_client/app/common/dataservice/dto/tcmAllocationStatusDTO.model";
 import { TestInspectCreateSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/testInspectCreateSetupResponseDTO.model";
 import { TcmInventory } from "src/sm_client/app/common/dataservice/domain/tcmInventory.model";
+import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 
 export type SfeListInfo<T> = {
     "queryType"?: TipSfeQueryBuilderModuleType,
     "query"?: string,
-    "recordIndex"?: number
-    "gridController"?: GRID_CONTAINERS_GENERIC_NAMES | string,
     "gridConfig"?: TipGridConfig<T>,    
     "gridData"?: T[],   
     "gridContainer"?: string,
-    "gridResults"?: T[],    
-    "selectedListRow"?: T,
     "genericName"?: GRID_CONTAINERS_GENERIC_NAMES,
     "showRouteOperations"?: boolean,
-    "lastQuery"?: QueryRequestDTO,
+    "lastQuery"?: QueryBuilderQueryType,
     "gridHelper"?: GridHelper,
-    "mapSource"?: DataSource,
-    "gridColumns"?: TipGridColumn[],
     "woBatches"?: WorkOrderOperationStepBatchDTO[],
     "sfeMaterialAllocationList"?: SfeMaterialAllocationDTO[],
     "intervals"?: Subscription[]
@@ -138,6 +133,8 @@ export type SfeTipQaUiElement = Omit<TipQaUiElement, "subElements"> & {
     subElements?: SfeTipQaUiElement[];
     machineEventName?: string;
     acceptPolingValueEventName?: string;
+    lastTypedValue?: string;  // Stores last typed value from ngChangeEvent, survives customElementData.set({}) resets
+    currentValue?: string;    // Bound directly by [(ngModel)] in the embedded template, always reflects what user typed
 }
 
 export type TransactMaterialGridData = SnTransactMaterialGridDataDTO & GLotTransactMaterialGridDataDTO & {

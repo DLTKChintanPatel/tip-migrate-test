@@ -521,9 +521,20 @@ public class RiTransactDAO extends BaseDAO {
             riTransact.setRiTransactSn(zNext.getNextId());
             riTransact.setRevision(1L);
         } else {
-            long rev = riTransact.getRevision();
-            rev++;
-            riTransact.setRevision(rev);
+            // For updates, fetch the current revision from the database to avoid duplicate history records
+            // when the same object is saved multiple times (e.g., during initiation getRiCriteriaList called twice)
+            RiTransact existingTransact = getRiTransactByTransactSn(session, riTransact.getBusinessUnit(), riTransact.getRiTransactSn());
+            if (existingTransact != null) {
+                // Use the revision from the database, not from the object passed in
+                long rev = existingTransact.getRevision();
+                rev++;
+                riTransact.setRevision(rev);
+            } else {
+                // Fallback: if not found in database, use the revision from the object
+                long rev = riTransact.getRevision();
+                rev++;
+                riTransact.setRevision(rev);
+            }
         }
         riTransact.setDateTransact(utilDAO.getCurrentUTCDate());
         session.flush();

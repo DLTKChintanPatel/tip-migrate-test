@@ -3,7 +3,7 @@
     <div class="row ">
         <div class="col-md-8 col-xs-12">
             <button id='programToPlanApprovalRelationFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()"
-            (click)="insertMultiplePlanApprRel()">{{vari[0].INSERT_MULTIPLE}}</button>
+            (click)="insertMultiplePlanApprRel()">{{lang().INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
@@ -38,7 +38,7 @@
                     {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
                     {templateName: 'loginIdEditTemplate', template: loginIdEditTemplate},
                 ]"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>
@@ -65,4 +65,4 @@
     </div>
 </ng-template>
 
-<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormOkClicked($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormOkClicked($event)"></tip-login-id-find-form>

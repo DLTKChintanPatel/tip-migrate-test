@@ -10,7 +10,7 @@
         </div>
         <div class="row">
             <div class="col-md-4 col-xs-6">
-                <label class="pull-right">{{vari[0].SEQUENCE_NUMBER}}</label>
+                <label class="pull-right">{{lang().SEQUENCE_NUMBER}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
                 <input id="sequenceNum" type="number" class="form-control" [(ngModel)]="sequenceNumber">
@@ -18,4 +18,4 @@
         </div>
     </div>
 </div>
-<tip-download-file [vari]="vari[0]"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>

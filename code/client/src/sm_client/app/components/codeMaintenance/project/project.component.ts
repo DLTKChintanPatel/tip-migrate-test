@@ -26,7 +26,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 export class Project extends ProjectCommonController implements OnInit, OnDestroy  {
     projectService: ProjectService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -38,8 +37,6 @@ export class Project extends ProjectCommonController implements OnInit, OnDestro
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.projectService = projectService;
-        this.vari = this.angularDataService.returnLanguage();
-
         this.domain.screenReadOnly = true;
         this.validateUnAuthorizedAccess("MDfrmProject953", "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap["MDfrmProject953"].accessType == 'E') {
@@ -53,9 +50,7 @@ export class Project extends ProjectCommonController implements OnInit, OnDestro
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     prevRecord() {
@@ -119,7 +114,7 @@ export class Project extends ProjectCommonController implements OnInit, OnDestro
     }
 
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecord();
@@ -153,7 +148,7 @@ export class Project extends ProjectCommonController implements OnInit, OnDestro
         this.projectService.saveOrUpdateRecord(params).subscribe(data => {
             if (data.message) {
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
@@ -200,7 +195,7 @@ export class Project extends ProjectCommonController implements OnInit, OnDestro
     }
 
     openSaveCancelWarningModal() {
-        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+        this.warningMessage = this.lang().SAVE_DATA_WARNING;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
@@ -211,7 +206,7 @@ export class Project extends ProjectCommonController implements OnInit, OnDestro
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

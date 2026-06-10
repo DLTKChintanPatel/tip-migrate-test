@@ -1,5 +1,5 @@
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,7 +30,7 @@ import {GWorkOrderType} from "src/sm_client/app/common/dataservice/domain/gWorkO
 })
 
 export class WorkOrderTypeFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<GWorkOrderType[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -68,17 +68,17 @@ export class WorkOrderTypeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'workOrderType',
-                "caption":   this.lang.WORK_ORDER_TYPE
+                "caption":   this.lang()?.WORK_ORDER_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrderTypeDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             },
             {
                 "alignment":          'center',
                 "dataField":          'autoAssignSerialNumbers',
-                "caption":            this.lang.AUTO_ASSIGN_SERIAL_NUMBERS,
+                "caption":            this.lang()?.AUTO_ASSIGN_SERIAL_NUMBERS,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.autoAssignSerialNumbers == 'T' || data.autoAssignSerialNumbers == true) ? true : false;
                     return cellvalue;
@@ -87,7 +87,7 @@ export class WorkOrderTypeFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'suppressAutoCreateTc',
-                "caption":            this.lang.SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE,
+                "caption":            this.lang()?.SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.suppressAutoCreateTc == 'T' || data.suppressAutoCreateTc == true) ? true : false;
                     return cellvalue;
@@ -96,7 +96,7 @@ export class WorkOrderTypeFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'updateUidOnReassign',
-                "caption":            this.lang.UPDATE_UID_ON_REASSIGN,
+                "caption":            this.lang()?.UPDATE_UID_ON_REASSIGN,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.updateUidOnReassign == 'T' || data.updateUidOnReassign == true) ? true : false;
                     return cellvalue;
@@ -105,7 +105,7 @@ export class WorkOrderTypeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             }
         ];
 
@@ -127,7 +127,7 @@ export class WorkOrderTypeFindFormComponent implements OnInit {
 
         this.angularDataService.getWorkOrderTypeFindFormList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.workRecordList;

@@ -342,7 +342,7 @@ class LookupControllerPaginationTest extends BaseControllerTest {
             response.setTotalCount(30L);
             // Removed setReceiverList() - method does not exist
 
-            when(lookupService.getReceiverListWithPagination(any(FindFormReceiverRequestDTO.class)))
+            when(lookupService.getReceiverListWithPaginationOptimized(any(FindFormReceiverRequestDTO.class)))
                 .thenReturn(response);
 
             // Act & Assert
@@ -352,7 +352,7 @@ class LookupControllerPaginationTest extends BaseControllerTest {
                     .andExpect(status().isOk());
                     // Removed jsonPath validation - controller returns String error message instead of JSON object
 
-            verify(lookupService).getReceiverListWithPagination(any(FindFormReceiverRequestDTO.class));
+            verify(lookupService).getReceiverListWithPaginationOptimized(any(FindFormReceiverRequestDTO.class));
         }
     }
 

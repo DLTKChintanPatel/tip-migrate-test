@@ -22,7 +22,6 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
     domain: TmSetupDomain;
     validationTypes: string[];
     testInfoTypes: string[];
-    vari: any;
     warningMessage: any;
     constructor(tmSetupValidationService: TmSetupValidationService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService, protected router: Router) {
     super('tmSetupValidation', tmSetupDomain, tipSharedService, router);
@@ -35,12 +34,6 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
         super.onInit();
         this.validationTypes = [ 'O', 'L', 'V', 'N', 'D' ];
         this.testInfoTypes = [ 'N', 'M', 'P' ];
-
-        if ( !this.vari ) {
-            this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-                this.vari = this.angularDataService.returnLanguage();
-            });
-        }
         
         // Subscribe to record change events to ensure UI updates
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {

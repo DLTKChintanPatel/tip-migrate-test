@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.test.BaseDAOTest;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -34,11 +35,17 @@ class GDashboardApprovalGroupUsersDAOTest extends BaseDAOTest {
     void setUp() {
         // Initialize ConnectionStats.USED_DATABASE to prevent NullPointerException
         ConnectionStats.USED_DATABASE = ConnectionStats.SUPPORTED_DATABASES.ORACLE;
-        
+
         lenient().when(session.createNativeQuery(anyString())).thenReturn((NativeQuery) nativeQuery);
         lenient().when(nativeQuery.setParameter(anyString(), any())).thenReturn(nativeQuery);
         lenient().when(nativeQuery.setParameterList(anyString(), any(List.class))).thenReturn(nativeQuery);
         lenient().when(nativeQuery.list()).thenReturn(Arrays.asList());
+    }
+
+    @AfterEach
+    void tearDown() {
+        // Reset ConnectionStats to ORACLE to prevent test pollution
+        ConnectionStats.USED_DATABASE = ConnectionStats.SUPPORTED_DATABASES.ORACLE;
     }
 
     @Nested

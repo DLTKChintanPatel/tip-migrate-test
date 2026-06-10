@@ -4,19 +4,19 @@
         <div class="row ">
             <div class="col-md-4">
                 <div class="pull-right">
-                    <button id='inspectionLevelLotQtyRelButton1' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.currentSelectedRecord || isEmptyObject(domain.currentSelectedRecord) || domain.relationDataEdited || domain.isScreenReadOnly || domain.currentSelectedRecord.tipDefault == 'T')"
+                    <button id='inspectionLevelLotQtyRelButton1' class="btn" attr.title="{{lang().NEW}}" [disabled]="(!domain.currentSelectedRecord || isEmptyObject(domain.currentSelectedRecord) || domain.relationDataEdited || domain.isScreenReadOnly || domain.currentSelectedRecord.tipDefault == 'T')"
                         (click)="createNew()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button id='inspectionLevelLotQtyRelButton2' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!currentSelectedRecord || isEmptyObject(currentSelectedRecord) || domain.relationDataEdited || domain.isScreenReadOnly || currentSelectedRecord.tipDefault == 'T' || domain.inspectionLevelLotQtyRelGridData.length == 0)"
+                    <button id='inspectionLevelLotQtyRelButton2' class="btn" attr.title="{{lang().DELETE}}" [disabled]="(!currentSelectedRecord || isEmptyObject(currentSelectedRecord) || domain.relationDataEdited || domain.isScreenReadOnly || currentSelectedRecord.tipDefault == 'T' || domain.inspectionLevelLotQtyRelGridData.length == 0)"
                         (click)="openDeleteConfirmationModal()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button id='inspectionLevelLotQtyRelButton3' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!domain.relationDataEdited || domain.isScreenReadOnly"
+                    <button id='inspectionLevelLotQtyRelButton3' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!domain.relationDataEdited || domain.isScreenReadOnly"
                         (click)="saveInspectionLevelToLotQtyRel()">
                         <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button id='inspectionLevelLotQtyRelButton4' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!domain.relationDataEdited || domain.isScreenReadOnly"
+                    <button id='inspectionLevelLotQtyRelButton4' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!domain.relationDataEdited || domain.isScreenReadOnly"
                         (click)="rowCancelChanges()">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>
@@ -30,7 +30,7 @@
                     [gridConfig]="inspectionLevelLotQtyRelListGridConfig" 
                     [results]="originalGridData"
                     [stateGenericName]="inspectionLevelLotQtyRelListGenericName"
-                    [lang]="vari[0]"
+                    [lang]="lang()"
                     [gridHelper]="gridHelper"
                 >
                 </tip-grid>

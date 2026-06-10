@@ -25,7 +25,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class QualitativeIndicator extends BaseComponentController implements OnInit, OnDestroy{
     qualitativeIndicatorService: QualitativeIndicatorService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: QualitativeIndicatorDomain;
     messageDialogBoxService: MessageDialogBoxService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -40,7 +39,6 @@ export class QualitativeIndicator extends BaseComponentController implements OnI
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.qualitativeIndicatorService = qualitativeIndicatorService;
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {
@@ -53,8 +51,8 @@ export class QualitativeIndicator extends BaseComponentController implements OnI
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].QUALITATIVE_INDICATOR);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().QUALITATIVE_INDICATOR);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -87,7 +85,7 @@ export class QualitativeIndicator extends BaseComponentController implements OnI
             .subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].QUALITATIVE_CODE);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().QUALITATIVE_CODE);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();

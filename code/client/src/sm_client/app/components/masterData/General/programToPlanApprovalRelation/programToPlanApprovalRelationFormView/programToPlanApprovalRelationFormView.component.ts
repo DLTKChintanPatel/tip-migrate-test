@@ -43,7 +43,6 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
     domain: ProgramToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     multiSelectFormViewFindForm: boolean;
     relationDataEdited: boolean;
     programToPlanApprovalRelGridConfig: TipGridConfig<GdProgramToLoginDTO>;
@@ -112,7 +111,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.programToPlanApprovalRelGridContainer);
-        gridConfig.columns = this.programToPlanApprovalRelationFormViewService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.programToPlanApprovalRelationFormViewService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -195,7 +194,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -211,7 +210,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
         };
         this.programToPlanApprovalRelationFormViewService.deleteGdProgramToLogin(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
@@ -285,7 +284,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
                     };
                     params.gdProgramToLoginList.push(loginIdRelation);
                 } else {
-                    let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_PROGRAM_TO_APPROVAL_RELATION);
+                    let warningMessage = this.getVariMessage(this.lang().DUPLICATE_PROGRAM_TO_APPROVAL_RELATION);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     if (!this.relationNewRecord) {
                         this.multiSelectFormViewFindForm = false;
@@ -294,7 +293,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
                 }
             } else {
                 exists = true;
-                let warningMessage = this.getVariMessage(this.vari[0].ENTER_VALID_LOGIN_ID);
+                let warningMessage = this.getVariMessage(this.lang().ENTER_VALID_LOGIN_ID);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
                     .then(() => {
                         this.focusGridLoginIdField();
@@ -317,7 +316,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
             params.queryLbu = this.domain.queryData.usingChildren;
             this.programToPlanApprovalRelationFormViewService.saveUpdateGdProgramToLogin(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     if (data.message == "ENTER_VALID_LOGIN_ID") {
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
                             .then(() => {
@@ -462,7 +461,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

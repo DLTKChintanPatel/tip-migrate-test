@@ -9,7 +9,7 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{ vari[0].INACTIVE_ASSETS}}</h4>
+            <h4>{{ lang().INACTIVE_ASSETS}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
@@ -21,10 +21,10 @@
         <div class="col-sm-6">
             <div class="col-md-12">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" attr.title="{{vari[0].DATE_CREATED}}">{{vari[0].DATE_REVISED}}</legend>
+                    <legend class="scheduler-border" attr.title="{{lang().DATE_CREATED}}">{{lang().DATE_REVISED}}</legend>
                     <div class="row">
                         <div class="col-md-6">
-                            <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                            <label class="wrap-lablel" attr.title="{{lang().FROM}}">{{lang().FROM}}</label>
                             <tip-date-field  
                                 [elementId]="'inactiveAssetsDateCreatedFromId'"
                                 [inputId]="'inactiveAssetsDateCreatedFromInputId'"
@@ -32,11 +32,11 @@
                                 min="1900-01-01"
                                 max="9999-12-31"
                                 [(value)]="record.dateCreatedFrom"
-                                (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Revised_or_Date_Reviewed', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:0')" >
+                                (onFocusIn)="helpModalListener(lang().FROM, 'Date_Revised_or_Date_Reviewed', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:0')" >
                             </tip-date-field>
                         </div>
                         <div class="col-md-6">
-                            <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                            <label class="wrap-lablel" attr.title="{{lang().TO}}">{{lang().TO}}</label>
                             <tip-date-field  
                                 [elementId]="'inactiveAssetsDateCreatedToId'"
                                 [inputId]="'inactiveAssetsDateCreatedToInputId'"
@@ -44,7 +44,7 @@
                                 min="1900-01-01"
                                 max="9999-12-31"
                                 [(value)]="record.dateCreatedTo"
-                                (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Revised_or_Date_Reviewed', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:1')">
+                                (onFocusIn)="helpModalListener(lang().TO, 'Date_Revised_or_Date_Reviewed', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:1')">
                             </tip-date-field>
                         </div>
                     </div>
@@ -57,23 +57,23 @@
                     <fieldset class="scheduler-border">
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].ASSET_TYPE}}">{{vari[0].ASSET_TYPE}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().ASSET_TYPE}}">{{lang().ASSET_TYPE}}</label>
                                 <input id='gtInactiveTools1' type="text" class="form-control" [(ngModel)]="record.gtype" capitalize="true" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].ASSET_TYPE, 'ASSET_TYPE', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:2')" >
+                                (focus)="helpModalListener(lang().ASSET_TYPE, 'ASSET_TYPE', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:2')" >
                                 <span (click)="openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().STOCK_ROOM}}">{{lang().STOCK_ROOM}}</label>
                                 <input id='gtInactiveTools2' type="text" class="form-control" capitalize="true" maxlength="2" [(ngModel)]="record.stockRoom" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:3')" >
+                                (focus)="helpModalListener(lang().STOCK_ROOM, 'Stock_Room_Global', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:3')" >
                                 <span (click)="openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="center bold-red">{{vari[0].REMOVAL_FILTER_CAUSES_LONG_RUN_TIME}}</label>
+                                <label class="center bold-red">{{lang().REMOVAL_FILTER_CAUSES_LONG_RUN_TIME}}</label>
                             </div>
                         </div>
                     </fieldset>
@@ -83,17 +83,17 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <label style="margin-left:5px;">{{vari[0].ACTIVE_STATUS}}</label>
+                            <label style="margin-left:5px;">{{lang().ACTIVE_STATUS}}</label>
                             <dx-check-box id='gtInactiveToolsCheckbox1' style="padding-right: 10px;" [(value)]="record.activeStatus" (onValueChanged)="checkBoxToggled($event)"
-                                (focus)="helpModalListener(vari[0].ACTIVE_STATUS, 'Active_Status', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:4')" >
+                                (focus)="helpModalListener(lang().ACTIVE_STATUS, 'Active_Status', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:4')" >
                             </dx-check-box>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
-                        <input id='gtInactiveTools3' type="checkbox" [(ngModel)]="record.showQuery" (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:5')" [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
+                        <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
+                        <input id='gtInactiveTools3' type="checkbox" [(ngModel)]="record.showQuery" (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:5')" [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                     </div>
                 </div>
             </div>
@@ -108,7 +108,7 @@
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info">
                 <div class="modal-header">
-                    <div class="modal-title text-center">{{vari[0].Export_Report}}</div>
+                    <div class="modal-title text-center">{{lang().Export_Report}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body">
                     <div class="row" style="margin-left: 10px;">
@@ -121,9 +121,9 @@
                         <!-- Button -->
                         <div class="col-sm-12 controls">
                             <a   class="btn btn-default" data-dismiss="modal"
-                                attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
+                                attr.title="{{lang().CANCEL}}">{{lang().CANCEL}}</a>
                             <a   class="btn btn-primary" (click)="downloadReport()"
-                                attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
+                                attr.title="{{lang().OK }}">{{lang().OK}}</a>
                         </div>
                     </div>
                 </div>
@@ -132,6 +132,6 @@
     </div>
 </div>
 
-<tip-tool-type-find-form [lang]="vari[0]" *ngIf="assetTypeFindForm.componentLoaded" (onOkClicked)="assetTypeFindFormGridClickOK($event)"></tip-tool-type-find-form>
-<tip-stock-room-find-form [lang]="vari[0]" *ngIf="stockRoomFindForm.componentLoaded" (onOkClicked)="stockRoomFindFormGridClickOK($event)"></tip-stock-room-find-form>
-<tip-download-file [vari]="vari[0]"></tip-download-file>
+<tip-tool-type-find-form [lang]="lang()" *ngIf="assetTypeFindForm.componentLoaded" (onOkClicked)="assetTypeFindFormGridClickOK($event)"></tip-tool-type-find-form>
+<tip-stock-room-find-form [lang]="lang()" *ngIf="stockRoomFindForm.componentLoaded" (onOkClicked)="stockRoomFindFormGridClickOK($event)"></tip-stock-room-find-form>
+<tip-download-file [lang]="lang()"></tip-download-file>

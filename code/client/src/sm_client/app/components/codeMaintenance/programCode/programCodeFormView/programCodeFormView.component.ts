@@ -31,7 +31,6 @@ export class ProgramCodeFormView extends ProgramCodeCommonController implements 
     angularDataService: AngularDataService;
     domain: ProgramCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    vari: any[];
     record: any;
 
     constructor(programCodeFormViewService : ProgramCodeFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
@@ -41,7 +40,6 @@ export class ProgramCodeFormView extends ProgramCodeCommonController implements 
         this.domain = programCodeDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

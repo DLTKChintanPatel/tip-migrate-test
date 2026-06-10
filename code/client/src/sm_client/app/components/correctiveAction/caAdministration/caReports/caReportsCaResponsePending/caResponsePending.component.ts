@@ -244,7 +244,7 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
         let params = this.prepParamsForReport();
 
         if (!params.caType || params.caType.length == 0) {
-            let warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
+            let warningMessage = this.lang().PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }

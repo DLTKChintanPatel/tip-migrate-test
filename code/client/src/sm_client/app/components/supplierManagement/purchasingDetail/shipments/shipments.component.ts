@@ -15,6 +15,7 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import * as lodash from 'lodash';
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'shipments',
@@ -32,7 +33,6 @@ export class Shipments extends PurchasingDetailCommonController implements OnIni
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     purchasingDetailService: PurchasingDetailService;
     shipmentsList: any[];
     gridContainer: string;
@@ -51,15 +51,11 @@ export class Shipments extends PurchasingDetailCommonController implements OnIni
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-        
         this.getShipmentData();
         this.gridContainer = 'gridContainer';
         this.shipmentsGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PURCHASE_SHIPMENTS_GENERIC_NAME;
         let self = this;
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.angularDataService.returnLanguage();
-        });
+        
         this.subscribeToEventQueueService(this.domain, 'PO_RECORD_CHANGED', () => {
             setTimeout(() => {
                 this.getShipmentData();
@@ -78,19 +74,18 @@ export class Shipments extends PurchasingDetailCommonController implements OnIni
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.shipmentsGenericName, this.dataGrid.getGridInstance());
         let self = this;
-        if (this.vari) {
-            this.gridConfig = this.listGridConfig();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                self.vari = self.angularDataService.returnLanguage();
                 self.gridConfig = self.listGridConfig();
             });
+        } else {
+            this.gridConfig = this.listGridConfig();
         }
     }
    
     listGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig['columns'] = this.shipmentsService.getShipmentsGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.shipmentsService.getShipmentsGridColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
@@ -105,7 +100,7 @@ export class Shipments extends PurchasingDetailCommonController implements OnIni
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 }
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                

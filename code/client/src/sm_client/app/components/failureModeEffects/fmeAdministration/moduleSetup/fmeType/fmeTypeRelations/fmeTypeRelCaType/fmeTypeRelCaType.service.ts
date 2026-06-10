@@ -36,7 +36,7 @@ export class FmeTypeRelCaTypeService implements RelationTabServiceInterface {
     }
 
     getGridColumns(self) {
-        let lang: Map<string, string> = self.vari[0];
+        let lang: Map<string, string> = self.lang();
         let columns: Array<TipGridColumn> = [
             {
 				"id":	'fmeTypeRelCaTypeGrid1',

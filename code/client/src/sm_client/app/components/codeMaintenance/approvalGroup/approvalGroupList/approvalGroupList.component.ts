@@ -72,7 +72,6 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY',  ( event ) => {
-            this.vari = this.angularDataService.returnLanguage();
             this.approvalGroupListGridConfig = this.listGetGridConfig();
         });
         this.mapSource = new DataSource({
@@ -92,7 +91,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
 
     listGetGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.approvalGroupListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.approvalGroupListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.approvalGroupListService.getListGridColumns(this.lang());
         gridConfig.scrolling = {
             "mode": 'standard'
         };

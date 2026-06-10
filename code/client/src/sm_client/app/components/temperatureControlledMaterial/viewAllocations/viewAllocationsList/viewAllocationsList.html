@@ -4,7 +4,7 @@
         <div class="col-xs-12" id="QueryParentId">
             <tip-query-builder 
                 [queryBuilderConfig]="domain.queryArg" 
-                [lang]='vari[0]'
+                [lang]='lang()'
                 [quickFindQuery]='domain.qfQuery'
                 (query)="queryData($event)"
                 (clearQuery)="clearQuery()">
@@ -27,7 +27,7 @@
                         class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button id='viewAllocationsListButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button id='viewAllocationsListButton5' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!allowMassUpdate()" (click)="massUpdateOpen()" >{{vari[0].MASS_UPDATE}}</button>
+                <button id='viewAllocationsListButton5' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!allowMassUpdate()" (click)="massUpdateOpen()" >{{lang().MASS_UPDATE}}</button>
             </div>
         </div>
     </div>
@@ -40,13 +40,13 @@
                 [results]="domain.originalGridData"
                 [stateGenericName]="gridGenericName"
                 [gridHelper]="viewAllocationsListGridHelper"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>
     <div class="row">
         <div class="col-xs-12">   
-            <label>{{ vari[0].CHANGE_COMMENTS }}</label>
+            <label>{{ lang().CHANGE_COMMENTS }}</label>
             <dx-html-editor id='viewAllocationsListHTMLEditor1' #changeCommentsEditor
                 [readOnly]="true"
                 [disabled]="false"
@@ -54,7 +54,7 @@
             </dx-html-editor>
             <tip-attachment-bar #viewAllocChangeAttachement
                 [(settings)]="viewAllocChangeAttachmentSettings"
-                [vari]="vari">
+                [lang]="lang()">
             </tip-attachment-bar>
         </div>
     </div>
@@ -65,7 +65,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vari[0].VIEW_OVERRIDE}}</h5>
+                <h5 class="modal-title">{{lang().VIEW_OVERRIDE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -77,17 +77,17 @@
                             [results]="materialExpirViewOverrideGridData"
                             [stateGenericName]="materialExpViewOverGridGenericName"
                             [gridHelper]="matAllocOvrrideGridHelper"
-                            [lang]="vari[0]">
+                            [lang]="lang()">
                         </tip-grid>
                         <tip-attachment-bar #viewOverrideAttachment
-                                            [vari]="vari"
+                                            [lang]="lang()"
                                             [(settings)]="viewOverrideAttachSettings" >
                         </tip-attachment-bar>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='viewAllocationsListButton6' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='viewAllocationsListButton6' type="button" class="btn btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -100,12 +100,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">{{vari[0].ALLOCATION_RECORD_MASS_UPDATE}}</h4>
+                <h4 class="modal-title">{{lang().ALLOCATION_RECORD_MASS_UPDATE}}</h4>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-3">
-                        <label class="wrap-lablel">{{vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
+                        <label class="wrap-lablel">{{lang().NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
                         <tip-date-field
                                 inputId="newShelfLifeExpirationDate"
                                 className="form-control"
@@ -115,7 +115,7 @@
                         </tip-date-field>
                     </div>
                     <div class="col-md-3">
-                        <label class="wrap-lablel">{{vari[0].MECHANICAL_LIFE_EXPIRATION_DATE}}</label>
+                        <label class="wrap-lablel">{{lang().MECHANICAL_LIFE_EXPIRATION_DATE}}</label>
                         <tip-date-field
                                 inputId="newRoomTempExpirationDate"
                                 className="form-control"
@@ -125,7 +125,7 @@
                         </tip-date-field>
                     </div>
                     <div class="col-md-3">
-                        <label class="wrap-lablel">{{vari[0].COOLER_EXPIRATION_DATE}}</label>
+                        <label class="wrap-lablel">{{lang().COOLER_EXPIRATION_DATE}}</label>
                         <tip-date-field
                                 inputId="newCoolerExpirationDate"
                                 className="form-control"
@@ -135,7 +135,7 @@
                         </tip-date-field>
                     </div>
                     <div class="col-md-3">
-                        <label class="wrap-lablel">{{vari[0].STAGING_LIFE_EXPIRATION_DATE}}</label>
+                        <label class="wrap-lablel">{{lang().STAGING_LIFE_EXPIRATION_DATE}}</label>
                         <tip-date-field
                                 inputId="newMatHandLifeExpirationDate"
                                 className="form-control"
@@ -147,7 +147,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3">
-                        <label class="wrap-lablel">{{vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
+                        <label class="wrap-lablel">{{lang().NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
                         <tip-date-field
                                 inputId="newShelfLifeWipExpirationDate"
                                 className="form-control"
@@ -157,24 +157,24 @@
                         </tip-date-field>
                     </div>
                     <div class = "col-md-3">
-                        <label class="formText">{{vari[0].REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
+                        <label class="formText">{{lang().REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
                         <input id='viewAllocationsList1' type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingRoomMinutes"
                             class="form-control" style="width:80%">
                     </div>
                     <div class = "col-md-3">
-                        <label class="formText">{{vari[0].REMAINING_COOLER_MINUTES}}</label>
+                        <label class="formText">{{lang().REMAINING_COOLER_MINUTES}}</label>
                         <input id='viewAllocationsList2' type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingCoolerMinutes" 
                             class="form-control" style="width:80%"> <!-- vakudate bnynver-->
                     </div>
                     <div class="col-md-3">
-                        <label class="wrap-lablel">{{vari[0].REMAINING_HANDLING_LIFE_MINUTES}}</label>
+                        <label class="wrap-lablel">{{lang().REMAINING_HANDLING_LIFE_MINUTES}}</label>
                         <input id='viewAllocationsList3' type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingHandlingLifeMinutes" 
                             class="form-control" style="width:80%">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3">
-                        <label class="wrap-lablel">{{vari[0].NEW_HANDLING_LIFE_EXPIRATION_DATE}}</label>
+                        <label class="wrap-lablel">{{lang().NEW_HANDLING_LIFE_EXPIRATION_DATE}}</label>
                         <tip-date-field
                                 inputId="newHandlingLifeExpirationDate"
                                 className="form-control"
@@ -191,14 +191,14 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4"> 
-                        <label>{{ vari[0].COMMENTS }}</label>
+                        <label>{{ lang().COMMENTS }}</label>
                         <dx-html-editor id='viewAllocationsListHTMLEditor2' #massCommentsEditor
                             [(value)]="massCommentsText">
                         </dx-html-editor>
                         <tip-attachment-bar #viewAllocMassUpdateAttachement
                             [(settings)]="viewAllocMassUpdateAttachmentSettings"
                             (saveAttachmentGrp)="viewAllocMassUpdateAttachSaveEvent($event)"
-                            [vari]="vari">
+                            [lang]="lang()">
                         </tip-attachment-bar>
                     </div>
                     <div class="col-md-8">
@@ -210,7 +210,7 @@
                                 [results]="selectedRowsDataForMassUpdate"
                                 [stateGenericName]="viewAllocationsMassUpdateGridGenericName"
                                 [gridHelper]="viewAllocationsMassUpdateGridHelper"
-                                [lang]="vari[0]">
+                                [lang]="lang()">
                             </tip-grid>
                         </div>
                     </div>
@@ -218,21 +218,19 @@
             </div>
             <div class="modal-footer">
                 <button id='viewAllocationsListButton7' type="button" class="btn btn-default" data-dismiss="modal">
-                    <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div>
+                    <div class="fixed-length" style="width: 55px;">{{ lang().CANCEL }}</div>
                 </button>
                 <button id='viewAllocationsListButton8' type="button" class="btn btn-primary" (click)="massUpdateClickOk()">
                     <div  class="fixed-length" style="width: 30px;">
-                        {{vari[0].OK}}
+                        {{lang().OK}}
                     </div>
                 </button>
             </div>
         </div>
     </div>
 </div>
-<!--
-<tipsconditionformat lang='vari[0]' pagescope='vm'></tipsconditionformat>
--->
-<tip-condition-format [lang]="vari[0]" moduleType="TCM_VIEW_ALLOCATION" [isQueryViewOnly]="false" [currentDate]="currentDate"
+
+<tip-condition-format [lang]="lang()" moduleType="TCM_VIEW_ALLOCATION" [isQueryViewOnly]="false" [currentDate]="currentDate"
                         (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
 </tip-condition-format>
-<tip-download-file [vari]="vari[0]"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>

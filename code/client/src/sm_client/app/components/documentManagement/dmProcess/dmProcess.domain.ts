@@ -1,9 +1,7 @@
-import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { Injectable, signal } from "@angular/core";
 import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
-import $log from 'hlog';
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { AuditFindFormComponent, AuditFindFormEvent } from "../../common/findFormAngular/auditFindForm/auditFindForm.component";
@@ -22,41 +20,43 @@ import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/qu
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
+import { UserData } from "src/sm_client/app/common/user/user";
+
 export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "DM_PROCESS_SAVE" | "PROCESS_DM" | "RECORD_REFRESHED" | "SET_SCREEN_VIEW_ONLY";
 
 @Injectable({
     providedIn: "root"
 })
 export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEvents> implements DomainInterface{
-    dmResults: DmDocument[];
-    dmType: DmType;
+    dmResults = signal<DmDocument[]>([]);
+    dmType = signal<DmType>({});
     currentDmRecordIndex: number;
-    currentGridResults: DmDocument[];
-    selectedListRow: DmDocument;
-    pwAdmin: DmPwadmin;
-    processEnabled: boolean;
-    reassignEnabled: boolean;
-    isProcessEnable: boolean;
-    createNewDisable: boolean;
-    saveDataDisable: boolean;
-    screenViewOnly: boolean;
-    fracasIdentifierList: string[];
+    currentGridResults = signal<DmDocument[]>([]);
+    selectedListRow = signal<DmDocument | null>(null);
+    pwAdmin = signal<DmPwadmin>({});
+    processEnabled = signal<boolean>(false);
+    reassignEnabled = signal<boolean>(false);
+    isProcessEnable = signal<boolean>(false);
+    createNewDisable = signal<boolean>(false);
+    saveDataDisable = signal<boolean>(true);
+    screenViewOnly = signal<boolean>(false);
+    fracasIdentifierList = signal<string[]>([]);
     lockedDmsn: number;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
-    sessionVariables: any;
+    sessionVariables = signal<any>(null);
     gridSettings: any;
-    loginIdGridData: GApprGroupsToLoginRel[];
-    defaultContacts: SupplierContactDTO[];
-    dmData: ExtendedDmData;
-    copyDmData: ExtendedDmData;
-    userData: any;
+    loginIdGridData = signal<GApprGroupsToLoginRel[]>([]);
+    defaultContacts = signal<SupplierContactDTO[]>([]);
+    dmData = signal<ExtendedDmData>({});
+    copyDmData = signal<ExtendedDmData>({});
+    userData: UserData;
     userHasViewAccessDmType: boolean;
-    obsoleteDis: boolean;
+    obsoleteDis = signal<boolean>(false);
     supplierRestrictionObj: SupplierRestrictionObj;
     dmCreating: boolean;
     lockedByOther: boolean;
     lastQuery: QueryBuilderQueryType;
-    deleteDisable: boolean;
+    deleteDisable = signal<boolean>(false);
     sName: string;
     recordLockStatusMessage: string;
     startMs: number;
@@ -70,7 +70,7 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
         showCCLoginFld?: boolean,
         parentType?: any;
         context?: any;
-    } = {}
+    } = {};
     updateDmType: () => void;
     openZoomMemoForm: () => void;
     loginIdFindFormOkMethod: ($event: LoginIdFindFormEvent) => void;
@@ -89,131 +89,136 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
     receiverFindForm = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    relationDataEdited: boolean;
+
     loginIdResolveFunc: Function;
     viewOnlyMethod: Function;
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;
     isFetchingDmRecord: boolean = false;
+    relationDataEdited: boolean = false;
     private readonly ROW_KEY = 'dmDocumentPk';
+
     constructor() {
         super();
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any): void {
+    onBusinessUnitUpdated(userData: UserData): void {
         this.setUserData(userData)
     }
 
-    setUserData(userData: any): void {
+    setUserData(userData: UserData): void {
         this.userData = userData;
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(userData: UserData): boolean {
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
     /**Call on new DM Type creation */
-    setDefaults(userData: any, dmType: any, filename: string): void {
+    setDefaults(userData: UserData, dmRecord: DmDocument, filename: string): void {
         this.clearDmData();
-        this.dmData.dmRecord = {
-            "allowViewFromPortal":         "F",
-            "alwEditPeriodicReviewC":      "F",
-            "alwReleaseSecdOnly":          "F",
-            "attachGrpAppr":               0,
-            "attachGrpEval":               0,
-            "attachGrpRel":                0,
-            "businessUnit":                userData.businessUnit,
-            "detailTaskPlanReq":           "F",
-            "dmrsn":                       0,
-            "dmrsnSecondary":              0,
-            "dmsn":                        0,
-            "dmDocumentPk":                0,
-            "docLinkActive":               "F",
-            "docRev":                      dmType.docRev,
-            "docSuperseded":               "F",
-            "docTitle":                    dmType.docTitle,
-            "filename":                    filename,
-            "isApprovalAttachmentRevised": "F",
-            "isApprovalTextRevised":       "F",
-            "isFillInTemplate":            dmType.type.useAsFillInTemplate == 'T' ? "T" : "F",
-            "isVerified":                  "F",
-            "parentDocument":              "F",
-            "revision":                    1,
-            "revSupersedesPreRev":         "F",
-            "statusSecondary":             "F",
-            "taskPlanReadyToExecute":      "F",
-            "dmStatus":                    "WE",
-            "dmTypeCode":                  dmType.type.dmTypeCode,
-            "documentRevision":            dmType.documentRevision,
-            "whoResp":                     userData.loginId,
-            "deptNumber":                  userData.deptResp,
-            "factoryCode":                 dmType.factoryCode ? dmType.factoryCode : null,
-            "programCode":                 dmType.programCode ? dmType.programCode : null,
-            "location":                    dmType.location ? dmType.location : null,
-            "dmDocumentToKeywordList":     []
-        };
-        if (dmType.type.autoAssignDocAuthor === "T") {
-            this.dmData.dmRecord.docAuthor = userData.loginId;
-        }
-        this.dmData.dmRecord.whoModified = userData.loginId;
-        if (dmType.type.autoAssignDocOwner) {
-            this.dmData.dmRecord.owner = dmType.type.autoAssignDocOwner;
-        }
-        if (dmType.type.autoFillTitle === "T") {
-            this.dmData.dmRecord.docTitle = filename;
-        }
-        this.dmData.dmType = dmType.type;
-        if (dmType.type.autoLinkDoc != "O") {
-            if (dmType.type.autoLinkDoc === "A") {
-                this.dmData.dmRecord.docLinkFrom = "AM";
-                this.dmData.dmRecord.docLinkSn = dmType.docLinkSn;
-            } else if (dmType.type.autoLinkDoc === "R") {
-                this.dmData.dmRecord.docLinkFrom = "RI";
-                this.dmData.dmRecord.docLinkSn = dmType.docLinkSn;
-                this.dmData.dmRecord.risn = dmType.risn;
-                this.dmData.dmRecord.poNumber = dmType.poNumber ? dmType.poNumber : null;
-                this.dmData.dmRecord.poLine = dmType.poLine ? dmType.poLine : null;
-                this.dmData.dmRecord.releaseNum = dmType.releaseNum ? dmType.releaseNum : 0;
-            } else if (dmType.type.autoLinkDoc === "P") {
-                this.dmData.dmRecord.poNumber = "PO";
-                this.dmData.dmRecord.poNumber = dmType.poNumber;
-                this.dmData.dmRecord.poLine = dmType.poLine;
-                this.dmData.dmRecord.releaseNum = dmType.releaseNum ? dmType.releaseNum : 0;
+        this.dmData.update(data => {
+            data.dmRecord = {
+                "allowViewFromPortal":         "F",
+                "alwEditPeriodicReviewC":      "F",
+                "alwReleaseSecdOnly":          "F",
+                "attachGrpAppr":               0,
+                "attachGrpEval":               0,
+                "attachGrpRel":                0,
+                "businessUnit":                userData.businessUnit,
+                "detailTaskPlanReq":           "F",
+                "dmrsn":                       0,
+                "dmrsnSecondary":              0,
+                "dmsn":                        0,
+                "dmDocumentPk":                0,
+                "docLinkActive":               "F",
+                "docRev":                      dmRecord.docRev,
+                "docSuperseded":               "F",
+                "docTitle":                    dmRecord.docTitle,
+                "filename":                    filename,
+                "isApprovalAttachmentRevised": "F",
+                "isApprovalTextRevised":       "F",
+                "isFillInTemplate":            dmRecord.type.useAsFillInTemplate == 'T' ? "T" : "F",
+                "isVerified":                  "F",
+                "parentDocument":              "F",
+                "revision":                    1,
+                "revSupersedesPreRev":         "F",
+                "statusSecondary":             "F",
+                "taskPlanReadyToExecute":      "F",
+                "dmStatus":                    "WE",
+                "dmTypeCode":                  dmRecord.type.dmTypeCode,
+                "documentRevision":            dmRecord.documentRevision,
+                "whoResp":                     userData.loginId,
+                "deptNumber":                  userData.deptResp,
+                "factoryCode":                 dmRecord.factoryCode ? dmRecord.factoryCode : null,
+                "programCode":                 dmRecord.programCode ? dmRecord.programCode : null,
+                "location":                    dmRecord.location ? dmRecord.location : null,
+                "dmDocumentToKeywordList":     []
+            };
+            if (dmRecord.type.autoAssignDocAuthor === "T") {
+                data.dmRecord.docAuthor = userData.loginId;
             }
-        }
+            data.dmRecord.whoModified = userData.loginId;
+            if (dmRecord.type.autoAssignDocOwner) {
+                data.dmRecord.owner = dmRecord.type.autoAssignDocOwner;
+            }
+            if (dmRecord.type.autoFillTitle === "T") {
+                data.dmRecord.docTitle = filename;
+            }
+            data.dmType = dmRecord.type;
+            if (dmRecord.type.autoLinkDoc != "O") {
+                if (dmRecord.type.autoLinkDoc === "A") {
+                    data.dmRecord.docLinkFrom = "AM";
+                    data.dmRecord.docLinkSn = dmRecord.docLinkSn;
+                } else if (dmRecord.type.autoLinkDoc === "R") {
+                    data.dmRecord.docLinkFrom = "RI";
+                    data.dmRecord.docLinkSn = dmRecord.docLinkSn;
+                    data.dmRecord.risn = dmRecord.risn;
+                    data.dmRecord.poNumber = dmRecord.poNumber ?? null;
+                    data.dmRecord.poLine = dmRecord.poLine ?? null;
+                    data.dmRecord.releaseNum = dmRecord.releaseNum ?? 0;
+                } else if (dmRecord.type.autoLinkDoc === "P") {
+                    data.dmRecord.poNumber = "PO";
+                    data.dmRecord.poNumber = dmRecord.poNumber;
+                    data.dmRecord.poLine = dmRecord.poLine;
+                    data.dmRecord.releaseNum = dmRecord.releaseNum ?? 0;
+                }
+            }
+            return data;
+        });
     }
 
     clear(): void {
-        this.dmType = {};
-        this.dmData = {};
-        this.dmResults = [];
-        this.dmType = {};
+        this.dmType.set({});
+        this.dmData.set({});
+        this.dmResults.set([]);
         this.currentDmRecordIndex = 0;
-        this.currentGridResults = [];
-        this.selectedListRow = null;
-        this.pwAdmin = null;
-        this.processEnabled = false;
-        this.reassignEnabled = false;
-        this.fracasIdentifierList = [];
+        this.currentGridResults.set([]);
+        this.selectedListRow.set(null);
+        this.pwAdmin.set({});
+        this.processEnabled.set(false);
+        this.reassignEnabled.set(false);
+        this.fracasIdentifierList.set([]);
         this.lockedDmsn = 0;
-        this.isProcessEnable = false;
-        this.createNewDisable = false;
-        this.saveDataDisable = true;
-        this.screenViewOnly = false;
+        this.isProcessEnable.set(false);
+        this.createNewDisable.set(false);
+        this.saveDataDisable.set(true);
+        this.screenViewOnly.set(false);
         this.allAttachmentBarComponents = [];
-
-        this.sessionVariables = null;
+        this.sessionVariables.set(null);
         this.gridSettings = {};
-        this.loginIdGridData = [];
-        this.defaultContacts = [];
+        this.loginIdGridData.set([]);
+        this.defaultContacts.set([]);
+        this.obsoleteDis.set(false);
+        this.deleteDisable.set(false);
 
         this.setDmData({});
         this.initGridStateInfo();
     }
 
     clearDmData(): void {
-        this.dmData = this.getDefaultDmData();
+        this.dmData.set(this.getDefaultDmData());
     }
 
     getDefaultDmData(): ExtendedDmData {
@@ -233,52 +238,53 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
 
     setDmData(data: ExtendedDmData): void {
         // Merge defaults with incoming data, replacing null/undefined with defaults
-        this.dmData = lodash.mergeWith(this.getDefaultDmData(), data, (objValue, srcValue) => {
+        const mergedData = lodash.mergeWith(this.getDefaultDmData(), data, (objValue, srcValue) => {
             return srcValue ?? objValue;
         });
-
-        this.copyDmData = lodash.cloneDeep(this.dmData);
+        this.dmData.set(mergedData);
+        this.copyDmData.set(lodash.cloneDeep(mergedData));
     }
 
     //for when only certain screens are updated and not all data is returned
     makeDmCopy(): void {
-        this.copyDmData = lodash.cloneDeep(this.dmData);
+        this.copyDmData.set(lodash.cloneDeep(this.dmData()));
     }
 
     resetDmData(): void {
         this.clearDmData();
-        if (this.copyDmData) {
-            let data = lodash.cloneDeep(this.copyDmData);
+        const copyData = this.copyDmData();
+        if (copyData) {
+            let data = lodash.cloneDeep(copyData);
             this.setDmData(data);
         }
     }
 
     setPwadmin(pwadmin: DmPwadmin): void {
-        this.pwAdmin = pwadmin;
+        this.pwAdmin.set(pwadmin);
     }
 
     getPwadmin(): DmPwadmin {
-        return this.pwAdmin;
+        return this.pwAdmin();
     }
 
     getDmType (){
-        return this.dmData.dmType;
+        return this.dmData().dmType;
     }
 
     setCurrentGridResults(results: DmDocument[]): void {
-        this.currentGridResults = results;
+        this.currentGridResults.set(results);
     }
 
     getCurrentGridResults(): DmDocument[] {
-        return this.currentGridResults;
+        return this.currentGridResults();
     }
 
-    getSelectedListRow(): DmDocument {
-        return this.selectedListRow;
+    getSelectedListRow(): DmDocument | null {
+        return this.selectedListRow();
     }
 
-    setSelectedListRow(selectedListRow: DmDocument): void {
-        this.selectedListRow = selectedListRow;
+    setSelectedListRow(selectedListRow: DmDocument | null): void {
+        this.selectedListRow.set(selectedListRow);
     }
 
     setCurrentRecordIndex(index: number): void {
@@ -290,7 +296,7 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
     }
 
     getOriginalGridData(): DmDocument[] {
-        return this.dmResults;
+        return this.dmResults();
     }
 
     setGridSetting(): any {
@@ -298,39 +304,44 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
     }
 
     getProcessEnabled(): boolean {
-        return this.processEnabled;
+        return this.processEnabled();
     }
 
     setProcessEnabled(processEnabled: boolean): void {
-        this.processEnabled = processEnabled;
+        this.processEnabled.set(processEnabled);
     }
 
     getReassignEnabled(): boolean {
-        return this.reassignEnabled;
+        return this.reassignEnabled();
     }
 
     setReassignEnabled(reassignEnabled: boolean): void  {
-        this.reassignEnabled = reassignEnabled;
+        this.reassignEnabled.set(reassignEnabled);
     }
 
     setSessionVariables(data: any): void  {
-        this.sessionVariables = data;
+        this.sessionVariables.set(data);
     }
 
     getSessionVariables(): any {
-        return this.sessionVariables;
+        return this.sessionVariables();
     }
 
     setScreenViewOnly(data: boolean): void  {
-        this.screenViewOnly = data;
+        this.screenViewOnly.set(data);
     }
 
     getScreenViewOnly(): boolean {
-        return this.screenViewOnly;
+        return this.screenViewOnly();
     }
 
     initGridStateInfo() {
 		this.resetGridStateInfo(this.ROW_KEY);
+    }
+
+    updateRelationDataEditFlag(newState: boolean): void {
+        this.relationDataEdited = newState;
+        this.saveDataDisable.set(!newState);
     }
 
 }

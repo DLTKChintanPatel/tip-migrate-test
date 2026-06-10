@@ -1,5 +1,5 @@
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -26,7 +26,7 @@ import { AssetStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto
 })
 
 export class AssetStatusFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<AssetStatusFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: AssetStatusFindFormDataType;
@@ -65,17 +65,17 @@ export class AssetStatusFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'gtStatusCode',
-                "caption":   this.lang.ASSET_STATUS
+                "caption":   this.lang()?.ASSET_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'statusDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             }
         ];
 
@@ -93,7 +93,7 @@ export class AssetStatusFindFormComponent implements OnInit {
 
         this.angularDataService.listAssetStatus(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.gtAssetStatusQueryScreen;

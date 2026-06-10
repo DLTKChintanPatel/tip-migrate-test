@@ -25,7 +25,6 @@ export class KeyWordList extends BaseComponentController implements OnInit, OnDe
     keyWordListService: KeyWordListService;
     domain: KeyWordDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GKeyword> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -41,8 +40,6 @@ export class KeyWordList extends BaseComponentController implements OnInit, OnDe
 
         this.domain = keyWordDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -52,7 +49,7 @@ export class KeyWordList extends BaseComponentController implements OnInit, OnDe
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GKeyword, KeyWordDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.keyWordListService.getListGridColumns(this.vari[0]), 
+            this.keyWordListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

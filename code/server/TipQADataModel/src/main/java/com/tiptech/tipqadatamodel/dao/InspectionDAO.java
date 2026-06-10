@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
 import com.tiptech.tipqadatamodel.domain.IpMaster;
 import com.tiptech.tipqadatamodel.domain.IpNumCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
+import com.tiptech.tipqadatamodel.domain.IpOperationToCrit;
 import com.tiptech.tipqadatamodel.domain.IpPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
@@ -1462,7 +1463,7 @@ public class InspectionDAO extends BaseDAO {
         final List<Predicate> predicates = new ArrayList<>(2);
 
         predicates.add(builder.equal(root.get("businessUnit"), busUnit));
-        predicates.add(builder.equal(root.get("riTransactSn"), transSn));
+        predicates.add(builder.equal(root.get("ipTransactSn"), transSn));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
@@ -1916,6 +1917,21 @@ public class InspectionDAO extends BaseDAO {
             }
         }
 
+        // Getting critCodeOrder if criteriaType = "O"
+        if (commonCriteriaList != null && commonCriteriaList.size() > 0 && !isNullorEmpty(criteriaType) && "O".equals(criteriaType) && !isNullorEmpty(operation)) {
+            List<String> critCodes = commonCriteriaList.stream().map(x -> x.getCritCode()).collect(Collectors.toList());
+            List<IpOperationToCrit> operationCriteriaRel = getOperationCriteriaRelByCritCodes(critCodes, operation, businessUnits);
+            Map<String, Long> critCodeOrderMap = new HashMap<>();
+            for (IpOperationToCrit ipOperationToCrit : operationCriteriaRel) {
+                String key = ipOperationToCrit.getCritCode();
+                critCodeOrderMap.put(key, ipOperationToCrit.getCritCodeOrder());
+            }
+            for (IpCommCritIntfc commCrit : commonCriteriaList) {
+                String key = commCrit.getCritCode();
+                commCrit.setCritCodeOrder(critCodeOrderMap.get(key));
+            }
+        }
+
         return commonCriteriaList;
     }
 
@@ -2007,6 +2023,21 @@ public class InspectionDAO extends BaseDAO {
         }
         sb.append( " AND x.BUSINESS_UNIT in :BUSINESS_UNITS " );
         sb.append( " AND c.BUSINESS_UNIT in :BUSINESS_UNITS " );
+        // Bug 2521530: when the same CRIT_CODE exists in more than one BU in the user's BU
+        // list, the independent BU filters above produce a non-deterministic cartesian.
+        // Correlate c.BUSINESS_UNIT to the relation's BU when a local copy exists; otherwise
+        // fall back to the lexicographically-first BU in the user's list. IP_COMM_CRIT is
+        // the BU-ownership anchor even when the outer query reads from IP_COMM_CRIT_HIST.
+        sb.append( " AND c.BUSINESS_UNIT = (" );
+        sb.append( "   SELECT MIN(c2.BUSINESS_UNIT) FROM IP_COMM_CRIT c2 " );
+        sb.append( "    WHERE c2.CRIT_CODE = c.CRIT_CODE " );
+        sb.append( "      AND c2.BUSINESS_UNIT in :BUSINESS_UNITS " );
+        sb.append( "      AND (c2.BUSINESS_UNIT = x.BUSINESS_UNIT " );
+        sb.append( "           OR NOT EXISTS (SELECT 1 FROM IP_COMM_CRIT c3 " );
+        sb.append( "                            WHERE c3.CRIT_CODE = c.CRIT_CODE " );
+        sb.append( "                              AND c3.BUSINESS_UNIT = x.BUSINESS_UNIT " );
+        sb.append( "                              AND c3.BUSINESS_UNIT in :BUSINESS_UNITS)) " );
+        sb.append( " ) " );
 
         if ( "T".equals( reqCritApproval ) ) {
             sb.append( "  AND CRIT_REV = (SELECT MAX(CRIT_REV) " );
@@ -3964,7 +3995,7 @@ public class InspectionDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");
-        sql.append("fr.SERIAL_NUM,  \n");
+        sql.append("COALESCE(ipt.SERIAL_NUM, fr.SERIAL_NUM) as SERIAL_NUM,  \n");  // IP_TRANSACT.SERIAL_NUM (not BEGINNING_SN — that column exists only on RI_TRANSACT), fallback to IP_FIRST_RECEIPT
         sql.append("fr.ipsn,  \n");
         sql.append("fr.PART_REVISION,  \n");
         sql.append("rec.DRAWING_NUMBER,  \n");   // 5
@@ -3976,7 +4007,10 @@ public class InspectionDAO extends BaseDAO {
         sql.append("fr.part_type,  \n");
         sql.append("fr.fai_type,  \n");
         sql.append("fr.reason,  \n");
-        sql.append("fr.FAI_COMPLETE, \n");
+        // Bug 2534482: Section 19 must reflect the per-criteria FAI Completed Checkbox (IP_RESULT.FAI_COMPLETE)
+        // from the Criteria Tab, NOT the header-level IP_FIRST_RECEIPT.FAI_COMPLETE.
+        // Derived: 'T' if ALL criteria for this IPSN have FAI_COMPLETE='T', else 'F'.
+        sql.append("(CASE WHEN (SELECT COUNT(*) FROM IP_RESULT ir WHERE ir.IPSN = fr.IPSN AND ir.BUSINESS_UNIT = fr.BUSINESS_UNIT AND COALESCE(ir.FAI_COMPLETE, 'F') != 'T') = 0 THEN 'T' ELSE 'F' END) AS FAI_COMPLETE, \n");
         sql.append("fr.completed_by,  \n");   // 15
         sql.append("usr1.firstname,  \n");
         sql.append("usr1.lastname,  \n");
@@ -3996,6 +4030,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append("left join g_item_master prt on prt.part_number = fr.part_number and prt.BUSINESS_UNIT in ( :buList ) \n");
         sql.append("left join ac_ids usr1 on usr1.LOGINID = fr.COMPLETED_BY \n");
         sql.append("left join ac_ids usr2 on usr2.LOGINID = fr.REVIEWED_BY \n");
+        sql.append("left join ip_transact ipt on ipt.IPSN = rec.IPSN and ipt.BUSINESS_UNIT = rec.BUSINESS_UNIT \n");
         sql.append("where fr.business_unit in ( :buList ) \n");
 
         if ( controlInspectionsAtMbu ) {
@@ -4088,7 +4123,9 @@ public class InspectionDAO extends BaseDAO {
                 dto.setMfgProcessRef((String) item[8]);
                 dto.setvNumber((String) item[9]);
                 dto.setPoNumber((String) item[10]);
-                String ptype = (String) item[11];
+                // Oracle JDBC returns CHAR(1) columns as java.lang.Character while SQL Server returns String.
+                // Use Objects.toString so the same code works on both drivers (bug 2688558 QE retest on Oracle).
+                String ptype = java.util.Objects.toString(item[11], null);
                 if ("D".equals(ptype)) {
                     dto.setDetailFAI("X");
                     dto.setAssemblyFAI(" ");
@@ -4096,7 +4133,7 @@ public class InspectionDAO extends BaseDAO {
                     dto.setDetailFAI(" ");
                     dto.setAssemblyFAI("X");
                 }
-                String ftype = (String) item[12];
+                String ftype = java.util.Objects.toString(item[12], null);
                 if ("F".equals(ftype)) {
                     dto.setFullFAI("X");
                     dto.setPartialFAI(" ");
@@ -4105,13 +4142,17 @@ public class InspectionDAO extends BaseDAO {
                     dto.setPartialFAI("X");
                 }
                 dto.setReason((String) item[13]);
-                String complete = (String) item[14];
+                // CASE expression literal 'T'/'F' is CHAR(1) on Oracle and comes back as Character.
+                String complete = java.util.Objects.toString(item[14], null);
+                // Bug 2534482: item[14] is now derived from IP_RESULT.FAI_COMPLETE (per-criteria Criteria Tab checkboxes).
+                // 'T' = ALL criteria marked FAI Complete → Section 19 = No (no documented nonconformance)
+                // 'F' = ANY criteria NOT marked FAI Complete → Section 19 = Yes (documented nonconformance exists)
                 if ("T".equals(complete)) {
-                    dto.setCompleteFAI("X");
-                    dto.setIncompleteFAI(" ");
+                    dto.setCompleteFAI(" ");          // Don't mark "Yes" (no nonconformances)
+                    dto.setIncompleteFAI("X");        // Mark "No" (FAI complete, no issues)
                 } else {
-                    dto.setCompleteFAI(" ");
-                    dto.setIncompleteFAI("X");
+                    dto.setCompleteFAI("X");          // Mark "Yes" (has nonconformances)
+                    dto.setIncompleteFAI(" ");        // Don't mark "No"
                 }
                 dto.setCompletedBy((String) item[15]);
                 String name = StringHelper.getConcatenatedString((String) item[16], (String) item[17]);
@@ -4446,6 +4487,30 @@ public class InspectionDAO extends BaseDAO {
         if (!isNullorEmpty(warehouse)) {
             query.setParameter("warehouse", warehouse);
         }
+
+        return query.list();
+    }
+
+    public List<IpOperationToCrit> getOperationCriteriaRelByCritCodes(List<String> critCodes, String operationCode, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append(" SELECT iotc.* \n");
+        sql.append(" FROM \n");
+        sql.append("    IP_OPERATION_TO_CRIT iotc \n");
+        sql.append(" LEFT JOIN IP_OPERATION_TO_CRIT_EXT iotce ON \n");
+        sql.append("    iotce.IP_OPERATION_TO_CRIT_PK = iotc.IP_OPERATION_TO_CRIT_PK \n");
+        sql.append(" WHERE \n");
+        sql.append("    iotc.CRIT_CODE IN :critCodes \n");
+        sql.append("    AND iotc.OPERATION_CODE = :operationCode \n");
+        sql.append("    AND iotc.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append("    AND (iotce.R_STATUS = 'A' OR iotce.R_STATUS IS NULL OR iotce.R_STATUS = '') \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(IpOperationToCrit.class);
+        query.setParameterList("critCodes", critCodes);
+        query.setParameter("operationCode", operationCode);
+        query.setParameterList("businessUnitList", businessUnitList);
 
         return query.list();
     }

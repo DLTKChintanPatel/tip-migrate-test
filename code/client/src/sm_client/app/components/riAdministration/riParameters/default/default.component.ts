@@ -72,15 +72,15 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
 
     loadOptions() {
         this.inspTypeDfltOptions = [
-            { "type": 'F', "label": this.vari[0].INSP_FIRST_ARTICLE },
-            { "type": 'L', "label": this.vari[0].INSP_LOT_BY_LOT },
-            { "type": 'P', "label": this.vari[0].INSP_PERIODIC },
-            { "type": 'E', "label": this.vari[0].INSP_ENGINEERING }
+            { "type": 'F', "label": this.lang().INSP_FIRST_ARTICLE },
+            { "type": 'L', "label": this.lang().INSP_LOT_BY_LOT },
+            { "type": 'P', "label": this.lang().INSP_PERIODIC },
+            { "type": 'E', "label": this.lang().INSP_ENGINEERING }
         ];
         this.recOrPartPriorOptions = [
-            { "type": 'R', "label": this.vari[0].PRIORITY_RECEIVER },
-            { "type": 'P', "label": this.vari[0].PRIORITY_PART_NUMBER },
-            { "type": 'N', "label": this.vari[0].PRIORITY_NONE }
+            { "type": 'R', "label": this.lang().PRIORITY_RECEIVER },
+            { "type": 'P', "label": this.lang().PRIORITY_PART_NUMBER },
+            { "type": 'N', "label": this.lang().PRIORITY_NONE }
         ];
         this.sampMthdDfltOptions = lodash.cloneDeep(this.domain.methodList.map(method => {
             return {
