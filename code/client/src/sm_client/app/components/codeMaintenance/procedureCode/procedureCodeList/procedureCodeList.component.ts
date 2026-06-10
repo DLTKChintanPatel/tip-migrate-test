@@ -25,7 +25,6 @@ export class ProcedureCodeList extends BaseComponentController implements OnInit
     procedureCodeListService: ProcedureCodeListService;
     domain: ProcedureCodeDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GtCommCodeReponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -42,8 +41,6 @@ export class ProcedureCodeList extends BaseComponentController implements OnInit
 
         this.domain = procedureCodeDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -54,7 +51,7 @@ export class ProcedureCodeList extends BaseComponentController implements OnInit
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtCommCodeReponseDTO, ProcedureCodeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.procedureCodeListService.getListGridColumns(this.vari[0]), 
+            this.procedureCodeListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

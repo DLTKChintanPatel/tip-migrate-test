@@ -26,7 +26,6 @@ export class TransactionLogList extends BaseComponentController implements OnIni
     transactionLogListService: TransactionLogListService;
     domain: TransactionLogDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -43,8 +42,6 @@ export class TransactionLogList extends BaseComponentController implements OnIni
 
         this.domain = transactionLogDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -55,7 +52,7 @@ export class TransactionLogList extends BaseComponentController implements OnIni
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, TransactionLogDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.transactionLogListService.getListGridColumns(this.vari[0]), 
+            this.transactionLogListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

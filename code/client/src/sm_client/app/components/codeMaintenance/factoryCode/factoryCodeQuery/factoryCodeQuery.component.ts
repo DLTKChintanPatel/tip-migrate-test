@@ -35,7 +35,6 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
     domain: FactoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     constructor(factoryCodeQueryService: FactoryCodeQueryService, angularDataService: AngularDataService, factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
         super('factoryCodeQuery', angularDataService, navigationService, factoryCodeDomain, tipSharedService, router);
         
@@ -44,8 +43,6 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
         this.domain = factoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         if(!tipSharedService.stateInfoService.getPreviousState().includes('/app/codemaintenance/factorycode')) {
             this.domain.clear();
         }
@@ -94,7 +91,7 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
         this.factoryCodeQueryService.listFactoryCodes(params)
             .subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.gFactoryCodesList;

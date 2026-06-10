@@ -45,7 +45,6 @@ export class CharManagement extends CharManagementCommonController implements On
 
     charManagementService: CharManagementService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CharManagementDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -90,7 +89,6 @@ export class CharManagement extends CharManagementCommonController implements On
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.charManagementService = charManagementService;
-        this.vari = this.angularDataService.returnLanguage();
         // Removed UI-Router reference - replaced with NavigationService
     }
 
@@ -113,8 +111,8 @@ export class CharManagement extends CharManagementCommonController implements On
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].CHAR_MANAGEMENT);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().CHAR_MANAGEMENT);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

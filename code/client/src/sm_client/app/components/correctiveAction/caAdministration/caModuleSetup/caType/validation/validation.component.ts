@@ -28,8 +28,6 @@ export class CaTypeValidation extends CaTypeCommonController implements OnInit, 
     domain: CaTypeDomain;
     angularDataService: AngularDataService;
 	nmpOptions: any [];
-	vari: any;
-
     constructor(caTypeValidationService: CaTypeValidationService, 
         caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("validation", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
@@ -38,13 +36,13 @@ export class CaTypeValidation extends CaTypeCommonController implements OnInit, 
         this.domain = caTypeDomain;
 		this.nmpOptions = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE
+            "name": this.lang().NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE
+            "name": this.lang().NMP_MESSAGE
         }, {
             "id":   'P',
-            "name": this.vari[0].NMP_PREVENT
+            "name": this.lang().NMP_PREVENT
         } ];
         
     }

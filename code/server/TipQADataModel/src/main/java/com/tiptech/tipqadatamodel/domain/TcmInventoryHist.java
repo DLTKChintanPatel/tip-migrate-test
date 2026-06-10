@@ -77,8 +77,8 @@ public class TcmInventoryHist extends DomainBase {
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private Long lifeLimitDays;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date lifeLimitExpDate;
     private String stockRoomLocation;
     private String locationCode;
@@ -88,8 +88,8 @@ public class TcmInventoryHist extends DomainBase {
     private BigDecimal remainingContainerQty;
     private String reasonForAdjustment;
 
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date storageLifeExpirationDate;
     private Long remainingHandlingLifeMinutes;
     private Long storageLifeDays;

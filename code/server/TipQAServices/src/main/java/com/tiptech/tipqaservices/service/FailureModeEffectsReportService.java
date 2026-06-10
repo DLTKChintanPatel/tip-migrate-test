@@ -359,6 +359,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         parameters.put("fmeClosureDataSource", fmeClosureDataSource);
         parameters.put("fmeActionHistoryDataSource", fmeActionHistoryDataSource);
         parameters.put("fmeTaskPlanDataSource", fmeTaskPlanDataSource);
+        parameters.put("fmeStyle", fmeRecord.getFmeStyle());
 
         fmeProcessReportTypeDataSource.add(fmeProcessReport);
         JRBeanCollectionDataSource fmeProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(fmeProcessReportTypeDataSource);
@@ -392,6 +393,8 @@ public class FailureModeEffectsReportService extends BaseDAO {
         if(!isNullorEmpty(fmeRecord.getFmeInspector())){
             headerContent.setCreatedBy(fmeRecord.getFmeInspector() + "  " + getLoginIdFullName(fmeRecord.getFmeInspector()));
         }
+        headerContent.setFmeType(fmeRecord.getFmeType());
+        headerContent.setFmeStyle(fmeRecord.getFmeStyle());
         headerContentDataSource.add(headerContent);
     }
 

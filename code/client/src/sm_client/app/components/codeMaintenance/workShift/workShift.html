@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].WORK_SHIFT}}</h4>
+            <h4>{{ lang().WORK_SHIFT}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -20,7 +20,7 @@
                 <button id='workShiftButton8' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly" *ngIf="!(domain?.currentSelectedRecord?.rstatus == 'I')" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='workShiftButton9' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly" *ngIf="!(domain?.currentSelectedRecord?.rstatus == 'I')" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
                 
-                <button id='workShiftButton10' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord == null || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="(domain?.currentSelectedRecord?.rstatus == 'I')" (click)="reactivateSelectedRecord()"> {{ vari[0].REACTIVATE }} </button>               
+                <button id='workShiftButton10' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord == null || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="(domain?.currentSelectedRecord?.rstatus == 'I')" (click)="reactivateSelectedRecord()"> {{ lang().REACTIVATE }} </button>               
             </div>
         </div>
     </div>
@@ -34,19 +34,19 @@
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_workshift_query" class="inner_tab wrap-label" routerLink="/app/codemaintenance/workshift/workshiftquery" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].QUERY}}
+                    {{lang().QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_workshift_list" class="inner_tab wrap-label" routerLink="/app/codemaintenance/workshift/workshiftlist" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_workshift_form" class="inner_tab wrap-label" routerLink="/app/codemaintenance/workshift/workshiftformview" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].WORK_SHIFT}}
+                    {{lang().WORK_SHIFT}}
                 </a>
             </li>
         </ul>
@@ -73,10 +73,10 @@
                     </div>
                     <div style="margin-top:10px" align="center">
                         <button id='workShiftButton11' class="btn btn-primary" type="button" (click)="testFileConversion()">
-                            <div class="fixed-length" style="width: 60px;">{{vari[0].SUBMIT}} </div>
+                            <div class="fixed-length" style="width: 60px;">{{lang().SUBMIT}} </div>
                         </button>
                         <button id='workShiftButton12' class="btn btn-default" type="button" data-dismiss="modal" >
-                            <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}} </div>
+                            <div class="fixed-length" style="width: 60px;">{{lang().CANCEL}} </div>
                         </button>
                     </div>
                 </div>

@@ -128,7 +128,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate = ", transitionInfo.goingToState);
                 if (this.relationDataEdited && (transitionInfo.goingToState != transitionInfo.leavingState)) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -188,7 +188,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
     getCommodityToCommonCritGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.amCommodityToCommonCritListGridContainer);
 
-        gridConfig.columns = this.amCommodityToCommonCritService.getCommodityToCommonCritListGridColumns(this.vari[0]);
+        gridConfig.columns = this.amCommodityToCommonCritService.getCommodityToCommonCritListGridColumns(this.lang());
         gridConfig.paging = { "pageSize": 10 };
         gridConfig.height = 500;
         gridConfig.editing = {
@@ -330,7 +330,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
             const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
 
             if (hasDuplicate) {
-                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
                 showModal('#commodityCritWarningModal');
             } else if (!this.multiSelectCommonCritFindForm) {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
@@ -449,7 +449,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -508,7 +508,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
         this.relationDataEdited = true;
         let currentCritCodes = this.amCommodityToCommonCritListGridData ? this.amCommodityToCommonCritListGridData.map(crit => crit.critCode) : "";
         if (currentCritCodes.includes(value) && !isNullOrEmptyZeroAsNotNull(value)) {
-            this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+            this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             options.data.critCode = value;

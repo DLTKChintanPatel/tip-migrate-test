@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectionStrategy } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
@@ -23,31 +23,32 @@ interface CaLetterRecordType extends CaLetterDTO {
 @Component({
   selector: 'ca-letter',
   templateUrl: './caLetter.html',
-    standalone: true,
-    imports: [
-        CommonModule,
-        DxHtmlEditorModule,
-        FormsModule
-    ],    
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [
+    CommonModule,
+    DxHtmlEditorModule,
+    FormsModule
+  ],
 })
 export class CaLetter extends BaseComponentController implements OnInit, OnDestroy {
-  closeLoading: boolean;
-  introLoading: boolean;
+  closeLoading = signal<boolean>(false);
+  introLoading = signal<boolean>(false);
   complimentaryCloseList: string[] = [ 'Sincerely', 'Respectfully' ];
-  currentSelectedRecord: CaLetterRecordType = {};
-  recordEdited: boolean;
-  isScreenReadOnly: boolean;
-  caLetterList: CaLetterRecordType[] = [];
-  currentSelectedRecordIndex: number;
+  currentSelectedRecord = signal<CaLetterRecordType>({});
+  recordEdited = signal<boolean>(false);
+  isScreenReadOnly = signal<boolean>(false);
+  caLetterList = signal<CaLetterRecordType[]>([]);
+  currentSelectedRecordIndex = signal<number>(0);
 
-  @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;
-  @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
-  
+  introHtmlEditorComponent = viewChild<DxHtmlEditorComponent>("introHtmlEditor");
+  closeHtmlEditorComponent = viewChild<DxHtmlEditorComponent>("closeHtmlEditor");
+
   constructor(private caLetterService: CaLetterService, angularDataService: AngularDataService,
     navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
     super("caLetter", angularDataService, navigationService, null, tipSharedService, router);
-    this.isScreenReadOnly =  !(this.userData.menuAccessMap.CAfrmCaLetter416 && this.userData.menuAccessMap.CAfrmCaLetter416.accessType == 'E');        
-    this.currentSelectedRecordIndex = 0;
+    this.isScreenReadOnly.set(!(this.userData.menuAccessMap.CAfrmCaLetter416 && this.userData.menuAccessMap.CAfrmCaLetter416.accessType === 'E'));
+    this.currentSelectedRecordIndex.set(0);
   }
 
   ngOnInit(): void {
@@ -71,17 +72,17 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
     let curBusinessUnit = this.userData.businessUnit;
     this.caLetterService.getCaLetterList(params).subscribe(data => {
         if (data.message) {
-            let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+            let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.caLetterList = data.caLetterList;
+            this.caLetterList.set(data.caLetterList);
             let defaultCaLetter = [ 'LTRESPONSE', 'LTACTION' ];
             defaultCaLetter.forEach(item => {
-                if (this.caLetterList.findIndex(item2 => (item2.configName == item && item2.businessUnit === curBusinessUnit) ) == -1) {
+                if (this.caLetterList().findIndex(item2 => (item2.configName === item && item2.businessUnit === curBusinessUnit) ) === -1) {
                     this.createNewCaLetter(item);
                 }
             });
-            this.currentSelectedRecordIndex = 0;
+            this.currentSelectedRecordIndex.set(0);
             this.setRecord();
             this.loadCaLetterIndroductionText();
             this.loadCaLetterCloseText();
@@ -90,60 +91,58 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
   }
 
   loadCaLetterIndroductionText() {
-    if (this.currentSelectedRecord && this.currentSelectedRecord.introMtsn) {
+    const record = this.currentSelectedRecord();
+    if (record && record.introMtsn) {
         let caLetterintroTextRequestDto: MemoRequestDTO = {
             "moduleType":   "CA",
             "rStatus":      "A",
-            "mtsn":         this.currentSelectedRecord.introMtsn,
-            "businessUnit": this.currentSelectedRecord.businessUnit
+            "mtsn":         record.introMtsn,
+            "businessUnit": record.businessUnit
         };
-        if (caLetterintroTextRequestDto.mtsn != null && caLetterintroTextRequestDto.mtsn != 0) {
+        if (caLetterintroTextRequestDto.mtsn != null && caLetterintroTextRequestDto.mtsn !== 0) {
             this.caLetterService.getMemoText( caLetterintroTextRequestDto ).subscribe( data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.introLoading = true;
-                    this.currentSelectedRecord.introTextUpdated = false;
-                    this.currentSelectedRecord.introText = data.memoHtml;
+                    this.introLoading.set(true);
+                    this.currentSelectedRecord.update(r => ({...r, introTextUpdated: false, introText: data.memoHtml}));
                     setTimeout(() => {
-                        this.introLoading = false;
+                        this.introLoading.set(false);
                     }, 300);
                 }
             });
         }
     } else {
-        this.currentSelectedRecord.introTextUpdated = false;
-        this.currentSelectedRecord.introText = '';
+        this.currentSelectedRecord.update(r => ({...r, introTextUpdated: false, introText: ''}));
     }
   }
 
   loadCaLetterCloseText() {
-    if (this.currentSelectedRecord && this.currentSelectedRecord.closeMtsn) {
+    const record = this.currentSelectedRecord();
+    if (record && record.closeMtsn) {
         let caLetterCloseTextRequestDto: MemoRequestDTO = {
             "moduleType":   "CA",
             "rStatus":      "A",
-            "mtsn":         this.currentSelectedRecord.closeMtsn,
-            "businessUnit": this.currentSelectedRecord.businessUnit
+            "mtsn":         record.closeMtsn,
+            "businessUnit": record.businessUnit
         };
-        if (caLetterCloseTextRequestDto.mtsn != null && caLetterCloseTextRequestDto.mtsn != 0) {
+        if (caLetterCloseTextRequestDto.mtsn != null && caLetterCloseTextRequestDto.mtsn !== 0) {
             this.caLetterService.getMemoText( caLetterCloseTextRequestDto ).subscribe( data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.closeLoading = true;
-                    this.currentSelectedRecord.closeTextUpdated = false;
-                    this.currentSelectedRecord.closeText = data.memoHtml;
+                    this.closeLoading.set(true);
+                    this.currentSelectedRecord.update(r => ({...r, closeTextUpdated: false, closeText: data.memoHtml}));
                     setTimeout(() => {
-                        this.closeLoading = false;
+                        this.closeLoading.set(false);
                     }, 300);
                 }
             });
         }
     } else {
-        this.currentSelectedRecord.closeTextUpdated = false;
-        this.currentSelectedRecord.closeText = '';
+        this.currentSelectedRecord.update(r => ({...r, closeTextUpdated: false, closeText: ''}));
     }
   }
 
@@ -169,33 +168,39 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
 
     this.caLetterService.updateSaveCaLetterRecord(params).subscribe(data => {
         if (data.message) {
-            let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+            let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.caLetterList.push(data.caLetterRecord);
-            if (this.currentSelectedRecord == null) {
-                this.currentSelectedRecord = lodash.cloneDeep(this.caLetterList[this.currentSelectedRecordIndex]);
-                this.recordEdited = false;
+            this.caLetterList.update(list => [...list, data.caLetterRecord]);
+            if (this.currentSelectedRecord() == null) {
+                this.currentSelectedRecord.set(lodash.cloneDeep(this.caLetterList()[this.currentSelectedRecordIndex()]));
+                this.recordEdited.set(false);
             }
         }
     });
   }
 
   saveChanges() {
+    const record = this.currentSelectedRecord();
     let params: CaLetterUpdateSaveRequestDTO = {
-        "caLetterRecord": this.currentSelectedRecord,
-        "businessUnit":   this.currentSelectedRecord.businessUnit,
+        "caLetterRecord": record,
+        "businessUnit":   record.businessUnit,
         "isNew":          false
     };
 
     this.caLetterService.updateSaveCaLetterRecord(params).subscribe(data => {
         if (data.message) {
-            let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+            let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.caLetterList[this.currentSelectedRecordIndex] = data.caLetterRecord;
-            this.currentSelectedRecord = lodash.cloneDeep(this.caLetterList[this.currentSelectedRecordIndex]);
-            this.recordEdited = false;
+            const index = this.currentSelectedRecordIndex();
+            this.caLetterList.update(list => {
+                const newList = [...list];
+                newList[index] = data.caLetterRecord;
+                return newList;
+            });
+            this.currentSelectedRecord.set(lodash.cloneDeep(this.caLetterList()[index]));
+            this.recordEdited.set(false);
             this.loadCaLetterCloseText();
             this.loadCaLetterIndroductionText();
         }
@@ -203,62 +208,75 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
   }
 
   dataModified() {
-    this.recordEdited = true;
+    this.recordEdited.set(true);
   }
 
   cancelChanges() {
-    this.recordEdited = false;
-    this.currentSelectedRecord = lodash.cloneDeep(this.caLetterList[this.currentSelectedRecordIndex]);
+    this.recordEdited.set(false);
+    const index = this.currentSelectedRecordIndex();
+    this.currentSelectedRecord.set(lodash.cloneDeep(this.caLetterList()[index]));
     this.loadCaLetterIndroductionText();
     this.loadCaLetterCloseText();
   }
 
   setRecord() {
-    this.currentSelectedRecord = lodash.cloneDeep(this.caLetterList[this.currentSelectedRecordIndex]);
-    this.isScreenReadOnly = !(this.userData.menuAccessMap.CAfrmCaLetter416 && this.userData.menuAccessMap.CAfrmCaLetter416.accessType == 'E'
-     && this.userData.businessUnit == this.currentSelectedRecord.businessUnit);    
+    const index = this.currentSelectedRecordIndex();
+    this.currentSelectedRecord.set(lodash.cloneDeep(this.caLetterList()[index]));
+    const record = this.currentSelectedRecord();
+    this.isScreenReadOnly.set(!(this.userData.menuAccessMap.CAfrmCaLetter416 && this.userData.menuAccessMap.CAfrmCaLetter416.accessType === 'E'
+     && this.userData.businessUnit === record.businessUnit));
     this.loadCaLetterIndroductionText();
     this.loadCaLetterCloseText();
   }
 
   firstRecord() {
-    if (this.caLetterList && this.caLetterList.length > 1) {
-        this.currentSelectedRecordIndex = 0;
+    const list = this.caLetterList();
+    if (list && list.length > 1) {
+        this.currentSelectedRecordIndex.set(0);
         this.setRecord();
     }
   }
 
   prevRecord() {
-    if (this.caLetterList && this.caLetterList.length > 1 && this.currentSelectedRecordIndex > 0) {
-        this.currentSelectedRecordIndex--;
+    const list = this.caLetterList();
+    const index = this.currentSelectedRecordIndex();
+    if (list && list.length > 1 && index > 0) {
+        this.currentSelectedRecordIndex.set(index - 1);
         this.setRecord();
     }
   }
 
   nextRecord() {
-    if (this.caLetterList && this.caLetterList.length > 1 && this.currentSelectedRecordIndex < this.caLetterList.length - 1) {
-        this.currentSelectedRecordIndex++;
+    const list = this.caLetterList();
+    const index = this.currentSelectedRecordIndex();
+    if (list && list.length > 1 && index < list.length - 1) {
+        this.currentSelectedRecordIndex.set(index + 1);
         this.setRecord();
     }
   }
 
   lastRecord() {
-    if (this.caLetterList && this.caLetterList.length > 1) {
-        this.currentSelectedRecordIndex = this.caLetterList.length - 1;
+    const list = this.caLetterList();
+    if (list && list.length > 1) {
+        this.currentSelectedRecordIndex.set(list.length - 1);
         this.setRecord();
     }
   }
 
   allowPrev() {
-    return ( this.caLetterList && this.currentSelectedRecordIndex > 0 && !this.recordEdited);
+    const list = this.caLetterList();
+    const index = this.currentSelectedRecordIndex();
+    return ( list && index > 0 && !this.recordEdited());
   }
 
   allowNext() {
-    return ( this.caLetterList && this.currentSelectedRecordIndex < ( this.caLetterList.length - 1 ) && !this.recordEdited ) ;
+    const list = this.caLetterList();
+    const index = this.currentSelectedRecordIndex();
+    return ( list && index < ( list.length - 1 ) && !this.recordEdited() ) ;
   }
 
   checkShouldPreventStateChange() {
-    return this.recordEdited;
+    return this.recordEdited();
   }
 
   getEditorConfigForIntro() {
@@ -268,14 +286,17 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
         let instance = e.component;
         let quillInstane = instance.getQuillInstance();
         quillInstane.on('text-change', (delta, oldDelta, source) => {
-            if (source == 'user') {
-                this.currentSelectedRecord.introTextUpdated = true;
+            if (source === 'user') {
+                this.currentSelectedRecord.update(r => ({...r, introTextUpdated: true}));
                 this.dataModified();
             }
         });
         removeFontOnPasteFromHtml(quillInstane);
     }
-    setHtmlConfigToComponent(this.introHtmlEditorComponent, editorConfig);
+    const component = this.introHtmlEditorComponent();
+    if (component) {
+        setHtmlConfigToComponent(component, editorConfig);
+    }
   }
 
   getEditorConfigForClose() {
@@ -285,14 +306,17 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
         let instance = e.component;
         let quillInstane = instance.getQuillInstance();
         quillInstane.on('text-change', (delta, oldDelta, source) => {
-            if (source == 'user') {
-                this.currentSelectedRecord.closeTextUpdated = true;
+            if (source === 'user') {
+                this.currentSelectedRecord.update(r => ({...r, closeTextUpdated: true}));
                 this.dataModified();
             }
         });
         removeFontOnPasteFromHtml(quillInstane);
     }
-    setHtmlConfigToComponent(this.closeHtmlEditorComponent, editorConfig);
+    const component = this.closeHtmlEditorComponent();
+    if (component) {
+        setHtmlConfigToComponent(component, editorConfig);
+    }
   }
 
   cleanup(eventType, transitionInfo?) {
@@ -301,8 +325,8 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
         case "stateChange":
             super.cleanup()
             // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-            if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            if (this.recordEdited() && transitionInfo.goingToState !== transitionInfo.leavingState) {
+                let warningMessage = this.lang().SAVE_DATA_WARNING;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
@@ -313,5 +337,18 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
             break;
     }
     return true;
+  }
+
+  // Helper methods for template bindings
+  updateRecordProperty(property: string, value: any): void {
+    this.currentSelectedRecord.update(r => ({...r, [property]: value}));
+  }
+
+  updateIntroText(value: string): void {
+    this.currentSelectedRecord.update(r => ({...r, introText: value}));
+  }
+
+  updateCloseText(value: string): void {
+    this.currentSelectedRecord.update(r => ({...r, closeText: value}));
   }
 }

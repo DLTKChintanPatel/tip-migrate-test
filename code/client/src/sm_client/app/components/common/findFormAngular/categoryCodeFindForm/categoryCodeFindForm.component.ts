@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -28,7 +28,7 @@ import { GCategory } from 'src/sm_client/app/common/dataservice/domain/gCategory
     ]
 })
 export class CategoryCodeFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<CategoryCodeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: CategoryCodeFindFormDataType;
@@ -72,27 +72,27 @@ export class CategoryCodeFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'category',
-                caption:   this.lang.CATEGORY
+                caption:   this.lang()?.CATEGORY
             },
             {
                 alignment: 'center',
                 dataField: 'categoryDesc',
-                caption:   this.lang.DESCRIPTION
+                caption:   this.lang()?.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption:   this.lang()?.BUSINESS_UNIT
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToCa',
-                caption:   this.lang.APPLIES_TO_CA
+                caption:   this.lang()?.APPLIES_TO_CA
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToApq',
-                caption:   this.lang.APPLIES_TO_APQ
+                caption:   this.lang()?.APPLIES_TO_APQ
             }
         ];
 
@@ -117,7 +117,7 @@ export class CategoryCodeFindFormComponent implements OnInit {
 
         this.angularDataService.getGCategoryListFindForm(params).subscribe(data =>{
             if (data?.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.gCategoryList;

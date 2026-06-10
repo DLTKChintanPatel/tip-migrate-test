@@ -113,7 +113,7 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
             };
 			this.relationService.getRelationRecordList(params).subscribe(data => {
 				if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.caTypeCorrectCdRelList != null) {
@@ -127,7 +127,7 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 	}
 
 	getGridConfig() {
-		let gridColumns = this.relationService.getGridColumns(this.vari[0]);
+		let gridColumns = this.relationService.getGridColumns(this.lang());
 		let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeCorrectCdRelDTO,
 			CaTypeDomain, CaTypeRelCorrectiveActionService>(this, gridColumns, this.domain);
 
@@ -175,7 +175,7 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 			if (selectedRows && selectedRows.length > 0) {
 				let exist = selectedRows.some(item => this.gridData.some(item2 => item2.correctCode == item.correctCode));
 				if (exist) {
-					let warningMessage = this.vari[0].DUPLICATE_CA_TYPE_TO_CA_REL;
+					let warningMessage = this.lang().DUPLICATE_CA_TYPE_TO_CA_REL;
 					this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
 					let self = this;
@@ -193,7 +193,7 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 	
 							self.relationService.updateSaveRelationRecord(params).subscribe(data => {
 								if (data.message) {
-									let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
+									let warningMessage = self.lang()[data.message] ? self.lang()[data.message] : data.message;
 									self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
 								} else {
 									self.gridData.push(data.caTypeCorrectCdRelRecord);
@@ -266,7 +266,7 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 		if (params.caTypeCorrectCdRelRecord.correctCode) {
 			this.relationService.updateSaveRelationRecord(params).subscribe(data => {
 				if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
@@ -278,13 +278,13 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
                 }
 			});
 		} else {
-			let warningMessage = this.vari[0].ENTER_VALID_CORRECTIVE_CODE;
+			let warningMessage = this.lang().ENTER_VALID_CORRECTIVE_CODE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 		}
 	}
 
 	openDeleteRelationConfirmation() {
-		this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+		this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
 		.then(response => {
 			if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 				this.deleteRelation();
@@ -301,7 +301,7 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 
 		this.relationService.deleteRelationRecord(params).subscribe(data => {
 			if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();

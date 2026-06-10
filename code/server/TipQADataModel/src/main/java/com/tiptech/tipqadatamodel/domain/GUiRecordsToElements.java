@@ -21,6 +21,7 @@ public class GUiRecordsToElements extends DomainBase {
     private String screenName;
     private Long gUiElementsRevision;
     private String canPrint;
+    private String segmentLabel;
 
     public GUiRecordsToElements() {
         this.gUiRecordsToElementsId = new GUiRecordsToElementsId();
@@ -113,6 +114,14 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setCanPrint(String canPrint) {
         this.canPrint = canPrint;
+    }
+
+    public String getSegmentLabel() {
+        return segmentLabel;
+    }
+
+    public void setSegmentLabel(String segmentLabel) {
+        this.segmentLabel = segmentLabel;
     }
 
     @Override

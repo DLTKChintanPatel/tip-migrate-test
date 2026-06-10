@@ -189,7 +189,7 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
         if (checkDate && checkDate.getFullYear() > 1903) {
             if (this.domain.queryData.expireDateFrom  && this.domain.queryData.expireDateTo && this.domain.queryData.expireDateFrom  > this.domain.queryData.expireDateTo) {
                 this.domain.queryData[dateField] = null;
-                let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
+                let warningMessage = this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }

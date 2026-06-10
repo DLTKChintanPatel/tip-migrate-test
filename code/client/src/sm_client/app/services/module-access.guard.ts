@@ -58,12 +58,18 @@ function hasModuleAccess(moduleName: string, userService: UserService): boolean 
  * Functional CanActivate guard for module access control
  */
 export const ModuleAccessGuard: CanActivateFn = (
-    route: ActivatedRouteSnapshot, 
+    route: ActivatedRouteSnapshot,
   state: RouterStateSnapshot
 ) => {
+  // Public DM Viewer launched from the login page is intentionally unauthenticated
+  // (app.config.ts skips the user fetch for this path), so skip module-access checks.
+  if (state.url.includes('unauthorizeddocumentviewer')) {
+    return true;
+  }
+
   const userService = inject(UserService);
   const router = inject(Router);
-  
+
   // Extract module name from route path
   const pathSegments = state.url.split('/').filter(segment => segment.length > 0);
   const moduleName = pathSegments.length > 1 ? pathSegments[1] : '';

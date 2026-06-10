@@ -32,7 +32,6 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
     navigationService: NavigationService;
     newTmSkillClassificationRecord: any;
     record: GInspSkillClass;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -60,7 +59,7 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
 
     validationCheck() {
         if (!this.record.skillClass || !this.record.skillClass.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_SKILL_CLASSIFICATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ENTER_VALID_SKILL_CLASSIFICATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#skillClass').focus();
             });
             return true;
@@ -86,7 +85,7 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmSkillClassification: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
-                    message = message.replace("%1%", this.vari[0].SKILL_CLASSIFICATION);
+                    message = message.replace("%1%", this.lang().SKILL_CLASSIFICATION);
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
                     this.record = lodash.cloneDeep(data.skillClassificationRecord);
@@ -109,7 +108,7 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

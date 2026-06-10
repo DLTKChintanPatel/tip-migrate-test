@@ -28,7 +28,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 export class TitleOccupationQuery extends TitleOccupationCommonController implements OnInit, OnDestroy {
     titleOccupationQueryService: TitleOccupationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: TitleOccupationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -42,7 +41,6 @@ export class TitleOccupationQuery extends TitleOccupationCommonController implem
         this.titleOccupationQueryService = titleOccupationQueryService;
         this.domain = titleOccupationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

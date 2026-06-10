@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -50,7 +50,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class AuditFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<AuditFindFormEvent>();
     multiSelect: boolean = false;
@@ -104,55 +104,55 @@ export class AuditFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'amsn',
-                caption:   this.lang.SEQUENCE_NUMBER
+                caption:   this.lang()?.SEQUENCE_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'supplier',
-                caption:   this.lang.SUPPLIER
+                caption:   this.lang()?.SUPPLIER
             },
             {
                 alignment: 'center',
                 dataField: 'factoryCode',
-                caption:   this.lang.FACTORY_CODE
+                caption:   this.lang()?.FACTORY_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'location',
-                caption:   this.lang.LOCATION_CODE
+                caption:   this.lang()?.LOCATION_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'dateStarted',
                 dataType:  'date',
-                caption:   this.lang.DATE_STARTED
+                caption:   this.lang()?.DATE_STARTED
             },
             {
                 alignment: 'center',
                 dataField: 'dateCompleted',
                 dataType:  'date',
-                caption:   this.lang.DATE_COMPLETED
+                caption:   this.lang()?.DATE_COMPLETED
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
                 dataType:  'date',
-                caption:   this.lang.DATE_MODIFIED
+                caption:   this.lang()?.DATE_MODIFIED
             },
             {
                 alignment: 'center',
                 dataField: 'customerNumber',
-                caption:   this.lang.CUSTOMER
+                caption:   this.lang()?.CUSTOMER
             },
             {
                 alignment: 'center',
                 dataField: 'programCode',
-                caption:   this.lang.PROGRAM_CODE
+                caption:   this.lang()?.PROGRAM_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'project',
-                caption:   this.lang.PROJECT
+                caption:   this.lang()?.PROJECT
             }
         ];
 
@@ -219,7 +219,7 @@ export class AuditFindFormComponent implements OnInit {
 
         this.angularDataService.getAuditListFindForm(params).subscribe(data => {
                 if (data?.message) {
-                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.gridInfo.gridData = data.auditList;

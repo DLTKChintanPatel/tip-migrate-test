@@ -2,23 +2,23 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/app/dashboard']">{{lang().HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a [routerLink]="['/app/suppliermanagement/purchasingdetail/querybuild']">{{vari[0].PURCHASING_DETAIL}}</a>
+            <a [routerLink]="['/app/suppliermanagement/purchasingdetail/querybuild']">{{lang().PURCHASING_DETAIL}}</a>
         </li>
     </ul>
 </div>
 <h4 class="header-contents">
-    <div style="display: inline-block;">{{vari[0].PURCHASING_DETAIL}}</div>
+    <div style="display: inline-block;">{{lang().PURCHASING_DETAIL}}</div>
     <div class="pull-right">
-        <button id='purchasingDetailButton1' *ngIf="dataGrid" class="btn btn-primary" title="{{vari[0].REPROCESS_LINE_ITEM}}"
-            attr.title="{{vari[0].REPROCESS_LINE_ITEM}}"
+        <button id='purchasingDetailButton1' *ngIf="dataGrid" class="btn btn-primary" title="{{lang().REPROCESS_LINE_ITEM}}"
+            attr.title="{{lang().REPROCESS_LINE_ITEM}}"
             [disabled]="!reprocessPoLineAllowed() || !purchasingDetailService.userCanEdit || purchasingDetailService.canSave"
-            (click)="reprocessPoLine()">{{vari[0].REPROCESS_LINE_ITEM}}
+            (click)="reprocessPoLine()">{{lang().REPROCESS_LINE_ITEM}}
         </button>
-        <button id='purchasingDetailButton2' class="btn" title="{{vari[0].REACTIVATE}}" attr.title="{{vari[0].REACTIVATE}}" [disabled] = "!purchasingDetailService.userCanEdit" [hidden]="purchasingDetailService.currentlyActive" (click)="openReactivateConfirmModal()"><div class="fixed-length" style="width: 86px;">{{vari[0].REACTIVATE}}</div></button>
+        <button id='purchasingDetailButton2' class="btn" title="{{lang().REACTIVATE}}" attr.title="{{lang().REACTIVATE}}" [disabled] = "!purchasingDetailService.userCanEdit" [hidden]="purchasingDetailService.currentlyActive" (click)="openReactivateConfirmModal()"><div class="fixed-length" style="width: 86px;">{{lang().REACTIVATE}}</div></button>
         <button id='purchasingDetailButton3' class="btn" [disabled]="!purchasingDetailService.anyPurchaseOrders || !allowPrev()" title="First" (click)="moveToFirst()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button id='purchasingDetailButton4' class="btn" [disabled]="!purchasingDetailService.anyPurchaseOrders || !allowPrev()" title="Previous" (click)="movePrev()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button id='purchasingDetailButton5' class="btn" [disabled]="!purchasingDetailService.anyPurchaseOrders || !allowNext()" title="Next" (click)="moveNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -26,9 +26,9 @@
         <button id='purchasingDetailButton7' class="btn" [disabled]="!purchasingDetailService.canDelete || purchasingDetailService.canSave || !purchasingDetailService.userCanEdit" [hidden]="!purchasingDetailService.currentlyActive" title="Delete" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
         <button id='purchasingDetailButton8' class="btn" [disabled]="!purchasingDetailService.canSave" title="Save" (click)="savePO()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
         <button id='purchasingDetailButton9' class="btn" [disabled]="!purchasingDetailService.canSave" title="Save" (mousedown)="cancelPO()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-        <button id='purchasingDetailButton10' class="btn" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="!purchasingDetailService.currentPOLine" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="displayAuditTrail()"><i class="fa fa-history"></i></button>
+        <button id='purchasingDetailButton10' class="btn" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="!purchasingDetailService.currentPOLine" attr.title="{{lang().AUDIT_TRAIL}}" (click)="displayAuditTrail()"><i class="fa fa-history"></i></button>
         <!-- <button id='purchasingDetailButton11' class="btn" title="Download" ng-click="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>                     -->
-        <button id='purchasingDetailButton12' class="btn btn-primary btn-xs" type="button" name="button" [hidden]="!viewReactivateButton()" (click)="reactivatePO()">{{vari[0].REACTIVATE}}</button>
+        <button id='purchasingDetailButton12' class="btn btn-primary btn-xs" type="button" name="button" [hidden]="!viewReactivateButton()" (click)="reactivatePO()">{{lang().REACTIVATE}}</button>
     </div>
 </h4> 
 
@@ -37,27 +37,27 @@
         <div class="col-sm-6">
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label for="poNumber" >{{vari[0].PO_NUMBER}}</label>
+                    <label for="poNumber" >{{lang().PO_NUMBER}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="poNumber" readonly [(ngModel)]="purchasingDetailService.purchaseData.poNumber" name="poNumber" name="poNumber" autocomplete="off" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:0')">
+                    <input type="text" class="form-control input-sm" id="poNumber" readonly [(ngModel)]="purchasingDetailService.purchaseData.poNumber" name="poNumber" name="poNumber" autocomplete="off" (focus)="helpModalListener(lang().PO_NUMBER, 'PO_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:0')">
                 </div>
                 <!-- <div class="col-sm-3">
-                    <button id='purchasingDetailButton13' class="btn btn-primary" ng-attr-title=" {{ vari[0].PREVIEW_CRITERIA }}" ng-disabled="!purchasingDetailService.anyPurchaseOrders || purchaseData.inspRequired=='F'" ng-click="getInspectionPlan()">{{ vari[0].PREVIEW_CRITERIA }}</button>
+                    <button id='purchasingDetailButton13' class="btn btn-primary" ng-attr-title=" {{ lang().PREVIEW_CRITERIA }}" ng-disabled="!purchasingDetailService.anyPurchaseOrders || purchaseData.inspRequired=='F'" ng-click="getInspectionPlan()">{{ lang().PREVIEW_CRITERIA }}</button>
                 </div> -->
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label for="poLine" >{{vari[0].PO_LINE_NUMBER}}</label>
+                    <label for="poLine" >{{lang().PO_LINE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control input-sm" id="poLine" readonly [(ngModel)]="purchasingDetailService.purchaseData.poLine" name="poLine" name="poLine" autocomplete="off" (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:1')">
+                    <input type="text" class="form-control input-sm" id="poLine" readonly [(ngModel)]="purchasingDetailService.purchaseData.poLine" name="poLine" name="poLine" autocomplete="off" (focus)="helpModalListener(lang().PO_LINE_NUMBER, 'PO_Line_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:1')">
                 </div>
                 <div class="col-sm-3">
-                    <label for="releaseNumber" >{{vari[0].RELEASE_NUMBER}}</label>
+                    <label for="releaseNumber" >{{lang().RELEASE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control input-sm" id="releaseNumber" readonly [(ngModel)]="purchasingDetailService.purchaseData.releaseNumber" name="releaseNumber" name="releaseNumber" autocomplete="off" (focus)="helpModalListener(vari[0].RELEASE_NUMBER, 'Release_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:2')">
+                    <input type="text" class="form-control input-sm" id="releaseNumber" readonly [(ngModel)]="purchasingDetailService.purchaseData.releaseNumber" name="releaseNumber" name="releaseNumber" autocomplete="off" (focus)="helpModalListener(lang().RELEASE_NUMBER, 'Release_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:2')">
                 </div>
             </div>
         </div>
@@ -67,7 +67,7 @@
             <ul class="nav nav-tabs" role="tablist">
                 <li role="presentation" routerLinkActive="active" *ngFor="let tabInfo of domain.tabInfoList; trackBy: trackTabBy">
                     <a id="{{tabInfo.name}}" class="inner_tab wrap-lablel" aria-controls="tab_disposition" [routerLink]="[tabInfo.url]" role="tab" [hidden]="tabInfo.name=='tabReceipts' && !hasOracleInterface">
-                        {{vari[0][tabInfo.title]}}
+                        {{lang()[tabInfo.title]}}
                     </a>
                 </li>
             </ul>
@@ -80,13 +80,13 @@
         <div class="modal-content">
             <div class="modal-header text-center">
                 <div class="center-text">
-                    <h5 class="modal-title " attr.title="{{vari[0].AUDIT_TRAIL}}">
-                        {{vari[0].AUDIT_TRAIL}}
+                    <h5 class="modal-title " attr.title="{{lang().AUDIT_TRAIL}}">
+                        {{lang().AUDIT_TRAIL}}
                     </h5>
                 </div>
                 <div class="pull-right">
-                    <button id='purchasingDetailButton14' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
-                        {{ vari[0].OK }}
+                    <button id='purchasingDetailButton14' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}">
+                        {{ lang().OK }}
                     </button>
                 </div>
             </div>
@@ -98,7 +98,7 @@
                             [gridConfig]="poAuditGridConfig"
                             [results]="poAuditGridData"
                             [stateGenericName]="poAuditGenericName"
-                            [lang]="vari[0]"
+                            [lang]="lang()"
                             [gridHelper]="gridHelper"
                         >
                         </tip-grid>

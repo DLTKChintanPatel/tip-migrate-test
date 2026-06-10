@@ -1,6 +1,6 @@
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import $log from 'hlog';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, signal, viewChild, effect } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,7 +10,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
 import { RIResultController } from "../RIResultController";
 import { TraceableResultService } from "./traceableResult.service";
 import { ReceivingInspectionService } from "../../receivingInspection.service";
-import { ReceivingInspectionDomain, ReceivingInspectionDomainEventTypes } from "../../receivingInspection.domain";
+import { ReceivingInspectionProcessDomain } from "../../receivingInspectionProcess.domain";
+import { ReceivingInspectionDomainEventTypes } from "../../receivingInspection.domain";
 import { RiParametersDomain } from "../../../riAdministration/riParameters/riParameters.domain";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -58,7 +59,7 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
@@ -66,6 +67,7 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
     selector: 'traceable-result',
     templateUrl: './traceableResult.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         TipAttachmentBarComponent,
@@ -75,7 +77,7 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
         TipZoomMemoFormComponent,
         TipQaUiLabelComponent,
         TipUiSortableComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAdminUiDrawerComponent,
         TipValidationTypeInfoComponent,
         OperationFindFormComponent,
@@ -86,10 +88,13 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
         TipInfoDrilldownComponent,
         TipLinkedNcCreationPromptComponent,
         RiNcHistory,
-        RiLabel
+        RiLabel,
+        RITraceability,
+        SpcPastResultsDetailsStandaloneComponent
     ]
 })
 export class TraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
+    refreshDataSource = signal<number>(0);
     uidEnabled: boolean;
     RITraceableResultGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     RITraceableResultGenericName: GRID_CONTAINERS_GENERIC_NAMES;
@@ -125,9 +130,9 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     bomPartRevGridConfig: TipGridConfig<SnBomUpper>;
     snSetup: SnSetupDTO;
     inspectionViewOnly: boolean = false;
-    tccTopView: TipQaUiElement[] = [];
-    tccMiddleView: TipQaUiElement[] = [];
-    tccBottomView: TipQaUiElement[] = [];
+    tccTopView = signal<TipQaUiElement[]>([]);
+    tccMiddleView = signal<TipQaUiElement[]>([]);
+    tccBottomView = signal<TipQaUiElement[]>([]);
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     createConfigRowsData: RiTransactDTO[];
     tccData: TcCreateRequestDTO;
@@ -147,83 +152,136 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     sortableOptionsRIDrawer: any;
     sortableOptionsCriticalView: any;
     sortableOptionsQualityView: any;
-    @ViewChild(RITraceability) set RITraceabilityInit(element: RITraceability) {
-        this.riTraceabilityModal.componentSetter(element);
-    }
-
+    riTraceabilityModalSignal = viewChild(RITraceability);
     riAuditTrailModal = new LazyLoadedChildHelper<RiAuditTrail>();
-    @ViewChild(RiAuditTrail) set RiAuditTrailInit(element: RiAuditTrail) {
-        this.riAuditTrailModal.componentSetter(element);
-    }
-
+    riAuditTrailModalSignal = viewChild(RiAuditTrail);
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
-    @ViewChild(OperationFindFormComponent) set OperationFindFormComponentInit(element: OperationFindFormComponent) {
-        this.operationFindForm.componentSetter(element);
-    }
-
+    operationFindFormSignal = viewChild(OperationFindFormComponent);
     RiLabelModal = new LazyLoadedChildHelper<RiLabel>();
-    @ViewChild(RiLabel) set RiLabelInit(element: RiLabel) {
-        this.RiLabelModal.componentSetter(element);
-    }
-
+    RiLabelModalSignal = viewChild(RiLabel);
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    @ViewChild(LocationFindFormComponent) set LocationFindFormComponentInit(element: LocationFindFormComponent) {
-        this.locationFindForm.componentSetter(element);
-    }
-
+    locationFindFormSignal = viewChild(LocationFindFormComponent);
     uidForm = new LazyLoadedChildHelper<TipUidFormComponent>();
-    @ViewChild(TipUidFormComponent) set uidFormInit(element: TipUidFormComponent) {
-        this.uidForm.componentSetter(element);
-    }
-
-    @ViewChild(RiNcHistory) set riNcHistoryModalInit(element: RiNcHistory) {
-        this.riNcHistoryModal.componentSetter(element);
-    }
-
-    @ViewChild(MemoTextFindFormComponent) set MemoTextFindFormInit(e: MemoTextFindFormComponent) {
-        this.memoTextFindForm.componentSetter(e);
-    }
-
+    uidFormSignal = viewChild(TipUidFormComponent);
+    riNcHistoryModalSignal = viewChild(RiNcHistory);
+    memoTextFindFormSignal = viewChild(MemoTextFindFormComponent);
     spcResultDetailsComponent = new LazyLoadedChildHelper<SpcPastResultsDetailsStandaloneComponent>();
-    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set standalonewSpcPartResultsDetailsInit(element: SpcPastResultsDetailsStandaloneComponent) {
-        this.spcResultDetailsComponent.componentSetter(element);
-    }
-
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
-
-    @ViewChild(TipLinkedNcCreationPromptComponent) set linkedNcCreationPromptComponentInit(element: TipLinkedNcCreationPromptComponent) {
-        this.linkedNcCreationPrompt.componentSetter(element);
-    }
-
+    spcResultDetailsComponentSignal = viewChild(SpcPastResultsDetailsStandaloneComponent);
+    infoDrillDownSignal = viewChild(TipInfoDrilldownComponent);
+    linkedNcCreationPromptSignal = viewChild(TipLinkedNcCreationPromptComponent);
     zoomMemo = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
-    @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormComponentInit(e: TipZoomMemoFormComponent) {
-        this.zoomMemo.componentSetter(e);
-    }
-
-    @ViewChild("resultsCommentsTextEditor") resultsCommentsTextEditor: DxHtmlEditorComponent;
-    @ViewChild("scopeFaiCommentsTextEditor") scopeFaiCommentsTextEditor: DxHtmlEditorComponent;
-    @ViewChild("RiTraceableResultDataGrid") traceableResultDataGrid: GridComponent;
-    @ViewChild("traceDataGrid") traceDataGrid: GridComponent;
-    @ViewChild("assignDataGrid") assignDataGrid: GridComponent;
-    @ViewChild("bomPartRevDataGrid") bomPartRevDataGrid: GridComponent;
-
-    @ViewChild('riTraceableSplitModal', { static: false }) riTraceableSplitModal: ElementRef;
-    @ViewChild('assignTraceabilityModal', { static: false }) assignTraceabilityModal: ElementRef;
-    @ViewChild('sfeSnCreateConfigModal', { static: false }) sfeSnCreateConfigModal: ElementRef;
-    @ViewChild('bomPartRevisionModal', { static: false }) bomPartRevisionModal: ElementRef;
+    zoomMemoSignal = viewChild(TipZoomMemoFormComponent);
+    resultsCommentsTextEditor = viewChild.required<DxHtmlEditorComponent>("resultsCommentsTextEditor");
+    scopeFaiCommentsTextEditor = viewChild.required<DxHtmlEditorComponent>("scopeFaiCommentsTextEditor");
+    traceableResultDataGrid = viewChild.required<GridComponent>("RiTraceableResultDataGrid");
+    traceDataGrid = viewChild.required<GridComponent>("traceDataGrid");
+    assignDataGrid = viewChild.required<GridComponent>("assignDataGrid");
+    bomPartRevDataGrid = viewChild.required<GridComponent>("bomPartRevDataGrid");
+    riTraceableSplitModal = viewChild.required<ElementRef>('riTraceableSplitModal');
+    assignTraceabilityModal = viewChild.required<ElementRef>('assignTraceabilityModal');
+    sfeSnCreateConfigModal = viewChild.required<ElementRef>('sfeSnCreateConfigModal');
+    bomPartRevisionModal = viewChild.required<ElementRef>('bomPartRevisionModal');
     moduleType:string= "appliesToRiResult";
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element);
-    }
+    dataSegmentFindFormSignal = viewChild(DataSegmentFindFormComponent);
 
     constructor ( public traceableResultService: TraceableResultService, public receivingInspectionService: ReceivingInspectionService,
-        public receivingInspectionDomain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
+        public receivingInspectionDomain: ReceivingInspectionProcessDomain, public riParametersDomain: RiParametersDomain,
         notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router) {
         super(receivingInspectionService, receivingInspectionDomain, riParametersDomain, notificationService, tipSharedService, router);
         this.name = "traceableResultRI";
         this.domain.updateRiSetup = this.updateRITraceResult.bind(this);
+
+        // Setup effect() blocks for LazyLoadedChildHelper components
+        effect(() => {
+            const element = this.riTraceabilityModalSignal();
+            if (element) {
+                this.riTraceabilityModal.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.riAuditTrailModalSignal();
+            if (element) {
+                this.riAuditTrailModal.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.operationFindFormSignal();
+            if (element) {
+                this.operationFindForm.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.RiLabelModalSignal();
+            if (element) {
+                this.RiLabelModal.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.locationFindFormSignal();
+            if (element) {
+                this.locationFindForm.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.uidFormSignal();
+            if (element) {
+                this.uidForm.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.riNcHistoryModalSignal();
+            if (element) {
+                this.riNcHistoryModal.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.memoTextFindFormSignal();
+            if (element) {
+                this.memoTextFindForm.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.spcResultDetailsComponentSignal();
+            if (element) {
+                this.spcResultDetailsComponent.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.infoDrillDownSignal();
+            if (element) {
+                this.infoDrillDown.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.linkedNcCreationPromptSignal();
+            if (element) {
+                this.linkedNcCreationPrompt.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.zoomMemoSignal();
+            if (element) {
+                this.zoomMemo.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.dataSegmentFindFormSignal();
+            if (element) {
+                this.dataSegmentFindForm.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
     }
 
     ngOnInit(): void {
@@ -248,8 +306,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.setRIResultScreenViewOnly = this.setScreenViewOnly.bind(this);
         this.clearQuantities = this.clearTraceableResultQuantities.bind(this);
         this.riFirstArticle = {};
-        this.criticalView = [];
-        this.quantityView = [];
+        this.criticalView.set([]);
+        this.quantityView.set([]);
         if (!this.domain.modifiedRiIdentRec) {
             this.domain.modifiedRiIdentRec = {};
         }
@@ -327,7 +385,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         }
         this.loadRIResultUILayout();
 
-        this.RITraceableResultGridHelper = new GridHelper(this.angularDataService, this.RITraceableResultGridContainer, this.RITraceableResultGenericName, this.traceableResultDataGrid.getGridInstance());
+        this.RITraceableResultGridHelper = new GridHelper(this.angularDataService, this.RITraceableResultGridContainer, this.RITraceableResultGenericName, this.traceableResultDataGrid().getGridInstance());
         this.riTraceableResultGridDataSource = new TipGridDataSource(
             this.domain.getOriginalRiTraceableResultList.bind(this.domain),
             this.domain.getCurrentRiTraceableResultList.bind(this.domain),
@@ -366,7 +424,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     loadGridDataLocal() {
         this.domain.currentRITraceableResultList = this.domain.modifiedRiIdentRec ? this.domain.modifiedRiIdentRec.transactList : [];
         this.domain.originalRiTraceableResultList = lodash.cloneDeep(this.domain.currentRITraceableResultList ? this.domain.currentRITraceableResultList : []);
-        this.traceableResultDataGrid.getGridInstance().refresh();
+        this.traceableResultDataGrid().getGridInstance().refresh();
     }
 
     canSplit() {
@@ -380,19 +438,19 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     openSplit() {
         this.splitQty = 0;
-        showModal(this.riTraceableSplitModal.nativeElement);
+        showModal(this.riTraceableSplitModal().nativeElement);
     }
 
     doSplit() {
         // validate
         if (this.splitQty >= this.domain.currentRiTraceableResultRecord.qtySn) {
-            let msg = this.vari[0].TRACEABLE_SPLIT_ERR;
+            let msg = this.lang().TRACEABLE_SPLIT_ERR;
             msg = msg.replace("%1%", this.domain.currentRiTraceableResultRecord.qtySn);
             this.tipSharedService.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
 
-        hideModal(this.riTraceableSplitModal.nativeElement);
+        hideModal(this.riTraceableSplitModal().nativeElement);
         if (!this.splitQty) {
             return;
         }
@@ -400,8 +458,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             risn:           this.domain.currentSelectedRI.risn,
             businessUnit:   this.userData.businessUnit,
             sourceTransact: this.domain.currentRiTraceableResultRecord,
-            splitAmount:    this.splitQty,
-        };
+            splitAmount:    this.splitQty};
         this.traceableResultService.splitRiTransact(params).subscribe(data => {
             $log.info("splitRiTransact result: ", data);
             if (data.message) {
@@ -412,14 +469,14 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 this.domain.modifiedRiIdentRec.transactList = data.transactList;
                 this.domain.originalRiTraceableResultList = this.domain.modifiedRiIdentRec.transactList;
                 this.domain.currentRITraceableResultList = data.transactList;
-                this.traceableResultDataGrid.getGridInstance().deselectAll();
-                this.traceableResultDataGrid.getGridInstance().refresh();
+                this.traceableResultDataGrid().getGridInstance().deselectAll();
+                this.traceableResultDataGrid().getGridInstance().refresh();
             }
         });
     }
 
     changeSelectedRow() {
-        this.traceableResultDataGrid.getGridInstance().selectRows([this.domain.currentRiTraceableResultRecord], false);
+        this.traceableResultDataGrid().getGridInstance().selectRows([this.domain.currentRiTraceableResultRecord], false);
     }
 
     enableTraceFieldsToEdit() {
@@ -428,7 +485,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     updateGridLocal() {
-        let dataGrid = this.traceableResultDataGrid.getGridInstance();
+        let dataGrid = this.traceableResultDataGrid().getGridInstance();
         let enableTraceFields = this.enableTraceFieldsToEdit();
         dataGrid.beginUpdate();
         let columns = [ 'lotCode', 'dateCode', 'heatCode', 'traceCode', 'shelfLifeExpire' ];
@@ -441,7 +498,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig<RiTransactDTO>(this.RITraceableResultGridContainer);
-        gridConfig.columns = this.traceableResultService.getListGridColumns(this.vari[0], this.enableTraceFieldsToEdit(), this.domain.riSetup);
+        gridConfig.columns = this.traceableResultService.getListGridColumns(this.lang(), this.enableTraceFieldsToEdit(), this.domain.riSetup);
         gridConfig.editing = {
             'mode':             'cell',
             'allowUpdating':    true
@@ -536,7 +593,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     updateUidEnabled() {
-        let rows = this.traceableResultDataGrid.getGridInstance().getSelectedRowsData();
+        let rows = this.traceableResultDataGrid().getGridInstance().getSelectedRowsData();
         if (rows.length === 0) {
             this.uidEnabled = false;
             return;
@@ -559,7 +616,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     getFilteredCaLinkedDocumentData() {
-        let dataGrid = this.traceableResultDataGrid.getGridInstance();
+        let dataGrid = this.traceableResultDataGrid().getGridInstance();
         if (dataGrid) {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
@@ -595,12 +652,12 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     getUILayoutViewLocal() {
-        return [ this.RIDrawerView, this.criticalView, this.quantityView ];
+        return [ this.RIDrawerView(), this.criticalView(), this.quantityView() ];
     }
 
     defaultUiFieldsLocal() {
-        this.RIDrawerView = [];
-        this.quantityView = [
+        this.RIDrawerView.set([]);
+        this.quantityView.set([
             {
                 "id":             "qtyOpen",
                 "elementType":    "number",
@@ -608,8 +665,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":      "qtyOpen",
-            },
+                "bindValue":      "qtyOpen"},
             {
                 "id":             "qtyAccepted",
                 "elementType":    "number",
@@ -617,8 +673,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":      "qtyAccepted",
-            },
+                "bindValue":      "qtyAccepted"},
             {
                 "id":             "qtyRejected",
                 "elementType":    "number",
@@ -626,8 +681,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":      "qtyRejected",
-            },
+                "bindValue":      "qtyRejected"},
             {
                 "id":             "qtyMrb",
                 "elementType":    "number",
@@ -635,8 +689,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":      "qtyMrb",
-            },
+                "bindValue":      "qtyMrb"},
             {
                 "id":             "qtyScrap",
                 "elementType":    "number",
@@ -644,8 +697,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":      "qtyScrap",
-            },
+                "bindValue":      "qtyScrap"},
             {
                 "id":             "qtyDestroyed",
                 "elementType":    "number",
@@ -653,8 +705,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":      "qtyDestroyed",
-            },
+                "bindValue":      "qtyDestroyed"},
             {
                 "id":             "qtyStocked",
                 "elementType":    "number",
@@ -665,9 +716,9 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 "bindValue":      "qtyStocked",
                 "defaultValue":   0
             }
-        ];
+        ]);
 
-        this.criticalView = [ {
+        this.criticalView.set([ {
             "id":                "additionalChanges",
             "elementType":       "input",
             "displayLabelID":    "ADDITIONAL_CHANGES",
@@ -675,8 +726,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "isReadOnly":        this.fieldReadOnly,
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "additionalChanges",
-            "ngChangeEvent":     this.valueChanged.bind(this),
-        }, {
+            "ngChangeEvent":     this.valueChanged.bind(this)}, {
             "id":                "country",
             "elementType":       "input",
             "displayLabelID":    "COUNTRY_OF_ORIGIN",
@@ -685,8 +735,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfOrigin == 'T',
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "country",
-            "ngChangeEvent":    this.valueChanged.bind(this),
-        }, {
+            "ngChangeEvent":    this.valueChanged.bind(this)}, {
             "id":                "countryOfMelt",
             "elementType":       "input",
             "displayLabelID":    "COUNTRY_OF_MELT",
@@ -695,8 +744,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfMelt == 'T',
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "countryOfMelt",
-            "ngChangeEvent":    this.valueChanged.bind(this),
-        },
+            "ngChangeEvent":    this.valueChanged.bind(this)},
         {
             "id":                "dateCompleted",
             "elementType":       "input",
@@ -705,8 +753,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "isReadOnly":        true,
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "dateCompleted",
-            "ngChangeEvent":     this.valueChanged.bind(this),
-        },
+            "ngChangeEvent":     this.valueChanged.bind(this)},
         {
             "id":                      "inspBy",
             "elementType":             "input",
@@ -717,17 +764,15 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "bindValue":               "inspBy",
             "isDrilldown":             true,
             "drilldownClickEvent":     this.drilldownInspectedBy.bind(this),
-            "ngChangeEvent":            this.valueChanged.bind(this),
-        }, {
+            "ngChangeEvent":            this.valueChanged.bind(this)}, {
             "id":                "dateInsp",
-            "elementType":       "date",
+            "elementType":       "datetime",
             "displayLabelID":    "DATE_INSP_STARTED",
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.alwDtEntOnLot != 'T',
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "dateInsp",
-            "ngChangeEvent":    this.valueChanged.bind(this),
-        }, {
+            "ngChangeEvent":    this.valueChanged.bind(this)}, {
             "id":                  "acceptanceLocation",
             "elementType":         this.getInspStatus() == "C" ? "input" : "searchableinput",
             "displayLabelID":      "ACCEPTANCE_LOCATION",
@@ -737,19 +782,18 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "isLookupIconVisible": this.getInspStatus() == "C" ? false : true,
             "bindValue":           "locationAccept",
             "ngChangeEvent":       this.valueChanged.bind(this),
-            "ngClickEvent":        this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm.bind(this),
-        },
-        ];
+            "ngClickEvent":        this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm.bind(this)},
+        ]);
         if (this.isFromRiUIConfig && this.riParametersDomain) {
-            [ ...this.quantityView, ...this.criticalView ].forEach(element => {
+            [ ...this.quantityView(), ...this.criticalView() ].forEach(element => {
                 if (element) {
                     element.localizationService = this.riParametersDomain.localizationService;
                     element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
                 }
             });
             if (this.riParametersDomain.isScreenReadOnly) {
-                this.disableValidationIcons(this.quantityView);
-                this.disableValidationIcons(this.criticalView);
+                this.disableValidationIcons(this.quantityView());
+                this.disableValidationIcons(this.criticalView());
             }
         }
 
@@ -779,7 +823,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     nonOpenAllowed() {
-        let dataGrid = this.traceableResultDataGrid?.getGridInstance();
+        let dataGrid = this.traceableResultDataGrid()?.getGridInstance();
         if (dataGrid) {
             for (let row of dataGrid.getSelectedRowsData()) {
                 if (row.action != 'O') {
@@ -791,7 +835,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     openAllowed() {
-        let dataGrid = this.traceableResultDataGrid?.getGridInstance();
+        let dataGrid = this.traceableResultDataGrid()?.getGridInstance();
         if (dataGrid) {
             for (let row of dataGrid.getSelectedRowsData()) {
                 if (!row.action || (row.action == 'O') || (row.action == 'N' && row.riNcsn)) {
@@ -820,7 +864,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     openTraceable() {
-        let dataGrid = this.traceableResultDataGrid.getGridInstance();
+        let dataGrid = this.traceableResultDataGrid().getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows.length > 0 && this.validateQtyAccepted(selectedRows)) {
             for (let selectedRow of selectedRows) {
@@ -828,21 +872,25 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 this.decrementQtyBasedOnAction(selectedRow.action, qty);
                 this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyOpen + qty);
             }
-            for (let selectedRow of selectedRows) {
-                selectedRow.action = 'O';
-            }
-            if (selectedRows.length > 1) {
-                dataGrid.selectRows(selectedRows, false);
-            } else {
-                dataGrid.selectRows(selectedRows[0], false);
-                dataGrid.repaint();
-            }
+            setTimeout(() => {
+                for (let selectedRow of selectedRows) {
+                    selectedRow.action = 'O';
+                }
+                if (selectedRows.length > 1) {
+                    dataGrid.selectRows(selectedRows, false);
+                } else {
+                    dataGrid.selectRows(selectedRows[0], false);
+                    dataGrid.refresh();
+                    dataGrid.repaint();
+                }
+            }, 0);
             this.domain.setFlagChange(true);
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         }
     }
 
     actionOnTraceable(action: any, varName: string | number) {
-        let dataGrid = this.traceableResultDataGrid.getGridInstance();
+        let dataGrid = this.traceableResultDataGrid().getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows.length > 0) {
             for (let selectedRow of selectedRows) {
@@ -850,17 +898,20 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 this.domain.modifiedRiIdentRec.riRecord[varName] = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord[varName] + qty);
                 this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyOpen - qty);
             }
-            for (let selectedRow of selectedRows) {
-                selectedRow.action = action;
-            }
-            if (selectedRows.length > 1) {
-                dataGrid.selectRows(selectedRows, false);
-            } else {
-                dataGrid.selectRows(selectedRows[0], false);
-                dataGrid.refresh();
-                dataGrid.repaint();
-            }
+            setTimeout(() => {
+                for (let selectedRow of selectedRows) {
+                    selectedRow.action = action;
+                }
+                if (selectedRows.length > 1) {
+                    dataGrid.selectRows(selectedRows, false);
+                } else {
+                    dataGrid.selectRows(selectedRows[0], false);
+                    dataGrid.refresh();
+                    dataGrid.repaint();
+                }
+            }, 0);
             this.domain.setFlagChange(true);
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         }
     }
 
@@ -903,7 +954,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     getFAICompleteGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig<RiFirstArticleTransact>(this.riFaiCompleteGridContainer);
-        gridConfig.columns = this.traceableResultService.getFaiCompleteGridColumns(this.vari[0]);
+        gridConfig.columns = this.traceableResultService.getFaiCompleteGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
@@ -922,7 +973,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     // Assign traceability
 
     openAssignTraceability() {
-        showModal(this.assignTraceabilityModal.nativeElement);
+        showModal(this.assignTraceabilityModal().nativeElement);
         this.traceGridData = [];
         this.assignGridData = lodash.cloneDeep(this.riFaTrans);
         this.domain.modifiedRiIdentRec.transactList.forEach((trace, i) => {
@@ -944,7 +995,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     getTraceGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig<RiFirstArticleTransact>(this.riFaiCompleteGridContainer);
-        gridConfig.columns = this.traceableResultService.getTraceAssignedGridColumns(this.vari[0]);
+        gridConfig.columns = this.traceableResultService.getTraceAssignedGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
@@ -962,7 +1013,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     getAssignedGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig<RiFirstArticleTransact>(this.riFaiCompleteGridContainer);
-        gridConfig.columns = this.traceableResultService.getTraceAssignedGridColumns(this.vari[0]);
+        gridConfig.columns = this.traceableResultService.getTraceAssignedGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
@@ -979,7 +1030,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     moveTraceToAssign() {
-        let traceData = this.traceDataGrid.getGridInstance().getSelectedRowsData()[0];
+        let traceData = this.traceDataGrid().getGridInstance().getSelectedRowsData()[0];
         if (!traceData) return;
         let index = this.traceGridData.indexOf(traceData);
         if (index != -1) {
@@ -989,7 +1040,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     moveAssignToTrace() {
-        let assignedData = this.assignDataGrid.getGridInstance().getSelectedRowsData()[0];
+        let assignedData = this.assignDataGrid().getGridInstance().getSelectedRowsData()[0];
         if (!assignedData) return;
         let index = this.assignGridData.indexOf(assignedData);
         if (index != -1) {
@@ -1087,7 +1138,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     getBomPartRevisionGrid() {
         let gridConfig = GridComponent.getGridDefaultConfig<SnBomUpper>(this.selectBOMPartRevContainer);
-        gridConfig.columns = this.traceableResultService.getBomPartRevListColumns(this.vari[0]);
+        gridConfig.columns = this.traceableResultService.getBomPartRevListColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -1164,7 +1215,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     clickConfiguration() {
-        let selectedRows = this.traceableResultDataGrid.getGridInstance().getSelectedRowsData();
+        let selectedRows = this.traceableResultDataGrid().getGridInstance().getSelectedRowsData();
         if (selectedRows.length > 1) {
             this.createTc();
         } else if (selectedRows.length == 1) {
@@ -1178,15 +1229,21 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     createTc(): void {
         this.tccData = {};
-        this.tccTopView = this.traceableResultService.getTccTop(this);
-        this.tccMiddleView = this.traceableResultService.getTccMiddle(this);
-        this.tccBottomView = this.traceableResultService.getTccBottom(this);
-        let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
+        this.tccTopView.set(this.traceableResultService.getTccTop(this));
+        this.tccMiddleView.set(this.traceableResultService.getTccMiddle(this));
+        this.tccBottomView.set(this.traceableResultService.getTccBottom(this));
+        let combinedArrayOfAllSection = [ this.tccTopView(), this.tccMiddleView(), this.tccBottomView() ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        let selectedRows = this.traceableResultDataGrid.getGridInstance().getSelectedRowsData();
+        let selectedRows = this.traceableResultDataGrid().getGridInstance().getSelectedRowsData();
         this.initCreateConfig(selectedRows);
-        this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
-        showModal(this.sfeSnCreateConfigModal.nativeElement);
+        this.assignViewDataSourcesTc(this.tccTopView(), this.tccMiddleView(), this.tccBottomView());
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
+        showModal(this.sfeSnCreateConfigModal().nativeElement);
+    }
+
+    override valueChanged() {
+        super.valueChanged();
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
     }
 
     assignViewDataSourcesTc(tccTopView: TipQaUiElement[], tccMiddleView: TipQaUiElement[], tccBottomView: TipQaUiElement[]): void {
@@ -1240,8 +1297,9 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'T';
         this.tccData.ulComments = '';
-        this.defaultOperationWarningMessage = this.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
-        this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
+        this.defaultOperationWarningMessage = this.lang().USE_DEFAULT_OPERATION_CODE_FOR_TC;
+        this.assignViewDataSourcesTc(this.tccTopView(), this.tccMiddleView(), this.tccBottomView());
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
         this.getUserPreference().then(() => {
             if (this.enableDefaultOperationCodeForNewTC && this.promptWhenSNAssignTCCreateIsInited) {
                 this.tipSharedService.messageDialogBoxService.show(this.defaultOperationWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
@@ -1251,7 +1309,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                         this.useDefaultOpCode(false);
                     }
                 });
-                this.defaultOperationWarningMessage = this.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
+                this.defaultOperationWarningMessage = this.lang().USE_DEFAULT_OPERATION_CODE_FOR_TC;
             } else if (this.enableDefaultOperationCodeForNewTC) {
                 this.useDefaultOpCode(true);
             } else if (!this.enableDefaultOperationCodeForNewTC) {
@@ -1272,16 +1330,15 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             this.configurationPartRev = data.partRev ? data.partRev : this.domain.modifiedRiIdentRec.riRecord.partRevision ? this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup.substPartRev;
             if (data.message) {
                 if (data.message == "NO_TC_BOM_FOUND") {
-                    this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
-                    this.tipSharedService.messageDialogBoxService.show(this.partRevWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+                    this.tipSharedService.messageDialogBoxService.show("NO_TC_BOM_FIND_WANT_TO_YES_NO", this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                         if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.noTcBomModalResponseYes();
                         }
                     });
                 } else if (data.message == "SINGLE_TC_BOM_FOUND") {
-                    this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                    this.partRevWarningMessage = this.partRevWarningMessage.replace("%1%", this.configurationPartRev);
-                    this.tipSharedService.messageDialogBoxService.show(this.partRevWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+                    let warningMessage = this.getVariMessage('SINGLE_TC_BOM_FIND_WANT_TO_YES_NO');
+                    warningMessage = warningMessage.replace("%1%", this.configurationPartRev);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                         if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.singleTcBomModalResponseYes();
                         }
@@ -1290,9 +1347,9 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                     this.snBOMUpperList = data.snBOMUpperList;
                     this.multipleTCBom = true;
                     if (this.snBOMUpperList.length > 0) {
-                        this.bomPartRevDataGrid.getGridInstance().selectRows(this.snBOMUpperList, false);
+                        this.bomPartRevDataGrid().getGridInstance().selectRows(this.snBOMUpperList, false);
                     }
-                    showModal(this.bomPartRevisionModal.nativeElement);
+                    showModal(this.bomPartRevisionModal().nativeElement);
                 } else {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -1313,8 +1370,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     getUserPreference(): Promise<void> {
         let params: UserSettingsRequestDTO = {
-            "loginId": this.userData.loginId,
-        };
+            "loginId": this.userData.loginId};
         return firstValueFrom(this.traceableResultService.getUserPref(params)).then(result => {
             if (result.ldata) {
                 let userPrefdata = JSON.parse(result.ldata);
@@ -1344,7 +1400,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         } else {
             this.tccData.operationCode = this.defaultOperationCode;
         }
-        this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
+        this.assignViewDataSourcesTc(this.tccTopView(), this.tccMiddleView(), this.tccBottomView());
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
         // this.tipSharedService.messageDialogBoxService.show(this.defaultOperationWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
         //     if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
         //         this.useDefaultOpCode(true);
@@ -1370,7 +1427,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                         this.useTraceableBOM(false);
                     }
                 });
-                this.warningMessage = this.vari[0].DO_YOU_WANT_TO_USE_BOM;
+                this.warningMessage = this.lang().DO_YOU_WANT_TO_USE_BOM;
                 return;
             }
         }
@@ -1391,7 +1448,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             if (data.message) {
                 if (data.message == "INVALID_OPERATION_CODE") {
                     if (this.snSetup.operationValidate === 'V' || this.snSetup.operationValidate === 'N') {
-                        let warningMessage = this.vari[0].WARNING_ENTER_VALID_OPERATION_CODE;
+                        let warningMessage = this.lang().WARNING_ENTER_VALID_OPERATION_CODE;
                         this.tccData.operationCode = "";
                         this.operationCodeField = true;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
@@ -1399,7 +1456,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                         });
                     }
                     if (this.snSetup.operationValidate === 'L') {
-                        let warningMessage = this.vari[0].SOFT_OPERATION_CODE_YES_NO;
+                        let warningMessage = this.lang().SOFT_OPERATION_CODE_YES_NO;
                         this.operationCodeField = true;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1410,9 +1467,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                         });
                     }
                 } else if (data.message == "NO_TRACEABLE_BOM_FOR_PN") {
-                    let warningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
                     this.NO_TRACEABLE_BOM_FOR_PN = true;
-                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    this.tipSharedService.messageDialogBoxService.show("NO_TC_BOM_FIND_WANT_TO_YES_NO", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.modalResponseYes();
                         } else {
@@ -1426,7 +1482,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                         serial = this.failedSerialList[0]; //Always display error for first failed serial in list
                     }
                     if (this.snSetup.cnfgUSnValidate === 'V') {
-                        let warningMessage = this.vari[0].PREVENT_INVALID_SERIAL_NUM;
+                        let warningMessage = this.lang().PREVENT_INVALID_SERIAL_NUM;
                         this.serialNumberValidationFailed = true;
                         warningMessage = warningMessage.replace("%1%", this.tccData.partNumber);
                         warningMessage = warningMessage.replace("%2%", serial);
@@ -1435,7 +1491,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                         });
                     }
                     if (this.snSetup.cnfgUSnValidate === 'L') {
-                        let warningMessage = this.vari[0].WARN_INVALID_SERIAL_NUM;
+                        let warningMessage = this.lang().WARN_INVALID_SERIAL_NUM;
                         this.serialNumberValidationFailed = true;
                         warningMessage = warningMessage.replace("%1%", this.tccData.partNumber);
                         warningMessage = warningMessage.replace("%2%", serial);
@@ -1463,14 +1519,14 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                     }
                 }
                 this.domain.currentRITraceableResultList = lodash.cloneDeep(this.domain.originalRiTraceableResultList ? this.domain.originalRiTraceableResultList : []);
-                this.canCreateConfig = this.canCreateConfiguration(this.traceableResultDataGrid.getGridInstance().getSelectedRowsData());
+                this.canCreateConfig = this.canCreateConfiguration(this.traceableResultDataGrid().getGridInstance().getSelectedRowsData());
             }
         });
     }
 
     cancelPartRevSelect(): void {
-        hideModal(this.bomPartRevisionModal.nativeElement);
-        hideModal(this.sfeSnCreateConfigModal.nativeElement);
+        hideModal(this.bomPartRevisionModal().nativeElement);
+        hideModal(this.sfeSnCreateConfigModal().nativeElement);
     }
 
     partRevFromModal(): void {
@@ -1485,7 +1541,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         }
         if (this.serialNumberValidationFailed) {
             //Auto select first row with invalid serial number
-            let dataGrid = this.traceableResultDataGrid.getGridInstance();
+            let dataGrid = this.traceableResultDataGrid().getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
             if (this.failedSerialList.length > 0) {
                 for (let i = 0; i < selectedRows.length; i++) {
@@ -1544,6 +1600,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     selectOperationFind(selectedRow: OperationFindFormEvent) {
         if (selectedRow) {
             this.tccData.operationCode = selectedRow[0].operationCode;
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         }
     }
 
@@ -1565,9 +1622,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         editorConfig.bindingOptions = {
             "value":    this.domain.modifiedRiIdentRec.riRecord.resultText,
             "readOnly": this.fieldReadOnly,
-            "disabled": false,
-        };
-        setHtmlConfigToComponent(this.resultsCommentsTextEditor, editorConfig);
+            "disabled": false};
+        setHtmlConfigToComponent(this.resultsCommentsTextEditor(), editorConfig);
     }
 
     getEditorConfigForScopeFai() {
@@ -1582,9 +1638,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         editorConfig.bindingOptions = {
             "value":    this.scopeMemoText,
             "readOnly": this.fieldReadOnly,
-            "disabled": false,
-        };
-        setHtmlConfigToComponent(this.scopeFaiCommentsTextEditor, editorConfig);
+            "disabled": false};
+        setHtmlConfigToComponent(this.scopeFaiCommentsTextEditor(), editorConfig);
     }
 
     setScreenViewOnly() {
@@ -1597,7 +1652,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     getSelectedMrbSerialsLocal() {
         let serials = [];
-        let dataGrid = this.traceableResultDataGrid ? this.traceableResultDataGrid.getGridInstance() : null;
+        let dataGrid = this.traceableResultDataGrid ? this.traceableResultDataGrid().getGridInstance() : null;
         if (dataGrid) {
             let selectedSerials = dataGrid.getSelectedRowsData();
             for (let serial of selectedSerials) {
@@ -1616,7 +1671,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     openUidForm() {
-        let rows: any[] = this.traceableResultDataGrid.getGridInstance().getSelectedRowsData();
+        let rows: any[] = this.traceableResultDataGrid().getGridInstance().getSelectedRowsData();
         for (let row of rows) {
             if (!row.beginningSn) {
                 return;
@@ -1641,7 +1696,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     uidFormGridClickOK() {
       try {
-          this.traceableResultDataGrid.getGridInstance().refresh();
+          this.traceableResultDataGrid().getGridInstance().refresh();
           this.valueChanged();
       } catch (error) {
           $log.error('Error in uidFormGridClickOK:', error);
@@ -1707,10 +1762,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "riParametersDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
 
-        GridHelper.updateGridColumns(this.traceableResultDataGrid, this.traceableResultService.getListGridColumns(this.vari[0], this.enableTraceFieldsToEdit(), this.domain.riSetup));
+        GridHelper.updateGridColumns(this.traceableResultDataGrid(), this.traceableResultService.getListGridColumns(this.lang(), this.enableTraceFieldsToEdit(), this.domain.riSetup));
     }
 
     updateTraceablityDisabled() {
@@ -1727,7 +1782,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         if (this.getInspStatus() == 'C') {
             this.actuallyViewSpcPastResults();
         } else {
-            this.messageDialogBoxService.show(this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+            this.messageDialogBoxService.show(this.lang().INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
                 if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.actuallyViewSpcPastResults();
                 }
@@ -1759,7 +1814,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             },
             "update": () => {
                 if (receiving) {
-                    this.RIDrawerView.map(i => {
+                    this.RIDrawerView().map(i => {
                         return i.id;
                     });
                     receiving = false;
@@ -1782,7 +1837,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             },
             "update": () => {
                 if (receiving) {
-                    this.criticalView.map(i => {
+                    this.criticalView().map(i => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
@@ -1808,7 +1863,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             },
             "update": () => {
                 if (receiving) {
-                    this.quantityView.map( i => {
+                    this.quantityView().map( i => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
@@ -1827,14 +1882,11 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         };
         if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited || (this.isFromRiUIConfig && this.riParametersDomain.isScreenReadOnly)) {
             this.sortableOptionsRIDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsCriticalView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsQualityView = {
-                "disabled": true,
-            };
+                "disabled": true};
         }
 
 

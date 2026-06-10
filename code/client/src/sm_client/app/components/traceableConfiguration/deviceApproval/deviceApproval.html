@@ -3,65 +3,67 @@
     <div class="row">
         <div class="form-inline">
             <div class='col-sm-12'>
-                <label class='h3'>{{ vari[0].TRACEABLE_CONFIGURATION_DEVICE_APPROVAL }}</label>
-                <button id='deviceApprovalButton1' class="btn btn-primary  pull-right" (click)="onclickDone()">{{ vari[0].DONE }}</button>
+                <label class='h3'>{{ lang().TRACEABLE_CONFIGURATION_DEVICE_APPROVAL }}</label>
+                <button id='deviceApprovalButton1' class="btn btn-primary  pull-right" (click)="onclickDone()">{{ lang().DONE }}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class='col-sm-12'>
             <hr>
-            <label><input id='deviceApproval1' type="checkbox" [(ngModel)]="deviceApproved" [disabled]="true"> {{vari[0].DEVICE_APPROVED}}</label>  
+            <label><input id='deviceApproval1' type="checkbox" [checked]="deviceApproved()" [disabled]="true"> {{lang().DEVICE_APPROVED}}</label>
         </div>
     </div>
     <div class="row margin-btn-rows">
-        <div class="col-sm-3" [hidden]="!isSerialized">
+        <div class="col-sm-3" [hidden]="!isSerialized()">
             <div  style="display:inline">
-                <label for="txtSerialNumber" class='input-sm'>{{ vari[0].SERIAL_NUMBER }}:</label>
-                <input type="text"  class="form-control input-sm  input-xs" [(ngModel)]="selectedUpperLevel.ulSerialNumber"  id="txtSerialNumber" readonly name="txtSerialNumber" name="txtSerialNumber" autocomplete="off">
+                <label for="txtSerialNumber" class='input-sm'>{{ lang().SERIAL_NUMBER }}:</label>
+                <input type="text"  class="form-control input-sm  input-xs" [value]="selectedUpperLevel().ulSerialNumber"  id="txtSerialNumber" readonly name="txtSerialNumber" name="txtSerialNumber" autocomplete="off">
             </div>
         </div>
         <div class="col-sm-3">
             <div style="display:inline">
-                <!-- <label for="txtOperation" class='input-sm'>{{ vari[0].OPERATION_CODE }}:</label>
+                <!-- <label for="txtOperation" class='input-sm'>{{ lang().OPERATION_CODE }}:</label>
                 <input type="text"  class="form-control input-sm  input-xs" [(ngModel)]="ulOperation"  id="txtOperation" name="txtOperation" autocomplete="off"> -->
-                <label for="txtWorkOrder" class='input-sm'>{{ vari[0].WORK_ORDER }}:</label>
-                <input type="text"  class="form-control input-sm  input-xs" [(ngModel)]="selectedUpperLevel.workOrder"  id="txtWorkOrder" readonly name="txtWorkOrder" name="txtWorkOrder" autocomplete="off">
+                <label for="txtWorkOrder" class='input-sm'>{{ lang().WORK_ORDER }}:</label>
+                <input type="text"  class="form-control input-sm  input-xs" [value]="selectedUpperLevel().workOrder"  id="txtWorkOrder" readonly name="txtWorkOrder" name="txtWorkOrder" autocomplete="off">
             </div>
         </div>
         <div class="col-sm-3">
             <div style="display:inline">
-                <label for="txtPartNum" class='input-sm'>{{ vari[0].PART_NUMBER }}:</label>
-                <input type="text" list="partNumberMRUList" [(ngModel)]="selectedUpperLevel.ulPartNumber"  class="form-control input-sm  input-xs" id="txtPartNum" readonly name="txtPartNum" name="txtPartNum" autocomplete="off">
+                <label for="txtPartNum" class='input-sm'>{{ lang().PART_NUMBER }}:</label>
+                <input type="text" list="partNumberMRUList" [value]="selectedUpperLevel().ulPartNumber"  class="form-control input-sm  input-xs" id="txtPartNum" readonly name="txtPartNum" name="txtPartNum" autocomplete="off">
                 <datalist id="partNumberMRUList">
-                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
+                    @for (partNumberMRUData of partNumberMRUValues; track partNumberMRUData) {
+                        <option value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
+                    }
                 </datalist>
             </div>
         </div>
     </div>
-    <div class="row margin-btn-rows" [hidden]="isSerialized">
+    <div class="row margin-btn-rows" [hidden]="isSerialized()">
         <div class="col-sm-3">
             <div style="display:inline">
-                <label for="txtLotCode" class='input-sm'>{{ vari[0].LOT_CODE }}:</label>
-                <input type="text" class="form-control input-sm" [(ngModel)]="selectedUpperLevel.ulLotCode"  id="txtLotCode" readonly name="txtLotCode" name="txtLotCode" autocomplete="off">
+                <label for="txtLotCode" class='input-sm'>{{ lang().LOT_CODE }}:</label>
+                <input type="text" class="form-control input-sm" [value]="selectedUpperLevel().ulLotCode"  id="txtLotCode" readonly name="txtLotCode" name="txtLotCode" autocomplete="off">
             </div>
         </div>
         <div class="col-sm-3">
             <div style="display:inline">
-                <label for="txtDateCode" class='input-sm'>{{ vari[0].DATE_CODE }}:</label>
-                <input type="text" class="form-control input-sm" [(ngModel)]="selectedUpperLevel.ulDateCode"  id="txtDateCode" readonly name="txtDateCode" name="txtDateCode" autocomplete="off">
+                <label for="txtDateCode" class='input-sm'>{{ lang().DATE_CODE }}:</label>
+                <input type="text" class="form-control input-sm" [value]="selectedUpperLevel().ulDateCode"  id="txtDateCode" readonly name="txtDateCode" name="txtDateCode" autocomplete="off">
             </div>
         </div>
         <div class="col-sm-3">
             <div style="display:inline">
-                <label for="txtHeatCode" class='input-sm'>{{ vari[0].HEAT_CODE }}:</label>
-                <input type="text" class="form-control input-sm" [(ngModel)]="selectedUpperLevel.ulHeatCode"  id="txtHeatCode" readonly name="txtHeatCode" name="txtHeatCode" autocomplete="off">
+                <label for="txtHeatCode" class='input-sm'>{{ lang().HEAT_CODE }}:</label>
+                <input type="text" class="form-control input-sm" [value]="selectedUpperLevel().ulHeatCode"  id="txtHeatCode" readonly name="txtHeatCode" name="txtHeatCode" autocomplete="off">
             </div>
         </div>
         <div class="col-sm-3">
             <div style="display:inline">
-                <label for="txtTraceCode" class='input-sm'>{{ vari[0].TRACE_CODE }}:</label>
-                <input type="text" class="form-control input-sm" [(ngModel)]="selectedUpperLevel.ulTraceCode"  id="txtTraceCode" readonly name="txtTraceCode" name="txtTraceCode" autocomplete="off">
+                <label for="txtTraceCode" class='input-sm'>{{ lang().TRACE_CODE }}:</label>
+                <input type="text" class="form-control input-sm" [value]="selectedUpperLevel().ulTraceCode"  id="txtTraceCode" readonly name="txtTraceCode" name="txtTraceCode" autocomplete="off">
             </div>
         </div>
     </div>
@@ -70,22 +72,22 @@
         <div class='col-sm-12'>
             <div class="form">
                 <input type="checkbox" id="cbxReinspection" title='Device History Records' [(ngModel)]="useDeviceHistoryRecordsOnly">
-                <label for="cbxReinspection">{{ vari[0].USE_DEVICE_HISTORY_RECORDS_ONLY }}</label>
+                <label for="cbxReinspection">{{ lang().USE_DEVICE_HISTORY_RECORDS_ONLY }}</label>
             </div>
         </div>
     </div> -->
     <div class="row">
         <div class='col-sm-12'>
-            <button id='deviceApprovalButton2' class="btn btn-primary" (click)="onclickExceptions(true)" [disabled]="deviceApproved || traceableconfigurationdomain.snPwadmin.allowDevhistPriorConfig == 'F'">{{ vari[0].CHECK_FOR_EXCEPTIONS }}</button>
-            <button id='deviceApprovalButton3' class="btn btn-primary" (click)="onclickApproval()" [disabled]="approveDeviceHistoryButtonDisabled">{{approveDeviceHistoryButtonLabel}}</button>
-            <button id='deviceApprovalButton4' class="btn btn-primary" (click)="openDeviceApprHistoryModal()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
-            <button id='deviceApprovalButton5' class="btn btn-primary pull-right" (click)="onclickClear()">{{ vari[0].CLEAR }}</button>
+            <button id='deviceApprovalButton2' class="btn btn-primary" (click)="onclickExceptions(true)" [disabled]="deviceApproved() || traceableconfigurationdomain.snPwadmin.allowDevhistPriorConfig == 'F'">{{ lang().CHECK_FOR_EXCEPTIONS }}</button>
+            <button id='deviceApprovalButton3' class="btn btn-primary" (click)="onclickApproval()" [disabled]="approveDeviceHistoryButtonDisabled()">{{approveDeviceHistoryButtonLabel()}}</button>
+            <button id='deviceApprovalButton4' class="btn btn-primary" (click)="openDeviceApprHistoryModal()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{lang().AUDIT_TRAIL}}</button>
+            <button id='deviceApprovalButton5' class="btn btn-primary pull-right" (click)="onclickClear()">{{ lang().CLEAR }}</button>
         </div>
     </div>
     <div class="row">
         <div class='col-sm-12 form-group'>
-            <label for="txtExceptions" class='input-sm h2'>{{ vari[0].DEVICE_COMPONENT_EXCEPTIONS }}</label>
-            <textarea class="form-control input-sm" id="txtExceptions" [(ngModel)]="exceptionTxt" rows='14' readonly></textarea>
+            <label for="txtExceptions" class='input-sm h2'>{{ lang().DEVICE_COMPONENT_EXCEPTIONS }}</label>
+            <textarea class="form-control input-sm" id="txtExceptions" [value]="exceptionTxt()" rows='14' readonly></textarea>
         </div>
     </div>
 </div>
@@ -95,11 +97,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{  warningMessageYesNo }}
+                {{  warningMessageYesNo() }}
             </div>
             <div class="modal-footer">
-                <button id='deviceApprovalButton6' type="button" class="btn-sm btn-default" (click)="warningClickNo()">{{ vari[0].NO}}</button>
-                <button id='deviceApprovalButton7' type="button" class="btn-sm btn-primary" (click)="warningClickYes()">{{ vari[0].YES}}</button>
+                <button id='deviceApprovalButton6' type="button" class="btn-sm btn-default" (click)="warningClickNo()">{{ lang().NO}}</button>
+                <button id='deviceApprovalButton7' type="button" class="btn-sm btn-primary" (click)="warningClickYes()">{{ lang().YES}}</button>
             </div>
         </div>
     </div>
@@ -110,10 +112,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{  preventMessageDeviceAppr }}
+                {{  preventMessageDeviceAppr() }}
             </div>
             <div class="modal-footer">
-                <button id='deviceApprovalButton8' type="button" class="btn-sm btn-primary" (click)="preventMessageClickOk()">{{ vari[0].OK}}</button>
+                <button id='deviceApprovalButton8' type="button" class="btn-sm btn-primary" (click)="preventMessageClickOk()">{{ lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -124,40 +126,41 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{  warningMessageDeviceAppr }}
+                {{  warningMessageDeviceAppr() }}
             </div>
             <div class="modal-footer">
-                <button id='deviceApprovalButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vari[0].OK}}</button>
+                <button id='deviceApprovalButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ lang().OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Item Master Control Modal -->
-<tip-item-master-control-find-form [lang]="vari[0]" [loginId]="userData.loginId" [businessUnit]="userData.businessUnit" 
-*ngIf="itemMasterControlForm.componentLoaded" ></tip-item-master-control-find-form>
+@if (itemMasterControlForm.componentLoaded) {
+    <tip-item-master-control-find-form [lang]="lang()" [loginId]="userData.loginId" [businessUnit]="userData.businessUnit"></tip-item-master-control-find-form>
+}
 
 <!-- Upper Level History Modal -->
 <div class="modal " id="upperLevelHistoryModal" tabindex="-1" role="dialog" data-backdrop="static" >
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{  vari[0].DEVICE_APPR_HISTORY }}</h5>
+                <h5 class="modal-title">{{  lang().DEVICE_APPR_HISTORY }}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid 
-                        [gridContainer]="deviceApprHistGridContainer" 
-                        [gridConfig]="deviceApprHistGridConfig" 
-                        [results]="deviceApprHistGridData"
-                        [lang]="vari[0]"
+                        <tip-grid
+                        [gridContainer]="deviceApprHistGridContainer"
+                        [gridConfig]="deviceApprHistGridConfig()"
+                        [results]="deviceApprHistGridData()"
+                        [lang]="lang()"
                         ></tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='deviceApprovalButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vari[0].OK}}</button>
+                <button id='deviceApprovalButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ lang().OK}}</button>
             </div>
         </div>
     </div>

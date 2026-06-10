@@ -27,7 +27,6 @@ import { CommonModule } from '@angular/common';
 export class ClauseToCommonCrit extends BaseComponentController implements OnInit, OnDestroy{
     clauseToCommonCritService: ClauseToCommonCritService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ClauseToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -44,7 +43,6 @@ export class ClauseToCommonCrit extends BaseComponentController implements OnIni
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.clauseToCommonCritService = clauseToCommonCritService;
-        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.navigationService;
     }
 

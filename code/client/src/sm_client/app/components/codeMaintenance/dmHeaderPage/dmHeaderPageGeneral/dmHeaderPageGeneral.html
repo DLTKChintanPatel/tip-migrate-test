@@ -3,61 +3,61 @@
     <div class="row">
         <div class="col-md-3 col-lg-4">
             <div class="form-group">
-                <label class="control-label">{{vari[0].DOCUMENT_HEADER_PAGE}}</label>
+                <label class="control-label">{{lang().DOCUMENT_HEADER_PAGE}}</label>
                 <input id='dmHeaderPageGeneral1' type="text" maxlength="20" class="form-control uppercase"
                        [(ngModel)]="domain.currentSelectedRecord.rptHeader" [disabled]="!domain.newRecord"
                        (ngModelChange)="domain.dataModified()" capitalize="true" name="none" autocomplete="off"
-                       (focus)="helpModalListener(vari[0].DOCUMENT_HEADER_PAGE, 'Document_Header_Page', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:0')" >
+                       (focus)="helpModalListener(lang().DOCUMENT_HEADER_PAGE, 'Document_Header_Page', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:0')" >
             </div>
         </div>
         <div class="col-md-1 col-lg-4">
             <div class="form-group">
-                <label class="control-label">{{vari[0].REPORT_SETUP_ORDER}}</label>
+                <label class="control-label">{{lang().REPORT_SETUP_ORDER}}</label>
                 <input id='dmHeaderPageGeneral2' type="text" validate-number class="form-control" [(ngModel)]="domain.currentSelectedRecord.rptOrder" [disabled]="domain.isScreenReadOnly"
                        (ngModelChange)="domain.dataModified()" max="9999999999"
                        onkeypress="if(this.value.length == 10){return false;}"
-                       (focus)="helpModalListener(vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:1')" >
+                       (focus)="helpModalListener(lang().REPORT_SETUP_ORDER, 'Report_Setup_Order', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:1')" >
             </div>
         </div>
         <div class="col-md-2 col-lg-3">
             <div class="form-group">
-                <label class="control-label">{{vari[0].BUSINESS_UNIT}}</label>
+                <label class="control-label">{{lang().BUSINESS_UNIT}}</label>
                 <input id='dmHeaderPageGeneral3' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.businessUnit"
-                       readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:2')">
+                       readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:2')">
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vari[0].BLANK_LINES}}</legend>
+                <legend class="scheduler-border">{{lang().BLANK_LINES}}</legend>
                 <div class="row">
                     <div class="col-sm-2 text-right">
-                        <label>{{vari[0].IN_HEADER}}</label>
+                        <label>{{lang().IN_HEADER}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input id='dmHeaderPageGeneral4' type="text" validate-number class="form-control"
                                [(ngModel)]="domain.currentSelectedRecord.dfltLinesHeader" (ngModelChange)="domain.dataModified()" [disabled]="domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;}"
-                               (focus)="helpModalListener(vari[0].IN_HEADER, 'In_Header', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:3')" >
+                               (focus)="helpModalListener(lang().IN_HEADER, 'In_Header', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:3')" >
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label>{{vari[0].IN_BODY}}</label>
+                        <label>{{lang().IN_BODY}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input id='dmHeaderPageGeneral5' type="text" validate-number class="form-control"
                                [(ngModel)]="domain.currentSelectedRecord.dfltLinesBody" (ngModelChange)="domain.dataModified()" [disabled]="domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;}"
-                               (focus)="helpModalListener(vari[0].IN_BODY, 'In_Body', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:4')" >
+                               (focus)="helpModalListener(lang().IN_BODY, 'In_Body', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:4')" >
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label>{{vari[0].IN_FOOTER}}</label>
+                        <label>{{lang().IN_FOOTER}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input id='dmHeaderPageGeneral6' type="text" validate-number class="form-control"
                                [(ngModel)]="domain.currentSelectedRecord.dfltLinesFooter" (ngModelChange)="domain.dataModified()" [disabled]="domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;}"
-                               (focus)="helpModalListener(vari[0].IN_FOOTER, 'In_Footer', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:5')">
+                               (focus)="helpModalListener(lang().IN_FOOTER, 'In_Footer', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:5')">
                     </div>
                 </div>
             </fieldset>
@@ -66,16 +66,16 @@
     <div class="row">
         <div class="col-md-12">
             <fieldset>
-                <legend>{{vari[0].REPORT_HEADER}}</legend>
+                <legend>{{lang().REPORT_HEADER}}</legend>
                 <div class="row">
                     <div class="col-md-2 col-lg-2">
                         <div class="form-group">
-                            <label>{{vari[0].SHOW_HEADER}}</label>
+                            <label>{{lang().SHOW_HEADER}}</label>
                             <input id='dmHeaderPageGeneral7' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                 [(ngModel)]="domain.currentSelectedRecord.addPageHeader"
                                 (ngModelChange)="domain.dataModified()"
-                                (focus)="helpModalListener(vari[0].SHOW_HEADER, 'Show_Header', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:6')" >
+                                (focus)="helpModalListener(lang().SHOW_HEADER, 'Show_Header', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:6')" >
                         </div>
                     </div>
                     <div class="col-sm-9">
@@ -94,26 +94,26 @@
     <div class="row">
         <div class="col-md-12">
             <fieldset>
-                <legend>{{vari[0].TITLE}}</legend>
+                <legend>{{lang().TITLE}}</legend>
                 <div class="row">
                     <div class="col-md-4 col-lg-4">
                         <div class="form-group">
-                            <label>{{vari[0].SHOW_REPORT_TITLE}}</label>
+                            <label>{{lang().SHOW_REPORT_TITLE}}</label>
                             <input id='dmHeaderPageGeneral8' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                 [(ngModel)]="domain.currentSelectedRecord.showReportTitle"
                                 (ngModelChange)="domain.dataModified()"
-                                (focus)="helpModalListener(vari[0].SHOW_REPORT_TITLE, 'Show_Report_Title', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:7')" >
+                                (focus)="helpModalListener(lang().SHOW_REPORT_TITLE, 'Show_Report_Title', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:7')" >
                         </div>
                     </div>
                     <div class="col-md-8 col-lg-8">
-                        <label>{{vari[0].TITLE}}</label>
+                        <label>{{lang().TITLE}}</label>
                         <textarea rows="6" class="form-control" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.reportTitle"
-                        (ngModelChange)="domain.dataModified()" (focus)="helpModalListener(vari[0].TITLE, 'Title', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:8')" ></textarea>
+                        (ngModelChange)="domain.dataModified()" (focus)="helpModalListener(lang().TITLE, 'Title', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:8')" ></textarea>
                     </div>
                 </div>
             </fieldset>
         </div>
     </div>
 </div>
-<tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>
+<tip-zoom-memo-form [lang]='lang()' ></tip-zoom-memo-form>

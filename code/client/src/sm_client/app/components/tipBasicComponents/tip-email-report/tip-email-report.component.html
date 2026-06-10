@@ -4,12 +4,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].EMAIL_REPORT}}</h5>
+                <h5 class="modal-title text-center">{{lang().EMAIL_REPORT}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-2">
-                        <label for="email">{{vari[0].TO}}</label>
+                        <label for="email">{{lang().TO}}</label>
                     </div>
                     <div class="col-md-10">
                         <input id='tip-email-report.component1' type="text" class="form-control" [(ngModel)]="emailData.emailTo">
@@ -17,7 +17,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-2">
-                        <label for="email">{{vari[0].CC}}</label>
+                        <label for="email">{{lang().CC}}</label>
                     </div>
                     <div class="col-md-10">
                         <input id='tip-email-report.component2' type="text" class="form-control" [(ngModel)]="emailData.emailCc">
@@ -25,12 +25,12 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        {{vari[0].PLEASE_ENTER_EMAILS_SEPERATED_BY_SEMICOLON}}
+                        {{lang().PLEASE_ENTER_EMAILS_SEPERATED_BY_SEMICOLON}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-2">
-                        <label for="email">{{vari[0].SUBJECT}}</label>
+                        <label for="email">{{lang().SUBJECT}}</label>
                     </div>
                     <div class="col-md-10">
                         <input id='tip-email-report.component3' type="text" class="form-control" [(ngModel)]="emailData.emailSubject">
@@ -38,7 +38,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <label for="email">{{vari[0].BODY}}</label>
+                        <label for="email">{{lang().BODY}}</label>
                     </div>
                 </div>
                 <div class="row">
@@ -48,8 +48,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='tip-email-report.componentButton1' type="button" class="btn btn-default" (click)="emailReportSendFunction()" data-dismiss="modal">{{vari[0].SUBMIT}}</button>
-                <button id='tip-email-report.componentButton2' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CLOSE}}</button>
+                <button id='tip-email-report.componentButton1' type="button" class="btn btn-default" (click)="emailReportSendFunction()" data-dismiss="modal">{{lang().SUBMIT}}</button>
+                <button id='tip-email-report.componentButton2' type="button" class="btn btn-default" data-dismiss="modal">{{lang().CLOSE}}</button>
               </div>
         </div>
     </div>
@@ -60,12 +60,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 90px; width: 300px; text-align: center;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_FILE_DESTINATION}}</h5>
+                <h5 class="modal-title text-center">{{lang().PLEASE_SELECT_FILE_DESTINATION}}</h5>
             </div>
             <div class="modal-body">
                 <button id='tip-email-report.componentButton3' type="button" class="btn btn-primary" (click)="downloadReportSelect()" data-dismiss="modal"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 <button id='tip-email-report.componentButton4' type="button" style="margin-left: 10px; margin-right: 10px;" class="btn btn-default" (click)="emailReportSelect()" data-dismiss="modal"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
-                <button id='tip-email-report.componentButton5' type="button" style="margin-left: 10px; margin-right: 10px;" class="btn btn-default" (mousedown)="cancelReportSelect()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='tip-email-report.componentButton5' type="button" style="margin-left: 10px; margin-right: 10px;" class="btn btn-default" (mousedown)="cancelReportSelect()" data-dismiss="modal">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>

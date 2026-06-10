@@ -1,5 +1,5 @@
 'use strict';
-import { OnInit, Component, Input, ViewChild } from '@angular/core';
+import { OnInit, ChangeDetectionStrategy, Component, input, signal, viewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SfeClockSubDTO } from 'src/sm_client/app/common/dataservice/domain/sfeClockSubDTO.model';
@@ -20,15 +20,21 @@ import { SaveClockOffRequestDTO } from 'src/sm_client/app/common/dataservice/dto
         CommonModule,
         FormsModule,
         GridComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TipSfeMultiOpClockComponent implements OnInit {
-    @Input() parentScope: any;
-    @Input() gridData: SfeClockSubDTO[];
-    @Input() vari: any;
-    @ViewChild(GridComponent) multipleOperationClockOnWarningGrid: GridComponent;
-    multipleOperationClockOnWarningGridConfig: TipGridConfig<SfeClockSubDTO>;
-    multipleOperationClockOnWarningGridData: SfeClockSubDTO[];
+    // Signal-based inputs - Angular 20 migration
+    parentScope = input<any>();
+    gridData = input<SfeClockSubDTO[]>();
+    lang = input<any>();
+
+    // Signal-based ViewChild - Angular 20 migration
+    multipleOperationClockOnWarningGrid = viewChild<GridComponent>(GridComponent);
+
+    // Grid config and data signals - needed for Angular 20 OnPush change detection
+    multipleOperationClockOnWarningGridConfig = signal<TipGridConfig<SfeClockSubDTO>>(null);
+    multipleOperationClockOnWarningGridData = signal<SfeClockSubDTO[]>([]);
     multipleOperationClockOnWarningGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     multipleOperationClockOnWarningGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     firstLoad: boolean;
@@ -54,7 +60,7 @@ export class TipSfeMultiOpClockComponent implements OnInit {
             superOnContentReady(e);
             if (this.firstLoad) {
                 this.firstLoad = false;
-                e.component.selectRows(this.multipleOperationClockOnWarningGridData, false);
+                e.component.selectRows(this.multipleOperationClockOnWarningGridData(), false);
             }
         };
         return gridConfig;
@@ -65,65 +71,65 @@ export class TipSfeMultiOpClockComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   this.vari[0].WORK_ORDER
+                "caption":   this.lang().WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'clockInOutTime',
                 "dataType":  'datetime',
-                "caption":   this.vari[0].CLOCK_IN_OUT
+                "caption":   this.lang().CLOCK_IN_OUT
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   this.vari[0].STEP_ORDER
+                "caption":   this.lang().STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   this.vari[0].SUB_STEP_ORDER
+                "caption":   this.lang().SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderDesc',
-                "caption":   this.vari[0].STEP_ORDER_DESC
+                "caption":   this.lang().STEP_ORDER_DESC
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   this.vari[0].OPERATION_CODE
+                "caption":   this.lang().OPERATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'altOperation',
-                "caption":   this.vari[0].OPERATION_METHOD
+                "caption":   this.lang().OPERATION_METHOD
             }
         ];
     }
 
     clockOffSelectedRecords(): void {
         hideModal('#multipleOperationClockOnWarning');
-        let dataGrid = this.multipleOperationClockOnWarningGrid.getGridInstance();
+        let dataGrid = this.multipleOperationClockOnWarningGrid().getGridInstance();
         let mutiOpClockWarningSelectedRows: SfeClockSubDTO[] = dataGrid ? dataGrid.getSelectedRowsData() : [];
         if (mutiOpClockWarningSelectedRows.length > 0) {
             this.clockOffMultipleRecords(mutiOpClockWarningSelectedRows).then(() => {
-                this.parentScope.multiOpClockModalClickYes(mutiOpClockWarningSelectedRows);
+                this.parentScope().multiOpClockModalClickYes(mutiOpClockWarningSelectedRows);
             });
         } else {
-            this.parentScope.multiOpClockModalClickYes();
+            this.parentScope().multiOpClockModalClickYes();
         }
     }
 
     closeMultiOpClockModal(): void {
         hideModal('#multipleOperationClockOnWarning');
-        this.parentScope.multiOpClockModalClickNo();
+        this.parentScope().multiOpClockModalClickNo();
     }
 
     clockOffMultipleRecords(selectedClockRecords: SfeClockSubDTO[]): Promise<void> {
         return new Promise(resolve => {
             if (selectedClockRecords && selectedClockRecords.length > 0) {
                 let params: SaveClockOffRequestDTO = {
-                    "businessUnit": this.parentScope.userData.businessUnit,
+                    "businessUnit": this.parentScope().userData.businessUnit,
                     "sfeClockList": selectedClockRecords
                 };
                 firstValueFrom(this.tipSharedService.angularDataService.saveMultiClockOffRecords(params)).then((data) => {
@@ -134,7 +140,7 @@ export class TipSfeMultiOpClockComponent implements OnInit {
                         message = "CLOCKED_OFF_RECORDS_SUCCESS";
                     }
                     if (message) {
-                        this.tipSharedService.messageDialogBoxService.show(getVariMessage(this.vari, message), MESSAGE_DIALOG_BOX.OK).then(() => resolve());
+                        this.tipSharedService.messageDialogBoxService.show(getVariMessage(this.lang(), message), MESSAGE_DIALOG_BOX.OK).then(() => resolve());
                     } else {
                         resolve();
                     }
@@ -147,8 +153,8 @@ export class TipSfeMultiOpClockComponent implements OnInit {
 
     openMultiOpClockWarningModal(gridData): void {
         // TODO: Fix hlog usage - $log.info("SOFT-UM-003 modal");
-        this.multipleOperationClockOnWarningGridData = gridData ? gridData : [];
-        this.multipleOperationClockOnWarningGridConfig = this.getMultipeOperationClockOnWarningGridConfig();
+        this.multipleOperationClockOnWarningGridData.set(gridData ? gridData : []);
+        this.multipleOperationClockOnWarningGridConfig.set(this.getMultipeOperationClockOnWarningGridConfig());
         showModal('#multipleOperationClockOnWarning');
         this.firstLoad = true;
     }

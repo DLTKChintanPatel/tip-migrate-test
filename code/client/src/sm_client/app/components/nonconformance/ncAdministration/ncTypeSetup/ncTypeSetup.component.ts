@@ -1,4 +1,4 @@
-// LINT_TAG 703862EFD8F68D6DEA56848364A10F243326698FA60871CA1775FC86604C59C2
+﻿// LINT_TAG 703862EFD8F68D6DEA56848364A10F243326698FA60871CA1775FC86604C59C2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -54,7 +54,6 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
         this.activate();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.useHistory = false;
         this.domain.allAttachmentBars = [];
         this.domain.accessType = this.userData.menuAccessMap?.NCfrmNcType372?.accessType;
@@ -189,7 +188,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             this.ncTypeSetupService.saveOrUpdateNcType(params).subscribe(data =>{
                 let warningMessage = "";
                 if (data.message == "NC_TYPE_EXIST") {
-                    warningMessage = this.vari[0].NC_TYPE_EXIST;
+                    warningMessage = this.lang().NC_TYPE_EXIST;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message == "NC_TYPE_HIST_EXIST") {
                     warningMessage = this.getVariMessage('NC_TYPE_HIST_EXIST');
@@ -203,7 +202,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                         }
                     });
                 } else if (data.message == "PLEASE_ENTER_VALID_DISPOSITION") {
-                    warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
+                    warningMessage = this.lang().PLEASE_ENTER_VALID_DISPOSITION;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
                         this.navigate(['/app/nctypesetup/nctypesetupcodeusage/general'], {});
                     });
@@ -305,9 +304,9 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             if (data.message) {
                 let warningMessage = "";
                 if (data.message == "NC_TYPE_NOT_FOUND") {
-                    warningMessage = this.vari[0][data.message];
+                    warningMessage = this.lang()[data.message];
                 } else if (data.message.includes("NC_TYPE:")) {
-                    warningMessage = this.vari[0].NC_TYPE_IS_CHILD_DOC_TYPE;
+                    warningMessage = this.lang().NC_TYPE_IS_CHILD_DOC_TYPE;
                     warningMessage = warningMessage.replace( "%1%", data.message );
                     warningMessage = warningMessage.replace( "NC_TYPE:", "" );
                 } else {
@@ -428,13 +427,24 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBars.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.ncType.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.ncType.typeCode,
-                null, null, "Type Comments", null);
-        });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBars);
+        if (this.domain.allAttachmentBars && this.domain.allAttachmentBars.length > 0) {
+            const firstAttachment = this.domain.allAttachmentBars[0];
+            const currentSettings = firstAttachment.settings();
+            this.domain.attachmentSettings = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: this.domain.ncType.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.domain.ncType.typeCode,
+                    null, null, "Type Comments", null)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.domain.attachmentSettings],
+                firstAttachment.attachmentService,
+                firstAttachment.lang()
+            );
+        }
     }
 
     loadPopupCodeSetupData(): void {

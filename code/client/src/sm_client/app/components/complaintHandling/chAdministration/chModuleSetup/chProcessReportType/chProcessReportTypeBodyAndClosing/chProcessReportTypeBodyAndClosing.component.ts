@@ -35,8 +35,6 @@ export class ChProcessReportTypeBodyAndClosing extends ChProcessReportTypeCommon
     domain: ChProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) closeZoomMemoFormComponent: TipZoomMemoFormComponent;

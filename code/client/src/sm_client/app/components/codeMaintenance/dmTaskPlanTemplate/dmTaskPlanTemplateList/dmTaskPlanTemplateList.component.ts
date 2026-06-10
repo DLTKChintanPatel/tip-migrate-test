@@ -24,7 +24,6 @@ export class DmTaskPlanTemplateList extends BaseComponentController implements O
     dmTaskPlanTemplateListService: DmTaskPlanTemplateListService;
     domain: DmTaskPlanTemplateDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GTaskPlanTemplateUpper> = {};
     messageDialogBoxService: MessageDialogBoxService;
 
@@ -41,7 +40,6 @@ export class DmTaskPlanTemplateList extends BaseComponentController implements O
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME;
         this.domain = dmTaskPlanTemplateDomain;
         this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -51,7 +49,7 @@ export class DmTaskPlanTemplateList extends BaseComponentController implements O
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GTaskPlanTemplateUpper, DmTaskPlanTemplateDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.filterGridColumns(this.dmTaskPlanTemplateListService.getListGridColumns(this.vari[0])),
+            this.filterGridColumns(this.dmTaskPlanTemplateListService.getListGridColumns(this.lang())),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

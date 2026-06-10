@@ -106,7 +106,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
 
     getRelationGridConfig(): TipGridConfig<LocationFactoryRelDTO> {
         let gridConfig: TipGridConfig<LocationFactoryRelDTO> = GridComponent.getGridDefaultConfig(this.relationGridContainer);
-        gridConfig.columns = this.relationService.getRelationListGridColumns(this.vari[0]);
+        gridConfig.columns = this.relationService.getRelationListGridColumns(this.lang());
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": true,

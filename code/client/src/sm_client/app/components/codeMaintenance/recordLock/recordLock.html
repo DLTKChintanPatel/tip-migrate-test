@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].RECORD_LOCK}}</h4>
+            <h4>{{ lang().RECORD_LOCK}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -24,19 +24,19 @@
             <li role="presentation" routerLinkActive="active">
                 <a id="recordLockQueryTabNav" class="inner_tab wrap-lablel" 
                     [routerLink]="['/app/codemaintenance/recordlock/recordlockquery']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].QUERY}}
+                    {{lang().QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="recordLockListTabNav" class="inner_tab wrap-lablel"
                 [routerLink]="['/app/codemaintenance/recordlock/recordlocklist']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="recordLockTabNav" class="inner_tab wrap-lablel"
                 [routerLink]="['/app/codemaintenance/recordlock/recordlockformview']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].RECORD_LOCK}}
+                    {{lang().RECORD_LOCK}}
                 </a>
             </li>
         </ul>

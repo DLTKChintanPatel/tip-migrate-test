@@ -1,14 +1,14 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     <div class=" white-bk" style="padding:20px">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" attr.title={{vari[0].LOCATION_CODE}}>{{vari[0].LOCATION_CODE}}</label>
+                    <label class="wrap-lablel" attr.title={{lang().LOCATION_CODE}}>{{lang().LOCATION_CODE}}</label>
                     <span class="red-color" *ngIf="!readOnly && domain.newRecord == true">*</span>
                     <input type="text" maxlength="60" id="locateCode" [disabled]="readOnly || domain.newRecord != true"
                     class="form-control" [(ngModel)]="record.locateCode" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="locateCode" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:0')" >
+                    (focus)="helpModalListener(lang().LOCATION_CODE, 'Location_Code', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:0')" >
                 </div>
             </div>
         </div>
@@ -16,44 +16,44 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback">
-                        <label class="wrap-lablel" attr.title={{vari[0].DESCRIPTION}}>{{vari[0].DESCRIPTION}}</label>
+                        <label class="wrap-lablel" attr.title={{lang().DESCRIPTION}}>{{lang().DESCRIPTION}}</label>
                         <input id='locationCodeFormView1' type="text" maxlength="120" class="form-control" [(ngModel)]="record.locateCodeDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:1')" >
+                        (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:1')" >
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-2 col-sm-6">
                     <div class="equal-margin has-feedback">
-                        <label class="wrap-lablel" attr.title={{vari[0].BUSINESS_UNIT}}>{{vari[0].BUSINESS_UNIT}}</label>
+                        <label class="wrap-lablel" attr.title={{lang().BUSINESS_UNIT}}>{{lang().BUSINESS_UNIT}}</label>
                         <input id='locationCodeFormView2' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:2')" >
+                        (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:2')" >
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12">
-                    <input id='locationCodeFormView3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.useLocToBinLocRel" (focus)="helpModalListener(vari[0].USE_LOCATION_TO_BIN_LOCATION, 'Use_Location_To_Bin_Location')"/>
-                    <label>{{vari[0].USE_LOCATION_TO_BIN_LOCATION}}</label>
+                    <input id='locationCodeFormView3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.useLocToBinLocRel" (focus)="helpModalListener(lang().USE_LOCATION_TO_BIN_LOCATION, 'Use_Location_To_Bin_Location')"/>
+                    <label>{{lang().USE_LOCATION_TO_BIN_LOCATION}}</label>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-lg-6">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" attr.title={{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}>{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
+                        <legend class="scheduler-border" attr.title={{lang().APPLIES_TO_MODULE_OR_SCREEN}}>{{lang().APPLIES_TO_MODULE_OR_SCREEN}}</legend>
                         <div class="row">
                             <div class="col-md-6">
                                 <div style="text-align:left">
                                     <input id='locationCodeFormView4' type="checkbox" tipTrueFalseValue  trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.appliesToAm"
-                                    (focus)="helpModalListener(vari[0].AM_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:3')"/>
-                                    <label attr.title="{{vari[0].AUDIT_MANAGEMENT}}">{{vari[0].AM_}}</label>
+                                    (focus)="helpModalListener(lang().AM_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:3')"/>
+                                    <label attr.title="{{lang().AUDIT_MANAGEMENT}}">{{lang().AM_}}</label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div style="text-align:left">
                                     <input id='locationCodeFormView5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.appliesToIp"
-                                    (focus)="helpModalListener(vari[0].IP_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:4')"/>
-                                    <label attr.title="{{vari[0].INPROCESS_INSPECTION}}" >{{vari[0].IP_}}</label>
+                                    (focus)="helpModalListener(lang().IP_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:4')"/>
+                                    <label attr.title="{{lang().INPROCESS_INSPECTION}}" >{{lang().IP_}}</label>
                                 </div>
                             </div>
                         </div>
@@ -61,15 +61,15 @@
                             <div class="col-md-6">
                                 <div style="text-align:left">
                                     <input id='locationCodeFormView6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.appliesToCa"
-                                    (focus)="helpModalListener(vari[0].CA_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:5')" />
-                                    <label attr.title="{{vari[0].CORRECTIVE_ACTION}}">{{vari[0].CA_}}</label>
+                                    (focus)="helpModalListener(lang().CA_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:5')" />
+                                    <label attr.title="{{lang().CORRECTIVE_ACTION}}">{{lang().CA_}}</label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div style="text-align:left">
                                     <input id='locationCodeFormView7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.appliesToNc"
-                                    (focus)="helpModalListener(vari[0].NC_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:6')" />
-                                    <label attr.title="{{vari[0].NC}}">{{vari[0].NC_}}</label>
+                                    (focus)="helpModalListener(lang().NC_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:6')" />
+                                    <label attr.title="{{lang().NC}}">{{lang().NC_}}</label>
                                 </div>
                             </div>
                         </div>
@@ -77,15 +77,15 @@
                             <div class="col-md-6">
                                 <div style="text-align:left">
                                     <input id='locationCodeFormView8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.appliesToCh"
-                                    (focus)="helpModalListener(vari[0].CH_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:7')"/>
-                                    <label attr.title="{{vari[0].COMPLAINT_HANDLING}}">{{vari[0].CH_}}</label>
+                                    (focus)="helpModalListener(lang().CH_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:7')"/>
+                                    <label attr.title="{{lang().COMPLAINT_HANDLING}}">{{lang().CH_}}</label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div style="text-align:left">
                                     <input id='locationCodeFormView9' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.appliesToRi"
-                                    (focus)="helpModalListener(vari[0].RI_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:8')"/>
-                                    <label attr.title="{{vari[0].RECEIVING_INSPECTION}}">{{vari[0].RI_}}</label>
+                                    (focus)="helpModalListener(lang().RI_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:8')"/>
+                                    <label attr.title="{{lang().RECEIVING_INSPECTION}}">{{lang().RI_}}</label>
                                 </div>
                             </div>
                         </div>
@@ -93,15 +93,15 @@
                             <div class="col-md-6">
                                 <div style="text-align:left">
                                     <input id='locationCodeFormView10' type="checkbox" tipTrueFalseValue  trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.appliesToDm"
-                                    (focus)="helpModalListener(vari[0].DM_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:9')"/>
-                                    <label attr.title="{{vari[0].DOCUMENT_MANAGEMENT}}">{{vari[0].DM_}}</label>
+                                    (focus)="helpModalListener(lang().DM_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:9')"/>
+                                    <label attr.title="{{lang().DOCUMENT_MANAGEMENT}}">{{lang().DM_}}</label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div style="text-align:left">
                                     <input id='locationCodeFormView11' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.appliesToSn"
-                                    (focus)="helpModalListener(vari[0].SN_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:10')"/>
-                                    <label attr.title="{{vari[0].SERIALIZED_TEST_INSPECTION}}">{{vari[0].SN_}}</label>
+                                    (focus)="helpModalListener(lang().SN_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:10')"/>
+                                    <label attr.title="{{lang().SERIALIZED_TEST_INSPECTION}}">{{lang().SN_}}</label>
                                 </div>
                             </div>
                         </div>
@@ -109,22 +109,22 @@
                             <div class="col-md-6">
                                 <div style="text-align:left">
                                     <input id='locationCodeFormView12' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.appliesToGt"
-                                    (focus)="helpModalListener(vari[0].GT_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:11')"/>
-                                    <label attr.title="{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vari[0].GT_}}</label>
+                                    (focus)="helpModalListener(lang().GT_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:11')"/>
+                                    <label attr.title="{{lang().GAGE_AND_TOOL_MANAGEMENT}}">{{lang().GT_}}</label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div style="text-align:left">
                                     <input id='locationCodeFormView13' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.appliesToTm"
-                                    (focus)="helpModalListener(vari[0].TM_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:12')" />
-                                    <label attr.title="{{vari[0].TRAINING_MANAGEMENT}}">{{vari[0].TM_}}</label>
+                                    (focus)="helpModalListener(lang().TM_, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:12')" />
+                                    <label attr.title="{{lang().TRAINING_MANAGEMENT}}">{{lang().TM_}}</label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div style="text-align:left">
                                     <input id='locationCodeFormView14' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.appliesToIm"
-                                    (focus)="helpModalListener(vari[0].TCM_MODULE, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:13')"/>
-                                    <label attr.title="{{vari[0].TEMPERATURE_CONTROLLED_MATERIAL}}">{{vari[0].TCM_MODULE}}</label>
+                                    (focus)="helpModalListener(lang().TCM_MODULE, 'Applies_to', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:13')"/>
+                                    <label attr.title="{{lang().TEMPERATURE_CONTROLLED_MATERIAL}}">{{lang().TCM_MODULE}}</label>
                                 </div>
                             </div>
                         </div>
@@ -132,13 +132,13 @@
                 </div>
                 <div class="col-md-12 col-lg-6">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" attr.title={{vari[0].LOCATION_CONTACTS}}>{{vari[0].LOCATION_CONTACTS}}</legend>
+                        <legend class="scheduler-border" attr.title={{lang().LOCATION_CONTACTS}}>{{lang().LOCATION_CONTACTS}}</legend>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="equal-margin has-feedback">
-                                    <label class="wrap-lablel" attr.title={{vari[0].PRIMARY_CONTACT}}>{{vari[0].PRIMARY_CONTACT}}</label>
+                                    <label class="wrap-lablel" attr.title={{lang().PRIMARY_CONTACT}}>{{lang().PRIMARY_CONTACT}}</label>
                                     <input id='locationCodeFormView15' type="text" maxlength="8" class="form-control" [(ngModel)]="record.primaryLocationContact" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none"
-                                    autocomplete="off" (focus)="helpModalListener(vari[0].PRIMARY_CONTACT, 'Stock_Room_Contact', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:14')" >
+                                    autocomplete="off" (focus)="helpModalListener(lang().PRIMARY_CONTACT, 'Stock_Room_Contact', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:14')" >
                                     <span class="form-control-feedback"  *ngIf="!readOnly" style="pointer-events: auto;cursor:pointer;" (click)="openLoginIdForm('primary')">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
@@ -148,9 +148,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="equal-margin has-feedback">
-                                    <label class="wrap-lablel" attr.title={{vari[0].SECONDARY_CONTACT}}>{{vari[0].SECONDARY_CONTACT}}</label>
+                                    <label class="wrap-lablel" attr.title={{lang().SECONDARY_CONTACT}}>{{lang().SECONDARY_CONTACT}}</label>
                                     <input id='locationCodeFormView16' type="text" maxlength="8" class="form-control" [(ngModel)]="record.secondaryLocationContact" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none"
-                                    autocomplete="off" (focus)="helpModalListener(vari[0].SECONDARY_CONTACT, 'Stock_Room_Contact', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:15')" >
+                                    autocomplete="off" (focus)="helpModalListener(lang().SECONDARY_CONTACT, 'Stock_Room_Contact', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:15')" >
                                     <span class="form-control-feedback" *ngIf="!readOnly" style="pointer-events: auto;cursor:pointer;" (click)="openLoginIdForm('secondary')">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
@@ -160,9 +160,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="equal-margin has-feedback">
-                                    <label class="wrap-lablel" attr.title={{vari[0].ALTERNATE_CONTACT}}>{{vari[0].ALTERNATE_CONTACT}}</label>
+                                    <label class="wrap-lablel" attr.title={{lang().ALTERNATE_CONTACT}}>{{lang().ALTERNATE_CONTACT}}</label>
                                     <input id='locationCodeFormView17' type="text" maxlength="8" class="form-control" [(ngModel)]="record.alternateLocationContact" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none"
-                                    autocomplete="off" (focus)="helpModalListener(vari[0].ALTERNATE_CONTACT, 'Stock_Room_Contact', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:16')">
+                                    autocomplete="off" (focus)="helpModalListener(lang().ALTERNATE_CONTACT, 'Stock_Room_Contact', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:16')">
                                     <span class="form-control-feedback" *ngIf="!readOnly" style="pointer-events: auto;cursor:pointer;" (click)="openLoginIdForm('alternate')">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
@@ -175,16 +175,16 @@
             <div class="row">
                 <div class="col-md-3 col-sm-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title={{vari[0].REVISED_BY}}>{{vari[0].REVISED_BY}}</label>
+                        <label class="wrap-lablel" attr.title={{lang().REVISED_BY}}>{{lang().REVISED_BY}}</label>
                         <input id='locationCodeFormView18' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none"
-                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:17')" >
+                        (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:17')" >
                     </div>
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title={{vari[0].DATE_REVISED}}>{{vari[0].DATE_REVISED}}</label>
+                        <label class="wrap-lablel" attr.title={{lang().DATE_REVISED}}>{{lang().DATE_REVISED}}</label>
                         <input id='locationCodeFormView19' type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none"
-                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:18')" >
+                        (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:18')" >
                     </div>
                 </div>
             </div>
@@ -192,5 +192,5 @@
     </div>    
 </tip-code-maintenance-form-view>
 
-<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 

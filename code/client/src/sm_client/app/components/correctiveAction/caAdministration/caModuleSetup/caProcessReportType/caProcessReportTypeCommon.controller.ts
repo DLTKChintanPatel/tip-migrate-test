@@ -13,7 +13,6 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 export class CaProcessReportTypeCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CaProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;

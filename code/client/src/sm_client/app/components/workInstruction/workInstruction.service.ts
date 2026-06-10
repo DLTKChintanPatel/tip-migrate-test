@@ -5,6 +5,10 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { RoutingDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/routingDataRequestDTO.model';
 import { WoOpStepRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model';
+import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
+import { RecordLockingResponseDTO } from "../../common/dataservice/dto/recordLockingResponseDTO.model";
+import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
+import { Observable } from "rxjs";
 
 @Injectable({
     providedIn: 'root'

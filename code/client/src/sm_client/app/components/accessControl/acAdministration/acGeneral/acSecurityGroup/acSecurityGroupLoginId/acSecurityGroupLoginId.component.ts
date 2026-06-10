@@ -58,10 +58,6 @@ export class AcSecurityGroupLoginIdComponent extends BaseComponentController imp
             this.loadSecGrpToLoginIdGridData();
         }
 
-        if (!this.vari) {
-            this.initLanguage();
-        }
-
         super.activate();
         var self = this;
 
@@ -75,7 +71,7 @@ export class AcSecurityGroupLoginIdComponent extends BaseComponentController imp
             if (self.domain.currentSelectedRecord.securityGroup) {
                 self.acSecurityGroupComponent.saveSecurityGroup(self.domain.currentSelectedRecord);
             } else {
-                let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
+                let warningMessage = self.lang().ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -114,7 +110,7 @@ export class AcSecurityGroupLoginIdComponent extends BaseComponentController imp
     getListGridConfigs() {
         var self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
-        gridConfig.columns = self.acSecurityGroupLoginIdService.getListGridColumns(this.vari[0], this.userData);
+        gridConfig.columns = self.acSecurityGroupLoginIdService.getListGridColumns(this.lang(), this.userData);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

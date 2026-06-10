@@ -199,20 +199,20 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
     void testSaveOrUpdateGDmVendorRel_AutoAssociationEnabled_Success() throws Throwable {
         // Arrange
         when(businessUnitDAO.getGBusinessUnit("BU001")).thenReturn(mockBusinessUnit);
-        when(gVendorDAO.getGVendor("V001", "BU001")).thenReturn(mockVendor);
+        when(businessUnitService.getChildrenOrParentBusinessUnits("BU001")).thenReturn(List.of("BU001"));
+        when(gVendorDAO.getGVendor("V001", List.of("BU001"))).thenReturn(mockVendor);
         when(srSetupDAO.getActiveCategory("CAT001", "BU001")).thenReturn(mockSrSetup);
         when(gDmVendorRelDAO.getGDmVendorRel(12345L, "V001", "SITE001", "BU001")).thenReturn(null);
         when(gVendorDAO.getMaxSupplierRevision("V001", "BU001")).thenReturn(1L);
-        when(businessUnitService.getChildrenOrParentBusinessUnits("BU001")).thenReturn(List.of("BU001"));
         when(dmDocumentDAO.getDmSupplierList(12345L, "BU001", List.of("BU001"))).thenReturn(mockSuppliers);
-        
+
         when(gDmVendorRelDAO.saveGDmVendorRel(any(GDmVendorRel.class), anyLong())).thenReturn(true);
-        
+
         // Mock the notification update method to return empty list
         when(gDmVendorRelDAO.getGDmVendorRel(12345L, "V001", "SITE001", "BU001"))
             .thenReturn(null)  // First call - doesn't exist
             .thenReturn(mockGDmVendorRel); // Second call - after save
-        
+
         // Act
         GDmVendorRelResponseDTO result = gDmVendorRelService.saveOrUpdateGDmVendorRel(validRequest);
         
@@ -238,9 +238,10 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
         nonIntegratedSrSetup.setIntegrateSmPartStatusDm("F"); // Integration disabled
         
         when(businessUnitDAO.getGBusinessUnit("BU001")).thenReturn(mockBusinessUnit);
-        when(gVendorDAO.getGVendor("V001", "BU001")).thenReturn(mockVendor);
+        when(businessUnitService.getChildrenOrParentBusinessUnits("BU001")).thenReturn(List.of("BU001"));
+        when(gVendorDAO.getGVendor("V001", List.of("BU001"))).thenReturn(mockVendor);
         when(srSetupDAO.getActiveCategory("CAT001", "BU001")).thenReturn(nonIntegratedSrSetup);
-        
+
         // Act
         GDmVendorRelResponseDTO result = gDmVendorRelService.saveOrUpdateGDmVendorRel(validRequest);
         
@@ -258,13 +259,13 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
     void testSaveOrUpdateGDmVendorRel_NoAutoAssociationFlag_ProcessesAll() throws Throwable {
         // Arrange
         validRequest.setAutoAssociateSuppliers(null); // No auto-association flag
-        
+
         when(businessUnitDAO.getGBusinessUnit("BU001")).thenReturn(mockBusinessUnit);
-        when(gVendorDAO.getGVendor("V001", "BU001")).thenReturn(mockVendor);
+        when(businessUnitService.getChildrenOrParentBusinessUnits("BU001")).thenReturn(List.of("BU001"));
+        when(gVendorDAO.getGVendor("V001", List.of("BU001"))).thenReturn(mockVendor);
         when(srSetupDAO.getActiveCategory("CAT001", "BU001")).thenReturn(mockSrSetup);
         when(gDmVendorRelDAO.getGDmVendorRel(12345L, "V001", "SITE001", "BU001")).thenReturn(null);
         when(gVendorDAO.getMaxSupplierRevision("V001", "BU001")).thenReturn(1L);
-        when(businessUnitService.getChildrenOrParentBusinessUnits("BU001")).thenReturn(List.of("BU001"));
         when(dmDocumentDAO.getDmSupplierList(12345L, "BU001", List.of("BU001"))).thenReturn(mockSuppliers);
         
         when(gDmVendorRelDAO.saveGDmVendorRel(any(GDmVendorRel.class), anyLong())).thenReturn(true);
@@ -290,7 +291,8 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
     void testSaveOrUpdateGDmVendorRel_InvalidSupplier_ReturnsError() throws Throwable {
         // Arrange
         when(businessUnitDAO.getGBusinessUnit("BU001")).thenReturn(mockBusinessUnit);
-        when(gVendorDAO.getGVendor("V001", "BU001")).thenReturn(null); // Invalid supplier
+        when(businessUnitService.getChildrenOrParentBusinessUnits("BU001")).thenReturn(List.of("BU001"));
+        when(gVendorDAO.getGVendor("V001", List.of("BU001"))).thenReturn(null); // Invalid supplier
         
         // Act
         GDmVendorRelResponseDTO result = gDmVendorRelService.saveOrUpdateGDmVendorRel(validRequest);
@@ -319,13 +321,14 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
         existingGDmVendorRel.setBusinessUnit("BU001");
         
         when(businessUnitDAO.getGBusinessUnit("BU001")).thenReturn(mockBusinessUnit);
-        when(gVendorDAO.getGVendor("V001", "BU001")).thenReturn(mockVendor);
+        when(businessUnitService.getChildrenOrParentBusinessUnits("BU001")).thenReturn(List.of("BU001"));
+        when(gVendorDAO.getGVendor("V001", List.of("BU001"))).thenReturn(mockVendor);
         when(srSetupDAO.getActiveCategory("CAT001", "BU001")).thenReturn(mockSrSetup);
         when(gDmVendorRelDAO.getGDmVendorRel(12345L, "V001", "SITE001", "BU001")).thenReturn(existingGDmVendorRel); // Existing record
-        
+
         // Act
         GDmVendorRelResponseDTO result = gDmVendorRelService.saveOrUpdateGDmVendorRel(validRequest);
-        
+
         // Assert
         assertNotNull(result);
         assertEquals("DEFAULT_MESSAGE", result.getMessage()); // Processing continues
@@ -351,7 +354,8 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
         mockGDmVendorRel.setGDmVendorRelPk(0); // New record with existing supplier
         
         when(businessUnitDAO.getGBusinessUnit("BU001")).thenReturn(mockBusinessUnit);
-        when(gVendorDAO.getGVendor("V001", "BU001")).thenReturn(mockVendor);
+        when(businessUnitService.getChildrenOrParentBusinessUnits("BU001")).thenReturn(List.of("BU001"));
+        when(gVendorDAO.getGVendor("V001", List.of("BU001"))).thenReturn(mockVendor);
         when(srSetupDAO.getActiveCategory("CAT001", "BU001")).thenReturn(mockSrSetup);
         when(gDmVendorRelDAO.getGDmVendorRel(12345L, "V001", "SITE001", "BU001")).thenReturn(existingRecord);
         
@@ -374,12 +378,13 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
         mockGDmVendorRel.setSiteCode(""); // Empty site code
         
         when(businessUnitDAO.getGBusinessUnit("BU001")).thenReturn(mockBusinessUnit);
-        when(gVendorDAO.getGVendor("V001", "BU001")).thenReturn(mockVendor);
+        when(businessUnitService.getChildrenOrParentBusinessUnits("BU001")).thenReturn(List.of("BU001"));
+        when(gVendorDAO.getGVendor("V001", List.of("BU001"))).thenReturn(mockVendor);
         when(srSetupDAO.getActiveCategory("CAT001", "BU001")).thenReturn(mockSrSetup);
-        
+
         // Act
         GDmVendorRelResponseDTO result = gDmVendorRelService.saveOrUpdateGDmVendorRel(validRequest);
-        
+
         // Assert
         assertNotNull(result);
         assertEquals("SITE_CODE_IS_NOT_VALID", result.getMessage());
@@ -530,13 +535,13 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
         srSetup2.setIntegrateSmPartStatusDm("F"); // No integration
         
         when(businessUnitDAO.getGBusinessUnit("BU001")).thenReturn(mockBusinessUnit);
-        when(gVendorDAO.getGVendor("V001", "BU001")).thenReturn(mockVendor);
-        when(gVendorDAO.getGVendor("V002", "BU001")).thenReturn(vendor2);
+        when(businessUnitService.getChildrenOrParentBusinessUnits("BU001")).thenReturn(List.of("BU001"));
+        when(gVendorDAO.getGVendor("V001", List.of("BU001"))).thenReturn(mockVendor);
+        when(gVendorDAO.getGVendor("V002", List.of("BU001"))).thenReturn(vendor2);
         when(srSetupDAO.getActiveCategory("CAT001", "BU001")).thenReturn(mockSrSetup);
         when(srSetupDAO.getActiveCategory("CAT002", "BU001")).thenReturn(srSetup2);
         when(gDmVendorRelDAO.getGDmVendorRel(12345L, "V001", "SITE001", "BU001")).thenReturn(null);
         when(gVendorDAO.getMaxSupplierRevision("V001", "BU001")).thenReturn(1L);
-        when(businessUnitService.getChildrenOrParentBusinessUnits("BU001")).thenReturn(List.of("BU001"));
         when(dmDocumentDAO.getDmSupplierList(12345L, "BU001", List.of("BU001"))).thenReturn(mockSuppliers);
         
         when(gDmVendorRelDAO.saveGDmVendorRel(any(GDmVendorRel.class), anyLong())).thenReturn(true);

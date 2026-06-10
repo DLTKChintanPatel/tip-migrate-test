@@ -852,7 +852,8 @@ public class AutoSamplingDAO extends BaseDAO {
                                 setupParameters.logId,
                                 setupParameters.logs,
                                 setupParameters.saveLog,
-                                agentInfo);
+                                agentInfo,
+                                false);
                         IPCount = 0;
                     }
                 } else if("S".equals(tblResults.ID)) {
@@ -914,7 +915,8 @@ public class AutoSamplingDAO extends BaseDAO {
                                 setupParameters.logId,
                                 setupParameters.logs,
                                 setupParameters.saveLog,
-                                agentInfo);
+                                agentInfo,
+                                false);
                         ScrCount = 0;
                     }
                 } else if("N".equals(tblResults.ID)) {
@@ -976,7 +978,8 @@ public class AutoSamplingDAO extends BaseDAO {
                                 setupParameters.logId,
                                 setupParameters.logs,
                                 setupParameters.saveLog,
-                                agentInfo);
+                                agentInfo,
+                                false);
                         NCCount = 0;
                     }
                 }
@@ -1008,7 +1011,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 .filter(Objects::nonNull)
                 .collect(Collectors.toSet());
 
-        Map<String, Map<Long, BigDecimal>> critQtyCache = this.buildRiCritQtyCache(uniqueSns, uniqueBusinessUnits, "RI");
+        Map<String, Map<Long, BigDecimal>> critQtyCache = this.buildCritQtyCache(uniqueSns, uniqueBusinessUnits, "RI");
         Map<String, List<GMinSample>> maxFailQtyCache = this.buildMaxFailQtyCache(uniqueBusinessUnits);
 
         // Collect unique (riMasterPk, planCode, businessUnit) combinations for IpSampLevel cache
@@ -1082,8 +1085,7 @@ public class AutoSamplingDAO extends BaseDAO {
         }
         
         // Sliding window only needs 5 positions for "2 out of 5" rule
-        List<Boolean> slidingWindow = new ArrayList<>(5);
-        Collections.fill(slidingWindow, Boolean.FALSE);
+        List<Boolean> slidingWindow = new ArrayList<>(Collections.nCopies(5, Boolean.FALSE));
         List<Long> goodRiSNList = new ArrayList<>();
         BuildProcessRIQueryDTO firstRecord = groupRecords.get(0);
         String tmpPartNum = firstRecord.partNumber;
@@ -1097,6 +1099,7 @@ public class AutoSamplingDAO extends BaseDAO {
         String CurrentBU = "";
         int good = 0;
         int bad = 0;
+        int totalReceipts = 0;
         int swIdx = 0;
         Date ChangeEvent = null;
         BigDecimal critQty = BigDecimal.ZERO;
@@ -1112,7 +1115,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 PlanCode = tblResults.planCode;
                 CurrentLevel = tblResults.currLevel;
                 CurrentBU = tblResults.businessUnit;
-                if ("Z14R".equals(CurrentLevel) && "NB".contains(tblResults.ID)) {
+                if ("Z14R".equals(CurrentLevel) && "NB".contains(tblResults.ID) && ChangeEvent == null) {
                     ChangeEvent = tblResults.sourceDate;
                     this.updateCachedRiSampLevel(
                             TDirection.diTighten,
@@ -1124,7 +1127,7 @@ public class AutoSamplingDAO extends BaseDAO {
                             tmpMan,
                             tmpPFAM,
                             ChangeEvent,
-                            null,
+                            dateUtils.getCurrentUTCDate(),
                             RiMasterPk,
                             PlanCode,
                             setupParameters.businessUnit,
@@ -1154,7 +1157,7 @@ public class AutoSamplingDAO extends BaseDAO {
                             goodRiSNList.add(tblResults.SN);
                             CurrentBU = tblResults.businessUnit;
                         }
-                        if(good >= 10) {
+                        if(good >= 10 && ChangeEvent == null) {
                             critQty = critQty.add(this.calcCritQtyFromCache(critQtyCache, goodRiSNList, "RI", PlanCode, CurrentBU));
                             if(this.isMaxFailQtyValid(critQty, setupParameters.businessUnit, maxFailQtyCache)) {
                                 ChangeEvent = tblResults.sourceDate;
@@ -1168,7 +1171,7 @@ public class AutoSamplingDAO extends BaseDAO {
                                         tmpMan,
                                         tmpPFAM,
                                         ChangeEvent,
-                                        null,
+                                        dateUtils.getCurrentUTCDate(),
                                         RiMasterPk,
                                         PlanCode,
                                         setupParameters.businessUnit,
@@ -1192,7 +1195,7 @@ public class AutoSamplingDAO extends BaseDAO {
                         good = 0;
                         slidingWindow.set(swIdx % 5, Boolean.FALSE);
                         swIdx++;
-                        if(this.check2outof5(swIdx, slidingWindow)) {
+                        if(ChangeEvent == null && this.check2outof5(swIdx, slidingWindow)) {
                             ChangeEvent = tblResults.sourceDate;
                             this.updateCachedRiSampLevel(
                                     TDirection.diTighten,
@@ -1204,7 +1207,7 @@ public class AutoSamplingDAO extends BaseDAO {
                                     tmpMan,
                                     tmpPFAM,
                                     ChangeEvent,
-                                    null,
+                                    dateUtils.getCurrentUTCDate(),
                                     RiMasterPk,
                                     PlanCode,
                                     setupParameters.businessUnit,
@@ -1226,9 +1229,10 @@ public class AutoSamplingDAO extends BaseDAO {
                         good++;
                     } else {
                         good = 0;
+                        bad++;
                     }
-                    bad++;
-                    if(good >= 5) {
+                    totalReceipts++;
+                    if(good >= 5 && bad < 1 && ChangeEvent == null) {
                         ChangeEvent = tblResults.sourceDate;
                         this.updateCachedRiSampLevel(
                                 TDirection.diRelax,
@@ -1240,7 +1244,7 @@ public class AutoSamplingDAO extends BaseDAO {
                                 tmpMan,
                                 tmpPFAM,
                                 ChangeEvent,
-                                null,
+                                dateUtils.getCurrentUTCDate(),
                                 RiMasterPk,
                                 PlanCode,
                                 setupParameters.businessUnit,
@@ -1256,7 +1260,8 @@ public class AutoSamplingDAO extends BaseDAO {
                         good = 0;
                         bad = 0;
                     } else {
-                        if("T".equals(setupParameters.riZ14StopSamp) && bad >= setupParameters.riZ14NumStopSamp.intValue()) {
+                        if("T".equals(setupParameters.riZ14StopSamp) && totalReceipts >= setupParameters.riZ14NumStopSamp.intValue()
+                                && bad >= 1  && ChangeEvent == null) {
                             bad = 0;
                             ChangeEvent = tblResults.sourceDate;
                             this.updateCachedRiSampLevel(
@@ -1269,7 +1274,7 @@ public class AutoSamplingDAO extends BaseDAO {
                                     tmpMan,
                                     tmpPFAM,
                                     ChangeEvent,
-                                    null,
+                                    dateUtils.getCurrentUTCDate(),
                                     RiMasterPk,
                                     PlanCode,
                                     setupParameters.businessUnit,
@@ -1330,7 +1335,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 .filter(Objects::nonNull)
                 .collect(Collectors.toSet());
 
-        Map<String, Map<Long, BigDecimal>> critQtyCache = this.buildRiCritQtyCache(uniqueSns, uniqueBusinessUnits, "RI");
+        Map<String, Map<Long, BigDecimal>> critQtyCache = this.buildCritQtyCache(uniqueSns, uniqueBusinessUnits, "RI");
 
         // Collect unique (riMasterPk, planCode, businessUnit) combinations for IpSampLevel cache
         Set<String> riSampLevelCacheKeys = riQueryResultList.stream()
@@ -1398,8 +1403,7 @@ public class AutoSamplingDAO extends BaseDAO {
         
         Date now = dateUtils.getCurrentUTCDate();
         // Sliding window only needs 5 positions for "2 out of 5" rule
-        List<Boolean> slidingWindow = new ArrayList<>(5);
-        Collections.fill(slidingWindow, Boolean.FALSE);
+        List<Boolean> slidingWindow = new ArrayList<>(Collections.nCopies(5, Boolean.FALSE));
         List<Long> goodRiSNList = new ArrayList<>();
         BuildProcessRIQueryDTO firstRecord = groupRecords.get(0);
         String tmpPartNum = firstRecord.partNumber;
@@ -1436,7 +1440,7 @@ public class AutoSamplingDAO extends BaseDAO {
                             tmpMan,
                             tmpPFAM,
                             ChangeEvent,
-                            null,
+                            dateUtils.getCurrentUTCDate(),
                             RiMasterPk,
                             PlanCode,
                             setupParameters.businessUnit,
@@ -1467,7 +1471,7 @@ public class AutoSamplingDAO extends BaseDAO {
                                 tmpMan,
                                 tmpPFAM,
                                 ChangeEvent,
-                                null,
+                                dateUtils.getCurrentUTCDate(),
                                 RiMasterPk,
                                 PlanCode,
                                 setupParameters.businessUnit,
@@ -1512,7 +1516,7 @@ public class AutoSamplingDAO extends BaseDAO {
                                     tmpMan,
                                     tmpPFAM,
                                     ChangeEvent,
-                                    null,
+                                    dateUtils.getCurrentUTCDate(),
                                     RiMasterPk,
                                     PlanCode,
                                     setupParameters.businessUnit,
@@ -1546,7 +1550,7 @@ public class AutoSamplingDAO extends BaseDAO {
                                     tmpMan,
                                     tmpPFAM,
                                     ChangeEvent,
-                                    null,
+                                    dateUtils.getCurrentUTCDate(),
                                     RiMasterPk,
                                     PlanCode,
                                     setupParameters.businessUnit,
@@ -1609,7 +1613,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 .filter(Objects::nonNull)
                 .collect(Collectors.toSet());
 
-        Map<String, Map<Long, BigDecimal>> critQtyCache = this.buildRiCritQtyCache(uniqueSns, uniqueBusinessUnits, "IP");
+        Map<String, Map<Long, BigDecimal>> critQtyCache = this.buildCritQtyCache(uniqueSns, uniqueBusinessUnits, "IP");
         Map<String, List<GMinSample>> maxFailQtyCache = this.buildMaxFailQtyCache(uniqueBusinessUnits);
 
         // Collect unique (ipMasterPk, planCode, businessUnit) combinations for IpSampLevel cache
@@ -1676,12 +1680,12 @@ public class AutoSamplingDAO extends BaseDAO {
                                                       SetupParameters setupParameters,
                                                       AgentInfoDTO agentInfo) {
         // Sliding window only needs 5 positions for "2 out of 5" rule
-        List<Boolean> slidingWindow = new ArrayList<>(5);
-        Collections.fill(slidingWindow, Boolean.FALSE);
+        List<Boolean> slidingWindow = new ArrayList<>(Collections.nCopies(5, Boolean.FALSE));
         List<Long> goodIpSnList = new ArrayList<>();
         Date ChangeEvent = null;
         int good = 0;
         int bad = 0;
+        int totalReceipts = 0;
         int swIdx = 0;
         BigDecimal critQty = BigDecimal.ZERO;
         String tmpPartNum = "";
@@ -1702,7 +1706,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 CurrentLevel = tblResults.currLevel;
                 CurrentBU = tblResults.businessUnit;
                 PlanCode = tblResults.planCode;
-                if ("Z14R".equals(CurrentLevel) && "NB".contains(tblResults.ID)) {
+                if ("Z14R".equals(CurrentLevel) && "NB".contains(tblResults.ID) && ChangeEvent == null) {
                     ChangeEvent = tblResults.dateCompleted;
                     this.updateCachedIpSampLevel(TDirection.diTighten,
                             "Z14N",
@@ -1724,7 +1728,8 @@ public class AutoSamplingDAO extends BaseDAO {
                             setupParameters.logId,
                             setupParameters.logs,
                             setupParameters.saveLog,
-                            agentInfo);
+                            agentInfo,
+                            false);
                 } else if("Z14N".equals(CurrentLevel)) {
                     if("G".equals(tblResults.ID)) {
                         slidingWindow.set(swIdx%5, Boolean.TRUE);
@@ -1742,7 +1747,7 @@ public class AutoSamplingDAO extends BaseDAO {
                             goodIpSnList.add(tblResults.SN);
                             CurrentBU = tblResults.businessUnit;
                         }
-                        if(good >= 10) {
+                        if(good >= 10 && ChangeEvent == null) {
                             critQty = critQty.add(this.calcCritQtyFromCache(critQtyCache, goodIpSnList, "IP", PlanCode, CurrentBU));
                             if(this.isMaxFailQtyValid(critQty, setupParameters.businessUnit, maxFailQtyCache)) {
                                 ChangeEvent = tblResults.dateCompleted;
@@ -1766,7 +1771,8 @@ public class AutoSamplingDAO extends BaseDAO {
                                         setupParameters.logId,
                                         setupParameters.logs,
                                         setupParameters.saveLog,
-                                        agentInfo);
+                                        agentInfo,
+                                        false);
                                 goodIpSnList.clear();
                                 critQty = BigDecimal.ZERO;
                                 good = 0;
@@ -1778,7 +1784,7 @@ public class AutoSamplingDAO extends BaseDAO {
                         good = 0;
                         slidingWindow.set(swIdx % 5, Boolean.FALSE);
                         swIdx++;
-                        if(this.check2outof5(swIdx, slidingWindow)) {
+                        if(ChangeEvent == null && this.check2outof5(swIdx, slidingWindow)) {
                             ChangeEvent = tblResults.dateCompleted;
                             this.updateCachedIpSampLevel(TDirection.diTighten,
                                     "Z14T",
@@ -1800,7 +1806,8 @@ public class AutoSamplingDAO extends BaseDAO {
                                     setupParameters.logId,
                                     setupParameters.logs,
                                     setupParameters.saveLog,
-                                    agentInfo);
+                                    agentInfo,
+                                    false);
                             swIdx = 0;
                             Collections.fill(slidingWindow, Boolean.FALSE);
                         }
@@ -1810,9 +1817,10 @@ public class AutoSamplingDAO extends BaseDAO {
                         good++;
                     } else {
                         good = 0;
+                        bad++;
                     }
-                    bad++;
-                    if(good >= 5) {
+                    totalReceipts++;
+                    if(good >= 5 && bad < 1 && ChangeEvent == null) {
                         ChangeEvent = tblResults.dateCompleted;
                         this.updateCachedIpSampLevel(TDirection.diRelax,
                                 "Z14N",
@@ -1834,11 +1842,13 @@ public class AutoSamplingDAO extends BaseDAO {
                                 setupParameters.logId,
                                 setupParameters.logs,
                                 setupParameters.saveLog,
-                                agentInfo);
+                                agentInfo,
+                                false);
                         good = 0;
                         bad = 0;
                     } else {
-                        if("T".equals(setupParameters.z14StopSamp) && bad >= setupParameters.z14NumStopSamp.intValue()) {
+                        if("T".equals(setupParameters.z14StopSamp) && totalReceipts >= setupParameters.z14NumStopSamp.intValue()
+                                && bad >= 1  && ChangeEvent == null) {
                             bad = 0;
                             ChangeEvent = tblResults.dateCompleted;
                             this.updateCachedIpSampLevel(TDirection.diTighten,
@@ -1861,7 +1871,8 @@ public class AutoSamplingDAO extends BaseDAO {
                                     setupParameters.logId,
                                     setupParameters.logs,
                                     setupParameters.saveLog,
-                                    agentInfo);
+                                    agentInfo,
+                                    true);
                         }
                     }
                 }
@@ -1906,7 +1917,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 .filter(Objects::nonNull)
                 .collect(Collectors.toSet());
 
-        Map<String, Map<Long, BigDecimal>> critQtyCache = this.buildRiCritQtyCache(uniqueSns, uniqueBusinessUnits, "IP");
+        Map<String, Map<Long, BigDecimal>> critQtyCache = this.buildCritQtyCache(uniqueSns, uniqueBusinessUnits, "IP");
 
         // Collect unique (ipMasterPk, planCode, businessUnit) combinations for IpSampLevel cache
         Set<String> ipSampLevelCacheKeys = ipQueryResultList.stream()
@@ -1973,8 +1984,7 @@ public class AutoSamplingDAO extends BaseDAO {
         Date ChangeEvent = null;
         Date now = dateUtils.getCurrentUTCDate();
         // Sliding window only needs 5 positions for "2 out of 5" rule
-        List<Boolean> slidingWindow = new ArrayList<>(5);
-        Collections.fill(slidingWindow, Boolean.FALSE);
+        List<Boolean> slidingWindow = new ArrayList<>(Collections.nCopies(5, Boolean.FALSE));
         List<Long> goodIpSnList = new ArrayList<>();
         int good = 0;
         int swIdx = 0;
@@ -2020,7 +2030,8 @@ public class AutoSamplingDAO extends BaseDAO {
                             setupParameters.logId,
                             setupParameters.logs,
                             setupParameters.saveLog,
-                            agentInfo);
+                            agentInfo,
+                            false);
                 } else if("1916T".equals(CurrentLevel)) {
                     if("G".equals(tblResults.ID)) {
                         good++;
@@ -2049,7 +2060,8 @@ public class AutoSamplingDAO extends BaseDAO {
                                 setupParameters.logId,
                                 setupParameters.logs,
                                 setupParameters.saveLog,
-                                agentInfo);
+                                agentInfo,
+                                false);
                         good = 0;
                     }
                 } else if ("1916N".equals(CurrentLevel)) {
@@ -2092,7 +2104,8 @@ public class AutoSamplingDAO extends BaseDAO {
                                     setupParameters.logId,
                                     setupParameters.logs,
                                     setupParameters.saveLog,
-                                    agentInfo);
+                                    agentInfo,
+                                    false);
                             goodIpSnList.clear();
                             critQty = BigDecimal.ZERO;
                             good = 0;
@@ -2124,7 +2137,8 @@ public class AutoSamplingDAO extends BaseDAO {
                                     setupParameters.logId,
                                     setupParameters.logs,
                                     setupParameters.saveLog,
-                                    agentInfo);
+                                    agentInfo,
+                                    false);
                             swIdx = 0;
                             Collections.fill(slidingWindow, Boolean.FALSE);
                         }
@@ -2668,7 +2682,8 @@ public class AutoSamplingDAO extends BaseDAO {
                                          Long logId,
                                          List<AgentLogDTO> logs,
                                          boolean saveLog,
-                                         AgentInfoDTO agentInfo) {
+                                         AgentInfoDTO agentInfo,
+                                         boolean stop) {
         String logMessage = String.format("Changing Current Level for PN: %s, Operation Code: %s. Last IPSN: %s", partNumber, operationCode, ipsn);
         addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, logMessage, logs, saveLog);
 
@@ -2708,6 +2723,12 @@ public class AutoSamplingDAO extends BaseDAO {
             ipSampLevel.setPrevLevel(ipSampLevel.getCurrLevel());
             ipSampLevel.setCurrLvlRev(ipSampLevel.getCurrLvlRev() + 1);
             ipSampLevel.setChangeDirection(changeDir.getValue());
+
+            if (stop) {
+                ipSampLevel.setDiscontinue("T");
+            } else {
+                ipSampLevel.setDiscontinue("F");
+            }
 
             if(changeEvent != null) {
                 ipSampLevel.setChangeEvent(changeEvent);
@@ -2770,7 +2791,7 @@ public class AutoSamplingDAO extends BaseDAO {
      * Builds in-memory cache of critical quantities from RI_RESULT/IP_RESULT table to eliminate repeated database queries.
      * Processes SNs in chunks to avoid large IN clauses and optimize performance during calcCritQty operations.
      */
-    private Map<String, Map<Long, BigDecimal>> buildRiCritQtyCache(Set<Long> uniqueSns, Set<String> uniqueBusinessUnits, String moduleType) {
+    private Map<String, Map<Long, BigDecimal>> buildCritQtyCache(Set<Long> uniqueSns, Set<String> uniqueBusinessUnits, String moduleType) {
         Map<String, Map<Long, BigDecimal>> cache = new HashMap<>();
 
         if(uniqueSns.isEmpty()) {
@@ -2801,7 +2822,7 @@ public class AutoSamplingDAO extends BaseDAO {
 
             // Populate cache with results from this chunk
             for(Object[] row : query.getRawResultList()) {
-                Long sn = (Long) row[0];
+                Long sn = ((BigDecimal) row[0]).longValue();
                 String planCode = (String) row[1];
                 String businessUnit = (String) row[2];
                 BigDecimal critQty = (BigDecimal) row[3];
@@ -2825,7 +2846,7 @@ public class AutoSamplingDAO extends BaseDAO {
             return BigDecimal.ZERO;
         }
         
-        String cacheKey = moduleType + "|" + planCode + "|" + businessUnit; // key is same as in buildRiCritQtyCache()
+        String cacheKey = moduleType + "|" + planCode + "|" + businessUnit; // key is same as in buildCritQtyCache()
         Map<Long, BigDecimal> snToQtyMap = cache.get(cacheKey);
         
         if(snToQtyMap == null) {
@@ -3114,19 +3135,19 @@ public class AutoSamplingDAO extends BaseDAO {
         resultList.addAll(this.getGoodRiRecordsForZ14And1916Sampling(sampleType, setupParameters, commonSubSql.toString()));
 
         resultList.forEach((element) -> {
-            if(element.partNumber == null || element.partNumber.isEmpty()) {
+            if(element.partNumber == null || element.partNumber.equalsIgnoreCase("null") || element.partNumber.isEmpty()) {
                 element.partNumber = setupParameters.riDfltKeyRelVal;
             }
-            if(element.manufacturer == null || element.manufacturer.isEmpty()) {
+            if(element.manufacturer == null || element.manufacturer.equalsIgnoreCase("null") || element.manufacturer.isEmpty()) {
                 element.manufacturer = setupParameters.riDfltKeyRelVal;
             }
-            if(element.supplier == null || element.supplier.isEmpty()) {
+            if(element.supplier == null || element.supplier.equalsIgnoreCase("null") || element.supplier.isEmpty()) {
                 element.supplier = setupParameters.riDfltKeyRelVal;
             }
-            if(element.siteCode == null || element.siteCode.isEmpty()) {
+            if(element.siteCode == null || element.siteCode.equalsIgnoreCase("null") || element.siteCode.isEmpty()) {
                 element.siteCode = setupParameters.riDfltKeyRelVal;
             }
-            if(element.partFamily == null || element.partFamily.isEmpty()) {
+            if(element.partFamily == null || element.partFamily.equalsIgnoreCase("null") || element.partFamily.isEmpty()) {
                 element.partFamily = setupParameters.riDfltKeyRelVal;
             }
         });
@@ -3228,6 +3249,8 @@ public class AutoSamplingDAO extends BaseDAO {
 
             if(stop) {
                 riSampLevel.setDiscontinue("T");
+            } else {
+                riSampLevel.setDiscontinue("F");
             }
             if(changeEvent != null) {
                 riSampLevel.setChangeEvent(changeEvent);
@@ -3785,7 +3808,7 @@ public class AutoSamplingDAO extends BaseDAO {
         int badCount = 0;
         for (int i = 0; i < windowSize; i++) {
             // Use modulo to get chronological order (newest to oldest), not storage order
-            if (sw.get((idx - 1 - i) % 5)) {
+            if (sw.get((idx - 1 - i) % 5) == Boolean.FALSE) {
                 badCount++;
             }
         }

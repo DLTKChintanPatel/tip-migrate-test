@@ -53,8 +53,6 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
     domain: AuditCompletionReportDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     record: RecordType;
     fromWhich: string;
     siteCodeList: any[];
@@ -81,8 +79,6 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
         this.domain = auditScheduleReportDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.record = {}; 
         this.record.reportOption = "S";
         this.record.groupBy = "A";
@@ -165,7 +161,7 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
     triggerReport() {
         this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (!this.isValid(this.record)) {
-            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
             return ;
         }
         if (this.record.partNumber) {

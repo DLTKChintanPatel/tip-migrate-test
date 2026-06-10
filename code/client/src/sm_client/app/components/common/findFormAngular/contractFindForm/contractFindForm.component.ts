@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -32,7 +32,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 })
 
 export class ContractFindFormComponent implements AfterViewInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<ContractFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
@@ -95,37 +95,37 @@ export class ContractFindFormComponent implements AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'contract',
-                "caption":   this.lang.CONTRACT
+                "caption":   this.lang()?.CONTRACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'contractType',
-                "caption":   this.lang.CONTRACT_TYPE
+                "caption":   this.lang()?.CONTRACT_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption":   this.lang.PROJECT
+                "caption":   this.lang()?.PROJECT
             },
             {
                 "alignment": 'center',
                 "dataField": 'projectDesc',
-                "caption":   this.lang.PROJECT_DESCRIPTION
+                "caption":   this.lang()?.PROJECT_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'priorityRating',
-                "caption":   this.lang.PRIORITY_RATING
+                "caption":   this.lang()?.PRIORITY_RATING
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToFracas',
-                "caption":   this.lang.APPLIES_TO_FRACAS
+                "caption":   this.lang()?.APPLIES_TO_FRACAS
             }
     ];
 
@@ -171,7 +171,7 @@ export class ContractFindFormComponent implements AfterViewInit {
     performContractQuery(params: FindFormProjectListRequestDTO) {
         return firstValueFrom(this.angularDataService.getProjectListWithPagination(params)).then((data) => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             }
 

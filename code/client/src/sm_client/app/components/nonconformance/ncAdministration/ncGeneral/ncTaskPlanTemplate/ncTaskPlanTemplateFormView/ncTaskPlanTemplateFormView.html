@@ -1,43 +1,43 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()" [subscribeEvents]="false">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()" [subscribeEvents]="false">
     <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
         <div class="row">
             <div class="col-sm-6 col-md-2 col-lg-2">
-                <label>{{vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
+                <label>{{lang().TASK_PLAN_TEMPLATE_NAME}}</label>
             </div>
             <div class="col-sm-6 col-md-3 col-lg-3">
                 <input id="templateName" type="text" class="form-control" [(ngModel)]="record.templateName" [disabled]="!domain.isNewRecord() || domain.relationDataEdited" capitalize="true" name="none" autocomplete="off"
-                maxlength="30" (focus)="helpModalListener(vari[0].TASK_PLAN_TEMPLATE_NAME, 'Template_Name', '408abeada9e25e4f3f5f2a27bf54753370341223029a0385c42e9ea2f04df9cd:0')" />
+                maxlength="30" (focus)="helpModalListener(lang().TASK_PLAN_TEMPLATE_NAME, 'Template_Name', '408abeada9e25e4f3f5f2a27bf54753370341223029a0385c42e9ea2f04df9cd:0')" />
             </div>
             <div class="col-sm-6 col-md-1 col-lg-1">
-                <label>{{vari[0].REVISED_BY}}</label>
+                <label>{{lang().REVISED_BY}}</label>
             </div>
             <div class="col-sm-6 col-md-2 col-lg-2">
                 <input id='ncTaskPlanTemplateFormView1' type="text" class="form-control" [ngModel]="record.whoModified" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '408abeada9e25e4f3f5f2a27bf54753370341223029a0385c42e9ea2f04df9cd:1')" >
+                (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '408abeada9e25e4f3f5f2a27bf54753370341223029a0385c42e9ea2f04df9cd:1')" >
             </div>
             <div class="col-sm-6 col-md-1 col-lg-1">
-                <label>{{vari[0].DATE_REVISED}}</label>
+                <label>{{lang().DATE_REVISED}}</label>
             </div>
             <div class="col-sm-6 col-md-2 col-lg-2">
                 <input id='ncTaskPlanTemplateFormView2' type="text" class="form-control" [ngModel]="record.dateModified" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '408abeada9e25e4f3f5f2a27bf54753370341223029a0385c42e9ea2f04df9cd:2')" >
+                (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '408abeada9e25e4f3f5f2a27bf54753370341223029a0385c42e9ea2f04df9cd:2')" >
             </div>
         </div>
         <div class="row">
             <div class="col-sm-3 col-md-2 col-lg-2">
-                <label>{{vari[0].DESCRIPTION}}</label>
+                <label>{{lang().DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9 col-md-6 col-lg-6">
                 <input id='ncTaskPlanTemplateFormView3' type="text" class="form-control" [disabled]="readOnly || domain.relationDataEdited" [(ngModel)]="record.templateDesc" name="none" autocomplete="off"
                 (ngModelChange)="descriptionChanged()" maxlength="80" 
-                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '408abeada9e25e4f3f5f2a27bf54753370341223029a0385c42e9ea2f04df9cd:3')" />
+                (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '408abeada9e25e4f3f5f2a27bf54753370341223029a0385c42e9ea2f04df9cd:3')" />
             </div>
         </div>
         <hr />
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button id='ncTaskPlanTemplateFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="readOnly || domain.relationDataEdited || domain.isRecordEdited()" (click)="openNcTaskCodeFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button id='ncTaskPlanTemplateFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="readOnly || domain.relationDataEdited || domain.isRecordEdited()" (click)="openNcTaskCodeFindForm()">{{lang().INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
@@ -67,12 +67,12 @@
                         {templateName: 'assignToEditTemplate', template: assignToEditTemplate},
                         {templateName: 'taskDescEditTemplate', template: taskDescEditTemplate},
                     ]"
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border">{{vari[0].CORRECTIVE_ACTION_PREVENTATIVE_ACTION_DESCRIPTION}}</legend>
+            <legend class="scheduler-border">{{lang().CORRECTIVE_ACTION_PREVENTATIVE_ACTION_DESCRIPTION}}</legend>
             <div class="row">
                 <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
                     <dx-html-editor id='ncTaskPlanTemplateFormViewHTMLEditor1' #ncTaskCodeHtmlEditor [(value)]="memoText" [readOnly]="readOnly || record.businessUnit != userData.businessUnit || this.domain.isRecordEdited()"></dx-html-editor>
@@ -82,7 +82,7 @@
                 <div class="col-sm-12 col-md-12 col-lg-12">
                     <tip-attachment-bar 
                         #ncTaskCodeAttachment
-                        [vari]="vari"
+                        [lang]="lang()"
                         [(settings)]="ncTaskCodeAttachmentSettings"
                         (saveAttachmentGrp)="ncTaskCodeAttachmentSaveEvent($event)"
                     ></tip-attachment-bar>
@@ -142,5 +142,5 @@
     </ng-template>
    
 
-<tip-reassignee-find-form *ngIf="reassigneeFindForm.componentLoaded" [lang]="vari[0]" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="this"></tip-reassignee-find-form>
-<tip-nc-task-code-find-form *ngIf="ncTaskCodeFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="ncTaskCodeGridClickOK($event)"></tip-nc-task-code-find-form>
+<tip-reassignee-find-form *ngIf="reassigneeFindForm.componentLoaded" [lang]="lang()" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="this"></tip-reassignee-find-form>
+<tip-nc-task-code-find-form *ngIf="ncTaskCodeFindForm.componentLoaded" [lang]="lang()" (onOkClicked)="ncTaskCodeGridClickOK($event)"></tip-nc-task-code-find-form>

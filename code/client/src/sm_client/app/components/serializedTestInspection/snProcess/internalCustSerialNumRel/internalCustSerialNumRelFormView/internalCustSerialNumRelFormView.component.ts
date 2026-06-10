@@ -366,7 +366,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
 
     getHistoryListGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig<GSerialAssignAudit>(this.historyListGridContainer);
-        gridConfig.columns = this.internalCustSerialNumRelFormViewService.getHistoryListGridColumns( this.vari[0] );
+        gridConfig.columns = this.internalCustSerialNumRelFormViewService.getHistoryListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

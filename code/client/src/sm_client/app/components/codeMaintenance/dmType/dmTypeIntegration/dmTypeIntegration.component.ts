@@ -33,10 +33,7 @@ export class DmTypeIntegration extends DmTypeCommonController implements OnInit,
         this.nmpOptions = [ 'O', 'A', 'R', 'P' ];
         this.manageScreenAccess();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
-		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
         });
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {

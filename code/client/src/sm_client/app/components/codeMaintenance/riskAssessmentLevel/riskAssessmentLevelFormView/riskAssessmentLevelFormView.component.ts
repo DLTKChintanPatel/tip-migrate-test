@@ -60,7 +60,7 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
 
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", (event) => {
             if (!this.segmentRecord.riskAssessmentLevel || this.segmentRecord.riskAssessmentLevel === '') {
-                let warningMessage = this.vari[0].PLEASE_ENTER_RISK_ASSESSMENT_LEVEL;
+                let warningMessage = this.lang().PLEASE_ENTER_RISK_ASSESSMENT_LEVEL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.saveFormData();
@@ -128,7 +128,7 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
                 if (data.message) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.getVariMessage(data.message);
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].RISK_ASSESSMENT_LEVEL);
+                    warningMessage = warningMessage.replace("%1%", this.lang().RISK_ASSESSMENT_LEVEL);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return Promise.reject();
                 } else {
@@ -211,7 +211,7 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

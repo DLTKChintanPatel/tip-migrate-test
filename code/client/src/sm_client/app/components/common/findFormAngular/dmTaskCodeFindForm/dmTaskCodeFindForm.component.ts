@@ -1,5 +1,5 @@
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -33,7 +33,7 @@ import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/co
     ]
 })
 export class DmTaskCodeFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<DmTaskCodeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: DmTaskCodeFindFormType;
@@ -112,32 +112,32 @@ export class DmTaskCodeFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'taskCode',
-                caption:   this.lang.TASK_CODE
+                caption:   this.lang()?.TASK_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'taskDesc',
-                caption:   this.lang.DESCRIPTION
+                caption:   this.lang()?.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToDM',
-                caption:   this.lang.APPLIES_TO_DM
+                caption:   this.lang()?.APPLIES_TO_DM
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToAPQ',
-                caption:   this.lang.APPLIES_TO_APQ
+                caption:   this.lang()?.APPLIES_TO_APQ
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToCM',
-                caption:   this.lang.APPLIES_TO_CM
+                caption:   this.lang()?.APPLIES_TO_CM
             },
             {
                 alignment:          'center',
                 dataField:          'header',
-                caption:            this.lang.HEADER,
+                caption:            this.lang()?.HEADER,
                 dataType:           'boolean',
                 calculateCellValue: function (data) {
                     let cellvalue = (data.header == 'T') ? true : false;
@@ -147,12 +147,12 @@ export class DmTaskCodeFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'taskPlanCompletion',
-                caption:   this.lang.TASK_COMPLETION
+                caption:   this.lang()?.TASK_COMPLETION
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption:   this.lang()?.BUSINESS_UNIT
             }
     ];
         return columns;
@@ -173,7 +173,7 @@ export class DmTaskCodeFindFormComponent implements OnInit {
         this.angularDataService.getMDTaskCode(params)
             .subscribe(data =>{
                 if (data.message) {
-                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.gridInfo.gridData = data.dmTaskCodeList;

@@ -30,7 +30,6 @@ export class EventLocationFormView extends BaseComponentController implements On
     navigationService: NavigationService;
     newEventLocationRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -57,7 +56,7 @@ export class EventLocationFormView extends BaseComponentController implements On
 
     validationCheck() {
         if (!this.record.eventLocation && this.record.eventLocation != "") {
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_EVENT_LOCATION_BEFORE_CONTINUING;
+            let warningMessage = this.lang().PLEASE_ENTER_A_EVENT_LOCATION_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -81,7 +80,7 @@ export class EventLocationFormView extends BaseComponentController implements On
             .subscribe(data => {
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].EVENT_LOCATION);
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang().EVENT_LOCATION);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
             } else if (data.eventLocation) {
                 let eventLocationRecord = data.eventLocation;
@@ -114,7 +113,7 @@ export class EventLocationFormView extends BaseComponentController implements On
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

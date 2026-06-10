@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef} from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, ElementRef, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -28,7 +28,7 @@ import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/co
     ]
 })
 export class CaStdTextsFindFormComponent implements OnInit{
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<GStandardText[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -103,12 +103,12 @@ export class CaStdTextsFindFormComponent implements OnInit{
             {
                 "alignment": 'center',
                 "dataField": 'messagenum',
-                "caption":   this.lang.STANDARD_TEXT_CODE
+                "caption":   this.lang()?.STANDARD_TEXT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             }
         ];
 
@@ -127,7 +127,7 @@ export class CaStdTextsFindFormComponent implements OnInit{
 
         this.angularDataService.getStandardTextListForCa(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 data.standardTextList.forEach(row => {

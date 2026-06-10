@@ -1,4 +1,4 @@
-import { Injectable, Inject } from '@angular/core';
+import { Injectable, Inject, Injector } from '@angular/core';
 // MIGRATION: NavigationService restored for production compatibility
 import { NavigationService } from '../services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -24,12 +24,14 @@ export class TipSharedService {
    * @param stateInfoService Service that holds state transition information
    * @param messageDialogBoxService Previous AngularJS MessageDialogBoxService is now migrated to Angular 13 named messageDialogBoxService
    * @param appDomain A global domain which is used to subscribe or broadcast to events globally
+   * @param injector Angular Injector for accessing services
    */
     constructor(public angularDataService: AngularDataService,
-      public  navigationService : NavigationService, 
+      public  navigationService : NavigationService,
       public tipHelpModalService: TipHelpModalService,
       public stateInfoService: StateInfoService,
       public messageDialogBoxService: MessageDialogBoxService,
-      public appDomain: AppDomain) {
+      public appDomain: AppDomain,
+      public injector: Injector) {
     }
 }

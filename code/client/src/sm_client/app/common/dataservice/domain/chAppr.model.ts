@@ -10,4 +10,6 @@ export interface ChAppr extends DomainBase {
     datetimeAppr?: string;
     approvalStatus?: string;
     linkedApprGroup?: string;
+    apprRejectReason?: string;
+    apprRejectCommentMtsn?: number;
 }

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -26,7 +26,7 @@ import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/dmCatego
 })
 
 export class DmCategoryFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() type: string;
     @Output() onOkClicked= new EventEmitter<DmCategoryFindFormEvent>();
     multiSelect: boolean = false;
@@ -66,17 +66,17 @@ export class DmCategoryFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'dmCategory',
-                "caption":   this.lang.DM_CATEGORY_CODE
+                "caption":   this.lang()?.DM_CATEGORY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'dmCategoryDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             }
         ];
 
@@ -95,7 +95,7 @@ export class DmCategoryFindFormComponent implements OnInit {
         };
         this.angularDataService.getDmCategoryList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.dmCategoryList;

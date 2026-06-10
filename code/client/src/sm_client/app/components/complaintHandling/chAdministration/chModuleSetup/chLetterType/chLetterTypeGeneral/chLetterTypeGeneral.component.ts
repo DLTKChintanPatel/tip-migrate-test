@@ -26,8 +26,6 @@ export class ChLetterTypeGeneral extends ChLetterTypeCommonController implements
     domain: ChLetterTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     constructor(chLetterTypeGeneralService: ChLetterTypeGeneralService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("chLetterTypeGeneral", angularDataService, navigationService, chLetterTypeDomain, tipSharedService, router);
@@ -36,7 +34,6 @@ export class ChLetterTypeGeneral extends ChLetterTypeCommonController implements
         this.domain = chLetterTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

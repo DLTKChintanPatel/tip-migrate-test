@@ -84,6 +84,7 @@ public class QueryService {
 
     final static Logger logger = LogManager.getLogger(QueryService.class);
     private static final String HOST_LAST_IMPORT_DATE = "HOST_LAST_IMPORT_DATE";
+    private static final String SURVEY_LAST = "SURVEY_LAST";
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -1666,21 +1667,38 @@ public class QueryService {
                                       Map<String, Date> dates, String key, Date today, SelectDTO newSelect, QueryOptionsDTO dto ) throws Exception {
         String opGroup = op.getqOpGroupName();
 
+        // When "contains" is used with no value, all records should be returned regardless
+        // of the field value (NULL, empty, or populated). This applies to both Oracle and
+        // SQL Server — returning 1=1 skips the filter entirely.
+        if (values != null && !values.isEmpty()
+                && "T".equals(op.getValueAllowed())
+                && op.getValueType() != null && op.getValueType().contains("text")
+                && template.contains("like '%snip%'")
+                && values.stream().allMatch(v -> v.toString().isEmpty())) {
+            crit.append("1=1");
+            return varCnt;
+        }
+
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && values != null
                 && values.size() > 0 && "T".equals(op.getValueAllowed()) && op.getValueType().contains("text")) {
-            boolean  allValuesEmpty = true;
             for (int index = 0; index < values.size(); index++) {
                 values.set(index, values.get(index).toString().toUpperCase());
-                if (!values.get(index).toString().isEmpty()) {
-                    allValuesEmpty = false;
-                }
-            }
-            /// When using "Which Contains" operation with blank/empty string values,
-            /// ensure all results are returned by including NULL values in the query
-            if (template.equals("col like '%snip%'") &&  allValuesEmpty) {
-                template += " or col is null";
             }
             template = template.replaceAll("col", "UPPER(col)");
+            template = "(" + template + ")";
+        } else if (!ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)
+                && op.getValueType() != null && op.getValueType().contains("text")
+                && (template.contains("like") || template.contains("= ''"))) {
+            // SQL Server: wrap the column in CAST(… AS NVARCHAR(512)) for all text-op templates
+            // that do string comparisons against the column.  Covers two failure cases:
+            //   1. LIKE patterns (contains, starts with, ends with, etc.) — SQL Server cannot
+            //      apply LIKE to a numeric column; throws "Error converting data type varchar to numeric".
+            //   2. Blank / not-blank operators (col = '' or col != '') — SQL Server cannot compare
+            //      a numeric column to an empty string literal for the same reason.
+            // Checking template.contains("= ''") catches both (col = '') and (col != '') because
+            // the substring "= ''" appears in both templates.
+            // Casting to NVARCHAR(512) is safe for varchar columns too (widening cast, no data loss).
+            template = template.replaceAll("col", "CAST(col AS NVARCHAR(512))");
             template = "(" + template + ")";
         }
 
@@ -1708,6 +1726,12 @@ public class QueryService {
                         temp = values.get(0).toString();
                         if(values.size() > 1) {
                             temp2 = values.get(1).toString();
+                        }
+                        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                            temp = "'" + temp + "'";
+                            if (!temp2.isEmpty()) {
+                                temp2 = "'" + temp2 + "'";
+                            }
                         }
                         break;
                     case "date":
@@ -1766,7 +1790,7 @@ public class QueryService {
         }
 
         String[] colValues = colName.split("[.]");
-        if (colValues.length == 2 && HOST_LAST_IMPORT_DATE.equals(colValues[1])) {
+        if (colValues.length == 2 && (HOST_LAST_IMPORT_DATE.equals(colValues[1]) || SURVEY_LAST.equals(colValues[1]))) {
             if (!isNull(temp) && !temp.isEmpty()) {
                 String keyName = temp.startsWith(":") ? temp.substring(1) : temp;
                 dto.addSkipUtcConversionKey(keyName);
@@ -1879,7 +1903,10 @@ public class QueryService {
             }
         } else if (isContainsOperation(opTemplate)) {
             // Contains - optimized infix search
-            if (isOracle) {
+            // When blank value is used with "Which Contains", return all records
+            if (searchValue.isEmpty()) {
+                sql.append("1 = 1");
+            } else if (isOracle) {
                 sql.append("(" + colName + " IS NOT NULL AND INSTR(" + colName + ", ")
                         .append(StringHelper.stringToSQLString(searchValue))
                         .append(") > 0)");

@@ -3,13 +3,13 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px !important;">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" style="display: inline-block">{{lang.LOG}}</h4>
-                <button id='exportImportLogButton1' type="button" class="close" data-dismiss="modal" attr.title="{{lang.CLOSE}}">&times;</button>
+                <h4 class="modal-title" style="display: inline-block">{{lang()?.LOG}}</h4>
+                <button id='exportImportLogButton1' type="button" class="close" data-dismiss="modal" attr.title="{{lang()?.CLOSE}}">&times;</button>
             </div>
             <div class="modal-mody white-bk">
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
-                        <button id='exportImportLogButton2' class="btn btn-sm btn-default pull-right" (click)="refreshLogs()" attr.title="{{lang.REFRESH}}"><i class="fa fa-refresh"></i></button>
+                        <button id='exportImportLogButton2' class="btn btn-sm btn-default pull-right" (click)="refreshLogs()" attr.title="{{lang()?.REFRESH}}"><i class="fa fa-refresh"></i></button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="modalActive">
@@ -19,7 +19,7 @@
                             [gridContainer]="gridContainer"
                             [gridConfig]="gridLogConfig"
                             [results]="customStore"
-                            [lang]="vari[0]">
+                            [lang]="lang()">
                         </tip-grid>
                     </div>
                 </div>

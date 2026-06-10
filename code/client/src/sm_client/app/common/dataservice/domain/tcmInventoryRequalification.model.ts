@@ -15,4 +15,27 @@ export interface TcmInventoryRequalification extends DomainBase {
     tcmInventoryPk?: number;
     newLifeLimitExpDate?: string;
     currentLifeLimitExpDate?: string;
+    preReleaseNumber?: string;
+    newMechanicalLifeMinutes?: number;
+    newHandlingLifeMinutes?: number;
+    newAccumulatedTime?: number;
+    newStagingLifeMinutes?: number;
+    requalificationMode?: string;
+    newRemainingMechanicalLifeMinutes?: number;
+    newRemainingHandlingLifeMinutes?: number;
+    newShelfLifeWipExpirationDate?: string;
+    newStorageLifeExpirationDate?: string;
+    inventoryStatusUpdate?: string;
+    preReleaseNumberUpdate?: string;
+    clearPreReleaseNumber?: string;
+    launchedFromHeader?: string;
+    newRemainingContainerQty?: number;
+    containerQtyUpdateType?: string;
+    containerQtyUpdateValue?: number;
+    mechanicalLifeUpdateType?: string;
+    mechanicalLifeUpdateValue?: number;
+    handlingLifeUpdateType?: string;
+    handlingLifeUpdateValue?: number;
+    dateOfInvManRecShi?: string;
+    shelfLifeCalcDateType?: string;
 }

@@ -78,8 +78,7 @@ export class ChTypeRelComplaintCodeComponent extends ChTypeCommonController impl
         this.domain.relationDataEdited = false;
         this.setEditingAccess();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
             this.gridConfig = this.getGridConfig();
         });
         
@@ -139,7 +138,7 @@ export class ChTypeRelComplaintCodeComponent extends ChTypeCommonController impl
     }
 
     getGridConfig(): TipGridConfig<ChTypeToComplaintDTO> {
-        let gridColumns: Array<TipGridColumn> = this.relationService.getGridColumns(this.vari[0]);
+        let gridColumns: Array<TipGridColumn> = this.relationService.getGridColumns(this.lang());
         let gridConfig: TipGridConfig<ChTypeToComplaintDTO> = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ChTypeToComplaintDTO,
             ChTypeDomain, ChTypeRelComplaintCodeService>(this, gridColumns, this.domain);
 

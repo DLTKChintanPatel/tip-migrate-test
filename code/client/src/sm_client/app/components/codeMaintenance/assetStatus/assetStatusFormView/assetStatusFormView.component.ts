@@ -36,7 +36,6 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
     navigationService: NavigationService;
     newAssetStatusRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -63,7 +62,7 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
 
     validationCheck() {
         if (!this.record.gtStatusCode) {
-            let warningMessage = this.vari[0].ASSET_STATUS;
+            let warningMessage = this.lang().ASSET_STATUS;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -94,7 +93,7 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatecapabilityCode: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TOOLCONSUMABLE_STATUS);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().TOOLCONSUMABLE_STATUS);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
                     let assetStatusRecord = data;
@@ -122,7 +121,7 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

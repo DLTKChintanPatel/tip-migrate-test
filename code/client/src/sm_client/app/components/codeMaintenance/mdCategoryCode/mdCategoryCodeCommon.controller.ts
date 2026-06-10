@@ -142,7 +142,7 @@ export class MDCategoryCodeCommonController extends BaseComponentController {
             // TODO: Fix hlog usage - $log.info("updateApprovalGroup:", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
-                warningMessage = warningMessage.replace("%1%", this.vari[0].CATEGORY_CODE);
+                warningMessage = warningMessage.replace("%1%", this.lang().CATEGORY_CODE);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (deleteOrReactivate) {

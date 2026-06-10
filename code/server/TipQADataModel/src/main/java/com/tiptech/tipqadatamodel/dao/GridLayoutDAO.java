@@ -47,8 +47,9 @@ public class GridLayoutDAO extends BaseDAO{
         }else{
             conditions.add(new QueryCondition(ConditionType.NULL, "SData", null));
         }
-        GUserSettings gUserSettings = querySingle(session, GUserSettings.class, conditions);
-        return gUserSettings;
+        // Fix: use queryList to avoid NonUniqueResultException when SETTING_TYPE 4 and 7 both exist for same user/screen
+        List<GUserSettings> results = queryList(GUserSettings.class, conditions, session);
+        return results.isEmpty() ? null : results.get(0);
     }
 
     public boolean updateGUserSettings(String loginId, String screenName, String configName, String ldata, boolean isPublic, String whereFrom){
@@ -70,7 +71,9 @@ public class GridLayoutDAO extends BaseDAO{
         }else{
             conditions.add(new QueryCondition(ConditionType.NULL, "SData", null));
         }
-        GUserSettings gUserSettings = querySingle(session, GUserSettings.class, conditions);
+        // Fix: use queryList to avoid NonUniqueResultException when SETTING_TYPE 4 and 7 both exist for same user/screen
+        List<GUserSettings> settingsList = queryList(GUserSettings.class, conditions, session);
+        GUserSettings gUserSettings = settingsList.isEmpty() ? null : settingsList.get(0);
         try {
             if (gUserSettings == null) {
                 gUserSettings = new GUserSettings();

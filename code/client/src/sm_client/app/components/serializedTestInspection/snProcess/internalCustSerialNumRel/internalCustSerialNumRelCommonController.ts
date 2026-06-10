@@ -37,7 +37,7 @@ export class InternalCustSerialNumRelCommonController extends BaseComponentContr
 
     checkIfUnsavedDataAvailable() {
         if (this.domain.dataChanged) {
-            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.warningMessage = this.lang().SAVE_DATA_WARNING;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }

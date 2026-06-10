@@ -28,7 +28,6 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     domain: DesignAuthorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     userData: any;
 
     constructor(designAuthorityService: DesignAuthorityService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
@@ -39,7 +38,6 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
         this.domain = designAuthorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.returnLanguage();
         this.userData = this.angularDataService.getUser().getUserData();
 
         this.domain.viewOnly = this.userData.menuAccessMap.MDfrmDesignAuthority953.accessType == 'E' ? false : true;
@@ -80,7 +78,7 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     }
 
     triggerDelete() {
-        let warningMessage = this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM);
+        let warningMessage = this.getVariMessage(this.lang().DELETE_RECORD_CONFIRM);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -103,8 +101,8 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateDesignAuthority: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.vari[0][data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].DESIGN_AUTHORITY);
+                    let warningMessage = this.lang()[data.message];
+                    warningMessage = warningMessage.replace("%1%", this.lang().DESIGN_AUTHORITY);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
@@ -113,8 +111,8 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     }
 
     reactivateSegment() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].DESIGN_AUTHORITY);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().DESIGN_AUTHORITY);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -132,8 +130,8 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
                             if ( data.message ) {
                                 //DUPLICATE_RECORD_IN_OTHER_BU
                                 params.designRecord.RStatus = "I";
-                                let warningMessage = this.vari[0][data.message];
-                                warningMessage = warningMessage.replace("%1%", this.vari[0].DESIGN_AUTHORITY);
+                                let warningMessage = this.lang()[data.message];
+                                warningMessage = warningMessage.replace("%1%", this.lang().DESIGN_AUTHORITY);
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.removeFromGrid();

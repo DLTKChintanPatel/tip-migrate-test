@@ -451,7 +451,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             return firstValueFrom(this.riMaintenanceService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.customDataDivArray = [];
@@ -505,7 +505,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             return this.riMaintenanceService.getSavedCustomElementDataForRi(params).subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.customElementsData && data.customElementsData.length > 0) {
@@ -539,7 +539,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 this.riMaintenanceService.saveCustomElementDataForRi(params).subscribe(data => {
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     this.initializeRiIdentificationFields(true, true);
@@ -955,7 +955,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     }
 
     loadLayout(shouldLoadCustomElements: boolean) {
-        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+        if (shouldLoadCustomElements && this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
             this.domain.modifiedRiIdentRec.riRecord.siteCodeList = this.getSiteCode(this.domain.modifiedRiIdentRec.riRecord.supplier);
         }
         let self = this;
@@ -997,6 +997,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 }).catch(error => {
                     reject(error);
                 });
+            } else {
+                resolve('');
             }
         });
     }
@@ -1440,7 +1442,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "PO_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly, // || this.domain.riSetup.lockPoFld == 'T',
-                "isRequired":              false, // this.domain.riSetup.poNumberValidate == 'V',
+                "isRequired":              this.domain.riSetup.poNumberValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['poNumber'],
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               20,
@@ -1838,7 +1840,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "PROJECT",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly, // || this.domain.riSetup.lockProjectFld == 'T',
-                "isRequired":              false, // this.domain.riSetup.projectValidate == 'V',
+                "isRequired":              this.domain.riSetup.projectValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['wdsProject'],
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               50,
@@ -1915,7 +1917,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "CONTRACT",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly, // || this.domain.riSetup.lockContractFld == 'T',
-                "isRequired":              false, // this.domain.riSetup.contractValidate == 'V',
+                "isRequired":              this.domain.riSetup.contractValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['contract'],
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               130,
@@ -2221,7 +2223,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "HOST_ORDER_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.hostOrderNumValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               50,
@@ -2361,7 +2363,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "WAREHOUSE",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false, // this.domain.riSetup.warehouseValidate == 'V',
+                "isRequired":              this.domain.riSetup.warehouseValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['warehouse'],
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               8,
@@ -2515,7 +2517,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "SUPPLIER_PART_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.supplierPartNumValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               50,
@@ -2576,7 +2578,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "SALES_ORDER_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.salesOrdNumValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               20,
@@ -2595,7 +2597,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "SALES_ORDER_LINE_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.salesOrdLineNumValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               10,
@@ -2614,7 +2616,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "MANUFACTURER_PROCESS_REF",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.manProcessRefValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               32,
@@ -2633,7 +2635,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "MANUFACTURER_PART_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.manPartNumValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               50,
@@ -2718,7 +2720,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "displayLabelID":          "PART_FAMILY",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false, // this.domain.riSetup.partFamilyValidate,
+                "isRequired":              this.domain.riSetup.partFamilyValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['partFamily'],
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               50,
@@ -3272,44 +3274,44 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
     whoModifiedDrillDownOpen() {
         this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.whoModified,
-            this.vari[0].REVISED_BY,this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            this.lang().REVISED_BY,this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     partNumberDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.partNumber,this.vari[0].PART_NUMBER,this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER );
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.partNumber,this.lang().PART_NUMBER,this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER );
    }
 
     supplierDrillDownOpen() {
         this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.supplier,
-            this.vari[0].SUPPLIER,this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER );
+            this.lang().SUPPLIER,this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER );
     }
 
     commRefNumDrillDownOpen() {
         this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.commRefNum,
-            this.vari[0].COMMODITY_CODE,this.enums.INFO_DRILLDOWN_TYPE.COMMODITY );
+            this.lang().COMMODITY_CODE,this.enums.INFO_DRILLDOWN_TYPE.COMMODITY );
 
     }
 
     startedByDrillDownOpen() {
         this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.startedBy,
-            this.vari[0].STARTED_BY,this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            this.lang().STARTED_BY,this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     partBuyerDrillDownOpen() {
         this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.partBuyer,
-            this.vari[0].BUYER,this.enums.INFO_DRILLDOWN_TYPE.BUYER );
+            this.lang().BUYER,this.enums.INFO_DRILLDOWN_TYPE.BUYER );
 
     }
 
     manufacturerDrillDownOpen() {
         this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.manufacturer,
-            this.vari[0].MANUFACTURER,this.enums.INFO_DRILLDOWN_TYPE.MANUFACTURER );
+            this.lang().MANUFACTURER,this.enums.INFO_DRILLDOWN_TYPE.MANUFACTURER );
 
     }
 
     customerNumberDrillDownOpen() {
         this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.customerNumber,
-            this.vari[0].CUSTOMER,this.enums.INFO_DRILLDOWN_TYPE.CUSTOMER );
+            this.lang().CUSTOMER,this.enums.INFO_DRILLDOWN_TYPE.CUSTOMER );
 
     }
 
@@ -3386,6 +3388,11 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     }
 
     isRequiredFieldBasedOnValidationTypeAndAppliesToSI(validationTypeName, appliesToSiName) {
+        // In UI Config there is no RI record (no inspOrigin); reflect the configured validation directly
+        // so the asterisk/red border shows when the field is set to Validate.
+        if (this.isFromRiUIConfig) {
+            return this.domain.riSetup[validationTypeName] == 'V';
+        }
         let inspOrigin = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord.inspOrigin');
         return this.domain.riSetup[validationTypeName] == 'V'
             && (inspOrigin == 'R' || (inspOrigin == 'S' && this.domain.riSetup[appliesToSiName] == 'T'));
@@ -3409,8 +3416,10 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.domain.modifiedRiIdentRec.riRecord.partRevision = selectedRow[0].partRevision;
         this.domain.modifiedRiIdentRec.riRecord.supplier = selectedRow[0].supplier;
         this.domain.modifiedRiIdentRec.riRecord.siteCode = selectedRow[0].siteCode;
-        this.lookUpUIElementById.get("supplier").isReadOnly = true;
-        this.lookUpUIElementById.get("siteCode").isReadOnly = true;
+        // Bug 2566191: Keep supplier and site code fields unlocked/editable in RI Maintenance
+        // RI Maintenance screen is designed to correct data and should allow manual editing
+        // this.lookUpUIElementById.get("supplier").isReadOnly = true;
+        // this.lookUpUIElementById.get("siteCode").isReadOnly = true;
         this.handlePartNumberUpdate();
         this.updateSiteCode();
         this.valueChanged();
@@ -3447,7 +3456,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                             this.poValidationFailure();
                         } else if(shouldDisplayValidation) {
                             if (this.domain.riSetup.poNumberValidate === 'L') {
-                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+                                this.warningMessage = this.lang()[message] + " " + this.lang().WOULD_YOU_LIKE_TO_CONTINUE;
                                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                     .then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -3457,7 +3466,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                                         }
                                     });
                             } else {
-                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
+                                this.warningMessage = this.lang()[message] + " " + this.lang().PLEASE_ENTER_CORRECT_INFO;
                                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 this.poValidationFailure();
                             }
@@ -3475,8 +3484,10 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.domain.modifiedRiIdentRec.riRecord.supplier = data.supplier;
         this.domain.modifiedRiIdentRec.riRecord.partRevision = data.partRevision;
         this.domain.modifiedRiIdentRec.riRecord.siteCode = data.siteCode;
-        this.lookUpUIElementById.get("supplier").isReadOnly = !isInvalid;
-        this.lookUpUIElementById.get("siteCode").isReadOnly = this.lookUpUIElementById.get("siteCode").isLocked as boolean || !isInvalid;
+        // Bug 2566191: Keep supplier and site code fields unlocked/editable in RI Maintenance
+        // RI Maintenance screen is designed to correct data and should allow manual editing
+        // this.lookUpUIElementById.get("supplier").isReadOnly = !isInvalid;
+        // this.lookUpUIElementById.get("siteCode").isReadOnly = this.lookUpUIElementById.get("siteCode").isLocked as boolean || !isInvalid;
         this.updateSiteCode();
         this.handlePartNumberUpdate();
     }
@@ -3524,11 +3535,15 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
             return firstValueFrom(this.riMaintenanceIdentificationService.validatePO(params)).then(data => {
                 if(!data.message) {
-                    if(this.domain.modifiedRiIdentRec.riRecord.supplier != data.supplier) {
-                        this.supplierFieldReadOnly = false;
-                    } else {
-                        this.supplierFieldReadOnly = true;
-                    }
+                    // Bug 2566191: Always keep supplier and site code fields unlocked in RI Maintenance
+                    // RI Maintenance is designed to correct data, so fields should remain editable
+                    this.supplierFieldReadOnly = false;
+                    // OLD CODE (locked fields when supplier matched PO):
+                    // if(this.domain.modifiedRiIdentRec.riRecord.supplier != data.supplier) {
+                    //     this.supplierFieldReadOnly = false;
+                    // } else {
+                    //     this.supplierFieldReadOnly = true;
+                    // }
                 }
             }).catch(error => {
                 console.error('Error validating PO in isSupplierFieldReadOnly:', error);

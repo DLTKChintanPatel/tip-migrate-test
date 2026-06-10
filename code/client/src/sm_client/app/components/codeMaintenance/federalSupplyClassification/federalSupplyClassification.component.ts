@@ -27,7 +27,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class FederalSupplyClassification extends BaseComponentController implements OnInit, OnDestroy{
     federalSupplyClassificationService: FederalSupplyClassificationService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: FederalSupplyClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -42,7 +41,6 @@ export class FederalSupplyClassification extends BaseComponentController impleme
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.federalSupplyClassificationService = federalSupplyClassificationService;
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {
@@ -55,8 +53,8 @@ export class FederalSupplyClassification extends BaseComponentController impleme
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CLASSIFICATION);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().FEDERAL_SUPPLY_CLASSIFICATION);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -80,8 +78,8 @@ export class FederalSupplyClassification extends BaseComponentController impleme
 
         this.federalSupplyClassificationService.saveUpdateFederalSupplyClassification(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CLASSIFICATION);
+                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang().FEDERAL_SUPPLY_CLASSIFICATION);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.headerButtonRowComponent.removeFromGrid();

@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center" title="{{vari[0].MOTD}}">{{vari[0].MOTD}}</h5>
+                <h5 class="modal-title text-center" title="{{lang().MOTD}}">{{lang().MOTD}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -29,7 +29,7 @@
                                         <dxo-toolbar container="none"></dxo-toolbar>
                                     </dx-html-editor>
                                     <tip-attachment-bar #motdDetailAttachments
-                                        [vari]="vari"
+                                        [lang]="lang()"
                                         [(settings)]="motdAttachmentSettings">
                                     </tip-attachment-bar>
                                 </div>
@@ -40,8 +40,8 @@
             </div>
             <div class="modal-footer text-center">
                 <div class="pull-right">
-                    <button id='motdPopUpButton3' type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].OK}}">
-                        <div class="fixed-length" style="width:30px;">{{vari[0].OK}}</div>
+                    <button id='motdPopUpButton3' type="button" class="btn btn-primary" data-dismiss="modal" title="{{lang().OK}}">
+                        <div class="fixed-length" style="width:30px;">{{lang().OK}}</div>
                     </button>
                 </div>
             </div>

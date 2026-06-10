@@ -32,7 +32,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: any;
-    vari: any[];
     readOnly: boolean;
     segmentRecord: any;
     viewOnly: boolean;
@@ -66,9 +65,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     }
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
         let newProjectRecord = {
             "businessUnit":    this.userData.businessUnit,
             "appliesToFracas": false,

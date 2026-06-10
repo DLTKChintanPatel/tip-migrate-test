@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -53,7 +53,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class CorrectiveActionFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<CorrectiveActionFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -123,95 +123,95 @@ export class CorrectiveActionFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'canumber',
-                caption:   this.lang.CA_NUMBER
+                caption:   this.lang()?.CA_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'caPn',
-                caption:   this.lang.PART_NUMBER
+                caption:   this.lang()?.PART_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'caRecNum',
-                caption:   this.lang.RECEIVER_NUMBER
+                caption:   this.lang()?.RECEIVER_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'workOrder',
-                caption:   this.lang.WORK_ORDER
+                caption:   this.lang()?.WORK_ORDER
             },
             {
                 alignment: 'center',
                 dataField: 'caSupplier',
-                caption:   this.lang.SUPPLIER
+                caption:   this.lang()?.SUPPLIER
             },
             {
                 alignment: 'center',
                 dataField: 'caSummary',
-                caption:   this.lang.SUMMARY
+                caption:   this.lang()?.SUMMARY
             },
             {
                 alignment: 'center',
                 dataField: 'caCommodity',
-                caption:   this.lang.COMMODITY_CODE
+                caption:   this.lang()?.COMMODITY_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'caFactoryCode',
-                caption:   this.lang.FACTORY_CODE
+                caption:   this.lang()?.FACTORY_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'caLocation',
-                caption:   this.lang.LOCATION_CODE
+                caption:   this.lang()?.LOCATION_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'customerNumber',
-                caption:   this.lang.CUSTOMER
+                caption:   this.lang()?.CUSTOMER
             },
             {
                 alignment: 'center',
                 dataField: 'caDateCreat',
                 dataType:  'date',
-                caption:   this.lang.DATE_CREATED
+                caption:   this.lang()?.DATE_CREATED
             },
             {
                 alignment: 'center',
                 dataField: 'processDateCls',
                 dataType:  'date',
-                caption:   this.lang.DATE_CLOSED
+                caption:   this.lang()?.DATE_CLOSED
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
                 dataType:  'date',
-                caption:   this.lang.DATE_MODIFIED
+                caption:   this.lang()?.DATE_MODIFIED
             },
             {
                 alignment: 'center',
                 dataField: 'caProject',
-                caption:   this.lang.PROJECT
+                caption:   this.lang()?.PROJECT
             },
             {
                 alignment: 'center',
                 dataField: 'caProgramcode',
-                caption:   this.lang.PROGRAM_CODE,
+                caption:   this.lang()?.PROGRAM_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'caPartCriticality',
-                caption:   this.lang.PART_CRITICALITY_CODE
+                caption:   this.lang()?.PART_CRITICALITY_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'productGroup',
-                caption:   this.lang.PRODUCT_GROUP,
+                caption:   this.lang()?.PRODUCT_GROUP,
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption:   this.lang()?.BUSINESS_UNIT
             }
         ];
 
@@ -266,7 +266,7 @@ export class CorrectiveActionFindFormComponent implements OnInit {
 
         this.angularDataService.findCorrectiveAction(params).subscribe(data =>{
             if (data?.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.correctiveActionList;

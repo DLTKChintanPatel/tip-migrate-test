@@ -33,7 +33,7 @@ export class PassOrFailCodeRelationService {
     }
 
     getGridColumns(self): TipGridColumn[] { 
-        let lang = self.vari[0];
+        let lang = self.lang();
         let columns: Array<TipGridColumn> = [
             {
                 "id":	'amTypePfCodeId',

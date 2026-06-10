@@ -35,7 +35,6 @@ import { CommonModule } from '@angular/common';
 export class CmProcessReportTypeIntroduction extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmProcessReportTypeIntroductionService: CmProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CmProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -53,7 +52,6 @@ export class CmProcessReportTypeIntroduction extends CmProcessReportTypeCommonCo
         this.domain = cmProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

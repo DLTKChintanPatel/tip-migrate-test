@@ -25,7 +25,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class ProjectToProgramRelation extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy{
     projectToProgramRelationService: ProjectToProgramRelationService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ProjectToProgramRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -41,7 +40,6 @@ export class ProjectToProgramRelation extends ProjectToProgramRelationCommonCont
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.projectToProgramRelationService = projectToProgramRelationService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 

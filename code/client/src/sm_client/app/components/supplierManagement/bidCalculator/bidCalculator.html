@@ -3,34 +3,34 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/app/dashboard']">{{lang().HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a [routerLink]="['/app/suppliermanagement/bidcalculator']">{{vari[0].BID_CALCULATOR}}</a>
+            <a [routerLink]="['/app/suppliermanagement/bidcalculator']">{{lang().BID_CALCULATOR}}</a>
         </li>
     </ul>
 </div>
 <h4 class="page-title">
     <div>
-        <i class="glyphicon glyphicon-th"></i> {{vari[0].BID_CALCULATOR}} : <span id="headerBidCalculator" class="blue-text"></span>
+        <i class="glyphicon glyphicon-th"></i> {{lang().BID_CALCULATOR}} : <span id="headerBidCalculator" class="blue-text"></span>
     </div>
 </h4>
 <div>
     <div class="row">
         <div class="col-sm-12">
             <div class="col-sm-3">
-                <label for="" >{{vari[0].PART_NUMBER}}</label>
+                <label for="" >{{lang().PART_NUMBER}}</label>
             </div>
             <div class="col-sm-4">
             </div>
             <div class="col-sm-3">
-                <label for="" >{{vari[0].COMMODITY_CODE}}</label>
+                <label for="" >{{lang().COMMODITY_CODE}}</label>
             </div>
         </div>
         <div class="col-sm-12">
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="partnumber" placeholder="" list="partNumberMRUList" [(ngModel)]="partNumber" [disabled]="isBidCalcViewOnly" (blur)="findPart()" capitalize="true" name="partnumber" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '6640825d85f04d5520e617114cd445aea284a18db0ef4ccab2b6b32b21eb3b96:0')">
+                <input type="text" class="form-control input-sm" id="partnumber" placeholder="" list="partNumberMRUList" [(ngModel)]="partNumber" [disabled]="isBidCalcViewOnly" (blur)="findPart()" capitalize="true" name="partnumber" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '6640825d85f04d5520e617114cd445aea284a18db0ef4ccab2b6b32b21eb3b96:0')">
                 <datalist id="partNumberMRUList">
                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData"></option>
                 </datalist>
@@ -40,14 +40,14 @@
                 </span>
             </div>
             <div class="col-sm-4">
-                <input type="text" style="width:100%" class="form-control input-sm" id="pndescription" placeholder="" readonly [(ngModel)]="partNumberDescription" name="pndescription" name="pndescription" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '6640825d85f04d5520e617114cd445aea284a18db0ef4ccab2b6b32b21eb3b96:1')">
+                <input type="text" style="width:100%" class="form-control input-sm" id="pndescription" placeholder="" readonly [(ngModel)]="partNumberDescription" name="pndescription" name="pndescription" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '6640825d85f04d5520e617114cd445aea284a18db0ef4ccab2b6b32b21eb3b96:1')">
             </div>
             <div class="col-sm-3">
-                <input type="text" size="25" class="form-control input-sm" id="commoditycode" placeholder="" readonly [(ngModel)]="commodityCode" name="commoditycode" name="commoditycode" autocomplete="off" (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', '6640825d85f04d5520e617114cd445aea284a18db0ef4ccab2b6b32b21eb3b96:2')">
+                <input type="text" size="25" class="form-control input-sm" id="commoditycode" placeholder="" readonly [(ngModel)]="commodityCode" name="commoditycode" name="commoditycode" autocomplete="off" (focus)="helpModalListener(lang().COMMODITY_CODE, 'Commodity_Code', '6640825d85f04d5520e617114cd445aea284a18db0ef4ccab2b6b32b21eb3b96:2')">
             </div>
             <div class="col-sm-2">
-                <button id='bidCalculatorButton1' type="button" class="btn-sm btn-primary" (click)="clearGrid()" [disabled]="isBidCalcViewOnly">{{vari[0].CLEAR_GRID}}</button>
-                <button id='bidCalculatorButton2' class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" [disabled]="reportDownloadDisabled()"  (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> 
+                <button id='bidCalculatorButton1' type="button" class="btn-sm btn-primary" (click)="clearGrid()" [disabled]="isBidCalcViewOnly">{{lang().CLEAR_GRID}}</button>
+                <button id='bidCalculatorButton2' class="btn" attr.title="{{lang().DOWNLOAD_REPORT}}" [disabled]="reportDownloadDisabled()"  (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> 
             </div>
         </div>
     </div>
@@ -59,7 +59,7 @@
                 [gridConfig]="gridConfig"
                 [gridContainer]="gridContainer"
                 [gridHelper]="gridHelper"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [results]="supplierBidsAndData"
                 [stateGenericName]="supplierBidsGenericName"
                 [templates]="[
@@ -110,6 +110,6 @@
     </div>
 </ng-template>
 
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindFormComponent.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindFormComponent.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
-<tip-download-file [vari]="vari"></tip-download-file>
+<tip-part-number-find-form [lang]="lang()" *ngIf="partNumberFindFormComponent.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-supplier-find-form [lang]="lang()" *ngIf="supplierFindFormComponent.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-download-file [lang]="lang()"></tip-download-file>

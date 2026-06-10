@@ -42,9 +42,7 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
 
         super.onInit();
         this.onConstructor();
-        this.subscribeToEventQueueService(this.businessSetupDomain, 'UPDATE_LANG',  () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
        
         this.subscribeToEventQueueService(this.businessSetupDomain, 'RECORD_CHANGED', () => {
             this.domain.clear();
@@ -145,7 +143,7 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

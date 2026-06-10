@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -20,7 +20,7 @@ import { Enums } from '../enums-angular';
         GridComponent]
 })
 export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
-    @Input() lang: any;
+    lang = input<any>();
     @Output() onOkClicked = new EventEmitter<RiTransact>();
     @Output() onCancelClicked = new EventEmitter<boolean>();
     @Output() onEditReceiverNumber = new EventEmitter<any>();
@@ -109,7 +109,7 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
                             if (rows.length == 0) {
                                 this.riTraceSelectGridClickOK(null);
                             } else {
-                                this.messageDialogBoxService.show(this.lang['TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING_WARN'], this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                this.messageDialogBoxService.show(this.lang()?.['TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING_WARN'], this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         if (rows.length == 1) {
                                             this.riTraceSelectGridClickOK(rows[0]);
@@ -123,7 +123,7 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
                                 });
                             }
                         } else {
-                            this.messageDialogBoxService.show(this.lang['TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING'], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.messageDialogBoxService.show(this.lang()?.['TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING'], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                                 this.editReceiverNumber();
                             });
                         }
@@ -140,7 +140,7 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
 
     getRiTraceListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riTraceListGridContainer);
-        gridConfig.columns = this.tipRiTraceSelectService.getRiTraceListGridColumns(this.lang);
+        gridConfig.columns = this.tipRiTraceSelectService.getRiTraceListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 320;
@@ -169,7 +169,7 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
             this.riTraceSelectGridClickOK(rows[0])
             this.hideRiTraceSelect();
         } else {
-            this.messageDialogBoxService.show(this.lang.PLEASE_SELECT_A_ROW_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang()?.PLEASE_SELECT_A_ROW_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 

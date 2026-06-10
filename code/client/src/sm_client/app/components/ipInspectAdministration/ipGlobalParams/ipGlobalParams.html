@@ -2,11 +2,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/app/dashboard']">{{lang().HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a [routerLink]="['/app/ipglobalparams/ipglobalparamshistory']">{{vari[0].IP_GLOBAL_SETUP_PARAMS}}</a>
+            <a [routerLink]="['/app/ipglobalparams/ipglobalparamshistory']">{{lang().IP_GLOBAL_SETUP_PARAMS}}</a>
         </li>
     </ul>
 </div>
@@ -16,28 +16,28 @@
             <div class="col-md-8 col-sm-12">
                 <div class="row margin-btn-rows">
                     <div class="col-md-2 col-sm-6">
-                        <label style="float:right">{{ vari[0].REVISION}}</label>
+                        <label style="float:right">{{ lang().REVISION}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6" style="display: flex;">
                         <input id='ipGlobalParams1' type="text" [(ngModel)]="domain.selectedListRow.ipsetupSn" class="form-control" [disabled]="true" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'f461663a9006abce11bf1d30c323f4bddcd9bd3d7d06d10d88d031607cad9028:0')">
+                        (focus)="helpModalListener(lang().REVISION, 'Revision', 'f461663a9006abce11bf1d30c323f4bddcd9bd3d7d06d10d88d031607cad9028:0')">
                         <span *ngIf="domain.selectedListRow.ipsetupSn == domain.latestIpSetupSn" class="form-control-feedback" title="Export" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 8%; top: 10%;">
                             <i class="glyphicon glyphicon-download-alt noMargin"></i>
                         </span>
                     </div>
                     <div class="col-md-2 col-sm-6">
-                        <label style="float:right">{{ vari[0].DATE_REVISED}}</label>
+                        <label style="float:right">{{ lang().DATE_REVISED}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6">
                         <input id='ipGlobalParams2' type="text" [(ngModel)]="domain.selectedListRow.revisionDate" class="form-control" [disabled]="true"  name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'f461663a9006abce11bf1d30c323f4bddcd9bd3d7d06d10d88d031607cad9028:1')" >
+                        (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'f461663a9006abce11bf1d30c323f4bddcd9bd3d7d06d10d88d031607cad9028:1')" >
                     </div>
                     <div class="col-md-2 col-sm-6">
-                        <label style="float:right">{{ vari[0].REVISED_BY}}</label>
+                        <label style="float:right">{{ lang().REVISED_BY}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6">
                         <input id='ipGlobalParams3' type="text" [(ngModel)]="domain.selectedListRow.revisedBy" class="form-control" [disabled]="true"  name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'f461663a9006abce11bf1d30c323f4bddcd9bd3d7d06d10d88d031607cad9028:2')" >
+                        (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', 'f461663a9006abce11bf1d30c323f4bddcd9bd3d7d06d10d88d031607cad9028:2')" >
                     </div>
                 </div>
             </div>
@@ -59,50 +59,50 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="riCommCritList" role="presentation" routerLinkActive="active" style="max-width:10em">
-                <a id="tab_1" attr.title={{vari[0].REVISION_HISTORY}} class="inner_tab wrap-lablel" [routerLink]="['/app/ipglobalparams/ipglobalparamshistory']" aria-controls="tab_disposition"
+                <a id="tab_1" attr.title={{lang().REVISION_HISTORY}} class="inner_tab wrap-lablel" [routerLink]="['/app/ipglobalparams/ipglobalparamshistory']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].REVISION_HISTORY}}
+                    {{lang().REVISION_HISTORY}}
                 </a>
             </li>
             <li id="riCommCritDetail" role="presentation" routerLinkActive="active" style="max-width:10em">
-                <a id="tab_2" attr.title={{vari[0].ACTIVATION}} class="inner_tab wrap-lablel" [routerLink]="['/app/ipglobalparams/ipglobalparamsactivation']" aria-controls="tab_disposition"
+                <a id="tab_2" attr.title={{lang().ACTIVATION}} class="inner_tab wrap-lablel" [routerLink]="['/app/ipglobalparams/ipglobalparamsactivation']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].ACTIVATION}}
+                    {{lang().ACTIVATION}}
                 </a>
             </li>
             <li id="riCommCritReview" role="presentation" routerLinkActive="active" style="max-width:18em">
-                <a id="tab_3" attr.title={{vari[0].AUTOMATIC_SAMPLING}} class="inner_tab wrap-lablel" [routerLink]="['/app/ipglobalparams/ipglobalparamsautosampling']" aria-controls="tab_disposition"
+                <a id="tab_3" attr.title={{lang().AUTOMATIC_SAMPLING}} class="inner_tab wrap-lablel" [routerLink]="['/app/ipglobalparams/ipglobalparamsautosampling']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].AUTOMATIC_SAMPLING}}
+                    {{lang().AUTOMATIC_SAMPLING}}
                 </a>
             </li>
             <li id="riCommCritUsage" role="presentation" routerLinkActive="active" style="max-width:18em">
-                <a id="tab_4" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/ipglobalparams/ipglobalparamsvalidation']" aria-controls="tab_disposition"
+                <a id="tab_4" attr.title="{{lang().VALIDATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/ipglobalparams/ipglobalparamsvalidation']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].VALIDATION}}
+                    {{lang().VALIDATION}}
                 </a>
             </li>
             <li id="riCommCritUsage" role="presentation" routerLinkActive="active" style="max-width:18em">
-                <a id="tab_5" attr.title={{vari[0].CRITERIA}} class="inner_tab wrap-lablel" [routerLink]="['/app/ipglobalparams/ipglobalparamscriteria']" aria-controls="tab_disposition"
+                <a id="tab_5" attr.title={{lang().CRITERIA}} class="inner_tab wrap-lablel" [routerLink]="['/app/ipglobalparams/ipglobalparamscriteria']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].CRITERIA}}
+                    {{lang().CRITERIA}}
                 </a>
             </li>
             <li id="riCommCritUsage" role="presentation" routerLinkActive="active" style="max-width:18em">
-                <a id="tab_6" attr.title={{vari[0].DEFAULT}} class="inner_tab wrap-lablel" [routerLink]="['/app/ipglobalparams/ipglobalparamsdefault']" aria-controls="tab_disposition"
+                <a id="tab_6" attr.title={{lang().DEFAULT}} class="inner_tab wrap-lablel" [routerLink]="['/app/ipglobalparams/ipglobalparamsdefault']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].DEFAULT}}
+                    {{lang().DEFAULT}}
                 </a>
             </li>
             <li id="riCommCritUsage" role="presentation" routerLinkActive="active" style="max-width:18em">
-                <a id="tab_7" attr.title={{vari[0].COMMENTS}} class="inner_tab wrap-lablel" [routerLink]="['/app/ipglobalparams/ipglobalparamscomments']" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title={{lang().COMMENTS}} class="inner_tab wrap-lablel" [routerLink]="['/app/ipglobalparams/ipglobalparamscomments']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].COMMENTS}}
+                    {{lang().COMMENTS}}
                 </a>
             </li>
         </ul>
         <router-outlet></router-outlet>
     </div>
     
-    <download-module-type-settings [lang]="vari[0]"></download-module-type-settings> 
+    <download-module-type-settings [lang]="lang()"></download-module-type-settings> 
     

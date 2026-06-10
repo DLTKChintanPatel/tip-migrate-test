@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,7 +26,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
         CommonModule,
         GridComponent,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ItemMasterAlternateParts extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;
@@ -35,8 +36,10 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
     alternatePartsListGridContainer: string;
     alternatePartsListGenericName: string;
     gridHelper: GridHelper;
-    alternatePartsListGridConfig: TipGridConfig<GAltItem>
-    alternatePartsList: GAltItem[];
+
+    // Signal properties
+    alternatePartsListGridConfig = signal<TipGridConfig<GAltItem> | null>(null);
+    alternatePartsList = signal<GAltItem[]>([]);
     itemMasterRecord: GetItemMasterQueryResponseObject;
 
     isDataModified: boolean;
@@ -44,7 +47,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
     isScreenReadOnly: boolean;
     alternatePartGridSetting: any;
 
-    @ViewChild(GridComponent) alternatePartsDataGrid: GridComponent;
+    alternatePartsDataGrid = viewChild.required<GridComponent>(GridComponent);
 
     constructor(itemMasterAlternatePartsService: ItemMasterAlternatePartsService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
         super("itemMasterAlternateParts", itemMasterDomain, tipSharedService, router);
@@ -56,7 +59,6 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
         super.onInit();
         this.alternatePartsListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
         this.alternatePartsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GENERIC_NAME;
-        this.alternatePartsList = [];
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.isDataModified = false;
@@ -78,14 +80,14 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.angularDataService, this.alternatePartsListGridContainer, this.alternatePartsListGenericName, this.alternatePartsDataGrid.getGridInstance());
-        this.alternatePartsListGridConfig = this.listGetGridConfig();
+        this.gridHelper = new GridHelper(this.angularDataService, this.alternatePartsListGridContainer, this.alternatePartsListGenericName, this.alternatePartsDataGrid().getGridInstance());
+        this.alternatePartsListGridConfig.set(this.listGetGridConfig());
     }
 
     loadDataOnScreen(): void {
         let self = this;
         this.dataLoading = true;
-        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
+        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.getCurrentSelectedRecord());
         if (!isObjectNullOrEmpty(this.itemMasterRecord)) {
             this.loadAlternatePartsData();
         }
@@ -104,14 +106,14 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                this.alternatePartsList = data.gAltnatePartList ? data.gAltnatePartList : [];
+                this.alternatePartsList.set(data.gAltnatePartList ? data.gAltnatePartList : []);
             }
         });
     }
 
     listGetGridConfig(): TipGridConfig<GAltItem> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.alternatePartsListGridContainer)
-        gridConfig.columns = this.itemMasterAlternatePartsService.getAlternatePartsListGridColumns(this.vari[0]);
+        gridConfig.columns = this.itemMasterAlternatePartsService.getAlternatePartsListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -127,7 +129,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            let dataGrid = this.alternatePartsDataGrid.getGridInstance();
+            let dataGrid = this.alternatePartsDataGrid().getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -172,7 +174,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

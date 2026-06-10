@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -28,7 +28,7 @@ import { map } from 'rxjs/operators';
 })
 
 export class ClauseIdFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<ClauseIdFindFormEvent>();
     multiSelect: boolean = false;
     findFormData:  ClauseIdFindFormType;
@@ -68,25 +68,25 @@ export class ClauseIdFindFormComponent implements OnInit {
 				"id":	'riClauseListGrid1',
                 "alignment": 'center',
                 "dataField": 'clauseCode',
-                "caption":   this.lang.CLAUSE_ID,
+                "caption":   this.lang()?.CLAUSE_ID,
             },
             {
 				"id":	'riClauseListGrid2',
                 "alignment": 'center',
                 "dataField": 'clauseDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption":   this.lang()?.DESCRIPTION,
             },
             {
 				"id":	'riClauseListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption":   this.lang()?.BUSINESS_UNIT,
             },
             {
 				"id":	'riClauseListGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   this.lang.REVISED_BY,
+                "caption":   this.lang()?.REVISED_BY,
             },
             {
 				"id":	'riClauseListGrid5',
@@ -94,7 +94,7 @@ export class ClauseIdFindFormComponent implements OnInit {
                 "dataType":  'date',
                 "dataField": 'dateRevised',
                 "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   this.lang.DATE_REVISED,
+                "caption":   this.lang()?.DATE_REVISED,
             }
         ];
         return columns;
@@ -112,7 +112,7 @@ export class ClauseIdFindFormComponent implements OnInit {
         this.angularDataService.listClauseCodes(params)
         .pipe(map(response => response.body)).subscribe(data =>{
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.clauseCodeList;

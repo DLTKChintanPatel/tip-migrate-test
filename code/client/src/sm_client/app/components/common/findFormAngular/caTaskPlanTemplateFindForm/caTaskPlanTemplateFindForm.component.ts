@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -27,7 +27,7 @@ import { CaTaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice
 })
 
 export class CaTaskPlanTemplateFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<CaTaskPlanTemplateUpperDTO[]>();
     multiSelect: boolean = false;
     findFormData: CaTaskPlanTemplateFindFormType;
@@ -88,17 +88,17 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'templateName',
-                "caption":   this.lang.TASK_PLAN_TEMPLATE
+                "caption":   this.lang()?.TASK_PLAN_TEMPLATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'templateDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             }
         ];
 
@@ -110,38 +110,38 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'correctCode',
-                "caption":   this.lang.CORRECTIVE_ACTION_CODE
+                "caption":   this.lang()?.CORRECTIVE_ACTION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'correctDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskSequence',
-                "caption":   this.lang.TASK_SEQUENCE
+                "caption":   this.lang()?.TASK_SEQUENCE
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   this.lang.REVISED_BY
+                "caption":   this.lang()?.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "dataType":  'date',
-                "caption":   this.lang.DATE_REVISED
+                "caption":   this.lang()?.DATE_REVISED
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'assignedTo',
-                "caption":   this.lang.ASSIGNED_TO
+                "caption":   this.lang()?.ASSIGNED_TO
             }
         ];
 
@@ -163,7 +163,7 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
         this.angularDataService.getCaTaskPlanTemplateList(params)
             .subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.caTaskPlanTemplateUpperGridInfo.gridData = data.taskPlanTemplates.map(record =>  record.taskPlanTemplateUpper);

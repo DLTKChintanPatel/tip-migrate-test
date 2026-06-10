@@ -34,7 +34,7 @@ import { TipTwoPaneFormModule } from "src/sm_client/app/components/common/tipTwo
 import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
-import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+// REMOVED: TipQaUiModule - using TipQaUiSignalComponent in standalone component instead
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { NcIdentificationComponent } from "./ncIdentification.component";
 // MIGRATION: State files will be converted to Angular Router routes
@@ -53,7 +53,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         TipTrimSpaceModule,
         TipAdminUiDrawerModule,
-        TipQaUiModule,
         TipUiSortableModule,
         TipInfoDrilldownModule,
         AlternatePartFindFormModule,

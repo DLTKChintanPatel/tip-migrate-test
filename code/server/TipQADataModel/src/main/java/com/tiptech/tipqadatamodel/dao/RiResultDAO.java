@@ -41,14 +41,15 @@ public class RiResultDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            session.saveOrUpdate(riResult);
 
             RiSrcResultAudit riResultAudit = new RiSrcResultAudit();
             BeanUtils.copyProperties(riResult, riResultAudit);
-            session.saveOrUpdate(riResult);
+            riResultAudit.setRevisionDate(utilDAO.getCurrentUTCDate());
             session.save(riResultAudit);
             tx.commit();
             session.close();
-            
+
         } catch (Exception e) {
             if (tx != null) {
                 tx.rollback();
@@ -302,7 +303,17 @@ public class RiResultDAO extends BaseDAO {
         long rev = riResult.getRevision();
         rev++;
         riResult.setRevision(rev);
+        riResult.setRevisionDate(utilDAO.getCurrentUTCDate());
         session.saveOrUpdate(riResult);
+        session.flush();
+        RiResultAudit auditCheck = getRiResultAudit(session, riResult.getBusinessUnit(), riResult.getRiResultPk(), riResult.getRevision());
+        if (auditCheck != null) {
+            logger.error("RI Result Audit Trail revision " + riResult.getRevision() +
+                        " for riResultPk " + riResult.getRiResultPk() +
+                        " BU: " + riResult.getBusinessUnit() +
+                        " already exists in the database. Skipping duplicate save.");
+            return;
+        }
         RiResultAudit audit = new RiResultAudit();
         org.apache.commons.beanutils.BeanUtils.copyProperties(audit, riResult);
         session.save(audit);
@@ -312,7 +323,17 @@ public class RiResultDAO extends BaseDAO {
         long rev = riSrcResult.getRevision();
         rev++;
         riSrcResult.setRevision(rev);
+        riSrcResult.setRevisionDate(utilDAO.getCurrentUTCDate());
         session.saveOrUpdate(riSrcResult);
+        session.flush();
+        RiSrcResultAudit auditCheck = getRiSrcResultAudit(session, riSrcResult.getBusinessUnit(), riSrcResult.getRiSrcResultPk(), riSrcResult.getRevision());
+        if (auditCheck != null) {
+            logger.error("RI Source Result Audit Trail revision " + riSrcResult.getRevision() +
+                        " for riSrcResultPk " + riSrcResult.getRiSrcResultPk() +
+                        " BU: " + riSrcResult.getBusinessUnit() +
+                        " already exists in the database. Skipping duplicate save.");
+            return;
+        }
         RiSrcResultAudit audit = new RiSrcResultAudit();
         org.apache.commons.beanutils.BeanUtils.copyProperties(audit, riSrcResult);
         session.save(audit);
@@ -329,18 +350,38 @@ public class RiResultDAO extends BaseDAO {
             BeanUtils.copyProperties(receiverResult, riSrcResult);
             riSrcResult.setSrcsn(risn);
             session.saveOrUpdate(riSrcResult);
-            RiSrcResultAudit audit = new RiSrcResultAudit();
-            BeanUtils.copyProperties(riSrcResult, audit);
-            session.save(audit);
+            session.flush();
+            RiSrcResultAudit auditCheck = getRiSrcResultAudit(session, riSrcResult.getBusinessUnit(), riSrcResult.getRiSrcResultPk(), riSrcResult.getRevision());
+            if (auditCheck == null) {
+                RiSrcResultAudit audit = new RiSrcResultAudit();
+                BeanUtils.copyProperties(riSrcResult, audit);
+                audit.setRevisionDate(utilDAO.getCurrentUTCDate());
+                session.save(audit);
+            } else {
+                logger.error("RI Source Result Audit Trail revision " + riSrcResult.getRevision() +
+                           " for riSrcResultPk " + riSrcResult.getRiSrcResultPk() +
+                           " BU: " + riSrcResult.getBusinessUnit() +
+                           " already exists. Skipping duplicate save.");
+            }
         } else {
             RiResult riResult = new RiResult();
             BeanUtils.copyProperties(receiverResult, riResult);
             riResult.setRisn(risn);
             session.saveOrUpdate(riResult);
             receiverResult.setRiResultPk(riResult.getRiResultPk());
-            RiResultAudit audit = new RiResultAudit();
-            BeanUtils.copyProperties(riResult, audit);
-            session.save(audit);
+            session.flush();
+            RiResultAudit auditCheck = getRiResultAudit(session, riResult.getBusinessUnit(), riResult.getRiResultPk(), riResult.getRevision());
+            if (auditCheck == null) {
+                RiResultAudit audit = new RiResultAudit();
+                BeanUtils.copyProperties(riResult, audit);
+                audit.setRevisionDate(utilDAO.getCurrentUTCDate());
+                session.save(audit);
+            } else {
+                logger.error("RI Result Audit Trail revision " + riResult.getRevision() +
+                           " for riResultPk " + riResult.getRiResultPk() +
+                           " BU: " + riResult.getBusinessUnit() +
+                           " already exists. Skipping duplicate save.");
+            }
         }
     }
     
@@ -493,6 +534,34 @@ public class RiResultDAO extends BaseDAO {
         return result;
     }
 
+    public int deleteHardResultAudits(Session session, Long risn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("DELETE FROM RI_RESULT_AUDIT \n");
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        sql.append("  AND RISN = :risn ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("risn", risn);
+        query.setParameter("busUnit", businessUnit);
+
+        int result = query.executeUpdate();
+        return result;
+    }
+
+    public int deleteHardSrcResultAudits(Session session, Long risn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("DELETE FROM RI_SRC_RESULT_AUDIT \n");
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        sql.append("  AND SRCSN = :risn ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("risn", risn);
+        query.setParameter("busUnit", businessUnit);
+
+        int result = query.executeUpdate();
+        return result;
+    }
+
     public List<Long> getExistingCriteriaPkList(String businessUnit, long risn, String tableName) {
         Session session = sessionFactory.getCurrentSession();
         String pkField = tableName.equals("RI_RESULT") ? "RI_RESULT_PK" : "RI_SRC_RESULT_PK";
@@ -513,5 +582,41 @@ public class RiResultDAO extends BaseDAO {
         List<BigDecimal> pkList = query.getResultList();
         List<Long> response = pkList.stream().map(pk -> pk.longValue()).toList();
         return response;
+    }
+    
+    //Method to check for existing audit records
+    public RiResultAudit getRiResultAudit(Session session, String businessUnit, long riResultPk, long revision) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiResultAudit> criteria = builder.createQuery(RiResultAudit.class);
+        Root<RiResultAudit> root = criteria.from(RiResultAudit.class);
+
+        criteria.select(root).where(
+            builder.and(
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("riResultPk"), riResultPk),
+                builder.equal(root.get("revision"), revision)
+            )
+        );
+
+        List<RiResultAudit> results = session.createQuery(criteria).getResultList();
+        return results.isEmpty() ? null : results.get(0);
+    }
+
+    //Method to check for existing source result audit records
+    public RiSrcResultAudit getRiSrcResultAudit(Session session, String businessUnit, long riSrcResultPk, long revision) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiSrcResultAudit> criteria = builder.createQuery(RiSrcResultAudit.class);
+        Root<RiSrcResultAudit> root = criteria.from(RiSrcResultAudit.class);
+
+        criteria.select(root).where(
+            builder.and(
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("riSrcResultPk"), riSrcResultPk),
+                builder.equal(root.get("revision"), revision)
+            )
+        );
+
+        List<RiSrcResultAudit> results = session.createQuery(criteria).getResultList();
+        return results.isEmpty() ? null : results.get(0);
     }
 }

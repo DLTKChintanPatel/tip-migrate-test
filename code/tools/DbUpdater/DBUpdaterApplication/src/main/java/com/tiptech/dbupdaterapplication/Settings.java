@@ -67,9 +67,9 @@ public class Settings {
     // Maximum waiting time for a connection from the pool
     public static String hibernateHikariConnectionTimeout = "20000";
     //Minimum number of ideal connections in the pool
-    public static String hibernateHikariMinimumIdle = "10";
+    public static String hibernateHikariMinimumIdle = "2";
     //Maximum number of actual connection in the pool
-    public static String hibernateHikariMaximumPoolSize = "250";
+    public static String hibernateHikariMaximumPoolSize = "10";
     //Maximum time that a connection is allowed to sit ideal in the pool
     public static String hibernateHikariIdleTimeout = "300000";
 

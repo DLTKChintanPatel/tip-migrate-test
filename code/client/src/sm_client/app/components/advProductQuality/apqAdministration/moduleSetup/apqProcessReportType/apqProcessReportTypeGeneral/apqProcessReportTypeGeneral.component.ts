@@ -26,8 +26,6 @@ export class ApqProcessReportTypeGeneral extends ApqProcessReportTypeCommonContr
     navigationService: NavigationService;
     newApqProcessReportTypeRecord: any;
     record: any;
-    vari: any[];
-
     constructor(apqProcessReportTypeGeneralService: ApqProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {

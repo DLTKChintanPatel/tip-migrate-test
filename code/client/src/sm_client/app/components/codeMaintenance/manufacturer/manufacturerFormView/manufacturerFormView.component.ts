@@ -37,7 +37,6 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
     domain: ManufacturerDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     record: any;
     focusId: string;
     warningMessOkClickAction = null;
@@ -52,8 +51,6 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
         this.domain = manufacturerDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.warningMessOkClickAction = null;
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
@@ -111,13 +108,13 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
     validationCheck() {
         if (!this.record.manufacturer || this.record.manufacturer == '') {
             this.focusId = 'manufacturer';
-            this.warningMessage = this.vari[0].PLEASE_ENTER_A_MANUFACTURER_BEFORE_CONTINUING;
+            this.warningMessage = this.lang().PLEASE_ENTER_A_MANUFACTURER_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         }
         if (!this.record.country || this.record.country == '') {
             this.focusId = 'countryCode';
-            this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_COUNTRY_BEFORE_CONTINUING;
+            this.warningMessage = this.lang().PLEASE_ENTER_A_VALID_COUNTRY_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -191,7 +188,7 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

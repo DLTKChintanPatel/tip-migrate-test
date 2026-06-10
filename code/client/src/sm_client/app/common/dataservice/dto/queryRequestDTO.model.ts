@@ -1,4 +1,5 @@
 import { RequestDTO } from '../dto/requestDTO.model';
+import { CustomDataFieldDTO } from './customDataFieldDTO.model';
 export interface QueryRequestDTO extends RequestDTO {
     queryType?: string;
     conditions?: string;
@@ -40,4 +41,5 @@ export interface QueryRequestDTO extends RequestDTO {
     supplierSiteCodeMap?: { [key: string]: string[] };
     allowViewRecordsInpectedByOthers?: boolean;
     subStepOrder?: number;
+    customDataFields?: { [key: string]: CustomDataFieldDTO };
 }

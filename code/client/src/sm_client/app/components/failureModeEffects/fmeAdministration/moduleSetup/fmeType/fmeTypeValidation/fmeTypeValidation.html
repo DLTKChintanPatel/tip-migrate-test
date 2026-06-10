@@ -6,16 +6,16 @@
                 <div class="col-sm-6 col-md-6 col-lg-6">
                     <div class="row form-group form-group-sm">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" [attr.title]="vari[0].VALIDATION">{{vari[0].VALIDATION}}</legend>
+                            <legend class="scheduler-border" [attr.title]="lang().VALIDATION">{{lang().VALIDATION}}</legend>
                             <div class="row equal-margin">
                                 <div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
-                                    <label [attr.title]="vari[0].O_TO_TURN_VALIDATIONS_OFF">{{vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label>
+                                    <label [attr.title]="lang().O_TO_TURN_VALIDATIONS_OFF">{{lang().O_TO_TURN_VALIDATIONS_OFF}}</label>
                                     <br>
-                                    <label [attr.title]="vari[0].L_TO_TURN_LOOKUPS_ON">{{vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
+                                    <label [attr.title]="lang().L_TO_TURN_LOOKUPS_ON">{{lang().L_TO_TURN_LOOKUPS_ON}}</label>
                                     <br>
-                                    <label [attr.title]="vari[0].V_TO_TURN_VALIDATIONS_ON">{{vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
+                                    <label [attr.title]="lang().V_TO_TURN_VALIDATIONS_ON">{{lang().V_TO_TURN_VALIDATIONS_ON}}</label>
                                     <br>
-                                    <label [attr.title]="vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES">{{vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label>
+                                    <label [attr.title]="lang().N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES">{{lang().N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label>
                                 </div>
                             </div>
                         </fieldset>
@@ -25,7 +25,7 @@
                     <div class="form-group">
                         <div class="row equal-margin  ">
                             <div class="col-xs-4 col-md-4">
-                                <label>{{vari[0].DETECTION_CONTROL}}</label>
+                                <label>{{lang().DETECTION_CONTROL}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
                                 <select id='fmeTypeValidationDropdown1' class="form-control" [(ngModel)]="domain.currentSelectedRecord.detectionControlVal" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly">
@@ -35,7 +35,7 @@
                         </div>
                         <div class="row equal-margin  ">
                             <div class="col-xs-4 col-md-4">
-                                <label>{{vari[0].FAILURE_MODE}}</label>
+                                <label>{{lang().FAILURE_MODE}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
                                 <select id='fmeTypeValidationDropdown2' class="form-control" [(ngModel)]="domain.currentSelectedRecord.failureModeVal" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly">
@@ -45,7 +45,7 @@
                         </div>
                         <div class="row equal-margin  ">
                             <div class="col-xs-4 col-md-4">
-                                <label>{{vari[0].PREVENTION_CONTROL}}</label>
+                                <label>{{lang().PREVENTION_CONTROL}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
                                 <select id='fmeTypeValidationDropdown3' class="form-control" [(ngModel)]="domain.currentSelectedRecord.preventionControlVal" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly">

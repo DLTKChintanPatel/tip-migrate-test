@@ -1,14 +1,14 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [showActiveCheckBox]="false" [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [showActiveCheckBox]="false" [lang]="lang()" [domain]="domain" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vari[0].CONSUMABLE_ITEM}}</label>
+                    <label>{{lang().CONSUMABLE_ITEM}}</label>
                     <input id='viewConsumableTransactionsQuery1' type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.queryData.itemNumber" autocomplete="off" capitalize="true" />
                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openConsumableInventoryFindForm()">
                         <i class="fa fa-ellipsis-v"></i>
@@ -19,7 +19,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vari[0].DATE_TRANSACTED}}</label>
+                    <label>{{lang().DATE_TRANSACTED}}</label>
                     <tip-date-field
                         inputId="viewConsumableTransactionsQuery2"
                         className="form-control input-sm"
@@ -31,7 +31,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vari[0].TRANSACTION_QUANTITY}}</label>
+                    <label>{{lang().TRANSACTION_QUANTITY}}</label>
                     <input id='viewConsumableTransactionsQuery3' type="text" validate-number class="form-control input-sm" [(ngModel)]="domain.queryData.transQty" autocomplete="off" />
                 </div>
             </div>
@@ -39,7 +39,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vari[0].UNIT_OF_MEASURE}}</label>
+                    <label>{{lang().UNIT_OF_MEASURE}}</label>
                     <input id='viewConsumableTransactionsQuery4' type="text" maxlength="4" class="form-control input-sm" [(ngModel)]="domain.queryData.unitOfMeasure" autocomplete="off" />
                 </div>
             </div>
@@ -47,7 +47,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vari[0].TRANSACTION_BY}}</label>
+                    <label>{{lang().TRANSACTION_BY}}</label>
                     <input id='viewConsumableTransactionsQuery5' type="text" maxlength="8" class="form-control input-sm" [(ngModel)]="domain.queryData.transBy" autocomplete="off" />
                 </div>
             </div>
@@ -55,7 +55,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vari[0].WORK_ORDER}}</label>
+                    <label>{{lang().WORK_ORDER}}</label>
                     <input id='viewConsumableTransactionsQuery6' type="text" maxlength="50" class="form-control input-sm" list="workOrderMRUList" [(ngModel)]="domain.queryData.workOrder" autocomplete="off" />
                     <datalist id="workOrderMRUList">
                         <option *ngFor="let workOrderMRUData of workOrderMRUValues" value="{{workOrderMRUData}}">{{workOrderMRUData}}</option>
@@ -69,7 +69,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vari[0].COST}}</label>
+                    <label>{{lang().COST}}</label>
                     <input id='viewConsumableTransactionsQuery7' type="text" validate-number class="form-control input-sm" [(ngModel)]="domain.queryData.cost" autocomplete="off" />
                 </div>
             </div>
@@ -77,7 +77,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vari[0].EXTENDED_COST}}</label>
+                    <label>{{lang().EXTENDED_COST}}</label>
                     <input id='viewConsumableTransactionsQuery8' type="text" validate-number class="form-control input-sm" [(ngModel)]="domain.queryData.extendedCost" autocomplete="off" />
                 </div>
             </div>
@@ -85,7 +85,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vari[0].TRANSACTION_STATUS}}</label>
+                    <label>{{lang().TRANSACTION_STATUS}}</label>
                     <input id='viewConsumableTransactionsQuery9' type="text" maxlength="1" class="form-control input-sm" [(ngModel)]="domain.queryData.transStatus" autocomplete="off" />
                 </div>
             </div>
@@ -95,9 +95,9 @@
 </tip-code-maintenance-query>
 
 <tip-work-order-find-form 
-    [lang]="vari[0]" (onOkClicked)="workOrderFindFormClickOk($event)"> 
+    [lang]="lang()" (onOkClicked)="workOrderFindFormClickOk($event)"> 
 </tip-work-order-find-form>
 
 <tip-consumable-inventory-find-form
-    [lang]="vari[0]" (onOkClicked)="consumableInventoryFindFormClickOk($event)">
+    [lang]="lang()" (onOkClicked)="consumableInventoryFindFormClickOk($event)">
 </tip-consumable-inventory-find-form>

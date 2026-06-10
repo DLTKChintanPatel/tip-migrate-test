@@ -340,6 +340,22 @@ public class GtMasterDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         saveOrUpdateGtMaster(session, gtMaster, isNewRecord);
     }
+
+    public boolean toolNumExists(String businessUnit, String toolNum) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT COUNT(*) FROM GT_MASTER ");
+        sql.append("WHERE BUSINESS_UNIT = :businessUnit ");
+        sql.append("AND TOOL_NUM = :toolNum ");
+        sql.append("AND R_STATUS = 'A'");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("toolNum", toolNum);
+
+        Number count = (Number) query.getSingleResult();
+        return count.longValue() > 0;
+    }
     
     public boolean massUpdateGtMaster(GTMasterMassUpdateRequestDTO request, String revisedBy) throws Exception {
         boolean isSuccess = false;
@@ -943,8 +959,11 @@ public class GtMasterDAO extends BaseDAO {
         sql.append("WITH GtMasterQuery AS ( ");
         gtMasterSelect( sql, limit);
         sql.append(", \n");
-        sql.append("(SELECT MIN(PM_DUE_DATE) FROM GT_PREVENT_MAINTENANCE WHERE TOOL_NUM = GT_MASTER.TOOL_NUM AND BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT AND PM_COMPLETE = 'F') FIRST_PM_DUE_DATE \n");
-        sql.append(", G_LOCATION_CODES.PRIMARY_LOCATION_CONTACT, G_LOCATION_CODES.SECONDARY_LOCATION_CONTACT, G_LOCATION_CODES.ALTERNATE_LOCATION_CONTACT \n");
+        // COMMENTED OUT: Scalar subquery - replaced with LEFT JOIN aggregate for performance
+        // sql.append("(SELECT MIN(PM_DUE_DATE) FROM GT_PREVENT_MAINTENANCE WHERE TOOL_NUM = GT_MASTER.TOOL_NUM AND BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT AND PM_COMPLETE = 'F') FIRST_PM_DUE_DATE \n");
+        // Use LEFT JOIN aggregate for FIRST_PM_DUE_DATE instead of scalar subquery
+        sql.append("GT_PM_AGG.FIRST_PM_DUE_DATE, \n");
+        sql.append("G_LOCATION_CODES.PRIMARY_LOCATION_CONTACT, G_LOCATION_CODES.SECONDARY_LOCATION_CONTACT, G_LOCATION_CODES.ALTERNATE_LOCATION_CONTACT \n");
         sql.append(", GT_LOCATION.PRIMARY_GT_LOCATION_CONTACT, GT_LOCATION.SECONDARY_GT_LOCATION_CONTACT");
 
         // handle selection additions here
@@ -969,7 +988,15 @@ public class GtMasterDAO extends BaseDAO {
         sql.append(" AND GT_LOCATION.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n");
         sql.append(" AND GT_LOCATION.STOCK_ROOM = GT_MASTER.STOCK_ROOM \n");
         sql.append(" AND GT_LOCATION.GTYPE = GT_MASTER.GTYPE \n");
-                
+        // Add LEFT JOIN for GT_PREVENT_MAINTENANCE aggregation - filter by BUSINESS_UNIT to reduce dataset
+        sql.append("LEFT JOIN (SELECT TOOL_NUM, BUSINESS_UNIT, MIN(PM_DUE_DATE) AS FIRST_PM_DUE_DATE \n");
+        sql.append("           FROM GT_PREVENT_MAINTENANCE \n");
+        sql.append("           WHERE BUSINESS_UNIT = :businessUnit \n");
+        sql.append("           AND PM_COMPLETE = 'F' \n");
+        sql.append("           GROUP BY TOOL_NUM, BUSINESS_UNIT) GT_PM_AGG \n");
+        sql.append("        ON GT_PM_AGG.TOOL_NUM = GT_MASTER.TOOL_NUM \n");
+        sql.append("        AND GT_PM_AGG.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n");
+
         for(String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append(" \n");
@@ -1087,8 +1114,11 @@ public class GtMasterDAO extends BaseDAO {
         sql.append( " GtMasterQuery AS ( ");
         gtMasterSelect( sql, 0);
         sql.append(", \n");
-        sql.append("(SELECT MIN(PM_DUE_DATE) FROM GT_PREVENT_MAINTENANCE WHERE TOOL_NUM = GT_MASTER.TOOL_NUM AND BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT AND PM_COMPLETE = 'F') FIRST_PM_DUE_DATE \n");
-        sql.append(", G_LOCATION_CODES.PRIMARY_LOCATION_CONTACT, G_LOCATION_CODES.SECONDARY_LOCATION_CONTACT, G_LOCATION_CODES.ALTERNATE_LOCATION_CONTACT \n");
+        // COMMENTED OUT: Scalar subquery - replaced with LEFT JOIN aggregate for performance
+        // sql.append("(SELECT MIN(PM_DUE_DATE) FROM GT_PREVENT_MAINTENANCE WHERE TOOL_NUM = GT_MASTER.TOOL_NUM AND BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT AND PM_COMPLETE = 'F') FIRST_PM_DUE_DATE \n");
+        // Use LEFT JOIN aggregate for FIRST_PM_DUE_DATE instead of scalar subquery
+        sql.append("GT_PM_AGG.FIRST_PM_DUE_DATE, \n");
+        sql.append("G_LOCATION_CODES.PRIMARY_LOCATION_CONTACT, G_LOCATION_CODES.SECONDARY_LOCATION_CONTACT, G_LOCATION_CODES.ALTERNATE_LOCATION_CONTACT \n");
         sql.append(", GT_LOCATION.PRIMARY_GT_LOCATION_CONTACT, GT_LOCATION.SECONDARY_GT_LOCATION_CONTACT");
 
         // handle selection additions here
@@ -1113,6 +1143,14 @@ public class GtMasterDAO extends BaseDAO {
         sql.append(" AND GT_LOCATION.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n");
         sql.append(" AND GT_LOCATION.STOCK_ROOM = GT_MASTER.STOCK_ROOM \n");
         sql.append(" AND GT_LOCATION.GTYPE = GT_MASTER.GTYPE \n");
+        // Add LEFT JOIN for GT_PREVENT_MAINTENANCE aggregation - filter by BUSINESS_UNIT to reduce dataset
+        sql.append("LEFT JOIN (SELECT TOOL_NUM, BUSINESS_UNIT, MIN(PM_DUE_DATE) AS FIRST_PM_DUE_DATE \n");
+        sql.append("           FROM GT_PREVENT_MAINTENANCE \n");
+        sql.append("           WHERE BUSINESS_UNIT = :businessUnit \n");
+        sql.append("           AND PM_COMPLETE = 'F' \n");
+        sql.append("           GROUP BY TOOL_NUM, BUSINESS_UNIT) GT_PM_AGG \n");
+        sql.append("        ON GT_PM_AGG.TOOL_NUM = GT_MASTER.TOOL_NUM \n");
+        sql.append("        AND GT_PM_AGG.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n");
 
         for(String join : qOptions.getJoins()) {
             sql.append(join);

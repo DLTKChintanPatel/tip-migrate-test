@@ -41,7 +41,6 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
     navigationService: NavigationService;
     newRiPriorityByProjectRecord: any;
     record: RiPriorityWithNamesDTO;
-    vari: any[];
     readOnly: boolean;
     projectMRUValues: string[];
 
@@ -71,7 +70,7 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
 
     validationCheck() {
         if (!this.record.project && this.domain.newRecord) {
-            let warningMessage = this.vari[0]['ENTER_VALID_PROJECT_CODE'] ? this.vari[0]['ENTER_VALID_PROJECT_CODE'] : 'ENTER_VALID_PROJECT_CODE';
+            let warningMessage = this.lang()['ENTER_VALID_PROJECT_CODE'] ? this.lang()['ENTER_VALID_PROJECT_CODE'] : 'ENTER_VALID_PROJECT_CODE';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -111,8 +110,8 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
                 this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
                 this.domain.clearFlags();
                 if (data.priorityChangeList && data.priorityChangeList.length > 0) {
-                    let warningMessage = this.vari[0].OPEN_RECEIPTS_AGAINST_NEW_PRIORITY;
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].PROJECT);
+                    let warningMessage = this.lang().OPEN_RECEIPTS_AGAINST_NEW_PRIORITY;
+                    warningMessage = warningMessage.replace("%1%", this.lang().PROJECT);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
                             this.updateRiRecordsPrioritys();
@@ -169,7 +168,7 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

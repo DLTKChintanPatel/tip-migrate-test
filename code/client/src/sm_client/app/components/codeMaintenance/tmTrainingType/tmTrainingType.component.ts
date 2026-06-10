@@ -29,7 +29,6 @@ import { CommonModule } from '@angular/common';
 export class TmTrainingType extends BaseComponentController implements OnInit, OnDestroy{
     tmTrainingTypeService: TmTrainingTypeService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: TmTrainingTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -45,12 +44,9 @@ export class TmTrainingType extends BaseComponentController implements OnInit, O
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.tmTrainingTypeService = tmTrainingTypeService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     ngOnInit(): void {
@@ -63,8 +59,8 @@ export class TmTrainingType extends BaseComponentController implements OnInit, O
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].TRAINING_TYPE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().TRAINING_TYPE);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

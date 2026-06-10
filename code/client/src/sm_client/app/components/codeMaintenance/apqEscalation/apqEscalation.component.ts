@@ -24,7 +24,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class ApqEscalation extends BaseComponentController implements OnInit, OnDestroy{
     apqEscalationService: ApqEscalationService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ApqEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -40,12 +39,9 @@ export class ApqEscalation extends BaseComponentController implements OnInit, On
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.apqEscalationService = apqEscalationService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     ngOnInit(): void {

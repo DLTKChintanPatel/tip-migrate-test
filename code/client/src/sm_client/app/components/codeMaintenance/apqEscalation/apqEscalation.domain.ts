@@ -1,9 +1,10 @@
 'use strict';
 
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
+import { ApqType } from 'src/sm_client/app/common/dataservice/domain/apqType.model';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
@@ -31,6 +32,7 @@ export class ApqEscalationDomain extends EventQueueService<ApqEscalationDomainEv
     tabInfoList: TabInfo[];
     viewOnly: boolean;
     allOpenStatusSelected: boolean;
+    apqTypeList = signal<ApqType[]>([]);
 
     constructor () {
         super();

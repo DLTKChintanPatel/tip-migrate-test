@@ -4,11 +4,11 @@
         <div id="dashboardSfeSummary" class="white-bk" style="display: block;">
             <div class="col-sm-12">
                 <div class="pull-right">
-                    <button id='sfeDashboardButton1' class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="!isWorkAssignmentDataEdited"
+                    <button id='sfeDashboardButton1' class="btn btn-default" attr.title="{{lang().SAVE}}" [disabled]="!isWorkAssignmentDataEdited"
                     (click)="saveSfeOperator()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button id='sfeDashboardButton2' class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="!isWorkAssignmentDataEdited"
+                    <button id='sfeDashboardButton2' class="btn btn-default" attr.title="{{lang().CANCEL}}" [disabled]="!isWorkAssignmentDataEdited"
                         (mousedown)="cancelChange()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>
@@ -17,7 +17,7 @@
             <div class="white-bk" id="WORK_ASSIGNMENTS"  >
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].WORK_ASSIGNMENTS}}</label>
+                        <label>{{lang().WORK_ASSIGNMENTS}}</label>
                     </div>
                     <div class="col-sm-12">
                         <tip-grid #workAssignmentsDataGrid
@@ -25,7 +25,7 @@
                             [gridConfig]="workAssignmentsGridConfig"
                             [results]="workAssignmentsGridData"
                             [stateGenericName]="workAssignmentsGridGenericName"
-                            [lang]="vari[0]"
+                            [lang]="lang()"
                             [gridHelper]="workAssignmentsGridHelper"
                             [templates]="[
                                 {
@@ -45,7 +45,7 @@
             <div class="white-bk" id="OPERATOR_STATUS"  >
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].OPERATORS_STATUS}}</label>
+                        <label>{{lang().OPERATORS_STATUS}}</label>
                     </div>
                     <div class="col-sm-12">
                         <tip-grid #sfeDashboardDataGrid
@@ -53,7 +53,7 @@
                             [gridConfig]="operatorStatusGridConfig"
                             [results]="operatorGridData"
                             [stateGenericName]="sfeDashboardGridGenericName"
-                            [lang]="vari[0]" 
+                            [lang]="lang()" 
                             [gridHelper]="sfeDashboardGridHelper"
                             [templates]="[
                                 {
@@ -77,10 +77,10 @@
             <div class="white-bk" [hidden]="!IsVisible">
                 <div class="row">
                     <div class="form-horizontal">
-                        <button id='sfeDashboardButton3' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '3M'" (click)="intervalForRetrivingGridsData('3M');">{{vari[0].LAST_3_MONTHS}}</button>
-                        <button id='sfeDashboardButton4' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '7D'" (click)="intervalForRetrivingGridsData('7D');">{{vari[0].LAST_7_DAYS}}</button>
-                        <button id='sfeDashboardButton5' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '24H'" (click)="intervalForRetrivingGridsData('24H');">{{vari[0].LAST_24_HOURS}}</button>
-                        <button id='sfeDashboardButton6' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '8H'" (click)="intervalForRetrivingGridsData('8H');">{{vari[0].LAST_8_HOURS}}</button>
+                        <button id='sfeDashboardButton3' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '3M'" (click)="intervalForRetrivingGridsData('3M');">{{lang().LAST_3_MONTHS}}</button>
+                        <button id='sfeDashboardButton4' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '7D'" (click)="intervalForRetrivingGridsData('7D');">{{lang().LAST_7_DAYS}}</button>
+                        <button id='sfeDashboardButton5' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '24H'" (click)="intervalForRetrivingGridsData('24H');">{{lang().LAST_24_HOURS}}</button>
+                        <button id='sfeDashboardButton6' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '8H'" (click)="intervalForRetrivingGridsData('8H');">{{lang().LAST_8_HOURS}}</button>
                     </div>
                 </div>
             </div>
@@ -88,7 +88,7 @@
             <div class="white-bk" id="RECENT_ACTIVITY" [hidden]="!IsVisible" >
                 <div class="row" [hidden]="!IsVisible">
                     <div class="col-sm-12" [hidden]="!IsVisible">
-                        <label>{{vari[0].RECENT_ACTIVITY}}</label>
+                        <label>{{lang().RECENT_ACTIVITY}}</label>
                     </div>
                     <div class="col-sm-12" [hidden]="!IsVisible">
                         <tip-grid #recentActivityDataGrid
@@ -96,7 +96,7 @@
                             [gridConfig]="recentActivityGridConfig"
                             [results]="recentActivityGridData" 
                             [stateGenericName]="recentActivityGridGenericName"
-                            [lang]="vari[0]" 
+                            [lang]="lang()" 
                             [gridHelper]="recentActivityGridHelper"
                             [templates]="[
                                 {
@@ -116,7 +116,7 @@
             <div class="white-bk" id="NC_ACTIVITY" [hidden]="!IsVisible" >
                 <div class="row" [hidden]="!IsVisible">
                     <div class="col-sm-12" [hidden]="!IsVisible">
-                        <label>{{vari[0].NC_ACTIVITY}}</label>
+                        <label>{{lang().NC_ACTIVITY}}</label>
                     </div>
                     <div class="col-sm-12" [hidden]="!IsVisible">
                         <tip-grid #ncActivityDataGrid
@@ -124,7 +124,7 @@
                             [gridConfig]="ncActivityGridConfig"
                             [results]="operatorNCGridData" 
                             [stateGenericName]="ncActivityGridGenericName"
-                            [lang]="vari[0]"
+                            [lang]="lang()"
                             [gridHelper]="ncActivityGridHelper"
                             [templates]="[
                                 {
@@ -140,7 +140,7 @@
             <div class="white-bk" id="SKILLS" [hidden]="!IsVisible" >
                 <div class="row" [hidden]="!IsVisible">
                     <div class="col-sm-12" [hidden]="!IsVisible">
-                        <label>{{vari[0].SKILLS}}</label>
+                        <label>{{lang().SKILLS}}</label>
                     </div>
                     <div class="col-sm-12" [hidden]="!IsVisible">
                         <tip-grid #operatorSkillsDataGrid
@@ -148,7 +148,7 @@
                             [gridConfig]="operatorSkillsGridConfig"
                             [results]="operatorSkillsGridData" 
                             [stateGenericName]="operatorSkillsGridGenericName"
-                            [lang]="vari[0]"
+                            [lang]="lang()"
                             [gridHelper]="operatorSkillsGridHelper"
                         >
                         </tip-grid>
@@ -237,6 +237,6 @@
     </div>
 </ng-template>
 
-<tip-skill-personnel-find-form [lang]="vari[0]" *ngIf="skillPersonnelFindForm.componentLoaded" (onOkClicked)="skillPersonnelFindFormGridClickOK($event)"></tip-skill-personnel-find-form>
-<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
-<tip-login-id-find-form *ngIf="operatorAssignLoginIdFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="operatorAssignLoginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-skill-personnel-find-form [lang]="lang()" *ngIf="skillPersonnelFindForm.componentLoaded" (onOkClicked)="skillPersonnelFindFormGridClickOK($event)"></tip-skill-personnel-find-form>
+<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
+<tip-login-id-find-form *ngIf="operatorAssignLoginIdFindForm.componentLoaded" [lang]="lang()" (onOkClicked)="operatorAssignLoginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

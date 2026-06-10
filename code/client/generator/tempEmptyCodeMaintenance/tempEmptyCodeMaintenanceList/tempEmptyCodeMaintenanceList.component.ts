@@ -23,7 +23,6 @@ export class TempEmptyCodeMaintenanceList extends BaseComponentController implem
     tempEmptyCodeMaintenanceListService: TempEmptyCodeMaintenanceListService;
     domain: TempEmptyCodeMaintenanceDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -39,8 +38,6 @@ export class TempEmptyCodeMaintenanceList extends BaseComponentController implem
 
         this.domain = tempEmptyCodeMaintenanceDomain;
         this.angularDataService = tipSharedService.angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {

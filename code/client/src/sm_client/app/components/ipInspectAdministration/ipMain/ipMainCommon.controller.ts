@@ -1,4 +1,4 @@
-
+﻿
 import * as lodash from 'lodash';
 import { IPInspectDetailRequestDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectDetailRequestDTO.model";
 import { IPInspectionResponseDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model";
@@ -20,9 +20,6 @@ export class IpMainCommonController extends BaseComponentController {
     constructor(name: string, private ipMainService: IpMainService, public domain: IpMainDomain, tipSharedService, router: Router) {
 
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
-
-        this.vari = this.angularDataService.returnLanguage();
-    
         this.userData = this.angularDataService.getUser().getUserData();
         this.domain.readOnly = this.userData.menuAccessMap.IPfrmIpRecord121.accessType !== 'E';
         super.activate();
@@ -106,7 +103,7 @@ export class IpMainCommonController extends BaseComponentController {
     }
 
     deleteIP(): void {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+        this.tipSharedService.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteOrReactivateIP();
             }
@@ -240,11 +237,11 @@ export class IpMainCommonController extends BaseComponentController {
                 return;
             } else if (this.domain.inspectDetails.ipRec.inspStatus == "S") {
                 if (this.domain.inspectDetails.ipRec.qtyAccepted > 0 || this.domain.inspectDetails.ipRec.qtyScrap > 0 || this.domain.inspectDetails.ipRec.qtyMrb > 0) {
-                    let warningMessage = this.vari[0].QUANTITY_OPEN_MUST_BE_EQUAL_TO_INSPECTION_QTY;
+                    let warningMessage = this.lang().QUANTITY_OPEN_MUST_BE_EQUAL_TO_INSPECTION_QTY;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 } else if (this.domain.inspectDetails.ipRec.qtyAccepted == 0 && this.domain.inspectDetails.ipRec.qtyScrap == 0 && this.domain.inspectDetails.ipRec.qtyMrb == 0) {
-                    let warningMessage = this.vari[0].REVERSE_TO_W_WARNING;
+                    let warningMessage = this.lang().REVERSE_TO_W_WARNING;
                     this.tipSharedService.messageDialogBoxService.show("REVERSE_TO_W_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.statusChange("W");

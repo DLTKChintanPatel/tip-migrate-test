@@ -23,11 +23,6 @@ export class CustomReuseStrategy implements RouteReuseStrategy {
   }
   
    shouldReuseRoute(future: ActivatedRouteSnapshot, curr: ActivatedRouteSnapshot): boolean {
-      console.log('CustomReuseStrategy.shouldReuseRoute called:', {
-          futureRoute: future.routeConfig?.path,
-          currentRoute: curr.routeConfig?.path
-      });
-      
       // Check for component-specific reload using service
       const futureRoutePath = future?.routeConfig?.path;
       if (futureRoutePath && this.componentReloadService.hasReloadTarget(futureRoutePath)) {

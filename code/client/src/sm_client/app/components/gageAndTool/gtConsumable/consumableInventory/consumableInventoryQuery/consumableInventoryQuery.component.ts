@@ -37,7 +37,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class ConsumableInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     consumableInventoryQueryService: ConsumableInventoryQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ConsumableInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -55,7 +54,6 @@ export class ConsumableInventoryQuery extends BaseComponentController implements
         this.domain = consumableInventoryDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

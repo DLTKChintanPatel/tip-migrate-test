@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, Input, Output, EventEmitter, Inject, OnInit} from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy, input, output, isSignal, WritableSignal } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -12,22 +12,22 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
 import { GenericCodeMaintenanceCommonController } from '../../genericCodeMaintenanceCommon.controller';
 
 @Component({
-	selector: 'tip-code-maintenance-query-button-row',
-	templateUrl: './genericCodeMaintenanceQueryButtonRow.html',
+    selector: 'tip-code-maintenance-query-button-row',
+    templateUrl: './genericCodeMaintenanceQueryButtonRow.html',
     standalone: true,
     imports: [
         CommonModule,
         DxCheckBoxModule,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
-	@Input() lang: Map<string, string>;
-    @Input() showActiveCheckBox: boolean = true;
-    @Input() showChildQueryCheckBox: boolean = true;
-    
-    @Output() onQuery = new EventEmitter();
+    showActiveCheckBox = input<boolean>(true);
+    showChildQueryCheckBox = input<boolean>(true);
+
+    onQuery = output<void>();
 
     constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("genericQueryButtonRowFormView", angularDataService, navigationService, tipSharedService, router);
@@ -39,5 +39,23 @@ export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMa
 
     queryClicked() {
         this.onQuery.emit();
+    }
+
+    // Handle both signal-based and plain object queryData
+    onQueryDataChange(property: string, event: any) {
+        if (isSignal(this.domain.queryData) && typeof (this.domain.queryData as any).update === 'function') {
+            (this.domain.queryData as any).update(q => ({...q, [property]: event.value}));
+        } else {
+            this.domain.queryData[property] = event.value;
+        }
+    }
+
+    // Get queryData value - handles both signals and plain objects
+    getQueryDataValue(property: string): any {
+        if (isSignal(this.domain.queryData)) {
+            return this.domain.queryData()[property];
+        } else {
+            return this.domain.queryData[property];
+        }
     }
 }

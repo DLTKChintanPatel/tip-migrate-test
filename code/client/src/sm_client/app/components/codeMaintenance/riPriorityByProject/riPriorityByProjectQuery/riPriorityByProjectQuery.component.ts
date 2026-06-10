@@ -32,7 +32,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 export class RiPriorityByProjectQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByProjectQueryService: RiPriorityByProjectQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RiPriorityByProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -50,7 +49,6 @@ export class RiPriorityByProjectQuery extends BaseComponentController implements
         this.domain = riPriorityByProjectDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
         this.projectMRUValues = this.angularDataService.getMRUList('projectMRU');
 
     }
@@ -86,7 +84,7 @@ export class RiPriorityByProjectQuery extends BaseComponentController implements
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'riPriorityList: ', data );
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let modifiedData = data.riPriorityList.map(row => {

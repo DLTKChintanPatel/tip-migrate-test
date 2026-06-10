@@ -1,4 +1,5 @@
 import { Router } from '@angular/router';
+import { signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import * as lodash from 'lodash';
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
@@ -8,64 +9,85 @@ import { WorkInstructionDomain } from "./workInstruction.domain"
 import { map } from 'rxjs/operators';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { WoOpStepResultTextDTO } from 'src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model';
+import { workInstructionService } from './workInstruction.service';
+import { NotificationService } from "../../common/notification/notification.service";
 
 export class WorkInstructionCommonController extends  BaseComponentController  {
 
+    refreshDataSource = signal<number>(0);
     pnData: GItemMaster;
     pnQueryRouteCode: string;
+    private currentSubscribedWorkOrder: string; // Track current WebSocket subscription for cleanup
 
     //@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
 
-    constructor(name: string, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router) {
+    constructor(public name: string, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public workInstructionService: workInstructionService, public notificationService: NotificationService, protected router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
-        this.activate();
     }
     
     navigateToListTab () {
+        // Only block if currently on step order/work instruction page with unsaved changes
+        const currentState = this.tipSharedService.navigationService.getCurrentState().name;
+        const isOnStepOrderPage = currentState.includes('workordersteprelation') ||
+                                  currentState.includes('workinstructionsteprelation');
+
+        if (isOnStepOrderPage && this.isStepOrderOrSpecificInstructionsDirty()) return;
+
         this.navigate(['/app/workinstruction/workinstructionlist'], {});
     }
 
     setHeader () {
         // this.domain.workInstructions.header = {};
-        switch ( this.domain.workInstructions.queryType ) {
+        switch ( this.domain.workInstructions().queryType ) {
             case "routing":
-                if ( this.domain.workInstructions.selectedRouting ) {
-                    this.domain.workInstructions.header.routeCode = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.routeCode);
-                    this.domain.workInstructions.header.partRevision = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.partRevision);
-                    this.domain.workInstructions.header.partNumber = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.partNumber);
-                    this.domain.workInstructions.header.routingNumber = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.routeNumber);
-                    this.domain.workInstructions.header.routingSequenceId = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.routingSequenceId);
+                if ( this.domain.workInstructions().selectedRouting ) {
+                    this.domain.workInstructions.update(wi => {
+                        wi.header.routeCode = lodash.cloneDeep(wi.selectedRouting.routeCode);
+                        wi.header.partRevision = lodash.cloneDeep(wi.selectedRouting.partRevision);
+                        wi.header.partNumber = lodash.cloneDeep(wi.selectedRouting.partNumber);
+                        wi.header.routingNumber = lodash.cloneDeep(wi.selectedRouting.routeNumber);
+                        wi.header.routingSequenceId = lodash.cloneDeep(wi.selectedRouting.routingSequenceId);
+                        return wi;
+                    });
                 }
                 break;
             case "workOrder":
-                if ( this.domain.workInstructions.selectedWo ) {
+                if ( this.domain.workInstructions().selectedWo ) {
                     this.populateHeaderForWorkOrderType();
-                    this.domain.planningApprovalType = this.domain.workInstructions.selectedWo.woPlanningApprovalType ? lodash.cloneDeep(this.domain.workInstructions.selectedWo.woPlanningApprovalType) : lodash.cloneDeep(this.domain.workInstructions.selectedWo.planningApprovalType);
+                    this.domain.planningApprovalType.set(this.domain.workInstructions().selectedWo.woPlanningApprovalType ? lodash.cloneDeep(this.domain.workInstructions().selectedWo.woPlanningApprovalType) : lodash.cloneDeep(this.domain.workInstructions().selectedWo.planningApprovalType));
                 }
                 break;
-            default: //, TODO: Fix hlog usage - $log.info( "We somehow have not picked a queryType.");
+            default:
                 break;
         }
     }
 
     populateHeaderForWorkOrderType() {
-        this.domain.workInstructions.header.workOrder = lodash.cloneDeep(this.domain.workInstructions.selectedWo.workOrder);
-        this.domain.workInstructions.header.partNumber = lodash.cloneDeep(this.domain.workInstructions.selectedWo.partNumber);
-        this.domain.workInstructions.header.partRevision = lodash.cloneDeep(this.domain.workInstructions.selectedWo.partRevision);
-        this.domain.workInstructions.header.planNumber = lodash.cloneDeep(this.domain.workInstructions.selectedWo.planNumber);
-        this.domain.workInstructions.header.planRevision = lodash.cloneDeep(this.domain.workInstructions.selectedWo.planRevision);
-        this.domain.workInstructions.header.approvalStatus = lodash.cloneDeep(this.domain.workInstructions.selectedWo.planApprovalStatus);
-        this.domain.workInstructions.header.changeEventNum = lodash.cloneDeep(this.domain.workInstructions.selectedWo.changeEventNum);
-        this.domain.workInstructions.header.holdStepOrder = lodash.cloneDeep(this.domain.workInstructions.selectedWo.holdStepOrder);
-        this.domain.workInstructions.header.holdStepOrderSub = lodash.cloneDeep(this.domain.workInstructions.selectedWo.holdStepOrderSub);
+        this.domain.workInstructions.update(wi => {
+            wi.header.workOrder = lodash.cloneDeep(wi.selectedWo.workOrder);
+            wi.header.partNumber = lodash.cloneDeep(wi.selectedWo.partNumber);
+            wi.header.partRevision = lodash.cloneDeep(wi.selectedWo.partRevision);
+            wi.header.planNumber = lodash.cloneDeep(wi.selectedWo.planNumber);
+            wi.header.planRevision = lodash.cloneDeep(wi.selectedWo.planRevision);
+            wi.header.approvalStatus = lodash.cloneDeep(wi.selectedWo.planApprovalStatus);
+            wi.header.changeEventNum = lodash.cloneDeep(wi.selectedWo.changeEventNum);
+            wi.header.holdStepOrder = lodash.cloneDeep(wi.selectedWo.holdStepOrder);
+            wi.header.holdStepOrderSub = lodash.cloneDeep(wi.selectedWo.holdStepOrderSub);
+            return wi;
+        });
         this.populateChangeComments();
     }
 
     populateChangeComments(): void {
-        this.domain.workInstructions.header.changeCommentsMtsn = lodash.cloneDeep(this.domain.workInstructions.selectedWo.changeCommentsMtsn);
-        this.domain.workInstructions.header.attachGrpChangeComments = lodash.cloneDeep(this.domain.workInstructions.selectedWo.attachGrpChangeComments);
-        this.updateChangeCommentsAttachSettings(this.domain.workInstructions.header.attachGrpChangeComments);
+        this.domain.workInstructions.update(wi => {
+            wi.header.changeCommentsMtsn = lodash.cloneDeep(wi.selectedWo.changeCommentsMtsn);
+            wi.header.attachGrpChangeComments = lodash.cloneDeep(wi.selectedWo.attachGrpChangeComments);
+            return wi;
+        });
+        this.updateChangeCommentsAttachSettings(this.domain.workInstructions().header.attachGrpChangeComments);
+        this.updateChangeCommentsViewOnlyState();
         this.loadChangeComments();
     }
 
@@ -73,14 +95,14 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         if (this.tipSharedService.navigationService.getCurrentState().name.includes('/app/workinstruction/workinstructionquery')) {
             return false;
         }
-        if (this.domain.workInstructions.queryType == 'routing') {
-            if (this.domain.workInstructions.selectedRouting && this.domain.workInstructions.selectedRouting.planNumber) {
+        if (this.domain.workInstructions().queryType == 'routing') {
+            if (this.domain.workInstructions().selectedRouting && this.domain.workInstructions().selectedRouting.planNumber) {
                 return true;
             } else {
                 return false;
             }
         } else {
-            if (this.domain.workInstructions.selectedWo) {
+            if (this.domain.workInstructions().selectedWo) {
                 return true;
             } else {
                 return false;
@@ -89,7 +111,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     openPartNumberFindForm (routeCode, pnData) {
-        if ( this.domain.workInstructions.queryType == 'routing' ) {
+        if ( this.domain.workInstructions().queryType == 'routing' ) {
             this.pnData = {};
             if (routeCode) {
                 this.pnQueryRouteCode = routeCode;
@@ -100,19 +122,22 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     setWorkOrderApprovalStatus(status) {
-        this.domain.workInstructions.header.approvalStatus = status;
-        // if (status === "NEW") {
-        //     this.domain.planningApprovalType = "TEST";
-        // }
-        if (this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0) {
-            this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex].planApprovalStatus =  status;
-            this.domain.workInstructions.selectedWo.planApprovalStatus =  status;
-        }
+        this.domain.workInstructions.update(wi => {
+            wi.header.approvalStatus = status;
+            // if (status === "NEW") {
+            //     this.domain.planningApprovalType = "TEST";
+            // }
+            if (wi.workOrderList && wi.workOrderList.length > 0) {
+                wi.workOrderList[wi.selectedWoIndex].planApprovalStatus =  status;
+                wi.selectedWo.planApprovalStatus =  status;
+            }
+            return { ...wi };
+        });
     }
 
     isOperationStepOnHold(operationStep) {
-        let holdStepOrder = lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", null);
-        let holdStepOrderSub = lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrderSub", null);
+        let holdStepOrder = lodash.get(this.domain.workInstructions(), "selectedWo.holdStepOrder", null);
+        let holdStepOrderSub = lodash.get(this.domain.workInstructions(), "selectedWo.holdStepOrderSub", null);
         return holdStepOrder != null &&
             holdStepOrderSub != null &&
             operationStep &&
@@ -122,19 +147,29 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     hasChangeEventParent() {
-        return this.domain.workInstructions &&
-               this.domain.workInstructions.selectedWo &&
-               !isNullOrEmpty(this.domain.workInstructions.selectedWo.changeEventParentWorkOrder);
+        return this.domain.workInstructions() &&
+               this.domain.workInstructions().selectedWo &&
+               !isNullOrEmpty(this.domain.workInstructions().selectedWo.changeEventParentWorkOrder);
     }
 
     clearSpecificInstructionDomain () {
-        this.domain.workInstructions.recordEdited = false;
-        this.domain.workInstructions.specificInstructionsIndex = 0;
-        this.domain.workInstructions.specificInstructionList = [];
-        this.domain.workInstructions.specificInstructions = {};
-        this.domain.workInstructions.specificInstructionsHeader = {};
-        this.domain.workInstructions.specificInstructionsText = "";
-        this.domain.workInstructions.specificInstructionsHeaderText = "";
+        this.domain.recordEdited.set(false);
+        this.domain.workInstructions.update(wi => {
+            wi.specificInstructionsIndex = 0;
+            wi.specificInstructionList = [];
+            wi.specificInstructions = {};
+            wi.specificInstructionsHeader = {};
+            wi.specificInstructionsText = "";
+            wi.specificInstructionsHeaderText = "";
+            wi.recordEdited = false;
+            wi.textEdited = false;
+            return wi;
+        });
+    }
+
+    protected showWorkInstructionWarning(message: string): void {
+        this.warningMessage = message;
+        showModal('#generalWorkInstructionWarningModal');
     }
 
     getSpecificInstructionList(selectedOpStep: WoOpStepResultTextDTO): void {
@@ -143,7 +178,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             this.proceedToNavigation();
             return;
         }
-        let selectedRecord = this.domain.workInstructions.header;
+        let selectedRecord = this.domain.workInstructions().header;
         let params = {
             "businessUnit":     this.userData.businessUnit,
             "operationCode":    selectedOpStep.operationCode,
@@ -156,27 +191,31 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             "routeNumber":      selectedRecord.routingNumber,
             'planNumber':       selectedOpStep ? selectedOpStep.planNumber : null,
             'planRevision':     selectedOpStep ? selectedOpStep.planRevision : null,
-            'manageByRoute':    this.domain.workInstructions.queryType == 'routing' ? true : false,
+            'manageByRoute':    this.domain.workInstructions().queryType == 'routing' ? true : false,
             'opcodeRevision':   selectedOpStep.opcodeRevision,
             'goperationHistPk': selectedOpStep.goperationHistPk
 
         };
         this.angularDataService.getWorkInstructionList( params ).pipe(map(response => response.body))
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
                 if ( data?.message ) {
-                    this.warningMessage = data.message;
-                    showModal( '#generalWorkInstructionWarningModal' );
+                    this.showWorkInstructionWarning(data.message);
                 } else {
-                    this.domain.workInstructions.specificInstructionList = data?.specInstructionList;
-                    if (objectIsEmpty(this.domain.workInstructions.specificInstructionList)
-                        || this.domain.workInstructions.specificInstructionList.length == 0) {
-                        if (this.domain.workInstructions.queryType == 'routing') {
+                    this.domain.workInstructions.update(wi => {
+                        wi.specificInstructionList = data?.specInstructionList;
+                        return wi;
+                    });
+                    if (objectIsEmpty(this.domain.workInstructions().specificInstructionList)
+                        || this.domain.workInstructions().specificInstructionList.length == 0) {
+                        if (this.domain.workInstructions().queryType == 'routing') {
                             params.routeCode = null;
                             params.routeNumber = null;
                             this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body))
                                 .subscribe(data2 => {
-                                    this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
+                                    this.domain.workInstructions.update(wi => {
+                                        wi.specificInstructionList = data2.specInstructionList;
+                                        return wi;
+                                    });
                                     this.proceedToNavigation();
                                 });
                         } else {
@@ -185,7 +224,10 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                             params.routeNumber = selectedRecord.templateRouteNumberUsed;
                             this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body))
                                 .subscribe(data2 => {
-                                    this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
+                                    this.domain.workInstructions.update(wi => {
+                                        wi.specificInstructionList = data2.specInstructionList;
+                                        return wi;
+                                    });
                                     this.proceedToNavigation();
                                 });
                         }
@@ -219,7 +261,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("/app/workinstruction/workordersteprelation")) {
             this.navigate(['/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionslist'], {});
         } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("/app/workinstruction/workinstructionlist")) {
-            if (this.domain.workInstructions.queryType == "routing") {
+            if (this.domain.workInstructions().queryType == "routing") {
                 this.navigate(['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionslist'], {});
             } else {
                 this.navigate(['/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionslist'], {});
@@ -230,7 +272,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     handleUpdatedWorkOrders(updatedWorkOrderList) { // this function has also been passed to mass update directive
         if (updatedWorkOrderList) {
             updatedWorkOrderList.forEach(wo => {
-                let woInList = this.domain.workInstructions.workOrderList.find(r => r.workOrder == wo.workOrder);
+                let woInList = this.domain.workInstructions().workOrderList.find(r => r.workOrder == wo.workOrder);
                 this.updateWorkOrderData(woInList, wo);
             });
         }
@@ -247,8 +289,8 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     setWorkOrderMaxStepAndSubStep(opStepsList) {
-        this.domain.woMaxStepOrder = 0;
-        this.domain.woMaxStepOrderSub = 0;
+        this.domain.woMaxStepOrder.set(0);
+        this.domain.woMaxStepOrderSub.set(0);
         if (opStepsList && opStepsList.length > 0) {
             let tmpOpStepsList = lodash.cloneDeep(opStepsList);
             tmpOpStepsList.sort((a, b) => {
@@ -260,8 +302,8 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             });
             let opStep = tmpOpStepsList.find(item => item.operationStatus != 'W' && item.operationStatus != 'A');
             if (opStep) {
-                this.domain.woMaxStepOrder = opStep.stepOrder;
-                this.domain.woMaxStepOrderSub = opStep.stepOrderSub;
+                this.domain.woMaxStepOrder.set(opStep.stepOrder);
+                this.domain.woMaxStepOrderSub.set(opStep.stepOrderSub);
             }
         }
     }
@@ -276,13 +318,14 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     
             this.angularDataService.getWoOpStepRel( params ).pipe(map(response => response.body))
                 .subscribe( data => {
-                    // TODO: Fix hlog usage - $log.info( 'operationList: ', data );
                     if ( data.message ) {
-                        this.warningMessage = data.message;
-                        showModal( '#generalWorkInstructionWarningModal' );
+                        this.showWorkInstructionWarning(data.message);
                         reject(false);
                     } else {
-                        this.domain.workInstructions.opListGridData = data.woOpStepList;
+                        this.domain.workInstructions.update(wi => {
+                            wi.opListGridData = data.woOpStepList;
+                            return wi;
+                        });
                         this.domain.dispatchEvent("OP_STEP_LIST_CHANGED", fromChangeEvent ? fromChangeEvent : false);
                         resolve(true);
                     }
@@ -300,12 +343,13 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         };
         this.angularDataService.getWorkinstructionListForWorkOrder( params ).pipe(map(response => response.body))
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
                 if ( data.message ) {
-                    this.warningMessage = data.message;
-                    showModal( '#generalWorkInstructionWarningModal' );
+                    this.showWorkInstructionWarning(data.message);
                 } else {
-                    this.domain.workInstructions.specificInstructionList = data.specInstructionList;
+                    this.domain.workInstructions.update(wi => {
+                        wi.specificInstructionList = data.specInstructionList;
+                        return wi;
+                    });
                 }
             } );
     }
@@ -325,14 +369,15 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             };
             this.angularDataService.getRoutingStepRelation(params)
                 .subscribe( data => {
-                    // TODO: Fix hlog usage - $log.info( 'routingStep: ', data );
                     if ( data.message ) {
-                        this.warningMessage = data.message;
-                        showModal( '#generalWorkInstructionWarningModal' );
+                        this.showWorkInstructionWarning(data.message);
                         reject();
                     } else {
-                        this.domain.workInstructions.opListGridData = data.operationSteps;
-                        this.domain.workInstructions.header.routingNumber = data.gRouteCode ? data.gRouteCode.routeNumber : null;
+                        this.domain.workInstructions.update(wi => {
+                            wi.opListGridData = data.operationSteps;
+                            wi.header.routingNumber = data.gRouteCode ? data.gRouteCode.routeNumber : null;
+                            return wi;
+                        });
                         resolve();
                     }
                 } );
@@ -341,9 +386,12 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     loadChangeComments(): void {
-        let mtsn = this.domain.workInstructions.header.changeCommentsMtsn;
+        let mtsn = this.domain.workInstructions().header.changeCommentsMtsn;
         if(!mtsn) {
-            this.domain.workInstructions.header.changeCommentsText = "";
+            this.domain.workInstructions.update(wi => {
+                wi.header.changeCommentsText = "";
+                return wi;
+            });
             return;
         }
         let changeCommentsMemoReqDto: MemoRequestDTO = {
@@ -355,34 +403,53 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         this.angularDataService.getMemoText(changeCommentsMemoReqDto).pipe(map(response => response.body))
             .subscribe(data => {
                 if(data.text) {
-                    this.domain.workInstructions.header.changeCommentsText = lodash.cloneDeep(data.text);
-                    this.domain.workInstructions.selectedWo.changeCommentsText = lodash.cloneDeep(data.text);
+                    this.domain.workInstructions.update(wi => {
+                        wi.header.changeCommentsText = lodash.cloneDeep(data.text);
+                        wi.selectedWo.changeCommentsText = lodash.cloneDeep(data.text);
+                        return wi;
+                    });
                 } else {
-                    this.domain.workInstructions.header.changeCommentsText = "";
-                    this.domain.workInstructions.selectedWo.changeCommentsText = "";
+                    this.domain.workInstructions.update(wi => {
+                        wi.header.changeCommentsText = "";
+                        wi.selectedWo.changeCommentsText = "";
+                        return wi;
+                    });
                 }
             });
     }
 
     updateChangeCommentsAttachSettings(attachGrp: number) {
-        this.domain.changeCommentsAttachSettings.attachmentGrp = attachGrp ? attachGrp : 0;
+        // Return a new object reference so child input signals re-evaluate.
+        this.domain.changeCommentsAttachSettings.update(settings => ({
+            ...settings,
+            attachmentGrp: attachGrp ? attachGrp : 0
+        }));
+    }
+
+    updateChangeCommentsViewOnlyState() {
+        if(this.domain.changeCommentsAttachSettings()) {
+            const isDisabled = this.domain.screenIsViewOnly() || this.domain.workInstructions().selectedWo.planApprovalStatus !== "NEW";
+            // Return a new object reference so child input signals re-evaluate.
+            this.domain.changeCommentsAttachSettings.update(settings => ({
+                ...settings,
+                isViewOnly: isDisabled
+            }));
+        }
     }
 
     isChangeCommentsDisabled(): boolean {
-        let isDisabled: boolean = this.domain.screenIsViewOnly || this.domain.workInstructions.selectedWo.planApprovalStatus !== "NEW";
-        if(this.domain.changeCommentsAttachSettings) {
-            this.domain.changeCommentsAttachSettings.isViewOnly = isDisabled;
-        }
-        return isDisabled;
+        return this.domain.screenIsViewOnly() ||
+               this.domain.workInstructions().selectedWo.planApprovalStatus !== "NEW" ||
+               this.domain.wiLockState.lockedByOther === true;
     }
 
     prevRecord() {
-        let index = (this.domain.workInstructions.queryType == 'workOrder') ? this.domain.workInstructions.selectedWoIndex : this.domain.workInstructions.selectedRoutingIndex;         
+        let index = (this.domain.workInstructions().queryType == 'workOrder') ? this.domain.workInstructions().selectedWoIndex : this.domain.workInstructions().selectedRoutingIndex;
         this.setCurrentRecord(index - 1);
     }
 
     nextRecord() {
-        let index = (this.domain.workInstructions.queryType == 'workOrder') ? this.domain.workInstructions.selectedWoIndex : this.domain.workInstructions.selectedRoutingIndex;         
+        let index = (this.domain.workInstructions().queryType == 'workOrder') ? this.domain.workInstructions().selectedWoIndex : this.domain.workInstructions().selectedRoutingIndex;
         this.setCurrentRecord(index + 1);
     }
 
@@ -391,28 +458,41 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     lastRecord() {
-        let index = (this.domain.workInstructions.queryType == 'workOrder') ? this.domain.woListGridData.length - 1 
-            : this.domain.routeListGridData.length - 1;         
+        let index = (this.domain.workInstructions().queryType == 'workOrder') ? this.domain.woListGridData().length - 1
+            : this.domain.routeListGridData().length - 1;
         this.setCurrentRecord(index);
     }
 
     setCurrentRecord(index: number) {
         index = (index < 0) ? 0 : index;
         let isRecordChanged = false;
-        if (this.domain.workInstructions.queryType == 'workOrder' && this.domain.woListGridData && this.domain.woListGridData.length > 1) {
-            index = (index > this.domain.woListGridData.length - 1) ? this.domain.woListGridData.length - 1 : index;                
-            this.domain.workInstructions.selectedWoIndex = index;
-            this.domain.workInstructions.selectedWo = this.domain.woListGridData[this.domain.workInstructions.selectedWoIndex];
+        if (this.domain.workInstructions().queryType == 'workOrder' && this.domain.woListGridData() && this.domain.woListGridData().length > 1) {
+            index = (index > this.domain.woListGridData().length - 1) ? this.domain.woListGridData().length - 1 : index;
+            this.domain.workInstructions.update(wi => {
+                wi.selectedWoIndex = index;
+                wi.selectedWo = this.domain.woListGridData()[index];
+                return { ...wi };
+            });
             isRecordChanged = true;
-        } else if (this.domain.workInstructions.queryType == 'routing' && this.domain.routeListGridData && this.domain.routeListGridData.length > 1) {
-            index = (index > this.domain.routeListGridData.length - 1) ? this.domain.routeListGridData.length - 1 : index;
-            this.domain.workInstructions.selectedRoutingIndex = index;
-            this.domain.workInstructions.selectedRouting = this.domain.routeListGridData[this.domain.workInstructions.selectedRoutingIndex];
+        } else if (this.domain.workInstructions().queryType == 'routing' && this.domain.routeListGridData() && this.domain.routeListGridData().length > 1) {
+            index = (index > this.domain.routeListGridData().length - 1) ? this.domain.routeListGridData().length - 1 : index;
+            this.domain.workInstructions.update(wi => {
+                wi.selectedRoutingIndex = index;
+                wi.selectedRouting = this.domain.routeListGridData()[wi.selectedRoutingIndex];
+                return { ...wi };
+            });
             isRecordChanged = true;
         }
         if (isRecordChanged) {
             this.setHeader();
-            this.domain.workInstructions.disallowApprove = !this.allowApprovalTab();
+            this.domain.workInstructions.update(wi => {
+                wi.disallowApprove = !this.allowApprovalTab();
+                return { ...wi };
+            });
+            this.performSINavigationLockSequence();
+            if (this.domain.workInstructions().queryType == 'workOrder' && this.domain.workInstructions().selectedWo?.workOrder) {
+                this.performNavigationLockSequence(this.domain.workInstructions().selectedWo.workOrder);
+            }
             this.domain.dispatchEvent("UPDATE_WORK_ORDER_SELECTION");
             this.domain.dispatchEvent("WO_RECORD_CHANGED", true);
             this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
@@ -421,26 +501,429 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
 
     allowPrev() {
         let result = false;
-        if (this.domain.workInstructions.queryType == 'workOrder') {
-            result = this.domain.workInstructions.selectedWoIndex > 0;
-        } else if (this.domain.workInstructions.queryType == 'routing') {
-            result = this.domain.workInstructions.selectedRoutingIndex > 0;
+        if (this.domain.workInstructions().queryType == 'workOrder') {
+            result = this.domain.workInstructions().selectedWoIndex > 0;
+        } else if (this.domain.workInstructions().queryType == 'routing') {
+            result = this.domain.workInstructions().selectedRoutingIndex > 0;
         }
         return result;
     }
 
     allowNext() {
         let result = false;
-        if (this.domain.workInstructions.queryType == 'workOrder') {
-            if ( this.domain.woListGridData ) {
-                result = (this.domain.workInstructions.selectedWoIndex < (this.domain.woListGridData.length - 1) ? true : false);
+        if (this.domain.workInstructions().queryType == 'workOrder') {
+            if ( this.domain.woListGridData() ) {
+                result = (this.domain.workInstructions().selectedWoIndex < (this.domain.woListGridData().length - 1) ? true : false);
             }
-        } else if (this.domain.workInstructions.queryType == 'routing') {
-            if ( this.domain.workInstructions.routingList ) {
-                result = (this.domain.workInstructions.selectedRoutingIndex < (this.domain.workInstructions.routingList.length - 1) ? true : false);
+        } else if (this.domain.workInstructions().queryType == 'routing') {
+            if ( this.domain.workInstructions().routingList ) {
+                result = (this.domain.workInstructions().selectedRoutingIndex < (this.domain.workInstructions().routingList.length - 1) ? true : false);
             }
         }
         return result;
-    } 
-   
+    }
+
+    hasWorkOrderLock(): boolean {
+      return this.domain.wiLockState.pendingSaveCount > 0;
+  }
+
+  isStepOrderOrSpecificInstructionsDirty(): boolean {
+      if (this.domain.wiLockState.isStepOrderDirty) {
+          this.tipSharedService.messageDialogBoxService.show(
+              this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"),
+              this.enums.MESSAGE_DIALOG_BOX.OK
+          );
+          return true; // Blocked
+      }
+      return false; // Not blocked
+  }
+
+  override hasUnsavedChanges(): boolean {
+      return this.hasWorkOrderLock();
+  }
+
+  override unlockRecordsOnExit(): void {
+          this.unlockAndResetState(undefined, true);
+  }
+
+  private setLockState(workOrder: string, lockedByOther: boolean): void {
+      this.domain.wiLockState.lockedWorkOrder = workOrder;
+      this.domain.wiLockState.lockedByOther = lockedByOther;
+  }
+
+  private setLockStateWithMessage(lockStatusData: any, workOrder: string, lockedByOther: boolean): void {
+      this.domain.wiLockState.recordLockStatusMessage = this.generateRecordLockInfoMessage(lockStatusData);
+      this.setLockState(workOrder, lockedByOther);
+
+      const woForCache = this.domain.workInstructions().selectedWo?.workOrder;
+
+      if (lockedByOther && woForCache && !this.domain.wiLockState.lockedWorkOrdersByOthers.includes(woForCache)) {
+          this.domain.wiLockState.lockedWorkOrdersByOthers.push(woForCache);
+      }
+  }
+
+  private clearLockState(): void {
+      this.domain.wiLockState.lockedWorkOrder = '';
+      this.domain.wiLockState.lockedByOther = false;
+      this.domain.wiLockState.recordLockStatusMessage = '';
+  }
+
+  clearLockedWorkOrdersCache(): void {
+      this.domain.wiLockState.lockedWorkOrdersByOthers = [];
+      this.domain.wiSpecInstLockState.lockedWorkOrdersByOthers = [];
+  }
+
+  private buildLockParams(workOrder: string): any {
+      const params = {
+          "businessUnit": this.userData.businessUnit,
+          "loginId": this.userData.loginId,
+          "lockSN": 0,
+          "lockValue": workOrder,
+          "moduleCode": this.domain.wiLockModuleCode
+      };
+      return params;
+  }
+
+  private performNavigationLockSequence(newWorkOrder: string): void {
+      const previousWO = this.domain.wiLockState.lastWorkOrder;
+      if (previousWO && previousWO !== newWorkOrder) {
+          this.unlockAndResetState(previousWO);
+      }
+
+      this.unsubscribeFromTopic(this.domain.wiLockModuleCode + previousWO + this.userData.businessUnit);
+      this.clearLockState();
+
+      if (newWorkOrder) {
+          const isInLockedCache = this.domain.wiLockState.lockedWorkOrdersByOthers.includes(newWorkOrder);
+
+          if (isInLockedCache) {
+              this.domain.wiLockState.lockedWorkOrder = newWorkOrder;
+              this.domain.wiLockState.lockedByOther = true;
+              this.domain.wiLockState.recordLockStatusMessage = 'This record is locked by another user.';
+              if (this.notificationService) {
+                  const topic = this.domain.wiLockModuleCode + newWorkOrder + this.userData.businessUnit;
+                  this.manageSubscription(topic, this, this.domain.topicSubscribers, this.notificationService);
+              }
+          } else {
+              this.checkWorkInstructionLockStatus(newWorkOrder);
+          }
+      }
+      this.domain.wiLockState.lastWorkOrder = newWorkOrder;
+  }
+
+  private async fetchWorkInstructionLockStatus(workOrder: string): Promise<any> {
+      const response = await this.angularDataService.recordLockStatusWithValue(this.buildLockParams(workOrder)).toPromise();
+      return response?.body;
+  }
+
+  acquireLockAndMarkDirty(
+      sectionName: string,
+      dirtyFlagGetter: () => boolean,
+      dirtyFlagSetter: (value: boolean) => void,
+      isDisabled: boolean | (() => boolean),
+      onPrepare?: () => void
+  ): void {
+    const workOrder = this.domain.workInstructions().selectedWo?.workOrder;
+    const disabled = typeof isDisabled === 'function' ? isDisabled() : isDisabled;
+
+      if (dirtyFlagGetter() === true ||
+      this.domain.screenIsViewOnly() ||
+      !workOrder ||
+      disabled ||
+          (this.domain.wiLockState.pendingSaveCount === 0 && this.hasWorkOrderLock())) {
+          return;
+      }
+
+      if (this.domain.wiLockState.pendingSaveCount === 0) {
+
+          this.lockWorkInstruction(workOrder).then(
+              lockStatus => {
+                  if (lockStatus && lockStatus.lockedBy === this.userData.loginId && lockStatus.lockedInOtherSession !== 'T') {
+                      if (onPrepare) {onPrepare();}
+                      if (!dirtyFlagGetter()) {
+                          this.domain.wiLockState.pendingSaveCount++;
+                      }
+                      dirtyFlagSetter(true);
+                  }
+              },
+              error => {
+                  console.error(`Error acquiring lock for ${sectionName}:`, error);
+              }
+          );
+      } else {
+          if (onPrepare) {onPrepare();}
+          if (!dirtyFlagGetter()) {
+              this.domain.wiLockState.pendingSaveCount++;
+          }
+          dirtyFlagSetter(true);
+      }
+  }
+
+  releaseLockAndMarkClean(
+      _sectionName: string,
+      dirtyFlagGetter: () => boolean,
+      dirtyFlagSetter: (value: boolean) => void,
+      onCleanup?: () => void
+  ): void {
+      if (dirtyFlagGetter() && this.domain.wiLockState.pendingSaveCount > 0) {
+          this.domain.wiLockState.pendingSaveCount--;
+          if (this.domain.wiLockState.pendingSaveCount === 0) {
+              this.unlockAndResetState();
+          }
+      }
+      dirtyFlagSetter(false);
+      if (onCleanup) {onCleanup();}
+  }
+
+  lockWorkInstruction(workOrder: string): Promise<any> {
+
+      if (workOrder && workOrder !== '') {
+          return this.angularDataService.lockRecordWithValue(this.buildLockParams(workOrder)).toPromise().then(response => {
+              const data = response?.body || response;
+              if (data) {
+                  if (data.success && !data.lockStatus) {
+                      data.lockStatus = {
+                          lockedBy: this.userData.loginId,
+                          lockedInOtherSession: 'F',
+                          isLocked: true,
+                          lockSn: workOrder,
+                          moduleCode: 'WI'
+                      };
+                  }
+
+                  if (data.lockStatus) {
+                      const lockedByOther = data.lockStatus.lockedBy != this.userData.loginId || data.lockStatus.lockedInOtherSession === 'T';
+                      const woToSet = (data.lockStatus.lockedBy == this.userData.loginId && data.lockStatus.lockedInOtherSession !== 'T') ? workOrder : '';
+
+                      this.setLockStateWithMessage(data.lockStatus, woToSet, lockedByOther);
+
+                      if (data.lockStatus.lockedBy == this.userData.loginId && data.lockStatus.lockedInOtherSession === 'T') {
+                          this.tipSharedService.messageDialogBoxService.show(
+                              this.domain.wiLockState.recordLockStatusMessage,
+                              this.enums.MESSAGE_DIALOG_BOX.OK
+                          );
+                      }
+
+                      return data.lockStatus;
+                  }
+              }
+              return null;
+          });
+      }
+      return Promise.resolve(null);
+  }
+
+
+    convertDatesForServer(elem: any): any {
+        let newElem = lodash.cloneDeep(elem);
+        if (newElem.adddate) { newElem.adddate = dateToFrmtDate(newElem.adddate); }
+        if (newElem.jobdate) { newElem.jobdate = dateToFrmtDate(newElem.jobdate); }
+        if (newElem.schCompleteDate) { newElem.schCompleteDate = dateToFrmtDate(newElem.schCompleteDate); }
+        if (newElem.configEffDate) { newElem.configEffDate = dateToFrmtDate(newElem.configEffDate); }
+        if (newElem.dateModifiedRouting) { newElem.dateModifiedRouting = dateToFrmtDate(newElem.dateModifiedRouting); }
+        if (newElem.hostLastImportDate) { newElem.hostLastImportDate = dateToFrmtDate(newElem.hostLastImportDate); }
+        return newElem;
+    }
+
+  unlockAndResetState(workOrder?: string, cleanup?: boolean): void {
+      let woToUnlock = workOrder || this.domain.workInstructions().selectedWo?.workOrder;
+
+      if (!woToUnlock || woToUnlock == '' || this.domain.wiLockState.lockedWorkOrder == '') {
+          return;
+      }
+
+          this.domain.wiLockState.pendingSaveCount = 0;
+
+          this.domain.dispatchEvent("RESET_ALL_DIRTY_FLAGS");
+
+          this.angularDataService.unLockRecord(this.buildLockParams(woToUnlock), cleanup).subscribe(
+              () => {},
+              (error) => {
+                  console.error('Failed to unlock WI record:', woToUnlock, error);
+              }
+          );
+          if (!this.domain.wiLockState.lockedByOther) {
+              this.clearLockState();
+          }
+
+          if (this.currentSubscribedWorkOrder === woToUnlock) {
+              const topic = this.domain.wiLockModuleCode + woToUnlock + this.userData.businessUnit;
+              this.unsubscribeFromTopic(topic);
+              this.currentSubscribedWorkOrder = undefined;
+          }
+
+  }
+
+  private performSINavigationLockSequence(): void {
+      const previousSI = this.domain.wiSpecInstLockState.lastCheckedLockSn;
+
+      if (previousSI && previousSI > 0) {
+          this.unsubscribeFromSpecInstTopic(previousSI);
+
+          const requestBody = {
+              businessUnit: this.userData.businessUnit,
+              loginId: this.userData.loginId,
+              lockSN: previousSI,
+              moduleCode: this.domain.wiSpecInstLockModuleCode
+          };
+
+          this.angularDataService.unLockRecord(requestBody, false).subscribe(
+              () => {},
+              (error) => {
+                  console.error('Failed to unlock SI record during navigation:', previousSI, error);
+              }
+          );
+      }
+
+      this.domain.clearSpecificInstructionLockState(true);
+      this.domain.wiSpecInstLockState.lastCheckedLockSn = this.domain.wiSpecInstLockState.lockedSn;
+  }
+
+  sendNotificationWithValue(lockSN: number, lockValue: string, moduleCode: string): void {
+      const params = {
+          businessUnit: this.userData.businessUnit,
+          loginId: this.userData.loginId,
+          lockSN: lockSN,
+          lockValue: lockValue,
+          moduleCode: moduleCode
+      };
+
+      this.angularDataService.recordNotify(params).subscribe();
+  }
+
+  private cleanupSubscription(topic: string, subscribersArray: any[]): void {
+      if (this.notificationService) {
+          const index = subscribersArray.findIndex(item => item.topic === topic);
+          if (index !== -1) {
+              const subscriber = subscribersArray[index];
+              this.notificationService.unsubscribe(topic, subscriber.scope);
+              subscribersArray.splice(index, 1);
+          }
+      }
+  }
+
+  private unsubscribeFromTopic(topic: string): void {
+      this.cleanupSubscription(topic, this.domain.topicSubscribers);
+  }
+
+  private unsubscribeFromSpecInstTopic(specInstSn: number): void {
+      if (specInstSn > 0) {
+          const topic = this.domain.wiSpecInstLockModuleCode + specInstSn + this.userData.businessUnit;
+          this.cleanupSubscription(topic, this.domain.wiSpecInstTopicSubscribers);
+      }
+  }
+
+  async checkWorkInstructionLockStatus(workOrder: string): Promise<void> {
+
+    if(!workOrder || workOrder == ''){return;}
+
+      if (this.currentSubscribedWorkOrder && this.currentSubscribedWorkOrder !== workOrder) {
+          const oldTopic = this.domain.wiLockModuleCode + this.currentSubscribedWorkOrder + this.userData.businessUnit;
+          this.unsubscribeFromTopic(oldTopic);
+      }
+      this.currentSubscribedWorkOrder = workOrder;
+
+      try {
+          const lockStatus = await this.fetchWorkInstructionLockStatus(workOrder);
+
+          if (lockStatus && lockStatus.isLocked && lockStatus.lockValue === workOrder) {
+              const lockedByOther = lockStatus.lockedBy !== this.userData.loginId || lockStatus.lockedInOtherSession === 'T';
+              const woToSet = (lockStatus.lockedBy === this.userData.loginId && lockStatus.lockedInOtherSession !== 'T') ? workOrder : '';
+              this.setLockStateWithMessage(lockStatus, woToSet, lockedByOther);
+          }
+
+          if (this.notificationService) {
+              const topic = this.domain.wiLockModuleCode + workOrder + this.userData.businessUnit;
+
+              this.manageSubscription(
+                  topic,
+                  this,
+                  this.domain.topicSubscribers,
+                  this.notificationService
+              );
+          }
+
+      } catch (error) {
+          console.error('Error checking lock status:', error);
+      }
+
+  }
+
+  generateRecordLockInfoMessage(lockStatus: any): string {
+      if (!lockStatus || !lockStatus.isLocked) {
+          return '';
+      }
+      const lockedBy = lockStatus.lockedBy || 'Unknown';
+      const lockedByName = lockStatus.lockedByName && lockStatus.lockedByName !== lockStatus.lockedBy && lockStatus.lockedByName !== 'null' && lockStatus.lockedByName !== null ? ` (${lockStatus.lockedByName})` : '';
+      return `Locked by: ${lockedBy}${lockedByName} on ${lockStatus.dateLocked ? new Date(lockStatus.dateLocked).toLocaleString() : ''}`;
+  }
+
+  /**
+   * Verifies lock status before proceeding with critical operation.
+   * Use it with await
+   EG: if (!await this.verifyLockAndProceed()) return;
+   **/
+  async verifyLockAndProceed(): Promise<boolean> {
+      let workOrder = this.domain.workInstructions().selectedWo?.workOrder;
+      if (!workOrder) {
+          return false;
+      }
+      try {
+          const lockStatus = await this.fetchWorkInstructionLockStatus(workOrder);
+          if (lockStatus && lockStatus.isLocked && lockStatus.lockValue === workOrder) {
+              if (lockStatus.lockedBy !== this.userData.loginId || lockStatus.lockedInOtherSession === 'T') {
+                  let message = this.generateRecordLockInfoMessage(lockStatus);
+                  this.tipSharedService.messageDialogBoxService.show(
+                      message,
+                      this.enums.MESSAGE_DIALOG_BOX.OK
+                  );
+                  return false;
+              }
+          }
+
+          return true;
+      } catch (error) {
+          console.error('Error verifying lock status:', error);
+          this.tipSharedService.messageDialogBoxService.show(
+              'Unable to verify lock status. Please try again.',
+              this.enums.MESSAGE_DIALOG_BOX.OK
+          );
+          return false;
+      }
+  }
+
+  onNotificationArrived(data: any): void {
+      const currentWorkOrder = this.domain.workInstructions().selectedWo?.workOrder;
+
+      if (!currentWorkOrder || !data.lockValue || data.lockValue !== currentWorkOrder) {return;}
+
+      if (data.isLocked && data.lockedBy != this.userData.loginId) {
+          const wasAlreadyLocked = this.domain.wiLockState.lockedByOther;
+          this.setLockStateWithMessage(data, '', true);
+          // Prevent duplicate lock modals: if modal exists AND we were already locked, skip
+          const modalRef = this.tipSharedService.messageDialogBoxService.bsModalRef;
+          const isLockModalAlreadyShowing = modalRef && wasAlreadyLocked;
+
+          if (!isLockModalAlreadyShowing) {
+              this.tipSharedService.messageDialogBoxService.show(
+                  this.domain.wiLockState.recordLockStatusMessage,
+                  this.enums.MESSAGE_DIALOG_BOX.OK
+              );
+          }
+
+      } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+
+          this.handleRecordLockForSameUserOnNotificationArrived(data, this.domain.wiLockModuleCode, {
+              "showPromptIfLockedInOtherSession": true,
+              "messageDialogBoxService": this.tipSharedService.messageDialogBoxService,
+              "handleLockInOtherSession": () => {
+                  this.setLockState('', true);
+              },
+              "onClickOkInPrompt": () => {
+              }
+          }, true);
+      }
+
+  }
+
 }

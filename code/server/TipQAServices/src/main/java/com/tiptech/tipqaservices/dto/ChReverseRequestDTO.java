@@ -12,6 +12,7 @@ public class ChReverseRequestDTO extends ChBaseDTO {
 
     private String newChStatus;
     private String comments;
+    private Boolean clearEvaluationData;
 
     public String getNewChStatus() {
         return newChStatus;
@@ -28,6 +29,14 @@ public class ChReverseRequestDTO extends ChBaseDTO {
     public void setComments(String comments) {
         this.comments = comments;
     }
-    
-    
+
+    public Boolean getClearEvaluationData() {
+        return clearEvaluationData;
+    }
+
+    public void setClearEvaluationData(Boolean clearEvaluationData) {
+        this.clearEvaluationData = clearEvaluationData;
+    }
+
+
 }

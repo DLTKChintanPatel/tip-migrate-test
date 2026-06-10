@@ -1,5 +1,5 @@
 import $log from 'hlog';
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild, OnDestroy, input} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
@@ -20,7 +20,7 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 export class FindFormComponent implements AfterViewInit, OnDestroy {
 
 	@Input() modalTitle: string;
-	@Input() lang: Map<string, string>;
+	lang = input<Map<string, string>>();
 	@Input() ignoreDrag: boolean = false;
 	@Input() ignoreResize: boolean = false;
 	@Input() additionalTab: boolean = false;
@@ -90,9 +90,9 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 			});
 		}
         $(this.findFormElement.nativeElement).on('show.bs.modal', function () {
-            $(this).find('.modal-body').css({
-                'max-height': '100%'
-            });
+			$(this).find('.modal-body').css({
+				'max-height': '100%'
+			});
         });
 	}
 
@@ -127,7 +127,7 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 		this.findFormService.setGridInstance(gridInstance);
 		this.findFormService.setSelectionKey(rowSelectionKey ?? "");
 		this.additionalTabGridInstance = additionalGridInstance;
-		this.renderFindForm(true)
+		this.renderFindForm(true);
 	}
 
 	hideFindForm() {
@@ -198,11 +198,11 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 
 			// Calculate list tab height difference for resizing
 			const listTabHeight = $(this.listTabElement.nativeElement).height() || 0;
-			const gridHeight = dataGrid.getGridInstance()?.option('height') as number || 0;
+			const gridHeight = dataGrid?.getGridInstance()?.option('height') as number || 0;
 			this.listTabGridHeightDifference = listTabHeight - gridHeight;
 			this.updateGridHeightOnResize();
 
-			if(this.needCleanUp) {
+			if(this.needCleanUp && dataGrid) {
 				//select first row if user queries and navigates to list tab and no row is selected
 				this.selectFirstRow = !ignoreSelection;
 				const isSingleSelectionMode = !this.isTipTreeList ? dataGrid.getGridInstance().option('selection.mode') !== 'multiple' : true;

@@ -74,6 +74,8 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
     retryDeletionAfterValidationFailure: boolean;
     commentTextAttachComponent: TipAttachmentBarComponent;
     trainingCommentAttachmentComponet: TipAttachmentBarComponent;
+    commentAttachmentSetting: TipAttachmentSettings;
+    trainingCommentAttachmentSetting: TipAttachmentSettings;
 
     constructor () {
         super();

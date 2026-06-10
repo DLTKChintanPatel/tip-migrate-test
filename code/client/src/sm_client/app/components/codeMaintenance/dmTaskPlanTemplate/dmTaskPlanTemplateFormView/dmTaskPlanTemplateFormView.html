@@ -1,59 +1,59 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()" [subscribeEvents]="false">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()" [subscribeEvents]="false">
     <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
         <div class="row">
             <div class="col-sm-6 col-md-2 col-lg-2">
-                <label>{{vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
+                <label>{{lang().TASK_PLAN_TEMPLATE_NAME}}</label>
             </div>
             <div class="col-sm-6 col-md-3 col-lg-3">
                 <input id="templateName" type="text" class="form-control" [(ngModel)]="record.templateName" [disabled]="!domain.isNewRecord() || relationDataEdited" capitalize="true" name="none" autocomplete="off"
-                maxlength="30" (focus)="helpModalListener(vari[0].TASK_PLAN_TEMPLATE_NAME, 'Template_Name', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:0')" />
+                maxlength="30" (focus)="helpModalListener(lang().TASK_PLAN_TEMPLATE_NAME, 'Template_Name', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:0')" />
             </div>
             <div class="col-sm-6 col-md-1 col-lg-1">
-                <label>{{vari[0].REVISED_BY}}</label>
+                <label>{{lang().REVISED_BY}}</label>
             </div>
             <div class="col-sm-6 col-md-2 col-lg-2">
                 <input id='dmTaskPlanTemplateFormView1' type="text" class="form-control" [ngModel]="record.whoModified" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:1')" >
+                (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:1')" >
             </div>
             <div class="col-sm-6 col-md-1 col-lg-1">
-                <label>{{vari[0].DATE_REVISED}}</label>
+                <label>{{lang().DATE_REVISED}}</label>
             </div>
             <div class="col-sm-6 col-md-2 col-lg-2">
                 <input id='dmTaskPlanTemplateFormView2' type="text" class="form-control" [ngModel]="record.dateModified" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:2')" >
+                (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:2')" >
             </div>
         </div>
         <div class="row">
             <div class="col-sm-3 col-md-2 col-lg-2">
-                <label>{{vari[0].DESCRIPTION}}</label>
+                <label>{{lang().DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9 col-md-6 col-lg-6">
                 <input id='dmTaskPlanTemplateFormView3' type="text" class="form-control" [disabled]="readOnly || relationDataEdited" [(ngModel)]="record.templateDesc" name="none" autocomplete="off"
                 (ngModelChange)="descriptionChanged()" maxlength="80" 
-                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:3')" />
+                (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:3')" />
             </div>
             <div class="col-sm-6 col-md-4 col-lg-4">
                 <div *ngIf="domain.fromModule == 'DM'">
                     <label><input type="checkbox" class="dx-check-box-font-fix" [disabled]="readOnly" (ngModelChange)="checkBoxToggled()" id="appliesToDmViewer" name="appliesToDmViewer" tipTrueFalseValue trueValue="T" falseValue="F"
-                        [(ngModel)]="record.appliesToDM" (focus)="helpModalListener(vari[0].APPLIES_TO_DM, 'Applies_To', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:4')" />
-                        {{ vari[0].APPLIES_TO_DM }}</label>
+                        [(ngModel)]="record.appliesToDM" (focus)="helpModalListener(lang().APPLIES_TO_DM, 'Applies_To', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:4')" />
+                        {{ lang().APPLIES_TO_DM }}</label>
                 </div>
                 <div *ngIf="domain.fromModule == 'APQ'">
                     <label><input type="checkbox" class="dx-check-box-font-fix" [disabled]="readOnly" (ngModelChange)="checkBoxToggled()" id="appliesToAPQViewer" name="appliesToAPQViewer" tipTrueFalseValue trueValue="T" falseValue="F"
-                    [(ngModel)]="record.appliesToAPQ" (focus)="helpModalListener(vari[0].APPLIES_TO_APQ, 'Applies_To', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:5')" />
-                    {{ vari[0].APPLIES_TO_APQ }}</label>
+                    [(ngModel)]="record.appliesToAPQ" (focus)="helpModalListener(lang().APPLIES_TO_APQ, 'Applies_To', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:5')" />
+                    {{ lang().APPLIES_TO_APQ }}</label>
                 </div>
                 <div *ngIf="domain.fromModule == 'CM'">
                     <label><input type="checkbox" class="dx-check-box-font-fix" [disabled]="readOnly" (ngModelChange)="checkBoxToggled()" id="appliesToCmViewer" name="appliesToAPQViewer" tipTrueFalseValue trueValue="T" falseValue="F"
-                    [(ngModel)]="record.appliesToCM" />{{ vari[0].APPLIES_TO_CM }}</label>
+                    [(ngModel)]="record.appliesToCM" />{{ lang().APPLIES_TO_CM }}</label>
                 </div>
             </div>
         </div>
         <hr />
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button id='dmTaskPlanTemplateFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="readOnly || relationDataEdited || domain.isRecordEdited()" (click)="openTaskCodeFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button id='dmTaskPlanTemplateFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="readOnly || relationDataEdited || domain.isRecordEdited()" (click)="openTaskCodeFindForm()">{{lang().INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
@@ -91,12 +91,12 @@
                         {templateName: 'assignToEditTemplate', template: assignToEditTemplate},
                         {templateName: 'taskCompletionTemplate', template: taskCompletionTemplate},
                     ]"
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border">{{vari[0].TASK_INSTRUCTIONS}}</legend>
+            <legend class="scheduler-border">{{lang().TASK_INSTRUCTIONS}}</legend>
             <div class="row">
                 <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
                     <dx-html-editor id='dmTaskPlanTemplateFormViewHTMLEditor1' #instructionHtmlEditor [(value)]="memoText" [readOnly]="readOnly || (!domain.newRecord && domain.currentSelectedRecord?.rstatus == 'I') || record.businessUnit != userData.businessUnit || this.domain.isRecordEdited()"></dx-html-editor>
@@ -106,7 +106,7 @@
                 <div class="col-sm-12 col-md-12 col-lg-12">
                     <tip-attachment-bar 
                         #instructionAttachment
-                        [vari]="vari"
+                        [lang]="lang()"
                         [(settings)]="instructionAttachmentSettings"
                         (saveAttachmentGrp)="instructionAttachmentSaveEvent($event)"
                     ></tip-attachment-bar>
@@ -116,7 +116,7 @@
         <div class="fixed-footer-button apq-task-plan-footer text-right">
             <div class="div-display-inline">
                 <button id='dmTaskPlanTemplateFormViewButton10' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isResequenceReadOnly()"
-                    (click)="clickResequence()">{{vari[0].RESEQUENCE_PLAN}}</button>
+                    (click)="clickResequence()">{{lang().RESEQUENCE_PLAN}}</button>
             </div>
         </div>
     </div>
@@ -166,30 +166,30 @@
 
 <ng-template #taskCompletionTemplate let-options="options">
     <div class="">
-        <dx-radio-group [items]="[vari[0]['PRE_APPROVAL'],  vari[0]['POST_APPROVAL']]" [value]="options.data?.taskCompletion == 'T' ? vari[0]['POST_APPROVAL'] :  vari[0]['PRE_APPROVAL']" [disabled]="true" layout="horizontal"></dx-radio-group>
+        <dx-radio-group [items]="[lang()['PRE_APPROVAL'],  lang()['POST_APPROVAL']]" [value]="options.data?.taskCompletion == 'T' ? lang()['POST_APPROVAL'] :  lang()['PRE_APPROVAL']" [disabled]="true" layout="horizontal"></dx-radio-group>
     </div>
 </ng-template>
 
-<tip-reassignee-find-form *ngIf="reassigneeFindForm.componentLoaded" [lang]="vari[0]" fromModuleScreen="DM_VOID_DOCUMENT" [parentScope]="this"></tip-reassignee-find-form>
-<tip-dm-task-code-find-form *ngIf="dmTaskCodeFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="dmTaskCodeGridClickOK($event)"></tip-dm-task-code-find-form>
+<tip-reassignee-find-form *ngIf="reassigneeFindForm.componentLoaded" [lang]="lang()" fromModuleScreen="DM_VOID_DOCUMENT" [parentScope]="this"></tip-reassignee-find-form>
+<tip-dm-task-code-find-form *ngIf="dmTaskCodeFindForm.componentLoaded" [lang]="lang()" (onOkClicked)="dmTaskCodeGridClickOK($event)"></tip-dm-task-code-find-form>
 
 <!-- CM Delete Warning -->
 <div class="modal" id="dmWarningMemo" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header text-center">
-                {{vari[0].UPDATE_MEMO_TEXT}}
+                {{lang().UPDATE_MEMO_TEXT}}
             </div>
             <div class="modal-body text-center">
                 <h3 class="text-center">
-                    {{vari[0].TASK_INSTRUCTIONS}}
+                    {{lang().TASK_INSTRUCTIONS}}
                 </h3>
-                {{vari[0].REPLACE_DESCRIPTION_TEXT_WITH_NEW_TASK_INSTRUCTION}}
+                {{lang().REPLACE_DESCRIPTION_TEXT_WITH_NEW_TASK_INSTRUCTION}}
             </div>
             <div class="modal-footer text-center">
-                <button id='dmTaskPlanTemplateFormViewButton11' type="button" class="btn btn-primary" (click)="replaceOrAppendText(false)">{{vari[0].REPLACE}}</button>
-                <button id='dmTaskPlanTemplateFormViewButton12' type="button" class="btn btn-primary" (click)="replaceOrAppendText(true)">{{vari[0].APPEND}}</button>
-                <button id='dmTaskPlanTemplateFormViewButton13' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='dmTaskPlanTemplateFormViewButton11' type="button" class="btn btn-primary" (click)="replaceOrAppendText(false)">{{lang().REPLACE}}</button>
+                <button id='dmTaskPlanTemplateFormViewButton12' type="button" class="btn btn-primary" (click)="replaceOrAppendText(true)">{{lang().APPEND}}</button>
+                <button id='dmTaskPlanTemplateFormViewButton13' type="button" class="btn btn-default" data-dismiss="modal">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>

@@ -28,7 +28,6 @@ export class CapabilityCodeList extends BaseComponentController implements OnIni
     capabilityCodeListService: CapabilityCodeListService;
     domain: CapabilityCodeDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SrPCodeStatus> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -44,8 +43,6 @@ export class CapabilityCodeList extends BaseComponentController implements OnIni
 
         this.domain = capabilityCodeDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -55,7 +52,7 @@ export class CapabilityCodeList extends BaseComponentController implements OnIni
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SrPCodeStatus, CapabilityCodeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.capabilityCodeListService.getListGridColumns(this.vari[0]), 
+            this.capabilityCodeListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

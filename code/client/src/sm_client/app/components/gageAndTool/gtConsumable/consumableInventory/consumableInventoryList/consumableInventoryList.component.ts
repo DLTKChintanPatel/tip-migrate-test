@@ -25,7 +25,6 @@ export class ConsumableInventoryList extends BaseComponentController implements 
     consumableInventoryListService: ConsumableInventoryListService;
     domain: ConsumableInventoryDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GtInventory> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -42,8 +41,6 @@ export class ConsumableInventoryList extends BaseComponentController implements 
 
         this.domain = consumableInventoryDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -54,7 +51,7 @@ export class ConsumableInventoryList extends BaseComponentController implements 
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtInventory, ConsumableInventoryDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.consumableInventoryListService.getListGridColumns(this.vari[0]), 
+            this.consumableInventoryListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

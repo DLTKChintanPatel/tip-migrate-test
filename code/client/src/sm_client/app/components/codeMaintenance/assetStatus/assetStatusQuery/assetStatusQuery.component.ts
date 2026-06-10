@@ -33,7 +33,6 @@ import { AssetStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 export class AssetStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetStatusQueryService: AssetStatusQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AssetStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -45,7 +44,6 @@ export class AssetStatusQuery extends BaseComponentController implements OnInit,
         this.angularDataService = angularDataService;
         this.domain = assetStatusDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
    

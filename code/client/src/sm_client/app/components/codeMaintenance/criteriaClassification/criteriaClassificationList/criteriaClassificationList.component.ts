@@ -90,7 +90,7 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
 
     getListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.criteriaClassificationGridContainer);
-        gridConfig.columns = self.criteriaClassificationListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.criteriaClassificationListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

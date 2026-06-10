@@ -3,7 +3,7 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
+                <legend class="scheduler-border" title="{{lang().COMMENTS}}">{{lang().COMMENTS}}</legend>
                     <dx-html-editor id='snParamsCommentsHTMLEditor1' #snParamsCommentsContainer
                         [(value)]="snComments"
                         [readOnly]="domain.screenIsViewOnly"
@@ -12,7 +12,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <tip-attachment-bar #snParamsCommentsAttachment
-                                [vari]="vari"
+                                [lang]="lang()"
                                 [(settings)]="snParamsAttachmentSettings"
                                 (saveAttachmentGrp)="snParamsAttachmentSaveEvent($event)">
                             </tip-attachment-bar>

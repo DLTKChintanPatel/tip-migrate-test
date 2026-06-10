@@ -34,7 +34,6 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 export class ApqProcessReportTypeIntroduction extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqProcessReportTypeIntroductionService: ApqProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ApqProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -52,7 +51,6 @@ export class ApqProcessReportTypeIntroduction extends ApqProcessReportTypeCommon
         this.domain = apqProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

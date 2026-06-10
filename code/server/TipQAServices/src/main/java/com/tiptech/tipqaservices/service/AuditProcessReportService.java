@@ -117,8 +117,8 @@ public class AuditProcessReportService {
         String webAppContextPath = context.getRealPath("");
 
         if (((request.getReportOption().equals(
-               "allAmInCq") && request.getAmsnList().size() == 1) || (request.getReportOption().equals(
-               "selectedAm") && request.getAmsnList().size() == 1) || (request.getReportOption().equals("selectedHeaderAm") && request.getAmsnList().size() == 1))) {
+                "allAmInCq") && request.getAmsnList().size() == 1) || (request.getReportOption().equals(
+                "selectedAm") && request.getAmsnList().size() == 1) || (request.getReportOption().equals("selectedHeaderAm") && request.getAmsnList().size() == 1))) {
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport"+ File.separator + "amProcessReport.jasper";
             AttachmentManager attachMgr = new AttachmentManager();
             response = this.fillJasperReport(compiledReportFilePath, request, attachMgr);
@@ -245,7 +245,7 @@ public class AuditProcessReportService {
             List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getAmBusinessUnit());
             response = generateAuditListingResultReport(request.getAmsnList(), businessUnitList, request.isHeaderImage());
         }
-
+        
         return response;
    }
 

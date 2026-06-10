@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import BaseComponentController from '../../../baseComponent.controller';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MdManufacturingPlanListService } from './mdManufacturingPlanList.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
@@ -12,7 +12,7 @@ import lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
 import { QueryParamsType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
@@ -28,6 +28,7 @@ import { MfgPlanforDashboardRequestDTO } from 'src/sm_client/app/common/dataserv
 	selector: 'md-manufacturing-plan-list',
     templateUrl: './mdManufacturingPlanList.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -35,23 +36,25 @@ import { MfgPlanforDashboardRequestDTO } from 'src/sm_client/app/common/dataserv
         GridComponent
     ]
 })
-export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy  {
+export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: MdManufacturingPlanDomain;
     mdManufacturingPlanListService: MdManufacturingPlanListService;
     angularDataService: AngularDataService;
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridListConfig: any;
-    queryArg: any;
+    readonly gridListContainer = signal<string>(GRID_CONTAINERS_GENERIC_NAMES.MD_MANUFACTURING_PLAN_GRID_LIST_CONTAINER);
+    readonly gridListGenericName = signal<string>(GRID_CONTAINERS_GENERIC_NAMES.MD_MANUFACTURING_PLAN_GRID_LIST_GENERIC_NAME);
+    gridListConfig = signal<any>(null);
+    queryArg = signal<any>(null);
     valsrc: any;
     colsrc: any;
     mfgPlanGridListHelper: GridHelper;
-    @ViewChild('mfgPlanListGrid') mfgPlanListGrid: GridComponent;
+    mfgPlanListGrid = viewChild.required<GridComponent>('mfgPlanListGrid');
     mdManufacturingPlanComponent : MdManufacturingPlanComponent;
     mapSource: DataSource;
     filter: any = null;
     sortOptions: any = null;
     stateParams: any;
+
+    readonly refreshDataSource = signal<number>(0);
 
     constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, protected router: Router, private activatedRoute: ActivatedRoute, navigationService: NavigationService) {
         super("mdManufacturingPlanList", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, router);
@@ -60,22 +63,16 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         this.mdManufacturingPlanListService = mdManufacturingPlanService;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;
         let self = this;
-        this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_MANUFACTURING_PLAN_GRID_LIST_CONTAINER;
-        this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_MANUFACTURING_PLAN_GRID_LIST_GENERIC_NAME;
 
         this.mdManufacturingPlanComponent = mdManufacturingPlanComponent;
         //marker
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes('/mdmanufacturingplan')) {
-            this.domain.displayDetail = false;
+            this.domain.displayDetail.set(false);
         }
 
         this.stateParams = this.navigationService.getCurrentParams();
-        if (this.stateParams.data) {
-            this.qeueryFromDashboard();
-        }
 
         if (!this.domain.addCol) {
             this.domain.addCol = {};
@@ -88,7 +85,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
             "radio3": { "val": "all", "display": "ALL_PLANS_AND_REVISIONS", "check": false }
         };
 
-        this.queryArg = {
+        this.queryArg.set({
             "queryType":           'MANUFAC_PLAN',
             "accessName":          '',
             "useDefault":          true,
@@ -99,10 +96,10 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
             "hideQueryBuilder":    true,
             "hideSavedQueries":    true,
             "barCodeHandleMethod": this.barCodeHandleMethod,
-        };
+        });
 
         this.subscribeToEventQueueService(this.domain, 'SEND_QB_PREP', () => {
-            this.domain.dispatchEvent("PREP_QUERYBUILDER", self.queryArg);
+            this.domain.dispatchEvent("PREP_QUERYBUILDER", self.queryArg());
         });
 
         this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
@@ -110,6 +107,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         });
         this.domain.lockedSn = 0;
         this.domain.lockedByOther = false;
+
     }
 
     ngOnDestroy(): void {
@@ -121,9 +119,26 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
     }
 
     ngAfterViewInit(): void {
-        this.mfgPlanGridListHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName , this.mfgPlanListGrid.getGridInstance());
-        this.gridListConfig = this.getListGridConfigs(this);
+        this.mfgPlanGridListHelper = new GridHelper(
+            this.angularDataService,
+            this.gridListContainer(),
+            this.gridListGenericName(),
+            this.mfgPlanListGrid()?.getGridInstance()
+        );
+        this.gridListConfig.set(this.getListGridConfigs(this));
         this.updateMapsource();
+
+        // Bug 2675522: Read navigation state from window.history.state directly.
+        // For Angular lazy-loaded standalone components, getCurrentNavigation()?.extras?.state
+        // is null in the constructor because navigation may complete before the async chunk
+        // finishes loading. window.history.state is set by Angular's router during history.pushState
+        // (navigation finalization), which is always available by ngAfterViewInit regardless of
+        // whether NavigationEnd has fired yet or not.
+        const historyState = window.history.state;
+        if (historyState?.data) {
+            this.stateParams = historyState;
+            this.qeueryFromDashboard();
+        }
     }
 
     barCodeHandleMethod() {
@@ -148,8 +163,10 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
                 this.tipSharedService.messageDialogBoxService.show(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.manufacturingPlanListGridData = res.manufacturingPlanList;
-                this.domain.currentRecordIndex = 0;
+                this.domain.currentRecordIndex.set(0);
                 this.updateMapsource();
+                // ✅ Trigger change detection for OnPush
+                this.refreshDataSource.update(v => v + 1);
             }
         });
     }
@@ -181,15 +198,17 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
                     return item;
                 });
                 this.domain.manufacturingPlanListGridData = tempData;
-                this.domain.currentRecordIndex = 0;
+                this.domain.currentRecordIndex.set(0);
                 this.updateMapsource();
+                // ✅ Trigger change detection for OnPush
+                this.refreshDataSource.update(v => v + 1);
                 if (tempData.length > 0) {
                     this.domain.currentSelectedRecord = lodash.cloneDeep(tempData[0]);
                     this.mdManufacturingPlanComponent.getManufacturingPlanRouteCodeData();
                     this.updateGridRow();
-                    this.domain.hideReactiveBtn = tempData[0].rStatus && tempData[0].rStatus == 'A';
+                    this.domain.hideReactiveBtn.set(tempData[0].rStatus && tempData[0].rStatus == 'A');
                 } else {
-                    this.domain.hideReactiveBtn = true;
+                    this.domain.hideReactiveBtn.set(true);
                     this.domain.currentSelectedRecord = {};
                 }
             }
@@ -197,26 +216,23 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
     }
 
     updateGridRow() {
-        let dataGrid = this.mfgPlanListGrid.getGridInstance();
+        let dataGrid = this.mfgPlanListGrid().getGridInstance();
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-        GridHelper.scrollToSelectedListRowAndPage(this.mfgPlanListGrid.getGridInstance(), this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+        GridHelper.scrollToSelectedListRowAndPage(this.mfgPlanListGrid().getGridInstance(), this.domain.currentRecordIndex(), this.domain.currentSelectedRecord);
     }
 
     getListGridConfigs (self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
-        //When user reload the page then vari is null that's why we are passing empty object to prevent exception
-        gridConfig.columns = this.getListGridColumns(this.vari ? this.vari[0] : {});
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer()); //Load default config from Grid Component
+        //When user reload the page then lang is null that's why we are passing empty object to prevent exception
+        gridConfig.columns = this.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
             if (self.domain.manufacturingPlanListGridData.length > 0) {
-                let dataGrid = this.mfgPlanListGrid.getGridInstance();
+                let dataGrid = this.mfgPlanListGrid().getGridInstance();
                 let newFilter = dataGrid.getCombinedFilter();
                 $log.info('filter', dataGrid);
                 let newSortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -224,11 +240,11 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && lodash.isEqual(self.domain.currentSelectedRecord, {})) {
                     e.component.selectRowsByIndexes([0]);
-                    self.domain.currentRecordIndex = 0;
+                    self.domain.currentRecordIndex.set(0);
                     self.domain.currentSelectedRecordOriginalData = e.component.getSelectedRowsData()[0];
                     self.domain.currentSelectedRecord = lodash.cloneDeep(self.domain.currentSelectedRecordOriginalData);
-                    self.domain.isScreenReadOnly = self.domain.isScreenReadOnly
-                    || self.domain.currentSelectedRecord.rStatus == 'I' || self.planAccessType != 'E';
+                    self.domain.isScreenReadOnly.set(self.domain.isScreenReadOnly()
+                    || self.domain.currentSelectedRecord.rStatus == 'I' || self.planAccessType != 'E');
                     this.mdManufacturingPlanComponent.getManufacturingPlanRouteCodeData();
                 } else {
                     self.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(self.domain.currentSelectedRecord);
@@ -250,7 +266,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
                             const newCurrentRecordIndex = this.domain.manufacturingPlanListGridDataResult.
                                                           findIndex(data => data.gManufacturingPlanPk === this.domain.currentSelectedRecord.gManufacturingPlanPk);
                             if(newCurrentRecordIndex != -1) {
-                                this.domain.currentRecordIndex = newCurrentRecordIndex;
+                                this.domain.currentRecordIndex.set(newCurrentRecordIndex);
                                 this.updateGridRow();
                             }
                         });
@@ -258,23 +274,40 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
             }
         };
 
+        let rowClickTimer: ReturnType<typeof setTimeout> | null = null;
+        let rowClickRowIndex: number | null = null;
+
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.domain.setDisableUpdatedPlanStatus(false);
-                if (gridDoubleClick(e)) {
+                const clickedData = e.data;
+                const clickedRowIndex = e.rowIndex;
+                if (rowClickTimer !== null && rowClickRowIndex === clickedRowIndex) {
+                    clearTimeout(rowClickTimer);
+                    rowClickTimer = null;
+                    rowClickRowIndex = null;
+                    this.domain.setDisableUpdatedPlanStatus(false);
                     //this.clearDomainFlags();
                     this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview'], {});
                 } else {
-                    self.domain.currentSelectedRecordOriginalData = e.data;
-                    self.domain.currentSelectedRecord = lodash.cloneDeep(self.domain.currentSelectedRecordOriginalData);
-                    self.domain.currentRecordIndex = self.domain.manufacturingPlanListGridDataResult.indexOf(e.data);
-                    this.mdManufacturingPlanComponent.getManufacturingPlanRouteCodeData();
+                    if (rowClickTimer !== null) {
+                        clearTimeout(rowClickTimer);
+                    }
+                    rowClickRowIndex = clickedRowIndex;
+                    rowClickTimer = setTimeout(() => {
+                        rowClickTimer = null;
+                        rowClickRowIndex = null;
+                        this.domain.setDisableUpdatedPlanStatus(false);
+                        self.domain.currentSelectedRecordOriginalData = clickedData;
+                        self.domain.currentSelectedRecord = lodash.cloneDeep(clickedData);
+                        self.domain.currentRecordIndex.set(self.domain.manufacturingPlanListGridDataResult.indexOf(clickedData));
+                        this.mdManufacturingPlanComponent.getManufacturingPlanRouteCodeData();
+                    }, 350);
                 }
             }
         };
 
-        gridConfig.stateStoring = this.mfgPlanGridListHelper.initGridStateStoring();
-        gridConfig.toolbar = this.mfgPlanGridListHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.mfgPlanGridListHelper?.initGridStateStoring();
+        gridConfig.toolbar = this.mfgPlanGridListHelper?.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }

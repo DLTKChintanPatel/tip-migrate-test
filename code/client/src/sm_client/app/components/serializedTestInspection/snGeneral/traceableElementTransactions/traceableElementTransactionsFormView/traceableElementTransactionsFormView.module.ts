@@ -29,7 +29,7 @@ import { LinkedNcCreationPromptModule } from 'src/sm_client/app/components/tipPr
 import { DxHtmlEditorModule } from 'devextreme-angular';
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
-import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { CommonModule } from '@angular/common';
 // Removed duplicate RouterModule import
@@ -65,7 +65,7 @@ import { CommonModule } from '@angular/common';
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         TipDateFieldModule,
-        TipQaUiModule,
+        TipQaUiSignalComponent,
         GridModule
         // MIGRATION: TraceableElementTransactionsFormView is now standalone and loaded via routes
         // TraceableElementTransactionsFormView removed from imports

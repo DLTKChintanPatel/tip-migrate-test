@@ -55,23 +55,23 @@ export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController im
 
         this.prcOptions = [ {
             "id":   'P',
-            "name": this.vari[0].PRODUCTION
+            "name": this.lang().PRODUCTION
         }, {
             "id":   'R',
-            "name": this.vari[0].RECEIVING
+            "name": this.lang().RECEIVING
         }, {
             "id":   'C',
-            "name": this.vari[0].COMPLAINT
+            "name": this.lang().COMPLAINT
         } ];
         this.nmpOptions = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE
+            "name": this.lang().NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE
+            "name": this.lang().NMP_MESSAGE
         }, {
             "id":   'P',
-            "name": this.vari[0].NMP_PREVENT
+            "name": this.lang().NMP_PREVENT
         } ];
         this.findFormField = "";
         this.manageScreenAccess();
@@ -79,10 +79,6 @@ export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController im
         this.warningOkAction = () => {
             hideModal(this.warningComponent.nativeElement);
         };
-
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
@@ -250,6 +246,7 @@ export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController im
             this.domain.setNcTypeAndEditedType('defLocValidate', 'O');
             this.domain.setNcTypeAndEditedType('processValidate', 'O');
             this.domain.setNcTypeAndEditedType('forceReferenceDesig', 'F');
+            this.domain.setNcTypeAndEditedType('requireRefDesig', 'F');
             this.domain.setNcTypeAndEditedType('mustEnterInvestigation', 'N');
             this.domain.setNcTypeAndEditedType('forceCostOfQuality', 'F');
             this.domain.setNcTypeAndEditedType('typeDisPopup', 0);
@@ -282,7 +279,7 @@ export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController im
     ncTypeBlur () {
         for (let row of this.domain.ncTypeListGridData) {
             if (row.typeCode === this.domain.ncType.typeCode) {
-                this.warningMessage = this.vari[0].NC_TYPE_EXIST;
+                this.warningMessage = this.lang().NC_TYPE_EXIST;
 
                 this.warningOkAction = () => {
                     hideModal(this.warningComponent.nativeElement);

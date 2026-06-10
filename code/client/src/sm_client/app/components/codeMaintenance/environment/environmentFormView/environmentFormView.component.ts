@@ -31,7 +31,6 @@ export class EnvironmentFormView extends BaseComponentController implements OnIn
     navigationService: NavigationService;
     newEnvironmentRecord: any;
     record: ChEnvironment;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -59,7 +58,7 @@ export class EnvironmentFormView extends BaseComponentController implements OnIn
     validationCheck() {
         let result = true;
         if (!this.record.environment || this.record.environment == '') {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_A_ENVIRONMENT_BEFORE_CONTINUING;
+            this.warningMessage = this.lang().PLEASE_ENTER_A_ENVIRONMENT_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             result = false;
         }
@@ -85,7 +84,7 @@ export class EnvironmentFormView extends BaseComponentController implements OnIn
                 if (data?.message) {
                     let message = data.message;
                     this.warningMessage = this.getVariMessage(message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ENVIRONMENT_HEADER);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().ENVIRONMENT_HEADER);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else if (data?.environment) {
                     // if (!params.isNew) {
@@ -153,7 +152,7 @@ export class EnvironmentFormView extends BaseComponentController implements OnIn
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

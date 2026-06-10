@@ -86,7 +86,7 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
 
     listGetGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig<GRiskAssessmentLevel>(this.mdRiskAssessmentLevelListGridContainer);
-        gridConfig.columns = this.riskAssessmentLevelListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.riskAssessmentLevelListService.getListGridColumns(this.lang());
         gridConfig.scrolling = {
             "mode": 'standard',
             "showScrollbar": 'always',

@@ -36,7 +36,6 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
     angularDataService: AngularDataService;
     navigationService: NavigationService;
     causeCodeRowData: any;
-    vari: any[];
     causeCodeGridHelper: GridHelper;
     causeCodeGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -49,7 +48,6 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
         this.domain = causeCodeDomain;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_CAUSE_CODE_LIST_GENERIC_NAME;
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_CAUSE_CODE_LIST_GRID_CONTAINER;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -99,7 +97,7 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
-        gridConfig.columns = this.causeCodeListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.causeCodeListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 

@@ -91,6 +91,8 @@ public class InterfaceReportsService extends InterfaceERPService {
     @Autowired
     NotificationTemplateService notificationTemplateService;
 
+    @Autowired
+    OAuthTokenService oAuthTokenService;
 
     @Override
     Boolean processAgentRiWarning(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -240,7 +242,7 @@ public class InterfaceReportsService extends InterfaceERPService {
                     "RI Warning Report.pdf", emailToAddress, emailFromAddress, null, "Supplier Parts Without Planning",
                     agentDetail.getAgentOptions().tRIWarningOptions.pageContent, false,""
             );
-            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
+            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO, oAuthTokenService);
             ExecutorService executor = executorService.getInstance();
             Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
             response = emailSendingFuture.get().booleanValue();

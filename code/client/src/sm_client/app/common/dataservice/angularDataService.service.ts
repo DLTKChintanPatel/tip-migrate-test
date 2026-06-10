@@ -1,9 +1,9 @@
 'use strict';
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import $log from 'hlog';
 import $ from 'jquery';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpResponse } from '@angular/common/http';
-import { tap, catchError, map } from 'rxjs/operators';
+import { tap, catchError, map, finalize } from 'rxjs/operators';
 import { showModal } from '../../utils/htmlComponentUtils'
 import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.model';
 import { CountryCodeQueryResponseDTO } from './dto/countryCodeQueryResponseDTO.model';
@@ -2864,7 +2864,7 @@ import { AssociatedSubTierListRequestDTO } from './dto/associatedSubTierListRequ
 import { AssociatedSubTierListResponseDTO } from './dto/associatedSubTierListResponseDTO.model';
 import { ValidateGVendorsRequestDTO } from './dto/validateGVendorsRequestDTO.model';
 import { ValidateGVendorsResponseDTO } from './dto/validateGVendorsResponseDTO.model';
-import { isNullOrEmptyString } from '../../utils/objectUtils';
+import { isNullOrEmptyString, isObjectNullOrEmpty } from '../../utils/objectUtils';
 import { ChangeBURequestDTO } from './dto/changeBURequestDTO.model';
 import { ChangeBUResponseDTO } from './dto/changeBUResponseDTO.model';
 import { AllocationStatusReasonCodeListDTO } from './dto/allocationStatusReasonCodeListDTO.model';
@@ -2940,6 +2940,7 @@ export class AngularDataService {
     mruMapLoaded: boolean = false;
     mruMap: Map<string, string[]> = new Map();
     selectedWorkOrderData: ShopFloorWorkOrderItem;
+    private preventionMessageForLessSerialCallback: (...args: any[]) => string;
     ncData: NonconformanceDTO;
     currentOperationInfo: ShopFloorOperationInfo;
     originalOperationGridData: ShopFloorWorkOrderStep[];
@@ -2949,7 +2950,7 @@ export class AngularDataService {
     systemDelimiter: string;
 
     deleteOnUnload: boolean;
-    languageObject: any;
+    readonly languageObject = signal<any>([{}]);
 
     loadingVisible: boolean;
     pollForLoggedInUsersTimeout: any;
@@ -2962,7 +2963,6 @@ export class AngularDataService {
     savedFiles: any[] = [];
     editedFiles: any[] = [];
     lastUserActivityUpdated: number;
-    vari: any;
     listDelimiters: any = ',';
     caReturning: boolean;
     nonconformSavedData: any;
@@ -3016,19 +3016,33 @@ export class AngularDataService {
     }
 
     updateLanguage(changes) {
-        let langProperties = this.languageObject[0];
-        if (changes && langProperties) {
-            changes.forEach(({ key, label }) => {
-                if (key && label) {
-                    langProperties[key] = label;
-                }
+        if (changes && changes.length > 0) {
+            this.languageObject.update(currentValue => {
+                if (!currentValue?.[0]) return currentValue;
+
+                // Create a shallow copy of the array
+                const newArray = [...currentValue];
+                // Create a shallow copy of the first element (the Map)
+                const newLangProperties = { ...newArray[0] };
+
+                // Apply changes to the copy
+                changes.forEach(({ key, label }) => {
+                    if (key && label) {
+                        newLangProperties[key] = label;
+                    }
+                });
+
+                // Update the first element with the new copy
+                newArray[0] = newLangProperties;
+
+                return newArray;
             });
         }
     }
 
     setLanguage(lang) {
         // alert("ds  "+lang);
-        this.languageObject = lang;
+        this.languageObject.set(lang);
     }
 
     getLanguageListFromServer() {
@@ -3036,7 +3050,7 @@ export class AngularDataService {
     }
 
     returnLanguage() {
-        return this.languageObject;
+        return this.languageObject();
     }
 
     setUser(user: User) {
@@ -3117,16 +3131,11 @@ export class AngularDataService {
         return queryJson;
     }
 
-    processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, fromLastActivityTime: boolean, shouldUpdateSessionTimeout: boolean, preProcess?: (response: T) => any) {
+    processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, fromLastActivityTime: boolean, shouldUpdateSessionTimeout: boolean, preProcess?: (response: T) => any, incremented: boolean = false) {
         return observable.pipe(
             tap((response: any) => {
                 if (preProcess) {
                     preProcess(response);
-                }
-                // Commented out condition in TWJ-9581 as this was stopping accessing AC > Logged In Users
-                // if (response?.url && !response.url.includes("/getLoggedInUsersList")) {
-                if (response?.url && !fromLastActivityTime) {
-                    this.updateResponses(hideLoadPanel);
                 }
                 if (shouldUpdateSessionTimeout) {
                     this.updateSessionTimeout();
@@ -3141,21 +3150,20 @@ export class AngularDataService {
                 console.error('Server Request Error Response: ', response);
                 console.info('response: ', response.statusText);
                 if (response.status == 401 || response.statusText == 'Unauthorized') {
-                    let vari = this.getLanguageObject();
-                    if (!vari || !vari[0]) {
-                        vari = [];
-                        vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                    if (isObjectNullOrEmpty(this.returnLanguage()?.[0])) {
+                        this.setLanguage([{ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" }]);
                     }
                     showModal('#loggedoutMessage'); //Modal will redirect user to home.html
                 }
-                this.updateResponses(hideLoadPanel);
                 return throwError(response);
             }),
+            // Bug 2698006: decrement once on success/error/cancel so a cancelled request can't strand the spinner.
+            finalize(() => {
+                if (incremented && !fromLastActivityTime) {
+                    this.updateResponses(hideLoadPanel);
+                }
+            }),
         );
-    }
-
-    getLanguageObject() {
-        return this.languageObject;
     }
 
     getDummyObservable<T>() {
@@ -3204,7 +3212,36 @@ export class AngularDataService {
 
             if (!customHeader) customHeader = new HttpHeaders();
             const putObservable = this.http.put<T>(url, queryJson, { observe: 'response', headers: customHeader });
+            // Bug 2698006: incremented=true so finalize() decrements the load-panel counter on cancel too.
             return this.processPutResponse(putObservable, hideLoadPanel, false, true, () => {
+
+            }, true)
+        });
+    }
+
+    doPost<T>(api: string, queryData?: any, hideLoadPanel: any = null, customHeader: HttpHeaders = null) {
+        return defer(() => {
+            const url = this.getBaseApiUrl() + api;
+            let ms = new Date().getTime();
+            let queryJson = this.preProcessPutRequest(queryData, hideLoadPanel);
+
+            if (!customHeader) customHeader = new HttpHeaders();
+            const postObservable = this.http.post<T>(url, queryJson, { observe: 'response', headers: customHeader });
+            // Bug 2698006: incremented=true so finalize() decrements the load-panel counter on cancel too.
+            return this.processPutResponse(postObservable, hideLoadPanel, false, true, () => {
+
+            }, true)
+        });
+    }
+
+    doGet<T>(api: string, hideLoadPanel: any = null, customHeader: HttpHeaders = null) {
+        return defer(() => {
+            const url = this.getBaseApiUrl() + api;
+
+            if (!customHeader) customHeader = new HttpHeaders();
+            const getObservable = this.http.get<T>(url, { observe: 'response', headers: customHeader });
+            // Bug 2698006: doGet does NOT increment the counter, so incremented stays false (no decrement).
+            return this.processPutResponse(getObservable, hideLoadPanel, false, true, () => {
 
             })
         });
@@ -3243,9 +3280,10 @@ export class AngularDataService {
             if (!customHeader) customHeader = new HttpHeaders();
 
             const putObservable = this.http.put(url, queryJson, { observe: 'response', headers: customHeader, responseType: 'blob' });
+            // Bug 2698006: incremented=true so finalize() decrements the load-panel counter on cancel too.
             return this.processPutResponse(putObservable, hideLoadPanel, false, true, () => {
 
-            })
+            }, true)
         });
     }
 
@@ -3299,6 +3337,9 @@ export class AngularDataService {
     }
 
     updateLoggedInUsers(api: string = "ServiceCall", bypassTime: boolean = false) {
+        if (this.isProcessingLogout) {
+            return;
+        }
         this.getDateCalibration().then(dateCalibration => {
             this.lastUserActivity = dateCalibration + new Date().getTime();
             if ((this.lastUserActivity - this.lastUserActivityUpdated < this.getUserActivityCheckInterval()) && !bypassTime) {
@@ -3339,9 +3380,8 @@ export class AngularDataService {
                     $log.error('Server Request Error: ', response);
                     $log.info('response: ', response.statusText);
                     if (response.status == 401 || response.statusText == 'Unauthorized') {
-                        if (!this.vari || !this.vari[0]) {
-                            this.vari = [];
-                            this.vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                        if (isObjectNullOrEmpty(this.returnLanguage()?.[0])) {
+                            this.setLanguage([{ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" }]);
                         }
                         showModal('#loggedoutMessage'); //Modal will redirect user to home.html
                     }
@@ -3479,8 +3519,9 @@ export class AngularDataService {
             let params: LoggedInUsersRequestDTO = {
                 "loginId": loginId,
                 "businessUnit": businessUnit,
-                "api": api,
-                "showAllBu": true
+                "api":          api,
+                "showAllBu":    true,
+                "lastActivity": true
             };
             let queryJson = JSON.stringify(params);
             const putObservable = this.http.put<LoggedInUsersResponseDTO>(url, queryJson, { observe: 'response' });
@@ -3499,9 +3540,8 @@ export class AngularDataService {
                 $log.error('Server Request Error: ', response);
                 $log.info('response: ', response.statusText);
                 if (response.status == 401 || response.statusText == 'Unauthorized') {
-                    if (!this.languageObject || !this.languageObject[0]) {
-                        this.languageObject = [];
-                        this.languageObject.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                    if (isObjectNullOrEmpty(this.returnLanguage()?.[0])) {
+                        this.setLanguage([{ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" }]);
                     }
                     showModal('#loggedoutMessage'); //Modal will redirect user to home.html
                 }
@@ -10474,6 +10514,14 @@ export class AngularDataService {
         return this.selectedWorkOrderData;
     }
 
+    setPreventionMessageForLessSerialCallback(fn: (...args: any[]) => string): void {
+        this.preventionMessageForLessSerialCallback = fn;
+    }
+
+    getPreventionMessageForLessSerialCallback(): (...args: any[]) => string {
+        return this.preventionMessageForLessSerialCallback;
+    }
+
     setNcData(result: NonconformanceDTO): void {
         this.ncData = result;
     }
@@ -11353,6 +11401,42 @@ export class AngularDataService {
 
     testD365RestConnection(params: D365RestConnectionRequestDTO) {
         return this.doPut<BaseDTO>('interface/testD365RestConnection', params);
+    }
+
+    testDelaConnection(params: any) {
+        return this.doPost<any>('sm/dela/config/test-connection', params);
+    }
+
+    startDelaBatchJob() {
+        return this.doPost<any>('sm/dela/admin/batch/start', {}, true);
+    }
+
+    getBatchJobStatus() {
+        return this.doGet<any>('sm/dela/admin/batch/status');
+    }
+
+    stopDelaBatchJob() {
+        return this.doPost<any>('sm/dela/admin/batch/stop', {}, true);
+    }
+
+    getSkippedDocuments() {
+        return this.doGet<any>('sm/dela/admin/batch/skipped-documents');
+    }
+
+    retrySkippedDocuments() {
+        return this.doPost<any>('sm/dela/admin/batch/retry-skipped', {}, true);
+    }
+
+    getDelaEnabledStatus() {
+        return this.doGet<any>('sm/dela/admin/batch/config/enabled');
+    }
+
+    enableDelaScheduler() {
+        return this.doPost<any>('sm/dela/admin/batch/scheduler/enable', {}, true);
+    }
+
+    disableDelaScheduler() {
+        return this.doPost<any>('sm/dela/admin/batch/scheduler/disable', {}, true);
     }
 
     //Global product Parameters

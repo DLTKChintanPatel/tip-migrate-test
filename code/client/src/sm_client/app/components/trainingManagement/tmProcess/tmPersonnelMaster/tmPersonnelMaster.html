@@ -2,12 +2,12 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4">
-            <h4>{{ vari[0].PERSONNEL_MASTER }}</h4>
+            <h4>{{ lang().PERSONNEL_MASTER }}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
                 <tip-nav-bar *ngIf="!areNavigationButtonsHidden()"
-                    [lang]="vari[0]"
+                    [lang]="lang()"
                     [currentGridState]="domain.gridStateInfo"
                     [allowPrevious]="!isEditingRecord()"
                     [allowNext]="!isEditingRecord()"
@@ -22,45 +22,45 @@
                 <button id='tmPersonnelMasterButton8' class="btn" title="Cancel" 
                     [disabled]="isSaveCancelDisabled()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button id='tmPersonnelMasterButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.currentSelectedRecord?.businessUnit != userData.businessUnit || domain.viewOnly"
-                    [hidden]="domain.currentSelectedRecord?.RStatus != 'I'" (click)="reactivateSegment()"> {{vari[0].REACTIVATE }}</button>
+                    [hidden]="domain.currentSelectedRecord?.RStatus != 'I'" (click)="reactivateSegment()"> {{lang().REACTIVATE }}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-3 col-sm-10">
-            <label class="wrap-lablel" attr.title="{{vari[0].PERSONNEL_ID}}" >{{vari[0].PERSONNEL_ID}}</label>
+            <label class="wrap-lablel" attr.title="{{lang().PERSONNEL_ID}}" >{{lang().PERSONNEL_ID}}</label>
             <input id='tmPersonnelMaster1' type="text" maxlength="50" class="form-control" [(ngModel)]="domain.currentRecord.personnelId"
-                readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_ID', '6a8f12d1cf68320167d6c43c09ead02fac71b357155f1b6cfab7aec124a54d49:0')">
+                readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().PERSONNEL_ID, 'Personnel_ID', '6a8f12d1cf68320167d6c43c09ead02fac71b357155f1b6cfab7aec124a54d49:0')">
         </div>
         <div class="col-md-6 col-sm-12">
             <input id='tmPersonnelMaster2' type="text" maxlength="60" style="margin-top: 19px;" class="form-control" [(ngModel)]="domain.currentRecord.pisn"
                 readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-3 col-sm-12">
-            <label class="wrap-lablel" >{{vari[0].BUSINESS_UNIT}}</label>
+            <label class="wrap-lablel" >{{lang().BUSINESS_UNIT}}</label>
             <input id='tmPersonnelMaster3' type="text" maxlength="3" class="form-control" [(ngModel)]="domain.currentRecord.businessUnit"
-                readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '6a8f12d1cf68320167d6c43c09ead02fac71b357155f1b6cfab7aec124a54d49:1')">
+                readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', '6a8f12d1cf68320167d6c43c09ead02fac71b357155f1b6cfab7aec124a54d49:1')">
         </div>
     </div>
     <div id="print-view-container">
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
                 <li role="presentation" routerLinkActive="active">
-                    <a id="tab_1" attr.title="{{vari[0].PERSONNEL_LIST}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmpersonnelmaster/tmpersonnelmasterlist"
+                    <a id="tab_1" attr.title="{{lang().PERSONNEL_LIST}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmpersonnelmaster/tmpersonnelmasterlist"
                         aria-controls="tab_disposition" role="tab">
-                        {{vari[0].PERSONNEL_LIST}}
+                        {{lang().PERSONNEL_LIST}}
                     </a>
                 </li>
                 <li role="presentation" routerLinkActive="active">
-                    <a id="tab_2" attr.title="{{vari[0].PERSONNEL_MASTER}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmpersonnelmaster/personnelmaster"
+                    <a id="tab_2" attr.title="{{lang().PERSONNEL_MASTER}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmpersonnelmaster/personnelmaster"
                         aria-controls="tab_disposition" role="tab">
-                        {{vari[0].PERSONNEL_MASTER}}
+                        {{lang().PERSONNEL_MASTER}}
                     </a>
                 </li>
                 <li role="presentation" routerLinkActive="active">
-                    <a id="tab_3" attr.title="{{vari[0].BUSINESS_UNIT}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmpersonnelmaster/tmbusinessunit"
+                    <a id="tab_3" attr.title="{{lang().BUSINESS_UNIT}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmpersonnelmaster/tmbusinessunit"
                         aria-controls="tab_disposition" role="tab">
-                        {{vari[0].BUSINESS_UNIT}}
+                        {{lang().BUSINESS_UNIT}}
                     </a>
                 </li>
             </ul>
@@ -85,28 +85,28 @@
                             [results]="tmPmHistoryList" 
                             [stateGenericName]="tmPmHistoryListGenericName"
                             [gridHelper]="tmPmHistoryListGridHelper"
-                            [lang]= "vari[0]">
+                            [lang]= "lang()">
                         </tip-grid>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="commentSectionShow">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <label>{{ vari[0].COMMENTS }}</label>
+                        <label>{{ lang().COMMENTS }}</label>
                         <div>
                             <dx-html-editor id='tmPersonnelMasterHTMLEditor1' #commentAuditContainer
                                 [(value)]="commentText"
                                 [readOnly]="true"
-                                (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '6a8f12d1cf68320167d6c43c09ead02fac71b357155f1b6cfab7aec124a54d49:2')">
+                                (onFocusIn)="helpModalListener(lang().COMMENTS, 'Comments_Global', '6a8f12d1cf68320167d6c43c09ead02fac71b357155f1b6cfab7aec124a54d49:2')">
                             </dx-html-editor>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='tmPersonnelMasterButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="tmPmAuditOkClicked()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='tmPersonnelMasterButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}" (click)="tmPmAuditOkClicked()"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-personnel-to-skill-rel-prompt [vari]="vari"></tip-personnel-to-skill-rel-prompt>
+<tip-personnel-to-skill-rel-prompt [lang]="lang()"></tip-personnel-to-skill-rel-prompt>

@@ -46,6 +46,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
     dataCaptureLevel        : string;
     dataSegmentQueryService : DataSegmentQueryService;
     dataSegmentService      : DataSegmentService;
+    defaultSegmentLabel     : string;
     domain                  : DataSegmentDomain;
     pieceSegmentTypeList    : { id: string; name: string; }[];
     screenIsViewOnly        : boolean;
@@ -54,7 +55,6 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
     segmentTypeId           : any;
     segmentTypeList         : { id: string; name: string; }[];
     userData                : any;
-    vari                    : any;
     warningMessage          : string;
 
     constructor(datasegmentdomain: DataSegmentDomain, dataSegmentQueryService: DataSegmentQueryService, datasegmentservice: DataSegmentService, tipSharedService: TipSharedService, protected router: Router) {
@@ -74,9 +74,8 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=>{
-            this.vari = this.dataSegmentQueryService.angularDataService.returnLanguage();
-            this.pieceSegmentTypeList = this.dataSegmentService.getPieceSegmentTypeList(this.vari[0]);
-            this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+            this.pieceSegmentTypeList = this.dataSegmentService.getPieceSegmentTypeList(this.lang());
+            this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.lang());
         });
         this.subscribeToEventQueueService(this.domain, 'CREATE_SEGMENT', ()=>{
             this.navigate(['/app/datasegment/datasegmentdetail'], { 'initNew': true });
@@ -109,9 +108,10 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
         this.domain.saveDataDisable = true;
     }
     initializeVariables() {
-        this.pieceSegmentTypeList = this.dataSegmentService.getPieceSegmentTypeList(this.vari[0]);
-        this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+        this.pieceSegmentTypeList = this.dataSegmentService.getPieceSegmentTypeList(this.lang());
+        this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.lang());
         this.segmentName = "";
+        this.defaultSegmentLabel = "";
         this.segmentTypeId = null;
         this.appliesToOperation = undefined;
         this.appliesToAM = undefined;
@@ -177,6 +177,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
     performQuery() {
         const params = [
             this.segmentName,
+            this.defaultSegmentLabel,
             this.segmentTypeId,
             this.appliesToOperation,
             this.appliesToAM,

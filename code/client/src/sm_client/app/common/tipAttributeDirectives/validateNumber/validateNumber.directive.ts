@@ -1,4 +1,4 @@
-import { Directive, ElementRef, HostListener, Input } from "@angular/core";
+import { computed, Directive, ElementRef, HostListener, Input } from "@angular/core";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "../../dataservice/angularDataService.service";
@@ -8,12 +8,11 @@ import { AngularDataService } from "../../dataservice/angularDataService.service
     standalone: true
 })
 export class ValidateNumber{
-  vari: any;
+  readonly lang = computed(() => this.angularDataService?.languageObject()?.[0]);
   @Input() min: string;
   @Input() max: string;
 
   constructor(private element: ElementRef, private messageDialogBoxService: MessageDialogBoxService, public angularDataService: AngularDataService){
-    this.vari = this.angularDataService.returnLanguage();
   }
 
   @HostListener('blur', ['$event']) onBlur($event) {
@@ -41,7 +40,7 @@ export class ValidateNumber{
       }
     }
     if (!valid) {
-      let warningMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
+      let warningMessage = this.lang()?.INVALID_NUMERIC_FORMAT;
       this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
         .then(() => {
           this.element.nativeElement.focus()
@@ -64,14 +63,14 @@ export class ValidateNumber{
         let warningMessage = null;
         if (this.min !== undefined && this.min !== null && this.min !== '') {
           if (this.max !== undefined && this.max !== null && this.max !== '') {
-            warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN_MAX.replace('%1%', this.min).replace('%2%', this.max);
+            warningMessage = this.lang()?.INVALID_NUMERIC_RANGE_MIN_MAX.replace('%1%', this.min).replace('%2%', this.max);
           } else {
-            warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN.replace('%1%', this.min);
+            warningMessage = this.lang()?.INVALID_NUMERIC_RANGE_MIN.replace('%1%', this.min);
           }
         } else if (this.max !== undefined && this.max !== null && this.max !== '') {
-          warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MAX.replace('%1%', this.max);
+          warningMessage = this.lang()?.INVALID_NUMERIC_RANGE_MAX.replace('%1%', this.max);
         } else {
-          warningMessage = this.vari[0].INVALID_NUMERIC_RANGE;
+          warningMessage = this.lang()?.INVALID_NUMERIC_RANGE;
         }
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
           .then(() => {

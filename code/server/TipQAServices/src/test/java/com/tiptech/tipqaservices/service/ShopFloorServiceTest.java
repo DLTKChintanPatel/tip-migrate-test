@@ -86,6 +86,12 @@ class ShopFloorServiceTest extends BaseServiceTest {
     @Mock
     private TimeZoneConvertService timeZoneConvertService;
 
+    @Mock
+    private NonconformanceListService nonconformanceListService;
+
+    @Mock
+    private com.tiptech.tipqadatamodel.dao.TestInspectListDAO testInspectListDAO;
+
     @InjectMocks
     private ShopFloorService shopFloorService;
 
@@ -133,6 +139,58 @@ class ShopFloorServiceTest extends BaseServiceTest {
         lenient().when(userDAO.getPersonnelId(anyString())).thenReturn("123");
         lenient().when(inspectionDAO.saveGHostTrans(any(GHostTrans.class))).thenReturn(456L);
         lenient().doNothing().when(inspectionDAO).saveGHostTransDisp(any(GHostTransDisp.class));
+    }
+
+    @Nested
+    @DisplayName("isEligibleForPerformingReverseFunction NC-filter Tests")
+    class ReverseFunctionNcFilterTests {
+
+        // Captures the NC criteria JSON that isEligibleForPerformingReverseFunction builds for the
+        // associated-nonconformance lookup. queryListNc returns an empty response so the method
+        // proceeds; the IP-inspect and test/inspect DAOs (mocks) return null and are handled.
+        private String captureNcConditions(String stepOrder, String stepOrderSub) throws Throwable {
+            com.tiptech.tipqaservices.dto.TestInspectListRequestDTO req =
+                    new com.tiptech.tipqaservices.dto.TestInspectListRequestDTO();
+            req.setWorkOrder("WO1");
+            req.setOperationCode("OP1");
+            req.setStepOrder(stepOrder);
+            req.setStepOrderSub(stepOrderSub);
+
+            ArgumentCaptor<com.tiptech.tipqadatamodel.dto.QueryRequestDTO> captor =
+                    ArgumentCaptor.forClass(com.tiptech.tipqadatamodel.dto.QueryRequestDTO.class);
+            when(nonconformanceListService.queryListNc(captor.capture()))
+                    .thenReturn(new com.tiptech.tipqaservices.dto.NcSQMListResponseDTO());
+
+            shopFloorService.isEligibleForPerformingReverseFunction(req);
+            return captor.getValue().getConditions();
+        }
+
+        @Test
+        @DisplayName("valid step and sub-step keep both numeric predicates (no behavior change)")
+        void validValuesKeepBothPredicates() throws Throwable {
+            String cond = captureNcConditions("10", "0");
+            assertThat(cond).contains("\"columnValue\":232").contains("[\"10\"]");
+            assertThat(cond).contains("\"columnValue\":235").contains("[\"0\"]");
+        }
+
+        @Test
+        @DisplayName("blank sub-step omits the STEP_ORDER_SUB predicate (never emits an empty literal)")
+        void blankSubStepOmitsPredicate() throws Throwable {
+            String cond = captureNcConditions("10", "");
+            assertThat(cond).contains("\"columnValue\":232");        // STEP_ORDER kept
+            assertThat(cond).doesNotContain("\"columnValue\":235");  // STEP_ORDER_SUB omitted
+            assertThat(cond).doesNotContain("[\"\"]");               // no empty criteria value -> no "= ''"
+        }
+
+        @Test
+        @DisplayName("null step and sub-step omit both numeric predicates, keep WO + operation")
+        void nullStepOmitsBothPredicates() throws Throwable {
+            String cond = captureNcConditions(null, null);
+            assertThat(cond).doesNotContain("\"columnValue\":232");
+            assertThat(cond).doesNotContain("\"columnValue\":235");
+            assertThat(cond).contains("\"columnValue\":121");        // WORK_ORDER still present
+            assertThat(cond).contains("\"columnValue\":218");        // OPERATION still present
+        }
     }
 
     @Nested

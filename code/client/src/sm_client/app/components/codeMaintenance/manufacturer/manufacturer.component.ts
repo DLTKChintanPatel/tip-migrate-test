@@ -30,7 +30,6 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
     domain: ManufacturerDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     confirmDelete: any;
     constructor(manufacturerService: ManufacturerService, angularDataService: AngularDataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -42,8 +41,6 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
             this.domain = manufacturerDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.navigationService = navigationService;
-            this.vari = this.angularDataService.languageObject;
-
             this.validateUnAuthorizedAccess("MDfrmManufacturer953", "NOT_AUTHORIZED");
             this.domain.screenReadOnly = this.userData.menuAccessMap.MDfrmManufacturer953.accessType == 'E' ? false : true;
     }
@@ -122,7 +119,7 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
     }
 
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.confirmDelete = this.deleteSelectedRecord;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
@@ -132,8 +129,8 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
         });
     }
     openReactiveConfirmModel() {
-        let message = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        message = message.replace("%1%", this.vari[0].MANUFACTURER);
+        let message = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        message = message.replace("%1%", this.lang().MANUFACTURER);
         this.warningMessage = message;
         this.confirmDelete = this.reactivateSelectedRecord;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -160,7 +157,7 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
         this.manufacturerService.saveOrUpdateRecord(params).subscribe(data => {
             if (data?.message) {
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
@@ -218,7 +215,7 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
     }
 
     openSaveCancelWarningModal() {
-        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+        this.warningMessage = this.lang().SAVE_DATA_WARNING;
         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
     }
 
@@ -229,7 +226,7 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

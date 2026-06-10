@@ -1,19 +1,26 @@
-'use strict';
 import { ApqVoidQueryService } from './apqVoidQuery.service';
 import { ApqVoidCommonController } from '../apqVoidCommon.controller';
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { ApqVoidDomain } from '../apqVoid.domain';
-import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils'
-import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.types';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { ChangeDetectorRef } from '@angular/core';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
+import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { ApqVoidDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqVoidDataRequestDTO.model';
+
+interface ApqVoidQueryData {
+    apqNumber?: string;
+    apqStatus?: string[];
+    apqPo?: string;
+    apqLn?: number;
+    statusList?: Array<{id: string, name: string}>;
+}
 
 @Component({
 	selector: 'apq-void-query',
@@ -22,74 +29,25 @@ import { ChangeDetectorRef } from '@angular/core';
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent
-    ]
+        DxCheckBoxModule,
+        TipQaUiSignalComponent,
+        TipAttributeDirectivesModule
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidQueryService: ApqVoidQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
     domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    query: any;
-    criticalView: TipQaUiElement[];
-    lookUpUIElementById: any;
-    constructor(apqVoidQueryService: ApqVoidQueryService, angularDataService: AngularDataService, 
-        apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef) {
-        super("apqVoidQuery", apqVoidQueryService, angularDataService, messageDialogBoxService, navigationService, apqVoidDomain, tipSharedService, router);
-        this.apqVoidQueryService = apqVoidQueryService;
-        this.angularDataService = angularDataService;
-        this.domain = apqVoidDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = navigationService;
-        this.vari = this.angularDataService.returnLanguage();
-        this.query = this.newQuery();
-        this.query.apqStatus = this.query.statusList.map(item => item.id);
-        this.setAccess();
-    }
 
-    ngOnInit(): void {
-        super.onInit();
-        this.initialize();
-        // Initialize language variables - this ensures vari[0] is available for UI elements
-        this.vari = this.angularDataService.returnLanguage();
-        // Trigger change detection to update UI elements with language data
-        this.cdr.detectChanges();
-    }
+    // Signal-based properties
+    query = signal<ApqVoidQueryData>({});
 
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    initialize() {
-        this.defaultUiFields();
-        let combinedArrayOfAllSection = [ this.criticalView ];
-        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
-    }
-
-    newQuery() {
-        let obj = {
-            "statusList": [],
-        };
-        obj.statusList = this.buildStatusList();
-        return obj;
-    }
-
-    buildStatusList() {
-        let list = [
-            { "id": "NEW", "name": this.getVariMessage('NEW') },
-            { "id": "WA", "name": this.getVariMessage('WA') },
-            { "id": "WP", "name": this.getVariMessage('WP') },
-            { "id": "WCL", "name": this.getVariMessage('WCL') },
-            { "id": "CLS", "name": this.getVariMessage('CLS') }
-        ];
-        return list;
-    }
-
-    defaultUiFields() {
-        this.criticalView = [
+    // Computed signal that rebuilds UI elements when query changes
+    criticalView = computed<TipQaUiElement[]>(() => {
+        const queryData = this.query(); // Subscribe to query signal
+        return [
             {
                 "id":             "apqNumber",
                 "elementType":    "input",
@@ -99,7 +57,7 @@ export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnD
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": this.query,
+                "dataSource":     queryData,
                 "bindValue":      "apqNumber",
                 "maxlength":      10,
                 "helpdoc_key":    "APQ_Number"
@@ -113,12 +71,12 @@ export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnD
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":   this.query,
+                "dataSource":        queryData,
                 "dropdownselection": "statusList",
                 "bindValue":         "apqStatus",
-                "allOpenEvent":  this.allOpenAPQStatus.bind(this),
+                "allOpenEvent":      this.allOpenAPQStatus.bind(this),
                 "maxlength":         3,
-                "clearEvent":    this.clearAPQStatus.bind(this)
+                "clearEvent":        this.clearAPQStatus.bind(this)
             },
             {
                 "id":             "apqPo",
@@ -129,7 +87,7 @@ export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnD
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": this.query,
+                "dataSource":     queryData,
                 "maxlength":      20,
                 "bindValue":      "apqPo",
                 "helpdoc_key":    "PO_NUMBER"
@@ -143,56 +101,90 @@ export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnD
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": this.query,
+                "dataSource":     queryData,
                 "maxlength":      10,
                 "bindValue":      "apqLn",
                 "helpdoc_key":    "PO_LINE_NUMBER"
             }
         ];
+    });
+
+    constructor(apqVoidQueryService: ApqVoidQueryService, apqVoidDomain: ApqVoidDomain, tipSharedService: TipSharedService, router: Router) {
+        super("apqVoidQuery", apqVoidDomain, tipSharedService, router);
+        this.apqVoidQueryService = apqVoidQueryService;
+        this.domain = apqVoidDomain;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.navigationService = tipSharedService.navigationService;
+        this.setAccess();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.clearQuery();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    clearQuery() {
+        // Build status list with translations
+        const statusList = [
+            { "id": "NEW", "name": this.getVariMessage('NEW') },
+            { "id": "WA", "name": this.getVariMessage('WA') },
+            { "id": "WP", "name": this.getVariMessage('WP') },
+            { "id": "WCL", "name": this.getVariMessage('WCL') },
+            { "id": "CLS", "name": this.getVariMessage('CLS') }
+        ];
+
+        // Clear all properties and set default selected statuses (all statuses)
+        this.query.set({
+            apqNumber: undefined,
+            apqPo: undefined,
+            apqLn: undefined,
+            apqStatus: statusList.map(item => item.id), // All status codes
+            statusList: statusList
+        });
     }
 
     runQuery() {
-        let params = Object.assign({}, this.query, { "statusList": undefined });
-        if (this.query.apqStatus.length <= 0) {
-            let warningMessage = this.vari[0].MUST_SELECT_STATUS;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        if (this.query().apqStatus.length <= 0) {
+            this.messageDialogBoxService.show(this.getVariMessage('MUST_SELECT_STATUS'), this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
+
+        let params: ApqVoidDataRequestDTO = this.query();
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
-        var self = this;
         this.apqVoidQueryService.runQuery(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = self.getVariMessage(data.message);
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                let warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                self.domain.originalGridData = data.list;
+                this.domain.originalGridData.set(data.list);
                 if ( data.list.length > 0 ) {
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.currentRecordIndex];
+                    this.domain.currentRecordIndex.set(0);
+                    this.domain.currentSelectedRecord.set(this.domain.originalGridData()[0]);
                 } else {
-                    self.domain.currentRecordIndex = -1;
-                    self.domain.currentSelectedRecord = {};
+                    this.domain.currentRecordIndex.set(-1);
+                    this.domain.currentSelectedRecord.set(null);
                 }
-                self.navigateToPage("apqvoidlist", null, false);
+                this.navigateToPage("apqvoidlist", null, false);
             }
         });
     }
 
-    clearQuery() {
-        this.query = this.newQuery();
-        this.query.apqStatus = this.query.statusList.map(item => item.id);
-        this.initialize();
-    }
-
     allOpenAPQStatus() {
-        this.query.apqStatus = this.query.statusList.map(item => item.id);
-        let index = this.query.apqStatus.indexOf('CLS');
-        this.query.apqStatus.splice(index, 1);
+        this.query.update(q => ({
+            ...q,
+            apqStatus: q.statusList.map(item => item.id).filter(id => id !== 'CLS')
+        }));
     }
 
     clearAPQStatus() {
-        this.query.apqStatus = [];
+        this.query.update(q => ({
+            ...q,
+            apqStatus: []
+        }));
     }
 }
-

@@ -29,7 +29,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: TmJobCode;
-    vari: any[];
     readOnly: boolean;
     segmentRecord: any;
     viewOnly: boolean;
@@ -60,9 +59,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     }
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.changeRecordTo(this.domain.currentSelectedRecord);
@@ -116,7 +112,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
             case "stateChange":
                 super.cleanup()
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

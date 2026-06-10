@@ -25,7 +25,6 @@ export class CountryCodeList extends BaseComponentController implements OnInit, 
     countryCodeListService: CountryCodeListService;
     domain: CountryCodeDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GCountryCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -41,8 +40,6 @@ export class CountryCodeList extends BaseComponentController implements OnInit, 
 
         this.domain = countryCodeDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -52,7 +49,7 @@ export class CountryCodeList extends BaseComponentController implements OnInit, 
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GCountryCode, CountryCodeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.countryCodeListService.getListGridColumns(this.vari[0]), 
+            this.countryCodeListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

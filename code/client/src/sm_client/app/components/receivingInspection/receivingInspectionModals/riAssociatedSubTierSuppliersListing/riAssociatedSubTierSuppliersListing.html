@@ -4,32 +4,33 @@
         <div class="modal-content">
             <div class="modal-header">
                 <div class="pull-left">
-                    <strong>{{vari[0].SELECT_ASSOCIATED_SUB_TIER_SUPPLIERS}}</strong>
+                    <strong>{{lang().SELECT_ASSOCIATED_SUB_TIER_SUPPLIERS}}</strong>
                 </div>
                 <div class="pull-right">
-                    <button id='riAssociatedSubTierSuppliersListingButton1' class="btn" attr.title="{{vari[0].NEW}}" (click)="addNewRecord()" >
+                    <button id='riAssociatedSubTierSuppliersListingButton1' class="btn" attr.title="{{lang().NEW}}" (click)="addNewRecord()" >
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button id='riAssociatedSubTierSuppliersListingButton2' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="deleteDisable()" (click)="deleteSubTier()">
+                    <button id='riAssociatedSubTierSuppliersListingButton2' class="btn" attr.title="{{lang().DELETE}}" [disabled]="deleteDisable()" (click)="deleteSubTier()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button id='riAssociatedSubTierSuppliersListingButton3' type="button" class ="btn btn-md btn-sm btn-primary" data-dismiss = "modal" (click)= "clickCancel()">{{vari[0].CANCEL}}
+                    <button id='riAssociatedSubTierSuppliersListingButton3' type="button" class ="btn btn-md btn-sm btn-primary" data-dismiss = "modal" (click)= "clickCancel()">{{lang().CANCEL}}
                     </button>
                     <button id='riAssociatedSubTierSuppliersListingButton4' type="button" class ="btn btn-md btn-sm btn-primary" data-dismiss = "modal" (click)= "clickOK()">
-                        {{vari[0].OK}}
+                        {{lang().OK}}
                     </button>
                 </div>
             </div>
             <div class="modal-body">
+                <div [hidden]="true">{{refreshDataSource()}}</div>
                 <tip-grid
                         [gridContainer]="associatedSubTierSuppliersGridContainer"
                         [gridConfig]="assocaitedSubTierSuppliersGridConfig"
-                        [results]="domain.riAssociatedSubTierSuppliersGridData"
+                        [results]="domain.riAssociatedSubTierSuppliersGridData()"
                         [stateGenericName]= "associatedSubTierSuppliersGridGenericName"
-                        [lang]= "vari[0]"
+                        [lang]= "lang()"
                         [templates]="[
                         {templateName: 'supplierViewTemplate', template: supplierViewTemplate},
-                        {templateName: 'supplierEditTemplate', template: supplierEditTemplate}]" 
+                        {templateName: 'supplierEditTemplate', template: supplierEditTemplate}]"
                         >
                 </tip-grid>
             </div>
@@ -62,4 +63,6 @@
     </div>
 </ng-template>
 
-<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+@if (supplierFindForm.componentLoaded) {
+    <tip-supplier-find-form [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+}

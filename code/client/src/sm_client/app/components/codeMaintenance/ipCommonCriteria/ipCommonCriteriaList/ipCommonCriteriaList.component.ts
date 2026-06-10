@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectionStrategy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { Router } from '@angular/router';
@@ -23,50 +23,51 @@ import { IpCommCritMod, IpCommonCriteriaDomain } from "../ipCommonCriteria.domai
         CommonModule,
         GridComponent,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class IpCommonCriterialist extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
-    gridListHelper: GridHelper;
-    gridListConfig:  TipGridConfig<any>;
+    // Signals for template-bound properties (passed to child components)
+    readonly gridListHelper = signal<GridHelper>(null);
+    readonly gridListConfig = signal<TipGridConfig<any>>(null);
+    readonly ipCommonCriteriaList = signal<any[]>([]);
+    readonly ipCommonCriteriaListGridContainer = signal<string>(GRID_CONTAINERS_GENERIC_NAMES.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER);
+    readonly ipCommonCriteriaListGenericName = signal<string>(GRID_CONTAINERS_GENERIC_NAMES.IP_COMMON_CRITERIA_LIST_GENERIC_NAME);
+
+    // Non-reactive internal state properties
     ipCommonCriteriaListService: IpCommonCriteriaListService;
     ipCommonCriteriaDomain: IpCommonCriteriaDomain;
-    ipCommonCriteriaList: any[];
     firstLoad: boolean;
     repaintGrid: boolean;
-    ipCommonCriteriaListGridContainer: string;
-    ipCommonCriteriaListGenericName: string;
     qyeryButton: boolean;
     critRowData: any;
     mapSource: any;
     gridDataSource: TipGridDataSource<IpCommCritMod>;
 
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    // ViewChild as signal
+    dataGrid = viewChild<GridComponent>(GridComponent);
 
     constructor(ipCommonCriterialistService: IpCommonCriteriaListService, angularDataService: AngularDataService, navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService, router: Router) {
-        super("ipCommonCriteriaList", angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService, router); 
+        super("ipCommonCriteriaList", angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService, router);
 
         this.ipCommonCriteriaDomain =  ipCommonCriteriaDomain;
         this.ipCommonCriteriaListService = ipCommonCriterialistService;
 
-        this.ipCommonCriteriaListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER;
-        this.ipCommonCriteriaListGenericName =GRID_CONTAINERS_GENERIC_NAMES.IP_COMMON_CRITERIA_LIST_GENERIC_NAME;
-        
-        this.ipCommonCriteriaList = [];
         this.qyeryButton = false;
         this.repaintGrid = false;
         this.firstLoad = true;
-        this.ipCommonCriteriaDomain.deleteDisable = true;
+        this.ipCommonCriteriaDomain.setDeleteDisable(true);
         if (this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType != "E") {
-            this.ipCommonCriteriaDomain.createNewDisable = true;
-            this.ipCommonCriteriaDomain.deleteDisable = true;
+            this.ipCommonCriteriaDomain.setCreateNewDisable(true);
+            this.ipCommonCriteriaDomain.setDeleteDisable(true);
         } else {
-            this.ipCommonCriteriaDomain.createNewDisable = false;
-            if (!this.objectIsEmpty(this.ipCommonCriteriaDomain.selectedListRow)) {
-                this.ipCommonCriteriaDomain.deleteDisable = false;
+            this.ipCommonCriteriaDomain.setCreateNewDisable(false);
+            if (!this.objectIsEmpty(this.ipCommonCriteriaDomain.getSelectedListRow())) {
+                this.ipCommonCriteriaDomain.setDeleteDisable(false);
             }
         }
-        this.ipCommonCriteriaDomain.saveDataDisable = true;
+        this.ipCommonCriteriaDomain.setSaveDataDisable(true);
         this.updateButtons();
         this.loadListData();
     }
@@ -75,24 +76,28 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
         super.onInit();
 
         this.subscribeToEventQueueService(this.ipCommonCriteriaDomain, 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
+            this.loadListData();
             this.changeSelectedRow();
         })
     }
 
     ngAfterViewInit(): void {
-        this.gridListHelper = new GridHelper(this.angularDataService, this.ipCommonCriteriaListGridContainer, this.ipCommonCriteriaListGenericName, this.dataGrid.getGridInstance());
-        this.gridDataSource = new TipGridDataSource(
-            this.ipCommonCriteriaDomain.getOriginalGridResults.bind(this.ipCommonCriteriaDomain),
-            this.ipCommonCriteriaDomain.getCurrentGridResults.bind(this.ipCommonCriteriaDomain),
-            this.ipCommonCriteriaDomain.getSelectedListRow.bind(this.ipCommonCriteriaDomain),
-            this.ipCommonCriteriaDomain.getSelectedRowIndex.bind(this.ipCommonCriteriaDomain),
-            this.ipCommonCriteriaDomain.setCurrentGridResults.bind(this.ipCommonCriteriaDomain),
-            this.ipCommonCriteriaDomain.setSelectedListRow.bind(this.ipCommonCriteriaDomain),
-            this.ipCommonCriteriaDomain.setSelectedRowIndex.bind(this.ipCommonCriteriaDomain),
-        );
-        this.gridListConfig = this.getListGridConfig();
-        this.ipCommonCriteriaList = this.ipCommonCriteriaDomain.criteriaGridData ? this.ipCommonCriteriaDomain.criteriaGridData : [];
-        this.gridDataSource.refreshMapSource();
+        const dataGridInstance = this.dataGrid();
+        if (dataGridInstance) {
+            this.gridListHelper.set(new GridHelper(this.angularDataService, this.ipCommonCriteriaListGridContainer(), this.ipCommonCriteriaListGenericName(), dataGridInstance.getGridInstance()));
+            this.gridDataSource = new TipGridDataSource(
+                this.ipCommonCriteriaDomain.getOriginalGridResults.bind(this.ipCommonCriteriaDomain),
+                this.ipCommonCriteriaDomain.getCurrentGridResults.bind(this.ipCommonCriteriaDomain),
+                this.ipCommonCriteriaDomain.getSelectedListRow.bind(this.ipCommonCriteriaDomain),
+                this.ipCommonCriteriaDomain.getSelectedRowIndex.bind(this.ipCommonCriteriaDomain),
+                this.ipCommonCriteriaDomain.setCurrentGridResults.bind(this.ipCommonCriteriaDomain),
+                this.ipCommonCriteriaDomain.setSelectedListRow.bind(this.ipCommonCriteriaDomain),
+                this.ipCommonCriteriaDomain.setSelectedRowIndex.bind(this.ipCommonCriteriaDomain),
+            );
+            this.gridListConfig.set(this.getListGridConfig());
+            this.ipCommonCriteriaList.set(this.ipCommonCriteriaDomain.getCriteriaGridData() ? this.ipCommonCriteriaDomain.getCriteriaGridData() : []);
+            this.gridDataSource.refreshMapSource();
+        }
     }
 
     ngOnDestroy(): void {
@@ -101,22 +106,23 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
 
     loadListData () {
 
-        this.ipCommonCriteriaList = this.ipCommonCriteriaDomain.criteriaGridData ? this.ipCommonCriteriaDomain.criteriaGridData : [];
+        this.ipCommonCriteriaList.set(this.ipCommonCriteriaDomain.getCriteriaGridData() ? this.ipCommonCriteriaDomain.getCriteriaGridData() : []);
 
-        if ( this.ipCommonCriteriaDomain.newQueryExecuted ) {
+        if ( this.ipCommonCriteriaDomain.getNewQueryExecuted() ) {
             this.firstLoad = true;
             this.repaintGrid = true;
-            this.ipCommonCriteriaDomain.newQueryExecuted = false;
-            this.ipCommonCriteriaDomain.currentRecordIndex = 0;
+            this.ipCommonCriteriaDomain.setNewQueryExecuted(false);
+            this.ipCommonCriteriaDomain.setCurrentRecordIndex(0);
         }
-        if (!this.ipCommonCriteriaList || this.ipCommonCriteriaList.length == 0) {
-            this.ipCommonCriteriaDomain.deleteDisable = true;
+        const list = this.ipCommonCriteriaList();
+        if (!list || list.length == 0) {
+            this.ipCommonCriteriaDomain.setDeleteDisable(true);
         }
     }
 
     getListGridConfig () {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.ipCommonCriteriaListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.ipCommonCriteriaListService.getListGridColumns( this.vari[0] );
+        let gridConfig = GridComponent.getGridDefaultConfig(this.ipCommonCriteriaListGridContainer()); //Load default config from Grid Component
+        gridConfig.columns = this.ipCommonCriteriaListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -157,10 +163,11 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
                 if (gridDoubleClick(e)) {
                     this.navigate(['/app/ipcommoncriteria/ipcommoncriteriadetail'], {});
                 } else {
-                    this.ipCommonCriteriaDomain.currentCritRecordIndex = this.ipCommonCriteriaDomain.currentGridResults.findIndex((obj) => {
+                    const currentIndex = this.ipCommonCriteriaDomain.getCurrentGridResults().findIndex((obj) => {
                         return obj.ipCommCritPk === e.data.ipCommCritPk;
                     });
-                    this.ipCommonCriteriaDomain.selectedListRow = this.ipCommonCriteriaDomain.currentGridResults[this.ipCommonCriteriaDomain.currentCritRecordIndex];
+                    this.ipCommonCriteriaDomain.setCurrentCritRecordIndex(currentIndex);
+                    this.ipCommonCriteriaDomain.setSelectedListRow(this.ipCommonCriteriaDomain.getCurrentGridResults()[currentIndex]);
                     this.setScreenDisables();
                     this.changeSelectedRow();
                 }
@@ -171,24 +178,31 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
             $(e.rowElement).attr({ 'data-row-index': e.rowIndex + 1 });
         };
 
-        gridConfig.stateStoring = this.gridListHelper.initGridStateStoring(this.ipCommonCriteriaDomain.getGridSetting());
-        gridConfig.toolbar = this.gridListHelper.getToolBarConfig(gridConfig.columns);
-    
+        const helper = this.gridListHelper();
+        if (helper) {
+            gridConfig.stateStoring = helper.initGridStateStoring(this.ipCommonCriteriaDomain.getGridSetting());
+            gridConfig.toolbar = helper.getToolBarConfig(gridConfig.columns);
+        }
+
         return gridConfig;
     }
 
     changeSelectedRow() {
-        let dataGrid = this.dataGrid.getGridInstance();
-        let key = { 'ipCommCritPk': this.ipCommonCriteriaDomain.selectedListRow.ipCommCritPk, 'businessUnit': this.ipCommonCriteriaDomain.selectedListRow.businessUnit };
-        dataGrid.selectRows([ key ], false);
-        //GridHelper.scrollToSelectedListRowStandard(dataGrid);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.ipCommonCriteriaDomain.currentCritRecordIndex,this.ipCommonCriteriaDomain.selectedListRow); // Updated
-        this.updateHeaderInfo( this.ipCommonCriteriaDomain.selectedListRow );
+        const dataGridComponent = this.dataGrid();
+        if (dataGridComponent) {
+            let dataGrid = dataGridComponent.getGridInstance();
+            const selectedRow = this.ipCommonCriteriaDomain.getSelectedListRow();
+            let key = { 'ipCommCritPk': selectedRow.ipCommCritPk, 'businessUnit': selectedRow.businessUnit };
+            dataGrid.selectRows([ key ], false);
+            //GridHelper.scrollToSelectedListRowStandard(dataGrid);
+            GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.ipCommonCriteriaDomain.getCurrentCritRecordIndex(), selectedRow); // Updated
+            this.updateHeaderInfo( selectedRow );
+        }
     }
     
     changeSelectedRowAndSetRecord() {
         this.changeSelectedRow();
-        this.setRecord(this.ipCommonCriteriaDomain.selectedListRow);
+        this.setRecord(this.ipCommonCriteriaDomain.getSelectedListRow());
     }
 
     // changeSelectedRow () {

@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
+﻿import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -49,7 +49,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 })
 export class SourceCreateComponent extends BaseComponentController implements OnInit, OnDestroy {
     @Input() parentScope: any;
-    @Input()lang: any;
     initPromises: Promise<any>[];
     internalUser: boolean;
     partNumberMRUValues: string[];
@@ -152,8 +151,6 @@ export class SourceCreateComponent extends BaseComponentController implements On
     }
 
     onConstructor(): void {
-
-        this.vari = this.angularDataService.returnLanguage();
         this.initPromises = [ this.getPwadmin(), this.riSetupData() ];
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 
@@ -161,9 +158,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     clear(): void {
@@ -317,7 +312,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
             };
             this.sourceCreateService.getSupplierDefaultContacts(params).subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                    this.warningMessage = this.lang().VIEW_PERSON_APPR_GRP;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.contactList.length > 0) {
@@ -488,7 +483,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
             }
         } else {
             if (this.defaultContacts.length == 0) {
-                this.infoMessage = this.vari[0].NO_INTERNAL_CONTACTS;
+                this.infoMessage = this.lang().NO_INTERNAL_CONTACTS;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(
                     (res) => {
                         if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -599,24 +594,24 @@ export class SourceCreateComponent extends BaseComponentController implements On
         return new Promise((resolve, reject) => {
             let isValid = true;
             if (!this.siPoPartNumber) {
-                this.warningMessage = this.vari[0].PART_CERTIFICATION_BLANK_WARN;
+                this.warningMessage = this.lang().PART_CERTIFICATION_BLANK_WARN;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 isValid = false;
             }
             if (!this.poLineNumber && this.reqPoLineSI) {
-                this.warningMessage = this.vari[0].PO_LINE_CAN_NOT_BE_LEFT_BLANK;
+                this.warningMessage = this.lang().PO_LINE_CAN_NOT_BE_LEFT_BLANK;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 isValid = false;
             }
             if (!this.poNumber) {
-                this.warningMessage = this.vari[0].PO_NUMBER_CAN_NOT_BE_LEFT_BLANK;
+                this.warningMessage = this.lang().PO_NUMBER_CAN_NOT_BE_LEFT_BLANK;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 isValid = false;
             }
             if (!this.supplier) {
-                this.warningMessage = this.vari[0].SUPPLIER_CAN_NOT_BE_LEFT_BLANK;
+                this.warningMessage = this.lang().SUPPLIER_CAN_NOT_BE_LEFT_BLANK;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 isValid = false;
@@ -627,7 +622,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
             }
             if (this.inspQty == null ) {
                 this.requiredInspQty = true;
-                this.warningMessage = this.vari[0].INSP_QTY_REQ;
+                this.warningMessage = this.lang().INSP_QTY_REQ;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                    this.doFocus('#inspQty')
                 });
@@ -638,7 +633,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
             this.validateInspQty();
             if ( this.invalidInput ) {
                 isValid = false;
-                this.warningMessage = this.vari[0].SI_QUANTITY_IS_LARGER_THEN_AVALIABLE;
+                this.warningMessage = this.lang().SI_QUANTITY_IS_LARGER_THEN_AVALIABLE;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                     if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.siDbCreate();
@@ -773,15 +768,15 @@ export class SourceCreateComponent extends BaseComponentController implements On
         if (this.siPartTraceBySerialNumber == "F" && this.siPartRecord?.traceBySerialNumber == "T") {
             switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
                 case "P":
-                    message = this.vari[0].NON_SERIALIZED_WARN_MSG_PREVENT;
-                    message = message.replace("%1%", this.vari[0].SERIAL_NUMBERS);
+                    message = this.lang().NON_SERIALIZED_WARN_MSG_PREVENT;
+                    message = message.replace("%1%", this.lang().SERIAL_NUMBERS);
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.siPartTraceBySerialNumber = "T";
                     });
                     break;
                 case "M":
-                    message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
-                    message = message.replace("%1%", this.vari[0].SERIAL_NUMBERS);
+                    message = this.lang().NON_SERIALIZED_WARN_MSG_SOFT;
+                    message = message.replace("%1%", this.lang().SERIAL_NUMBERS);
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -799,15 +794,15 @@ export class SourceCreateComponent extends BaseComponentController implements On
             || this.siPartRecord?.traceByDateCode == 'T')) {
             switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
                 case "P":
-                    message = this.vari[0].NON_SERIALIZED_WARN_MSG_PREVENT;
-                    message = message.replace("%1%", this.vari[0].LOT_HEAT_DATE);
+                    message = this.lang().NON_SERIALIZED_WARN_MSG_PREVENT;
+                    message = message.replace("%1%", this.lang().LOT_HEAT_DATE);
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.isLotControlled = "T";
                     });
                     break;
                 case "M":
-                    message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
-                    message = message.replace("%1%", this.vari[0].LOT_HEAT_DATE);
+                    message = this.lang().NON_SERIALIZED_WARN_MSG_SOFT;
+                    message = message.replace("%1%", this.lang().LOT_HEAT_DATE);
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {

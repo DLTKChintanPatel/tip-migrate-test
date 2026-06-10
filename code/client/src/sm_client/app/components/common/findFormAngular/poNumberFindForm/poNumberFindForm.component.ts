@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, AfterViewInit, Output, ViewChild} from '@angular/core';
+import { Component, EventEmitter, AfterViewInit, Output, ViewChild, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -31,7 +31,7 @@ const KEY_NAME = 'compositeKey';
 })
 
 export class PoNumberFindFormComponent implements AfterViewInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<PoNumberFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -113,47 +113,47 @@ export class PoNumberFindFormComponent implements AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   this.lang.PO_NUMBER
+                "caption":   this.lang()?.PO_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'releaseNum',
-                "caption":   this.lang.RELEASE_NUMBER
+                "caption":   this.lang()?.RELEASE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'poLine',
-                "caption":   this.lang.PO_LINE_NUMBER
+                "caption":   this.lang()?.PO_LINE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   this.lang.PART_NUMBER
+                "caption":   this.lang()?.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "caption":   this.lang.SUPPLIER
+                "caption":   this.lang()?.SUPPLIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'siteCode',
-                "caption":   this.lang.SITE_CODE
+                "caption":   this.lang()?.SITE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'commodity',
-                "caption":   this.lang.COMMODITY_CODE
+                "caption":   this.lang()?.COMMODITY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'partGroup',
-                "caption":   this.lang.PART_GROUP
+                "caption":   this.lang()?.PART_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             }
     ];
 
@@ -230,7 +230,7 @@ export class PoNumberFindFormComponent implements AfterViewInit {
     performPoNumberQuery(params: FindFormPoListRequestDTO) {
         return firstValueFrom(this.angularDataService.getPoNumberListWithPagination(params)).then((data) => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             }
 

@@ -37,7 +37,6 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
     navigationService: NavigationService;
     newTitleOccupationRecord: any;
     record: AcPersonnelTitle;
-    vari: any[];
     readOnly: boolean;
     titleOccupationRecord: any;
     originalTitleOccupation: any;
@@ -53,7 +52,6 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
         this.titleOccupationService = titleOccupationService;
         this.domain = titleOccupationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -168,7 +166,7 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
             this.titleOccupationDetailsService.saveOrUpdateTitleOccupationData(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].TITLE_OCCUPATION));
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.lang().TITLE_OCCUPATION));
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.recordEdited = false;
@@ -182,7 +180,7 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
                 }
             });
         } else {
-            let warningMessage = this.vari[0].ENTER_PERSONNEL_TITLE;
+            let warningMessage = this.lang().ENTER_PERSONNEL_TITLE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -225,7 +223,7 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -103,9 +103,9 @@ export class AssetTransactionGridviewComponent extends AssetTransactionCommonCon
 
     getListGridConfigs(self) {
         let gridConfig = this.routingListGridComponent.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
-        gridConfig.columns = this.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.getListGridColumns(this.lang());
         gridConfig.toolbar = this.routingListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
         return gridConfig;
     }
 
@@ -132,8 +132,8 @@ export class AssetTransactionGridviewComponent extends AssetTransactionCommonCon
 
         setTimeout(() => {
 			let dataGrid = this.routingListGridComponent.getGridInstance();
-			let columns = this.getListGridColumns(this.vari[0]);
-			GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
+			let columns = this.getListGridColumns(this.lang());
+			GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
 		}, 10);
     }
 
@@ -476,11 +476,11 @@ export class AssetTransactionGridviewComponent extends AssetTransactionCommonCon
             .then((data) => {
                 let assetTransactionGridData: GtTransRecordDTO[] = [];
                 if (data.message && data.messageType != "INFO") {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     showModal('#warningAssetTransList');
                 } else {
                     if (data.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         showModal('#warningAssetTransList');
                     }
                     $log.info('Asset Transaction Grid - Total Count:', data.totalCount);

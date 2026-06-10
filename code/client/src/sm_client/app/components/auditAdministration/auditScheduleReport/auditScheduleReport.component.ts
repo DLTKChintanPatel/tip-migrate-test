@@ -55,8 +55,6 @@ export class AuditScheduleReport extends AuditScheduleReportCommonController imp
     domain: AuditScheduleReportDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     record: RecordType;
     auditTypes: AmType[];
     siteCodeList: string[];
@@ -83,8 +81,6 @@ export class AuditScheduleReport extends AuditScheduleReportCommonController imp
         this.domain = auditScheduleReportDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.validateUnAuthorizedAccess("AMfrmAuditScheduleReport406", "NOT_AUTHORIZED");
         this.domain.viewOnly = this.userData.menuAccessMap.AMfrmAuditScheduleReport406.accessType == 'E' ? false : true;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -237,7 +233,7 @@ export class AuditScheduleReport extends AuditScheduleReportCommonController imp
     triggerReport() {
         this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (!this.isValid(this.record)) {
-            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
             return ;
         }
         let ok = false;
@@ -259,7 +255,7 @@ export class AuditScheduleReport extends AuditScheduleReportCommonController imp
         if (ok) {
             this.downloadReport();
         } else {
-            this.warningMessage = this.vari[0].SELECT_INSPECTION_STATUS_FIRST;
+            this.warningMessage = this.lang().SELECT_INSPECTION_STATUS_FIRST;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
     }

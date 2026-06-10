@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild , input} from '@angular/core';
 import * as lodash from 'lodash';
 import { PositionConfig } from 'devextreme/animation/position';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -30,7 +30,7 @@ export type TipAttachmentMaintenanceType = "insert" | "remove" | "linkUrl" | "li
   ]
 })
 export class TipAttachmentBarMaintenanceComponent implements OnInit {
-  @Input() vari: any[];
+  lang = input<any>();
   @Input() settings: TipAttachmentSettings;
   @Input() attachments: any[];
   @ViewChild(TipAttachmentBarFileInsertComponent) fileInsertComponent: TipAttachmentBarFileInsertComponent;

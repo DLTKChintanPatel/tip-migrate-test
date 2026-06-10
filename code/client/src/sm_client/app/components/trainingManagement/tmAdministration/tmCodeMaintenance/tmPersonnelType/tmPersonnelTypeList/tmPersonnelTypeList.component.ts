@@ -96,7 +96,7 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
 
     getListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tmPersonnelTypeGridContainer);
-        gridConfig.columns = self.tmPersonnelTypeListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.tmPersonnelTypeListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

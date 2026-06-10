@@ -218,6 +218,9 @@ public class RoutingCodeService {
                    opstep.setOperationHours(BigDecimal.ZERO);
                }
            }
+           // TFS-2093935-JMW-0007.13: Enrich transtat from G_HOST_ROUTE_OPERATION_STEPS (transtat is non-DB on G_ROUTE_OPERATION_STEPS)
+           enrichTranstatFromHostTable(operationSteps, gRouteCode.getBusinessUnit(), req.getRouteCode(),
+                   req.getRoutingSequenceId(), gRouteCode.getRouteNumber(), gRouteCode.getRoutingRevision());
            response.setOperationSteps(operationSteps);  
        }
        return response;
@@ -320,6 +323,8 @@ public class RoutingCodeService {
                 List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
                         routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate());
                 sortOperationStepsBasedOnStepOrderAndStepOrderSub(operationSteps);
+                enrichTranstatFromHostTable(operationSteps, routeNew.getBusinessUnit(), routeNew.getRouteCode(),
+                        routeNew.getRoutingSequenceId(), routeNew.getRouteNumber(), routeNew.getRoutingRevision());
                 response.setOperationSteps(operationSteps);
             }
 
@@ -388,8 +393,11 @@ public class RoutingCodeService {
            // This ensures transtat is cleared only upon successful outbound record creation
            response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
                    routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate()));
-           response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
-                   routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate()));
+           List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
+                   routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate());
+           enrichTranstatFromHostTable(operationSteps, routeNew.getBusinessUnit(), routeNew.getRouteCode(),
+                   routeNew.getRoutingSequenceId(), routeNew.getRouteNumber(), routeNew.getRoutingRevision());
+           response.setOperationSteps(operationSteps);
        }
 
        return response;
@@ -605,6 +613,36 @@ public class RoutingCodeService {
     }
 
     /**
+     * TFS-2093935-JMW-0007.13: Enriches transtat on response operation steps from G_HOST_ROUTE_OPERATION_STEPS.
+     * Used by getRoutingData where no in-memory request steps are available.
+     * Matches on stepOrder + stepOrderSub + operationCode; uses the most recent host record per step.
+     */
+    private void enrichTranstatFromHostTable(List<GRouteOperationSteps> operationSteps,
+                                             String businessUnit, String routeCode,
+                                             long routingSequenceId, long routeNumber,
+                                             String routingRevision) {
+        if (operationSteps == null || operationSteps.isEmpty()) {
+            return;
+        }
+        List<GHostRouteOperationSteps> hostSteps = gHostRouteOperationStepsDAO.findOutboundRecordsByRoute(
+                businessUnit, routeCode, routingSequenceId, routeNumber, routingRevision);
+        if (hostSteps == null || hostSteps.isEmpty()) {
+            return;
+        }
+        for (GRouteOperationSteps responseStep : operationSteps) {
+            for (GHostRouteOperationSteps hostStep : hostSteps) {
+                if (responseStep.getStepOrder() == hostStep.getStepOrder()
+                        && responseStep.getStepOrderSub() == hostStep.getStepOrderSub()
+                        && responseStep.getOperationCode() != null
+                        && responseStep.getOperationCode().equals(hostStep.getOperationCode())) {
+                    responseStep.setTranstat(hostStep.getTranstat());
+                    break;
+                }
+            }
+        }
+    }
+
+    /**
      * TFS-2093935-JMW-0007.13: Process outbound routing records for host-managed routings
      * Generates G_HOST_ROUTE_CODE and G_HOST_ROUTE_OPERATION_STEPS records
      * ONLY for records where fromHost='T' AND transtat IN ('A','D','U')
@@ -623,15 +661,20 @@ public class RoutingCodeService {
     /**
      * TFS-2093935-JMW-0012.06: Check if hostOrganization is populated
      * TFS-2093935-JMW-0012.07: Used to determine if outbound records should be generated
-     * Check both hostManaged='T' AND hostOrganization is populated
+     * Check both hostManaged='T' AND (hostOrganization is populated OR hostMrpType='TIPQA')
      */
     private boolean isHostOrganizationPopulated(com.tiptech.tipqadatamodel.domain.GRouteCode routeCode) {
-        // Must be Host Managed AND have hostOrganization populated
+        // Must be Host Managed
         boolean isHostManaged = "T".equals(routeCode.getHostManaged());
+        if (!isHostManaged) {
+            return false;
+        }
+        // TIPQA mrpType does not require hostOrganization
+        if ("TIPQA".equals(routeCode.getHostMrpType())) {
+            return true;
+        }
         String hostOrg = routeCode.getHostOrganization();
-        boolean hasHostOrg = hostOrg != null && !hostOrg.trim().isEmpty();
-
-        return isHostManaged && hasHostOrg;
+        return hostOrg != null && !hostOrg.trim().isEmpty();
     }
 
     /**
@@ -814,6 +857,9 @@ public class RoutingCodeService {
             outbound.setReworkStep(step.getReworkStep());
             outbound.setRoutingSequenceId(step.getRoutingSequenceId());
             outbound.setRoutingRevision(step.getRoutingRevision());
+            // TFS-2093935-JMW-0013.11: Copy date effectiveness fields
+            outbound.setStartDate(step.getStartDate());
+            outbound.setEndDate(step.getEndDate());
 
             // Set fields not in source to null
             outbound.setStepType(null);

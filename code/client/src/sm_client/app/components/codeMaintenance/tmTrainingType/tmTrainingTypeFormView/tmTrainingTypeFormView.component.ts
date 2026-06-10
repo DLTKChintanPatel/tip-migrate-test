@@ -32,7 +32,6 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
     navigationService: NavigationService;
     newTmTrainingTypeRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -59,7 +58,7 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
 
     validationCheck() {
         if (!this.record.trainingType || !this.record.trainingType.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_TRAINING_TYPE, MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ENTER_VALID_TRAINING_TYPE, MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#trainingType').focus();
             });
             return true;
@@ -83,7 +82,7 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmTrainingType: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
-                    message = message.replace("%1%", this.vari[0].TRAINING_TYPE);
+                    message = message.replace("%1%", this.lang().TRAINING_TYPE);
                     this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.record = data.trainingTypeRecord;
@@ -109,7 +108,7 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

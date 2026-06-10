@@ -45,7 +45,6 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
     navigationService: NavigationService;
     newProjectToNcrApprovalRelationRecord: ProjectLoginRelDTO;
     record: NcGeneralProjectDataDTO;
-    vari: any[];
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     readOnly: boolean;
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
@@ -131,7 +130,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -191,7 +190,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
     }
 
     deleteLoginIdRelation() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
         .then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -274,7 +273,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
     getListGridConfigs() {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = self.projectToNcrApprovalRelationResultService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.projectToNcrApprovalRelationResultService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

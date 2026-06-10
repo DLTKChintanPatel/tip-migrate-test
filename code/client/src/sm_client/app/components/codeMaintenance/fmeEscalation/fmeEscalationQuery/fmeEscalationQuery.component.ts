@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -38,22 +38,21 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class FmeEscalationQuery extends BaseComponentController {
     fmeEscalationQueryService: FmeEscalationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: FmeEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     fmeTypeList?: FmeType[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(fmeEscalationQueryService: FmeEscalationQueryService, angularDataService: AngularDataService, 
-        fmeEscalationDomain: FmeEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+    constructor(fmeEscalationQueryService: FmeEscalationQueryService, angularDataService: AngularDataService,
+        fmeEscalationDomain: FmeEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router,
+        private readonly cdr: ChangeDetectorRef) {
         super("fmeEscalationQuery", angularDataService, navigationService, fmeEscalationDomain, tipSharedService, router);
         
         this.fmeEscalationQueryService = fmeEscalationQueryService;
         this.angularDataService = angularDataService;
         this.domain = fmeEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -84,6 +83,7 @@ export class FmeEscalationQuery extends BaseComponentController {
                             fmeType.fullDesc = fmeType.type;
                         }
                     });
+                    this.cdr.markForCheck();
                 }
             });
     }

@@ -90,7 +90,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
     getGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.amCommodityCodeListGridContainer);
 
-        gridConfig.columns = this.amCommodityCodeListService.getCommodityListGridColumns(this.vari[0]);
+        gridConfig.columns = this.amCommodityCodeListService.getCommodityListGridColumns(this.lang());
         gridConfig.height = 500;
         gridConfig.scrolling = {
             "mode"              : 'standard',

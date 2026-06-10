@@ -28,7 +28,6 @@ import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dt
 export class CaProcessReportType extends CaProcessReportTypeCommonController implements OnInit, OnDestroy{
     caProcessReportTypeService: CaProcessReportTypeService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CaProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -45,7 +44,6 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.caProcessReportTypeService = caProcessReportTypeService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -149,7 +147,7 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_TYPE_WITH_RELATIONS_CONFIRM;
+        this.warningMessage = this.lang().DELETE_TYPE_WITH_RELATIONS_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

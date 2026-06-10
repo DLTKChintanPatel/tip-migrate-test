@@ -181,11 +181,11 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
         this.record = {};
         this.cmTypes = [];
         this.cmStatuses = [
-            { "value": 'NEW', "text": this.vari[0].CM_NEW_MULTI_SELECT },
-            { "value": 'WP', "text": this.vari[0].WP_MULTI_SELECT },
-            { "value": 'WA', "text": this.vari[0].WA_MULTI_SELECT },
-            { "value": 'WCL', "text": this.vari[0].WCL_MULTI_SELECT },
-            { "value": 'CLS', "text": this.vari[0].CLS_MULTI_SELECT }
+            { "value": 'NEW', "text": this.lang().CM_NEW_MULTI_SELECT },
+            { "value": 'WP', "text": this.lang().WP_MULTI_SELECT },
+            { "value": 'WA', "text": this.lang().WA_MULTI_SELECT },
+            { "value": 'WCL', "text": this.lang().WCL_MULTI_SELECT },
+            { "value": 'CLS', "text": this.lang().CLS_MULTI_SELECT }
         ];
 
         this.resetFields();
@@ -227,22 +227,22 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
 
         if (this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo) < 0) {
             result.success = false;
-            result.messages.push(this.vari[0].ENTER_VALID_DATE_RANGE_FOR_DATE_CREATED_FIELD);
+            result.messages.push(this.lang().ENTER_VALID_DATE_RANGE_FOR_DATE_CREATED_FIELD);
         }
 
         if (this.validateDates(this.record.dateDueFrom, this.record.dateDueTo) < 0) {
             result.success = false;
-            result.messages.push(this.vari[0].ENTER_VALID_DATE_RANGE_FOR_DATE_DUE_FIELD);
+            result.messages.push(this.lang().ENTER_VALID_DATE_RANGE_FOR_DATE_DUE_FIELD);
         }
 
         if (!this.record.cmType || this.record.cmType.length < 1) {
             result.success = false;
-            result.messages.push(this.vari[0].PLEASE_SELECT_FME_TYPE_BEFORE_CONTINUING);
+            result.messages.push(this.lang().PLEASE_SELECT_FME_TYPE_BEFORE_CONTINUING);
         }
 
         if (!this.record.cmStatus || this.record.cmStatus.length < 1) {
             result.success = false;
-            result.messages.push(this.vari[0].PLEASE_SELECT_FME_STATUS_BEFORE_CONTINUING);
+            result.messages.push(this.lang().PLEASE_SELECT_FME_STATUS_BEFORE_CONTINUING);
         }
 
         return result;
@@ -345,7 +345,7 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
         };
         this.cmTrackingReportService.getCmChangeInfoForReport(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.changeClassificationList = data.changeClassificationList;

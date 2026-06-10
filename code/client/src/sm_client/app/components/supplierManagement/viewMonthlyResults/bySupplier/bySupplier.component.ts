@@ -14,6 +14,7 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supplierRating.model";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'by-supplier',
@@ -30,7 +31,6 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
     bySupplierService: BySupplierService;
     angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
-    vari: any[];
     viewMonthlyResultsService: ViewMonthlyResultsService
     gridContainer: string;
     viewMonthBySupGenericName: string;
@@ -46,16 +46,8 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
         this.bySupplierService = bySupplierService;
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
-        this.vari = this.angularDataService.languageObject;
-
         this.gridContainer = "bySupplierGridView";
         this.viewMonthBySupGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_VIEWMONTH_BYSUPPLIER_GENERIC_NAME;
-
-        let self = this;
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () =>{
-            self.vari = self.angularDataService.returnLanguage();
-            self.gridConfig = self.listGridConfig(self.vari);
-        });  
     }
   
     ngOnInit(): void {
@@ -68,27 +60,24 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
 
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.viewMonthBySupGenericName, this.dataGrid.getGridInstance());
-        let self = this;
 
-        if (this.vari) {
-            this.gridConfig = this.listGridConfig(this.vari);
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                self.vari = self.angularDataService.returnLanguage();
-                self.gridConfig = self.listGridConfig(self.vari);
+                this.gridConfig = this.listGridConfig();
             });
+        } else {
+            this.gridConfig = this.listGridConfig();
         }  
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.angularDataService.returnLanguage();
-            self.gridConfig = self.listGridConfig(self.vari);
+            this.gridConfig = this.listGridConfig();
         });  
     }
 
-    listGridConfig(vari) {
+    listGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
 
-        gridConfig['columns'] = this.bySupplierService.getSupplierGridColumns(vari[0]);
+        gridConfig['columns'] = this.bySupplierService.getSupplierGridColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         let superOnContentReady = gridConfig['onContentReady'];

@@ -45,7 +45,6 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
     domain: LocationCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     readOnly: boolean;
     gridListContainer: string;
     gridListGenericName: string;
@@ -109,7 +108,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
     
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
-        gridConfig.columns = this.locationCodeBinLocationService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.locationCodeBinLocationService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -262,7 +261,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
             if (this.checkDuplicateRecord()<= 1) {
                 this.locationCodeBinLocationService.saveUpdateLocationCodeBinLocation(params).subscribe(data => {
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                         
                     } else {
@@ -274,7 +273,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
                     }
                 });
             } else {
-                let warningMessage = this.vari[0].DUPLICATE_BIN_LOCATION;
+                let warningMessage = this.lang().DUPLICATE_BIN_LOCATION;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
              }
         }
@@ -291,7 +290,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
     }
 
     triggerDelete() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if(response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
@@ -311,7 +310,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
             };
             this.locationCodeBinLocationService.saveUpdateLocationCodeBinLocation(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.locationCodeBinLocationListData = data.locToBinLocRel;
@@ -359,7 +358,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

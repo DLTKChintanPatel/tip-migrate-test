@@ -153,7 +153,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
     }
 
     setPivotGridConfig() {
-        let columns = this.sourceListService.getListGridColumns(this.vari[0]);
+        let columns = this.sourceListService.getListGridColumns(this.lang());
         let pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
         pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
         this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.siListGridData, columns);
@@ -163,7 +163,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
 
     listGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.sourceListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.sourceListService.getListGridColumns(this.lang());
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -264,8 +264,8 @@ export class SourceListComponent extends SourceInspectionCommonController implem
 
         gridConfig.stateStoring = this.sourceListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.sourceListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent));
 
         return gridConfig;
     }
@@ -281,7 +281,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
             addon = [];
         }
 
-        let columns = this.sourceListService.getListGridColumns(this.vari[0]);
+        let columns = this.sourceListService.getListGridColumns(this.lang());
         let state = dataGrid.state();
 
         dataGrid.beginUpdate();

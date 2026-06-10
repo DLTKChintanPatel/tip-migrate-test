@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -32,7 +32,7 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
 })
 
 export class RouteCodeFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() previousState: string;
     @Input() launchExternalTypeList : string[] = [];
     @Input() planApprovalStatus: string;
@@ -100,72 +100,72 @@ export class RouteCodeFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'routeCode',
-                caption:   this.lang.ROUTING_CODE,
+                caption:   this.lang()?.ROUTING_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'auditTrailRevision',
-                caption:   this.lang.AUDIT_TRAIL_REVISION,
+                caption:   this.lang()?.AUDIT_TRAIL_REVISION,
             },
             {
                 alignment: 'center',
                 dataField: 'routeNumber',
-                caption:   this.lang.ROUTING_NUMBER,
+                caption:   this.lang()?.ROUTING_NUMBER,
             },
             {
                 alignment: 'center',
                 dataField: 'routeDesc',
-                caption:   this.lang.DESCRIPTION,
+                caption:   this.lang()?.DESCRIPTION,
             },
             {
                 alignment: 'center',
                 dataField: 'routingRevision',
-                caption:   this.lang.ROUTING_REVISION,
+                caption:   this.lang()?.ROUTING_REVISION,
             },
             {
                 alignment: 'center',
                 dataField: 'alternate',
-                caption:   this.lang.ALTERNATE,
+                caption:   this.lang()?.ALTERNATE,
             },
             {
                 alignment: 'center',
                 dataField: 'hostOrganization',
-                caption:   this.lang.HOST_ORGANIZATION,
+                caption:   this.lang()?.HOST_ORGANIZATION,
             },
             {
                 alignment: 'center',
                 dataField: 'origRouteCode',
-                caption:   this.lang.ORIGINAL_ROUTE_CODE,
+                caption:   this.lang()?.ORIGINAL_ROUTE_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption:   this.lang()?.BUSINESS_UNIT,
             },
             {
                 alignment: 'center',
                 dataField: 'planNumber',
-                caption:   this.lang.PLAN_NUMBER,
+                caption:   this.lang()?.PLAN_NUMBER,
             },
             {
                 alignment: 'center',
                 dataField: 'planRevision',
-                caption:   this.lang.PLAN_REVISION,
+                caption:   this.lang()?.PLAN_REVISION,
             },
             {
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption:   this.lang.PART_NUMBER,
+                caption:   this.lang()?.PART_NUMBER,
             },
             {
                 alignment: 'center',
                 dataField: 'partRevision',
-                caption:   this.lang.PART_REVISION,
+                caption:   this.lang()?.PART_REVISION,
             },
             {
                 alignment: 'center',
                 dataField: 'hostManaged',
-                caption:   this.lang.HOST_MANAGED,
+                caption:   this.lang()?.HOST_MANAGED,
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
                     return (data.hostManaged == 'T' || data.hostManaged == true) ? true : false;
@@ -177,7 +177,7 @@ export class RouteCodeFindFormComponent implements OnInit {
             columns.push({
                 alignment: 'center',
                 dataField: 'routeReleased',
-                caption:   this.lang.ROUTING_RELEASED
+                caption:   this.lang()?.ROUTING_RELEASED
             });
         }
 
@@ -190,47 +190,47 @@ export class RouteCodeFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'stepOrder',
-                caption:   this.lang.ROUTING_CODE,
+                caption:   this.lang()?.ROUTING_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'stepOrderSub',
-                caption:   this.lang.SUB_STEP_ORDER,
+                caption:   this.lang()?.SUB_STEP_ORDER,
             },
             {
                 alignment: 'center',
                 dataField: 'operationCode',
-                caption:   this.lang.OPERATION_CODE,
+                caption:   this.lang()?.OPERATION_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'operationDesc',
-                caption:   this.lang.DESCRIPTION,
+                caption:   this.lang()?.DESCRIPTION,
             },
             {
                 alignment: 'center',
                 dataField: 'routeNumber',
-                caption:   this.lang.ROUTING_NUMBER,
+                caption:   this.lang()?.ROUTING_NUMBER,
             },
             {
                 alignment: 'center',
                 dataField: 'altOperation',
-                caption:   this.lang.ALTERNATE_OPERATION,
+                caption:   this.lang()?.ALTERNATE_OPERATION,
             },
             {
                 alignment: 'center',
                 dataField: 'operationHours',
-                caption:   this.lang.OPERATION_HOURS,
+                caption:   this.lang()?.OPERATION_HOURS,
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption:   this.lang()?.BUSINESS_UNIT,
             },
             {
                 alignment:          'center',
                 dataField:          'fromHost',
-                caption:            this.lang.FROM_HOST,
+                caption:            this.lang()?.FROM_HOST,
                 dataType:           'boolean',
                 calculateCellValue: function (data) {
                     let cellvalue = (data.fromHost == 'T' || data.fromHost == true) ? true : false;
@@ -240,7 +240,7 @@ export class RouteCodeFindFormComponent implements OnInit {
             {
                 alignment:          'center',
                 dataField:          'reworkStep',
-                caption:            this.lang.REWORK_STEP,
+                caption:            this.lang()?.REWORK_STEP,
                 dataType:           'boolean',
                 calculateCellValue: function (data) {
                     let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
@@ -250,7 +250,7 @@ export class RouteCodeFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'routingSequenceId',
-                caption:   this.lang.ROUTING_SEQUENCE_ID,
+                caption:   this.lang()?.ROUTING_SEQUENCE_ID,
             },
 
         ];
@@ -295,7 +295,7 @@ export class RouteCodeFindFormComponent implements OnInit {
 
         this.angularDataService.findRouteCodeList(params).subscribe(data =>{
             if (data?.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.listGridInfo.gridData = data.routeCodeList;
@@ -407,7 +407,7 @@ export class RouteCodeFindFormComponent implements OnInit {
             };
             this.angularDataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).subscribe(data => {
                     if (data?.message) {
-                        let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                        let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                     } else if (data.routeOperationStepList) {
                         this.relationGridInfo.gridData = data.routeOperationStepList || [];

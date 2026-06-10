@@ -1,9 +1,9 @@
 'use strict';
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, OnDestroy, OnInit, output, signal, viewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RITraceabilityService } from './RITraceability.service';
@@ -26,6 +26,7 @@ import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDire
     selector: 'ri-traceability-modal',
     templateUrl: './RITraceability.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -36,18 +37,17 @@ import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDire
     ]
 })
 export class RITraceability extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    @Input() lang: any;
-    @Output() saveEvent= new EventEmitter<any>();
-    @Output() cancelTraceableModal= new EventEmitter<any>();
+    saveEvent = output<any>();
+    cancelTraceableModal = output<void>();
     riTraceabilityGridContainer: string;
     RIAddRemoveTraceabilityGridGenericNameNonSerialized: string;
     RIAddRemoveTraceabilityGridGenericNameSerialized: string;
     riTraceGridCanEdit: boolean;
     RiTraceCount: number;
-    riDomain: ReceivingInspectionDomain;
+    riDomain: ReceivingInspectionProcessDomain;
     isViewOnly: boolean;
     disableInventoryItemNumberField: boolean;
-    riTraceGridData: RiTransact[];
+    riTraceGridData = signal<RiTransact[]>([]);
     inventoryItemNumber: string;
     manufacturerDesc: string;
     traceabilityTitle: string;
@@ -67,17 +67,25 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     currentSelectedTrace: RiTransact;
     clickedRow: RiTransact;
     hostInventoryItemNumber: boolean;
-    manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
-    @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormInit(element: ManufacturerFindFormComponent) {
-        this.manufacturerFindForm.componentSetter(element);
-    }
-    @ViewChild(GridComponent) dataGrid: GridComponent;
-    @ViewChild('riTraceabilityModal', { static: false }) riTraceabilityModal: ElementRef;
     gridHelper: GridHelper;
-    constructor(public riTraceabilityService: RITraceabilityService,  public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public domain: ReceivingInspectionDomain, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router ) {
+
+    manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
+    manufacturerFindFormSignal = viewChild(ManufacturerFindFormComponent);
+
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
+    riTraceabilityModal = viewChild.required<ElementRef>('riTraceabilityModal');
+
+    constructor(public riTraceabilityService: RITraceabilityService,  public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public domain: ReceivingInspectionProcessDomain, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router ) {
         super("RITraceability", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
 
         this.riDomain = domain;
+
+        effect(() => {
+            const element = this.manufacturerFindFormSignal();
+            if (element) {
+                this.manufacturerFindForm.componentSetter(element);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -101,11 +109,11 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.angularDataService, this.riTraceabilityGridContainer, this.RIAddRemoveTraceabilityGridGenericNameSerialized, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.riTraceabilityGridContainer, this.RIAddRemoveTraceabilityGridGenericNameSerialized, this.dataGrid().getGridInstance());
     }
 
     populateGridIfMultipleShipment() {  //Populate the grid with host number so quantity gets delivered to host correctly, If user want to split the qty within a host order number then it can be done in RI Result screen
-        if (this.domain.modifiedRiIdentRec.deliveryDateDetail && this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && !this.riTraceGridData.length) {
+        if (this.domain.modifiedRiIdentRec.deliveryDateDetail && this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && !this.riTraceGridData().length) {
             for (let shipment of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
                 if (shipment.hostOrderNumber) {
                     // CBP -  After discussion with Jim and Alex, added condition to populate host order number for Oracle interface to fix issue with outbound agentfor BAE
@@ -117,7 +125,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
                         "hostOrderNumber": hostOrderNumber,
                         "shelfLifeExpire": ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpirationDate : null)
                     };
-                    this.riTraceGridData.push(newTrace);
+                    this.riTraceGridData.update(arr => [...arr, newTrace]);
                     if (newTrace.tempKey == 0) {
                         this.currentSelectedTrace = newTrace;
                         this.changeSelectedRow();
@@ -128,7 +136,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     }
 
     refreshMainGrid() {
-        let grid = this.dataGrid?.getGridInstance();
+        let grid = this.dataGrid()?.getGridInstance();
         if (grid) {
             grid.refresh();
         }
@@ -137,7 +145,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     loadTraceableGrid() {
         setTimeout(() => {
             let self = this;
-            this.riTraceGridData = [];
+            this.riTraceGridData.set([]);
             this.refreshMainGrid();
             this.loadTraceFromHost();
             this.traceability();
@@ -150,16 +158,16 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
                     };
                     promise = this.riTraceabilityService.getRiTransactList(params).subscribe(data => {
                         this.domain.modifiedRiIdentRec.transactList = data.riTransactList;
-                        this.riTraceGridData = data.riTransactList;
+                        this.riTraceGridData.set(data.riTransactList || []);
                     });
                 } else {
-                    this.riTraceGridData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+                    this.riTraceGridData.set(this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList));
                     promise = new Promise((resolve)=>{
                          resolve([]);
                     });
                 }
             } else {
-                this.riTraceGridData = [];
+                this.riTraceGridData.set([]);
                 promise = new Promise((resolve)=>{
                     resolve([]);
                });
@@ -167,7 +175,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             promise.then(() => {
                 this.populateGridIfMultipleShipment();
                 setTimeout(function () {
-                    let dataGrid = this.dataGrid?.getGridInstance();
+                    let dataGrid = this.dataGrid()?.getGridInstance();
 
                     if (dataGrid) {
                         dataGrid.beginUpdate();
@@ -253,15 +261,15 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     }
 
     clickOK() {
-        let dataGrid = this.dataGrid?.getGridInstance();
+        let dataGrid = this.dataGrid()?.getGridInstance();
         dataGrid.saveEditData().then(() => {
             if (this.validateQty()) {
                 if (this.domain.initiationRecordsSavedLocally) {
                     this.saveTransactListLocally();
-                    this.updateRiRecordLocally(this.riTraceGridData, false);
+                    this.updateRiRecordLocally(this.riTraceGridData(), false);
                 } else {
                    let response = {
-                    "data": lodash.cloneDeep(this.riTraceGridData),
+                    "data": lodash.cloneDeep(this.riTraceGridData()),
                     "deleteMissing": true
                    }
                    this.saveEvent.emit(response);
@@ -276,34 +284,35 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     }
 
     clickCancel() {
-        this.riTraceGridData = [];
+        this.riTraceGridData.set([]);
         this.clearTraceableFields();
-        let dataGrid = this.dataGrid?.getGridInstance();
+        let dataGrid = this.dataGrid()?.getGridInstance();
         dataGrid.refresh();
         if (this.cancelTraceableModal && !this.domain.initiationRecordsSavedLocally) {
-            this.cancelTraceableModal.emit();
+            this.cancelTraceableModal.emit(undefined);
         }
     }
 
     saveTransactListLocally() {
-        this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.riTraceGridData);
+        this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.riTraceGridData());
     }
 
     validateQty() {
         let qtySum: any = 0;
-        if (this.riTraceGridData) {
+        const gridData = this.riTraceGridData();
+        if (gridData) {
             //floating numbers causing total be round wrong
             let decimalPercision = 0;
-            for (let rowIndex = 0; rowIndex < this.riTraceGridData.length; rowIndex++) {
-                if (!this.riTraceGridData[rowIndex].qtySn || this.riTraceGridData[rowIndex].qtySn == 0) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
+            for (let rowIndex = 0; rowIndex < gridData.length; rowIndex++) {
+                if (!gridData[rowIndex].qtySn || gridData[rowIndex].qtySn == 0) {
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
-                    qtySum += this.riTraceGridData[rowIndex].qtySn;
+                    qtySum += gridData[rowIndex].qtySn;
                     //floating numbers causing total be round wrong -- checking decimal percision to round out floating point
-                    if (!isFinite(this.riTraceGridData[rowIndex].qtySn)) return 0;
+                    if (!isFinite(gridData[rowIndex].qtySn)) return 0;
                     var e = 1, p = 0;
-                    while (Math.round(this.riTraceGridData[rowIndex].qtySn * e) / e !== this.riTraceGridData[rowIndex].qtySn) {
+                    while (Math.round(gridData[rowIndex].qtySn * e) / e !== gridData[rowIndex].qtySn) {
                         e *= 10; p++;
                     }
                     if (p > decimalPercision) {
@@ -313,7 +322,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             }
             qtySum = qtySum.toFixed(decimalPercision);
             if (qtySum > this.domain.modifiedRiIdentRec.riRecord.lotQty) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS.replace('%1%', qtySum).replace('%2%', this.domain.modifiedRiIdentRec.riRecord.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.lang().SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS.replace('%1%', qtySum).replace('%2%', this.domain.modifiedRiIdentRec.riRecord.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
         }
@@ -321,18 +330,18 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     }
 
     defaultTraceable() {
-        let inventoryItemNumberCount = this.riTraceGridData.filter((f) => f.inventoryItemNumber == this.inventoryItemNumber);
+        let inventoryItemNumberCount = this.riTraceGridData().filter((f) => f.inventoryItemNumber == this.inventoryItemNumber);
         if ( inventoryItemNumberCount.length > 0 ) {
-            let dataGrid = this.dataGrid?.getGridInstance();
+            let dataGrid = this.dataGrid()?.getGridInstance();
             let row = dataGrid.getSelectedRowsData();
             if (row[0].inventoryItemNumber != this.inventoryItemNumber) {
-                this.warningMessage = this.vari[0].RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
+                this.warningMessage = this.lang().RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
         }
         if (this.riTraceGridData) {
-            let dataGrid = this.dataGrid?.getGridInstance();
+            let dataGrid = this.dataGrid()?.getGridInstance();
             let rows = dataGrid.getSelectedRowsData();
             for (let i = 0; i < rows.length; i++) {
                 let row = rows[i];
@@ -369,13 +378,13 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     traceability() {
         if (this.isSerialized()) {
             // TODO: Fix hlog usage - $log.info("traceability serialized screen");
-            this.traceabilityTitle = this.vari[0].SERIALIZED_TRACEABLE_TITLE;
+            this.traceabilityTitle = this.lang().SERIALIZED_TRACEABLE_TITLE;
         } else {
             // TODO: Fix hlog usage - $log.info("traceability non-serialized screen");
-            this.traceabilityTitle = this.vari[0].NONSERIAL_TRACEABLE_TITLE;
+            this.traceabilityTitle = this.lang().NONSERIAL_TRACEABLE_TITLE;
         }
         if (!this.ipTraceGridConfig) {
-            this.ipTraceGridConfig = this.getTraceGridConfig(this.vari[0], true);
+            this.ipTraceGridConfig = this.getTraceGridConfig(this.lang(), true);
         }
     }
 
@@ -410,11 +419,11 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
                 e.newData.heatCode = e.newData.heatCode ? e.newData.heatCode.toUpperCase() : null;
             }
             if (e.newData.inventoryItemNumber) {
-                let gridCountInventoryItemNumber = this.riTraceGridData.filter((f) => f.inventoryItemNumber == e.newData.inventoryItemNumber);
+                let gridCountInventoryItemNumber = this.riTraceGridData().filter((f) => f.inventoryItemNumber == e.newData.inventoryItemNumber);
                 if (gridCountInventoryItemNumber.length > 0) {
                     e.newData.inventoryItemNumber = null;
                     // Going to need to create a custom warning modal for this.
-                    this.warningMessage = this.vari[0].RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
+                    this.warningMessage = this.lang().RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
@@ -473,12 +482,12 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     }
 
     changeSelectedRow() {
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid().getGridInstance();
         dataGrid.selectRows([this.currentSelectedTrace], false);
     }
 
     addTraceRow() {
-        let dataGrid = this.dataGrid?.getGridInstance();
+        let dataGrid = this.dataGrid()?.getGridInstance();
 
         if (!this.shelfLifeExpire) {
             this.shelfLifeExpire =
@@ -490,23 +499,24 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             "shelfLifeExpire": this.shelfLifeExpire,
             "isNew":           true
         };
-        this.riTraceGridData.push(newTrace);
+        this.riTraceGridData.update(arr => [...arr, newTrace]);
         this.currentSelectedTrace = newTrace;
         dataGrid.refresh();
         this.changeSelectedRow();
     }
 
     removeTraceRow() {
-        let dataGrid = this.dataGrid?.getGridInstance();
+        let dataGrid = this.dataGrid()?.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
-        let idx = this.riTraceGridData.findIndex(function (tran) {
+        const gridData = this.riTraceGridData();
+        let idx = gridData.findIndex(function (tran) {
             return tran === selectedRows[0];
         });
-        if (this.riTraceGridData[idx]
-            && (this.riTraceGridData[idx].action == 'O' || this.riTraceGridData[idx].isNew)
-            && (this.riTraceGridData[idx] && !this.riTraceGridData[idx].hostOrderNumber)
-            && !this.riTraceGridData[idx].beginningSn) {
-            this.riTraceGridData.splice(idx, 1);
+        if (gridData[idx]
+            && (gridData[idx].action == 'O' || gridData[idx].isNew)
+            && (gridData[idx] && !gridData[idx].hostOrderNumber)
+            && !gridData[idx].beginningSn) {
+            this.riTraceGridData.update(arr => arr.filter((_, i) => i !== idx));
             dataGrid.refresh();
         }
     }
@@ -537,7 +547,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     }
 
     cantDeleteTrace() {
-        let dataGrid = this.dataGrid?.getGridInstance();
+        let dataGrid = this.dataGrid()?.getGridInstance();
         let selectedRows = isNullOrUndefined(dataGrid) ? [] : dataGrid.getSelectedRowsData();
         if (isNullOrUndefined(selectedRows) || selectedRows.length < 1) {
             return true;
@@ -558,14 +568,21 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
         return traceFromHost.find(item => item.trim() == "LOT") && this.domain.modifiedRiIdentRec.traceByInventoryItemNumber === "T";
     }
     openRITraceabilityModal(childModal, parentDomain?:any) {
-           this.riTraceGridData = [];
+           console.log('[RITraceability] openRITraceabilityModal called', { childModal, parentDomain });
+           console.log('[RITraceability] riTraceabilityModal signal:', this.riTraceabilityModal());
+
+           this.riTraceGridData.set([]);
            if (childModal) {
-               ($(this.riTraceabilityModal.nativeElement) as any).modal({ "backdrop": false } );
+               console.log('[RITraceability] Setting modal with backdrop false');
+               ($(this.riTraceabilityModal().nativeElement) as any).modal({ "backdrop": false } );
            }
-           ($(this.riTraceabilityModal.nativeElement) as any).modal('show');
-       
+
+           console.log('[RITraceability] Showing modal');
+           ($(this.riTraceabilityModal().nativeElement) as any).modal('show');
+
            this.domain = parentDomain ? parentDomain : this.riDomain;
-       
+
+           console.log('[RITraceability] Loading traceable grid');
            this.loadTraceableGrid();
        }
 }

@@ -82,7 +82,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX "NC_CA_POPUP001" ON "NC_CA_POPUP" (NCSN, NC_LETTER, BUSINESS_UNIT)
+            CREATE INDEX "NC_CA_POPUP001" ON "NC_CA_POPUP" ("NCSN", "NC_LETTER", "BUSINESS_UNIT")
         </create>
         <drop></drop>
     </database-object>

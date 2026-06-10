@@ -30,7 +30,6 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
     domain: FactoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     stateParams: any;
 
     constructor(factoryCodeService: FactoryCodeService, angularDataService: AngularDataService,
@@ -43,8 +42,6 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
             this.domain = factoryCodeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.navigationService = navigationService;
-            this.vari = this.angularDataService.languageObject;
-
             this.validateUnAuthorizedAccess("MDfrmFactory953", "NOT_AUTHORIZED");
     }
 
@@ -88,7 +85,7 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) this.deleteSegment();
@@ -108,8 +105,8 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
             .subscribe( data => {
                 if ( data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].FACTORY_CODE);
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().FACTORY_CODE);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
@@ -118,8 +115,8 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
     }
 
     reactivateSegment() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].FACTORY_CODE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().FACTORY_CODE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -136,8 +133,8 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
                             if ( data?.message ) {
                                 params.factoryRecord.RStatus = "I";
                                 //DUPLICATE_RECORD_IN_OTHER_BU
-                                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].FACTORY_CODE);
+                                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                                this.warningMessage = this.warningMessage.replace("%1%", this.lang().FACTORY_CODE);
                                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
                             } else {
                                 this.removeFromGrid();

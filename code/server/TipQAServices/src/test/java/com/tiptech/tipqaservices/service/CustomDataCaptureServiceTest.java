@@ -69,7 +69,7 @@ class CustomDataCaptureServiceTest extends BaseServiceTest {
         defaultResultMap.put(100L, defaultElements);
         
         lenient().when(customElementDao.findCustomElementsPagination(
-                any(Session.class), any(), any(), any(),
+                any(Session.class), any(), any(), any(), any(),
                 any(), any(), any(), any(), any(), any(),
                 any(), any(), any(), any(), any(), any(),
                 any(), any(), any(), any(), any(),
@@ -115,7 +115,7 @@ class CustomDataCaptureServiceTest extends BaseServiceTest {
             
             // Use simplified parameter matching to avoid conflicts
             when(customElementDao.findCustomElementsPagination(
-                    eq(session), eq("Test"), eq("TEXT"), any(),
+                    eq(session), eq("Test"), any(), eq("TEXT"), anyList(),
                     eq("T"), any(), any(), any(), any(), any(),
                     any(), any(), any(), any(), any(), any(),
                     any(), any(), any(), any(), eq("LEVEL1"),
@@ -136,7 +136,7 @@ class CustomDataCaptureServiceTest extends BaseServiceTest {
             assertThat(response.getCustomElements().get(0).getAttributes()).isEqualTo("test attributes");
 
             verify(customElementDao, times(1)).findCustomElementsPagination(
-                    any(Session.class), any(), any(), any(),
+                    any(Session.class), any(), any(), any(), any(),
                     any(), any(), any(), any(), any(), any(),
                     any(), any(), any(), any(), any(), any(),
                     any(), any(), any(), any(), any(),
@@ -154,7 +154,7 @@ class CustomDataCaptureServiceTest extends BaseServiceTest {
             // Override global mock to return empty result map
             Map<Long, List<GUiElements>> emptyResultMap = new HashMap<>();
             when(customElementDao.findCustomElementsPagination(
-                    any(Session.class), any(), any(), any(),
+                    any(Session.class), any(), any(), any(), any(),
                     any(), any(), any(), any(), any(), any(),
                     any(), any(), any(), any(), any(), any(),
                     any(), any(), any(), any(), any(),
@@ -253,7 +253,7 @@ class CustomDataCaptureServiceTest extends BaseServiceTest {
             assertThat(response.getTotalCount()).isEqualTo(100L);
             
             verify(customElementDao, times(1)).findCustomElementsPagination(
-                    any(), any(), any(), any(),
+                    any(), any(), any(), any(), any(),
                     any(), any(), any(), any(), any(), any(),
                     any(), any(), any(), any(), any(), any(),
                     any(), any(), any(), any(), any(),
@@ -329,7 +329,7 @@ class CustomDataCaptureServiceTest extends BaseServiceTest {
             assertThat(response.getCustomElements()).isEmpty(); // Global mock has empty list
             
             verify(customElementDao, times(1)).findCustomElementsPagination(
-                    any(), any(), any(), any(),
+                    any(), any(), any(), any(), any(),
                     any(), any(), any(), any(), any(), any(),
                     any(), any(), any(), any(), any(), any(),
                     any(), any(), any(), any(), any(),
@@ -346,7 +346,7 @@ class CustomDataCaptureServiceTest extends BaseServiceTest {
             
             // Override global mock to throw exception
             when(customElementDao.findCustomElementsPagination(
-                    any(Session.class), any(), any(), any(),
+                    any(Session.class), any(), any(), any(), any(),
                     any(), any(), any(), any(), any(), any(),
                     any(), any(), any(), any(), any(), any(),
                     any(), any(), any(), any(), any(),

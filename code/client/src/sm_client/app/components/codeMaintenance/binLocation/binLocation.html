@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].BIN_LOCATION}}</h4>
+            <h4>{{ lang().BIN_LOCATION}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -10,11 +10,11 @@
                 <button id='binLocationButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button id='binLocationButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button id='binLocationButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button id='binLocationButton5' class="btn" title="New" [disabled]="domain.recordEdited || !(userData.menuAccessMap.MDfrmBinLocation953 && userData.menuAccessMap.MDfrmBinLocation953.accessType == 'E')" *ngIf="!isRecordInactive()" (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button id='binLocationButton6' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.currentSelectedRecord == null || domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="!isRecordInactive()" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button id='binLocationButton7' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="!isRecordInactive()" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button id='binLocationButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="!isRecordInactive()" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                <button id='binLocationButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord == null || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="isRecordInactive()" (click)="reactivateSegment()"> {{ vari[0].REACTIVATE }}</button>                  
+                <button id='binLocationButton5' class="btn" title="New" [disabled]="recordEdited || !(userData.menuAccessMap.MDfrmBinLocation953 && userData.menuAccessMap.MDfrmBinLocation953.accessType == 'E')" *ngIf="!isRecordInactive()" (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='binLocationButton6' class="btn" title="Delete" [disabled]="recordEdited || currentSelectedRecord == null || viewOnly || currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="!isRecordInactive()" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='binLocationButton7' class="btn" title="Save" [disabled]="domain.saveDataDisable() || viewOnly || (newRecord == false && currentSelectedRecord && currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="!isRecordInactive()" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='binLocationButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisable() || viewOnly || (newRecord == false && currentSelectedRecord && currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="!isRecordInactive()" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='binLocationButton9' class="btn btn-primary" title="Reactivate" [disabled]="viewOnly || currentSelectedRecord == null || currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="isRecordInactive()" (click)="reactivateSegment()"> {{ lang().REACTIVATE }}</button>                  
             </div>
         </div>
     </div>
@@ -25,19 +25,19 @@
             <li role="presentation" routerLinkActive="active">
                 <a id="tab_7"  class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/binlocation/binlocationquery']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].QUERY}}
+                    {{lang().QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="tab_7"  class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/binlocation/binlocationlist']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/binlocation/binlocationformview']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].BIN_LOCATION}}
+                    {{lang().BIN_LOCATION}}
                 </a>
             </li>
         </ul>
@@ -54,8 +54,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='binLocationButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button id='binLocationButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteSegment()">{{vari[0].YES}}</button>
+                <button id='binLocationButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().NO}}</button>
+                <button id='binLocationButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteSegment()">{{lang().YES}}</button>
             </div>
         </div>
     </div>

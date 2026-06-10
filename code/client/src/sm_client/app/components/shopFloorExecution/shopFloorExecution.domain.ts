@@ -1,9 +1,10 @@
-import { Injectable, QueryList } from "@angular/core";
+import { Injectable, QueryList, signal } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import * as lodash from 'lodash';
 import { SfeClock } from "src/sm_client/app/common/dataservice/domain/sfeClock.model";
+import { CustomDataFieldDTO } from "src/sm_client/app/common/dataservice/dto/customDataFieldDTO.model";
 import { TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {
     SfeListInfo,
@@ -75,6 +76,7 @@ import { TipSfeMultiOpClockComponent } from "src/sm_client/app/components/common
 import { ProjectFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
 import { WorkCenterFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
 import { DomainInterface } from "../../interfaces/domain.interface";
+import { PaginatedGridDomain } from "../tipBasicComponents/grid/paginatedGrid.domain";
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "GROUP_MANAGEMENT_MODAL_CLOSED" | "FOCUS_ON_INSTRUCTION_DATA_SEGMENT"
       | "CHECK_OP_VALIDATION" | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED" | "OPERATION_CHANGED" | "BATCH_NUMBER_UPDATE" | "UPDATED_INSPECTION_FOR_OPERATION"
@@ -87,8 +89,46 @@ export type ShopFloorInternalOpenTabId = 'operationNotes' | 'actionItems' | 'cus
 @Injectable({
     providedIn: "root"
 })
-export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,any> implements DomainInterface {
+export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkOrderItem, DmDomainEvents> implements DomainInterface {
 
+    // ========== SIGNALS - Converted during Angular 20 migration ==========
+
+    refreshSerialModal = signal<number>(0);
+    // List/Query info - converted to signals
+    infoTI = signal<SfeListInfo<ShopFloorWorkOrderItem>>(null);
+    infoWORoute = signal<SfeListInfo<ShopFloorWorkOrderItem>>(null);
+    infoWO = signal<SfeListInfo<ShopFloorWorkOrderItem>>(null);
+
+    // Arrays/Collections - converted to signals
+    originalOperationGridData = signal<ShopFloorWorkOrderStep[]>([]);
+    tcLowerLevelList = signal<TcLowerLevel[]>([]);
+
+    // UI State boolean flags - converted to signals
+    sfeOperationsgridCanEdit = signal<boolean>(false);
+    disableWOButtons = signal<boolean>(false);
+    sfeViewOnly = signal<boolean>(false);
+    batchLockedByOther = signal<boolean>(false);
+    customElementsUpdated = signal<boolean>(false);
+    workOrderSerializable = signal<boolean>(false);
+    isMultipleOperationStepSelected = signal<boolean>(false);
+    showGroupManagementFooter = signal<boolean>(false);
+    readonlyOpSteps = signal<boolean>(false);
+    readonlyGroupOpStep = signal<boolean>(false);
+    allowGroupManagementOperation = signal<boolean>(false);
+    completionDisabled = signal<boolean>(false);
+    isBatchRecordEdited = signal<boolean>(false);
+    shopDataOpenedFromGroupManagement = signal<boolean>(false);
+    serializedGroup = signal<boolean>(false);
+
+    // UI binding objects - converted to signals
+    currentSelectedBatch = signal<SfeBatchRecords>({});
+
+    // Other signals
+    lockedBatchPk = signal<number>(0);
+
+    // ========== END SIGNALS ==========
+
+    // Regular properties
     userData: any;
     isNcNonTraceble: boolean;
     isNcLotControlled: boolean;
@@ -112,17 +152,12 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     failedPreReleaseMaterialSerialNumbers: any;
     snPwadmin: SnPwadmin;
     tcmSetup: ImSetup;
-    infoTI: SfeListInfo<ShopFloorWorkOrderItem>;
-    infoWORoute: SfeListInfo<ShopFloorWorkOrderItem>;
     current: SfeListInfo<ShopFloorWorkOrderItem>;
-    infoWO: SfeListInfo<ShopFloorWorkOrderItem>;
     listQuery: ListQueryType;
     snSetup: SnSetupDTO;
     sfePwAdmin: SfePwadmin;
-    sfeList: any;
     sfeInstructionData: any;
     sfeOperationNotesData: any;
-    originalOperationGridData: ShopFloorWorkOrderStep[];
     opGridResults: ShopFloorWorkOrderStep[];
     opGridController: string;
     sfeOperationsListGenericName: string;
@@ -136,7 +171,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     quickQueryEntry: boolean;
     opGridContainer: string;
     travelerReportGridConfig: TipGridConfig<ShopFloorWorkOrderStep>;
-    sfeOperationsgridCanEdit: boolean;
     sfeOperationsGenericName: string;
     travelerReportSelectedSteps: any[];
     revisionChangeWarningData: any;
@@ -151,8 +185,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     customInstViewNBatchInfoDeferredForSingleQtyWo: (elementList: SfeTipQaUiElement[]) => void;
     completionsStepSnFetchPromises: Map<string, Promise<number>>;
     operationNotes: any;
-    userHasSkill: boolean;
-    disableWOButtons: boolean;
+    userHasSkill = signal<boolean>(false);
     ncData: any;
     workOrderSerialNumbers: GSerialAssign[];
     preventionMessageForLessSerialInWoThenRequired: string;
@@ -169,7 +202,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     sfeGroupManagementWoGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sfeSerialListingForGroupCreationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sfeSerialListingForGroupCreationGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    sfeViewOnly: boolean;
     witness: {loginId: string};
     disableReverseFunction: boolean;
     showCurrentStepOrderOnlySelected: boolean;
@@ -177,35 +209,25 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     opQuickGridDoNotSelectRow: boolean;
     sfeClockWarningShownOnStateChange: boolean;
     completionMemoTextCache: Map<string, MemoResponseDTO> = new Map();
-    isMultipleOperationStepSelected: boolean;
     refreshData: boolean;
-    showGroupManagementFooter: boolean;
     fromSfeInstruction: boolean;
     refreshOpGridOnHoldStepChanged: boolean;
     batchRecordLockNotificationReceived: boolean;
     currentGroupManagementModalState: string;
     batchRecordLockStatusMessage: string;
     selectedWoRows: any;
-    currentSelectedBatch: SfeBatchRecords = {};
-    readonlyOpSteps: boolean;
-    readonlyGroupOpStep: boolean;
-    batchLockedByOther: boolean;
     customDataCaptureView: TipQaUiElement[];
     customDataCaptureInstView: TipQaUiElement[];
     clockMode: string;
     stateChangeGoingState: string;
     stateChangeParam: any;
-    allowGroupManagementOperation: boolean;
     canInitiateOp: boolean;
     woIsActive: boolean;
-    completionDisabled: boolean;
     shopDataDisabled: boolean;
     clockOnDisable: boolean;
     viewTimeDisabled: boolean;
     serialNumbersDisabled: boolean;
-    customElementsUpdated: boolean;
     selectedWoHasLessSerialThanOrderQty: boolean;
-    isBatchRecordEdited: boolean;
     headerWorkOrder: string;
     headerOrderQuantity: number;
     headerPartNumber: string;
@@ -225,7 +247,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     orderQty: number;
     sfeOperationQuickGridData: ShopFloorWorkOrderStep[];
     timeLapsePrevCheck: string;
-    workOrderSerializable: boolean;
     preventCompletionInGroup: boolean;
     clockOnValidationPerformedForThisOpStep: boolean;
     groupManagementCompletionStatusAndMsg: GroupManagementCompletionStatus[];
@@ -235,20 +256,20 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     hasCustomDataCapure: boolean;
     workOrderActionItemList: ActionItem[];
     timeLapseGridFetchInfo: TimeLapseGridFetchInfo;
-    warningMessage: string;
-    lockedBatchPk: number;
+    warningMessage = signal<string>('');
     selectedGroupManagementWoTabListingRow: OperationStepBatchDTO;
     submitData: any;
     partNumberRecordWithExtention: ItemMasterDTO;
     opListResPromise: Promise<void>;
     showGroupOperationList: boolean;
-    selectedGroupOperationListRows: ShopFloorWorkOrderItem[];
     operationListModifiedNotApproved: any[];
     batchToSerialNumsMap: Map<string, SfeBatchToSerialNums[]>;
     currentBatchSerialNumbers: GSerialAssign[];
     serialNumbersInfoFetchedForCompletion: boolean;
     notCompletedSerials: string[];
     currentSelectedBatchIndex: number;
+    pendingHighlightRowKey: string; // Bug 2641233: dynamicKey of just-saved batch to highlight on return to List tab
+    routeCustomDataFields: { [key: string]: CustomDataFieldDTO }; // Bug 2641233: persisted route custom fields so segment columns survive return to List tab
     batchNumbers: string[];
     totalBatchQty: number;
     timeLapseOperationBatchData: TimeLapseOperationDataForAllBatchesResponseDTO;
@@ -259,6 +280,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     currentSelectedTimeLapseBatchRecord: SfeTimeLapseBatchSelectListRecordDTO;
     isTimeLapseElementInStep: boolean;
     timeLapseElementIndex: number;
+    timeLapseWarningData: any;
     isNewBatch: boolean;
     completingMultipleSteps: boolean;
     hasCustomElement: {moduleFk: number, moduleRev: number, moduleName: string};
@@ -300,13 +322,11 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     completeGroupListingData: OperationStepBatchDTO[];
     groupListingGridData: OperationStepBatchDTO[];
     groupManagementInfoForSaveCustomData: OperationStepBatchDTO;
-    shopDataOpenedFromGroupManagement: boolean;
     batchInfoFetchedAfterSaving: boolean;
     shopDataInfo: ShopDataInfoType = {};
     snTransHistSnList: number[];
     customElementDtoList: SfeCustomElementsInfo[][];
     groupManagementWoTabListingSelectedIdx: number;
-    serializedGroup: boolean;
     focusWoTabWoCell: boolean;
     focusWoTabSerialCell: boolean;
     groupInfoSet: boolean;
@@ -360,7 +380,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     userAcceptedWarnings: string[];
     sfeOperation: ShopFloorOperationInfo;
     step: ShopFloorWorkOrderStep;
-    woInfo: ShopFloorWorkOrderItem;
     clockState: SfeClock;
     sfeIncompleteOpGridData: any[];
     operationAttachSettings: TipAttachmentSettings;
@@ -417,7 +436,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
 
-    tcLowerLevelList: TcLowerLevel[];
     tcLowerLevelListCopy: TcLowerLevel[];
     firstPaneSize: number;
     secondPaneSize: number;
@@ -466,39 +484,32 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.snPwadmin = {};
         this.tcmSetup = {};
 
-        this.infoTI = {
+        this.infoTI.set({
             "queryType":      'SFE_TI',
             "query":          'getSFETraceableItemList',
-            "recordIndex":    0,
-            "gridController": "sfeListGridContainerTI",
             "gridConfig":     {},
             "gridData":       [],
             "gridContainer":  'gridContainerTI',
-            "gridResults":    [],
             "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_TI
-        };
+        });
 
         this.clearInfoWo();
 
-        this.infoWORoute = {
+        this.infoWORoute.set({
             "queryType":      'SFE_WO_ROUTE',
             "query":          'getSFEWorkOrderList',
-            "recordIndex":    0,
-            "gridController": "sfeListGridContainerWORoute",
             "gridConfig":     {},
             "gridData":       [],
             "gridContainer":  'gridContainerWORoute',
-            "gridResults":    [],
             "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO_ROUTE
-        };
+        });
 
         this.snSetup = {};
-        this.current = this.infoWO;
+        this.current = this.infoWO();
         this.sfePwAdmin = {};
-        this.sfeList = null;
         this.sfeInstructionData = null;
         this.sfeOperationNotesData = null;
-        this.originalOperationGridData = [];
+        this.originalOperationGridData.set([]);
         this.currentOperationInfo = {};
         this.opGridController = 'sfeOperationsGridContainer';
         this.opGridResults = [];
@@ -515,7 +526,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.quickQueryEntry = false;
         this.opGridContainer;
         this.travelerReportGridConfig;
-        this.sfeOperationsgridCanEdit = false;
+        this.sfeOperationsgridCanEdit.set(false);
         this.sfeOperationsGenericName;
         this.travelerReportSelectedSteps = [];
         this.revisionChangeWarningData = {};
@@ -532,6 +543,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.completionsStepSnFetchPromises = new Map();
         this.operationNotes = null;
         this.currentMinStepSn = null;
+        this.initGridStateInfo();
     }
 
     clearNcData() {
@@ -565,30 +577,24 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     clearDomainForClearScreen(): void {
         this.sfeInstructionData = null;
         this.sfeOperationNotesData = null;
-        this.userHasSkill = false;
-        this.current.gridData = [];
-        this.current.gridResults = [];
-        this.originalOperationGridData = [];
+        this.userHasSkill.set(false);
+        // Update gridData via signal to maintain reactivity
+        this.updateCurrentInfo(info => {
+            info.gridData = [];
+            return info;
+        });
+        this.originalOperationGridData.set([]);
         this.opGridResults = [];
-        this.current.recordIndex = 0;
         this.opResIndex = 0;
         this.selectedWorkOrderData = {};
         this.currentOperationInfo = {};
-        this.disableWOButtons = true;
+        this.disableWOButtons.set(true);
         this.currentMinStepSn = null;
     }
 
     clearOperationDependentData(): void {
         this.sfeInstructionData = null;
         this.sfeOperationNotesData = null;
-    }
-
-    setCurrentGridResults(results: ShopFloorWorkOrderItem[]): void{
-        this.current.gridResults = results;
-    }
-
-    getCurrentGridResults(): ShopFloorWorkOrderItem[] {
-        return this.current.gridResults;
     }
 
     setOpCurrentGridResults(results: ShopFloorWorkOrderStep[]): void {
@@ -599,31 +605,44 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         return this.opGridResults;
     }
 
-    getSelectedListRow(): ShopFloorWorkOrderItem {
-        return this.current.selectedListRow;
-    }
-
-    setSelectedListRow(selectedListRow: ShopFloorWorkOrderItem): void {
-        this.current.selectedListRow = selectedListRow;
-    }
-
     getQueryType(): TipSfeQueryBuilderModuleType {
         return this.current.queryType;
     }
 
     setQueryType(qt: TipSfeQueryBuilderModuleType) {
         let showRouteOperations = this.current.showRouteOperations;
-        if (qt == "SFE_WO" && this.current != this.infoWO) {
-            this.current = this.infoWO;
+        if (qt == "SFE_WO" && this.current !== this.infoWO()) {
+            this.current = this.infoWO();
         }
-        if (qt == "SFE_TI" && this.current != this.infoTI) {
-            this.current = this.infoTI;
+        if (qt == "SFE_TI" && this.current !== this.infoTI()) {
+            this.current = this.infoTI();
         }
-        if (qt == "SFE_WO_ROUTE" && this.current != this.infoWORoute) {
-            this.current = this.infoWORoute;
+        if (qt == "SFE_WO_ROUTE" && this.current !== this.infoWORoute()) {
+            this.current = this.infoWORoute();
         }
-        // The preset objects do not hold showRouteOperation
-        this.current.showRouteOperations = showRouteOperations; 
+        // The preset objects do not hold showRouteOperation - update via signal
+        this.updateCurrentInfo(info => {
+            info.showRouteOperations = showRouteOperations;
+            return info;
+        });
+    }
+
+    /**
+     * Helper method to update properties of the current signal (infoWO, infoTI, or infoWORoute)
+     * This ensures signal reactivity is properly triggered
+     */
+    updateCurrentInfo(updateFn: (info: SfeListInfo<ShopFloorWorkOrderItem>) => SfeListInfo<ShopFloorWorkOrderItem>): void {
+        const queryType = this.getQueryType();
+        if (queryType === "SFE_WO") {
+            this.infoWO.update(updateFn);
+            this.current = this.infoWO();
+        } else if (queryType === "SFE_TI") {
+            this.infoTI.update(updateFn);
+            this.current = this.infoTI();
+        } else if (queryType === "SFE_WO_ROUTE") {
+            this.infoWORoute.update(updateFn);
+            this.current = this.infoWORoute();
+        }
     }
 
     setSfePwadmin(pwadmin: any): void {
@@ -693,14 +712,14 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     }
 
     setLastStepRevisionChangeWarning(workOrder: string, stepOrder: number, stepOrderSub: number, operationCode: string): void {
-        if (this.revisionChangeWarningData && this.revisionChangeWarningData[workOrder]) {
+        if (this.revisionChangeWarningData?.[workOrder]) {
             this.revisionChangeWarningData[workOrder].lastSelectedStep = { stepOrder, stepOrderSub, operationCode };
         }
     }
 
     didAcknowledgeRevisionChangeWarning(workOrder: string, stepOrder: number, stepOrderSub: number, operationCode: string): boolean {
         let acknowledged = false;
-        if (this.revisionChangeWarningData && this.revisionChangeWarningData[workOrder]) {
+        if (this.revisionChangeWarningData?.[workOrder]) {
             acknowledged = Boolean(this.revisionChangeWarningData[workOrder]
                 .acknowledgedBySteps
                 .find(step => step.stepOrder == stepOrder && step.stepOrderSub == stepOrderSub && step.operationCode == operationCode));
@@ -728,14 +747,17 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     }
 
     getPreventionMessageForLessSerialOnAWorkOrder(numberOfAssignedSerials: number = lodash.size(this.workOrderSerialNumbers),
-            workOrderQty: number = lodash.get(this, "selectedWorkOrderData.orderQty", 0)): string {
-        let message = this.preventionMessageForLessSerialInWoThenRequired.replace("%1%", numberOfAssignedSerials.toString());
-        message = message.replace("%2%", workOrderQty.toString());
+            workOrderQty: number = lodash.get(this, "selectedWorkOrderData.orderQty")
+                ?? lodash.get(this, "currentOperationInfo.woOperationStepRecord.stepQty")
+                ?? this.orderQty
+                ?? 0): string {
+        let message = this.preventionMessageForLessSerialInWoThenRequired.replace("%1%", (numberOfAssignedSerials ?? 0).toString());
+        message = message.replace("%2%", (workOrderQty ?? 0).toString());
         return message;
     }
 
     getOriginalOperationGridData(): ShopFloorWorkOrderStep[] {
-        return this.originalOperationGridData;
+        return this.originalOperationGridData();
     }
 
     getCurrentSelectedOp(): ShopFloorWorkOrderStep {
@@ -755,17 +777,21 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     }
 
     clearInfoWo(): void {
-        this.infoWO = {
+        this.infoWO.set({
             "queryType":      'SFE_WO',
             "query":          'getSFEWorkOrderList',
-            "recordIndex":    0,
-            "gridController": "sfeListGridContainerWO",
             "gridConfig":     {},
             "gridData":       [],
             "gridContainer":  GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GRID_CONTAINER_WO,
-            "gridResults":    [],
             "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO,
-        };
+        });
     }
 
+    initGridStateInfo() {
+		this.resetGridStateInfo(this.getKeyName());
+    }
+
+    getKeyName(): string {
+        return 'dynamicKey';
+    }
 }

@@ -159,7 +159,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
         this.supplierMRUValues = this.gtAssetsCurrentlyInUseService.getMRUList('supplierMRU');
         this.workCenterMRUValues = this.gtAssetsCurrentlyInUseService.getMRUList("workCenterMRU");
         this.siteCodeList = [];
-        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.lang().PDF_FILE}}' };
         if (this.userData.gtData) {
             this.record.gtype = this.userData.gtData.gtype;
             this.record.stockRoom = this.userData.gtData.stockRoom;
@@ -220,14 +220,14 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
             }
             showModal('#downloadCommentsModel');
         } else {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DATE_RANGE, MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.lang().ENTER_VALID_DATE_RANGE, MESSAGE_DIALOG_BOX.OK);
         }
     }
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
-            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+            { 'value': 'PDF', 'text': this.lang().PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.lang().EXCEL_FILE }
         ];
         return options;
     }

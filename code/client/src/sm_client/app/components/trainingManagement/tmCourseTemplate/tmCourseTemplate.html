@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].COURSE_TEMPLATE}}</h4>
+            <h4>{{ lang().COURSE_TEMPLATE}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -14,7 +14,7 @@
                 <button id='tmCourseTemplateButton6' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.currentSelectedRecord == null || domain.isScreenReadOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="deleteData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button id='tmCourseTemplateButton7' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.isScreenReadOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='tmCourseTemplateButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.isScreenReadOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                <button id='tmCourseTemplateButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" [hidden]="domain.currentSelectedRecord.RStatus !== 'I'" (click)="reactiveCourseTemplateRecord()"> {{ vari[0].REACTIVATE }}</button>                  
+                <button id='tmCourseTemplateButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" [hidden]="domain.currentSelectedRecord.RStatus !== 'I'" (click)="reactiveCourseTemplateRecord()"> {{ lang().REACTIVATE }}</button>                  
             </div>
         </div>
     </div>
@@ -23,15 +23,15 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_0" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" [routerLink]="['/app/tmcoursetemplate/tmcoursetemplatelist']" aria-controls="tab_disposition"
+                <a id="tab_0" [attr.title]="lang().LIST" class="inner_tab wrap-lablel" [routerLink]="['/app/tmcoursetemplate/tmcoursetemplatelist']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_1" [attr.title]="vari[0].COURSE" class="inner_tab wrap-lablel" [routerLink]="['/app/tmcoursetemplate/tmcoursetemplatecourse']" aria-controls="tab_disposition"
+                <a id="tab_1" [attr.title]="lang().COURSE" class="inner_tab wrap-lablel" [routerLink]="['/app/tmcoursetemplate/tmcoursetemplatecourse']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].COURSE}}
+                    {{lang().COURSE}}
                 </a>
             </li>
         </ul>

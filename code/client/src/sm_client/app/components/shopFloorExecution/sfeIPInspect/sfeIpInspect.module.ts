@@ -28,7 +28,7 @@ import { NcUworkUflowUholdUstatusUpromptModule } from "../../tipCommonComponents
 import { TipSfeIncompleteOperationModule } from "src/sm_client/app/components/common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
 import { ItemMasterControlFindFormModule } from "src/sm_client/app/components/common/findFormAngular/itemMasterControlForm/itemMasterControlForm.module";
 import { ContractFindFormModule } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
-import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipQaUiLabelModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { TipSfeClockModule } from "src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.module";
@@ -72,7 +72,7 @@ import { SfeIpInspectResultModule } from './sfeIPInspectResult/sfeIpInspectResul
         SfeIpInspectListModule,
         SfeIpInspectIdentModule,
         SfeIpInspectInspectModule,
-        TipQaUiModule,
+        TipQaUiSignalComponent,
         TipUiSortableModule,
         TipQaUiLabelModule,
         SfeIpInspectResultModule,

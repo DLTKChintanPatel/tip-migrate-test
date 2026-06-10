@@ -1,4 +1,4 @@
-import {Injectable} from "@angular/core";
+import {Injectable, signal} from "@angular/core";
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
@@ -8,6 +8,7 @@ import {
 import {GSetupDTO} from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
 import * as lodash from 'lodash';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
+import { DelaStateService } from "src/sm_client/app/components/common/delaAssistant/delaState.service";
 
 export type GlobalProductParametersDomainEventTypes = 'HISTORY_RECORD_CHANGED'
     | 'RESET_COMMENT_ATTACHMENT'
@@ -34,13 +35,19 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
     viewOnly: boolean;
 
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+    readonly refreshDataSource = signal<number>(0);
 
     accessType: string;
     saveDataDisable: boolean;
     historyVisible: boolean;
     latestGsetupSn?: number;
+    originalIndexingOptionFromDB?: string; // Track original value from DB before defaults
+    validateDelaSetup: (() => boolean) | null = null;
+    validateDelaSetupForEnable: (() => boolean) | null = null;
+    resetDelaValidation: (() => void) | null = null;
+    onCancelRecord: (() => void) | null = null;
 
-    constructor() {
+    constructor(private delaStateService: DelaStateService) {
         super();
         this.menuAccessKey = 'ACfrmGSetup332';
         this.tabInfoList = this.getCustomTabInfoList();
@@ -101,6 +108,12 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
                 "title": "DM_VIEWER_LIST"
             },
             {
+                "name": "dela",
+                "url": "/app/accesscontrol/globalproductparameters/globalproductparametersdelastatus",
+                "title": "Dela",
+                "isVisible": this.isDelaTabVisible.bind(this)
+            },
+            {
                 "name": "comments",
                 "url": "/app/accesscontrol/globalproductparameters/globalproductparameterscomment",
                 "title": "COMMENTS"
@@ -118,6 +131,23 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
         return this.historyVisible;
     }
 
+    /**
+     * Visibility predicate for the DELA tab.
+     *
+     * Tied to install state (dela.properties → dela.enabled), not runtime state.
+     * Rationale: when the admin clicks Disable on the Setup tab, the runtime
+     * G_SETUP.DELA_ENABLED column flips to 0 and the chat icon hides — but the
+     * tab MUST remain reachable so the admin can come back and click Enable.
+     * Tying tab visibility to runtime state would strand the admin with no UI
+     * path back to Enable.
+     *
+     * Returns false while the install state is still loading (null) to avoid a
+     * brief flash where the tab appears, then vanishes once the status loads.
+     */
+    isDelaTabVisible() : boolean {
+        return this.delaStateService.isInstalled();
+    }
+
     clear() : void {
         this.recordEdited = false;
         this.saveDataDisable = true;
@@ -129,6 +159,7 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
         this.currentSelectedRecord = {};
         this.lastSelectedRecord = {};
         this.allAttachmentBarComponents = [];
+        this.originalIndexingOptionFromDB = undefined;
     }
 
     getOriginalGridData() : GSetupDTO []{

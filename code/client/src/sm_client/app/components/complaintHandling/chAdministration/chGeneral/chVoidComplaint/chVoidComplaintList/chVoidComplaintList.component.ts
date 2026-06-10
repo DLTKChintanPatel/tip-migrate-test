@@ -25,7 +25,6 @@ export class ChVoidComplaintList extends BaseComponentController implements OnIn
     chVoidComplaintListService: ChVoidComplaintListService;
     domain: ChVoidComplaintDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<ChVoidComplaintResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -42,8 +41,6 @@ export class ChVoidComplaintList extends BaseComponentController implements OnIn
 
         this.domain = chVoidComplaintDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -54,7 +51,7 @@ export class ChVoidComplaintList extends BaseComponentController implements OnIn
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ChVoidComplaintResponseDTO, ChVoidComplaintDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.chVoidComplaintListService.getListGridColumns(this.vari[0]), 
+            this.chVoidComplaintListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

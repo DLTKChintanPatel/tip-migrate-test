@@ -29,8 +29,8 @@ export class NcReportsCommonController extends BaseComponentController {
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
-            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+            { 'value': 'PDF', 'text': this.lang().PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.lang().EXCEL_FILE }
         ];
         return options;
     }
@@ -51,7 +51,7 @@ export class NcReportsCommonController extends BaseComponentController {
             this.ncReportsService.getNcTypesForReport(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     reject('');
                 } else {
@@ -70,7 +70,7 @@ export class NcReportsCommonController extends BaseComponentController {
             .downloadFileFromServer(this.domain.downloadParams);
     }
     getNcStatus() {
-        return [{'value': 'NEW', 'text':this.vari[0].NEW_MULTI_SELECT},{'value': 'SPR', 'text':this.vari[0].SPR_STATUS_MULTI_SELECT},{'value': 'WCA', 'text':this.vari[0].WCA_MULTI_SELECT},{'value': 'WPD', 'text':this.vari[0].WPD_MULTI_SELECT},{'value': 'WD', 'text':this.vari[0].WD_MULTI_SELECT},{'value': 'WA', 'text':this.vari[0].WA_MULTI_SELECT},{'value': 'WCL', 'text':this.vari[0].WCL_MULTI_SELECT},{'value': 'CLS', 'text':this.vari[0].CLS_MULTI_SELECT},{'value': 'VD', 'text':this.vari[0].VD_MULTI_SELECT}];
+        return [{'value': 'NEW', 'text':this.lang().NEW_MULTI_SELECT},{'value': 'SPR', 'text':this.lang().SPR_STATUS_MULTI_SELECT},{'value': 'WCA', 'text':this.lang().WCA_MULTI_SELECT},{'value': 'WPD', 'text':this.lang().WPD_MULTI_SELECT},{'value': 'WD', 'text':this.lang().WD_MULTI_SELECT},{'value': 'WA', 'text':this.lang().WA_MULTI_SELECT},{'value': 'WCL', 'text':this.lang().WCL_MULTI_SELECT},{'value': 'CLS', 'text':this.lang().CLS_MULTI_SELECT},{'value': 'VD', 'text':this.lang().VD_MULTI_SELECT}];
     }
 }
 

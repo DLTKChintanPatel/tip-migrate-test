@@ -13,7 +13,6 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 export class FmeProcessReportTypeCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
-    vari: any[];
     domain: FmeProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;

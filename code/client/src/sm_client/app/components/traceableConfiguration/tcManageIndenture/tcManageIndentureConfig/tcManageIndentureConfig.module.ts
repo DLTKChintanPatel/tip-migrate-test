@@ -12,7 +12,9 @@ import {TcManageIndentureConfigComponent} from "./tcManageIndentureConfig.compon
 // MIGRATION: State import disabled
 // import {tcManageIndentureConfigState} from [state file];
 import {TipAttachmentBarModule} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import {TipQaUiModule} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+// MIGRATION: TipQaUiModule removed - using TipQaUiSignalComponent instead
+// import {TipQaUiModule} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import {TipQaUiSignalComponent} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 
 @NgModule({
     imports: [
@@ -20,7 +22,8 @@ import {TipQaUiModule} from "src/sm_client/app/components/tipBasicComponents/tip
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        TipAttachmentBarModule, TipQaUiModule,
+        TipAttachmentBarModule, 
+        TipQaUiSignalComponent,
         TcManageIndentureConfigComponent
     ],
 })

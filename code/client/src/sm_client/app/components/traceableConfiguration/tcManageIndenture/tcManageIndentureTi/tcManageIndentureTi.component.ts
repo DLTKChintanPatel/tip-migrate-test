@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ChangeDetectionStrategy, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -22,18 +22,20 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
         CommonModule,
         GridComponent,
         FormsModule
-    ],})
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 
 export class TcManageIndentureTiComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureTiService : TcManageIndentureTiService;
     domain : TraceableConfigurationDomain;
     gridContainer: string;
     gridGenericName: string;
-    gridConfig: TipGridConfig<TestInspectDTO>;
+    gridConfig = signal<TipGridConfig<TestInspectDTO> | null>(null);
     gridHelper: GridHelper;
-    traceableConfigTiList: TestInspectDTO[];
+    traceableConfigTiList = signal<TestInspectDTO[]>([]);
 
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
 
     constructor(tcManageIndentureTiService : TcManageIndentureTiService, angularDataService: AngularDataService,
                 traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService, protected router: Router) {
@@ -46,16 +48,16 @@ export class TcManageIndentureTiComponent extends TcManageIndentureCommmonContro
 
     ngOnInit(): void {
         super.onInit();
-        this.traceableConfigTiList = [];
+        this.traceableConfigTiList.set([]);
 
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.TC_MI_TI_LIST_GRID_CONTAINER;
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TC_MI_TI_LIST_GENERIC_NAME;
 
         if (this.domain.manageIndenturedListsData) {
-            this.traceableConfigTiList = this.domain.manageIndenturedListsData.tiList;
+            this.traceableConfigTiList.set(this.domain.manageIndenturedListsData.tiList);
         }
         this.subscribeToEventQueueService(this.domain, "tcManageIndentureRowChange", () => {
-            this.traceableConfigTiList = this.domain.manageIndenturedListsData.tiList;
+            this.traceableConfigTiList.set(this.domain.manageIndenturedListsData.tiList);
         });
     }
 
@@ -64,13 +66,13 @@ export class TcManageIndentureTiComponent extends TcManageIndentureCommmonContro
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
-        this.gridConfig = this.getIpListGridConfig();
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid().getGridInstance());
+        this.gridConfig.set(this.getIpListGridConfig());
     }
 
     getIpListGridConfig () : TipGridConfig<TestInspectDTO>{
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.tcManageIndentureTiService.getTcTiListGridColumns( this.vari[0] );
+        gridConfig.columns = this.tcManageIndentureTiService.getTcTiListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'

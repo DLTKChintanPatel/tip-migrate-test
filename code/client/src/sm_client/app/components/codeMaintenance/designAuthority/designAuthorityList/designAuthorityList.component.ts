@@ -32,7 +32,6 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
     domain: DesignAuthorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     gridListGenericName: string;
     gridListContainer: string;
@@ -48,8 +47,6 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
         this.domain = designAuthorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-    
         this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MD_DESIGN_AUTHORITY_LIST_GENERIC_NAME;
         this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MD_DESIGN_AUTHORITY_LIST_GRID_CONTAINER;
         this.designAuthorityGridData = [];
@@ -110,7 +107,7 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
 
     getListGridConfigs () {
         let gridConfig = GridComponent.getGridDefaultConfig<GDesignAuthority>(this.gridListContainer);
-        gridConfig.columns = this.designAuthorityListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.designAuthorityListService.getListGridColumns( this.lang() );
         gridConfig.stateStoring = this.designAuthorityGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.designAuthorityGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.columnAutoWidth = true;

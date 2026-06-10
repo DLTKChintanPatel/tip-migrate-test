@@ -1,6 +1,6 @@
 'use strict';
 
-import {Injectable} from '@angular/core';
+import {Injectable, signal} from '@angular/core';
 import {GridComponent} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import {DomainEventTypes, TabInfo} from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import {CodeMaintenanceDomainInterface} from '../../../interfaces/codeMaintenanceDomain.interface';
@@ -39,21 +39,29 @@ type HeaderDataType = {
     providedIn: 'root',
 })
 export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResponseObject, CustomerMasterDomainEventTypes> implements DomainInterface, CodeMaintenanceDomainInterface<GetItemMasterQueryResponseObject, CustomerMasterDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GetItemMasterQueryResponseObject) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GetItemMasterQueryResponseObject;
+    readonly originalGridDataSignal = signal<GetItemMasterQueryResponseObject[]>([]);
+    readonly currentSelectedRecord = signal<GetItemMasterQueryResponseObject>({});
+    readonly currentRecordIndex = signal<number>(-1);
+    readonly currentGridResults = signal<GetItemMasterQueryResponseObject[]>([]);
+    readonly recordEdited = signal(false);
+    readonly viewOnly = signal(false);
+    readonly newRecord = signal(false);
+    readonly dataGrid = signal<GridComponent>(null);
+
+    get originalGridData() {
+        return this.originalGridDataSignal();
+    }
+    set originalGridData(value: GetItemMasterQueryResponseObject[]) {
+        this.originalGridDataSignal.set(value);
+    }
+
     modifiedItemMasterRecord: GetItemMasterQueryResponseObject;
-    originalGridData: (GetItemMasterQueryResponseObject) [];
-    newRecord: boolean;
     queryData: { [key: string]: any; };
     businessUnit: string;
-    dataGrid: GridComponent;
     gridSettings: any;
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
-    viewOnly: boolean;
     newQueryExecuted: boolean;
     saveDataDisable: boolean;
     createNewDisable: boolean;
@@ -96,14 +104,12 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
         this.deleteDisable = false;
         this.saveDataDisable = false;
         this.recordCreationInProcess = false;
-        this.currentRecordIndex = -1;
-        this.currentGridResults = [];
         this.gridSettings = {};
         this.headerDisable = false;
         this.intervalControlListGridData = [];
         this.modifiedItemMasterRecord = null;
         this.headerData = {};
-        this.snSetupObj = null;   
+        this.snSetupObj = null;
         this.accessType = "";
         this.allAttachmentBarComponents = [];
         this.clearUpdateTcBomModalProperties();
@@ -132,12 +138,12 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
             activeDeactive: true,
             usingChildren: false,
         };
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.originalGridData = [];
-        this.currentGridResults = [];
-        this.currentSelectedRecord = {};
-        this.currentRecordIndex = -1;
+        this.setRecordEdited(false);
+        this.setNewRecord(false);
+        this.setOriginalGridData([]);
+        this.setCurrentGridResults([]);
+        this.setCurrentSelectedRecord({});
+        this.setCurrentRecordIndex(-1);
         this.gridSettings = {};
         this.uiConfig = {};
         this.initGridStateInfo();
@@ -206,19 +212,19 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     }
 
     getOriginalGridData(): GetItemMasterQueryResponseObject[] {
-        return this.originalGridData;
+        return this.originalGridDataSignal();
     }
 
     getCurrentGridResults(): GetItemMasterQueryResponseObject[] {
-        return this.currentGridResults;
+        return this.currentGridResults();
     }
 
     getCurrentSelectedRecord(): GetItemMasterQueryResponseObject {
-        return this.currentSelectedRecord;
+        return this.currentSelectedRecord();
     }
 
     getCurrentRecordIndex(): number {
-        return this.currentRecordIndex;
+        return this.currentRecordIndex();
     }
 
     getGridSetting() {
@@ -226,20 +232,20 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     }
 
     setOriginalGridData(originalGridData: GetItemMasterQueryResponseObject[]) {
-        this.originalGridData = originalGridData;
+        this.originalGridDataSignal.set(originalGridData);
     }
 
     setCurrentGridResults(currentGridResults: GetItemMasterQueryResponseObject[]) {
-        this.currentGridResults = currentGridResults;
+        this.currentGridResults.set(currentGridResults);
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: GetItemMasterQueryResponseObject) {
-        this.currentSelectedRecord = currentSelectedRecord;
-        this.gridStateInfo.selectedHeaderRowIndex = this.currentRecordIndex;
+        this.currentSelectedRecord.set(currentSelectedRecord);
+        this.gridStateInfo.selectedHeaderRowIndex = this.currentRecordIndex();
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
-        this.currentRecordIndex = currentRecordIndex;
+        this.currentRecordIndex.set(currentRecordIndex);
     }
 
     setGridSetting(gridSetting) {
@@ -259,8 +265,8 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     }
 
     clearFlags() : void {
-        this.recordEdited = false;
-        this.newRecord = false;
+        this.setRecordEdited(false);
+        this.setNewRecord(false);
     }
 
     getNewRecord(queryData: any) {
@@ -270,35 +276,35 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     }
 
     setDataGrid(dataGrid: GridComponent) : void {
-        this.dataGrid = dataGrid;
+        this.dataGrid.set(dataGrid);
     }
 
     getDataGrid() {
-        return this.dataGrid;
+        return this.dataGrid();
     }
 
     setViewOnly(viewOnly: boolean) : void {
-        this.viewOnly = viewOnly;
+        this.viewOnly.set(viewOnly);
     }
 
     isViewOnly() {
-        return this.viewOnly;
+        return this.viewOnly();
     }
 
     setRecordEdited(recordEdited: boolean) : void {
-        this.recordEdited = recordEdited;
+        this.recordEdited.set(recordEdited);
     }
 
     isRecordEdited() {
-        return this.recordEdited;
+        return this.recordEdited();
     }
 
     setNewRecord(newRecord: boolean) : void {
-        this.newRecord = newRecord;
+        this.newRecord.set(newRecord);
     }
 
     isNewRecord() {
-        return this.newRecord;
+        return this.newRecord();
     }
 
     clearQueryData() : void {

@@ -28,7 +28,6 @@ export class MdTaskCodeList extends BaseComponentController implements OnInit, O
     mdTaskCodeListService: MdTaskCodeListService;
     domain: MdTaskCodeDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GTaskCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     taskPlanCompletionRadioItems: BasicDropdownElement[];
@@ -46,8 +45,6 @@ export class MdTaskCodeList extends BaseComponentController implements OnInit, O
 
         this.domain = mdTaskCodeDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -68,7 +65,7 @@ export class MdTaskCodeList extends BaseComponentController implements OnInit, O
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GTaskCode, MdTaskCodeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.mdTaskCodeListService.getListGridColumns(this.vari[0]), 
+            this.mdTaskCodeListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

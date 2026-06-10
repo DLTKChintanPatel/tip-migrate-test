@@ -50,7 +50,7 @@ export class IpTypeList extends IpInspectCommonController implements OnInit, OnD
     }
 
     getIpTypeList () {
-        if ( !this.domain.ipTypes ) {
+        if ( !this.domain.ipTypes || this.domain.ipTypes.length === 0 ) {
             this.ipTypeListService.getIpTypeList().subscribe( data => {
                 if ( data.message ) {
                     this.navigate(['error'], { "data": data.message });
@@ -64,7 +64,7 @@ export class IpTypeList extends IpInspectCommonController implements OnInit, OnD
 
     getIpTypeListGridConfigs () {
         let gridConfig = GridComponent.getGridDefaultConfig<IpType>(this.ipTypeListGridContainerUI);
-        gridConfig.columns = this.ipTypeListService.getIpTypeListGridColumns( this.vari[0] );
+        gridConfig.columns = this.ipTypeListService.getIpTypeListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

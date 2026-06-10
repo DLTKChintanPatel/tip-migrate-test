@@ -36,7 +36,7 @@ export class FmeTypeRelProcessReportService implements RelationTabServiceInterfa
     }
 
     getGridColumns(self) {
-        let lang: Map<string, string> = self.vari[0];
+        let lang: Map<string, string> = self.lang();
         let columns: Array<TipGridColumn> = [
             {
 				"id":	'fmeTypeRelProcessReportGrid1',

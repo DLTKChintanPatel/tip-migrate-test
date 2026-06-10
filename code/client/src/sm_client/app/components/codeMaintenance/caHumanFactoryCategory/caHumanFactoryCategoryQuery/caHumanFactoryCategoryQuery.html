@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
@@ -9,14 +9,14 @@
             <div class="row">
                 <div class="col-md-4 col-sm-6">
                     <div class="equal-margin form-group">
-                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].HUMAN_FACTORY_CATEGORY}}">{{vari[0].HUMAN_FACTORY_CATEGORY}}</label>
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().HUMAN_FACTORY_CATEGORY}}">{{lang().HUMAN_FACTORY_CATEGORY}}</label>
                         <input id='caHumanFactoryCategoryQuery1' type="text" class="form-control" [(ngModel)]="domain.queryData.humanFactorCategory" capitalize="true" maxlength="10" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].HUMAN_FACTORY_CATEGORY, 'Human_Factor_Category_Code', '734283d5b99d8762eca9d1501b4b6ce3e28b1c671cceae234dbdb0def4d32104:1')" >
+                        (focus)="helpModalListener(lang().HUMAN_FACTORY_CATEGORY, 'Human_Factor_Category_Code', '734283d5b99d8762eca9d1501b4b6ce3e28b1c671cceae234dbdb0def4d32104:1')" >
                     </div>
                     <div class="equal-margin form-group">
-                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().DESCRIPTION}}">{{lang().DESCRIPTION}}</label>
                         <input id='caHumanFactoryCategoryQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.humanFactorCategoryDesc" maxlength="40" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '734283d5b99d8762eca9d1501b4b6ce3e28b1c671cceae234dbdb0def4d32104:2')" >
+                        (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '734283d5b99d8762eca9d1501b4b6ce3e28b1c671cceae234dbdb0def4d32104:2')" >
                     </div>
                 </div>
             </div>

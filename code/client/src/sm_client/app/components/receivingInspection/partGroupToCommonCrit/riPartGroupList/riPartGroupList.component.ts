@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -50,7 +50,6 @@ export class RiPartGroupList extends BaseComponentController implements OnInit, 
         this.userData = this.angularDataService.getUser().getUserData();
         this.domain.isPartGroupRelationActive = true;
         this.domain.riPartGroupListGridData = this.domain.getPartGroupListForUI();
-        this.vari = this.angularDataService.languageObject;
         this.riPartGroupGridContainer= GRID_CONTAINERS_GENERIC_NAMES.RI_PART_GROUP_GRID_CONTAINER;
         this.riPartGroupGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_PART_GROUP_GENERIC_NAME;
         this.gridcanedit = false;
@@ -80,7 +79,7 @@ export class RiPartGroupList extends BaseComponentController implements OnInit, 
 
     getGridConfig() {
         let gridConfig =  GridComponent.getGridDefaultConfig<GRiPartGroupList>(this.riPartGroupGridContainer)
-        gridConfig['columns'] = this.riPartGroupListService.getPartGroupListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.riPartGroupListService.getPartGroupListGridColumns(this.lang());
         gridConfig['paging'] = {
             "pageSize": 10
         };

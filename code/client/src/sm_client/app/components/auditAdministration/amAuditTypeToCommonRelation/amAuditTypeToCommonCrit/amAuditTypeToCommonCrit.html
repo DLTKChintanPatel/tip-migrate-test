@@ -3,7 +3,7 @@
     <div class="white-bk">
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button id='amAuditTypeToCommonCritButton1' class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="disabledCreateRelation()" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button id='amAuditTypeToCommonCritButton1' class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="disabledCreateRelation()" (click)="openCommonCritQueryModal()">{{lang().INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
@@ -38,7 +38,7 @@
                         {templateName: 'critCodeViewTemplate', template: critCodeViewTemplate},
                         {templateName: 'critCodeEditTemplate', template: critCodeEditTemplate},
                     ]"
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
@@ -67,4 +67,4 @@
     </div>
 </ng-template>
 
-<tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+<tip-common-criteria-find-form [lang]="lang()" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>

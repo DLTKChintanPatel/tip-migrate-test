@@ -111,7 +111,7 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
 
     getChTypeListCurrentGridConfig(): TipGridConfig<ChType> {
         let gridConfig: TipGridConfig<ChType> = GridComponent.getGridDefaultConfig(this.chTypeListGridContainer);
-        gridConfig.columns = this.chTypeListService.getChTypeListCurrentGridColumns(this.vari[0]);
+        gridConfig.columns = this.chTypeListService.getChTypeListCurrentGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {

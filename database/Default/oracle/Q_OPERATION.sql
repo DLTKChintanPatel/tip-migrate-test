@@ -13,7 +13,7 @@ Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALU
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('305','TEXT_CONTAINED_IN_LIST','caType','col in (snip)','choicemulti','T');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('303','TEXT_CONTAINED_IN_LIST','inspOrigin','col in (snip)','choicemulti','T');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('304','TEXT_CONTAINED_IN_LIST','inspStatus','col in (snip)','choicemulti','T');
-Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('306','WHICH_IS_BLANK','SFEpriority','(col is null or col = '')','text','F');
+Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('306','WHICH_IS_BLANK','SFEpriority','(col is null or col = '''')','text','F');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('307','EQUALS','SFEpriority','col = ''snip''','choice','T');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('1','EQUALS','text','col = ''snip''','text','T');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('2','TEXT_WHICH_STARTS_WITH','text','col like ''snip%''','text','T');

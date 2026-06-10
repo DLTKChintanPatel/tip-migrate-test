@@ -33,7 +33,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class CapabilityCodeQuery extends BaseComponentController {
     capabilityCodeQueryService: CapabilityCodeQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CapabilityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -46,7 +45,6 @@ export class CapabilityCodeQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = capabilityCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {

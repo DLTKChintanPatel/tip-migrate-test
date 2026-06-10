@@ -33,7 +33,7 @@ import { SfeOperationsModule } from "./sfeOperations/sfeOperations.module";
 import { AngularSplitModule } from "angular-split";
 import { SfeNonconformanceModule } from "./sfeNonconformance/sfeNonconformance.module";
 import { SfeTestInspectModule } from "./sfeTestInspect/sfeTestInspect.module";
-import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+// import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { SfeInstructionsModule } from "./sfeInstructions/sfeInstructions.module";
 import { TipSfeIncompleteOperationModule } from "src/sm_client/app/components/common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
 import { SfeOrderStatusModule } from "./sfeOrderStatus/sfeOrderStatus.module";
@@ -75,7 +75,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         AngularSplitModule,
         SfeNonconformanceModule,
         SfeTestInspectModule,
-        TipQaUiModule,
+        // TipQaUiModule,
         SfeInstructionsModule,
         TipSfeIncompleteOperationModule,
         SfeOrderStatusModule,

@@ -4,7 +4,7 @@ export interface RouteCodeTemplateResponseDTO {
     updated?: string;
     routeCode?: string;
     routeDesc?: string;
-    routeRev?: number;
+    auditTrailRevision?: number;  // TFS-2434522: Renamed from routeRev to match backend RouteCodeTemplateResponseDTO
     routeNumber?: number;
     operationCode?: string;
     launchExternalType?: string;

@@ -148,6 +148,14 @@ public class TmCodeMaintService {
 
     public PersonnelClassUpdateResponseDTO updateSavePersonnelClass(PersonnelClassUpdateRequestDTO request) throws Exception {
         PersonnelClassUpdateResponseDTO response = new PersonnelClassUpdateResponseDTO();
+
+        // Convert personnelClass to uppercase to ensure consistent data storage and display
+        if (request.getPersonnelClassRecord().getPersonnelClass() != null) {
+            request.getPersonnelClassRecord().setPersonnelClass(
+                request.getPersonnelClassRecord().getPersonnelClass().trim().toUpperCase()
+            );
+        }
+
         if (request.getIsNew() || request.isReactivating()) {
             String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     TmPersonnelClass.class,
@@ -187,6 +195,14 @@ public class TmCodeMaintService {
     
     public PersonnelTypeUpdateResponseDTO updateSavePersonnelType(PersonnelTypeUpdateRequestDTO request) throws Exception {
         PersonnelTypeUpdateResponseDTO response = new PersonnelTypeUpdateResponseDTO();
+
+        // Convert personnelType to uppercase to ensure consistent data storage and display
+        if (request.getPersonnelType().getPersonnelType() != null) {
+            request.getPersonnelType().setPersonnelType(
+                request.getPersonnelType().getPersonnelType().trim().toUpperCase()
+            );
+        }
+
         if (request.isIsNew() || request.isReactivating()) {
             String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     TmPersonnelType.class,

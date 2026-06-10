@@ -3,7 +3,7 @@ import { DomainEventTypes } from "src/sm_client/app/components/codeMaintenance/g
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { SerialNumberAssignmentsQueryResultObj } from "src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
 import { SnPwadmin } from "src/sm_client/app/common/dataservice/domain/snPwadmin.model";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import * as lodash from 'lodash';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
@@ -34,6 +34,7 @@ export class SerialNumAssignmentsDomain extends EventQueueService<SerialNumAssig
     snPwadmin: SnPwadmin;
     gridSettings: any;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    allAttachmentBarSettings: TipAttachmentSettings[];
     partNumberDisabled: boolean;
     supplierSiteCodeDisabled: boolean;
     partFamilyDisabled: boolean;
@@ -79,6 +80,7 @@ export class SerialNumAssignmentsDomain extends EventQueueService<SerialNumAssig
         this.currentGridResults = [];
         this.gridSettings = {};
         this.allAttachmentBarComponents = [];
+        this.allAttachmentBarSettings = [];
     }
 
     headerFlagsReset(): void {

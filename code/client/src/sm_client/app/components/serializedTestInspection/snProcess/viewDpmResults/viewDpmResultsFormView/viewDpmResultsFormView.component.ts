@@ -32,7 +32,6 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
     domain: ViewDpmResultsDomain;
     navigationService: NavigationService;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -63,10 +62,6 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
             } else {
                 self.springlogout();
             }
-        });
-
-        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
-            this.vari = this.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
@@ -103,7 +98,7 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -9,13 +9,13 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li #queryTabMenuItem role="presentation" class="tablinks active" [hidden]="gridOnlyFindForm">
-                        <a [attr.title]="lang['QUERY']" class="inner_tab wrap-lablel" (click)="navigateToQueryTab(true)">
-                            {{lang["QUERY"]}}
+                        <a [attr.title]="lang()['QUERY']" class="inner_tab wrap-lablel" (click)="navigateToQueryTab(true)">
+                            {{lang()["QUERY"]}}
                         </a>
                     </li>
                     <li #listTabMenuItem role="presentation" class="tablinks" [hidden]="gridOnlyFindForm">
-                        <a [attr.title]="lang['LIST']" class="inner_tab wrap-lablel" (click)="navigateToListTab(true)">
-                            {{lang["LIST"]}}
+                        <a [attr.title]="lang()['LIST']" class="inner_tab wrap-lablel" (click)="navigateToListTab(true)">
+                            {{lang()["LIST"]}}
                         </a>
                     </li>
                     <li #additionalTabMenuItem role="presentation" class="tablinks" [hidden]="gridOnlyFindForm || !additionalTab">

@@ -45,7 +45,6 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
     navigationService: NavigationService;
     newAuditObjectiveCommentsRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
     memoLoading: boolean;
     commentChanged: boolean;  
@@ -96,9 +95,9 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
         if (this.record ) {
             let rec = this.record;
             if ((rec.businessUnit && rec.businessUnit != this.userData.businessUnit) || !rec.shortDesc) {
-                // let warningMessage = this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING;
+                // let warningMessage = this.lang().PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING;
                 // this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.messageDialogBoxService.show(this.lang().PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     $('#DescriptionID').focus();
                 });
                 result = false;
@@ -120,7 +119,7 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
         if (memoTextRequestDTO.mtsn != null && memoTextRequestDTO.mtsn != 0) {
             this.auditObjectiveCommentsFormViewService.getMemoText(memoTextRequestDTO).subscribe(data => {
                 if (data?.message) {
-                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                     let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.setCommentsElement(data?.memoHtml);
@@ -134,6 +133,15 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
     setCommentsElement(memoHtml) {
         this.memoLoading = true;
         this.record.memoText = memoHtml;
+        // The [(value)] two-way binding does not reliably push the new HTML into the underlying Quill
+        // instance when memoText lands asynchronously (HTTP response) after the editor has already
+        // initialized — the model holds the value but the editor's DOM stays empty until a user click
+        // forces a re-render. Setting it directly on the dxHtmlEditor instance forces the editor to
+        // render the loaded value immediately. Guard for instance because this can also be called
+        // synchronously from ngAfterViewInit before the editor is fully ready (newRecord path).
+        if (this.commentsHtmlEditorComponent?.instance) {
+            this.commentsHtmlEditorComponent.instance.option('value', memoHtml || '');
+        }
         setTimeout(() => {
             this.memoLoading = false;
         }, 300);
@@ -159,7 +167,7 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
                 if (data?.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].AUDIT_OBJECTIVE_COMMENTS);
+                    warningMessage = warningMessage.replace("%1%", this.lang().AUDIT_OBJECTIVE_COMMENTS);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.updateRecordInGrid(data?.objectiveComment);
@@ -231,7 +239,7 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

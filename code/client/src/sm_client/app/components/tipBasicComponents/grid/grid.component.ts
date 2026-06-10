@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, OnInit, TemplateRef, QueryList, OnChanges, inject } from '@angular/core';
+import { Component, Input, ViewChild, OnInit, TemplateRef, QueryList, OnChanges, inject, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import lodash from 'lodash';
@@ -44,13 +44,15 @@ export class GridComponent implements OnInit, OnChanges {
 	@Input() gridConfig: TipGridConfig<any>;
 	@Input() gridContainer: string;
 	@Input() stateGenericName: string;
-	@Input() lang: any;
+	lang = input<any>();
 	@Input() gridHelper?: GridHelper;
 	@Input() templates?: TipGridDxTemplates[]
 	@ViewChild(DxDataGridComponent) dataGrid: DxDataGridComponent;
 	LOADING_WHEEL_PAUSE_LATENCY: number = 3000;
+	private loadIndicatorTimer: ReturnType<typeof setTimeout>;
 
 	@Input() currentGridState: TipPaginatedGridStateInfo;
+	@Input() refreshDataSource: boolean;
 	rowClickTracker?: TipGridRowCickTrackerType;
 
 	isExporting?: boolean;
@@ -60,12 +62,20 @@ export class GridComponent implements OnInit, OnChanges {
 	onHeaderSelectionChangedFunc?: Function;
 	performTaskAfterQueryFunc?: Function;
 	selectionOnGoing: boolean = false;
+	// TFS-2528864: Flag to prevent duplicate loadSelectedListRow API calls during programmatic selection
+	// When selectGridPageRows calls grid.selectRows(), it triggers selectionChanged event which calls
+	// handleGridRowSelection, causing updateHeaderRowSelection to be called twice
+	isProgrammaticSelectionInProgress: boolean = false;
 	isListGrid: boolean;
+	isColumnWidthFixApplied: boolean = false;
 	readonly messageDialogBoxService = inject(MessageDialogBoxService);
 
 	constructor() {}
 
 	ngOnInit(): void {
+		// Bug 2623616: Reset flag on component initialization
+		this.isColumnWidthFixApplied = false;
+
 		if (!this.gridConfig) {
 			this.gridConfig = GridComponent.getGridDefaultConfig<any>('gridContainer');
 			this.setLoadIndicatorAfterPause();
@@ -383,6 +393,8 @@ export class GridComponent implements OnInit, OnChanges {
 			return;
 		}
 
+		this.hideLoadIndicator();
+
 		superOnContentReady(e);
 
 		const dataGrid = e.component;
@@ -396,7 +408,7 @@ export class GridComponent implements OnInit, OnChanges {
 				this.currentGridState.isGridRowDeletionPerformed = false;
 				setTimeout(() => {
 					this.handleRowDeletion(this.currentGridState.deletedRowMetaData);
-				}, 1000);
+				}, 500);
 			}
 		}
 
@@ -431,34 +443,27 @@ export class GridComponent implements OnInit, OnChanges {
 					if (this.performTaskAfterQueryFunc) {
 						this.performTaskAfterQueryFunc();
 					}
-				}, 1000);
+				}, 500);
 			}
 		} else if (this.currentGridState.listQueryInitiated) {
 			if (this.currentGridState.currentPageIndex === 0) {
 				this.currentGridState.listQueryInitiated = false;
-
 				setTimeout(() => {
 					const pageData = this.currentGridState.pageData.get(0);
-					console.log('GRID COMPONENT DEBUG: First row selection - pageData:', pageData);
-					console.log('GRID COMPONENT DEBUG: First row selection - rowKeyProperty:', this.currentGridState.rowKeyProperty);
 					if (pageData && pageData.length > 0 && pageData[0]) {
 						const firstRowKey = pageData[0][this.currentGridState.rowKeyProperty];
-						console.log('GRID COMPONENT DEBUG: First row selection - firstRowKey:', firstRowKey);
 						const row: TipPaginatedGridRowMetaData = {
 							rowKey: firstRowKey,
 							rowIndex: 0,
 							pageIndex: 0,
 							rowData: pageData[0]
 						}
-						console.log('GRID COMPONENT DEBUG: First row selection - attempting to select row:', row);
 						this.selectGridPageRows([row], false, false, true);
-					} else {
-						console.log('GRID COMPONENT DEBUG: First row selection - no data available for selection');
-					}
+						}
 					if (this.performTaskAfterQueryFunc) {
 						this.performTaskAfterQueryFunc();
 					}
-				}, 1000);
+				}, 500);
 			} else {
 				e.component.pageIndex(0);
 			}
@@ -475,6 +480,34 @@ export class GridComponent implements OnInit, OnChanges {
 				setTimeout(() => {
 					this.selectGridPageRows(currentPageSelectedRows, true, false, false);
 				}, 20);
+			}
+		}
+
+		// Bug 2623616: Fix grid column headers by clearing widths and forcing recalculation
+		if (!this.isColumnWidthFixApplied) {
+			const gridElement = dataGrid.element();
+			const containerWidth = gridElement ? gridElement.offsetWidth : 0;
+
+			if (containerWidth > 0) {
+				setTimeout(() => {
+					// Clear cached widths and force recalculation
+					dataGrid.beginUpdate();
+					const currentAutoWidth = dataGrid.option('columnAutoWidth');
+					dataGrid.option('columnAutoWidth', false);
+					dataGrid.option('columnAutoWidth', currentAutoWidth);
+					dataGrid.endUpdate();
+					dataGrid.repaint();
+
+					setTimeout(() => {
+						const visibleColumns = dataGrid.getVisibleColumns();
+						const allColumnsHaveWidth = visibleColumns.every((col: any) => {
+							return col.visibleWidth && col.visibleWidth > 30;
+						});
+						if (allColumnsHaveWidth) {
+							this.isColumnWidthFixApplied = true;
+						}
+					}, 200);
+				}, 800);
 			}
 		}
 	}
@@ -583,6 +616,13 @@ export class GridComponent implements OnInit, OnChanges {
 
 		this.currentGridState.allSelectedRows = allSelectedRows;
 
+		// TFS-2528864: Skip updateHeaderRowSelection if we're in the middle of programmatic selection
+		// selectGridPageRows already handles the header update when shouldUpdateHeader=true, so we
+		// don't want to call it again here and cause duplicate loadSelectedListRow API calls
+		if (this.isProgrammaticSelectionInProgress) {
+			return;
+		}
+
 		if(shouldUpdateHeader && this.currentGridState.allSelectedRows && this.currentGridState.allSelectedRows.length > 0) {
 			const lastSelectedRow = this.currentGridState.allSelectedRows[this.currentGridState.allSelectedRows.length - 1];
 		    this.updateHeaderRowSelection(lastSelectedRow, false);
@@ -624,18 +664,25 @@ export class GridComponent implements OnInit, OnChanges {
 			if (!isSubset(selectedRowKeys, selctions)) {
 				setTimeout(() => {
 					this.selectRowsAndConfirm(selectedRowKeys, keepPreviousSelections);
-				}, 1000);
+				}, 500);
 			} else {
 				grid.repaint();
 				setTimeout(() => {
 					this.selectionOnGoing = false;
-				}, 1000);
+				}, 500);
 			}
 		});
 	}
 
+
+
 	selectGridPageRows(selectedRows: TipPaginatedGridRowMetaData[], keepPreviousSelections?: boolean, navigateToRecord?: boolean,
 			shouldUpdateHeader?: boolean): void {
+		// TFS-2528864: Set flag to prevent duplicate updateHeaderRowSelection call
+		// grid.selectRows() triggers selectionChanged event synchronously, which would call handleGridRowSelection
+		// and cause updateHeaderRowSelection to be invoked twice (once here, once in event handler)
+		this.isProgrammaticSelectionInProgress = true;
+
 		const selectedRowKeys = selectedRows.map(row => row.rowKey);
 		const grid = this.getGridInstance();
 
@@ -672,6 +719,9 @@ export class GridComponent implements OnInit, OnChanges {
 
 		this.currentGridState.allSelectedRows = allSelectedRows;
 		grid.option('pager.infoText', this.getGridFooterInfoText(lodash.size(this.currentGridState.allSelectedRows)));
+
+		// TFS-2528864: Clear flag after programmatic selection is complete
+		this.isProgrammaticSelectionInProgress = false;
 	}
 
 	updateGridCurrentStateMetaData(dataGrid: dxDataGrid) {
@@ -732,7 +782,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	setLoadIndicatorAfterPause(): void {
-		setTimeout(() => {
+		this.loadIndicatorTimer = setTimeout(() => {
 			this.gridConfig.loadPanel = {
 				showIndicator: true,
 				showPane: true,
@@ -742,6 +792,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	hideLoadIndicator(): void {
+		clearTimeout(this.loadIndicatorTimer);
 		this.gridConfig.loadPanel = {
 			showIndicator: false,
 			showPane: false,
@@ -750,7 +801,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	getGridInstance() {
-		return this.dataGrid.instance;
+		return this.dataGrid?.instance;
 	}
 
 	closeModal(modal: string) {
@@ -797,30 +848,32 @@ export class GridComponent implements OnInit, OnChanges {
 	setupCustomStoreForQuery(key: string, params: QueryBuilderQueryType, queryFunc: TipPaginationQueryFunction): CustomStore {
 		if (this.gridHelper && (!this.currentGridState || (this.currentGridState.listQueryInitiated && !this.currentGridState.shouldUpdateSelectionOnNextLoad))) {
 			sessionStorage.removeItem(this.gridHelper.genericConfigName);
+
 		}
 
 		let useParamsFilter = true;
         const customStore = new CustomStore({
             "key": key,
             "load": (loadOptions) => {
-                if(this.isValidLoadOptions(loadOptions)) {
-
-                    const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
-                    if (useParamsFilter) {
-                        plainObject.filter = params.loadOptions?.filter;
-                        useParamsFilter = false;
-                    }
-                    if (plainObject) {
-                        params.loadOptions = plainObject;
-                    }
-                    params.exportingData = !!this.isExporting;
-                    params.requireTotalCount = true;
-                    return queryFunc(params).then((response => {
-						const shouldUpdateGridState = !params.exportingData && !!params.loadOptions?.take && this.isListGrid;
-						this.doCommonTasksAfterQuery(response, shouldUpdateGridState);
-						return response;
-					}))
+                if(!this.isValidLoadOptions(loadOptions)) {
+                    return Promise.resolve([]);
                 }
+
+                const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
+                if (useParamsFilter) {
+                    plainObject.filter = params.loadOptions?.filter;
+                    useParamsFilter = false;
+                }
+                if (plainObject) {
+                    params.loadOptions = plainObject;
+                }
+                params.exportingData = !!this.isExporting;
+                params.requireTotalCount = true;
+                return queryFunc(params).then((response => {
+					const shouldUpdateGridState = !params.exportingData && !!params.loadOptions?.take && this.isListGrid;
+					this.doCommonTasksAfterQuery(response, shouldUpdateGridState);
+					return response;
+				}))
             }
         });
 

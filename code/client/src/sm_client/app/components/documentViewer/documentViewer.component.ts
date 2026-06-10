@@ -23,7 +23,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class DocumentViewer extends BaseComponentController implements OnInit, OnDestroy{
     documentViewerService: DocumentViewerService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: DocumentViewerDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -38,8 +37,7 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.documentViewerService = documentViewerService;
-        if(lodash.isEmpty(this.vari)) {
-            this.initLanguage();
+        if(lodash.isEmpty(this.lang())) {
         }
         // Removed UI-Router reference - replaced with NavigationService
 
@@ -53,9 +51,6 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
         }
         this.getPwadmin();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
         if (!lodash.isEmpty(this.userData) && this.userData.dmViewerOnly) {
             $("#stickySidebar").hide();
             $('#pageContent').addClass("no-margin");

@@ -40,7 +40,6 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
     navigationService: NavigationService;
     newAssetFamilyRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -58,17 +57,15 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
         this.record = {};
-        this.vari = this.angularDataService.languageObject;
-
         this.nmpOptions = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE
+            "name": this.lang().NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE
+            "name": this.lang().NMP_MESSAGE
         }, {
             "id":   'P',
-            "name": this.vari[0].NMP_PREVENT
+            "name": this.lang().NMP_PREVENT
         } ];
     }
 
@@ -88,12 +85,12 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
 
     validationCheck() {
         if (!this.record.toolFamily) {
-            let warningMessage = this.vari[0].ENTER_ASSET_FAMILY ? this.vari[0].ENTER_ASSET_FAMILY : "Please Enter Asset Family before continuing";
+            let warningMessage = this.lang().ENTER_ASSET_FAMILY ? this.lang().ENTER_ASSET_FAMILY : "Please Enter Asset Family before continuing";
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         if (this.record.revision > 0 && (this.record.toolFamilyDesc == null || this.record.toolFamilyDesc == "")) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING : "Please Enter Description before continuing";
+            let warningMessage = this.lang().PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING ? this.lang().PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING : "Please Enter Description before continuing";
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -123,7 +120,7 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
                 console.log(data);
                 if (data?.message) {
                     let message = data.message;
-                    let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    let warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data) {
                     let assetFamilyRecord = data;
@@ -154,7 +151,7 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

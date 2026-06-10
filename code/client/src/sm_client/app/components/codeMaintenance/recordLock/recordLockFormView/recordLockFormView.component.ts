@@ -36,7 +36,6 @@ export class RecordLockFormView extends RecordLockCommonController implements On
     domain: RecordLockDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     record: GLockFile;
     focusId: string;
     warningMessOkClickAction = null;
@@ -50,8 +49,6 @@ export class RecordLockFormView extends RecordLockCommonController implements On
         this.domain = recordLockDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-        
         this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
     }
     
@@ -95,7 +92,7 @@ export class RecordLockFormView extends RecordLockCommonController implements On
 
         this.recordLockFormViewService.saveOrUpdateRecordLock(params).subscribe(data => {
             if (data?.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data?.recordLock) {
                 let recordLock = data.recordLock;
@@ -126,7 +123,7 @@ export class RecordLockFormView extends RecordLockCommonController implements On
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

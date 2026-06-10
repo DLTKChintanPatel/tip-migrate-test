@@ -37,7 +37,6 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
     navigationService: NavigationService;
     newViewConsumableTransactionsRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -100,7 +99,7 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
             if(!this.isNullOrEmpty(params.mtsn)) {
                 this.viewConsumableTransactionsFormViewService.getMemoText(params).subscribe(data => {
                     if (data?.message) {
-                        let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.setCommentsElement(data?.memoHtml);
@@ -127,7 +126,7 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

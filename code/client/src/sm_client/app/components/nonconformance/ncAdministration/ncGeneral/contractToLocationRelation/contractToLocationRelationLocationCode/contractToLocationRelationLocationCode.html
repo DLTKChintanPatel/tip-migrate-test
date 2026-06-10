@@ -1,7 +1,7 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button id='contractToLocationRelationLocationCodeButton1' class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="disabledCreateRelation()" (click)="openLocationFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button id='contractToLocationRelationLocationCodeButton1' class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="disabledCreateRelation()" (click)="openLocationFindForm()">{{lang().INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
@@ -36,7 +36,7 @@
                     {templateName: 'locationCodeViewTemplate', template: locationCodeViewTemplate},
                     {templateName: 'locationCodeEditTemplate', template: locationCodeEditTemplate},
                 ]"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>
@@ -65,4 +65,4 @@
     </div>
 </ng-template>
 
-<tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-location-find-form [lang]="lang()" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>

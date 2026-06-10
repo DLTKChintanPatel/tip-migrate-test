@@ -1,6 +1,6 @@
 'use strict';
 import $log from 'hlog';
-import { OnInit, AfterViewInit, OnChanges, SimpleChanges, Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { OnInit, AfterViewInit, OnChanges, SimpleChanges, Component, ElementRef, Input, ViewChild, input } from "@angular/core";
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -17,7 +17,7 @@ import { FormsModule } from '@angular/forms';
     ]
 })
 export class TipZoomZoomImageComponent implements OnInit, AfterViewInit, OnChanges {
-    @Input() lang: any;
+    lang = input<any>();
     @Input() fieldName: any;
     @Input() visibleImage: any;
     @ViewChild("sfeInstructionImageDiv") sfeInstructionImageDiv: ElementRef;

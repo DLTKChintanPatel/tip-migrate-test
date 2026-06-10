@@ -3,11 +3,11 @@
     <div id="" class="white-bk">
         <tip-grid
                 [gridContainer]="gridContainer"
-                [gridConfig]="gridConfig"
-                [results]="traceableConfigDmList"
+                [gridConfig]="gridConfig()"
+                [results]="traceableConfigDmList()"
                 [stateGenericName]="gridGenericName"
                 [gridHelper]="gridHelper"
-                [lang]="vari[0]">
+                [lang]="lang()">
         </tip-grid>
     </div>
 </div>

@@ -9,4 +9,6 @@ export interface DmAppr extends DomainBase {
     datetimeAppr?: string;
     approvalStatus?: string;
     businessUnit?: string;
+    apprRejectReason?: string;
+    apprRejectCommentMtsn?: number;
 }
